@@ -59,7 +59,7 @@ export default function StudioOptionsList({
   });
 
   return (
-    <Stack spacing={2} data-testid="studio-options-list">
+    <Stack spacing={4} data-testid="studio-options-list">
       {searching && results.length === 0 ? (
         <Typography role="status" sx={{ px: 2, fontSize: 15, color: 'text.secondary' }} data-testid="studio-search-empty">
           {t('studioMenu.search.noResults', { vars: { query: query.trim() } })}

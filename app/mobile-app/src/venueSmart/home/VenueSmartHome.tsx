@@ -1,6 +1,5 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Text } from 'tamagui';
 import { anyVenueCameraOn, VENUE_SMART_FLAGS } from '@duncit/utils';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -12,6 +11,7 @@ import { LoadStates } from '../devices/LoadStates';
 import { VenueSmartLiveCard } from '../insights/VenueSmartLiveCard';
 import { useVenueSmartFlags } from '../shared/useVenueSmartFlags';
 import { HomeRow } from './HomeRow';
+import { HomeSection } from './HomeSection';
 import { SalesTodayCard } from './SalesTodayCard';
 import { useVenueSmartHome, type VenueSmartHomeView } from './useVenueSmartHome';
 
@@ -36,10 +36,7 @@ function HomeAttention({ view, open }: Readonly<OpenProps & { view: VenueSmartHo
   const line = (name: string, count: number) =>
     t('venueSmart.home.attentionItem', { vars: { name: t(name), count } });
   return (
-    <SurfaceCard testID="venue-smart-home-attention" gap={4}>
-      <Text role="heading" fontSize={16} fontWeight="700" color="$color">
-        {t('venueSmart.home.attention')}
-      </Text>
+    <HomeSection testID="venue-smart-home-attention" title={t('venueSmart.home.attention')}>
       {ordersWaiting > 0 ? (
         <HomeRow
           icon="receipt-long"
@@ -54,9 +51,10 @@ function HomeAttention({ view, open }: Readonly<OpenProps & { view: VenueSmartHo
           testID="venue-smart-home-cleaning"
           text={line('venueSmart.home.tablesToClean', tablesToClean)}
           onPress={() => open('VenueSmartFloor')}
+          divided={ordersWaiting > 0}
         />
       ) : null}
-    </SurfaceCard>
+    </HomeSection>
   );
 }
 
@@ -104,20 +102,18 @@ function HomeShortcuts({ open }: Readonly<OpenProps>) {
   const shown = links.filter((link) => link.on);
   if (shown.length === 0) return null;
   return (
-    <SurfaceCard testID="venue-smart-home-shortcuts" gap={4}>
-      <Text role="heading" fontSize={16} fontWeight="700" color="$color">
-        {t('venueSmart.home.shortcuts')}
-      </Text>
-      {shown.map((link) => (
+    <HomeSection testID="venue-smart-home-shortcuts" title={t('venueSmart.home.shortcuts')}>
+      {shown.map((link, index) => (
         <HomeRow
           key={link.key}
           icon={link.icon}
           testID={`venue-smart-home-${link.key}`}
           text={t(link.labelKey)}
           onPress={() => open(link.route)}
+          divided={index > 0}
         />
       ))}
-    </SurfaceCard>
+    </HomeSection>
   );
 }
 
@@ -137,7 +133,7 @@ function HomeCards({ venueId }: Readonly<{ venueId: string }>) {
       </LoadStates>
       <VenueSmartLiveCard venueId={venueId} />
       {view?.cameras ? (
-        <SurfaceCard>
+        <SurfaceCard paddingVertical={4}>
           <HomeRow
             icon="videocam"
             testID="venue-smart-home-cameras-online"

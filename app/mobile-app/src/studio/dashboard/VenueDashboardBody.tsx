@@ -10,7 +10,7 @@ import { StudioDashboardBody } from './StudioDashboardBody';
 /**
  * Venue Studio's home: the venue picked at the top (the same pick every venue
  * screen shares), handed to the dashboard so its earnings and figures are that
- * venue's. The venue's setup checklist comes first until it is filled, then
+ * venue's. After what is waiting, the venue's setup checklist until it is filled, then
  * Venue Smart (today's sales, what needs doing, people inside, cameras and
  * quick links), each part only while its feature is on.
  */
@@ -20,10 +20,17 @@ export function VenueDashboardBody({
 }: Readonly<{ studio: StudioVariant; mode: PartnerStudioMode }>) {
   const { venue } = useMyVenues();
   return (
-    <>
-      {venue ? <VenueSetupCard venueId={venue.id} /> : null}
-      <VenueSmartHome venueId={venue?.id ?? null} />
-      <StudioDashboardBody studio={studio} studioId="venue" mode={mode} venue={venue} />
-    </>
+    <StudioDashboardBody
+      studio={studio}
+      studioId="venue"
+      mode={mode}
+      venue={venue}
+      lead={
+        <>
+          {venue ? <VenueSetupCard venueId={venue.id} /> : null}
+          <VenueSmartHome venueId={venue?.id ?? null} />
+        </>
+      }
+    />
   );
 }

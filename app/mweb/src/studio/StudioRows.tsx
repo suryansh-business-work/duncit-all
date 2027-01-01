@@ -24,6 +24,7 @@ import { SURFACE_SX } from '../theme';
 import { useUserInfo } from '../user-info/useUserInfo';
 import { studioRoutePath, studioTabPath } from './studioPaths';
 import { useStudioCopy } from './useStudioCopy';
+import IconDisc from './IconDisc';
 
 interface Row {
   testId: string;
@@ -39,10 +40,8 @@ function RowList({ rows }: Readonly<{ rows: readonly Row[] }>) {
   return (
     <Box sx={{ ...SURFACE_SX, borderRadius: AIRY.radius, overflow: 'hidden' }}>
       {rows.map((row) => (
-        <ButtonBase key={row.testId} data-testid={row.testId} onClick={() => navigate(row.path)} sx={{ width: '100%', minHeight: 56, px: 2, py: 1, gap: 2, textAlign: 'left' }}>
-          <Box aria-hidden sx={{ display: 'grid', color: 'accent.main' }}>
-            {row.icon}
-          </Box>
+        <ButtonBase key={row.testId} data-testid={row.testId} onClick={() => navigate(row.path)} sx={{ width: '100%', minHeight: 68, px: 2, py: 1.5, gap: 2, textAlign: 'left', '& + &': { borderTop: 1, borderColor: 'divider' } }}>
+          <IconDisc>{row.icon}</IconDisc>
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Typography sx={{ fontSize: 15, fontWeight: 600, lineHeight: '24px' }}>{row.label}</Typography>
             {row.hint ? <Typography sx={{ fontSize: 13, lineHeight: '20px', color: 'text.secondary' }}>{row.hint}</Typography> : null}
@@ -69,7 +68,7 @@ export function StudioAccount() {
   const { me } = useUserInfo();
   const { logout } = useUserData();
   return (
-    <Stack spacing={3} data-testid="studio-account">
+    <Stack spacing={4} data-testid="studio-account">
       <Stack spacing={0.5}>
         <Typography component="h2" sx={headingSx}>
           {t('studioApp.account.title')}
@@ -115,7 +114,7 @@ export function StudioMore() {
     path: 'tab' in target ? studioTabPath('VENUE', target.tab) : studioRoutePath('VENUE', target.stack),
   }));
   return (
-    <Stack spacing={3} data-testid="venue-smart-more">
+    <Stack spacing={4} data-testid="venue-smart-more">
       <Typography component="h2" sx={headingSx}>
         {t('venueSmart.more.heading')}
       </Typography>

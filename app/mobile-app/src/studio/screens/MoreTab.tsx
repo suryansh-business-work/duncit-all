@@ -7,6 +7,7 @@ import { studioMoreRows, type StudioMoreRow } from '@duncit/utils';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { IconDisc } from '@/studio/components/IconDisc';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 import type { RootStackParamList } from '@/navigation/types';
 
@@ -27,7 +28,7 @@ interface Props {
  */
 export function MoreTab({ onTab, device = false }: Readonly<Props>) {
   const { t } = useStudioCopy();
-  const { accent, muted } = useThemeColors();
+  const { muted } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const rows = studioMoreRows(useVenueSmartFlags(), device);
 
@@ -41,9 +42,9 @@ export function MoreTab({ onTab, device = false }: Readonly<Props>) {
       <Text role="heading" fontSize={24} fontWeight="700" color="$color">
         {t('venueSmart.more.heading')}
       </Text>
-      <SurfaceCard>
+      <SurfaceCard paddingVertical={8}>
         <YStack>
-          {rows.map((row) => (
+          {rows.map((row, index) => (
             <XStack
               key={row.key}
               testID={`venue-smart-more-${row.key}`}
@@ -53,10 +54,13 @@ export function MoreTab({ onTab, device = false }: Readonly<Props>) {
               onPress={() => open(row)}
               pressStyle={PRESS_STYLE.row}
               alignItems="center"
-              gap={14}
-              paddingVertical={14}
+              gap={16}
+              minHeight={68}
+              paddingVertical={12}
+              borderTopWidth={index === 0 ? 0 : 1}
+              borderColor="$borderColor"
             >
-              <MaterialIcons name={row.icon} size={22} color={accent} />
+              <IconDisc name={row.icon} />
               <YStack flex={1} gap={2}>
                 <Text fontSize={15} fontWeight="600" color="$color">
                   {t(row.labelKey)}

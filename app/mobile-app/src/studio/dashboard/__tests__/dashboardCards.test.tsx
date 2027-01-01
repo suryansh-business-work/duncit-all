@@ -37,4 +37,22 @@ describe('AttentionCard', () => {
     fireEvent.press(row);
     expect(onOpen).toHaveBeenCalledWith(requests);
   });
+
+  it('opens each of several waiting options on its own row', () => {
+    const onOpen = jest.fn();
+    const requests = byKey('slot-requests');
+    const pods = byKey('pods');
+    renderWithProviders(
+      <AttentionCard
+        waiting={[
+          { item: requests, count: 3 },
+          { item: pods, count: 1 },
+        ]}
+        onOpen={onOpen}
+      />,
+    );
+    fireEvent.press(screen.getByTestId('attention-pods'));
+    expect(onOpen).toHaveBeenCalledTimes(1);
+    expect(onOpen).toHaveBeenCalledWith(pods);
+  });
 });

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { fromZonedTime } from 'date-fns-tz';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -9,7 +9,6 @@ import {
   type StudioOptionItem,
 } from '@duncit/utils';
 
-import { SectionHeader } from '@/components/SectionHeader';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useStudioEmailGate } from '@/hooks/useStudioEmailGate';
 import type { RootStackParamList } from '@/navigation/types';
@@ -19,6 +18,7 @@ import { studioEntry, useStudioAppMenu } from '@/studio/menu/useStudioAppMenu';
 import type { StudioVariant } from '@/studio/variant/studioVariants';
 
 import { AttentionCard, type AttentionItem } from './AttentionCard';
+import { DetailsRow } from './DetailsRow';
 import { ActivityCard } from './earnings/ActivityCard';
 import { EarningsCard } from './earnings/EarningsCard';
 import { useStudioEarnings } from './earnings/useStudioEarnings';
@@ -34,6 +34,8 @@ interface Props {
   mode: PartnerStudioMode;
   /** Venue Studio's picked venue: its figures are always that venue's. */
   venue?: DashboardVenue | null;
+  /** What the home shows between what is waiting and the money: Venue Studio's setup and live day. */
+  lead?: ReactNode;
 }
 
 /**
@@ -43,7 +45,13 @@ interface Props {
  * actions, and the detailed dashboard one tap away. Every figure is the
  * Partner console's own.
  */
-export function StudioDashboardBody({ studio, studioId, mode, venue = null }: Readonly<Props>) {
+export function StudioDashboardBody({
+  studio,
+  studioId,
+  mode,
+  venue = null,
+  lead,
+}: Readonly<Props>) {
   const { t } = useStudioCopy();
   const navigation = useNavigation<Navigation>();
   const menu = useStudioAppMenu(mode);
@@ -71,6 +79,7 @@ export function StudioDashboardBody({ studio, studioId, mode, venue = null }: Re
   return (
     <>
       {waiting.length > 0 ? <AttentionCard waiting={waiting} onOpen={open} /> : null}
+      {lead}
       <EarningsCard
         studio={studioId}
         choice={choice}
@@ -81,15 +90,7 @@ export function StudioDashboardBody({ studio, studioId, mode, venue = null }: Re
       <ActivityCard studio={studioId} earnings={earnings.earnings} />
       <Highlights window={window} earnings={earnings.earnings} venue={venue} />
       <QuickActions actions={studioQuickActions(menu.items, studio.quickActions)} onOpen={open} />
-      {fullDashboard ? (
-        <SectionHeader
-          title={t('studioApp.dashboard.details')}
-          actionLabel={t('studioApp.dashboard.open')}
-          onAction={() => navigation.navigate(fullDashboard)}
-          testID="studio-dashboard-full"
-          actionTestID="studio-dashboard-full-open"
-        />
-      ) : null}
+      {fullDashboard ? <DetailsRow onPress={() => navigation.navigate(fullDashboard)} /> : null}
       {emailGate.dialog}
     </>
   );

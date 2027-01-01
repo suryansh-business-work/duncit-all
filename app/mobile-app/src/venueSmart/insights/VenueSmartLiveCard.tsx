@@ -1,7 +1,7 @@
-import { Text, XStack } from 'tamagui';
+import { XStack } from 'tamagui';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
-import { SurfaceCard } from '@/components/SurfaceCard';
+import { HomeSection } from '@/venueSmart/home/HomeSection';
 import { DEFAULT_PERIOD } from '@/components/dashboard-period/dashboardPeriod';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -70,11 +70,8 @@ export function VenueSmartLiveCard({ venueId }: Readonly<{ venueId: string | nul
   const tablesOn = isOn(VENUE_SMART_FLAGS.REPORTS) && isOn(VENUE_SMART_FLAGS.TABLES);
   if (!venueId || !(footfallOn || tablesOn)) return null;
   return (
-    <SurfaceCard testID="venue-smart-live-card" gap={12}>
-      <Text role="heading" fontSize={16} fontWeight="700" color="$color">
-        {t('venueSmartCameras.insights.live.title')}
-      </Text>
+    <HomeSection testID="venue-smart-live-card" title={t('venueSmartCameras.insights.live.title')}>
       <LiveFigures venueId={venueId} footfallOn={footfallOn} tablesOn={tablesOn} />
-    </SurfaceCard>
+    </HomeSection>
   );
 }

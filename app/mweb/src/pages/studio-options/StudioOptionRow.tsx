@@ -6,6 +6,10 @@ import type { StudioOptionItem } from '@duncit/utils';
 import { profileIcon } from '../../components/app-header/profile-drawer/profileIcons';
 import { STUDIO_OPTION_ICON } from '../../components/app-header/profile-drawer/studioOptionIcons';
 import { useTranslation } from '../../i18n/useTranslation';
+import IconDisc from '../../studio/IconDisc';
+
+/** Long titles and hints wrap once, then end in an ellipsis. */
+const twoLines = { display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflow: 'hidden' } as const;
 
 interface Props {
   item: StudioOptionItem;
@@ -32,17 +36,12 @@ export default function StudioOptionRow({ item, studioTag, count = 0, onOpen, on
         onClick={() => onOpen(item)}
         sx={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 1.5, px: 2, py: 1.5, textAlign: 'left' }}
       >
-        <Box
-          aria-hidden
-          sx={{ width: 36, height: 36, flexShrink: 0, borderRadius: '50%', display: 'grid', placeItems: 'center', bgcolor: 'action.hover', '& svg': { fontSize: 20 } }}
-        >
-          {profileIcon(STUDIO_OPTION_ICON[item.icon])}
-        </Box>
+        <IconDisc>{profileIcon(STUDIO_OPTION_ICON[item.icon])}</IconDisc>
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography noWrap sx={{ fontSize: 15, fontWeight: 500 }}>
+          <Typography sx={{ fontSize: 15, fontWeight: 600, ...twoLines }}>
             {studioTag ? t('studioMenu.search.inStudio', { vars: { label, studio: studioTag } }) : label}
           </Typography>
-          <Typography noWrap sx={{ fontSize: 13, color: 'text.secondary' }}>
+          <Typography sx={{ fontSize: 13, color: 'text.secondary', ...twoLines }}>
             {t(item.hintKey)}
           </Typography>
         </Box>

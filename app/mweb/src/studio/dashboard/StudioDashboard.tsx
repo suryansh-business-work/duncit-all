@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
-import { Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { VenueSetupCard } from '@duncit/availability-calendar';
 import { logs } from '@duncit/logs';
 import {
@@ -13,13 +13,13 @@ import {
 } from '@duncit/utils';
 import { VenueSmartHome } from '@duncit/venue-smart/home';
 import { DEFAULT_INSIGHT_PERIOD, useInsightWindow } from '@duncit/venue-smart/insights';
-import SectionHeader from '../../components/SectionHeader';
 import { useStudioEmailGate } from '../../hooks/useStudioEmailGate';
 import type { useStudioMenu } from '../../pages/studio-options/useStudioMenu';
 import { useUserInfo } from '../../user-info/useUserInfo';
 import { studioOptionPath } from '../studioPaths';
 import { useStudioCopy } from '../useStudioCopy';
 import ActivityCard from './ActivityCard';
+import DetailsRow from './DetailsRow';
 import EarningsCard from './EarningsCard';
 import { HIGHLIGHTS } from './highlights';
 import { AttentionCard, QuickActions } from './StudioOptionTiles';
@@ -75,28 +75,24 @@ export default function StudioDashboard({ mode, menu, venue }: Readonly<Props>) 
   const waiting = items.map((item) => ({ item, count: menu.countFor(item, mode) })).filter((entry) => entry.count > 0);
 
   return (
-    <Stack spacing={3} data-testid="studio-dashboard">
-      <Stack spacing={0.5}>
-        <Typography component="h2" data-testid="studio-dashboard-greeting" sx={{ fontSize: 24, fontWeight: 700, lineHeight: '32px' }}>
+    <Stack spacing={4} data-testid="studio-dashboard">
+      <Stack spacing={1}>
+        <Typography component="h2" data-testid="studio-dashboard-greeting" sx={{ fontSize: 26, fontWeight: 700, lineHeight: '34px' }}>
           {firstName ? t('studioApp.dashboard.greeting', { vars: { name: firstName } }) : t('studioApp.dashboard.greetingNoName')}
         </Typography>
-        <Typography data-testid="studio-dashboard-lead" sx={{ fontSize: 14, color: 'text.secondary' }}>
+        <Typography data-testid="studio-dashboard-lead" sx={{ fontSize: 15, lineHeight: '22px', color: 'text.secondary' }}>
           {t('studioApp.dashboard.lead')}
         </Typography>
       </Stack>
-      {venue ? <VenueLead venue={venue} open={go} /> : null}
       <AttentionCard waiting={waiting} onOpen={open} />
+      {venue ? <VenueLead venue={venue} open={go} /> : null}
       <EarningsCard id={id} choice={choice} window={window} onPeriodChange={setChoice} state={earnings} />
       <ActivityCard id={id} earnings={earnings.earnings} />
       <Highlights window={window} earnings={earnings.earnings} venue={venue} />
       <QuickActions actions={studioQuickActions(items, quickActions)} onOpen={open} />
-      <SectionHeader
-        testId="studio-dashboard-full"
-        actionTestId="studio-dashboard-full-open"
-        title={t('studioApp.dashboard.details')}
-        actionLabel={t('studioApp.dashboard.open')}
-        onAction={() => navigate(studioOptionPath(mode, 'dashboard'))}
-      />
+      <Box data-testid="studio-dashboard-full">
+        <DetailsRow onClick={() => navigate(studioOptionPath(mode, 'dashboard'))} />
+      </Box>
     </Stack>
   );
 }

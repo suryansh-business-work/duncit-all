@@ -30,11 +30,12 @@ export function DashboardTab({
   const firstName = useMe().data?.me?.first_name?.trim();
   return (
     <>
-      <YStack gap={4}>
+      <YStack gap={8}>
         <Text
           testID="studio-dashboard-greeting"
           role="heading"
-          fontSize={24}
+          fontSize={26}
+          lineHeight={34}
           fontWeight="700"
           color="$color"
         >
@@ -43,7 +44,7 @@ export function DashboardTab({
             : t('studioApp.dashboard.greetingNoName')}
         </Text>
         {studio.mode ? (
-          <Text testID="studio-dashboard-lead" fontSize={14} color="$muted">
+          <Text testID="studio-dashboard-lead" fontSize={15} lineHeight={22} color="$muted">
             {t('studioApp.dashboard.lead')}
           </Text>
         ) : null}

@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import BottomNav from '../BottomNav';
@@ -68,6 +69,55 @@ describe('BottomNav', () => {
     renderAt('/');
     expect(screen.getByTestId('tab-bar-Cart')).toHaveTextContent('Cart');
     expect(screen.getByTestId('tab-bar-cart-count')).toHaveTextContent('3');
+  });
+
+  it.each([
+    ['/', '0'],
+    ['/explore', '1'],
+    ['/clubs', '2'],
+    ['/venue/v1', '3'],
+  ])('slides the highlight behind the open tab on %s', (path, index) => {
+    renderAt(path);
+    expect(screen.getByTestId('bottom-nav-highlight')).toHaveAttribute('data-index', index);
+    expect(screen.getByTestId('bottom-nav-highlight')).toHaveStyle({
+      width: 'calc((100% - 16px) / 4)',
+      transform: `translateX(${Number(index) * 100}%)`,
+    });
+  });
+
+  it('shares the bar with five once the cart is on it', () => {
+    visibility.visible = true;
+    renderAt('/cart');
+    expect(screen.getByTestId('bottom-nav-highlight')).toHaveStyle({
+      width: 'calc((100% - 16px) / 5)',
+      transform: 'translateX(400%)',
+    });
+  });
+
+  it('highlights nothing on a page that belongs to no tab', () => {
+    renderAt('/account');
+    expect(screen.queryByTestId('bottom-nav-highlight')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['light', 'rgba(156, 39, 176, 0.14)'],
+    ['dark', 'rgba(206, 147, 216, 0.26)'],
+  ] as const)('tints the highlight for %s mode', (mode, tint) => {
+    render(
+      <ThemeProvider theme={createTheme({ palette: { mode } })}>
+        <MemoryRouter>
+          <BottomNav />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+    expect(screen.getByTestId('bottom-nav-highlight')).toHaveStyle({ backgroundColor: tint });
+  });
+
+  it('floats clear of the screen edges', () => {
+    renderAt('/');
+    const frame = screen.getByTestId('bottom-nav').parentElement;
+    expect(frame).toHaveStyle({ position: 'fixed', paddingLeft: '16px', paddingRight: '16px', transform: 'none' });
+    expect(screen.getByTestId('bottom-nav')).toHaveStyle({ borderRadius: '24px' });
   });
 
   it('sets CSS custom properties for the bottom-nav offsets on mount', () => {

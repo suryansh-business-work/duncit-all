@@ -18,6 +18,8 @@ exports:
   - 'auth'
   - 'spacing'
   - 'layout'
+  - 'dock'
+  - 'motion'
   - 'radii'
   - 'typography'
 ---
@@ -33,6 +35,15 @@ Now `packages/auth-tokens/tokens.json` is the only place a hex value is written.
 `app/mweb/src/theme.ts` imports `{ brand, neutral, semantic, surface }` from here;
 `app/mobile-app/tamagui.config.ts` imports `{ dark, light, typography }`. There is
 no build step — it is JSON plus two three-line view modules.
+
+## The floating bar and movement
+
+`dock` is the geometry of the bar at the foot of the app and `motion` holds the
+durations and curves. mWeb's `BottomBar` and the native `FloatingDock` both read
+them, so the two bars are the same shape and move the same way.
+
+`motion.depthScale` and `motion.depthFade` are how much a card in a sideways row
+shrinks and fades while it is off the reading place.
 
 ## Use it
 

@@ -15,6 +15,8 @@ import esmTokens, {
   spacing,
   surface,
   typography,
+  dock,
+  motion,
 } from '../tokens.mjs';
 
 describe('@duncit/auth-tokens ESM view (tokens.mjs)', () => {
@@ -36,6 +38,23 @@ describe('@duncit/auth-tokens ESM view (tokens.mjs)', () => {
     expect(typography).toBe(raw.typography);
     expect(spacing).toBe(raw.spacing);
     expect(layout).toBe(raw.layout);
+    expect(dock).toBe(raw.dock);
+    expect(motion).toBe(raw.motion);
+  });
+
+  it('keeps the floating bar on the 8pt grid and its tabs big enough to hit', () => {
+    expect([dock.inset % 8, dock.height % 8, dock.padding % 8, dock.gap % 4]).toEqual([0, 0, 0, 0]);
+    expect(dock.height - dock.padding * 2).toBeGreaterThanOrEqual(layout.touchTargetAndroid);
+    // A tab's glyph and name leave room inside the highlight, so neither touches its edge.
+    expect(dock.height - dock.padding * 2 - (dock.iconBox + dock.labelLine)).toBeGreaterThanOrEqual(8);
+  });
+
+  it('keeps movement short: nothing takes longer than 400ms', () => {
+    expect(Math.max(motion.press, motion.fast, motion.base, motion.slide)).toBeLessThanOrEqual(400);
+    expect(motion.standard).toHaveLength(4);
+    expect(motion.spring).toHaveLength(4);
+    expect(motion.depthScale).toBeGreaterThanOrEqual(0.9);
+    expect(motion.depthFade).toBeLessThan(1);
   });
 
   it('holds the Studio layout rules: an 8pt grid, 56 menu rows, 36 chips 8 apart, a 12 font floor', () => {

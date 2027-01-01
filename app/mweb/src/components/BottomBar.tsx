@@ -1,7 +1,10 @@
-import { useEffect, type ReactNode } from 'react';
-import { BottomNavigation, Paper } from '@mui/material';
+import { Children, isValidElement, useEffect, type ReactNode } from 'react';
+import { Box, BottomNavigation, Paper } from '@mui/material';
 import { alpha } from '@mui/material/styles';
+import { dock, motion } from '@duncit/auth-tokens';
 import { APP_SHELL_MAX_WIDTH } from '../app/appLayout';
+import { EASE_STANDARD, REDUCED_MOTION } from '../theme/motion';
+import BottomBarHighlight from './BottomBarHighlight';
 
 const NAV_BOTTOM_GAP = 0;
 const NAV_CONTENT_GAP = 56;
@@ -63,87 +66,100 @@ export default function BottomBar({ label, testId, value, onChange, hidden = fal
     };
   }, [hidden]);
 
-  // Edge-to-edge flat surface bar — full width, no radius, active tab in the
-  // coral accent. Light: no top line, a faint lift; dark: the card hairline
-  // (`--duncit-card-border` is transparent in light), the shadow sinks into
-  // the ground. Native's BottomNav draws the same bar.
+  // A floating, rounded bar with a tint that slides behind the open tab. The
+  // outer box holds the gap round it, so the published height already counts it.
+  // Native's FloatingDock draws the same bar.
+  const tabs = Children.toArray(children).filter(isValidElement<{ value?: string }>);
+  const open = tabs.findIndex((tab) => tab.props.value === value);
   return (
-    <Paper
+    <Box
       ref={publishHeight}
-      component="nav"
-      aria-label={label}
-      data-testid={testId}
-      data-hidden={hidden || undefined}
-      elevation={0}
-      square
       sx={{
         position: 'fixed',
         left: 0,
         right: 0,
-        width: '100%',
         bottom: 0,
         zIndex: (t) => t.zIndex.appBar,
-        border: 0,
-        borderTop: '1px solid var(--duncit-card-border)',
-        borderRadius: 0,
-        overflow: 'hidden',
-        p: 0,
-        pb: 'env(safe-area-inset-bottom)',
-        bgcolor: 'background.paper',
-        boxShadow: (theme) => `0 -2px 12px ${alpha(theme.palette.common.black, 0.06)}`,
-        transform: hidden ? 'translateY(100%)' : 'none',
-        transition: (theme) => theme.transitions.create('transform', { duration: theme.transitions.duration.short }),
+        px: `${dock.inset}px`,
+        pb: `calc(${dock.gap}px + env(safe-area-inset-bottom))`,
+        display: 'flex',
+        justifyContent: 'center',
+        // The gap round the bar belongs to the page under it.
+        pointerEvents: 'none',
+        // Past its own height, so the shadow leaves the screen with it.
+        transform: hidden ? 'translateY(calc(100% + 24px))' : 'none',
+        transition: `transform ${motion.base}ms ${EASE_STANDARD}`,
         // A keyboard reaching a tab brings the bar back.
         '&:focus-within': { transform: 'none' },
-        '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+        [REDUCED_MOTION]: { transition: 'none' },
       }}
     >
-      <BottomNavigation
-        showLabels
-        value={value}
-        onChange={(_e, next) => onChange(next)}
-        sx={{
-          height: 64,
-          border: 0,
+      <Paper
+        component="nav"
+        aria-label={label}
+        data-testid={testId}
+        data-hidden={hidden || undefined}
+        elevation={0}
+        square
+        sx={(theme) => ({
+          position: 'relative',
+          pointerEvents: 'auto',
           width: '100%',
           maxWidth: APP_SHELL_MAX_WIDTH,
-          mx: 'auto',
-          bgcolor: 'transparent',
-          '& .MuiBottomNavigationAction-root': {
-            minWidth: 0,
-            mx: 0,
-            px: 0.25,
-            py: 0.5,
-            borderRadius: 0,
-            color: 'text.secondary',
-            transition: 'color 180ms ease',
-          },
-          '& .MuiBottomNavigationAction-root.Mui-selected': {
-            color: 'secondary.main',
-          },
-          '& .nav-icon-wrap': {
-            width: 44,
-            height: 28,
-            display: 'grid',
-            placeItems: 'center',
-            mb: 0.25,
-          },
-          '& .nav-icon-wrap .MuiSvgIcon-root': {
-            fontSize: 24,
-          },
-          '& .MuiBottomNavigationAction-label': {
-            fontSize: 11,
-            fontWeight: 600,
-            mt: 0,
-          },
-          '& .MuiBottomNavigationAction-label.Mui-selected': {
-            fontSize: 11,
-            color: 'secondary.main',
-          },
-        }}
+          borderRadius: `${dock.radius}px`,
+          border: `1px solid ${theme.palette.divider}`,
+          bgcolor: alpha(theme.palette.background.paper, dock.surfaceAlpha),
+          backdropFilter: `blur(${dock.blur}px)`,
+          boxShadow: `0 12px 32px ${alpha(theme.palette.common.black, theme.palette.mode === 'dark' ? 0.45 : 0.12)}`,
+        })}
       >
-        {children}
-      </BottomNavigation>
-    </Paper>
+        <BottomBarHighlight testId={`${testId}-highlight`} index={open} count={tabs.length} />
+        <BottomNavigation
+          showLabels
+          value={value}
+          onChange={(_e, next) => onChange(next)}
+          sx={{
+            position: 'relative',
+            height: dock.height - 2,
+            px: `${dock.padding}px`,
+            bgcolor: 'transparent',
+            '& .MuiBottomNavigationAction-root': {
+              minWidth: 0,
+              maxWidth: 'none',
+              mx: 0,
+              px: 0.25,
+              py: 0.5,
+              borderRadius: `${dock.pillRadius}px`,
+              color: 'text.secondary',
+              transition: `color ${motion.fast}ms ${EASE_STANDARD}`,
+            },
+            '& .MuiBottomNavigationAction-root.Mui-selected': {
+              color: 'text.primary',
+            },
+            '& .nav-icon-wrap': {
+              width: 44,
+              height: dock.iconBox,
+              display: 'grid',
+              placeItems: 'center',
+            },
+            '& .nav-icon-wrap .MuiSvgIcon-root': {
+              fontSize: dock.icon,
+            },
+            '& .MuiBottomNavigationAction-label': {
+              fontSize: dock.labelSize,
+              lineHeight: `${dock.labelLine}px`,
+              fontWeight: 600,
+              mt: 0,
+            },
+            '& .MuiBottomNavigationAction-label.Mui-selected': {
+              fontSize: dock.labelSize,
+              color: 'text.primary',
+            },
+          }}
+        >
+          {children}
+        </BottomNavigation>
+      </Paper>
+    </Box>
   );
 }

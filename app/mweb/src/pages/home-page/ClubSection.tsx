@@ -34,6 +34,8 @@ export default function ClubSection({ club, clubPods, categoryLabelOf, categoryI
   const [firstPod] = clubPods;
   const category = firstPod ? categoryLabelOf?.(firstPod) : null;
   const open = () => navigate(clubUrl(club.club_id));
+  const hidden = clubPods.length - PODS_SHOWN;
+  const more = hidden === 1 ? t('mweb.home.clubMorePodsOne') : t('mweb.home.clubMorePodsMany', { count: hidden });
 
   return (
     <Card
@@ -88,17 +90,19 @@ export default function ClubSection({ club, clubPods, categoryLabelOf, categoryI
         {clubPods.slice(0, PODS_SHOWN).map((pod) => (
           <ClubPodRow key={pod.id} pod={pod} onOpen={() => openPod(navigate, pod)} />
         ))}
-        <DuncitButton
-          data-testid={`${testId}-more`}
-          fullWidth
-          variant="text"
-          aria-label={`${club.club_name}, ${t('mweb.home.clubMorePods')}`}
-          endIcon={<ChevronRightRoundedIcon />}
-          onClick={open}
-          sx={{ height: 48, px: 2, justifyContent: 'flex-start', color: 'accent.main', '& .MuiButton-endIcon': { ml: 0 } }}
-        >
-          {t('mweb.home.clubMorePods')}
-        </DuncitButton>
+        {hidden > 0 && (
+          <DuncitButton
+            data-testid={`${testId}-more`}
+            fullWidth
+            variant="text"
+            aria-label={`${club.club_name}, ${more}`}
+            endIcon={<ChevronRightRoundedIcon />}
+            onClick={open}
+            sx={{ height: 48, px: 2, justifyContent: 'flex-start', color: 'accent.main', '& .MuiButton-endIcon': { ml: 0 } }}
+          >
+            {more}
+          </DuncitButton>
+        )}
       </Box>
     </Card>
   );

@@ -1056,8 +1056,10 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       liveNow: 'Live now',
       endsAt: 'Ends {time}',
       clubsNearYou: 'Clubs near you',
-      // Under a club card's two pods: opens the club, which has the rest.
-      clubMorePods: 'Open club for more pods',
+      // Under a club card's two pods, only when the club has more: says how many
+      // and opens the club, which has them.
+      clubMorePodsOne: '1 more pod',
+      clubMorePodsMany: '{count} more pods',
       clubYouMayLike: 'A club you may like',
       doMore: 'Do more on Duncit',
       previousPodsTitle: 'Previous Pods',

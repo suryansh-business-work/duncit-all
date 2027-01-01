@@ -49,6 +49,11 @@ export function ClubSection({
   const category = firstPod ? categoryLabelOf?.(firstPod) : null;
   const categoryIcon = firstPod ? categoryIconOf?.(firstPod) : null;
   const open = () => onOpenClub(club);
+  const hidden = pods.length - PODS_SHOWN;
+  const more =
+    hidden === 1
+      ? t('mweb.home.clubMorePodsOne')
+      : t('mweb.home.clubMorePodsMany', { count: hidden });
 
   return (
     <SurfaceCard
@@ -102,22 +107,24 @@ export function ClubSection({
             <ClubPodRow pod={pod} onPress={() => onOpenPod(pod)} />
           </TrackedView>
         ))}
-        <XStack
-          testID={`${sectionTestID}-more`}
-          role="button"
-          aria-label={`${club.club_name}, ${t('mweb.home.clubMorePods')}`}
-          tabIndex={0}
-          onPress={open}
-          height={48}
-          alignItems="center"
-          paddingHorizontal={16}
-          pressStyle={PRESS_STYLE.row}
-        >
-          <Text fontSize={14} fontWeight="600" color="$accent">
-            {t('mweb.home.clubMorePods')}
-          </Text>
-          <MaterialIcons name="chevron-right" size={18} color={accent} />
-        </XStack>
+        {hidden > 0 ? (
+          <XStack
+            testID={`${sectionTestID}-more`}
+            role="button"
+            aria-label={`${club.club_name}, ${more}`}
+            tabIndex={0}
+            onPress={open}
+            height={48}
+            alignItems="center"
+            paddingHorizontal={16}
+            pressStyle={PRESS_STYLE.row}
+          >
+            <Text fontSize={14} fontWeight="600" color="$accent">
+              {more}
+            </Text>
+            <MaterialIcons name="chevron-right" size={18} color={accent} />
+          </XStack>
+        ) : null}
       </YStack>
     </SurfaceCard>
   );

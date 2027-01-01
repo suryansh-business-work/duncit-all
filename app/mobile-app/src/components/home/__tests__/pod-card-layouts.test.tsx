@@ -132,14 +132,23 @@ describe('ClubSection', () => {
     expect(screen.queryByTestId('pod-card-p3')).toBeNull();
     fireEvent.press(screen.getByTestId('pod-card-p2'));
     expect(onOpenPod).toHaveBeenCalledWith(pods[1]);
-    fireEvent.press(
-      screen.getByRole('button', { name: 'Aesthetic Club, Open club for more pods' }),
-    );
+    fireEvent.press(screen.getByRole('button', { name: 'Aesthetic Club, 1 more pod' }));
     fireEvent.press(
       screen.getByRole('button', { name: 'Aesthetic Club, Gomti Nagar · 86 Members' }),
     );
     expect(onOpenClub).toHaveBeenCalledTimes(2);
     expect(onOpenClub).toHaveBeenCalledWith(club);
+  });
+
+  it('counts the pods it leaves out, and offers no link when it names them all', () => {
+    const card = (list: typeof pods) => (
+      <ClubSection club={club} pods={list} onOpenPod={jest.fn()} onOpenClub={jest.fn()} />
+    );
+    const view = renderWithProviders(card([...pods, podWith({ id: 'i4', pod_id: 'p4' })]));
+    expect(screen.getByText('2 more pods')).toBeOnTheScreen();
+    view.unmount();
+    renderWithProviders(card(pods.slice(0, 2)));
+    expect(screen.queryByTestId(`club-section-${club.club_id}-more`)).toBeNull();
   });
 
   it('is just the name on the accent for a club with no photo, area, members or category', () => {

@@ -1,24 +1,37 @@
-import { Box, Stack, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
-import IconDisc from './IconDisc';
+import VerifiedIcon from '@mui/icons-material/VerifiedRounded';
+import { useTranslation } from '../../i18n/useTranslation';
+import SettingsRow from './SettingsRow';
 
 export interface AccountInfoRowProps {
   icon: ReactNode;
   label: string;
   value: string;
+  verified?: boolean;
+  onClick?: () => void;
 }
 
-export default function AccountInfoRow({ icon, label, value }: Readonly<AccountInfoRowProps>) {
-  const testId = `account-info-row-${label}`;
+/** One of your details, opening the editor. Native twin. */
+export default function AccountInfoRow({
+  icon,
+  label,
+  value,
+  verified = false,
+  onClick,
+}: Readonly<AccountInfoRowProps>) {
+  const { t } = useTranslation();
   return (
-    <Stack data-testid={testId} direction="row" spacing={2} sx={{ alignItems: 'center', px: 2, py: 1.5 }}>
-      <IconDisc>{icon}</IconDisc>
-      <Box sx={{ minWidth: 0 }}>
-        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
-          {label}
-        </Typography>
-        <Typography sx={{ fontSize: 15, overflowWrap: 'anywhere' }}>{value}</Typography>
-      </Box>
-    </Stack>
+    <SettingsRow
+      testId={`account-info-row-${label}`}
+      icon={icon}
+      title={label}
+      subtitle={value}
+      onClick={onClick}
+      right={
+        verified ? (
+          <VerifiedIcon fontSize="small" color="success" titleAccess={t('mweb.account.verified')} />
+        ) : null
+      }
+    />
   );
 }

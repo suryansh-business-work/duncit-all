@@ -1,0 +1,24 @@
+import type { ReactNode } from 'react';
+import { Card, Stack, Typography } from '@mui/material';
+
+interface Props {
+  title?: string;
+  children: ReactNode;
+  testId?: string;
+}
+
+/** A titled card of settings rows. Native twin: components/account/SettingsGroup. */
+export default function SettingsGroup({ title, children, testId }: Readonly<Props>) {
+  return (
+    <Stack spacing={1}>
+      {title ? (
+        <Typography component="h2" sx={{ fontSize: 13, fontWeight: 700, color: 'text.secondary', px: 2 }}>
+          {title}
+        </Typography>
+      ) : null}
+      <Card data-testid={testId} sx={{ py: 0.5 }}>
+        {children}
+      </Card>
+    </Stack>
+  );
+}

@@ -13,7 +13,7 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 /** Mirrors LANGUAGE_PREFERENCE_FLAG in @duncit/app-settings, which native cannot import. */
-const LANGUAGE_PREFERENCE_FLAG = 'language_preference';
+export const LANGUAGE_PREFERENCE_FLAG = 'language_preference';
 
 /**
  * Language preference. Switching re-renders the app immediately and persists to

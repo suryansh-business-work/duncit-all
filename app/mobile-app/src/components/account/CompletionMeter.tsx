@@ -1,33 +1,53 @@
 import { Text, XStack, YStack } from 'tamagui';
+import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { profileCompletion, type ProfileForCompletion } from '@/utils/profile-completion';
 
 export interface CompletionMeterProps {
   profile: ProfileForCompletion;
+  /** Opens the editor; offered while something is still missing. */
+  onFinish?: () => void;
 }
 
-/** Small read-only "profile completion" meter shown on the Account screen.
- * Computes the percentage via the shared pure helper (RN twin of mWeb's
- * CompletionMeter). No backend write. */
-export function CompletionMeter({ profile }: Readonly<CompletionMeterProps>) {
+/** How complete the profile is, with the way to finish it. Computes the
+ * percentage via the shared pure helper (RN twin of mWeb's CompletionMeter). */
+export function CompletionMeter({ profile, onFinish }: Readonly<CompletionMeterProps>) {
   const { t } = useTranslation();
   const percent = profileCompletion(profile);
 
   return (
-    <YStack testID="profile-completion" gap={8}>
-      <XStack alignItems="center" justifyContent="space-between">
-        <Text fontSize={14} fontWeight="600" color="$color">
-          Profile completion
+    <YStack
+      testID="profile-completion"
+      gap={12}
+      padding={16}
+      borderRadius={20}
+      backgroundColor="$surface"
+    >
+      <XStack alignItems="center" justifyContent="space-between" gap={12}>
+        <Text testID="profile-completion-value" fontSize={14} fontWeight="700" color="$color">
+          {t('mweb.account.profileComplete', { vars: { percent } })}
         </Text>
-        <Text fontSize={14} fontWeight="500" color="$muted" testID="profile-completion-value">
-          {percent}% complete
-        </Text>
+        {percent < 100 && onFinish ? (
+          <Text
+            testID="profile-completion-finish"
+            role="button"
+            tabIndex={0}
+            hitSlop={12}
+            onPress={onFinish}
+            pressStyle={PRESS_STYLE.control}
+            fontSize={13}
+            fontWeight="700"
+            color="$accent"
+          >
+            {t('mweb.account.finishProfile')}
+          </Text>
+        ) : null}
       </XStack>
       <YStack
         height={6}
         borderRadius={999}
-        backgroundColor="$primarySoft"
+        backgroundColor="$soft"
         role="progressbar"
         aria-label={t('mweb.account.profileCompletion')}
         aria-valuemin={0}

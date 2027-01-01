@@ -331,31 +331,28 @@ describe('EditAccountDialog', () => {
 describe('AccountProfileHeader', () => {
   const me = (over: object = {}) => ({ user_id: 'u1', username: 'asha', full_name: 'Asha Rao', first_name: 'Asha', last_name: 'Rao', bio: 'Runner', profile_photo: 'https://img/a.jpg', roles: ['USER', 'HOST'], ...over });
   const header = (m: object) => {
-    const handlers = { onEdit: vi.fn(), onLogout: vi.fn(), onChanged: vi.fn() };
+    const handlers = { onEdit: vi.fn(), onChanged: vi.fn() };
     render(<AccountProfileHeader me={m} {...handlers} />);
     return handlers;
   };
 
-  it('shows the name, bio and role chips, and routes edit, share, logout and photo changes', () => {
+  it('shows the name and handle, and routes edit, share and photo changes', () => {
     const handlers = header(me());
     expect(screen.getByRole('heading', { name: 'Asha Rao' })).toBeInTheDocument();
-    expect(screen.getByText('Runner')).toBeInTheDocument();
-    expect(screen.getByText('Role USER')).toBeInTheDocument();
+    expect(screen.getByText('@asha')).toBeInTheDocument();
     fireEvent.click(screen.getByTestId('account-edit'));
     fireEvent.click(screen.getByTestId('account-share'));
-    fireEvent.click(screen.getByTestId('account-logout'));
     fireEvent.click(screen.getByTestId('avatar'));
     expect(handlers.onEdit).toHaveBeenCalledTimes(1);
     expect(h.share).toHaveBeenCalledWith('u1', 'Asha Rao', 'asha');
-    expect(handlers.onLogout).toHaveBeenCalledTimes(1);
     expect(handlers.onChanged).toHaveBeenCalledTimes(1);
   });
 
-  it('builds the name from first and last when there is no full name, and omits a missing bio and roles', () => {
-    header(me({ full_name: '', bio: '', roles: undefined }));
+  it('builds the name from first and last when there is no full name, with no handle line', () => {
+    header(me({ full_name: '', username: '' }));
     expect(screen.getByRole('heading', { name: 'Asha Rao' })).toBeInTheDocument();
     expect(screen.getByTestId('avatar')).toHaveAttribute('data-name', 'Asha Rao');
-    expect(screen.queryByText('Runner')).not.toBeInTheDocument();
+    expect(screen.queryByText(/^@/)).not.toBeInTheDocument();
   });
 
   it('copes with a missing first or last name when there is no full name', () => {

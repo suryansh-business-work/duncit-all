@@ -1,4 +1,5 @@
-import { Box, LinearProgress, Stack, Typography } from '@mui/material';
+import { Card, LinearProgress, Stack, Typography } from '@mui/material';
+import { DuncitButton } from '@duncit/buttons';
 import {
   profileCompletion,
   type ProfileForCompletion,
@@ -7,41 +8,43 @@ import { useTranslation } from '../../i18n/useTranslation';
 
 export interface CompletionMeterProps {
   profile: ProfileForCompletion;
+  /** Opens the editor; offered while something is still missing. */
+  onFinish?: () => void;
 }
 
 /**
- * Small read-only "profile completion" meter shown on the Account page. Computes
- * the percentage from the loaded profile via the shared pure helper (RN twin in
+ * How complete the profile is, with the way to finish it. Computes the
+ * percentage from the loaded profile via the shared pure helper (RN twin in
  * the mobile CompletionMeter). No backend write.
  */
-export default function CompletionMeter({ profile }: Readonly<CompletionMeterProps>) {
+export default function CompletionMeter({ profile, onFinish }: Readonly<CompletionMeterProps>) {
   const { t } = useTranslation();
   const percent = profileCompletion(profile);
 
   return (
-    <Box data-testid="profile-completion">
-      <Stack
-        direction="row"
-        sx={{
-          justifyContent: "space-between",
-          alignItems: "baseline",
-          mb: 1
-        }}>
-        <Typography variant="body2" sx={{ fontWeight: 600 }}>
-          Profile completion
+    <Card data-testid="profile-completion" sx={{ p: 2 }}>
+      <Stack direction="row" spacing={1.5} sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
+        <Typography variant="body2" data-testid="profile-completion-value" sx={{ fontWeight: 700 }}>
+          {t('mweb.account.profileComplete', { vars: { percent } })}
         </Typography>
-        <Typography variant="body2" data-testid="profile-completion-value" sx={{
-          color: "text.secondary",
-          fontWeight: 500
-        }}>
-          {percent}% complete
-        </Typography>
+        {percent < 100 && onFinish ? (
+          <DuncitButton
+            data-testid="profile-completion-finish"
+            variant="text"
+            size="small"
+            onClick={onFinish}
+            sx={{ minWidth: 0, fontWeight: 700 }}
+          >
+            {t('mweb.account.finishProfile')}
+          </DuncitButton>
+        ) : null}
       </Stack>
       <LinearProgress
         variant="determinate"
         value={percent}
         aria-label={t('mweb.account.profileCompletion')}
+        sx={{ height: 6, borderRadius: 999 }}
       />
-    </Box>
+    </Card>
   );
 }

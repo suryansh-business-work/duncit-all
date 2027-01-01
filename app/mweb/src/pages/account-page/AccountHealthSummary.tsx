@@ -1,14 +1,14 @@
-import { Box, Card, CardActionArea, Stack, Typography } from '@mui/material';
-import ChevronRightIcon from '@mui/icons-material/ChevronRightRounded';
-import HealthMeter from '../../components/health/HealthMeter';
+import { Box, Typography } from '@mui/material';
+import HealthAndSafetyIcon from '@mui/icons-material/HealthAndSafetyOutlined';
 import type { HealthScore } from '../../components/health/queries';
 import { useTranslation } from '../../i18n/useTranslation';
+import SettingsRow from './SettingsRow';
 
-function bandHeadline(band: HealthScore['band']): string {
-  if (band === 'GREEN') return 'You’re in great shape.';
-  if (band === 'YELLOW') return 'A few things to tighten up.';
-  return 'Needs attention.';
-}
+const BANDS = {
+  GREEN: { key: 'mweb.account.healthGood', color: 'success.main' },
+  YELLOW: { key: 'mweb.account.healthFair', color: 'warning.main' },
+  RED: { key: 'mweb.account.healthAttention', color: 'error.main' },
+} as const;
 
 interface Props {
   health: HealthScore;
@@ -16,43 +16,28 @@ interface Props {
 }
 
 /**
- * The account-health card on Profile Settings — the gauge, one line on what
- * the band means, and the score it is made of. The whole card opens the full
- * breakdown, so it carries a chevron rather than a "tap for details" caption.
- * Native twin: components/account/AccountHealthCard.
+ * Account health as one row with its band; the score and its make-up are on the
+ * screen it opens. Native twin: components/account/AccountHealthCard.
  */
 export default function AccountHealthSummary({ health, onOpen }: Readonly<Props>) {
   const { t } = useTranslation();
-  const remarks = health.adjustments.length;
-  const delta = health.delta_sum > 0 ? `+${health.delta_sum}` : `${health.delta_sum}`;
-  const adjustment = health.delta_sum === 0 ? '' : ` · Admin adjustment: ${delta}`;
+  const band = BANDS[health.band as keyof typeof BANDS];
 
   return (
-    <Card data-testid="account-health">
-      <CardActionArea onClick={onOpen} sx={{ p: 2 }}>
-        <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-          <HealthMeter
-            score={health.total_score}
-            band={health.band}
-            size={112}
-            thickness={10}
-            label={t('mweb.common.accountHealth')}
-          />
-          <Box sx={{ flex: 1, minWidth: 0 }}>
-            <Typography sx={{ fontSize: 16, fontWeight: 600 }}>{bandHeadline(health.band)}</Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.25 }}>
-              Base score: {health.base_score}
-              {adjustment}
+    <SettingsRow
+      testId="account-health"
+      icon={<HealthAndSafetyIcon />}
+      title={t('mweb.common.accountHealth')}
+      onClick={onOpen}
+      right={
+        band ? (
+          <Box sx={{ px: 1.5, py: 0.5, borderRadius: 999, bgcolor: 'action.hover' }}>
+            <Typography data-testid="account-health-band" sx={{ fontSize: 12, fontWeight: 700, color: band.color }}>
+              {t(band.key)}
             </Typography>
-            {remarks > 0 && (
-              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                {remarks} admin remark{remarks === 1 ? '' : 's'}.
-              </Typography>
-            )}
           </Box>
-          <ChevronRightIcon sx={{ color: 'text.secondary' }} />
-        </Stack>
-      </CardActionArea>
-    </Card>
+        ) : null
+      }
+    />
   );
 }

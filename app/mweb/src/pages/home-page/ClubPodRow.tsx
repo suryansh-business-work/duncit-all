@@ -6,7 +6,16 @@ import type { CardPod } from '../../utils/cardTypes';
 
 /** One pod inside a club's card: the date block, the title over the time and
  * price, and its photo. Native twin: ClubPodRow. */
-export default function ClubPodRow({ pod, onOpen }: Readonly<{ pod: CardPod; onOpen: () => void }>) {
+export default function ClubPodRow({
+  pod,
+  onOpen,
+  hideThumb = false,
+}: Readonly<{
+  pod: CardPod;
+  onOpen: () => void;
+  /** The Clubs list's card already shows a photo, so its row leaves it out. */
+  hideThumb?: boolean;
+}>) {
   const text = usePodCardText(pod);
   return (
     <ButtonBase
@@ -24,7 +33,7 @@ export default function ClubPodRow({ pod, onOpen }: Readonly<{ pod: CardPod; onO
           {[text.timeText, text.priceText].filter(Boolean).join(' · ')}
         </Typography>
       </Box>
-      <PodThumb pod={pod} width={72} radius={8} />
+      {!hideThumb && <PodThumb pod={pod} width={72} radius={8} />}
     </ButtonBase>
   );
 }

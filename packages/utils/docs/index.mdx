@@ -4431,6 +4431,26 @@ list that was already searched and sorted stays that way. A city with no clubs g
 and a club whose `location_id` is not among the locations is left out of the city cards. The
 no-area group (`locality: ''`) always comes last — each app labels it "Other areas".
 
+## What a Clubs list card says
+
+`pod-phase.ts` also turns the tab's one pod feed into each card's facts, so mWeb and the
+native app name the same next pod. `clubCardFacts(pods, categories)` returns the pod count per
+club, each club's soonest pod that has not ended (`nextPodByClub`), and the categories by id.
+
+```ts
+const pods = [
+  { id: 'p1', club_id: 'c1', pod_date_time: '2027-03-05T12:00:00Z' },
+  { id: 'p2', club_id: 'c1', pod_date_time: '2027-03-02T12:00:00Z' },
+  { id: 'p3', club_id: 'c1', pod_date_time: '2026-01-01T12:00:00Z', pod_end_date_time: '2026-01-01T14:00:00Z' },
+];
+const now = Date.parse('2027-03-01T00:00:00Z');
+
+nextPodByClub(pods, now).get('c1')?.id; // 'p2'
+clubCardFacts(pods, [], now).podCounts.get('c1'); // 3
+```
+
+An undated pod counts as upcoming but ranks after every dated one.
+
 ## Categories grouped by super category
 
 `category-grouping.ts` decides how Search's landing grid groups the interests: one section per

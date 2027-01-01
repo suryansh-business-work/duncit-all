@@ -10,9 +10,11 @@ import ClubsGroupedBody from './clubs-page/ClubsGroupedBody';
 import { useNearClubIds } from './clubs-page/useNearClubIds';
 import { useOpenCityParam } from './clubs-page/useOpenCityParam';
 import ClubCategoryChips from './clubs-page/ClubCategoryChips';
-import { scopeCategoryButtons, useSearchCategories } from './search-page/useSearchDiscovery';
+import { scopeCategoryButtons, useSearchCategories, type SearchCategory } from './search-page/useSearchDiscovery';
 import { OPEN_LOCATION_PICKER_EVENT } from '../components/app-header/queries';
 import { useTranslation } from '../i18n/useTranslation';
+import { openPod } from '../lib/open-pod';
+import { clubCardFacts } from '@duncit/utils';
 
 export const ALL_CLUBS = gql`
   query AllClubs($locationId: ID, $locality: String) {
@@ -39,10 +41,30 @@ export const ALL_CLUBS = gql`
         url
         type
       }
+      followers_count
+      is_verified
     }
     pods(filter: { is_active: true }) {
       id
+      pod_id
       club_id
+      club_slug
+      pod_title
+      pod_date_time
+      pod_end_date_time
+      pod_type
+      pod_amount
+      mandatory_charges_total
+      no_of_spots
+      pod_attendees
+      seats_taken
+      attendance {
+        attended_seats
+      }
+      pod_images_and_videos {
+        url
+        type
+      }
     }
   }
 `;
@@ -89,13 +111,8 @@ export default function ClubsPage({
   useEffect(() => {
     setCategoryId('');
   }, [superCategorySlug]);
-  const podCounts = useMemo(() => {
-    const m = new Map<string, number>();
-    (data?.pods ?? []).forEach((p: any) =>
-      m.set(p.club_id, (m.get(p.club_id) ?? 0) + 1),
-    );
-    return m;
-  }, [data]);
+  // What each club's card names: its live pods, the next one and its category.
+  const facts = useMemo(() => clubCardFacts<any, SearchCategory>(data?.pods ?? [], all), [data, all]);
 
   const clubs = useMemo(() => {
     const list = (data?.clubs ?? []).slice();
@@ -133,11 +150,12 @@ export default function ClubsPage({
     <ClubsGroupedBody
       clubs={clubs}
       locations={data?.locations ?? []}
-      podCounts={podCounts}
+      facts={facts}
       activeCityId={locationId || openCityId}
       onBack={!locationId && openCityId ? () => setOpenCityId('') : undefined}
       onOpenCity={setOpenCityId}
       onOpenClub={(club) => club.club_id && navigate(`/club/${club.club_id}`)}
+      onOpenPod={(pod) => openPod(navigate, pod)}
     />
   );
 

@@ -118,6 +118,32 @@ const inCity = (id: string, locationId = 'loc1', extra: Record<string, unknown> 
   ({ ...(club(id) as Record<string, unknown>), location_id: locationId, ...extra }) as never;
 
 describe('ClubsScreen', () => {
+  it("opens a club's next pod from its card", () => {
+    const pod = {
+      id: 'p1',
+      pod_id: 'pod-1',
+      club_id: '1',
+      club_slug: 'cl-1',
+      pod_title: 'Open Jam',
+      pod_date_time: '2099-01-02T10:00:00.000Z',
+      pod_images_and_videos: [],
+    };
+    mockedHomeData.mockReturnValue({
+      pods: [pod],
+      clubs: [inCity('1')],
+      categories: [],
+      isLoading: false,
+      refetch: jest.fn(),
+    });
+    renderWithProviders(<ClubsScreen />);
+    fireEvent.press(screen.getByTestId('club-city-card-loc1'));
+    fireEvent.press(screen.getByTestId('pod-card-pod-1'));
+    expect(mockNavigate).toHaveBeenCalledWith('PodDetails', {
+      clubSlug: 'cl-1',
+      podSlug: 'pod-1',
+    });
+  });
+
   it('lists city cards first, opens a city, then opens club details', () => {
     mockedHomeData.mockReturnValue({
       pods: [],

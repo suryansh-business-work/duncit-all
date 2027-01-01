@@ -145,7 +145,7 @@ describe('ClubsPage', () => {
     );
     expect(await screen.findByText('Club 1')).toBeInTheDocument();
     // Badminton chip appears (category-level)
-    fireEvent.click(screen.getByText('Badminton'));
+    fireEvent.click(screen.getByRole('button', { name: 'Badminton' }));
     await waitFor(() => expect(screen.queryByText('Club 2')).not.toBeInTheDocument());
     expect(screen.getByText('Club 1')).toBeInTheDocument();
   });
@@ -182,8 +182,20 @@ describe('ClubsPage', () => {
 
   it('navigates to the club detail on open', async () => {
     setup([allClubsMock(noVars, [club('9')]), catMock, adMock()], <ClubsPage />);
-    fireEvent.click(await screen.findByText('Open Club'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Club 9, Kothrud' }));
     expect(navigate).toHaveBeenCalledWith('/club/pub-9');
+  });
+
+  it('files a club with no locality under Other areas', async () => {
+    setup([allClubsMock(noVars, [club('3', { locality: '' })]), catMock, adMock()], <ClubsPage />);
+    expect(await screen.findByTestId('clubs-locality-heading-title')).toHaveTextContent('Other areas');
+  });
+
+  it("opens the club's next pod from its card", async () => {
+    const pod = { id: 'p1', pod_id: 'pod-1', club_id: '9', club_slug: 'pub-9', pod_title: 'Open Court' };
+    setup([allClubsMock(noVars, [club('9')], [pod]), catMock, adMock()], <ClubsPage />);
+    fireEvent.click(await screen.findByTestId('pod-card-pod-1'));
+    expect(navigate).toHaveBeenCalledWith('/club/pub-9/pod/pod-1');
   });
 
   it('shows the error alert when the query fails', async () => {
@@ -221,7 +233,7 @@ describe('ClubsPage', () => {
     );
     // super slug 'sports' -> s1; both cat-a/cat-b are under s1
     expect(await screen.findByText('Club 1')).toBeInTheDocument();
-    expect(screen.getByText('Badminton')).toBeInTheDocument();
-    expect(screen.getByText('Tennis')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Badminton' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tennis' })).toBeInTheDocument();
   });
 });

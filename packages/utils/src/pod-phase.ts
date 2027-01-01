@@ -86,6 +86,49 @@ export function nothingUpcoming(pods: readonly PodPhaseFields[], now: number = D
   return pods.every((pod) => podPhase(pod.pod_date_time, pod.pod_end_date_time, now) === 'PREVIOUS');
 }
 
+/** What a club's list card needs beyond the club itself, looked up by id. */
+export interface ClubCardFacts<P, C> {
+  /** The club's live pods, by club id. */
+  podCounts: ReadonlyMap<string, number>;
+  nextPods: ReadonlyMap<string, P>;
+  categories: ReadonlyMap<string, C>;
+}
+
+/** Those facts from one feed of pods and categories. mWeb + native Clubs list. */
+export function clubCardFacts<P extends PodPhaseFields & { club_id?: string | null }, C extends { id: string }>(
+  pods: readonly P[],
+  categories: readonly C[],
+  now: number = Date.now(),
+): ClubCardFacts<P, C> {
+  const podCounts = new Map<string, number>();
+  for (const pod of pods) {
+    if (pod.club_id) podCounts.set(pod.club_id, (podCounts.get(pod.club_id) ?? 0) + 1);
+  }
+  return {
+    podCounts,
+    nextPods: nextPodByClub(pods, now),
+    categories: new Map(categories.map((category) => [category.id, category])),
+  };
+}
+
+/**
+ * The pod each club's list card names: its soonest one that has not ended.
+ * An undated pod counts as upcoming but never jumps ahead of a dated one.
+ */
+export function nextPodByClub<T extends PodPhaseFields & { club_id?: string | null }>(
+  pods: readonly T[],
+  now: number = Date.now(),
+): Map<string, T> {
+  const startOf = (pod: T) => new Date(pod.pod_date_time ?? '').getTime() || Number.POSITIVE_INFINITY;
+  const next = new Map<string, T>();
+  for (const pod of pods) {
+    if (!pod.club_id || podPhase(pod.pod_date_time, pod.pod_end_date_time, now) === 'PREVIOUS') continue;
+    const held = next.get(pod.club_id);
+    if (!held || startOf(pod) < startOf(held)) next.set(pod.club_id, pod);
+  }
+  return next;
+}
+
 /**
  * How many minutes before a pod's end its host may complete it.
  *

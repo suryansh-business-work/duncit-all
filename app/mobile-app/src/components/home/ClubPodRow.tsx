@@ -13,13 +13,31 @@ import { WholePicture } from '@/components/WholePicture';
 const THUMB_WIDTH = 240;
 const THUMB_BOX_WIDTH = 72;
 
+interface Props {
+  pod: HomePod;
+  onPress: () => void;
+  /** The Clubs tab's card already shows a photo, so its row leaves it out. */
+  hideThumb?: boolean;
+}
+
 /** One pod inside a club's card: the date block, the title over the time and
  * price, and its photo. mWeb twin: home-page/ClubPodRow. */
-export function ClubPodRow({ pod, onPress }: Readonly<{ pod: HomePod; onPress: () => void }>) {
+export function ClubPodRow({ pod, onPress, hideThumb = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const text = podCardText(pod, t);
   const stored = podImageUrl(pod);
   const image = stored && !isVideoUrl(stored) ? imageSourceUrl(stored, THUMB_WIDTH) : null;
+  const thumb =
+    image && !hideThumb ? (
+      <YStack
+        width={THUMB_BOX_WIDTH}
+        height={podCoverHeight(THUMB_BOX_WIDTH)}
+        borderRadius={8}
+        overflow="hidden"
+      >
+        <WholePicture uri={image} />
+      </YStack>
+    ) : null;
   return (
     <XStack
       testID={`pod-card-${pod.pod_id}`}
@@ -42,16 +60,7 @@ export function ClubPodRow({ pod, onPress }: Readonly<{ pod: HomePod; onPress: (
           {[text.timeText, text.priceText].filter(Boolean).join(' · ')}
         </Text>
       </YStack>
-      {image ? (
-        <YStack
-          width={THUMB_BOX_WIDTH}
-          height={podCoverHeight(THUMB_BOX_WIDTH)}
-          borderRadius={8}
-          overflow="hidden"
-        >
-          <WholePicture uri={image} />
-        </YStack>
-      ) : null}
+      {thumb}
     </XStack>
   );
 }

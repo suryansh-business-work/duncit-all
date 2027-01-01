@@ -3,6 +3,7 @@ import { Box, Stack } from '@mui/material';
 import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
 import {
   clubCityName,
+  type ClubCardFacts,
   groupClubsByCity,
   groupClubsByLocality,
   type ClubCityLocation,
@@ -12,18 +13,20 @@ import SectionHeader from '../../components/SectionHeader';
 import ClubCityCard from './ClubCityCard';
 import ClubsGrid, { CLUBS_GRID_SX } from './ClubsGrid';
 import { useTranslation } from '../../i18n/useTranslation';
+import type { CardPod } from '../../utils/cardTypes';
 
 interface Props {
   /** Already searched, filtered and sorted. */
   clubs: any[];
   locations: readonly ClubCityLocation[];
-  podCounts: Map<string, number>;
+  facts: ClubCardFacts<CardPod, { id: string; name: string; icon?: string | null }>;
   /** '' lists the city cards; a Location id lists that city's clubs by locality. */
   activeCityId: string;
   /** Present when the city was opened from the city cards — shows the way back. */
   onBack?: () => void;
   onOpenCity: (locationId: string) => void;
   onOpenClub: (club: any) => void;
+  onOpenPod: (pod: CardPod) => void;
 }
 
 /** The Clubs list grouped by place: city cards first, then — inside a city —
@@ -31,11 +34,12 @@ interface Props {
 export default function ClubsGroupedBody({
   clubs,
   locations,
-  podCounts,
+  facts,
   activeCityId,
   onBack,
   onOpenCity,
   onOpenClub,
+  onOpenPod,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const cities = useMemo(
@@ -75,7 +79,7 @@ export default function ClubsGroupedBody({
       {localities.map(({ locality, clubs: grouped }) => (
         <Stack key={locality || 'other-areas'} spacing={1.25}>
           <SectionHeader testId="clubs-locality-heading" title={locality || t('mweb.clubsPage.otherAreas')} />
-          <ClubsGrid clubs={grouped} podCounts={podCounts} onOpen={onOpenClub} />
+          <ClubsGrid clubs={grouped} facts={facts} onOpen={onOpenClub} onOpenPod={onOpenPod} />
         </Stack>
       ))}
     </Stack>

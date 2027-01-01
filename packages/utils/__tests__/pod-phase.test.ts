@@ -7,6 +7,8 @@ import {
   canAmendPod,
   canCompletePod,
   canScanPodTickets,
+  clubCardFacts,
+  nextPodByClub,
   nothingUpcoming,
   podPhase,
   podScanWindow,
@@ -281,5 +283,54 @@ describe('nothingUpcoming', () => {
     const future = new Date(Date.now() + HOUR).toISOString();
     expect(nothingUpcoming([{ pod_date_time: past, pod_end_date_time: past }])).toBe(true);
     expect(nothingUpcoming([{ pod_date_time: future }])).toBe(false);
+  });
+});
+
+describe('nextPodByClub', () => {
+  const pod = (club_id: string | null, offsetMs: number | null) => ({
+    club_id,
+    pod_date_time: offsetMs === null ? null : at(offsetMs),
+  });
+
+  it("keeps each club's soonest pod that has not ended", () => {
+    const later = pod('a', 48 * HOUR);
+    const sooner = pod('a', 24 * HOUR);
+    const over = pod('a', -48 * HOUR);
+    const running = pod('b', -HOUR);
+    const next = nextPodByClub([later, over, sooner, running], NOW);
+    expect(next.get('a')).toBe(sooner);
+    expect(next.get('b')).toBe(running);
+  });
+
+  it('puts an undated pod behind any dated one, and skips a pod with no club', () => {
+    const undated = pod('a', null);
+    const dated = pod('a', HOUR);
+    expect(nextPodByClub([undated, dated], NOW).get('a')).toBe(dated);
+    expect(nextPodByClub([dated, undated], NOW).get('a')).toBe(dated);
+    expect(nextPodByClub([undated], NOW).get('a')).toBe(undated);
+    expect(nextPodByClub([pod(null, HOUR)], NOW).size).toBe(0);
+  });
+
+  it('reads the clock itself when none is given', () => {
+    const coming = { club_id: 'a', pod_date_time: '2999-01-01T00:00:00.000Z' };
+    expect(nextPodByClub([coming]).get('a')).toBe(coming);
+  });
+});
+
+describe('clubCardFacts', () => {
+  it('counts live pods, names the next one and indexes the categories', () => {
+    const first = { club_id: 'a', pod_date_time: at(HOUR) };
+    const second = { club_id: 'a', pod_date_time: at(2 * HOUR) };
+    const orphan = { club_id: null, pod_date_time: at(HOUR) };
+    const category = { id: 'cat-1', name: 'Creative' };
+    const facts = clubCardFacts([second, first, orphan], [category], NOW);
+    expect([...facts.podCounts]).toEqual([['a', 2]]);
+    expect(facts.nextPods.get('a')).toBe(first);
+    expect(facts.categories.get('cat-1')).toBe(category);
+  });
+
+  it('is empty for an empty feed', () => {
+    const facts = clubCardFacts([], []);
+    expect(facts.podCounts.size + facts.nextPods.size + facts.categories.size).toBe(0);
   });
 });

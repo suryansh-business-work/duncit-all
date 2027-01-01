@@ -1,80 +1,118 @@
-import { Box, Card, CardMedia, Stack, Typography } from '@mui/material';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import { Box, Card, CardActionArea, CardMedia, Stack, Typography } from '@mui/material';
 import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
+import VerifiedIcon from '@mui/icons-material/Verified';
 import { DuncitButton } from '@duncit/buttons';
-import { isVideoMedia, videoSourceUrl } from '@duncit/utils';
-import LocalityChip from '../../components/LocalityChip';
+import { isVideoMedia, POD_COVER_RATIO, videoSourceUrl } from '@duncit/utils';
+import CategoryPill from '../../components/CategoryPill';
 import { useTranslation } from '../../i18n/useTranslation';
+import type { CardPod } from '../../utils/cardTypes';
+import { clubMetaText } from '../../utils/clubMeta';
+import ClubPodRow from '../home-page/ClubPodRow';
 
 interface ClubListCardProps {
   club: any;
+  /** The club's live pods. */
   podCount: number;
+  /** Its soonest pod still to come, named at the foot of the card. */
+  nextPod?: CardPod;
+  category?: { name: string; icon?: string | null };
   onOpen: () => void;
+  onOpenPod: (pod: CardPod) => void;
 }
 
-/** 18px media corners inside the card's own 24px ones. */
-const COVER_SX = { height: 154, borderRadius: '18px' } as const;
+const COVER_SX = { width: '100%', aspectRatio: String(POD_COVER_RATIO) } as const;
 
-/** A club on the Clubs list: the cover inside the card's padding, the name,
- * a muted pod count and a green Open pill. */
-export default function ClubListCard({ club, podCount, onOpen }: Readonly<ClubListCardProps>) {
+/** A club on the Clubs list: its cover edge to edge with the category on it,
+ * the name, where and how many, and its next pod. Native twin: home/ClubCard. */
+export default function ClubListCard({
+  club,
+  podCount,
+  nextPod,
+  category,
+  onOpen,
+  onOpenPod,
+}: Readonly<ClubListCardProps>) {
   const { t } = useTranslation();
   const cover = club.club_feature_images_and_videos?.[0];
   const coverIsVideo = isVideoMedia(cover);
   const coverMediaProps = coverIsVideo
     ? { autoPlay: true, muted: true, loop: true, playsInline: true }
-    : { alt: club.club_name };
+    : { alt: '' };
+  const meta = clubMetaText(club, t);
+  const count = t('mweb.clubsPage.podCount', { count: podCount });
+  const verified = club.is_verified ? t('mweb.explore.verifiedClub') : '';
 
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a pointer shortcut for the card's own Open button, which is the keyboard control; a role=button card would nest it
-    <Card data-testid={`club-card-${club.id}`} onClick={onOpen} sx={{ cursor: 'pointer', p: 1.5 }}>
-      {cover?.url ? (
-        <CardMedia
-          component={coverIsVideo ? 'video' : 'img'}
-          src={coverIsVideo ? videoSourceUrl(cover.url) : cover.url}
-          sx={{ ...COVER_SX, objectFit: 'cover' }}
-          {...coverMediaProps}
-        />
-      ) : (
-        <Box sx={{ ...COVER_SX, bgcolor: 'action.hover', color: 'secondary.main', display: 'grid', placeItems: 'center' }}>
-          <GroupsRoundedIcon sx={{ fontSize: 40 }} />
-        </Box>
-      )}
-      <Stack spacing={0.5} sx={{ pt: 1.5 }}>
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'baseline' }}>
-          <Typography sx={{ flex: 1, fontSize: '1rem', fontWeight: 600, lineHeight: 1.2 }} noWrap>
-            {club.club_name}
-          </Typography>
-          <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500, flex: '0 0 auto' }}>
-            {t('mweb.clubsPage.podCount', { count: podCount })}
-          </Typography>
-        </Stack>
-        <LocalityChip locality={club.locality} testId={`club-card-${club.id}-locality`} />
-        {club.club_description && (
-          <Typography
-            variant="body2"
-            sx={{
-              color: "text.secondary",
-              display: '-webkit-box',
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: 'vertical',
-              overflow: 'hidden',
-              minHeight: 40
-            }}>
-            {club.club_description}
-          </Typography>
-        )}
-      </Stack>
-      <DuncitButton
+    <Card data-testid={`club-card-${club.id}`} sx={{ p: 0, border: 0, overflow: 'hidden' }}>
+      <CardActionArea
         data-testid={`club-card-${club.id}-open`}
-        fullWidth
-        variant="contained"
-        endIcon={<ArrowForwardRoundedIcon />}
-        onClick={(event) => { event.stopPropagation(); onOpen(); }}
-        sx={{ mt: 1.5 }}
+        aria-label={[club.club_name, verified, meta].filter(Boolean).join(', ')}
+        onClick={onOpen}
       >
-        {t('mweb.clubsPage.openClub')}
-      </DuncitButton>
+        <Box sx={{ position: 'relative' }}>
+          {cover?.url ? (
+            <CardMedia
+              component={coverIsVideo ? 'video' : 'img'}
+              src={coverIsVideo ? videoSourceUrl(cover.url) : cover.url}
+              sx={{ ...COVER_SX, objectFit: 'cover' }}
+              {...coverMediaProps}
+            />
+          ) : (
+            <Box sx={{ ...COVER_SX, bgcolor: 'action.hover', color: 'secondary.main', display: 'grid', placeItems: 'center' }}>
+              <GroupsRoundedIcon sx={{ fontSize: 40 }} />
+            </Box>
+          )}
+          {category && <CategoryPill label={category.name} icon={category.icon} />}
+        </Box>
+        <Stack spacing={0.5} sx={{ p: 2 }}>
+          <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+            <Typography noWrap sx={{ fontSize: '1.125rem', fontWeight: 700, lineHeight: '26px' }}>
+              {club.club_name}
+            </Typography>
+            {club.is_verified && (
+              <VerifiedIcon titleAccess={verified} sx={{ fontSize: 16, color: 'accent.main', flex: '0 0 auto' }} />
+            )}
+          </Stack>
+          {meta && (
+            <Typography noWrap sx={{ fontSize: 13, color: 'text.secondary' }}>
+              {meta}
+            </Typography>
+          )}
+          {club.club_description && (
+            <Typography
+              variant="body2"
+              sx={{
+                color: 'text.secondary',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+              }}
+            >
+              {club.club_description}
+            </Typography>
+          )}
+          {!nextPod && (
+            <Typography sx={{ fontSize: 13, fontWeight: 600, color: 'accent.main' }}>{count}</Typography>
+          )}
+        </Stack>
+      </CardActionArea>
+      {nextPod && (
+        <Stack direction="row" sx={{ borderTop: 1, borderColor: 'divider', py: 0.5 }}>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
+            <ClubPodRow pod={nextPod} hideThumb onOpen={() => onOpenPod(nextPod)} />
+          </Box>
+          <DuncitButton
+            data-testid={`club-card-${club.id}-pods`}
+            variant="text"
+            aria-label={`${club.club_name}, ${count}`}
+            onClick={onOpen}
+            sx={{ px: 2, flex: '0 0 auto', color: 'accent.main', fontSize: 13 }}
+          >
+            {count}
+          </DuncitButton>
+        </Stack>
+      )}
     </Card>
   );
 }

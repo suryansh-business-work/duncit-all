@@ -1,6 +1,7 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useWindowDimensions } from 'react-native';
 import { YStack } from 'tamagui';
-import { podPhase } from '@duncit/utils';
+import { podPhase, podCoverHeight, POD_HERO_MAX_HEIGHT } from '@duncit/utils';
 
 import { Reveal } from '@/animations/Reveal';
 import { DetailHero, HeroButton } from '@/components/details/DetailHero';
@@ -25,9 +26,6 @@ import { PodChallengesSection } from '@/components/challenge/PodChallengesSectio
 import { PodDetailsFooter } from './PodDetailsFooter';
 import { PodShopSection } from './PodShopSection';
 import type { PodDetailActions } from './usePodDetailActions';
-
-/** The cover's height; mWeb's PodHero uses the same. */
-const HERO_HEIGHT = 344;
 
 type PodDetailsData = ReturnType<typeof usePodDetails>;
 
@@ -72,6 +70,7 @@ interface PodDetailsContentProps extends Pick<
 export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
   const { pod, navigation, actions, saved } = props;
   const { t } = useTranslation();
+  const { width } = useWindowDimensions();
   // Over, not merely started: an ongoing pod can still be booked, so it reads as a live one.
   const isExpired = podPhase(pod.pod_date_time, pod.pod_end_date_time) === 'PREVIOUS';
   const openProfile = (userId: string) => navigation.navigate('PublicProfile', { userId });
@@ -82,7 +81,8 @@ export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
     >
       <DetailHero
         controls="surface"
-        height={HERO_HEIGHT}
+        height={podCoverHeight(width, POD_HERO_MAX_HEIGHT)}
+        whole
         media={pod.pod_images_and_videos}
         onBack={props.goBack}
       >

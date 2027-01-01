@@ -4,14 +4,15 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { Box, useMediaQuery } from '@mui/material';
 import EventIcon from '@mui/icons-material/Event';
-import { isVideoMedia } from '@duncit/utils';
+import { isVideoMedia, POD_HERO_MAX_HEIGHT } from '@duncit/utils';
 import HeroOverlayActions from './HeroOverlayActions';
 import { NextArrow, PrevArrow, SlideCounter } from './HeroCarouselControls';
 import SlideshowToggle from './SlideshowToggle';
 import VideoMedia from '../../components/media/VideoMedia';
+import WholePicture from '../../components/WholePicture';
 
-/** One height for the photo, the video and the empty placeholder. */
-const HERO_HEIGHT = { xs: 344, md: 420 };
+/** One 16:9 shape for the photo, the video and the empty placeholder. */
+const HERO_SHAPE = { width: '100%', aspectRatio: '16 / 9', maxHeight: POD_HERO_MAX_HEIGHT } as const;
 
 /** Edge to edge, with 24px corners at its foot. */
 const heroFrame = {
@@ -64,7 +65,7 @@ export default function PodHero({
     return (
       <Box data-testid="pod-hero" sx={heroFrame}>
         {topBar}
-        <Box data-testid="pod-hero-placeholder" sx={{ height: HERO_HEIGHT, display: 'grid', placeItems: 'center' }}>
+        <Box data-testid="pod-hero-placeholder" sx={{ ...HERO_SHAPE, display: 'grid', placeItems: 'center' }}>
           <EventIcon sx={{ fontSize: 64, color: 'text.secondary' }} />
         </Box>
       </Box>
@@ -72,7 +73,7 @@ export default function PodHero({
   }
 
   return (
-    <Box data-testid="pod-hero" sx={{ ...heroFrame, height: HERO_HEIGHT }}>
+    <Box data-testid="pod-hero" sx={heroFrame}>
       {topBar}
       <Slider
         dots={false}
@@ -88,16 +89,13 @@ export default function PodHero({
       >
         {media.map((m, i) =>
           isVideoMedia(m) ? (
-            <VideoMedia key={m.url} src={m.url} height={HERO_HEIGHT} testId={`detail-hero-video-${i}`} />
+            <Box key={m.url} sx={HERO_SHAPE}>
+              <VideoMedia src={m.url} height="100%" testId={`detail-hero-video-${i}`} />
+            </Box>
           ) : (
-            <Box
-              key={m.url}
-              component="img"
-              src={m.url}
-              alt={title}
-              data-testid={`detail-hero-image-${i}`}
-              sx={{ width: '100%', height: HERO_HEIGHT, objectFit: 'cover', display: 'block' }}
-            />
+            <Box key={m.url} sx={{ ...HERO_SHAPE, position: 'relative', overflow: 'hidden' }}>
+              <WholePicture src={m.url} alt={title} testId={`detail-hero-image-${i}`} />
+            </Box>
           )
         )}
       </Slider>

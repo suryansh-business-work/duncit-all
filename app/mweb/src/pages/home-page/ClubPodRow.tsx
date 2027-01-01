@@ -24,7 +24,7 @@ export default function ClubPodRow({ pod, onOpen }: Readonly<{ pod: CardPod; onO
           {[text.timeText, text.priceText].filter(Boolean).join(' · ')}
         </Typography>
       </Box>
-      <PodThumb pod={pod} size={48} radius={12} />
+      <PodThumb pod={pod} width={72} radius={8} />
     </ButtonBase>
   );
 }

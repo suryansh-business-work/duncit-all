@@ -1,9 +1,7 @@
-import { StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { PressScale } from '@/animations/PressScale';
-import { AppImage } from '@/components/AppImage';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { HomePod } from '@/hooks/useHomeFeed';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -11,9 +9,11 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { formatTime } from '@/utils/date-format';
 import { podCardText } from '@/utils/pod-card-text';
 import { podImageUrl } from '@/utils/pod-format';
-import { imageSourceUrl, isVideoUrl } from '@duncit/utils';
+import { imageSourceUrl, isVideoUrl, podCoverHeight } from '@duncit/utils';
+import { WholePicture } from '@/components/WholePicture';
 
-const THUMB_WIDTH = 200;
+const THUMB_WIDTH = 320;
+const THUMB_BOX_WIDTH = 96;
 
 interface Props {
   pod: HomePod;
@@ -42,16 +42,16 @@ export function LivePodCard({ pod, width, onPress }: Readonly<Props>) {
     >
       <SurfaceCard width={width} flexDirection="row" alignItems="center" gap={16} padding={8}>
         <YStack
-          width={64}
-          height={64}
-          borderRadius={16}
+          width={THUMB_BOX_WIDTH}
+          height={podCoverHeight(THUMB_BOX_WIDTH)}
+          borderRadius={12}
           overflow="hidden"
           alignItems="center"
           justifyContent="center"
           backgroundColor="$soft"
         >
           {image ? (
-            <AppImage source={{ uri: image }} style={StyleSheet.absoluteFill} />
+            <WholePicture uri={image} />
           ) : (
             <MaterialIcons name="event" size={24} color={muted} />
           )}

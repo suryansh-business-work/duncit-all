@@ -1,3 +1,4 @@
+import { POD_COVER_CROP_KEY } from '@duncit/utils';
 import { Controller } from 'react-hook-form';
 
 import { FormTextField } from '@/components/FormTextField';
@@ -61,6 +62,7 @@ export function ResubmitFields({ form, venues }: Readonly<ResubmitFieldsProps>) 
             onChange={field.onChange}
             error={fieldState.error?.message}
             label={t('mweb.hostManage.media')}
+            cropKey={POD_COVER_CROP_KEY}
           />
         )}
       />

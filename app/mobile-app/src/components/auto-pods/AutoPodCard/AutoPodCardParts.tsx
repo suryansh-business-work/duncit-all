@@ -1,9 +1,10 @@
+import { POD_COVER_RATIO } from '@duncit/utils';
 import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 
-import { AppImage } from '@/components/AppImage';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { WholePicture } from '@/components/WholePicture';
 
 /** One labelled detail line with its icon: the pinned city, the venue, the slot. */
 export function DetailLine({
@@ -85,7 +86,7 @@ export function AutoPodCover({ url }: Readonly<{ url: string }>) {
     return (
       <XStack
         width="100%"
-        height={150}
+        aspectRatio={POD_COVER_RATIO}
         alignItems="center"
         justifyContent="center"
         backgroundColor="$soft"
@@ -95,11 +96,8 @@ export function AutoPodCover({ url }: Readonly<{ url: string }>) {
     );
   }
   return (
-    <AppImage
-      source={{ uri: url }}
-      style={{ width: '100%', height: 150 }}
-      resizeMode="cover"
-      onError={() => setBroken(true)}
-    />
+    <YStack width="100%" aspectRatio={POD_COVER_RATIO} overflow="hidden">
+      <WholePicture uri={url} onError={() => setBroken(true)} />
+    </YStack>
   );
 }

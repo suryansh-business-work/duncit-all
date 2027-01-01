@@ -2,7 +2,7 @@ import { Avatar } from '@mui/material';
 import EventRoundedIcon from '@mui/icons-material/EventRounded';
 
 /**
- * A pod's 56px cover thumbnail. A pod with no still — or one whose image fails
+ * A pod's 16:9 cover thumbnail. A pod with no still — or one whose image fails
  * to load — shows the event glyph on the soft fill instead. Native twin:
  * components/host-manage/PodThumb.
  */
@@ -14,10 +14,11 @@ export default function PodThumb({ src }: Readonly<{ src?: string }>) {
       src={src}
       alt=""
       sx={{
-        width: 56,
-        height: 56,
+        width: 80,
+        height: 45,
         flexShrink: 0,
-        borderRadius: '12px',
+        borderRadius: '8px',
+        '& img': { objectFit: 'contain' },
         bgcolor: 'action.hover',
         color: 'secondary.main',
       }}

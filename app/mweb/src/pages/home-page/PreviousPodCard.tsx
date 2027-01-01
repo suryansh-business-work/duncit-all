@@ -5,7 +5,7 @@ import PodThumb from './PodThumb';
 import type { CardPod } from '../../utils/cardTypes';
 
 /** The small card's width — native's PREVIOUS_CARD. */
-export const PREVIOUS_CARD_WIDTH = 152;
+export const PREVIOUS_CARD_WIDTH = 192;
 
 /** A pod that is over, small: its photo, its title, and the day with who turned
  * up. Native twin: PreviousPodCard. */
@@ -25,7 +25,7 @@ export default function PreviousPodCard({ pod, onOpen }: Readonly<{ pod: CardPod
         scrollSnapAlign: 'start',
       }}
     >
-      <PodThumb pod={pod} size={PREVIOUS_CARD_WIDTH} radius={24} />
+      <PodThumb pod={pod} width={PREVIOUS_CARD_WIDTH} radius={16} />
       <Typography noWrap sx={{ mt: 1, fontSize: 15, fontWeight: 600, lineHeight: '24px' }}>
         {pod.pod_title}
       </Typography>

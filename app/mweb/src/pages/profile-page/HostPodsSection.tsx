@@ -68,7 +68,7 @@ export default function HostPodsSection({ pods, loading }: Readonly<HostPodsSect
               }
             >
               <ListItemAvatar>
-                <Avatar src={cover || undefined} alt="" variant="rounded" sx={{ borderRadius: '12px' }}>
+                <Avatar src={cover || undefined} alt="" variant="rounded" sx={{ width: 72, height: 40, mr: 1.5, borderRadius: '8px', '& img': { objectFit: 'contain' } }}>
                   <EventIcon fontSize="small" />
                 </Avatar>
               </ListItemAvatar>

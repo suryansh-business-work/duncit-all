@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Box, CardMedia } from '@mui/material';
+import { Box } from '@mui/material';
 import EventIcon from '@mui/icons-material/Event';
 import { imageSourceUrl, isVideoMedia, videoSourceUrl } from '@duncit/utils';
 import { logs } from '@duncit/logs';
+import WholePicture from '../../components/WholePicture';
 
 interface Media {
   url: string;
   type: string;
 }
 
-const FILL_SX = { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' } as const;
+const FILL_SX = { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' } as const;
 
 /** A card's widest render in device pixels — native's twin asks for the same. */
 const CARD_IMAGE_WIDTH = 720;
@@ -71,14 +72,5 @@ export default function PodCardMedia({
   // Card-sized, lazy and async-decoded: a feed mounts every card, and the full
   // stored photo, eagerly, was a download and a main-thread decode for cards far
   // below the fold at 3-4x the bytes the card could show.
-  return (
-    <CardMedia
-      component="img"
-      image={imageSourceUrl(media.url, CARD_IMAGE_WIDTH)}
-      alt={title}
-      loading="lazy"
-      decoding="async"
-      sx={FILL_SX}
-    />
-  );
+  return <WholePicture src={imageSourceUrl(media.url, CARD_IMAGE_WIDTH)} alt={title} />;
 }

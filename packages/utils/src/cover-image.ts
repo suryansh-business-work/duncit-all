@@ -20,6 +20,17 @@ export const MAX_COVER_IMAGES = 5;
  */
 export const POD_COVER_CROP_KEY = 'RATIO_16_9';
 
+/** The shape of every box a pod's photo is shown in — the shape it is cropped to. */
+export const POD_COVER_RATIO = 16 / 9;
+
+/** The tallest the pod page's photo header grows on a tablet, fold or desktop. */
+export const POD_HERO_MAX_HEIGHT = 480;
+
+/** How tall a pod photo box of this width is, optionally capped. */
+export function podCoverHeight(width: number, max = Number.POSITIVE_INFINITY): number {
+  return Math.min(max, Math.round(width / POD_COVER_RATIO));
+}
+
 /**
  * A pod is a group activity, and its cover is a wide banner. A raw
  * sub-category ("Badminton") returns close-up equipment shots; adding the

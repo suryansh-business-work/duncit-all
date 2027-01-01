@@ -96,8 +96,8 @@ export default function OrderSummaryCard({
     <Card data-testid="order-summary" sx={{ flex: 1 }}>
       <CardContent sx={{ p: 2 }}>
         {media?.url && (
-          <Box sx={{ height: 140, borderRadius: '18px', overflow: 'hidden', bgcolor: 'action.hover', mb: 1.5 }}>
-            <Box component={mediaIsVideo ? 'video' : 'img'} src={mediaIsVideo ? videoSourceUrl(media.url) : media.url} alt="" autoPlay muted loop playsInline sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          <Box sx={{ aspectRatio: '16 / 9', borderRadius: '18px', overflow: 'hidden', bgcolor: 'action.hover', mb: 1.5 }}>
+            <Box component={mediaIsVideo ? 'video' : 'img'} src={mediaIsVideo ? videoSourceUrl(media.url) : media.url} alt="" autoPlay muted loop playsInline sx={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
           </Box>
         )}
         <Typography data-testid="order-summary-title" noWrap sx={{ fontSize: 16, fontWeight: 600 }}>{title}</Typography>

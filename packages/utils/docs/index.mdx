@@ -2081,6 +2081,18 @@ app share these derivations and keep their own MUI / Tamagui rows (rules 27 + 40
 | `draftHoursLeft` | `(draft, now = Date.now()) => number` | Whole hours left, floored at 0. `0` means the last hour, not "already gone". |
 | `splitDraftsByExpiry` | `(drafts, now = Date.now()) => { expiring, rest }` | `expiring` soonest-first; `rest` keeps the server order. |
 
+### Pod cover shape — `cover-image`
+
+Every box that shows a pod's photo is 16:9, the shape Create Pod, Edit pod and
+Resubmit crop to. A photo of another shape is shown whole (`contain`) over a soft
+copy of itself, never cut.
+
+| Export | Signature | Use |
+| --- | --- | --- |
+| `POD_COVER_RATIO` | `16 / 9` | `aspectRatio` of a pod photo box. |
+| `podCoverHeight` | `(width, max?) => number` | The box's height for a width, optionally capped. |
+| `POD_HERO_MAX_HEIGHT` | `480` | The cap of the pod page's header on a tablet, fold or desktop. |
+
 ### Draft autosave — `pod-draft-autosave`
 
 Create Pod names its draft the moment it opens: the device mints the id, the URL

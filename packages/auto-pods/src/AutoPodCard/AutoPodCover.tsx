@@ -15,7 +15,7 @@ export function AutoPodCover({ url }: Readonly<{ url: string }>) {
     return (
       <Box
         sx={{
-          height: 150,
+          aspectRatio: '16 / 9',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -30,11 +30,10 @@ export function AutoPodCover({ url }: Readonly<{ url: string }>) {
   return (
     <CardMedia
       component="img"
-      height="150"
       image={url}
       alt=""
       onError={() => setBroken(true)}
-      sx={{ objectFit: 'cover' }}
+      sx={{ aspectRatio: '16 / 9', objectFit: 'contain', bgcolor: 'action.hover' }}
     />
   );
 }

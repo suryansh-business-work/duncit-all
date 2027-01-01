@@ -82,7 +82,7 @@ export default function PodPendingSummaryCard({ view }: Readonly<{ view: PodPend
             src={image}
             alt={pod.pod_title}
             data-testid="pod-pending-image"
-            sx={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: '18px' }}
+            sx={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'contain', bgcolor: 'action.hover', borderRadius: '18px' }}
           />
         )}
         <Typography sx={{ fontSize: '1rem', fontWeight: 600 }}>{pod.pod_title}</Typography>

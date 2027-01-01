@@ -9,7 +9,7 @@ import { videoSourceUrl } from '@duncit/utils';
 
 interface Props {
   src: string;
-  height?: number | { xs?: number; sm?: number; md?: number; lg?: number };
+  height?: number | string | { xs?: number; sm?: number; md?: number; lg?: number };
   poster?: string;
   showToggles?: boolean;
   /** The slide's own id; the video and its toggles hang off it. */
@@ -51,7 +51,7 @@ export default function VideoMedia({
   };
 
   return (
-    <Box data-testid={testId} sx={{ position: 'relative', width: '100%', bgcolor: 'black' }}>
+    <Box data-testid={testId} sx={{ position: 'relative', width: '100%', height: typeof height === 'string' ? height : undefined, bgcolor: 'black' }}>
       <Box
         component="video"
         data-testid={`${testId}-video`}

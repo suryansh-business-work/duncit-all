@@ -1,5 +1,3 @@
-import { AppImage } from '@/components/AppImage';
-
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
@@ -10,6 +8,7 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import { WalletButtons } from '@/components/checkout/WalletButtons';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { formatDateTime } from '@/utils/date-format';
+import { PodCoverBox } from '@/components/WholePicture';
 
 /** Pod summary shown on the success screen — image + title + date + location +
  * the add-to-wallet buttons, so the native confirmation mirrors mWeb's pod box. */
@@ -20,13 +19,7 @@ export function ConfirmationPodCard({ pod }: Readonly<{ pod: CheckoutPod }>) {
 
   return (
     <SurfaceCard testID="confirmation-pod" alignSelf="stretch" gap={10}>
-      {image ? (
-        <AppImage
-          source={{ uri: image }}
-          style={{ width: '100%', height: 132, borderRadius: 18 }}
-          resizeMode="cover"
-        />
-      ) : null}
+      {image ? <PodCoverBox uri={image} /> : null}
       <YStack gap={4}>
         <Text fontSize={16} fontWeight="600" color="$color">
           {pod.pod_title}

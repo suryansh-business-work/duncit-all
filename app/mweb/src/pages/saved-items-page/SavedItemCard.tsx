@@ -15,7 +15,7 @@ function formatDate(value?: string | null) {
 }
 
 /** Media sits inside the card's padding with its own 18px corners. */
-const MEDIA_SX = { width: 96, height: 96, borderRadius: '18px', flex: '0 0 auto' } as const;
+const MEDIA_SX = { width: 112, height: 63, borderRadius: '12px', flex: '0 0 auto' } as const;
 
 interface Props {
   pod: SavedPod;
@@ -37,7 +37,7 @@ export default function SavedItemCard({ pod, onOpen }: Readonly<Props>) {
               image={isVideo ? undefined : media.url}
               alt=""
               src={isVideo ? videoSourceUrl(media.url) : undefined}
-              sx={{ ...MEDIA_SX, objectFit: 'cover' }}
+              sx={{ ...MEDIA_SX, objectFit: 'contain', bgcolor: 'action.hover' }}
             />
           ) : (
             <Box sx={{ ...MEDIA_SX, bgcolor: 'action.hover', color: 'secondary.main', display: 'grid', placeItems: 'center' }}>

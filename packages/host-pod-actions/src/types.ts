@@ -72,6 +72,8 @@ export interface MediaFieldRenderProps {
    * photograph of something that happened, i.e. a pod's own media.
    */
   deviceOnly?: boolean;
+  /** Set where the field is the pod's cover: the crop every upload is cut to. */
+  cropKey?: string;
 }
 
 export type RenderMediaField = (props: Readonly<MediaFieldRenderProps>) => ReactElement;

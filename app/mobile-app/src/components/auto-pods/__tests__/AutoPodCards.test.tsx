@@ -151,8 +151,11 @@ describe('AutoPodCardParts', () => {
 
   it('shows the cover image, and a placeholder once the image fails to load', () => {
     renderWithProviders(<AutoPodCover url="https://cdn/cover.jpg" />);
-    const [image] = screen.UNSAFE_getAllByType(Image);
+    // The soft backdrop, then the whole picture over it.
+    const [backdrop, image] = screen.UNSAFE_getAllByType(Image);
+    expect(backdrop?.props.blurRadius).toBeGreaterThan(0);
     expect(image?.props.source).toEqual({ uri: 'https://cdn/cover.jpg' });
+    expect(image?.props.contentFit).toBe('contain');
     act(() => image?.props.onError());
     expect(screen.UNSAFE_queryAllByType(Image)).toHaveLength(0);
     expect(screen.UNSAFE_getByProps({ name: 'broken-image' })).toBeTruthy();
@@ -229,6 +232,7 @@ describe('AutoPodCard', () => {
       makeAutoPodRow({ pod_images_and_videos: [{ url: 'https://cdn/a.jpg', type: 'IMAGE' }] }),
     );
     expect(screen.UNSAFE_getAllByType(Image).map((image) => image.props.source)).toEqual([
+      { uri: 'https://cdn/a.jpg' },
       { uri: 'https://cdn/a.jpg' },
     ]);
     unmount();

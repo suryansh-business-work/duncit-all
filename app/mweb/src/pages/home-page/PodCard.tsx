@@ -1,3 +1,4 @@
+import { podCoverHeight } from '@duncit/utils';
 import { Box, Card } from '@mui/material';
 import CategoryPill from '../../components/CategoryPill';
 import { AIRY, TicketEdge } from '../../components/ui-standard';
@@ -9,8 +10,8 @@ import PodCardMedia from './PodCardMedia';
 /** Every pod card's footprint — the same numbers native's PodCard draws (rule
  * 27). The height is fixed so a rail's cards line up whatever their text. */
 const CARD_WIDTH = 304;
-const CARD_HEIGHT = 288;
-const PHOTO_HEIGHT = 168;
+/** The 16:9 photo at this width, plus the ticket edge and the text under it. */
+const CARD_HEIGHT = podCoverHeight(CARD_WIDTH) + 120;
 
 interface Props {
   pod: any;
@@ -66,7 +67,7 @@ export default function PodCard({ pod, onOpen, categoryLabel, categoryIcon, show
       >
         <Box
           data-testid={`${testIdPrefix}-photo`}
-          sx={{ position: 'relative', flex: `0 0 ${PHOTO_HEIGHT}px`, bgcolor: 'action.hover' }}
+          sx={{ position: 'relative', flex: '0 0 auto', aspectRatio: '16 / 9', overflow: 'hidden', bgcolor: 'action.hover' }}
         >
           <PodCardMedia media={pod.pod_images_and_videos?.[0]} title={pod.pod_title} />
           {categoryLabel && <CategoryPill label={categoryLabel} icon={categoryIcon} />}

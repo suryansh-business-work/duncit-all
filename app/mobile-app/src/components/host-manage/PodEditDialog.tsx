@@ -1,3 +1,4 @@
+import { POD_COVER_CROP_KEY } from '@duncit/utils';
 import { Modal, ScrollView } from 'react-native';
 import { Controller } from 'react-hook-form';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
@@ -115,6 +116,7 @@ export function PodEditDialog({ pod, onClose, onSaved }: Readonly<Props>) {
                         onChange={field.onChange}
                         error={fieldState.error?.message}
                         label={t('mweb.hostManage.media')}
+                        cropKey={POD_COVER_CROP_KEY}
                       />
                     )}
                   />

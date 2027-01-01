@@ -1,8 +1,9 @@
 import EventIcon from '@mui/icons-material/EventRounded';
-import { Box, Card, CardMedia, Typography } from '@mui/material';
+import { Box, Card, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { coverImageUrl } from '@duncit/utils';
 import LocalityChip from '../../components/LocalityChip';
+import WholePicture from '../../components/WholePicture';
 import { useTranslation } from '../../i18n/useTranslation';
 import { formatDate } from '../../utils/dateFormat';
 import { podPriceLabel } from '../../utils/podPrice';
@@ -13,10 +14,6 @@ interface Props {
   onOpen: (id: string) => void;
 }
 
-const MEDIA_HEIGHT = 104;
-/** The locality chip's row (24px chip + its 6px gap), taken off the photo so a
- * card with the chip is as tall as one without it. */
-const LOCALITY_ROW = 30;
 
 /**
  * Compact fixed-width pod card used inside the horizontal Pods Schedule rails —
@@ -30,13 +27,15 @@ export default function ClubPodRailCard({ pod, priceFormat, onOpen }: Readonly<P
   const dateLabel = formatDate(pod.pod_date_time).toUpperCase() || 'TBA';
   const hasLocality = Boolean(pod.locality?.trim());
   // 18px media corners inside the card's padding, like the Home pod card.
-  const mediaSx = { height: MEDIA_HEIGHT - (hasLocality ? LOCALITY_ROW : 0), borderRadius: '18px' };
+  const mediaSx = { position: 'relative', aspectRatio: '16 / 9', overflow: 'hidden', borderRadius: '18px' } as const;
 
   return (
     <Card data-testid={`pod-card-${pod.id}`} sx={{ width: 180, flex: '0 0 auto', p: 1 }}>
       <Box sx={{ position: 'relative' }}>
         {cover ? (
-          <CardMedia component="img" image={cover} alt={pod.pod_title} sx={{ ...mediaSx, objectFit: 'cover' }} />
+          <Box sx={mediaSx}>
+            <WholePicture src={cover} alt={pod.pod_title} />
+          </Box>
         ) : (
           <Box sx={{ ...mediaSx, display: 'grid', placeItems: 'center', bgcolor: 'action.hover', color: 'secondary.main' }}>
             <EventIcon />

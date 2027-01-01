@@ -28,7 +28,7 @@ export default function HostPodActionsBridge({ children }: Readonly<{ children: 
   const podMediaLabels = useMemo(() => mwebPodMediaLabels(t), [t]);
 
   const renderMediaField = useCallback(
-    ({ value, onChange, error, label, folder, deviceOnly }: Readonly<MediaFieldRenderProps>) => (
+    ({ value, onChange, error, label, folder, deviceOnly, cropKey }: Readonly<MediaFieldRenderProps>) => (
       <MediaUrlsField
         value={value}
         onChange={onChange}
@@ -36,6 +36,7 @@ export default function HostPodActionsBridge({ children }: Readonly<{ children: 
         label={label}
         folder={folder}
         deviceOnly={deviceOnly}
+        cropKey={cropKey}
       />
     ),
     [],

@@ -13,6 +13,8 @@ import { heroSlides, type HeroMedia } from './heroSlides';
 interface Props {
   media: HeroMedia[];
   height?: number;
+  /** Show each still whole rather than cropped to the frame. */
+  whole?: boolean;
   onBack: () => void;
   /** The controls' discs: a dark scrim (the club page), or the page's surface
    * (the pod page). The caller draws its own buttons the same way. */
@@ -28,6 +30,7 @@ interface Props {
 export function DetailHero({
   media,
   height = 280,
+  whole,
   onBack,
   controls = 'scrim',
   placeholder,
@@ -47,6 +50,7 @@ export function DetailHero({
         media={media}
         width={width}
         height={height}
+        whole={whole}
         topRadius={0}
         placeholder={placeholder ?? <MaterialIcons name="event" size={64} color={muted} />}
         onOpen={setViewerIndex}

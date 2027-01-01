@@ -9,7 +9,7 @@ import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@ut
 import { logs } from '@observability/log';
 import { email, filled, maxLen, mixed, obj, shape, str, summaryOf } from '@utils/zod-fields';
 
-const SOURCES = ['WEBSITE_FOOTER', 'WEBSITE_PAGE', 'MWEB', 'ADMIN', 'OTHER'] as const;
+const SOURCES = ['WEBSITE_FOOTER', 'WEBSITE_PAGE', 'MWEB', 'ECOMM_STORE', 'ADMIN', 'OTHER'] as const;
 
 // `loose`: keys beyond these ride through untouched, as they always have.
 const subscribeSchema = obj(
@@ -68,11 +68,16 @@ export const newsletterService = {
     return docs.map(toPub);
   },
 
+  /** The sign-ups made on the pet store, which is all its console may see. */
+  async storeTable(input?: TableQueryInput | null) {
+    return newsletterService.table(input, { source: 'ECOMM_STORE' });
+  },
+
   /** Server-side table page (search/filter/sort/paginate) for the newsletterSubscribersTable query. */
-  async table(input?: TableQueryInput | null) {
+  async table(input?: TableQueryInput | null, scope: Record<string, unknown> = {}) {
     const { docs, total, page, page_size } = await runTableQuery<INewsletterSubscriber>(
       NewsletterSubscriberModel,
-      {},
+      scope,
       input,
       NEWSLETTER_TABLE_CONFIG
     );

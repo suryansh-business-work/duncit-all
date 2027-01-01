@@ -439,6 +439,9 @@ export const STORE_ADMIN_DOCS: FieldDocs = {
     summary: `${OPS} The people who asked for the popup's code. Write only to a person whose agreed_at for that channel is set.`,
     args: { agreed: 'WHATSAPP or EMAIL lists only the people who said yes to that channel.' },
   },
+  'QUERY:storeNewsletterSubscribersTable': {
+    summary: `${OPS} The people who signed up for the newsletter on the pet store. A row with unsubscribed_at has left: do not write to them.`,
+  },
   'MUTATION:storeAddComboToCart': {
     summary: 'Put one full set of a combo in the cart: all of its products, or none when one is sold out.',
     args: { cart_token: CART_TOKEN, combo_id: 'The combo, from ecomm_store_store_combos.' },

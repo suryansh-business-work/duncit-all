@@ -4079,6 +4079,7 @@ export const ANALYTICS_BUNDLE: NestedCatalogue = {
       webApplication: 'Job applications',
       webFooter: 'Website footer',
       webPage: 'Website page',
+      webStore: 'Pet store',
       webMweb: 'Mobile website',
       webAdmin: 'Added by staff',
       webOther: 'Other',

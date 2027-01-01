@@ -38,6 +38,7 @@ export const WEBSITE_FORMS_COPY: PageCopy = {
     web_signups_by_source: {
       WEBSITE_FOOTER: 'analytics.slice.webFooter',
       WEBSITE_PAGE: 'analytics.slice.webPage',
+      ECOMM_STORE: 'analytics.slice.webStore',
       MWEB: 'analytics.slice.webMweb',
       ADMIN: 'analytics.slice.webAdmin',
       OTHER: 'analytics.slice.webOther',

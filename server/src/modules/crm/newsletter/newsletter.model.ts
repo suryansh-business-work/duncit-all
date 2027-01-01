@@ -1,6 +1,6 @@
 import { Schema, model, type Document } from 'mongoose';
 
-export type NewsletterSource = 'WEBSITE_FOOTER' | 'WEBSITE_PAGE' | 'MWEB' | 'ADMIN' | 'OTHER';
+export type NewsletterSource = 'WEBSITE_FOOTER' | 'WEBSITE_PAGE' | 'MWEB' | 'ECOMM_STORE' | 'ADMIN' | 'OTHER';
 
 export interface INewsletterSubscriber extends Document {
   email: string;
@@ -17,7 +17,7 @@ const schema = new Schema<INewsletterSubscriber>(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true, index: true },
     source: {
       type: String,
-      enum: ['WEBSITE_FOOTER', 'WEBSITE_PAGE', 'MWEB', 'ADMIN', 'OTHER'],
+      enum: ['WEBSITE_FOOTER', 'WEBSITE_PAGE', 'MWEB', 'ECOMM_STORE', 'ADMIN', 'OTHER'],
       default: 'WEBSITE_FOOTER',
     },
     unsubscribed_at: { type: Date, default: null },

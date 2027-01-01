@@ -33,7 +33,7 @@ export function NewsletterSection({ section }: Readonly<SectionProps>) {
       </Typography>
       <Typography color="text.secondary">{section.subtitle || t('ecommStore.newsletter.pitch')}</Typography>
       <Box sx={{ width: '100%', maxWidth: 480, textAlign: 'start' }}>
-        <NewsletterForm source="WEBSITE_PAGE" />
+        <NewsletterForm />
       </Box>
     </Stack>
   );

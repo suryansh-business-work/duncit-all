@@ -34,6 +34,7 @@ import ServiceablePincodesPage from './pages/serviceable-pincodes/ServiceablePin
 import CartsPage from './pages/carts/CartsPage';
 import StockAlertsPage from './pages/stock-alerts/StockAlertsPage';
 import AutoshipPage from './pages/autoship/AutoshipPage';
+import NewsletterPage from './pages/newsletter/NewsletterPage';
 import SettingsPage from './pages/settings/SettingsPage';
 import PagesPage from './pages/pages/PagesPage';
 import ComplaintsPage from './pages/legal/ComplaintsPage';
@@ -87,6 +88,7 @@ const SIGNED_IN: ReadonlyArray<{ path: string; element: ReactElement }> = [
   { path: '/carts', element: <CartsPage /> },
   { path: '/stock-alerts', element: <StockAlertsPage /> },
   { path: '/autoship', element: <AutoshipPage /> },
+  { path: '/newsletter', element: <NewsletterPage /> },
   { path: '/pages', element: <PagesPage /> },
   { path: '/legal/complaints', element: <ComplaintsPage /> },
   { path: '/legal/details', element: <LegalDetailsPage /> },

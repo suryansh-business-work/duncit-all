@@ -4,6 +4,7 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 
 import { NAVIGATION, PET, SETTINGS, aisle, card, cartLine, cartOf, searchPage } from '../../__tests__/support/fixtures';
 import { openStore, setUpStoreApp, signInAs, type Answers } from '../../__tests__/support/store-app';
+import { STORE_PALETTES } from '../../theme/tokens';
 
 setUpStoreApp();
 
@@ -299,7 +300,7 @@ describe('the newsletter', () => {
     await user.type(code, 'AB12C');
     await user.click(form.getByRole('button', { name: 'Subscribe' }));
     expect(await form.findByText('Welcome!')).toBeTruthy();
-    expect(asked('EcommStoreSubscribeNewsletter')[0]).toMatchObject({ input: { email: 'asha@example.com', source: 'WEBSITE_FOOTER', captcha_answer: 'AB12C' } });
+    expect(asked('EcommStoreSubscribeNewsletter')[0]).toMatchObject({ input: { email: 'asha@example.com', source: 'ECOMM_STORE', captcha_answer: 'AB12C' } });
     expect(form.getAllByRole('textbox')).toHaveLength(1);
   });
 
@@ -311,7 +312,7 @@ describe('the newsletter', () => {
     expect(form.getAllByRole('textbox')).toHaveLength(1);
     await user.click(form.getByRole('button', { name: 'Subscribe' }));
     expect(await form.findByText('Already on the list')).toBeTruthy();
-    expect(asked('EcommStoreSubscribeNewsletter')[0]).toEqual({ input: { email: 'asha@example.com', source: 'WEBSITE_FOOTER' } });
+    expect(asked('EcommStoreSubscribeNewsletter')[0]).toEqual({ input: { email: 'asha@example.com', source: 'ECOMM_STORE' } });
     unmount();
     const failed = await signUp(() => { throw new Error('Mail is down'); }, signInAs());
     await screen.findByRole('link', { name: 'Account' });
@@ -377,5 +378,15 @@ describe('a card’s cart control', () => {
     const heart = await screen.findByRole('button', { name: /Cosy bed/, pressed: false });
     await user.click(heart);
     await waitFor(() => expect(heart.getAttribute('aria-pressed')).toBe('true'));
+  });
+});
+
+describe('a festive look', () => {
+  it('repaints the store while an occasion is on, and leaves the house colours otherwise', async () => {
+    const pageColour = () => [...document.querySelectorAll('style')].map((style) => style.textContent).join('').match(/--store-cta:(#[0-9A-Fa-f]{6})/g)?.at(-1);
+    const { unmount } = await openStore('/contact', withSettings({ active_occasion: { __typename: 'StoreActiveOccasion', slug: 'diwali', label: 'Diwali', theme: 'DIWALI', effects_enabled: false, greeting: '', logo_url: '', favicon_url: '', background_url: '', background_color: '', announcement_text: '', ends_at: null } }));
+    await screen.findAllByTestId('announcement-bar');
+    await waitFor(() => expect(pageColour()).not.toBe(`--store-cta:${STORE_PALETTES.light.cta}`));
+    unmount();
   });
 });

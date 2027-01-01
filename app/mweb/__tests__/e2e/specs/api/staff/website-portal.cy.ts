@@ -60,7 +60,7 @@ const JOB_STATUS = `mutation E2eJobStatus($id: ID!) { updateJobApplicationStatus
 
 const CONTACT_STATUSES = ['NEW', 'IN_PROGRESS', 'RESOLVED', 'ARCHIVED'];
 const JOB_STATUSES = ['NEW', 'SHORTLISTED', 'REJECTED', 'HIRED'];
-const SOURCES = ['WEBSITE_FOOTER', 'WEBSITE_PAGE', 'MWEB', 'ADMIN', 'OTHER'];
+const SOURCES = ['WEBSITE_FOOTER', 'WEBSITE_PAGE', 'MWEB', 'ECOMM_STORE', 'ADMIN', 'OTHER'];
 
 const notFound = (message: string): Refusal => ({ code: 'NOT_FOUND', message });
 

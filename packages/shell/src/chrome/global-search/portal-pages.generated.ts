@@ -253,6 +253,7 @@ export const PORTAL_PAGES: readonly ManifestPage[] = [
   {"portal":"ecomm-portal","path":"/carts","label":"Abandoned carts","labelKey":"ecommPortal.nav.carts","section":"Marketing"},
   {"portal":"ecomm-portal","path":"/stock-alerts","label":"Stock alerts","labelKey":"ecommPortal.nav.stockAlerts","section":"Marketing"},
   {"portal":"ecomm-portal","path":"/autoship","label":"Autoship","labelKey":"ecommPortal.nav.autoship","section":"Marketing"},
+  {"portal":"ecomm-portal","path":"/newsletter","label":"Newsletter","labelKey":"ecommPortal.nav.newsletter","section":"Marketing"},
   {"portal":"ecomm-portal","path":"/legal/complaints","label":"Complaints & disputes","labelKey":"ecommPortal.nav.complaints","section":"Legal"},
   {"portal":"ecomm-portal","path":"/legal/details","label":"Business & officer","labelKey":"ecommPortal.nav.legalDetails","section":"Legal"},
   {"portal":"ecomm-portal","path":"/pages","label":"Policies & pages","labelKey":"ecommPortal.nav.pages","section":"Legal"},

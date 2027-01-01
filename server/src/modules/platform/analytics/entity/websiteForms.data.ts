@@ -11,7 +11,7 @@ import { countMap } from './shapes';
  */
 
 /** Every value each form's rows can carry, in the order the console shows them. */
-export const NEWSLETTER_SOURCES: readonly NewsletterSource[] = ['WEBSITE_FOOTER', 'WEBSITE_PAGE', 'MWEB', 'ADMIN', 'OTHER'];
+export const NEWSLETTER_SOURCES: readonly NewsletterSource[] = ['WEBSITE_FOOTER', 'WEBSITE_PAGE', 'MWEB', 'ECOMM_STORE', 'ADMIN', 'OTHER'];
 export const CONTACT_STATUSES: readonly ContactStatus[] = ['NEW', 'IN_PROGRESS', 'RESOLVED', 'ARCHIVED'];
 export const APPLICATION_STATUSES: readonly JobApplicationStatus[] = ['NEW', 'SHORTLISTED', 'REJECTED', 'HIRED'];
 

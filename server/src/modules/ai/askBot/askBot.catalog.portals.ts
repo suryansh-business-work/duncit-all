@@ -1106,6 +1106,8 @@ export const PORTAL_PAGES: readonly NavigationPage[] = [
     description: 'Carts left with items in them, their value and contact, and a button to email the shopper a reminder.' },
   { surface: 'ecomm-portal', path: '/stock-alerts', label: 'Stock alerts',
     description: 'Shoppers waiting for a sold-out product, and a button to email everyone whose product is back now (it also runs every half hour).' },
+  { surface: 'ecomm-portal', path: '/newsletter', label: 'Newsletter',
+    description: 'People who signed up for the newsletter on the pet store, when they joined and whether they have unsubscribed.' },
   { surface: 'ecomm-portal', path: '/settings', label: 'Settings',
     description: 'Open or close the store; its name, logo, support contacts and announcement bar; guest checkout, minimum order, prepaid discount and Cash on Delivery rules; free-shipping threshold and flat fee; returns and cancellation reasons; SEO; and the shipping, returns, terms and about pages.' },
   { surface: 'ecomm-portal', path: '/profile', label: 'Profile',

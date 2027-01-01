@@ -10,7 +10,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { PublicPageLinkPanel } from './PublicPageLinkPanel';
-import { PublicPageStatsPanel } from './PublicPageStatsPanel';
+import { PageTrackingRow } from './PageTrackingRow';
 import { usePublicPage, type PublicPageState } from './usePublicPage';
 
 interface Props {
@@ -125,12 +125,14 @@ function CardBody({
         title={title}
         link={insights.link}
         offersFood={insights.offers_food === true}
-      />
-      <PublicPageStatsPanel
-        insights={insights}
-        days={page.days}
-        onDaysChange={page.setDays}
-        refreshing={isLoading}
+        tracking={
+          <PageTrackingRow
+            insights={insights}
+            days={page.days}
+            onDaysChange={page.setDays}
+            refreshing={isLoading}
+          />
+        }
       />
     </YStack>
   );

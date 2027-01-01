@@ -50,7 +50,26 @@ export function usePublicPageActions({ kind, refId, title, offersFood = false }:
       setNotice({ severity: 'success', message: t('publicPage.link.copied') });
     } catch (error) {
       logger.error('publicPage', 'copyLink', { error, kind });
-      setNotice({ severity: 'error', message: t('publicPage.link.copyFailed') });
+      setNotice({
+        severity: 'error',
+        message: t('publicPage.link.copyFailed'),
+      });
+    }
+  };
+
+  /** The browser's own share sheet; a refusal there falls back to copying. */
+  const shareLink = async (link: PublicPageLink) => {
+    try {
+      await globalThis.navigator.share({
+        text: t('publicPage.link.shareMessage', {
+          vars: { name: title, url: link.url },
+        }),
+      });
+    } catch (error) {
+      // Closing the sheet without picking anything is not a failure.
+      if (error instanceof Error && error.name === 'AbortError') return;
+      logger.error('publicPage', 'shareLink', { error, kind });
+      await copyLink(link);
     }
   };
 
@@ -66,7 +85,10 @@ export function usePublicPageActions({ kind, refId, title, offersFood = false }:
 
   const posterFailed = (error: unknown) => {
     logger.error('publicPage', 'downloadPoster', { error, kind });
-    setNotice({ severity: 'error', message: t('publicPage.link.posterFailed') });
+    setNotice({
+      severity: 'error',
+      message: t('publicPage.link.posterFailed'),
+    });
   };
 
   const downloadPoster = async () => {
@@ -93,7 +115,10 @@ export function usePublicPageActions({ kind, refId, title, offersFood = false }:
 
   const tableLabelFailed = (error: unknown) => {
     logger.error('publicPage', 'downloadTableLabel', { error, kind });
-    setNotice({ severity: 'error', message: t('publicPage.link.tableLabelFailed') });
+    setNotice({
+      severity: 'error',
+      message: t('publicPage.link.tableLabelFailed'),
+    });
   };
 
   /** A venue's table label: the scan panel alone, with the venue's name under it. */
@@ -118,6 +143,7 @@ export function usePublicPageActions({ kind, refId, title, offersFood = false }:
 
   return {
     copyLink,
+    shareLink,
     downloadQr,
     downloadPoster,
     posterLoading,

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useInRowGroup } from '@/components/host-manage/RowGroup';
@@ -13,6 +13,8 @@ interface ActionRowProps {
   label: string;
   tint: string;
   danger?: boolean;
+  /** A second, quieter line under the label. */
+  detail?: string;
   /** Buttons pinned to the right of the row, for a line that does more than
    * one thing (the rating link is opened, shared or copied). */
   trailing?: ReactNode;
@@ -30,6 +32,7 @@ export function ActionRow({
   label,
   tint,
   danger,
+  detail,
   trailing,
   disabled = false,
   onPress,
@@ -47,7 +50,7 @@ export function ActionRow({
       opacity={disabled ? 0.5 : 1}
       alignItems="center"
       gap={12}
-      height={52}
+      height={detail ? 60 : 52}
       paddingLeft={16}
       paddingRight={trailing ? 6 : 16}
       borderRadius={grouped ? 0 : 16}
@@ -57,9 +60,16 @@ export function ActionRow({
       pressStyle={grouped ? PRESS_STYLE.row : PRESS_STYLE.control}
     >
       <MaterialIcons name={icon} size={20} color={tint} />
-      <Text flex={1} fontSize={15} fontWeight="500" color={danger ? '$danger' : '$color'}>
-        {label}
-      </Text>
+      <YStack flex={1} gap={2}>
+        <Text fontSize={15} fontWeight="500" color={danger ? '$danger' : '$color'}>
+          {label}
+        </Text>
+        {detail ? (
+          <Text fontSize={12} color="$muted" numberOfLines={1}>
+            {detail}
+          </Text>
+        ) : null}
+      </YStack>
       {trailing}
     </XStack>
   );

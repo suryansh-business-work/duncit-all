@@ -31,6 +31,13 @@ The native app renders the same card through its own Tamagui view
 tile builder, the period list, the error-to-copy mapping and the file names — lives framework-free
 in `@duncit/utils` (`public-page.ts`).
 
+## Phone layout
+
+Below the `sm` breakpoint the card is laid out for a thumb: the QR and the link centred, **Share**
+(where the browser has a share sheet) above **Copy** and **Open**, each download as its own row, and
+**Page tracking** as a last row that opens the numbers full screen with the period as chips. Wider
+screens keep the side-by-side panel with the numbers underneath.
+
 ## How it works
 
 - **The link is an ordinary share link** (`VENUE_PAGE` / `HOST_PAGE`), minted on the first

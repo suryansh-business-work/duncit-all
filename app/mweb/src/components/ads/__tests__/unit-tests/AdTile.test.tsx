@@ -25,6 +25,7 @@ describe('AdTile', () => {
     fireEvent.keyDown(tile, { key: 'Enter' });
     fireEvent.keyDown(tile, { key: 'a' });
     expect(onOpen).toHaveBeenCalledTimes(2);
-    expect(screen.getAllByText('Sponsored')).toHaveLength(2);
+    expect(screen.getAllByText('Sponsored')).toHaveLength(1);
+    expect(screen.getByTestId('ad-tile-sponsored')).toHaveTextContent('Sponsored');
   });
 });

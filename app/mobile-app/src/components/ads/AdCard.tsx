@@ -6,6 +6,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { MediaScrim } from '@/components/MediaScrim';
+import { StoryRing } from '@/components/status/StatusTile';
 import { AdMedia } from './AdMedia';
 
 export type AdVariant = 'banner' | 'card' | 'tile';
@@ -31,12 +32,18 @@ export function SponsoredBadge({ testID }: Readonly<{ testID: string }>) {
   );
 }
 
-/** StatusTile-sized ad: a 63px media circle with the badge, label below. */
+/**
+ * A sponsored story in StatusTile's own shape (same width, ring, picture and
+ * label line). The word "Sponsored" sits across the foot of the ring; an ad with
+ * no title carries it as its label instead, so it is said once either way.
+ */
 function AdTile({
   ad,
   testID,
   onPress,
 }: Readonly<{ ad: ActiveAd; testID: string; onPress?: () => void }>) {
+  const { t } = useTranslation();
+  const badgeTestID = `${testID}-sponsored`;
   return (
     <YStack
       testID={testID}
@@ -44,28 +51,37 @@ function AdTile({
       aria-label={ad.ad_title}
       tabIndex={onPress ? 0 : undefined}
       onPress={onPress}
-      width={70}
+      width={72}
       alignItems="center"
-      gap={6}
-      pressStyle={onPress ? { opacity: 0.8 } : undefined}
+      gap={8}
+      pressStyle={onPress ? PRESS_STYLE.control : undefined}
     >
       <YStack alignItems="center">
-        <YStack
-          width={63}
-          height={63}
-          borderRadius={999}
-          overflow="hidden"
-          backgroundColor="$surface"
-        >
-          <AdMedia ad={ad} testID={testID} />
-        </YStack>
-        {/* Outside the circle's clip, so the whole word can be read. */}
-        <YStack position="absolute" bottom={0}>
-          <SponsoredBadge testID={`${testID}-sponsored`} />
-        </YStack>
+        <StoryRing>
+          <YStack
+            width={56}
+            height={56}
+            borderRadius={999}
+            overflow="hidden"
+            backgroundColor="$surface"
+          >
+            <AdMedia ad={ad} testID={testID} />
+          </YStack>
+        </StoryRing>
+        {ad.ad_title ? (
+          <YStack position="absolute" bottom={-6}>
+            <SponsoredBadge testID={badgeTestID} />
+          </YStack>
+        ) : null}
       </YStack>
-      <Text fontSize={11} fontWeight="700" color="$color" numberOfLines={1}>
-        {ad.ad_title}
+      <Text
+        testID={ad.ad_title ? undefined : badgeTestID}
+        fontSize={12}
+        lineHeight={16}
+        color="$color"
+        numberOfLines={1}
+      >
+        {ad.ad_title || t('mweb.ads.sponsored')}
       </Text>
     </YStack>
   );

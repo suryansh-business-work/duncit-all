@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { AppImage } from '@/components/AppImage';
 import { MEDIA_SCRIM } from '@duncit/utils';
 
@@ -7,6 +9,38 @@ import { Text, YStack } from 'tamagui';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+
+/** The ring around a 56px picture, 64px across either way: the accent while
+ * unseen, a hairline once seen. Every tile in the rail wears it, so they line up. */
+export function StoryRing({
+  seen,
+  testID,
+  children,
+}: Readonly<{ seen?: boolean; testID?: string; children: ReactNode }>) {
+  const ringInner = (
+    <YStack padding={2} borderRadius={999} backgroundColor="$background">
+      {children}
+    </YStack>
+  );
+  if (!seen) {
+    return (
+      <YStack padding={2} borderRadius={999} backgroundColor="$accent">
+        {ringInner}
+      </YStack>
+    );
+  }
+  return (
+    <YStack
+      testID={testID ? `${testID}-seen-ring` : undefined}
+      padding={1}
+      borderRadius={999}
+      borderWidth={1}
+      borderColor="$borderColor"
+    >
+      {ringInner}
+    </YStack>
+  );
+}
 
 interface StatusTileProps {
   label: string;
@@ -85,12 +119,6 @@ export function StatusTile({
     </YStack>
   );
 
-  const ringInner = (
-    <YStack padding={2} borderRadius={999} backgroundColor="$background">
-      {avatar}
-    </YStack>
-  );
-
   // The + badge is a SIBLING of the tile button, laid over its ring: an
   // accessible parent hides a nested button from VoiceOver (4.1.2).
   return (
@@ -106,21 +134,9 @@ export function StatusTile({
         gap={8}
         pressStyle={PRESS_STYLE.control}
       >
-        {seen ? (
-          <YStack
-            testID={testID ? `${testID}-seen-ring` : undefined}
-            padding={1}
-            borderRadius={999}
-            borderWidth={1}
-            borderColor="$borderColor"
-          >
-            {ringInner}
-          </YStack>
-        ) : (
-          <YStack padding={2} borderRadius={999} backgroundColor="$accent">
-            {ringInner}
-          </YStack>
-        )}
+        <StoryRing seen={seen} testID={testID}>
+          {avatar}
+        </StoryRing>
         <Text fontSize={12} lineHeight={16} color="$color" numberOfLines={1}>
           {label}
         </Text>

@@ -57,6 +57,12 @@ describe('AdCard', () => {
     expect(screen.getByText('Try Duncit')).toBeOnTheScreen();
   });
 
+  it('says "Sponsored" once, as the label, for a tile with no title', () => {
+    renderWithProviders(<AdCard ad={{ ...ad(), ad_title: '' }} variant="tile" />);
+    expect(screen.getAllByText('Sponsored')).toHaveLength(1);
+    expect(screen.getByTestId('ad-card-a1-sponsored')).toHaveTextContent('Sponsored');
+  });
+
   it('renders an inert tile without a redirect url', () => {
     const openSpy = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
     renderWithProviders(<AdCard ad={ad()} variant="tile" />);

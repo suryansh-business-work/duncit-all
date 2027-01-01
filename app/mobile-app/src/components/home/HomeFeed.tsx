@@ -13,7 +13,6 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
 import { useBottomNavSpace } from '@/hooks/useBottomNavSpace';
 import { useBranding } from '@/hooks/useBranding';
 import { useCategoryDarkIcons } from '@/hooks/useCategoryDarkIcons';
-import { useClickstreamScroll } from '@/hooks/useClickstreamScroll';
 import { useDetailNav } from '@/hooks/useDetailNav';
 import { useHomeFeed, type HomePod } from '@/hooks/useHomeFeed';
 import { useHomeScrollTop } from '@/hooks/useHomeScrollTop';
@@ -30,6 +29,8 @@ import { HomePromoCards } from '@/components/home/HomePromoCards';
 import { AIRY_SPACE } from '@/components/ui-standard';
 import { HomeSearchRow } from '@/components/home/HomeSearchRow';
 import { HomeVibeChips } from '@/components/home/HomeVibeChips';
+import { StickyCategoryBar } from '@/components/home/StickyCategoryBar';
+import { useStickyCategories } from '@/components/home/useStickyCategories';
 import { OngoingPodsRail } from '@/components/home/OngoingPodsRail';
 import { PreviousPodsRail } from '@/components/home/PreviousPodsRail';
 import {
@@ -76,7 +77,7 @@ export function HomeFeed() {
   const isHost = meData?.me?.roles?.includes('HOST') ?? false;
 
   const scrollRef = useHomeScrollTop();
-  const onFeedScroll = useClickstreamScroll('home-feed');
+  const sticky = useStickyCategories();
 
   const isEmpty = hasData && featuredPods.length === 0 && clubsWithPods.length === 0;
   const openFeedPod = (pod: HomePod) => openPod(pod.club_slug, pod.pod_id, pod.id);
@@ -92,12 +93,12 @@ export function HomeFeed() {
         ref={scrollRef}
         flex={1}
         showsVerticalScrollIndicator={false}
-        onScroll={onFeedScroll}
-        scrollEventThrottle={120}
+        onScroll={sticky.onScroll}
+        scrollEventThrottle={32}
       >
         {/* The airy spacing: 24 gutter (rows pad themselves), 24 in the top cluster, 40 between sections. */}
         <YStack gap={AIRY_SPACE.section} paddingBottom={bottomSpace} testID="home-feed">
-          <YStack gap={AIRY_SPACE.cluster}>
+          <YStack testID="home-top" gap={AIRY_SPACE.cluster} onLayout={sticky.onTopLayout}>
             <Reveal index={0}>
               <HomeSearchRow
                 filterCount={activeFilterCount(filters, selectedCategoryId)}
@@ -164,6 +165,15 @@ export function HomeFeed() {
           </Reveal>
         </YStack>
       </RefreshScrollView>
+      {sticky.pinned ? (
+        <StickyCategoryBar
+          categories={vibeCategories}
+          selectedId={selectedCategoryId}
+          onSelect={setSelectedCategoryId}
+          allIcon={brandingData?.branding.home_all_vibe_icon_url}
+          darkIcons={darkIcons}
+        />
+      ) : null}
       {isHost ? (
         <CreatePodFab bottom={bottomSpace + 8} onPress={() => navigation.navigate('CreatePod')} />
       ) : null}

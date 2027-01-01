@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Alert, Box, Fab, Stack } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
@@ -10,6 +10,7 @@ import MarketingAskBanner from './MarketingAskBanner';
 import HomeNearbySection from './HomeNearbySection';
 import HomeClubsSection from './HomeClubsSection';
 import HomeVibeChips from './HomeVibeChips';
+import StickyCategoryBar from './StickyCategoryBar';
 import HomePromoCards from './HomePromoCards';
 import OngoingPodsRail from './OngoingPodsRail';
 import ClubRecommendationRow from './ClubRecommendationRow';
@@ -35,6 +36,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
   const [dateFilter, setDateFilter] = useState<DateFilter>('ALL');
   const [sortBy, setSortBy] = useState<SortBy>('DATE_ASC');
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const tilesRef = useRef<HTMLDivElement>(null);
 
   const {
     data,
@@ -112,7 +114,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
         followedUsers={followedUsers}
       />
       <MarketingAskBanner userId={me?.user_id} />
-      <Box data-tour="home-categories">
+      <Box ref={tilesRef} data-tour="home-categories">
         <HomeVibeChips
           categories={vibeCategories}
           selectedId={categoryId}
@@ -122,6 +124,14 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
         />
       </Box>
       </Stack>
+      <StickyCategoryBar
+        anchor={tilesRef}
+        categories={vibeCategories}
+        selectedId={categoryId}
+        onSelect={setCategoryId}
+        allIcon={branding?.home_all_vibe_icon_url}
+        darkIcons={darkIcons}
+      />
       <OngoingPodsRail pods={ongoingPods} />
       <HomeNearbySection
         pods={featuredPods}

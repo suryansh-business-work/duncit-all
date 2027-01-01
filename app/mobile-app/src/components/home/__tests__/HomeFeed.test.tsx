@@ -266,3 +266,56 @@ describe('HomeFeed', () => {
     expect(screen.getByTestId('home-feed')).toBeOnTheScreen();
   });
 });
+
+describe('HomeFeed past its category tiles', () => {
+  const scrollTo = (y: number) => ({
+    nativeEvent: {
+      contentOffset: { x: 0, y },
+      contentSize: { height: 3000, width: 390 },
+      layoutMeasurement: { height: 800, width: 390 },
+    },
+  });
+  const scroll = (y: number) => fireEvent.scroll(screen.getByTestId('home-feed'), scrollTo(y));
+  const measureTiles = () =>
+    fireEvent(screen.getByTestId('home-top'), 'layout', {
+      nativeEvent: { layout: { height: 240 } },
+    });
+  const bar = () => screen.queryByTestId('home-sticky-categories');
+
+  it('pins the categories as chips, and drops them back at the tiles', () => {
+    renderWithProviders(<HomeFeed />);
+    scroll(500);
+    expect(bar()).toBeNull();
+
+    measureTiles();
+    scroll(500);
+    expect(bar()).toBeOnTheScreen();
+    expect(screen.getByTestId('sticky-chip-cat1')).toHaveTextContent('Music');
+
+    scroll(100);
+    expect(bar()).toBeNull();
+  });
+
+  it('filters from a pinned chip, and from it back to all', () => {
+    renderWithProviders(<HomeFeed />);
+    measureTiles();
+    scroll(500);
+    const picked = () => (mockedFeed.mock.calls.at(-1) as unknown[])[0];
+
+    fireEvent.press(screen.getByTestId('sticky-chip-cat1'));
+    expect(picked()).toBe('cat1');
+    fireEvent.press(screen.getByTestId('sticky-chip-cat1'));
+    expect(picked()).toBe('');
+    fireEvent.press(screen.getByTestId('sticky-chip-cat1'));
+    fireEvent.press(screen.getByTestId('sticky-chip-all'));
+    expect(picked()).toBe('');
+  });
+
+  it('has nothing to pin with no categories', () => {
+    mockedFeed.mockReturnValue({ ...base, vibeCategories: [] });
+    renderWithProviders(<HomeFeed />);
+    measureTiles();
+    scroll(500);
+    expect(bar()).toBeNull();
+  });
+});

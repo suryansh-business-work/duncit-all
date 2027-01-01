@@ -57,8 +57,8 @@ interface VibeChipProps {
   onClick: () => void;
 }
 
-/** A pill for a sub-category in the second row. */
-function VibeChip({ testId, label, icon, selected, onClick }: Readonly<VibeChipProps>) {
+/** A compact pill: a sub-category in the second row, a category in the pinned bar. */
+export function VibeChip({ testId, label, icon, selected, onClick }: Readonly<VibeChipProps>) {
   const restSx = selected
     ? null
     : { bgcolor: 'background.paper', border: '1px solid var(--duncit-card-border)', '&:hover': { bgcolor: 'action.hover' } };

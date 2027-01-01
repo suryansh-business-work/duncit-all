@@ -4,7 +4,7 @@ import {
   heldStudioModes,
   studioModeFor,
   studioNeedsVerifiedEmail,
-  studioSwitchOrder,
+  studioSwitcherRows,
   canSwitchVenues,
   defaultVenueId,
   pickVenue,
@@ -47,7 +47,7 @@ export const venuesDemos: PackageDemo[] = [
         'Can switch at all': availableModes(mock.roles, access).length > 1,
         'Roles on the Studio page switcher': heldStudioModes(mock.roles, access),
         'The role the Studio opens on': opensOn,
-        'The sidebar’s list, top to bottom': studioSwitchOrder(mock.saved_mode, null, mock.roles, access),
+        'The sidebar’s list, top to bottom': studioSwitcherRows(mock.roles, access),
         'Studios shut until the email is verified': heldStudioModes(mock.roles, access).filter((mode) =>
           studioNeedsVerifiedEmail(mode, mock.is_email_verified),
         ),

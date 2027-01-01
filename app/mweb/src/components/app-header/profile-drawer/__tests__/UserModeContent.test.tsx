@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter } from 'react-router';
 import { ConfirmProvider } from '@duncit/dialogs';
-import { QUICK_ACCESS_STORAGE_KEY, type AutoPodActionCounts, type PartnerStudioMode, type ProfileMenuFlags } from '@duncit/utils';
+import { QUICK_ACCESS_STORAGE_KEY, type AutoPodActionCounts, type ProfileMenuFlags } from '@duncit/utils';
 import UserModeContent from '../UserModeContent';
 import { ACTIVE_ADS } from '../../../ads/useActiveAds';
 import type { StudioMode } from '../../../../studio-mode';
@@ -35,7 +35,6 @@ interface RenderProps {
   mode?: StudioMode;
   flags?: ProfileMenuFlags;
   badgeCounts?: Record<string, number>;
-  lastStudio?: PartnerStudioMode | null;
   autoPodCounts?: AutoPodActionCounts;
   onNavigate?: (to: string) => void;
   onSwitch?: (mode: StudioMode) => void;
@@ -52,7 +51,6 @@ function content(props: RenderProps) {
             mode={props.mode ?? 'USER'}
             flags={props.flags ?? {}}
             badgeCounts={props.badgeCounts}
-            lastStudio={props.lastStudio}
             autoPodCounts={props.autoPodCounts}
             onNavigate={props.onNavigate ?? vi.fn()}
             onSwitch={props.onSwitch ?? vi.fn()}
@@ -231,49 +229,43 @@ describe('UserModeContent — studios under the profile', () => {
       row.getAttribute('data-testid')?.replace('sidebar-studio-', '')
     );
 
-  it('shows the last used studio and the rest on Show more, in the same order', () => {
-    renderContent({ me: FULL_ME, roles: ALL, lastStudio: 'CLUB', flags: { products: true } });
-    expect(rows()).toEqual(['CLUB']);
-    const toggle = screen.getByRole('button', { name: 'Show more (3)' });
-    expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    fireEvent.click(toggle);
-    expect(rows()).toEqual(['CLUB', 'HOST', 'VENUE', 'ECOMM']);
-    expect(screen.getByText('Requests, slots and earnings')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Show less', expanded: true }));
-    expect(rows()).toEqual(['CLUB']);
+  it('lists User first, then every studio held, with User in effect by default', () => {
+    renderContent({ me: FULL_ME, roles: ALL, flags: { products: true } });
+    expect(rows()).toEqual(['USER', 'HOST', 'VENUE', 'ECOMM', 'CLUB']);
+    expect(screen.getByRole('heading', { name: 'Using Duncit as' })).toBeInTheDocument();
+    expect(screen.getByText('Explore and join pods')).toBeInTheDocument();
+    expect(screen.getByTestId('sidebar-studio-USER')).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByTestId('sidebar-studio-HOST')).not.toHaveAttribute('aria-current');
+    // Nothing is folded away behind a "Show more".
+    expect(screen.queryByRole('button', { name: /Show more/ })).not.toBeInTheDocument();
   });
 
-  it('lists nothing for a consumer, no Show more with one studio, and no brand while products are off', () => {
+  it('lists nothing for a consumer, and no brand while products are off', () => {
     const { rerender } = renderContent({ me: FULL_ME });
     expect(screen.queryByTestId('sidebar-studios')).not.toBeInTheDocument();
     expect(screen.getByText('jane@example.com')).toBeInTheDocument();
     rerender(content({ me: FULL_ME, roles: ['HOST', 'ECOMM_MANAGER'], flags: { products: false } }));
-    expect(rows()).toEqual(['HOST']);
-    expect(screen.queryByTestId('sidebar-studios-toggle')).not.toBeInTheDocument();
+    expect(rows()).toEqual(['USER', 'HOST']);
   });
 
-  it('marks the studio in effect, where the profile row goes back to User mode', () => {
+  it('marks the studio in effect, and goes back to User mode from its row', () => {
     const onSwitch = vi.fn();
     const onNavigate = vi.fn();
-    const { rerender } = renderContent({ me: FULL_ME, roles: ALL, mode: 'VENUE', onSwitch, onNavigate });
-    expect(rows()).toEqual(['VENUE']);
+    renderContent({ me: FULL_ME, roles: ALL, mode: 'VENUE', onSwitch, onNavigate });
     expect(screen.getByTestId('sidebar-studio-VENUE')).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByTestId('sidebar-studio-USER')).not.toHaveAttribute('aria-current');
     // The coin card is a consumer reward — it stays out of a studio.
     expect(screen.queryByTestId('sidebar-duncit-coin')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Switch to User' }));
+    fireEvent.click(screen.getByTestId('sidebar-studio-USER'));
     expect(onSwitch).toHaveBeenCalledWith('USER');
-    expect(onNavigate).not.toHaveBeenCalled();
-
-    rerender(content({ me: FULL_ME, roles: ALL, onSwitch, onNavigate }));
-    expect(screen.getByTestId('sidebar-studio-HOST')).not.toHaveAttribute('aria-current');
-    expect(within(screen.getByTestId('sidebar-identity')).getByText('User')).toBeInTheDocument();
+    // The profile row opens the profile in every mode.
+    expect(within(screen.getByTestId('sidebar-identity')).getByText('jane@example.com')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Open your profile' }));
     expect(onNavigate).toHaveBeenCalledWith('/profile');
   });
 
   it('counts the Auto Pods waiting on a role, capped at 9+', () => {
     renderContent({ me: FULL_ME, roles: ALL, autoPodCounts: { venue: 0, host: 12, club: 2 } });
-    fireEvent.click(screen.getByTestId('sidebar-studios-toggle'));
     expect(screen.getByTestId('sidebar-studio-HOST-count')).toHaveTextContent('9+');
     expect(screen.getByTestId('sidebar-studio-CLUB-count')).toHaveTextContent('2');
     expect(screen.queryByTestId('sidebar-studio-VENUE-count')).not.toBeInTheDocument();

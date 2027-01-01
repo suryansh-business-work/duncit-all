@@ -23,7 +23,7 @@ const colorState = {
 };
 vi.mock('../../../../ColorModeContext', () => ({ useColorMode: () => colorState }));
 
-const studioState = { mode: 'USER', lastStudio: null, setMode: vi.fn() };
+const studioState = { mode: 'USER', setMode: vi.fn() };
 vi.mock('../../../../StudioModeContext', () => ({ useStudioMode: () => studioState }));
 
 let flagValue = false;

@@ -1,18 +1,18 @@
-import { useState, type JSX } from 'react';
+import type { JSX } from 'react';
 import { Box, ButtonBase, Divider, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import CheckIcon from '@mui/icons-material/Check';
 import DashboardIcon from '@mui/icons-material/Dashboard';
-import ExpandLessIcon from '@mui/icons-material/ExpandLess';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import GroupsIcon from '@mui/icons-material/Groups';
 import Inventory2Icon from '@mui/icons-material/Inventory2';
+import PersonIcon from '@mui/icons-material/Person';
 import StorefrontIcon from '@mui/icons-material/Storefront';
-import { STUDIO_HINT_KEY, autoPodModeCount, type AutoPodActionCounts, type PartnerStudioMode } from '@duncit/utils';
+import { STUDIO_HINT_KEY, autoPodModeCount, type AutoPodActionCounts } from '@duncit/utils';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { STUDIO_LABEL_KEY, type StudioMode } from '../../../studio-mode';
 
-const ICONS: Record<PartnerStudioMode, JSX.Element> = {
+const ICONS: Record<StudioMode, JSX.Element> = {
+  USER: <PersonIcon />,
   HOST: <DashboardIcon />,
   VENUE: <StorefrontIcon />,
   ECOMM: <Inventory2Icon />,
@@ -20,7 +20,7 @@ const ICONS: Record<PartnerStudioMode, JSX.Element> = {
 };
 
 interface RowProps {
-  mode: PartnerStudioMode;
+  mode: StudioMode;
   active: boolean;
   /** Auto Pods waiting on this role. */
   waiting: number;
@@ -47,7 +47,7 @@ function StudioRow({ mode, active, waiting, onClick }: Readonly<RowProps>) {
     >
       <Box
         aria-hidden
-        sx={{ width: 44, height: 44, borderRadius: '50%', display: 'grid', placeItems: 'center', flexShrink: 0, bgcolor: 'action.hover', color: 'accent.main' }}
+        sx={{ width: 44, height: 44, borderRadius: '50%', display: 'grid', placeItems: 'center', flexShrink: 0, bgcolor: active ? 'primary.main' : 'action.hover', color: active ? 'primary.contrastText' : 'accent.main' }}
       >
         {ICONS[mode]}
       </Box>
@@ -73,44 +73,32 @@ function StudioRow({ mode, active, waiting, onClick }: Readonly<RowProps>) {
 }
 
 interface Props {
-  /** `studioSwitchOrder`'s list; at least one. */
-  studios: readonly PartnerStudioMode[];
+  /** `studioSwitcherRows`'s list; User first. */
+  studios: readonly StudioMode[];
   mode: StudioMode;
   counts: AutoPodActionCounts | null | undefined;
-  onOpen: (mode: PartnerStudioMode) => void;
+  onOpen: (mode: StudioMode) => void;
 }
 
 /**
- * The studios this account can open, under the profile in the same card: one
- * click jumps into it. Closed, the first one and "Show more"; the one in effect
- * carries the tick. Native twin: Sidebar/SidebarStudioList.
+ * "Using Duncit as", under the profile in the same card: User and every studio
+ * the account holds, one click away; the one in effect is marked and ticked.
+ * Native twin: Sidebar/SidebarStudioList.
  */
 export default function StudioList({ studios, mode, counts, onOpen }: Readonly<Props>) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-  const shown = open ? studios : studios.slice(0, 1);
   return (
     <Box data-testid="sidebar-studios">
-      {shown.map((studio, index) => (
+      <Divider />
+      <Typography component="h2" sx={{ px: 2.5, pt: 1.75, pb: 1, fontSize: 13, fontWeight: 700, color: 'text.secondary' }}>
+        {t('mweb.studioMode.heading')}
+      </Typography>
+      {studios.map((studio, index) => (
         <Box key={studio}>
           <Divider sx={{ ml: index === 0 ? 0 : 10 }} />
-          <StudioRow mode={studio} active={studio === mode} waiting={autoPodModeCount(counts, studio)} onClick={() => onOpen(studio)} />
+          <StudioRow mode={studio} active={studio === mode} waiting={studio === 'USER' ? 0 : autoPodModeCount(counts, studio)} onClick={() => onOpen(studio)} />
         </Box>
       ))}
-      {studios.length > 1 && (
-        <>
-          <Divider />
-          <ButtonBase
-            data-testid="sidebar-studios-toggle"
-            aria-expanded={open}
-            onClick={() => setOpen((was) => !was)}
-            sx={{ width: '100%', minHeight: 48, gap: 1, fontSize: 15, fontWeight: 600, color: 'accent.main' }}
-          >
-            {open ? t('mweb.studioMode.showLess') : t('mweb.studioMode.showMore', { vars: { count: studios.length - 1 } })}
-            {open ? <ExpandLessIcon aria-hidden /> : <ExpandMoreIcon aria-hidden />}
-          </ButtonBase>
-        </>
-      )}
     </Box>
   );
 }

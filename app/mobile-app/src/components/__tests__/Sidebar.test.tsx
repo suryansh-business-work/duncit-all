@@ -149,18 +149,18 @@ describe('Sidebar', () => {
     expect(mockPush).toHaveBeenCalledWith('Account');
   });
 
-  it('jumps into Host Studio on one tap and back to Home from the profile row', () => {
+  it('jumps into Host Studio on one tap and back to Home from the User row', () => {
     const onClose = jest.fn();
     renderWithProviders(<Sidebar onClose={onClose} />);
     fireEvent.press(screen.getByTestId('sidebar-studio-HOST'));
-    expect(useStudioModeStore.getState()).toMatchObject({ mode: 'HOST', lastStudio: 'HOST' });
+    expect(useStudioModeStore.getState()).toMatchObject({ mode: 'HOST' });
     expect(onClose).toHaveBeenCalledTimes(1);
     // The jump lands on the role's Studio screen, not its dashboard.
     expect(mockNavigate).toHaveBeenLastCalledWith(STUDIO_ROUTE.HOST);
     // Every role shares the same card layout.
     expect(screen.getByTestId('sidebar-grid-pod-history')).toBeOnTheScreen();
 
-    fireEvent.press(screen.getByTestId('sidebar-identity'));
+    fireEvent.press(screen.getByTestId('sidebar-studio-USER'));
     expect(useStudioModeStore.getState().mode).toBe('USER');
     expect(mockNavigate).toHaveBeenLastCalledWith('Home');
   });

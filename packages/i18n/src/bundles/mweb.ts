@@ -6422,7 +6422,9 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       ecomm: 'Brand Studio',
       club: 'Club Admin',
       switchTo: 'Switch to {mode}',
-      // The sidebar's list of studios, under the profile.
+      // The sidebar's "Using Duncit as" list, under the profile.
+      heading: 'Using Duncit as',
+      userHint: 'Explore and join pods',
       hostHint: 'Your pods, guests and earnings',
       venueHint: 'Requests, slots and earnings',
       ecommHint: 'Products and orders',

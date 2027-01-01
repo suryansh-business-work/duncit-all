@@ -58,7 +58,6 @@ export function Sidebar({ onClose }: Readonly<{ onClose: () => void }>) {
   const unreadChats = useChatUnreadTotal();
   const showProducts = flags.products === true;
   const studioMode = useStudioModeStore((s) => s.mode);
-  const lastStudio = useStudioModeStore((s) => s.lastStudio);
   const setStudioMode = useStudioModeStore((s) => s.setMode);
   // Products off drops the E-commerce studio from the switcher AND from a
   // persisted mode, so nobody is left sitting in a studio whose screens are gated.
@@ -137,7 +136,6 @@ export function Sidebar({ onClose }: Readonly<{ onClose: () => void }>) {
               account={me}
               roles={roles}
               mode={effectiveMode}
-              lastStudio={lastStudio}
               autoPodCounts={autoPods.counts}
               flags={flags}
               badgeCounts={{ chats: unreadChats }}

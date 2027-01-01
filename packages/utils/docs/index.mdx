@@ -449,7 +449,7 @@ exports:
   - 'EMAIL_GATED_STUDIO_MODES'
   - 'studioNeedsVerifiedEmail'
   - 'STUDIO_EMAIL_GATE_KEYS'
-  - 'studioSwitchOrder'
+  - 'studioSwitcherRows'
   - 'STUDIO_HINT_KEY'
   - 'VENUE_POD_PHASES'
   - 'venuePodPhase'
@@ -1218,12 +1218,12 @@ The Studio role switcher (mWeb and native). The sidebar lists the account's stud
 | --- | --- | --- |
 | `heldStudioModes` | `(roles, access?) => PartnerStudioMode[]` | The partner roles the switcher offers, in switcher order (`HOST`, `VENUE`, `ECOMM`, `CLUB`) — only the ones held, and never `ECOMM` while `access.products` is off. One entry means no switcher is drawn. |
 | `studioModeFor` | `(mode, roles, access?) => PartnerStudioMode \| null` | The role the Studio opens on: the remembered mode while it is still held, otherwise the first held role. `null` without a partner role. |
-| `studioSwitchOrder` | `(mode, last, roles, access?) => PartnerStudioMode[]` | The studios the sidebar lists under the profile: the one in effect first, else the last used, then the rest in switcher order. Empty without a partner role. |
-| `STUDIO_HINT_KEY` | `Record<PartnerStudioMode, string>` | The line under each studio's name in that list. |
+| `studioSwitcherRows` | `(roles, access?) => StudioMode[]` | The sidebar's "Using Duncit as" list under the profile: `USER` first, then every studio held, in switcher order. Empty without a partner role. |
+| `STUDIO_HINT_KEY` | `Record<StudioMode, string>` | The line under each row's name in that list, User included. |
 | `STUDIO_ROLE_LABEL_KEY` | `Record<PartnerStudioMode, string>` | The translation key of each role's short name on the switcher (Host, Venue, Brand, Club Admin). |
 
 ```ts
-import { heldStudioModes, studioModeFor, studioSwitchOrder } from '@duncit/utils';
+import { heldStudioModes, studioModeFor, studioSwitcherRows } from '@duncit/utils';
 
 const roles = ['VENUE_OWNER', 'ECOMM_MANAGER'];
 
@@ -1231,8 +1231,8 @@ heldStudioModes(roles);                       // ['VENUE', 'ECOMM']
 heldStudioModes(roles, { products: false });  // ['VENUE'] — one role, so no switcher
 studioModeFor('USER', roles);                 // 'VENUE' — first held role
 studioModeFor('ECOMM', roles);                // 'ECOMM' — the remembered role
-studioSwitchOrder('USER', 'ECOMM', roles);     // ['ECOMM', 'VENUE'] — the last used one leads
-studioSwitchOrder('USER', null, []);          // [] — a consumer has no studios
+studioSwitcherRows(roles);                    // ['USER', 'VENUE', 'ECOMM']
+studioSwitcherRows([]);                       // [] — a consumer has nothing to switch
 ```
 
 The Host, Venue and Club Admin studios stay shut until the account's email is verified. Both apps check this when someone opens the Studio, switches role, or lands on an Options page, and show the "verify your email first" message instead.

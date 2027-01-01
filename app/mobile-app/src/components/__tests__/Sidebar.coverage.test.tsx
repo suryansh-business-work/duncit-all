@@ -118,7 +118,6 @@ describe('Sidebar branch coverage', () => {
 
   it('jumps to the venue Studio screen after switching modes, keeping the card layout', () => {
     renderWithProviders(<Sidebar onClose={jest.fn()} />);
-    fireEvent.press(screen.getByTestId('sidebar-studios-toggle'));
     fireEvent.press(screen.getByTestId('sidebar-studio-VENUE'));
     // The unified card layout stays; switching jumps to the venue Studio screen.
     expect(screen.getByTestId('sidebar-grid-pod-history')).toBeOnTheScreen();

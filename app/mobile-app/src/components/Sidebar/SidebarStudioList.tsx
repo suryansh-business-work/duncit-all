@@ -1,19 +1,15 @@
-import { useState, type ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Separator, Text, XStack, YStack } from 'tamagui';
-import {
-  STUDIO_HINT_KEY,
-  autoPodModeCount,
-  type AutoPodActionCounts,
-  type PartnerStudioMode,
-} from '@duncit/utils';
+import { STUDIO_HINT_KEY, autoPodModeCount, type AutoPodActionCounts } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { STUDIO_LABEL_KEY, type StudioMode } from '@/utils/studio-mode';
 
-const ICONS: Record<PartnerStudioMode, ComponentProps<typeof MaterialIcons>['name']> = {
+const ICONS: Record<StudioMode, ComponentProps<typeof MaterialIcons>['name']> = {
+  USER: 'person',
   HOST: 'dashboard',
   VENUE: 'store',
   ECOMM: 'inventory-2',
@@ -21,7 +17,7 @@ const ICONS: Record<PartnerStudioMode, ComponentProps<typeof MaterialIcons>['nam
 };
 
 interface RowProps {
-  mode: PartnerStudioMode;
+  mode: StudioMode;
   active: boolean;
   /** Auto Pods waiting on this role. */
   waiting: number;
@@ -30,7 +26,7 @@ interface RowProps {
 
 function StudioRow({ mode, active, waiting, onPress }: Readonly<RowProps>) {
   const { t } = useTranslation();
-  const { accent } = useThemeColors();
+  const { accent, onPrimary } = useThemeColors();
   return (
     <XStack
       testID={`sidebar-studio-${mode}`}
@@ -54,9 +50,9 @@ function StudioRow({ mode, active, waiting, onPress }: Readonly<RowProps>) {
         borderRadius={22}
         alignItems="center"
         justifyContent="center"
-        backgroundColor="$soft"
+        backgroundColor={active ? '$primary' : '$soft'}
       >
-        <MaterialIcons name={ICONS[mode]} size={22} color={accent} />
+        <MaterialIcons name={ICONS[mode]} size={22} color={active ? onPrimary : accent} />
       </YStack>
       <YStack flex={1} minWidth={0} gap={2}>
         <Text numberOfLines={1} fontSize={16} fontWeight="600" color="$color">
@@ -88,9 +84,9 @@ function StudioRow({ mode, active, waiting, onPress }: Readonly<RowProps>) {
 }
 
 /**
- * The studios this account can open, under the profile in the same card: one
- * tap jumps into it. Closed, the first one and "Show more"; the one in effect
- * carries the tick. mWeb twin: profile-drawer/StudioList.
+ * "Using Duncit as", under the profile in the same card: User and every studio
+ * the account holds, one tap away; the one in effect is marked and ticked.
+ * mWeb twin: profile-drawer/StudioList.
  */
 export function SidebarStudioList({
   studios,
@@ -98,54 +94,38 @@ export function SidebarStudioList({
   counts,
   onOpen,
 }: Readonly<{
-  /** `studioSwitchOrder`'s list; at least one. */
-  studios: readonly PartnerStudioMode[];
+  /** `studioSwitcherRows`'s list; User first. */
+  studios: readonly StudioMode[];
   mode: StudioMode;
   counts: AutoPodActionCounts | undefined;
-  onOpen: (mode: PartnerStudioMode) => void;
+  onOpen: (mode: StudioMode) => void;
 }>) {
   const { t } = useTranslation();
-  const { accent } = useThemeColors();
-  const [open, setOpen] = useState(false);
-  const shown = open ? studios : studios.slice(0, 1);
   return (
     <YStack testID="sidebar-studios">
-      {shown.map((studio, index) => (
+      <Separator borderColor="$borderColor" />
+      <Text
+        accessibilityRole="header"
+        paddingHorizontal={20}
+        paddingTop={14}
+        paddingBottom={8}
+        fontSize={13}
+        fontWeight="700"
+        color="$muted"
+      >
+        {t('mweb.studioMode.heading')}
+      </Text>
+      {studios.map((studio, index) => (
         <YStack key={studio}>
           <Separator borderColor="$borderColor" marginLeft={index === 0 ? 0 : 80} />
           <StudioRow
             mode={studio}
             active={studio === mode}
-            waiting={autoPodModeCount(counts, studio)}
+            waiting={studio === 'USER' ? 0 : autoPodModeCount(counts, studio)}
             onPress={() => onOpen(studio)}
           />
         </YStack>
       ))}
-      {studios.length > 1 ? (
-        <>
-          <Separator borderColor="$borderColor" />
-          <XStack
-            testID="sidebar-studios-toggle"
-            role="button"
-            aria-expanded={open}
-            accessibilityState={{ expanded: open }}
-            tabIndex={0}
-            onPress={() => setOpen((was) => !was)}
-            alignItems="center"
-            justifyContent="center"
-            gap={8}
-            minHeight={48}
-            pressStyle={PRESS_STYLE.row}
-          >
-            <Text fontSize={15} fontWeight="600" color="$accent">
-              {open
-                ? t('mweb.studioMode.showLess')
-                : t('mweb.studioMode.showMore', { vars: { count: studios.length - 1 } })}
-            </Text>
-            <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={22} color={accent} />
-          </XStack>
-        </>
-      ) : null}
     </YStack>
   );
 }

@@ -2300,7 +2300,7 @@ export {
   heldStudioModes,
   studioModeFor,
   studioNeedsVerifiedEmail,
-  studioSwitchOrder,
+  studioSwitcherRows,
 } from './studio-switcher';
 export {
   buildDetailedOrderTimeline,

@@ -25,6 +25,7 @@ export function HowToBookScreen() {
         <YStack width="100%" aspectRatio={16 / 9} borderRadius={24} overflow="hidden">
           <Image
             testID="how-to-book-hero"
+            accessibilityIgnoresInvertColors
             source={HERO_PHOTO}
             resizeMode="cover"
             style={{ width: '100%', height: '100%' }}

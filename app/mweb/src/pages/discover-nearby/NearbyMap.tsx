@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Box, useTheme } from '@mui/material';
 import type { NearbyPlace } from '@duncit/utils';
@@ -75,6 +75,11 @@ export default function NearbyMap({ maps, centre, radiusKm, places, layer, selec
     return () => circle.setMap(null);
   }, [map, maps, centre, radiusKm, accent]);
 
+  const shield = useCallback(
+    (element: HTMLElement) => maps.OverlayView.preventMapHitsAndGesturesFrom?.(element),
+    [maps],
+  );
+
   const here = frame?.project(centre);
   return (
     <Box ref={setBox} data-testid="nearby-map" sx={{ position: 'absolute', inset: 0 }}>
@@ -101,6 +106,7 @@ export default function NearbyMap({ maps, centre, radiusKm, places, layer, selec
                   index={index}
                   selected={place.key === selectedKey}
                   onOpen={() => onOpenPlace(place)}
+                  shield={shield}
                 />
               );
             })}

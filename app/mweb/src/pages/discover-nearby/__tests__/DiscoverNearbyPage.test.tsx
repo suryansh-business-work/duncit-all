@@ -127,6 +127,8 @@ describe('DiscoverNearbyPage', () => {
     renderPage([nearbyMock([podRow('a', 26.86), podRow('b', 26.86), podRow('c', 26.87)])]);
     expect(await screen.findByTestId('map-stub')).toHaveTextContent('2 places 5 km theme');
     expect(screen.getByTestId('nearby-summary')).toHaveTextContent(fallbackT('discoverNearby.foundMany', { vars: { count: 3, radius: 5 } }));
+    // The same pods under the map, each one a way into its page.
+    expect(screen.getByTestId('nearby-strip-c')).toHaveTextContent('Pod c');
     expect(screen.queryByTestId('nearby-empty')).toBeNull();
   });
 

@@ -21,10 +21,11 @@ import NearbyMap from './NearbyMap';
 import NearbyToolbar from './NearbyToolbar';
 import NearbyMapStyle from './NearbyMapStyle';
 import NearbyPodDrawer from './NearbyPodDrawer';
+import NearbyPodStrip from './NearbyPodStrip';
 import { NearbyBanner, NearbyProblem } from './NearbyNotice';
 
-/** The app header above and the bottom nav below — the same room Explore's full-height page takes. */
-const PAGE_HEIGHT = 'calc(100dvh - 64px - 56px - env(safe-area-inset-bottom))';
+/** The app header above, the bottom nav below and the shell's top gutter, so the pod list under the map clears the nav. */
+const PAGE_HEIGHT = 'calc(100dvh - 64px - 56px - 24px - env(safe-area-inset-bottom))';
 
 /**
  * Discover pods near you: a radar while it finds the member and the pods, then
@@ -145,6 +146,7 @@ export default function DiscoverNearbyPage() {
         onFilter={() => setFilterOpen(true)}
       />
       <Box sx={{ position: 'relative', flex: 1, minHeight: 0 }}>{body()}</Box>
+      {ready && data && !maps.failed ? <NearbyPodStrip rows={data.nearbyPods} /> : null}
       <ResponsiveDialog
         testId="nearby-filter-dialog"
         open={filterOpen}

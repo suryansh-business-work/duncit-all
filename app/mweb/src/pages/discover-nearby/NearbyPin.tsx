@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Box, ButtonBase, Typography, alpha, keyframes } from '@mui/material';
 
 const pulse = keyframes`
@@ -23,6 +24,8 @@ interface Props {
   index: number;
   selected: boolean;
   onOpen: () => void;
+  /** Keeps a tap on the pin out of the map's own gestures, which would swallow it. */
+  shield: (element: HTMLElement) => void;
 }
 
 /**
@@ -31,12 +34,21 @@ interface Props {
  * opens the drawer, and its label says what is there. Motion stops for
  * prefers-reduced-motion.
  */
-export default function NearbyPin({ x, y, count, label, index, selected, onOpen }: Readonly<Props>) {
+export default function NearbyPin({ x, y, count, label, index, selected, onOpen, shield }: Readonly<Props>) {
+  const [button, setButton] = useState<HTMLButtonElement | null>(null);
+  // A shielded element stops its events there, before React's own listeners: the click is listened for on it.
+  useEffect(() => {
+    if (!button) return;
+    shield(button);
+    button.addEventListener('click', onOpen);
+    return () => button.removeEventListener('click', onOpen);
+  }, [button, shield, onOpen]);
+
   return (
     <ButtonBase
+      ref={setButton}
       aria-label={label}
       aria-pressed={selected}
-      onClick={onOpen}
       data-testid="nearby-pin"
       sx={(theme) => ({
         position: 'absolute',

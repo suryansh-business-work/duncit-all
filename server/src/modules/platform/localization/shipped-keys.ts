@@ -15873,6 +15873,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "discoverNearby.noLocationTitle": "Location needed",
   "discoverNearby.pinMany": "{count} pods, {distance} km away",
   "discoverNearby.pinOne": "{title}, {distance} km away",
+  "discoverNearby.podList": "Pods on the map",
   "discoverNearby.retry": "Try again",
   "discoverNearby.searching": "Searching nearby pods…",
   "discoverNearby.searchingHint": "Looking within {radius} km of you",

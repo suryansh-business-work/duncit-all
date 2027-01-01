@@ -50,9 +50,11 @@ export function AskActionCard({ action, canRollback, onDecide, onRollback }: Rea
             {t(actionStatusKey(action.status))}
           </Text>
         </XStack>
-        <Text fontSize={12} color="$muted">
-          {destructive ? t('askDuncit.action.destructiveHint') : t('askDuncit.action.hint')}
-        </Text>
+        {pending ? (
+          <Text fontSize={12} color="$muted">
+            {destructive ? t('askDuncit.action.destructiveHint') : t('askDuncit.action.hint')}
+          </Text>
+        ) : null}
         <AskActionChanges preview={action.args_preview} />
         {action.error_message ? (
           <Text fontSize={12} color="$danger" role="alert">

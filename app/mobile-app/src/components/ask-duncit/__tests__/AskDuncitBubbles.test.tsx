@@ -150,6 +150,8 @@ describe('AskActionCard', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(
       'Change your phone number from Contact details.',
     );
+    // Nothing is waiting for approval any more, so the card stops promising it.
+    expect(screen.queryByText(/until you approve/)).toBeNull();
   });
 });
 

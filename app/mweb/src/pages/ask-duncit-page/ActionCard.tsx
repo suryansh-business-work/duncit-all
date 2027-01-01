@@ -48,9 +48,11 @@ export default function ActionCard({ action, canRollback, onDecide, onRollback }
         </Typography>
         <Chip size="small" color={STATUS_COLOR[action.status] ?? 'default'} label={t(actionStatusKey(action.status))} />
       </Stack>
-      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 1 }}>
-        {destructive ? t('askDuncit.action.destructiveHint') : t('askDuncit.action.hint')}
-      </Typography>
+      {pending && (
+        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 1 }}>
+          {destructive ? t('askDuncit.action.destructiveHint') : t('askDuncit.action.hint')}
+        </Typography>
+      )}
       <ActionChanges preview={action.args_preview} />
       {action.error_message && (
         <Typography variant="caption" role="alert" sx={{ color: 'error.main', display: 'block', mb: 1 }}>

@@ -49,6 +49,38 @@ export function pruneEmptyArgs(args: Record<string, unknown>, schema: JsonSchema
   return pruneObject(args, schema);
 }
 
+/**
+ * A model shown a parameter as "input.first_name" sometimes sends that whole
+ * name as the key, which the tool refuses as an unknown parameter. Such a key
+ * is put back as the object it means. Only a dotted key whose first part is a
+ * parameter of the tool is read this way; anything else is left for the tool's
+ * own validation to refuse.
+ */
+export function nestDottedArgs(args: Record<string, unknown>, schema: JsonSchema | undefined): Record<string, unknown> {
+  const properties = schema?.properties ?? {};
+  const nested: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(args)) {
+    const path = key.split('.');
+    const dotted = !Object.hasOwn(properties, key) && Object.hasOwn(properties, path[0]) && path.every(isSafeSegment);
+    placeAt(nested, dotted ? path : [key], value);
+  }
+  return nested;
+}
+
+const isSafeSegment = (segment: string): boolean => segment !== '' && segment !== '__proto__';
+
+/** Put `value` at `path`, keeping what the same object already holds there. */
+function placeAt(target: Record<string, unknown>, [head, ...rest]: string[], value: unknown): void {
+  const current = Object.hasOwn(target, head) ? target[head] : undefined;
+  if (rest.length === 0) {
+    target[head] = isPlainObject(current) && isPlainObject(value) ? { ...current, ...value } : value;
+    return;
+  }
+  const child = isPlainObject(current) ? { ...current } : {};
+  target[head] = child;
+  placeAt(child, rest, value);
+}
+
 const MODEL_ONLY_LINES = /^(Nothing was saved\.|Ask the user for)/;
 
 /**

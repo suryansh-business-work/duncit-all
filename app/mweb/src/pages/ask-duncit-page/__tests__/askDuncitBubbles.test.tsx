@@ -84,6 +84,8 @@ describe('ActionCard', () => {
   it('shows why a change failed', () => {
     render(<ActionCard action={action({ status: 'FAILED', error_message: 'Change your phone number from Contact details.' })} canRollback onDecide={vi.fn()} onRollback={vi.fn()} />);
     expect(screen.getByRole('alert')).toHaveTextContent('Change your phone number from Contact details.');
+    // Nothing is waiting for approval any more, so the card stops promising it.
+    expect(screen.queryByText(fallbackT('askDuncit.action.hint'))).not.toBeInTheDocument();
   });
 
   it('warns that a destructive change removes or cancels something', () => {

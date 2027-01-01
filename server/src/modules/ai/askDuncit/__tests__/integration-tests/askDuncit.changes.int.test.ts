@@ -97,6 +97,12 @@ describe('a change the person asked for', () => {
     expect((await lastAction())?.args).toEqual({ input: { first_name: 'Suryansh', last_name: 'Sri', is_pet_owner: false } });
   });
 
+  it('reads dotted names as the object they mean, so the change is not refused', async () => {
+    const dotted = { 'input.first_name': 'Suryansh', 'input.last_name': 'Sharma' };
+    await callTool(turn('MEMBER', [updateProfile]), await idsFor(), updateProfile.name, dotted, 'Change my name');
+    expect((await lastAction())?.args).toEqual({ input: { first_name: 'Suryansh', last_name: 'Sharma' } });
+  });
+
   it('runs at once without the blanks when the role needs no approval', async () => {
     run.mockResolvedValue({ result: {}, outcome: { ok: true, data: { id: ME } } });
     await callTool(turn('MEMBER', [updateProfile], false), await idsFor(), updateProfile.name, whatTheModelSent, 'Change my name');

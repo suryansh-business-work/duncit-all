@@ -7,26 +7,6 @@ import { renderWithProviders } from '@/utils/test-utils';
 jest.mock('@/hooks/useProfilePods', () => ({ useProfilePods: jest.fn() }));
 const mockOpenPod = jest.fn();
 jest.mock('@/hooks/useDetailNav', () => ({ useDetailNav: () => ({ openPod: mockOpenPod }) }));
-// The card is the home feed's (own spec); here it reports the width it was given.
-jest.mock('@/components/home/PodCard', () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { Pressable, Text } = require('react-native');
-  return {
-    PodCard: ({
-      pod,
-      width,
-      onPress,
-    }: {
-      pod: { id: string };
-      width: number;
-      onPress: () => void;
-    }) => (
-      <Pressable testID={`pod-card-${pod.id}`} onPress={onPress}>
-        <Text testID={`pod-card-${pod.id}-width`}>{String(width)}</Text>
-      </Pressable>
-    ),
-  };
-});
 // The card's own states are covered in RequestEventCard.test.
 jest.mock('@/components/event-request', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -40,25 +20,29 @@ jest.mock('@/components/event-request', () => {
 
 const mockPods = useProfilePods as jest.Mock;
 const HOUR = 3_600_000;
-const upcoming = {
-  id: 'p1',
-  pod_id: 'POD-1',
+const pod = (id: string, startsIn: number, over: Record<string, unknown> = {}) => ({
+  id,
+  pod_id: `POD-${id}`,
+  pod_title: `Pod ${id}`,
   club_slug: 'club-1',
-  pod_date_time: new Date(Date.now() + 48 * HOUR).toISOString(),
-  pod_end_date_time: new Date(Date.now() + 50 * HOUR).toISOString(),
-};
-const past = {
-  id: 'p0',
-  pod_id: 'POD-0',
-  club_slug: 'club-1',
-  pod_date_time: new Date(Date.now() - 72 * HOUR).toISOString(),
-  pod_end_date_time: new Date(Date.now() - 70 * HOUR).toISOString(),
-};
+  pod_date_time: new Date(Date.now() + startsIn * HOUR).toISOString(),
+  pod_end_date_time: new Date(Date.now() + (startsIn + 2) * HOUR).toISOString(),
+  pod_type: 'PAID',
+  pod_amount: 500,
+  no_of_spots: 10,
+  seats_taken: 4,
+  pod_attendees: [],
+  host_names: ['Asha', 'Ravi'],
+  pod_images_and_videos: [],
+  place_label: 'Cafe',
+  place_detail: null,
+  ...over,
+});
+const upcoming = pod('p1', 48);
+const past = pod('p0', -72);
 
 const answer = (over: Partial<{ pods: unknown[]; isLoading: boolean; error: unknown }> = {}) =>
   mockPods.mockReturnValue({ pods: [], isLoading: false, error: undefined, ...over });
-
-const layout = (width: number) => ({ nativeEvent: { layout: { width, height: 400, x: 0, y: 0 } } });
 
 beforeEach(() => {
   mockPods.mockReset();
@@ -106,7 +90,7 @@ describe('ProfilePodsPanel', () => {
   it('offers it under the pods when every hosted pod is over', () => {
     answer({ pods: [past] });
     renderWithProviders(<ProfilePodsPanel userId="u1" kind="hosted" requestFromHost="Asha" />);
-    expect(screen.getByTestId('pod-card-p0')).toBeOnTheScreen();
+    expect(screen.getByTestId('pod-card-POD-p0')).toBeOnTheScreen();
     expect(screen.getByTestId('request-event-card')).toBeOnTheScreen();
   });
 
@@ -114,31 +98,65 @@ describe('ProfilePodsPanel', () => {
     answer({ pods: [past, upcoming] });
     renderWithProviders(<ProfilePodsPanel userId="u1" kind="hosted" requestFromHost="Asha" />);
     expect(screen.queryByTestId('request-event-card')).toBeNull();
-    fireEvent.press(screen.getByTestId('pod-card-p1'));
-    expect(mockOpenPod).toHaveBeenCalledWith('club-1', 'POD-1', 'p1');
+    fireEvent.press(screen.getByTestId('pod-card-POD-p1'));
+    expect(mockOpenPod).toHaveBeenCalledWith('club-1', 'POD-p1', 'p1');
   });
 
-  it("sizes the cards to the panel's own width once it is laid out", () => {
-    answer({ pods: [upcoming] });
+  it('shows what is coming as cards with the latest two past pods under them', () => {
+    answer({ pods: [pod('old', -200), past, pod('older', -300), upcoming] });
     renderWithProviders(<ProfilePodsPanel userId="u1" kind="joined" />);
-    // Before the first layout the window answers (jest's 750 wide), capped at 520.
-    expect(screen.getByTestId('pod-card-p1-width')).toHaveTextContent('520');
+    expect(screen.getByTestId('profile-pods-pill-upcoming')).toHaveTextContent('Upcoming 1');
+    expect(screen.getByTestId('profile-pods-pill-past')).toHaveTextContent('Past 3');
+    expect(screen.getByTestId('pod-card-POD-p1-who')).toHaveTextContent('Hosted by Asha, Ravi');
+    expect(screen.getByTestId('pod-card-POD-p1-when')).toHaveTextContent(/Cafe$/);
+    expect(screen.queryByTestId('pod-card-POD-p1-bar')).toBeNull();
+    expect(screen.getByTestId('pod-card-POD-p0')).toBeOnTheScreen();
+    expect(screen.getByTestId('pod-card-POD-old')).toBeOnTheScreen();
+    expect(screen.queryByTestId('pod-card-POD-older')).toBeNull();
 
-    // A 400-wide panel leaves 368 between its 16px side paddings.
-    fireEvent(screen.getByTestId('profile-pods-joined'), 'layout', layout(400));
-    expect(screen.getByTestId('pod-card-p1-width')).toHaveTextContent('368');
-
-    // A wide panel is still capped.
-    fireEvent(screen.getByTestId('profile-pods-joined'), 'layout', layout(900));
-    expect(screen.getByTestId('pod-card-p1-width')).toHaveTextContent('520');
+    fireEvent.press(screen.getByTestId('profile-pods-pill-past'));
+    expect(screen.getByTestId('pod-card-POD-older')).toBeOnTheScreen();
+    expect(screen.queryByTestId('pod-card-POD-p1')).toBeNull();
+    fireEvent.press(screen.getByTestId('pod-card-POD-older'));
+    expect(mockOpenPod).toHaveBeenCalledWith('club-1', 'POD-older', 'older');
   });
 
-  it('falls back to the window when the panel reports no room', () => {
+  it('shows how full a hosted pod is, and only a count where seats are unlimited', () => {
+    answer({
+      pods: [
+        upcoming,
+        pod('open', 72, { no_of_spots: 0, host_names: [], pod_images_and_videos: [] }),
+      ],
+    });
+    renderWithProviders(<ProfilePodsPanel userId="u1" kind="hosted" />);
+    expect(screen.getByTestId('pod-card-POD-p1-who')).toHaveTextContent('4 of 10 seats');
+    expect(screen.getByTestId('pod-card-POD-p1-bar')).toBeOnTheScreen();
+    expect(screen.getByTestId('pod-card-POD-open-who')).toHaveTextContent('4 joined');
+    expect(screen.queryByTestId('pod-card-POD-open-bar')).toBeNull();
+  });
+
+  it('says when one of the two lists is empty', () => {
     answer({ pods: [upcoming] });
     renderWithProviders(<ProfilePodsPanel userId="u1" kind="joined" />);
-    fireEvent(screen.getByTestId('profile-pods-joined'), 'layout', layout(400));
-    expect(screen.getByTestId('pod-card-p1-width')).toHaveTextContent('368');
-    fireEvent(screen.getByTestId('profile-pods-joined'), 'layout', layout(20));
-    expect(screen.getByTestId('pod-card-p1-width')).toHaveTextContent('520');
+    expect(screen.queryByTestId('profile-pods-none-upcoming')).toBeNull();
+    fireEvent.press(screen.getByTestId('profile-pods-pill-past'));
+    expect(screen.getByTestId('profile-pods-none-past')).toHaveTextContent('No past pods yet.');
+  });
+
+  it('names no host where the pod has none, and shows a photo or a video cover', () => {
+    answer({
+      pods: [
+        pod('img', 24, {
+          host_names: [],
+          pod_images_and_videos: [{ url: 'https://ik.imagekit.io/d/a.jpg', type: 'IMAGE' }],
+        }),
+        pod('vid', 48, {
+          pod_images_and_videos: [{ url: 'https://ik.imagekit.io/d/a.mp4', type: 'VIDEO' }],
+        }),
+      ],
+    });
+    renderWithProviders(<ProfilePodsPanel userId="u1" kind="joined" />);
+    expect(screen.getByTestId('pod-card-POD-img-who')).toHaveTextContent('');
+    expect(screen.getByTestId('pod-card-POD-vid')).toBeOnTheScreen();
   });
 });

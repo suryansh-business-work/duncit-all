@@ -922,6 +922,12 @@ export {
 } from './pod-phase';
 export { profilePostColumns, type ProfilePostTile } from './profile-grid';
 export {
+  PROFILE_PAST_PREVIEW,
+  profilePodTimeline,
+  seatFill,
+  type ProfilePodTimeline,
+} from './profile-pods';
+export {
   hostPodSection,
   splitHostPods,
   type HostPodSection,

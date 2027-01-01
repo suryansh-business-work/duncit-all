@@ -453,6 +453,10 @@ exports:
   - 'STUDIO_HINT_KEY'
   - 'profilePostColumns'
   - 'ProfilePostTile'
+  - 'PROFILE_PAST_PREVIEW'
+  - 'profilePodTimeline'
+  - 'seatFill'
+  - 'ProfilePodTimeline'
   - 'VENUE_POD_PHASES'
   - 'venuePodPhase'
   - 'podsByPhase'
@@ -6619,3 +6623,11 @@ import { profilePostColumns } from '@duncit/utils';
 
 const [left, right] = profilePostColumns(posts); // { post, ratio }[]
 ```
+
+## Profile pod timeline
+
+The Joined Pods and My Pods tabs of a profile show an Upcoming and a Past list.
+`profilePodTimeline(pods)` puts what is running or still to come first, soonest
+first, and what is over latest first. The Upcoming view previews
+`PROFILE_PAST_PREVIEW` past pods; `seatFill(taken, total)` fills the seat bar.
+

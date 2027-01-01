@@ -78,6 +78,7 @@ export function HostDraftPodsScreen() {
   return (
     <HostPodsTabScreen
       page="drafts"
+      createAtEnd
       title={t('mweb.studioOptions.draftPods')}
       testID="host-draft-pods-screen"
       before={<AutosavedDrafts />}

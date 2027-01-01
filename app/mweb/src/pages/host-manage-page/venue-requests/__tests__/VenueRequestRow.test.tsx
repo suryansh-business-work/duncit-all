@@ -110,6 +110,13 @@ describe('VenueRequestRow', () => {
     expect(screen.getByTestId('venue-request-row-p1')).toHaveTextContent('—');
   });
 
+  it('shows a dash for a date the request does not carry', () => {
+    renderRow(pod({ created_at: null, pod_date_time: null }));
+    const row = screen.getByTestId('venue-request-row-p1');
+    expect(row).toHaveTextContent('Event date: —');
+    expect(row).toHaveTextContent('Requested on: —');
+  });
+
   it('gives the menu this pod and the row handlers', () => {
     const handlers = renderRow(pod());
     const menu = screen.getByTestId('menu-stub');

@@ -24,10 +24,31 @@ interface Props {
   renderRow: (pod: HostPodsPageRow, actions: HostPodRowActions) => ReactNode;
   /** Shown above the tabs (the commission banner, the autosaved drafts). */
   before?: ReactNode;
+  /** Requested and Draft Pods keep Create a Pod under the list, quietly. */
+  createAtEnd?: boolean;
+}
+
+/** Create a Pod, full width: the primary action on top, or quietly under a list. */
+function CreatePodButton({ testId, variant }: Readonly<{ testId: string; variant: 'contained' | 'outlined' }>) {
+  const { t } = useTranslation();
+  return (
+    <DuncitButton
+      component={RouterLink}
+      to="/create-pod"
+      variant={variant}
+      color={variant === 'outlined' ? 'inherit' : 'primary'}
+      size="large"
+      fullWidth
+      startIcon={<AddIcon />}
+      data-testid={`${testId}-create`}
+    >
+      {t('mweb.hostManage.createAPod')}
+    </DuncitButton>
+  );
 }
 
 /** The tabs and list of one Host Studio pod page, inside the shared actions provider. */
-function PodsTabBody({ page, testId, renderRow, before }: Readonly<Omit<Props, 'titleKey'>>) {
+function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<Omit<Props, 'titleKey'>>) {
   const { t } = useTranslation();
   const tabs = HOST_POD_TABS[page];
   const items: DuncitTabItem<string>[] = tabs.map((tab) => ({ value: tab.key, label: t(tab.labelKey), testId: `${testId}-tab-${tab.key}` }));
@@ -70,6 +91,8 @@ function PodsTabBody({ page, testId, renderRow, before }: Readonly<Omit<Props, '
     body = list.rows.map((pod) => <RowGroup key={pod.id}>{renderRow(pod, rowProps(pod))}</RowGroup>);
   }
   const listed = !list.loading && !list.errorMessage && list.rows.length > 0;
+  // The empty state already offers to create one.
+  const empty = !list.loading && !list.errorMessage && list.rows.length === 0;
 
   return (
     <Stack spacing={2}>
@@ -96,6 +119,7 @@ function PodsTabBody({ page, testId, renderRow, before }: Readonly<Omit<Props, '
           {t('studioMenu.pods.showMore')}
         </DuncitButton>
       ) : null}
+      {createAtEnd && !empty ? <CreatePodButton testId={testId} variant="outlined" /> : null}
       <HostPodFiltersSheet
         open={filtersOpen}
         initial={list.filters}
@@ -118,16 +142,14 @@ function PodsTabBody({ page, testId, renderRow, before }: Readonly<Omit<Props, '
  * Pods): back + title, Create a Pod as the one primary action, its tabs with
  * their server counts, a search, the rows and an empty state with one action.
  */
-export default function HostPodsTabPage({ page, titleKey, testId, renderRow, before }: Readonly<Props>) {
+export default function HostPodsTabPage({ page, titleKey, testId, renderRow, before, createAtEnd = false }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
     <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%', py: 2 }} data-testid={testId}>
       <StudioPageHeader title={t(titleKey)} back />
-      <DuncitButton component={RouterLink} to="/create-pod" variant="contained" size="large" fullWidth startIcon={<AddIcon />} data-testid={`${testId}-create`}>
-        {t('mweb.hostManage.createAPod')}
-      </DuncitButton>
+      {createAtEnd ? null : <CreatePodButton testId={testId} variant="contained" />}
       <HostPodActionsBridge>
-        <PodsTabBody page={page} testId={testId} renderRow={renderRow} before={before} />
+        <PodsTabBody page={page} testId={testId} renderRow={renderRow} before={before} createAtEnd={createAtEnd} />
       </HostPodActionsBridge>
     </Stack>
   );

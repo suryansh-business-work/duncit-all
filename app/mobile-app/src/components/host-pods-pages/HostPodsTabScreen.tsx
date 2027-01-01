@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, YStack } from 'tamagui';
 import {
   HOST_POD_TABS,
@@ -18,10 +17,10 @@ import { RowGroup } from '@/components/host-manage/RowGroup';
 import { useHostPodSheets } from '@/components/host-manage/HostPodsSection/useHostPodSheets';
 import type { HostPod } from '@/hooks/useHostPods';
 import { useHostPodsTab, type HostPodsPageRow } from '@/hooks/useHostPodsTab';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { CreatePodButton } from './CreatePodButton';
 import { HostPodFiltersSheet } from './HostPodFiltersSheet';
 import { HostPodsSearchRow } from './HostPodsSearchRow';
 
@@ -40,6 +39,8 @@ interface Props {
   renderRow: (pod: HostPodsPageRow, handlers: PodRowHandlers) => ReactNode;
   /** Above the tabs: the commission banner, the autosaved drafts. */
   before?: ReactNode;
+  /** Requested and Draft Pods keep Create a Pod under the list, quietly. */
+  createAtEnd?: boolean;
 }
 
 /**
@@ -48,9 +49,15 @@ interface Props {
  * search, Type / Price filters, the rows and an empty state with one action.
  * The twin of mWeb's HostPodsTabPage.
  */
-export function HostPodsTabScreen({ page, title, testID, renderRow, before }: Readonly<Props>) {
+export function HostPodsTabScreen({
+  page,
+  title,
+  testID,
+  renderRow,
+  before,
+  createAtEnd = false,
+}: Readonly<Props>) {
   const { t } = useTranslation();
-  const { onPrimary } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const tabs = HOST_POD_TABS[page];
   const [tabKey, setTabKey] = useState(tabs[0].key);
@@ -124,18 +131,15 @@ export function HostPodsTabScreen({ page, title, testID, renderRow, before }: Re
     );
   }
   const listed = !list.isLoading && !list.failed && list.rows.length > 0;
+  // The empty state already offers to create one.
+  const empty = !list.isLoading && !list.failed && list.rows.length === 0;
+  const createButton = <CreatePodButton testID={`${testID}-create`} quiet={createAtEnd} />;
 
   return (
     <StackScreen header title={title} testID={testID}>
       <RefreshScrollView showsVerticalScrollIndicator={false}>
         <YStack gap={16} padding={16} paddingBottom={48}>
-          <DuncitButton
-            label={t('mweb.hostManage.createAPod')}
-            icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
-            onPress={() => navigation.navigate('CreatePod')}
-            testID={`${testID}-create`}
-            fullWidth
-          />
+          {createAtEnd ? null : createButton}
           {before}
           {tabs.length > 1 ? (
             <PillTabs
@@ -169,6 +173,7 @@ export function HostPodsTabScreen({ page, title, testID, renderRow, before }: Re
               fullWidth
             />
           ) : null}
+          {createAtEnd && !empty ? createButton : null}
           <Text fontSize={13} color="$muted" textAlign="center" testID={`${testID}-total`}>
             {t('studioMenu.pods.count', { vars: { count: list.total } })}
           </Text>

@@ -53,24 +53,29 @@ export function VenueRequestReach({ podId }: Readonly<{ podId: string }>) {
 
   return (
     <YStack gap={6}>
-      <XStack gap={8}>
-        <DuncitButton
-          testID={`venue-request-contact-${podId}`}
-          label={t('availability.offers.chat.contact')}
-          variant="outline"
-          size="sm"
-          loading={loading}
-          icon={<MaterialIcons name="contact-phone" size={16} color={accent} />}
-          onPress={() => fireAndForget(showContact())}
-        />
-        <DuncitButton
-          testID={`venue-request-chat-${podId}`}
-          label={t('mweb.venueChat.chatWithVenue')}
-          variant="soft"
-          size="sm"
-          icon={<MaterialIcons name="chat-bubble-outline" size={16} color={accent} />}
-          onPress={() => navigation.navigate('VenueChat', { podId })}
-        />
+      {/* Two equal halves: talk to the venue, or get its number. */}
+      <XStack gap={12}>
+        <YStack flex={1}>
+          <DuncitButton
+            testID={`venue-request-chat-${podId}`}
+            label={t('mweb.venueChat.chatWithVenue')}
+            variant="soft"
+            fullWidth
+            icon={<MaterialIcons name="chat-bubble-outline" size={18} color={accent} />}
+            onPress={() => navigation.navigate('VenueChat', { podId })}
+          />
+        </YStack>
+        <YStack flex={1}>
+          <DuncitButton
+            testID={`venue-request-contact-${podId}`}
+            label={t('availability.offers.chat.contact')}
+            variant="soft"
+            fullWidth
+            loading={loading}
+            icon={<MaterialIcons name="contact-phone" size={18} color={accent} />}
+            onPress={() => fireAndForget(showContact())}
+          />
+        </YStack>
       </XStack>
       {failed ? (
         <Text

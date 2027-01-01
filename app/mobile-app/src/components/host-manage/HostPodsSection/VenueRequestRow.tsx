@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { PodThumb } from '@/components/host-manage/PodThumb';
@@ -9,35 +8,9 @@ import {
   TypePill,
   WarningNote,
 } from '@/components/host-manage/HostRowParts';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { VenueApprovalChip } from '@/utils/venue-approval';
 import { PRESS_STYLE } from '@duncit/buttons-native';
-
-type FactIcon = 'place' | 'schedule-send' | 'event-available';
-
-interface FactProps {
-  icon: FactIcon;
-  label: string;
-  value: string;
-  /** Resolved once by the row — @expo/vector-icons takes a colour string. */
-  tint: string;
-}
-
-/** One labelled fact on the row — the venue, and the two dates. */
-function RequestFact({ icon, label, value, tint }: Readonly<FactProps>) {
-  return (
-    <XStack alignItems="center" gap={6}>
-      <MaterialIcons name={icon} size={14} color={tint} />
-      <Text fontSize={12} color="$muted" numberOfLines={1} flex={1}>
-        {label}:{' '}
-        <Text fontSize={12} fontWeight="600" color="$color">
-          {value}
-        </Text>
-      </Text>
-    </XStack>
-  );
-}
 
 interface Props {
   id: string;
@@ -85,10 +58,9 @@ export function VenueRequestRow({
   onActions,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { muted } = useThemeColors();
 
   return (
-    <YStack gap={10} paddingHorizontal={16} paddingVertical={14}>
+    <YStack gap={12} paddingHorizontal={16} paddingVertical={16}>
       <XStack alignItems="flex-start" gap={8}>
         <XStack
           testID={`venue-request-open-${id}`}
@@ -102,36 +74,24 @@ export function VenueRequestRow({
           pressStyle={PRESS_STYLE.row}
         >
           <PodThumb uri={cover} />
-          <YStack flex={1} gap={2}>
-            <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
+          <YStack flex={1} gap={4}>
+            <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={2}>
               {title}
             </Text>
-            <RequestFact
-              icon="place"
-              label={t('mweb.common.venue')}
-              value={venueName}
-              tint={muted}
-            />
-            <RequestFact
-              icon="schedule-send"
-              label={t('mweb.hostManage.requestedOn')}
-              value={requestedOn}
-              tint={muted}
-            />
-            <RequestFact
-              icon="event-available"
-              label={t('mweb.hostManage.eventDate')}
-              value={eventDate}
-              tint={muted}
-            />
-            {approval ? (
-              <YStack paddingTop={4}>
+            <Text fontSize={13} color="$muted" numberOfLines={1}>
+              {venueName}
+            </Text>
+            <Text fontSize={13} color="$muted">
+              {t('mweb.hostManage.eventDate')}: {eventDate}
+            </Text>
+            <XStack flexWrap="wrap" gap={8} paddingTop={4}>
+              <TypePill label={typeLabel} free={free} />
+              {approval ? (
                 <ApprovalPill approval={approval} testID={`venue-request-approval-${id}`} />
-              </YStack>
-            ) : null}
+              ) : null}
+            </XStack>
           </YStack>
         </XStack>
-        <TypePill label={typeLabel} free={free} />
         <OverflowButton
           testID={`venue-request-actions-${id}`}
           label={t('mweb.hostManage.podActions')}
@@ -139,6 +99,9 @@ export function VenueRequestRow({
         />
       </XStack>
 
+      <Text fontSize={13} color="$muted">
+        {t('mweb.hostManage.requestedOn')}: {requestedOn}
+      </Text>
       {rejectedNote ? (
         <WarningNote testID={`venue-request-note-${id}`} text={rejectedNote} />
       ) : null}

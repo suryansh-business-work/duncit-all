@@ -26,6 +26,7 @@ export default function HostDraftPodsPage() {
   return (
     <HostPodsTabPage
       page="drafts"
+      createAtEnd
       titleKey="mweb.studioOptions.draftPods"
       testId="host-draft-pods"
       before={

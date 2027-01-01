@@ -22,6 +22,8 @@ export interface StorePalette {
   navBar: string;
   navBarHover: string;
   brandTint: string;
+  /** The light red behind the announcement strip and the tab a shopper is on; `ctaInk` reads on it. */
+  soft: string;
   /** The hero's fill. Two stops, so an occasion's look may fade between them. */
   heroFrom: string;
   heroTo: string;
@@ -32,39 +34,41 @@ export interface StorePalette {
 }
 
 /**
- * The storefront's colours per mode: ink on cream, with Duncit red kept for the
- * wordmark, offers and the cart count. Everything is flat, so `shadow` is none.
+ * The storefront's colours per mode: warm ink on cream, with Duncit red for the
+ * calls to action, what is selected, offers and the cart count. Everything is
+ * flat, so `shadow` is none.
  *
  * Contrast rules these encode:
  * - `cta` and `navBar` always carry `onBrand` (white) text.
  * - `ctaInk` is red that is itself text: 4.5:1+ on the page, the surface, the
- *   tints and `brandTint` (never on the hero, whose small text is `muted`).
+ *   tints, `brandTint` and `soft` (never on the hero, whose small text is `muted`).
  * - `muted` and `subtle` are the two quiet text inks, 4.5:1+ on every fill here.
  * - `inputBorder` draws the edge of a field or chip at 3:1+.
  */
 export const STORE_PALETTES: Record<StoreColorMode, StorePalette> = {
   light: {
-    brand: '#C4262A',
-    cta: '#17141C',
-    ctaHover: '#2E2937',
-    ctaActive: '#000000',
-    ctaInk: '#C4262A',
+    brand: '#D92D2D',
+    cta: '#D92D2D',
+    ctaHover: '#B42323',
+    ctaActive: '#931B1F',
+    ctaInk: '#B42323',
     onBrand: light.onPrimary,
-    ink: '#17141C',
-    muted: '#4B4651',
-    subtle: '#5F5965',
-    page: '#FBF6EC',
-    surface: light.surface,
-    border: '#E4D7C0',
-    inputBorder: '#8C7A62',
-    navBar: '#17141C',
-    navBarHover: '#2E2937',
-    brandTint: '#F1E6D2',
-    heroFrom: '#F0DFC4',
-    heroTo: '#F0DFC4',
-    festive: '#C4262A',
+    ink: '#2A1B1B',
+    muted: '#5F524B',
+    subtle: '#6F625A',
+    page: '#F8F3E8',
+    surface: '#FFFDF8',
+    border: '#E9DFCB',
+    inputBorder: '#8F8171',
+    navBar: '#D92D2D',
+    navBarHover: '#B42323',
+    brandTint: '#F1E8D7',
+    soft: '#FFE2DC',
+    heroFrom: '#F1E8D7',
+    heroTo: '#F1E8D7',
+    festive: '#D92D2D',
     shadow: 'none',
-    tints: ['#FEF5EB', '#FEF5EB', '#FEF5EB', '#FEF5EB', '#FEF5EB'],
+    tints: ['#FBF6EC', '#FBF6EC', '#FBF6EC', '#FBF6EC', '#FBF6EC'],
   },
   dark: {
     brand: '#C4262A',
@@ -83,6 +87,7 @@ export const STORE_PALETTES: Record<StoreColorMode, StorePalette> = {
     navBar: '#0D0B08',
     navBarHover: '#3B342A',
     brandTint: '#2E2820',
+    soft: '#4A2324',
     heroFrom: '#332B1F',
     heroTo: '#332B1F',
     festive: '#C4262A',
@@ -111,6 +116,15 @@ export function storeCssVars(palette: StorePalette): Record<string, string> {
 const ref = (name: string) => `var(${cssVar(name)})`;
 
 /**
+ * An occasion's look over the house palette. A look names no `soft` of its own,
+ * so the strip and the selected tab take its brand tint.
+ */
+export function paletteWithLook(mode: keyof typeof STORE_PALETTES, look: Partial<StorePalette>): StorePalette {
+  const house = STORE_PALETTES[mode];
+  return { ...house, soft: look.brandTint ?? house.soft, ...look };
+}
+
+/**
  * The tokens components style with. Colours are CSS variables, so the whole
  * store follows the light/dark switch and an occasion's look without a
  * re-render of every `sx`.
@@ -131,6 +145,7 @@ export const STORE_TOKENS = {
   navBar: ref('navBar'),
   navBarHover: ref('navBarHover'),
   brandTint: ref('brandTint'),
+  soft: ref('soft'),
   heroGradient: `linear-gradient(120deg, ${ref('heroFrom')} 0%, ${ref('heroTo')} 100%)`,
   festive: ref('festive'),
   radius: { card: 16, panel: 14, pill: radii.pill, control: 12 },

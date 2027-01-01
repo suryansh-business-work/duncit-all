@@ -44,7 +44,7 @@ export function FooterSocial() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t('ecommStore.footer.followOn', { vars: { name: link.label } })}
-              sx={{ width: 48, height: 48, color: 'inherit', bgcolor: T.navBarHover, '&:hover': { bgcolor: T.onBrand, color: T.navBar } }}
+              sx={{ width: 48, height: 48, color: T.ctaInk, bgcolor: T.surface, '&:hover': { bgcolor: T.soft } }}
             >
               <Mark />
             </DuncitIconButton>

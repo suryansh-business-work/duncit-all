@@ -18,7 +18,7 @@ export function AnnouncementBar() {
   if (!shown) return null;
   const to = occasionText ? '' : link;
   return (
-    <Box sx={{ bgcolor: T.navBar, color: T.onBrand, px: '20px', py: '9px', textAlign: 'center' }} data-testid="announcement-bar">
+    <Box sx={{ bgcolor: T.soft, color: T.ctaInk, px: '20px', py: '9px', textAlign: 'center' }} data-testid="announcement-bar">
       <Typography sx={{ fontWeight: 600, fontSize: { xs: '0.875rem', md: '0.9375rem' }, lineHeight: 1.5 }}>
         {to ? (
           <SmartLink to={to} color="inherit" underline="always">

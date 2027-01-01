@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 
 import { NAVIGATION, PET, SETTINGS, aisle, card, cards, petPod, searchPage, section, sectionItem } from '../../../__tests__/support/fixtures';
+import { STORE_PALETTES } from '../../../theme/tokens';
 import { openStore, setUpStoreApp, signInAs, type Answers } from '../../../__tests__/support/store-app';
 import type { StoreHomeSection, StoreSearchInput } from '../../../graphql/catalog';
 
@@ -122,8 +123,8 @@ describe('HERO_SLIDER', () => {
     localStorage.setItem('ecomm_preferences', JSON.stringify({ color: 'dark' }));
     await openHome([section('HERO_SLIDER', { items: [slides[0], sectionItem('plain', { title: 'Words alone' })] })]);
     const inkOf = (slide: HTMLElement) => getComputedStyle(slide.firstElementChild as HTMLElement).getPropertyValue('--store-ink');
-    expect(inkOf(await screen.findByRole('group', { name: '1 of 2' }))).toBe('#17141C');
-    expect(inkOf(screen.getByRole('group', { name: '2 of 2', hidden: true }))).not.toBe('#17141C');
+    expect(inkOf(await screen.findByRole('group', { name: '1 of 2' }))).toBe(STORE_PALETTES.light.ink);
+    expect(inkOf(screen.getByRole('group', { name: '2 of 2', hidden: true }))).not.toBe(STORE_PALETTES.light.ink);
   });
 
   it('has no controls for a single slide, and nothing at all without slides', async () => {

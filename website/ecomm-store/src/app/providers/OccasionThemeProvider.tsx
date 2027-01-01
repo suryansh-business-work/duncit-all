@@ -7,7 +7,7 @@ import { useBrowserState } from '../../lib/hydration';
 import { storeLog } from '../../lib/log';
 import { isFestiveTheme, lookFor, type FestiveTheme } from '../../theme/occasions';
 import { buildStoreTheme } from '../../theme/storeTheme';
-import { STORE_PALETTES, storeCssVars } from '../../theme/tokens';
+import { paletteWithLook, storeCssVars } from '../../theme/tokens';
 import { useColorMode } from './ColorModeProvider';
 import { useStoreSettings } from './StoreSettingsProvider';
 
@@ -51,7 +51,7 @@ export function OccasionThemeProvider({ children }: Readonly<{ children: ReactNo
   const theme = preview ?? occasion?.theme ?? 'NONE';
   const look = lookFor(theme);
 
-  const palette = useMemo(() => (look ? { ...STORE_PALETTES[mode], ...look[mode] } : null), [look, mode]);
+  const palette = useMemo(() => (look ? paletteWithLook(mode, look[mode]) : null), [look, mode]);
   const muiTheme = useMemo(() => (palette ? buildStoreTheme(mode, palette, themePrefs) : null), [palette, mode, themePrefs]);
 
   const effectsAllowed = preview !== null || occasion?.effects_enabled === true;

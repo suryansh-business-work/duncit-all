@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_PREFERENCES } from '../../lib/preferences';
 import { buildStoreTheme } from '../storeTheme';
-import { STORE_PALETTES, storeCssVars, tintAt, type StorePalette } from '../tokens';
+import { STORE_PALETTES, paletteWithLook, storeCssVars, tintAt, type StorePalette } from '../tokens';
 
 /** WCAG relative luminance contrast of two #RRGGBB colours. */
 const luminance = (hex: string) => {
@@ -16,11 +16,13 @@ const contrast = (a: string, b: string) => {
 
 describe.each(Object.entries(STORE_PALETTES))('the %s palette', (_mode, palette: StorePalette) => {
   const fills = [palette.page, palette.surface, palette.brandTint, ...palette.tints];
+  const inks = [palette.ink, palette.muted, palette.subtle, palette.ctaInk];
 
   it('keeps every text ink readable on every fill it sits on', () => {
     for (const fill of fills) {
-      for (const ink of [palette.ink, palette.muted, palette.subtle, palette.ctaInk]) expect(contrast(ink, fill)).toBeGreaterThanOrEqual(4.5);
+      for (const ink of inks) expect(contrast(ink, fill)).toBeGreaterThanOrEqual(4.5);
     }
+    for (const ink of [palette.ink, palette.ctaInk]) expect(contrast(ink, palette.soft)).toBeGreaterThanOrEqual(4.5);
     for (const fill of [palette.cta, palette.ctaHover, palette.ctaActive, palette.navBar, palette.brand]) expect(contrast(palette.onBrand, fill)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(palette.muted, palette.heroFrom)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(palette.ink, palette.heroTo)).toBeGreaterThanOrEqual(4.5);
@@ -56,9 +58,15 @@ describe('the store’s theme', () => {
 
   it('hands every colour to the page as a variable, filling in the tints a look left out', () => {
     const vars = storeCssVars({ ...STORE_PALETTES.light, tints: ['#111111', '#222222'] });
-    expect(vars['--store-page']).toBe('#FBF6EC');
+    expect(vars['--store-page']).toBe('#F8F3E8');
     expect([0, 1, 2].map((n) => vars[`--store-tint-${n}`])).toEqual(['#111111', '#222222', '#111111']);
     expect(storeCssVars({ ...STORE_PALETTES.light, tints: [] })['--store-tint-0']).toBe(STORE_PALETTES.light.tints[0]);
     expect(tintAt(6)).toBe('var(--store-tint-1)');
+  });
+
+  it('gives a look its own tint behind the strip and selected tab, else the house one', () => {
+    const look = paletteWithLook('light', { brandTint: '#FFF1D6', cta: '#7A1FA2' });
+    expect([look.soft, look.cta, look.page]).toEqual(['#FFF1D6', '#7A1FA2', STORE_PALETTES.light.page]);
+    expect(paletteWithLook('dark', { cta: '#7A1FA2' }).soft).toBe(STORE_PALETTES.dark.soft);
   });
 });

@@ -49,38 +49,14 @@ on:
 # tests waited 17-75 minutes for the previous commit's scan to finish. Each
 # coverage job now has a group of its own that a newer push cancels — only the
 # tip of the branch can be merged, so an older commit's tests are wasted work.
+#
+# NOTHING GATES A MERGE ON THE SCAN. The required check `Build and analyze` is
+# the test verdict (job `gate`); the scan is the job after it, runs on every
+# staging push all the same and reports advisorily. There is no SonarQube probe
+# job in front of the tests: the scan asks whether the server is up itself, and
+# a job the tests waited on was a second trip through the runner queue.
 
 jobs:
-  # ---------------------------------------------------------------------------
-  # Is the server even up? It is a manually-managed VPS container. Checking
-  # first spares the coverage matrix (thirteen runners) when it is not.
-  #
-  # ADVISORY since 2026-10-04 (owner's decision): the SonarQube quality gate
-  # no longer blocks a merge. An unreachable server is a loud WARNING, not a
-  # red check, and a failed gate is reported (job summary + annotation) while
-  # the job stays green — so read the warnings: a green run carrying one means
-  # nothing was analysed, or the gate failed. The test-failure ratchet at the
-  # end of `analyze` is about tests, not Sonar, and still fails the job.
-  # ---------------------------------------------------------------------------
-  probe:
-    name: Probe SonarQube
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check SonarQube availability
-        run: |
-          # `|| true`, NOT `|| echo "000"`: curl ALREADY writes 000 through -w
-          # when the connection never completes, so the fallback echo appended a
-          # second one and every unreachable run logged the nonsense "HTTP
-          # 000000". The `||` itself is still needed — the step runs under
-          # `bash -e`, so a non-zero curl would abort before the branch below.
-          code=$(curl -s -o /dev/null -w "%{http_code}" -m 10 "${{ secrets.SONAR_HOST_URL }}/api/server/version" || true)
-          if [ "$code" != "200" ]; then
-            # 000 is a connection that never completed — when the server answers
-            # from a developer machine but not from here, that is egress from
-            # GitHub's runner ranges to the VPS (firewall / fail2ban).
-            echo "::warning::SonarQube server unreachable (curl status $code) — no analysis this run; the advisory quality gate was not evaluated."
-          fi
-
   # ---------------------------------------------------------------------------
   # Coverage. The scanner NEVER runs tests — it only reads the lcov each runner
   # writes (sonar.javascript.lcov.reportPaths). Without these the gate sees 0%
@@ -100,7 +76,6 @@ jobs:
     name: Coverage — ${{ matrix.group.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
-    needs: probe
     if: ${{ !inputs.skip_coverage }}
     concurrency:
       group: coverage-${{ github.ref }}-${{ matrix.group.name }}
@@ -112,18 +87,20 @@ jobs:
           # Big suites: a runner each. Filters are pnpm --filter selectors.
           # The server's jest run is serial (one shared in-memory MongoDB) and
           # passed 60 minutes on 2026-11-22 and 85 on 2026-12-01, so it runs as
-          # jest shards, each on a runner and a MongoDB of its own. Four shards
-          # still took 24-41 minutes each on 2026-12-07 — the longest pole of a
-          # merge — so there are eight. Every test file is in exactly one shard;
-          # SonarQube and the Tests console add up the eight reports.
-          - { name: server-1, filters: './server', shard: 1/8 }
-          - { name: server-2, filters: './server', shard: 2/8 }
-          - { name: server-3, filters: './server', shard: 3/8 }
-          - { name: server-4, filters: './server', shard: 4/8 }
-          - { name: server-5, filters: './server', shard: 5/8 }
-          - { name: server-6, filters: './server', shard: 6/8 }
-          - { name: server-7, filters: './server', shard: 7/8 }
-          - { name: server-8, filters: './server', shard: 8/8 }
+          # jest shards. Eight runners of one shard each still took 20-37
+          # minutes on 2027-01-02, on 4 cores with one test process, so each
+          # runner now runs TWO of sixteen shards side by side, each a jest
+          # process with a MongoDB of its own (ci-coverage-run.sh). Every test
+          # file is in exactly one shard; SonarQube and the Tests console add up
+          # the sixteen reports.
+          - { name: server-1, filters: './server', shard: '1/16 9/16' }
+          - { name: server-2, filters: './server', shard: '2/16 10/16' }
+          - { name: server-3, filters: './server', shard: '3/16 11/16' }
+          - { name: server-4, filters: './server', shard: '4/16 12/16' }
+          - { name: server-5, filters: './server', shard: '5/16 13/16' }
+          - { name: server-6, filters: './server', shard: '6/16 14/16' }
+          - { name: server-7, filters: './server', shard: '7/16 15/16' }
+          - { name: server-8, filters: './server', shard: '8/16 16/16' }
           - { name: mweb, filters: './app/mweb' }
           - { name: admin, filters: './portals/admin' }
           - { name: crm, filters: './portals/crm' }
@@ -131,14 +108,24 @@ jobs:
           - { name: tech, filters: './portals/tech' }
           - { name: tests, filters: './portals/tests' }
           - { name: finance, filters: './portals/finance' }
-          - { name: marketing, filters: './portals/marketing' }
+          # 36 minutes in one run, so its test files run as two vitest shards.
+          - { name: marketing-1, filters: './portals/marketing', shard: 1/2 }
+          - { name: marketing-2, filters: './portals/marketing', shard: 2/2 }
           - { name: onboarding, filters: './portals/onboarding' }
           - { name: products, filters: './portals/products' }
           # Everything else, grouped. Listed explicitly (not "./portals/**")
           # so a big portal is never accidentally run twice or squeezed in here.
           # The small portals took 39-49 minutes as one group, so they are three
           # groups; a new small portal goes into whichever group is shortest.
-          - { name: packages, filters: './packages/**' }
+          # The shared packages. `split` divides them between four runners by
+          # test-file count (50 minutes on one); every package is in exactly one
+          # part. `strict` makes a package's own suite and coverage thresholds
+          # fail the job: this is the ONLY place CI runs them (they were Shared
+          # Gates' `Package suites` jobs, which ran them a second time).
+          - { name: packages-1, filters: './packages/**', split: 1/4, strict: true }
+          - { name: packages-2, filters: './packages/**', split: 2/4, strict: true }
+          - { name: packages-3, filters: './packages/**', split: 3/4, strict: true }
+          - { name: packages-4, filters: './packages/**', split: 4/4, strict: true }
           - { name: small-portals-1, filters: './portals/support ./portals/ads-portal ./portals/ai ./portals/challenge-portal ./portals/developers ./portals/employee ./portals/hr ./portals/legal ./portals/website-app ./portals/regional-club-admin' }
           - { name: small-portals-2, filters: './portals/venues ./portals/clubs ./portals/club-admins ./portals/hosts ./portals/pods ./portals/communications ./portals/logs ./portals/analytics ./portals/ecomm-portal' }
           - { name: small-portals-3, filters: './portals/localization ./portals/targets ./portals/mcp ./portals/loyalty ./portals/intel ./portals/uploads ./portals/workflows ./portals/agents ./portals/engagement ./portals/learning' }
@@ -154,7 +141,16 @@ jobs:
       # only after the ratchet passes, so a red result is never replayed.
       - name: Coverage key
         id: key
-        run: echo "hash=$(node scripts/ci-affected.mjs hash ${{ matrix.group.filters }} scripts/ci-coverage-run.sh scripts/lib/unit-results.mjs .github/workflows/sonar.yml)" >> "$GITHUB_OUTPUT"
+        env:
+          FILTERS: ${{ matrix.group.filters }}
+          SPLIT: ${{ matrix.group.split }}
+        run: |
+          # $FILTERS and $filters stay unquoted below: one word per filter, and
+          # the shell expands `./website/**` into its directories.
+          filters="$FILTERS"
+          if [ -n "$SPLIT" ]; then filters=$(node scripts/ci-affected.mjs split "$SPLIT" $FILTERS); fi
+          echo "filters=$filters" >> "$GITHUB_OUTPUT"
+          echo "hash=$(node scripts/ci-affected.mjs hash $filters scripts/ci-coverage-run.sh scripts/lib/unit-results.mjs .github/workflows/sonar.yml)" >> "$GITHUB_OUTPUT"
       - name: Reuse coverage of unchanged code
         id: reuse
         uses: actions/cache/restore@v5
@@ -190,13 +186,23 @@ jobs:
       # output to test-logs/ for the artifact below. It used to be inlined here;
       # coverage.yml needs the identical behaviour, and two copies of "how a
       # workspace's coverage is produced" is exactly the drift rule 34 forbids.
+      # Two jest processes, their coverage reports and two in-memory MongoDBs on
+      # a 16 GB runner: swap takes a peak that would otherwise kill a process.
+      - name: Give two test processes swap room
+        if: steps.reuse.outputs.cache-hit != 'true' && contains(matrix.group.shard, ' ')
+        run: |
+          sudo fallocate -l 6G /mnt/coverage.swap
+          sudo chmod 600 /mnt/coverage.swap
+          sudo mkswap /mnt/coverage.swap
+          sudo swapon /mnt/coverage.swap
       - name: Run coverage
         if: steps.reuse.outputs.cache-hit != 'true'
         continue-on-error: true
         env:
           COVERAGE_TIMEOUT: 60m
           COVERAGE_SHARD: ${{ matrix.group.shard }}
-        run: bash scripts/ci-coverage-run.sh ${{ matrix.group.name }} ${{ matrix.group.filters }}
+          FILTERS: ${{ steps.key.outputs.filters }}
+        run: bash scripts/ci-coverage-run.sh ${{ matrix.group.name }} $FILTERS
       - name: Upload test logs
         if: always()
         uses: actions/upload-artifact@v6
@@ -204,17 +210,15 @@ jobs:
           name: testlog-${{ matrix.group.name }}
           path: test-logs
           if-no-files-found: warn
-      # A shard's report gets a directory of its own (server/coverage/shard1), or
-      # the four would overwrite each other when the analyze job merges them.
+      # A shard writes its report into a directory of its own
+      # (server/coverage/shard1), so the scan job keeps every one of them.
       - name: Collect lcov
         if: steps.reuse.outputs.cache-hit != 'true'
-        env:
-          SHARD: ${{ matrix.group.shard }}
         run: |
           mkdir -p lcov-out
           find . -name 'lcov.info' -not -path '*/node_modules/*' -print0 |
             while IFS= read -r -d '' f; do
-              dest="lcov-out/$(dirname "${f#./}" | tr '/' '_')${SHARD:+_shard${SHARD%%/*}}.info"
+              dest="lcov-out/$(dirname "${f#./}" | tr '/' '_').info"
               cp "$f" "$dest"
             done
           echo "collected $(ls -1 lcov-out | wc -l) report(s):"
@@ -232,6 +236,14 @@ jobs:
       # scripts/test-failure-baseline.json — see the script for why.
       - name: Test failure ratchet
         run: node scripts/verify-test-baseline.mjs test-logs
+      # Missing file = the runner script did not finish, which proves nothing.
+      - name: Package suites hold their own coverage thresholds
+        if: matrix.group.strict
+        run: |
+          if [ ! -f test-logs/failed-workspaces.txt ] || [ -s test-logs/failed-workspaces.txt ]; then
+            echo "::error::A package failed its suite or its coverage threshold: $(cat test-logs/failed-workspaces.txt 2>/dev/null | paste -sd' ' -)"
+            exit 1
+          fi
       - name: Save coverage for the next unchanged run
         if: steps.reuse.outputs.cache-hit != 'true'
         uses: actions/cache/save@v5
@@ -243,7 +255,6 @@ jobs:
 
   # The simulator worker is a standalone npm project, so no pnpm filter reaches it.
   coverage-simulator:
-    needs: probe
     if: ${{ !inputs.skip_coverage }}
     concurrency:
       group: coverage-${{ github.ref }}-simulator
@@ -274,7 +285,6 @@ jobs:
     name: Coverage — mobile app
     runs-on: ubuntu-latest
     timeout-minutes: 75
-    needs: probe
     if: ${{ !inputs.skip_coverage }}
     concurrency:
       group: coverage-${{ github.ref }}-mobile
@@ -405,7 +415,6 @@ jobs:
     name: Coverage — CRM app
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    needs: probe
     if: ${{ !inputs.skip_coverage }}
     concurrency:
       group: coverage-${{ github.ref }}-crm-app
@@ -474,7 +483,6 @@ jobs:
     name: Coverage — Studio apps
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    needs: probe
     if: ${{ !inputs.skip_coverage }}
     concurrency:
       group: coverage-${{ github.ref }}-studio-app
@@ -535,11 +543,36 @@ jobs:
           key: coverage-studio-app-${{ steps.key.outputs.hash }}
 
   # ---------------------------------------------------------------------------
+  # The check branch protection on `main` requires, BY THIS NAME. It was the
+  # scan job, so a merge waited ~35 minutes for a report whose quality gate
+  # never blocks one. What failed it then fails it now: a coverage job that did
+  # not hold its tests. `always()` so a cancelled or failed run reports red,
+  # never skipped (a skipped required check lets a merge through).
+  # ---------------------------------------------------------------------------
+  gate:
+    name: Build and analyze
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: tests
+    if: always()
+    steps:
+      - name: The tests passed
+        env:
+          TESTS: ${{ needs.tests.result }}
+          SKIP_COVERAGE: ${{ inputs.skip_coverage }}
+        run: |
+          echo "tests: $TESTS, skip_coverage: ${SKIP_COVERAGE:-false}"
+          if [ "$SKIP_COVERAGE" != "true" ] && [ "$TESTS" != "success" ]; then
+            echo "::error::The tests did not pass on this commit — open the red 'Coverage — …' job."
+            exit 1
+          fi
+
+  # ---------------------------------------------------------------------------
   # The scan itself. Needs the full history (fetch-depth: 0) for accurate
   # new-code / blame attribution.
   # ---------------------------------------------------------------------------
   analyze:
-    name: Build and analyze
+    name: SonarQube scan (advisory)
     runs-on: ubuntu-latest
     # Without this the job inherits GitHub's 6-hour default, and a scanner
     # that wedges on the bridge server holds the concurrency group for that
@@ -548,22 +581,23 @@ jobs:
     # inside 90 minutes, so anything past that is hung, not slow: fail it and
     # let the next queued commit have the runner.
     timeout-minutes: 90
-    needs: [probe, coverage-workspaces, coverage-mobile, coverage-crm-app, coverage-studio-app, coverage-simulator]
+    needs: [coverage-workspaces, coverage-mobile, coverage-crm-app, coverage-studio-app, coverage-simulator]
     # The scan queues on its own (see the note above `jobs:`).
     concurrency:
       group: sonar-${{ github.ref }}
       cancel-in-progress: false
     # `!cancelled()` runs it after a failed coverage job (the scan still
-    # publishes) and after a failed probe (the availability step below then
-    # fails it with the reason). Not `always()`, which kept the job running
-    # through a cancelled run. A coverage job cancelled by a newer push means
-    # this commit is no longer the tip: the newer run scans that one instead.
-    # Merges wait for the `tests` job below, never for this one.
+    # publishes). Not `always()`, which kept the job running through a cancelled
+    # run. A coverage job cancelled by a newer push means this commit is no
+    # longer the tip: the newer run scans that one instead. Merges wait for the
+    # `tests` and `gate` jobs, never for this one.
     if: ${{ !cancelled() && !contains(needs.*.result, 'cancelled') }}
     steps:
-      # The probe ran before the coverage jobs — forty-odd minutes ago — and a
-      # manually-managed VPS can die inside that window. Ask again at the one
-      # moment that matters, before anything else spends time.
+      # The server is a manually-managed VPS that is sometimes down. Ask before
+      # anything else spends time. ADVISORY since 2026-10-04 (owner's decision):
+      # an unreachable server is a loud WARNING, not a red check, and a failed
+      # gate is reported (job summary + annotation) while the job stays green —
+      # so read the warnings.
       - name: Check SonarQube availability
         env:
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
@@ -793,22 +827,6 @@ jobs:
         run: |
           echo "::warning::SonarQube quality gate failed (advisory, does not block the merge). This job's summary lists the failed conditions and new issues."
           node scripts/sonar-gate-report.mjs
-
-      # A coverage job that went red — its test-failure ratchet caught a NEW
-      # failing test file — fails this job too, so the scan's run reads red.
-      # Last, so the scan above has already published.
-      - name: Coverage jobs held the test ratchet
-        env:
-          WORKSPACES: ${{ needs.coverage-workspaces.result }}
-          MOBILE: ${{ needs.coverage-mobile.result }}
-          CRM_APP: ${{ needs.coverage-crm-app.result }}
-          STUDIO_APPS: ${{ needs.coverage-studio-app.result }}
-        run: |
-          echo "coverage-workspaces: $WORKSPACES, coverage-mobile: $MOBILE, coverage-crm-app: $CRM_APP, coverage-studio-app: $STUDIO_APPS"
-          if [ "$WORKSPACES" = "failure" ] || [ "$MOBILE" = "failure" ] || [ "$CRM_APP" = "failure" ] || [ "$STUDIO_APPS" = "failure" ]; then
-            echo "::error::A coverage job failed — open its 'Test failure ratchet' step for the test files that newly fail."
-            exit 1
-          fi
 
   # ---------------------------------------------------------------------------
   # The test verdict merge-ready waits for (scripts/lib/merge-ready.mjs reads

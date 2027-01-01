@@ -2,6 +2,7 @@ import { forwardRef, useCallback, useRef, type ComponentProps } from 'react';
 import type { ScrollView as RNScrollView } from 'react-native';
 import { ScrollView } from 'tamagui';
 
+import { useBarScroll } from '@/components/BottomNav/BarScroll';
 import { useScreenScroll } from '@/components/ScreenScroll';
 import { useScreenRefreshControl } from './useAppRefreshControl';
 
@@ -42,6 +43,16 @@ export const RefreshScrollView = forwardRef<RNScrollView, Props>(
     );
     // A sideways pull is a swipe through a rail, never a refresh of the page.
     const refreshControl = vertical ? screenControl : undefined;
-    return <ScrollView ref={attach} refreshControl={refreshControl} {...props} />;
+    // The bottom menu makes way as a tab's page is read.
+    const barScroll = useBarScroll(props.onScroll);
+    return (
+      <ScrollView
+        ref={attach}
+        refreshControl={refreshControl}
+        scrollEventThrottle={32}
+        {...props}
+        onScroll={vertical ? barScroll : props.onScroll}
+      />
+    );
   },
 );

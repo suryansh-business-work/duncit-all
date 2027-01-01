@@ -4227,3 +4227,5 @@ export {
 export { duplicateCategoryRows, EMPTY_CATEGORY, isCompleteCategory, type AdminCategoryValue } from './category-rows';
 // The boot splash that suits the screen (mWeb + native).
 export { splashMediaFor, WIDE_SPLASH_RATIO, type SplashAsset } from './splash-media';
+
+export { BAR_SHOWN, barAfterScroll, type BarScrollState } from './bar-on-scroll';

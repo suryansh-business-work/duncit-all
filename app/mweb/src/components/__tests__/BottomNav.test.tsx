@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import BottomNav from '../BottomNav';
@@ -132,5 +132,70 @@ describe('BottomNav', () => {
       const button = screen.getByText(label).closest('button');
       expect(button).not.toHaveClass('Mui-selected');
     }
+  });
+});
+
+describe('BottomNav while a page is read', () => {
+  const mountPage = (path: string, scrollTop = 0) => {
+    const page = document.createElement('div');
+    page.id = 'main-scroll';
+    Object.defineProperties(page, {
+      scrollHeight: { value: 2000 },
+      clientHeight: { value: 800 },
+      scrollTop: { value: scrollTop, writable: true },
+    });
+    document.body.appendChild(page);
+    const view = renderAt(path);
+    const scrollTo = (y: number) =>
+      act(() => {
+        page.scrollTop = y;
+        page.dispatchEvent(new Event('scroll'));
+      });
+    return { ...view, page, scrollTo };
+  };
+  const bar = () => screen.getByTestId('bottom-nav');
+  const shift = () => document.documentElement.style.getPropertyValue('--duncit-bottom-nav-shift');
+
+  afterEach(() => {
+    document.getElementById('main-scroll')?.remove();
+  });
+
+  it.each(['/', '/clubs', '/venues'])('leaves on the way down %s and returns on the way up', (path) => {
+    const { scrollTo } = mountPage(path);
+
+    scrollTo(300);
+    expect(bar()).toHaveAttribute('data-hidden', 'true');
+    expect(shift()).toBe('var(--duncit-bottom-nav-height, 0px)');
+
+    scrollTo(250);
+    expect(bar()).not.toHaveAttribute('data-hidden');
+    expect(shift()).toBe('');
+  });
+
+  it.each(['/explore', '/cart', '/club/run'])('stays put on %s', (path) => {
+    const { scrollTo } = mountPage(path);
+
+    scrollTo(300);
+
+    expect(bar()).not.toHaveAttribute('data-hidden');
+  });
+
+  it('measures from where a restored page already is', () => {
+    const { scrollTo } = mountPage('/', 600);
+
+    scrollTo(605);
+
+    expect(bar()).not.toHaveAttribute('data-hidden');
+  });
+
+  it('stops listening, and gives the shift back, once the bar is gone', () => {
+    const { scrollTo, unmount, page } = mountPage('/');
+    const remove = vi.spyOn(page, 'removeEventListener');
+    scrollTo(300);
+
+    unmount();
+
+    expect(remove).toHaveBeenCalledWith('scroll', expect.any(Function));
+    expect(shift()).toBe('');
   });
 });

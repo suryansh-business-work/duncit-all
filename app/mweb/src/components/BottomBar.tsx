@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { BottomNavigation, Paper } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { APP_SHELL_MAX_WIDTH } from '../app/appLayout';
@@ -14,6 +14,8 @@ interface Props {
   /** The open tab's value; false marks none. */
   value: string | false;
   onChange: (value: string) => void;
+  /** Out of the way while the reader moves down the page. */
+  hidden?: boolean;
   /** The tabs, as MUI BottomNavigationActions. */
   children: ReactNode;
 }
@@ -44,11 +46,23 @@ const publishHeight = (node: HTMLElement) => {
   };
 };
 
+/** How far what floats above the bar moves down with it: its height while it is away. */
+const SHIFT_VAR = '--duncit-bottom-nav-shift';
+
 /**
  * The bar at the foot of the app: the member's five places, or a studio's own
  * tabs. It publishes its height, which every page and bar above it reads.
  */
-export default function BottomBar({ label, testId, value, onChange, children }: Readonly<Props>) {
+export default function BottomBar({ label, testId, value, onChange, hidden = false, children }: Readonly<Props>) {
+  useEffect(() => {
+    if (!hidden) return undefined;
+    const root = document.documentElement;
+    root.style.setProperty(SHIFT_VAR, 'var(--duncit-bottom-nav-height, 0px)');
+    return () => {
+      root.style.removeProperty(SHIFT_VAR);
+    };
+  }, [hidden]);
+
   // Edge-to-edge flat surface bar — full width, no radius, active tab in the
   // coral accent. Light: no top line, a faint lift; dark: the card hairline
   // (`--duncit-card-border` is transparent in light), the shadow sinks into
@@ -59,6 +73,7 @@ export default function BottomBar({ label, testId, value, onChange, children }: 
       component="nav"
       aria-label={label}
       data-testid={testId}
+      data-hidden={hidden || undefined}
       elevation={0}
       square
       sx={{
@@ -76,6 +91,11 @@ export default function BottomBar({ label, testId, value, onChange, children }: 
         pb: 'env(safe-area-inset-bottom)',
         bgcolor: 'background.paper',
         boxShadow: (theme) => `0 -2px 12px ${alpha(theme.palette.common.black, 0.06)}`,
+        transform: hidden ? 'translateY(100%)' : 'none',
+        transition: (theme) => theme.transitions.create('transform', { duration: theme.transitions.duration.short }),
+        // A keyboard reaching a tab brings the bar back.
+        '&:focus-within': { transform: 'none' },
+        '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
       }}
     >
       <BottomNavigation

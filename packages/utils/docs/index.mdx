@@ -390,6 +390,8 @@ exports:
   - 'StudioTrendBar'
   - 'MEDIA_SCRIM'
   - 'MEDIA_SCRIM_FADE'
+  - 'BAR_SHOWN'
+  - 'barAfterScroll'
   - 'STUDIO_HOMES'
   - 'studioQuickActions'
   - 'studioPathOfRoute'
@@ -6524,3 +6526,17 @@ worst case. It goes behind the words alone, so the rest of the picture stays as 
 Use the ready-made block instead of drawing a gradient: `mediaScrimSx('bottom')` on mWeb
 (`src/theme/mediaScrim`), `<MediaScrim />` in the app (`src/components/MediaScrim`). Both ground the whole
 text block however tall it grows; a gradient over the photo leaves a longer name on the clear part.
+
+## A bar that leaves on scroll
+
+`barAfterScroll(state, y, max)` says whether the bar at the foot of the app is out of the way. Start from
+`BAR_SHOWN`, feed it every scroll position with the furthest the page scrolls, and keep what it returns.
+The bar leaves once the reader has moved 12px down, returns after 12px up, is always there within 24px of
+the top, and ignores a bounce past either end.
+
+```ts
+let bar = BAR_SHOWN;
+page.onscroll = () => {
+  bar = barAfterScroll(bar, page.scrollTop, page.scrollHeight - page.clientHeight);
+};
+```

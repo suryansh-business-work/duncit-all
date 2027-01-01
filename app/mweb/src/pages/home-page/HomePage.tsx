@@ -152,6 +152,9 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
             bottom: 'calc(var(--duncit-bottom-nav-overlay-offset, 88px) + 16px)',
             right: 16,
             zIndex: 5,
+            // Slides with the bottom menu as the page is scrolled.
+            transform: 'translateY(var(--duncit-bottom-nav-shift, 0px))',
+            transition: (theme) => theme.transitions.create('transform', { duration: theme.transitions.duration.short }),
           }}
         >
           <AddIcon />

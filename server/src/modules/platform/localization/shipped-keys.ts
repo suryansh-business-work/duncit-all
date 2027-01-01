@@ -44060,6 +44060,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "shell.podBanners.made": "Banners ready",
   "shell.podBanners.make": "Make banners",
   "shell.podBanners.remake": "Make again",
+  "shell.podBanners.slide": "Slide {n}",
   "shell.podBanners.slideAlt": "Slide {n} of {title}",
   "shell.podBanners.slideCount": "{count} slides",
   "shell.podBanners.subtitle": "Make Instagram carousel banners for your upcoming pods from your banner kit.",

@@ -2,7 +2,6 @@ import { Spinner, Text, YStack } from 'tamagui';
 import { logs } from '@duncit/logs';
 
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { BannerKitForm, type BannerKitEntity } from '@/forms/banner-kit';
 import { useBannerKit } from '@/hooks/useBannerKit';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -67,16 +66,8 @@ export function BannerKitCard({ entity, venueId }: Readonly<Props>) {
   }
 
   return (
-    <SurfaceCard gap={12} testID="banner-kit-card">
-      <YStack gap={4}>
-        <Text fontSize={16} fontWeight="700" color="$color" role="heading">
-          {t('shell.bannerKit.title')}
-        </Text>
-        <Text fontSize={13} color="$muted">
-          {t('shell.bannerKit.subtitle')}
-        </Text>
-      </YStack>
+    <YStack gap={12} testID="banner-kit-card">
       {body}
-    </SurfaceCard>
+    </YStack>
   );
 }

@@ -7,6 +7,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import { SURFACE_SX } from '../../theme';
 import { formatDateTime } from '../../utils/dateFormat';
 import { GENERATE_POD_BANNERS, type BannerPod } from './queries';
 
@@ -15,63 +16,102 @@ export default function PodBannerRow({ pod }: Readonly<{ pod: BannerPod }>) {
   const { t } = useTranslation();
   const [generate, { loading }] = useMutation(GENERATE_POD_BANNERS);
   const [slides, setSlides] = useState<{ url: string }[]>([]);
-  const [outcome, setOutcome] = useState<{ ok: boolean; text: string } | null>(null);
+  const [made, setMade] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const make = async () => {
-    setOutcome(null);
+    setMade(false);
+    setError(null);
     try {
       const { data } = await generate({ variables: { pod_id: pod.id } });
       setSlides(data?.generatePodBanners.slides ?? []);
-      setOutcome({ ok: true, text: t('shell.podBanners.made') });
+      setMade(true);
     } catch (e) {
-      setOutcome({ ok: false, text: parseApiError(e) });
+      setError(parseApiError(e));
       logs.mWeb.warn('PodBannerRow', 'generatePodBanners', { error: e, pod_id: pod.id });
     }
   };
 
+  const hasSlides = slides.length > 0;
+
   return (
-    <Stack component="li" spacing={1.25} data-testid={`pod-banners-${pod.id}`}>
-      <Stack direction="row" useFlexGap sx={{ gap: 1, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
-        <Box sx={{ minWidth: 0, flex: 1 }}>
-          <Typography variant="subtitle2" component="h3">
-            {pod.pod_title}
+    <Stack
+      component="li"
+      spacing={1.5}
+      sx={{ ...SURFACE_SX, p: 2 }}
+      data-testid={`pod-banners-${pod.id}`}
+    >
+      <Box sx={{ minWidth: 0 }}>
+        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>
+          {pod.pod_title}
+        </Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          {formatDateTime(pod.pod_date_time)}
+        </Typography>
+        {made && (
+          <Typography
+            variant="body2"
+            role="status"
+            sx={{ color: 'success.main' }}
+            data-testid={`pod-banners-made-${pod.id}`}
+          >
+            {[
+              t('shell.podBanners.made'),
+              t('shell.podBanners.slideCount', { vars: { count: slides.length } }),
+            ].join(' · ')}
           </Typography>
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            {formatDateTime(pod.pod_date_time)}
-          </Typography>
-        </Box>
-        <DuncitButton size="small" variant="outlined" startIcon={<AutoAwesomeIcon />} loading={loading} onClick={make} data-testid={`pod-banners-make-${pod.id}`}>
-          {t(slides.length > 0 ? 'shell.podBanners.remake' : 'shell.podBanners.make')}
-        </DuncitButton>
-      </Stack>
-      {outcome && (
-        <Alert severity={outcome.ok ? 'success' : 'error'} data-testid={outcome.ok ? `pod-banners-made-${pod.id}` : `pod-banners-error-${pod.id}`}>
-          {outcome.text}
+        )}
+      </Box>
+      {error && (
+        <Alert severity="error" data-testid={`pod-banners-error-${pod.id}`}>
+          {error}
         </Alert>
       )}
-      {slides.length > 0 && (
-        <>
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            {t('shell.podBanners.slideCount', { vars: { count: slides.length } })}
-          </Typography>
-          <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: 1.25 }}>
-            {slides.map((slide, index) => (
-              <Stack key={slide.url} spacing={0.5}>
-                <Box
-                  component="img"
-                  src={slide.url}
-                  alt={t('shell.podBanners.slideAlt', { vars: { n: index + 1, title: pod.pod_title } })}
-                  sx={{ width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', borderRadius: 1 }}
-                />
-                <Link href={slide.url} download target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
-                  <DownloadIcon fontSize="small" aria-hidden />
-                  {t('shell.podBanners.download', { vars: { n: index + 1 } })}
-                </Link>
-              </Stack>
-            ))}
-          </Box>
-        </>
+      {hasSlides && (
+        <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1.25 }}>
+          {slides.map((slide, index) => (
+            <Stack key={slide.url} spacing={0.5} sx={{ alignItems: 'center' }}>
+              <Box
+                component="img"
+                src={slide.url}
+                alt={t('shell.podBanners.slideAlt', {
+                  vars: { n: index + 1, title: pod.pod_title },
+                })}
+                sx={{ width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', borderRadius: 1.5 }}
+              />
+              <Link
+                href={slide.url}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="body2"
+                aria-label={t('shell.podBanners.download', { vars: { n: index + 1 } })}
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 0.5,
+                  minHeight: 44,
+                  fontWeight: 600,
+                }}
+              >
+                <DownloadIcon fontSize="small" aria-hidden />
+                {t('shell.podBanners.slide', { vars: { n: index + 1 } })}
+              </Link>
+            </Stack>
+          ))}
+        </Box>
       )}
+      <DuncitButton
+        variant={hasSlides ? 'outlined' : 'contained'}
+        size="large"
+        fullWidth
+        startIcon={<AutoAwesomeIcon />}
+        loading={loading}
+        onClick={make}
+        data-testid={`pod-banners-make-${pod.id}`}
+      >
+        {t(hasSlides ? 'shell.podBanners.remake' : 'shell.podBanners.make')}
+      </DuncitButton>
     </Stack>
   );
 }

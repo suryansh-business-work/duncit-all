@@ -15,7 +15,7 @@ export function HostBannersScreen() {
   return (
     <HostStudioFrame
       title={t('mweb.studioOptions.banners')}
-      hint={t('mweb.studioOptions.bannersHint')}
+      hint={t('shell.podBanners.subtitle')}
       testID="host-banners-screen"
     >
       <PodBannersCard filter={{ field: 'host_user_id', value: userId }} />
@@ -29,7 +29,7 @@ export function VenueBannersScreen() {
   return (
     <VenueSetupFrame
       title={t('mweb.studioOptions.banners')}
-      hint={t('mweb.studioOptions.bannersHint')}
+      hint={t('shell.podBanners.subtitle')}
       testID="venue-banners-screen"
     >
       {(venue) => <PodBannersCard filter={{ field: 'venue_id', value: venue.id }} />}

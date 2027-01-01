@@ -1,6 +1,6 @@
 import { Alert } from '@mui/material';
 import { logs } from '@duncit/logs';
-import { Loader, SectionCard } from '@duncit/ui';
+import { Loader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { BannerKitForm, type BannerKitEntity } from './banner-kit-form';
@@ -52,9 +52,5 @@ export default function BannerKitCard({ entity, venueId }: Readonly<Props>) {
     );
   }
 
-  return (
-    <SectionCard title={t('shell.bannerKit.title')} subtitle={t('shell.bannerKit.subtitle')}>
-      {body}
-    </SectionCard>
-  );
+  return <div data-testid="banner-kit-card">{body}</div>;
 }

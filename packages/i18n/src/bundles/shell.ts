@@ -165,6 +165,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       remake: 'Make again',
       made: 'Banners ready',
       download: 'Download slide {n}',
+      slide: 'Slide {n}',
       slideAlt: 'Slide {n} of {title}',
       slideCount: '{count} slides',
     },

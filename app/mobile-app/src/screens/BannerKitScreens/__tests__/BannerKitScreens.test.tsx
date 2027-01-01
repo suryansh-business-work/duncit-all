@@ -61,7 +61,7 @@ describe('Banner Kit screens', () => {
   it("shows the host's own kit with the host hint", () => {
     renderWithProviders(<HostBannerKitScreen />);
     expect(screen.getByTestId('host-banner-kit-screen')).toBeTruthy();
-    expect(screen.getByText(/past events for your pod banners/i)).toBeTruthy();
+    expect(screen.getByText('What your pod banners on Instagram are made from.')).toBeTruthy();
     expect(screen.getByTestId('kit-card')).toHaveTextContent('HOST|-');
   });
 

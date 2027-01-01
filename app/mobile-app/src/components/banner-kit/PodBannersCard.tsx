@@ -1,7 +1,6 @@
 import { Spinner, Text, YStack } from 'tamagui';
 
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useBannerPods, type BannerPodsFilter } from '@/hooks/useBannerPods';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -51,16 +50,8 @@ export function PodBannersCard({ filter }: Readonly<{ filter: BannerPodsFilter }
   }
 
   return (
-    <SurfaceCard gap={12} testID="pod-banners-card">
-      <YStack gap={4}>
-        <Text fontSize={16} fontWeight="700" color="$color" role="heading">
-          {t('shell.podBanners.title')}
-        </Text>
-        <Text fontSize={13} color="$muted">
-          {t('shell.podBanners.subtitle')}
-        </Text>
-      </YStack>
+    <YStack gap={12} testID="pod-banners-card">
       {body}
-    </SurfaceCard>
+    </YStack>
   );
 }

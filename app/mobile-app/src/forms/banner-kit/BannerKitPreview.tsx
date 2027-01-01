@@ -35,9 +35,6 @@ export function BannerKitPreview({ entity, name, control }: Readonly<Props>) {
 
   return (
     <YStack gap={8} testID="banner-kit-preview">
-      <Text fontSize={14} fontWeight="600" color="$color" role="heading">
-        {t('shell.bannerKit.preview')}
-      </Text>
       <YStack
         testID="banner-kit-preview-slide"
         aria-hidden

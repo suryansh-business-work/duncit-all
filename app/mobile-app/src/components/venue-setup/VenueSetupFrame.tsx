@@ -3,6 +3,7 @@ import { Spinner, Text, YStack } from 'tamagui';
 
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { StackScreen } from '@/components/StackScreen';
 import { VenueSwitcher } from '@/components/studio';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -33,31 +34,33 @@ export function VenueSetupFrame({ title, hint, info, testID, children }: Readonl
 
   return (
     <StackScreen title={title} testID={testID} info={info}>
-      <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={20} padding={16} paddingBottom={48}>
-          <Text fontSize={13} color="$muted">
-            {hint}
-          </Text>
-          {isLoading ? (
-            <Spinner
-              role="progressbar"
-              aria-label={t('mweb.a11y.loading')}
-              testID={`${testID}-loading`}
-              color="$primary"
-            />
-          ) : null}
-          <VenueSwitcher venues={venues} venueId={venueId} onSelect={selectVenue} />
-          {error ? (
-            <LoadErrorNotice testID={`${testID}-error`} message={error} onRetry={refetch} />
-          ) : null}
-          {!isLoading && !error && venues.length === 0 ? (
-            <Text testID={`${testID}-empty`} fontSize={14} color="$muted">
-              {t('mweb.venueSettingsPage.noVenues')}
+      <ScreenFooterProvider>
+        <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+          <YStack gap={20} padding={16} paddingBottom={48}>
+            <Text fontSize={13} color="$muted">
+              {hint}
             </Text>
-          ) : null}
-          {venue ? <YStack key={venue.id}>{children(venue, refetch)}</YStack> : null}
-        </YStack>
-      </RefreshScrollView>
+            {isLoading ? (
+              <Spinner
+                role="progressbar"
+                aria-label={t('mweb.a11y.loading')}
+                testID={`${testID}-loading`}
+                color="$primary"
+              />
+            ) : null}
+            <VenueSwitcher venues={venues} venueId={venueId} onSelect={selectVenue} />
+            {error ? (
+              <LoadErrorNotice testID={`${testID}-error`} message={error} onRetry={refetch} />
+            ) : null}
+            {!isLoading && !error && venues.length === 0 ? (
+              <Text testID={`${testID}-empty`} fontSize={14} color="$muted">
+                {t('mweb.venueSettingsPage.noVenues')}
+              </Text>
+            ) : null}
+            {venue ? <YStack key={venue.id}>{children(venue, refetch)}</YStack> : null}
+          </YStack>
+        </RefreshScrollView>
+      </ScreenFooterProvider>
     </StackScreen>
   );
 }

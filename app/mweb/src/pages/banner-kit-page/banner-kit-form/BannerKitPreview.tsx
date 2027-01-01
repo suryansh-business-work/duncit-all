@@ -29,9 +29,6 @@ export default function BannerKitPreview({ entity, name, control }: Readonly<Pro
 
   return (
     <Stack spacing={1} data-testid="banner-kit-preview">
-      <Typography variant="subtitle2" component="h3">
-        {t('shell.bannerKit.preview')}
-      </Typography>
       <Stack
         aria-hidden
         data-testid="banner-kit-preview-slide"

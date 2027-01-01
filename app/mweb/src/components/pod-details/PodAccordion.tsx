@@ -20,6 +20,8 @@ interface Props {
   error?: boolean;
   /** A bare row on the page ground: no card and no icon (the pod page). */
   plain?: boolean;
+  /** One line under the title saying what is folded inside. */
+  hint?: string;
   children: ReactNode;
 }
 
@@ -45,6 +47,7 @@ export default function PodAccordion({
   onChange,
   error = false,
   plain = false,
+  hint,
   children,
 }: Readonly<Props>) {
   const tint = error ? 'error.main' : 'secondary.main';
@@ -90,13 +93,20 @@ export default function PodAccordion({
               {icon}
             </Box>
           )}
-          <Typography
-            variant="subtitle1"
-            color={error ? 'error.main' : undefined}
-            sx={plain ? { fontSize: 16, fontWeight: 500 } : { fontSize: '1.05rem', fontWeight: 600 }}
-          >
-            {title}
-          </Typography>
+          <Box sx={{ minWidth: 0 }}>
+            <Typography
+              variant="subtitle1"
+              color={error ? 'error.main' : undefined}
+              sx={plain ? { fontSize: 16, fontWeight: 500 } : { fontSize: '1.05rem', fontWeight: 600 }}
+            >
+              {title}
+            </Typography>
+            {hint && (
+              <Typography variant="body2" color="text.secondary" noWrap>
+                {hint}
+              </Typography>
+            )}
+          </Box>
         </Stack>
       </AccordionSummary>
       <AccordionDetails data-testid={`${id}-content`} sx={{ px: plain ? 0 : 2, pt: 0, pb: 2 }}>{children}</AccordionDetails>

@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
+import { createFieldErrorRegistry, FormPageScroll } from '@/components/Field';
 import { CheckoutForm } from '@/forms/checkout';
 import type { CheckoutFormValues } from '@/forms/checkout';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -66,6 +67,19 @@ describe('CheckoutForm', () => {
     );
     expect(screen.getByTestId('checkout-contact-loading')).toBeOnTheScreen();
     expect(screen.queryByText('Riya Sharma')).toBeNull();
+  });
+
+  it('scrolls to the first missing field when Pay is refused', async () => {
+    const registry = createFieldErrorRegistry();
+    const showFirst = jest.spyOn(registry, 'showFirst');
+    renderWithProviders(
+      <FormPageScroll registry={registry}>
+        <CheckoutForm initialValues={contact} addressRequired onSubmit={jest.fn()} />
+      </FormPageScroll>,
+    );
+    fireEvent.press(screen.getByTestId('checkout-submit'));
+    await waitFor(() => expect(showFirst).toHaveBeenCalledTimes(1));
+    expect(screen.getByTestId('line1-error')).toBeOnTheScreen();
   });
 
   it('blocks submit on invalid billing details when an address is required', async () => {

@@ -4,7 +4,7 @@ import {
   ProductOrderSummary,
   SavedAddressPicker,
 } from '@/components/checkout';
-import { RefreshScrollView } from '@/components/PullToRefresh';
+import { FormPageScroll } from '@/components/Field';
 import { formatMoney } from '@/utils/checkout-math';
 import { CheckoutForm } from '@/forms/checkout';
 import { buildCheckoutContact } from '@/hooks/useCheckout';
@@ -23,7 +23,7 @@ export function ProductCheckoutForm({ s, actions, breakup }: Readonly<ProductChe
   const { t, checkout, coins } = s;
   const { me, isLoading } = checkout;
   return (
-    <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
+    <FormPageScroll>
       <SavedAddressPicker onPick={s.setPickedAddress} />
       <ProductOrderSummary
         lines={s.lines}
@@ -78,6 +78,6 @@ export function ProductCheckoutForm({ s, actions, breakup }: Readonly<ProductChe
         onPincodeChange={s.setDeliveryPincode}
         onSubmit={actions.submit}
       />
-    </RefreshScrollView>
+    </FormPageScroll>
   );
 }

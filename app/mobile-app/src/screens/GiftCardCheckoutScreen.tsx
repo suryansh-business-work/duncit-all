@@ -26,6 +26,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { formatMoney } from '@/utils/checkout-math';
 import { toErrorMessage } from '@/utils/errors';
+import { createFieldErrorRegistry, FormPageScroll, showFirstErrorSoon } from '@/components/Field';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 
 /** Gift card checkout — the total (every card at face value, plus the delivery
@@ -67,6 +68,7 @@ export function GiftCardCheckoutScreen() {
   const printed = selection.delivery_mode === 'PHYSICAL';
   const totalLabel = formatMoney(currency, totals.total);
   const deliveryForm = useGiftCardDeliveryForm(me);
+  const [errorLines] = useState(createFieldErrorRegistry);
   const razorpayEnabled = !!finance?.razorpay_enabled;
   const dummyMode = !razorpayEnabled && (finance?.dummy_mode ?? true);
   const forWhom = printed
@@ -100,6 +102,7 @@ export function GiftCardCheckoutScreen() {
     // A printed order needs a courier-ready address before any money moves.
     if (printed && !(await deliveryForm.trigger())) {
       setError(t('mweb.giftCards.deliveryAddressHint'));
+      showFirstErrorSoon(errorLines);
       return;
     }
     const shipTo = printed ? deliveryForm.getValues() : null;
@@ -146,7 +149,7 @@ export function GiftCardCheckoutScreen() {
     );
   } else {
     body = (
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
+      <FormPageScroll registry={errorLines}>
         <GiftCardVisual
           theme={{
             scope_type: GiftCardScopeType.Shop,
@@ -178,7 +181,7 @@ export function GiftCardCheckoutScreen() {
           payLabel={t('mweb.giftCards.payCta', { vars: { amount: totalLabel } })}
           onSubmit={submit}
         />
-      </RefreshScrollView>
+      </FormPageScroll>
     );
   }
 

@@ -75,6 +75,14 @@ export function createFieldErrorRegistry(): FieldErrorRegistry {
   };
 }
 
+/** Long enough for an accordion that an error just opened to lay its fields out. */
+export const ERROR_REVEAL_DELAY_MS = 320;
+
+/** `showFirst`, once the errors a refused submit raised are on screen. */
+export function showFirstErrorSoon(registry: FieldErrorRegistry | null): void {
+  if (registry) setTimeout(registry.showFirst, ERROR_REVEAL_DELAY_MS);
+}
+
 export const FieldErrorContext = createContext<FieldErrorRegistry | null>(null);
 
 /** A field's error line: danger ink, a live alert, and a place in the form's

@@ -145,6 +145,6 @@ describe('VenueCard with capacity', () => {
         onOpen={jest.fn()}
       />,
     );
-    expect(screen.getByText(/200 capacity/)).toBeOnTheScreen();
+    expect(screen.getByText('Up to 200')).toBeOnTheScreen();
   });
 });

@@ -4451,6 +4451,20 @@ clubCardFacts(pods, [], now).podCounts.get('c1'); // 3
 
 An undated pod counts as upcoming but ranks after every dated one.
 
+## What a Venues list card says
+
+`venue-card.ts` picks the facts under a venue's name (seats, first amenity, live pods) and the
+city the list heading may name, so mWeb and the native app agree.
+
+```ts
+const t = (key: string) => key;
+venueCardFacts({ capacity: 40, amenities: ['Parking'], pod_count: 3 }, t);
+// [{ key: 'capacity', ... }, { key: 'amenity', text: 'Parking' }, { key: 'pods', ... }]
+
+sharedVenueCity([{ city: 'Lucknow' }, { city: 'Lucknow' }]); // 'Lucknow'
+sharedVenueCity([{ city: 'Lucknow' }, { city: 'Kanpur' }]); // ''
+```
+
 ## Categories grouped by super category
 
 `category-grouping.ts` decides how Search's landing grid groups the interests: one section per

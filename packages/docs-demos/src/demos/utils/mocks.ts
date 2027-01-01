@@ -21,6 +21,7 @@ import type {
   PodFeedbackScores,
   PodParticipationFields,
   PodPhaseFields,
+  VenueCardSource,
   UsernameRejection,
   VenueCancelPodResult,
   VenueOwnerStats,
@@ -146,6 +147,10 @@ export interface AttendanceBoardMock {
 }
 
 /** A slice of the Home feed, plus the instant the rails are drawn at. */
+export interface VenueListCardMock {
+  venues: Array<VenueCardSource & { venue_name: string }>;
+}
+
 export interface PhaseMock {
   now: string;
   pods: Array<PodPhaseFields & { pod_id: string; club_id: string }>;

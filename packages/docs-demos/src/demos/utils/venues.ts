@@ -20,9 +20,11 @@ import {
   venueOwnerStatTiles,
   splitVenueOwnerStatTiles,
   formatMoney,
+  sharedVenueCity,
+  venueCardFacts,
 } from '@duncit/utils';
 import { defineDemo, type PackageDemo } from '../../types';
-import type { StudioModeMock, VenueSwitcherMock, VenuePodsMock, VenueDashboardMock } from './mocks';
+import type { StudioModeMock, VenueSwitcherMock, VenuePodsMock, VenueDashboardMock, VenueListCardMock } from './mocks';
 import { mwebT } from './translators';
 
 export const venuesDemos: PackageDemo[] = [
@@ -136,6 +138,27 @@ export const venuesDemos: PackageDemo[] = [
         .map((tile) => `${tile.key}: ${formatMoney(tile.value)}`),
       'Always shown': splitVenueOwnerStatTiles(mock.stats).key.map((tile) => tile.key),
       'Under "See more"': splitVenueOwnerStatTiles(mock.stats).more.map((tile) => tile.key),
+    }),
+  }),
+  defineDemo<VenueListCardMock>({
+    id: 'venue-list-card',
+    title: 'What a Venues list card says',
+    note:
+      'Clear a venue’s amenities and that fact leaves its card. Give one venue a different city and the list heading stops naming a city.',
+    mock: {
+      venues: [
+        { venue_name: 'The Green Table', city: 'Lucknow', capacity: 40, amenities: ['Food menu'], pod_count: 3 },
+        { venue_name: 'Kala Studio', city: 'Lucknow', capacity: 24, amenities: ['Parking'], pod_count: 2 },
+      ],
+    },
+    compute: (mock) => ({
+      'Heading city': sharedVenueCity(mock.venues) || '(none)',
+      ...Object.fromEntries(
+        mock.venues.map((venue) => [
+          venue.venue_name,
+          venueCardFacts(venue, mwebT).map((fact) => fact.text).join('   ·   '),
+        ]),
+      ),
     }),
   }),
 ];

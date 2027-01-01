@@ -4314,6 +4314,13 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         one: '{count} pod',
         other: '{count} pods',
       },
+      // The Venues list: the heading over the cards and a card's seat count.
+      upTo: 'Up to {capacity}',
+      inCity: 'Venues in {city}',
+      venueCount: {
+        one: '{count} venue',
+        other: '{count} venues',
+      },
     },
     // "Normal Pod or Auto Pod?" — the same question the portals ask under
     // shell.podKind, word-for-word (rule 27: mWeb and native share this).

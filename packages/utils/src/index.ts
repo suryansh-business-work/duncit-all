@@ -1792,6 +1792,7 @@ export {
   type HostPayoutLine,
 } from './host-payout';
 export { venueImages, type VenueImageSource } from './venue-images';
+export { sharedVenueCity, venueCardFacts, type VenueCardFact, type VenueCardSource } from './venue-card';
 export {
   venueCancelDisabledText,
   venueCancelPenaltyHeadline,

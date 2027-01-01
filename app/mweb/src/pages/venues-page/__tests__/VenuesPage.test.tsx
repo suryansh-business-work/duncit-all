@@ -31,6 +31,7 @@ const venue = (id: string, over: Record<string, unknown> = {}) => ({
   gallery: [],
   city: 'Pune',
   locality: 'Baner',
+  amenities: ['Parking'],
   pod_count: 3,
   ...over,
 });
@@ -81,6 +82,23 @@ afterEach(() => {
 });
 
 describe('VenuesPage', () => {
+  it('heads the list with the shared city and the count, and drops the city when they differ', async () => {
+    setup(
+      [catMock([]), adMock([]), venuesMock(baseVars, [venue('1'), venue('2')])],
+      <VenuesPage locationId="loc-1" />,
+    );
+    expect(await screen.findByRole('heading', { name: 'Venues in Pune' })).toBeInTheDocument();
+    expect(screen.getByText('2 venues')).toBeInTheDocument();
+  });
+
+  it('heads a mixed list with just Venues', async () => {
+    setup(
+      [catMock([]), adMock([]), venuesMock(baseVars, [venue('1'), venue('2', { city: 'Mumbai' })])],
+      <VenuesPage locationId="loc-1" />,
+    );
+    expect(await screen.findByRole('heading', { level: 2, name: 'Venues' })).toBeInTheDocument();
+  });
+
   it('renders venue cards and interleaves an ad', async () => {
     setup(
       [
@@ -96,7 +114,7 @@ describe('VenuesPage', () => {
     // interleaved ad (5 venues, every 4 => one ad card)
     expect(await screen.findByTestId('ad-card')).toBeInTheDocument();
     // venue meta rendered
-    expect(screen.getAllByText(/40 capacity/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Up to 40').length).toBeGreaterThan(0);
   });
 
   it('lays the cards out in a grid whose sponsored banner spans the whole row', async () => {

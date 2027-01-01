@@ -112,10 +112,11 @@ describe('VenueCard', () => {
     const onOpen = jest.fn();
     renderWithProviders(<VenueCard venue={venue()} onOpen={onOpen} />);
     expect(screen.getByText('Sunset Cafe')).toBeOnTheScreen();
-    expect(screen.getByText('CAFE · 40 capacity')).toBeOnTheScreen();
+    expect(screen.getByText('CAFE')).toBeOnTheScreen();
+    expect(screen.getByText('Up to 40')).toBeOnTheScreen();
     // The card itself is no longer one pressable (the photo slider owns its own
     // taps); the name block opens the venue.
-    fireEvent.press(screen.getByRole('button', { name: 'Sunset Cafe' }));
+    fireEvent.press(screen.getByRole('button', { name: /^Sunset Cafe, CAFE/ }));
     expect(onOpen).toHaveBeenCalledTimes(1);
   });
 
@@ -127,5 +128,20 @@ describe('VenueCard', () => {
       />,
     );
     expect(screen.getByText('Sunset Cafe')).toBeOnTheScreen();
+  });
+});
+
+describe('VenueCard facts', () => {
+  it('lists the first amenity and the live pods, and drops the type pill without a type', () => {
+    renderWithProviders(
+      <VenueCard
+        venue={venue({ venue_type: null, amenities: ['Parking', 'AC'], pod_count: 2 })}
+        onOpen={jest.fn()}
+      />,
+    );
+    expect(screen.getByText('Parking')).toBeOnTheScreen();
+    expect(screen.getByText('2 pods')).toBeOnTheScreen();
+    expect(screen.queryByText('AC')).toBeNull();
+    expect(screen.queryByText('CAFE')).toBeNull();
   });
 });

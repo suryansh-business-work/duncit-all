@@ -105,8 +105,22 @@ describe('VenuesScreen', () => {
     });
     // The card itself is not pressable (its photo slider owns its taps); the
     // name block opens the venue.
-    fireEvent.press(screen.getByRole('button', { name: 'Turf One' }));
+    fireEvent.press(screen.getByRole('button', { name: /^Turf One, Turf/ }));
     expect(mockNavigate).toHaveBeenCalledWith('VenueDetails', { venueId: 'v1' });
+  });
+
+  it('names the city in the heading only when every venue is in it', async () => {
+    route([venue('v1', 'Turf One'), venue('v2', 'Turf Two')]);
+    const first = renderWithProviders(<VenuesScreen />);
+    expect(await screen.findByText('Venues in Pune')).toBeOnTheScreen();
+    expect(screen.getByText('2 venues')).toBeOnTheScreen();
+    first.unmount();
+
+    route([venue('v1', 'Turf One'), { ...venue('v2', 'Turf Two'), city: 'Mumbai' }]);
+    renderWithProviders(<VenuesScreen />);
+    expect(await screen.findByText('2 venues')).toBeOnTheScreen();
+    expect(screen.getByText('Venues')).toBeOnTheScreen();
+    expect(screen.queryByText(/^Venues in/)).toBeNull();
   });
 
   it('interleaves a sponsored banner after every 4 venues', async () => {

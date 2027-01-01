@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { MEDIA_SCRIM } from '@duncit/utils';
+import { MEDIA_SCRIM, POD_COVER_RATIO } from '@duncit/utils';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
@@ -10,14 +10,9 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { DuncitIconButton } from '@duncit/buttons';
 import { useTranslation } from '../../i18n/useTranslation';
 
-/** A 3:2 frame, capped so a wide desktop card does not turn the photo back
- * into a banner. The card used to give the cover a flat 120px band, which
- * sliced a venue photo down to a strip — this keeps the subject in view and
- * leaves the name block below it. Native twin uses the same ratio. */
-const FRAME = { width: '100%', aspectRatio: '3 / 2', maxHeight: 300 } as const;
-
-/** Media inside a card carries its own 18px corners. */
-const MEDIA_RADIUS = '18px';
+/** The same 16:9 frame as pod and club covers, capped so a wide desktop card
+ * does not turn the photo into a banner. Native twin uses the same ratio. */
+const FRAME = { width: '100%', aspectRatio: String(POD_COVER_RATIO), maxHeight: 300 } as const;
 
 const arrowSx = {
   position: 'absolute' as const,
@@ -83,7 +78,6 @@ export default function VenueCardMedia({ images, venueName, onOpen }: Readonly<P
         data-testid="venue-card-media"
         sx={{
           ...FRAME,
-          borderRadius: MEDIA_RADIUS,
           bgcolor: 'action.hover',
           color: 'brand.main',
           display: 'grid',
@@ -101,7 +95,6 @@ export default function VenueCardMedia({ images, venueName, onOpen }: Readonly<P
       data-testid="venue-card-media"
       sx={{
         position: 'relative',
-        borderRadius: MEDIA_RADIUS,
         overflow: 'hidden',
         bgcolor: 'common.black',
         '.slick-dots': { bottom: 8 },

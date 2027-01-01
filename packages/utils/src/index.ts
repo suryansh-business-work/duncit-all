@@ -2645,6 +2645,15 @@ export {
   type ReactionGroup,
 } from './venue-chat-lines';
 export {
+  chatBubbleCorners,
+  chatGroupEdges,
+  chatRoomInitials,
+  isNewerChatLine,
+  type ChatBubbleCorners,
+  type ChatGroupEdges,
+  type GroupableLine,
+} from './chat-grouping';
+export {
   CHAT_HISTORY_PAGE,
   CHAT_HISTORY_TRIGGER_PX,
   anchoredScrollTop,

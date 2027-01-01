@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { YStack } from 'tamagui';
-import type { VenueChatReadMark } from '@duncit/utils';
+import type { ChatGroupEdges, VenueChatReadMark } from '@duncit/utils';
 
 import { ChatLineMeta } from '@/components/chat/ChatLineMeta';
 import { ChatMessageBubble } from '@/components/chat/ChatMessageBubble';
@@ -22,6 +22,8 @@ interface Props {
   /** A reaction chip was tapped: add the reader's reaction with it, or take it back. */
   onToggleReaction: (lineId: string, emoji: string) => void;
   onOpenProfile: (userId: string) => void;
+  /** Where the line sits in its sender's run. */
+  edges?: ChatGroupEdges;
 }
 
 /**
@@ -39,6 +41,7 @@ export function VenueChatLineItem({
   onOpenActions,
   onToggleReaction,
   onOpenProfile,
+  edges,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
@@ -54,7 +57,6 @@ export function VenueChatLineItem({
             reactions={line.reactions}
             time={t('availability.offers.chat.sentAt', { vars: { time } })}
             edited={edited}
-            ink="$color"
             metaInk="$muted"
             viewerId={meId}
             onToggleReaction={toggle}
@@ -70,6 +72,7 @@ export function VenueChatLineItem({
         <ChatMessageBubble
           message={line}
           mine={line.user_id === meId}
+          edges={edges}
           onReact={openActions}
           onOpenProfile={onOpenProfile}
           timeLabel={time}

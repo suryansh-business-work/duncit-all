@@ -6577,3 +6577,18 @@ const to = way && swipeDestination(['/', '/explore', '/clubs', '/venues'], pathn
 `askDuncitSuggestionCard(suggestion)` says how a suggested question is drawn on the opening screen: the
 picture (`AskDuncitCardIcon`, which each app maps to its own icon set) and the copy key of the line under
 it. A question an admin wrote gets `chat` and no line.
+
+## One sender's run of chat messages — `chat-grouping`
+
+What both chat rooms need to draw bubbles the same way. The name leads a
+sender's run, their face closes it, and the corners where two of their bubbles
+meet are tighter. An offer card is never part of a run, and a new day breaks one.
+
+```ts
+import { chatBubbleCorners, chatGroupEdges, chatRoomInitials, isNewerChatLine } from '@duncit/utils';
+
+const edges = chatGroupEdges(messages, index, startsDay); // { first, last }
+const corners = chatBubbleCorners(mine, edges); // radii in px
+isNewerChatLine(message.createdAt, newestAtOpen); // only these animate in
+chatRoomInitials('Cricket Champs Indirapuram'); // 'CC', the header tile
+```

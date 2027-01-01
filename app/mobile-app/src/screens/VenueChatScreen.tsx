@@ -141,9 +141,10 @@ export function VenueChatScreen() {
                 emptyText={
                   venueSide ? t('mweb.venueChat.emptyVenue') : t('mweb.venueChat.emptyHost')
                 }
-                renderMessage={(line) => (
+                renderMessage={(line, edges) => (
                   <VenueChatLineItem
                     line={line}
+                    edges={edges}
                     meId={meId}
                     faces={faces.get(line.id)}
                     renderCard={offers.renderCard}

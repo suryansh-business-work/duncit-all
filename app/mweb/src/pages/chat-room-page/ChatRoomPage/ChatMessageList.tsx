@@ -1,11 +1,13 @@
 import { Fragment, useMemo, useState, type ComponentProps, type ReactNode, type RefObject } from 'react';
 import { Badge, Box, Chip, Fab, Typography } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { chatGroupEdges, isNewerChatLine, type ChatGroupEdges } from '@duncit/utils';
 import ChatHistoryTop from '../../../components/chat-history/ChatHistoryTop';
 import { useScrollUpHistory } from '../../../components/chat-history/useScrollUpHistory';
 import MomentLightbox from '../../../components/moments/MomentLightbox';
 import ChatRoomNotice from '../ChatRoomNotice';
 import MessageBubble from '../MessageBubble';
+import { RISE_SX } from '../chatMotion';
 import { useChatFollow } from '../useChatFollow';
 import { relativeDay, showDaySeparator } from '../../support-chat/chatHelpers';
 import { useDateFormat } from '../../../utils/dateFormat';
@@ -72,6 +74,10 @@ export default function ChatMessageList({
     [messages],
   );
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
+  // The newest line the room opened with: only what comes after it animates in.
+  const [openedWith] = useState(() => messages.at(-1)?.createdAt ?? new Date(0).toISOString());
+  const startsDay = (index: number) =>
+    showDaySeparator(messages[index]?.createdAt, messages[index - 1]?.createdAt, timeZone);
 
   const dayText = (iso: string) => {
     const day = relativeDay(iso, timeZone);
@@ -79,6 +85,20 @@ export default function ChatMessageList({
     if (day === 'YESTERDAY') return t('mweb.chatRoom.yesterday');
     return formatDate(iso);
   };
+
+  const drawLine = (m: ChatMessage, edges: ChatGroupEdges) =>
+    renderMessage?.(m) ?? (
+      <MessageBubble
+        message={m}
+        mine={String(m.user_id) === String(myId)}
+        edges={edges}
+        onOpenReact={onOpenReact}
+        onOpenActions={onOpenActions}
+        onOpenImage={(id) => setPhotoIndex(photos.findIndex((p: ChatMessage) => p.id === id))}
+        onJumpTo={(id) => jumpToMessage(scrollRef.current, id)}
+        onOpenProfile={onOpenProfile}
+      />
+    );
 
   return (
     <Box sx={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column' }}>
@@ -109,33 +129,32 @@ export default function ChatMessageList({
             {emptyText ?? t('mweb.chat.noMessagesYet')}
           </Typography>
         )}
-        {messages.map((m: ChatMessage, i: number) => (
-          <Fragment key={m.id}>
-            {showDaySeparator(m.createdAt, messages[i - 1]?.createdAt, timeZone) && (
-              <Box sx={{ display: 'flex', justifyContent: 'center', my: 1 }}>
-                <Typography
-                  variant="caption"
-                  data-testid={`chat-day-${m.id}`}
-                  sx={{ bgcolor: 'action.hover', color: 'text.secondary', px: 1.25, py: 0.25, borderRadius: 999, fontWeight: 600 }}
-                >
-                  {dayText(m.createdAt)}
-                </Typography>
+        {messages.map((m: ChatMessage, i: number) => {
+          const edges = chatGroupEdges(messages, i, startsDay);
+          return (
+            <Fragment key={m.id}>
+              {startsDay(i) && (
+                <Box sx={{ display: 'flex', justifyContent: 'center', my: 1 }}>
+                  <Typography
+                    variant="caption"
+                    data-testid={`chat-day-${m.id}`}
+                    sx={{ bgcolor: 'action.hover', color: 'text.secondary', px: 1.25, py: 0.25, borderRadius: 999, fontWeight: 600 }}
+                  >
+                    {dayText(m.createdAt)}
+                  </Typography>
+                </Box>
+              )}
+              <Box
+                data-testid={`chat-line-${m.id}`}
+                // A new run stands a little apart from the one before it.
+                sx={{ pt: edges.first ? '9px' : '3px', ...(isNewerChatLine(m.createdAt, openedWith) ? RISE_SX : {}) }}
+              >
+                {drawLine(m, edges)}
               </Box>
-            )}
-            {renderMessage?.(m) ?? (
-              <MessageBubble
-                message={m}
-                mine={String(m.user_id) === String(myId)}
-                onOpenReact={onOpenReact}
-                onOpenActions={onOpenActions}
-                onOpenImage={(id) => setPhotoIndex(photos.findIndex((p: ChatMessage) => p.id === id))}
-                onJumpTo={(id) => jumpToMessage(scrollRef.current, id)}
-                onOpenProfile={onOpenProfile}
-              />
-            )}
-            {renderAfter?.(m)}
-          </Fragment>
-        ))}
+              {renderAfter?.(m)}
+            </Fragment>
+          );
+        })}
       </Box>
       {follow.unread > 0 && (
         <Chip

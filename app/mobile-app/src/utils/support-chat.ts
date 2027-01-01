@@ -41,14 +41,25 @@ export function formatTime(
   return Number.isNaN(d.getTime()) ? '' : formatInTimeZone(d, timeZone, pattern);
 }
 
+/** Whether an instant fell today or yesterday in the zone, else null. */
+export function relativeDay(
+  iso: string,
+  timeZone: string = FALLBACK_ZONE,
+): 'TODAY' | 'YESTERDAY' | null {
+  const day = zonedDay(iso, timeZone);
+  if (!day) return null;
+  const now = new Date();
+  if (day === zonedDay(now.toISOString(), timeZone)) return 'TODAY';
+  const yesterday = new Date(now.getTime() - 86_400_000);
+  return day === zonedDay(yesterday.toISOString(), timeZone) ? 'YESTERDAY' : null;
+}
+
 /** Friendly day-separator label (Today / Yesterday / 3 Jun 2026) in the zone. */
 export function dayLabel(iso: string, timeZone: string = FALLBACK_ZONE): string {
-  const day = zonedDay(iso, timeZone);
-  if (!day) return '';
-  const now = new Date();
-  if (day === zonedDay(now.toISOString(), timeZone)) return 'Today';
-  const yesterday = new Date(now.getTime() - 86_400_000);
-  if (day === zonedDay(yesterday.toISOString(), timeZone)) return 'Yesterday';
+  if (!zonedDay(iso, timeZone)) return '';
+  const day = relativeDay(iso, timeZone);
+  if (day === 'TODAY') return 'Today';
+  if (day === 'YESTERDAY') return 'Yesterday';
   return formatInTimeZone(new Date(iso), timeZone, 'd MMM yyyy');
 }
 

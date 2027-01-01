@@ -4658,6 +4658,9 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // Day separators in the room, WhatsApp-style; older days use the admin date format.
       today: 'Today',
       yesterday: 'Yesterday',
+      // Under the room's name in the header.
+      clubHint: 'Club chat · tap to open club',
+      podHint: 'Pod chat · tap to open pod',
       // The pill over the composer when messages arrive while the reader is scrolled up.
       newMessages: {
         one: '{count} new message',

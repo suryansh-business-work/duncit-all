@@ -109,6 +109,7 @@ export function ChatRoomScreen() {
       <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
         <ChatRoomHeaderBar
           title={roomTitle}
+          isClub={isClub}
           onBack={goBack}
           onOpenPod={openLinked}
           actions={

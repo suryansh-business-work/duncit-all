@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
+import { chatRoomInitials } from '@duncit/utils';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -8,6 +9,8 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 
 interface Props {
   title: string;
+  /** A club's room, not a pod's. */
+  isClub: boolean;
   onBack: () => void;
   /** Opens the linked pod's detail page (the title is tappable). */
   onOpenPod: () => void;
@@ -15,11 +18,13 @@ interface Props {
   actions?: ReactNode;
 }
 
-/** The chat room's top bar: a round back button, the tappable pod title and
- * the room's actions. mWeb twin: chat-room-page/ChatRoomHeader. */
-export function ChatRoomHeaderBar({ title, onBack, onOpenPod, actions }: Readonly<Props>) {
+/** The chat room's top bar: a round back button, the room's initials with its
+ * name (tap to open the club or pod) and the room's actions. mWeb twin:
+ * chat-room-page/ChatRoomHeader. */
+export function ChatRoomHeaderBar({ title, isClub, onBack, onOpenPod, actions }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { color: ink, muted } = useThemeColors();
+  const { color: ink } = useThemeColors();
+  const hint = t(isClub ? 'mweb.chatRoom.clubHint' : 'mweb.chatRoom.podHint');
   return (
     <XStack alignItems="center" gap={12} paddingHorizontal={16} paddingVertical={8}>
       <XStack
@@ -43,17 +48,34 @@ export function ChatRoomHeaderBar({ title, onBack, onOpenPod, actions }: Readonl
         testID="chat-room-title"
         role="button"
         tabIndex={0}
-        aria-label={`Open pod details for ${title}`}
+        aria-label={`${title}, ${hint}`}
         onPress={onOpenPod}
         flex={1}
         alignItems="center"
-        gap={4}
+        gap={10}
         pressStyle={PRESS_STYLE.row}
       >
-        <Text fontSize={17} fontWeight="600" color="$color" numberOfLines={1} flex={1}>
-          {title}
-        </Text>
-        <MaterialIcons name="chevron-right" size={20} color={muted} />
+        <XStack
+          width={40}
+          height={40}
+          borderRadius={14}
+          alignItems="center"
+          justifyContent="center"
+          backgroundColor="$primary"
+          aria-hidden
+        >
+          <Text fontSize={15} fontWeight="700" color="$onPrimary">
+            {chatRoomInitials(title)}
+          </Text>
+        </XStack>
+        <YStack flex={1} minWidth={0}>
+          <Text fontSize={16} fontWeight="700" color="$color" numberOfLines={1}>
+            {title}
+          </Text>
+          <Text fontSize={12} color="$muted" numberOfLines={1}>
+            {hint}
+          </Text>
+        </YStack>
       </XStack>
       {actions}
     </XStack>

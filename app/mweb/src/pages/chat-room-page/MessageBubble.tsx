@@ -1,11 +1,12 @@
 import type { KeyboardEvent, MouseEvent } from 'react';
-import { Avatar, Box, ButtonBase, IconButton, Paper, Stack, Typography } from '@mui/material';
+import { Avatar, Box, IconButton, Paper, Stack, Typography } from '@mui/material';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import { chatBubbleCorners, type ChatGroupEdges } from '@duncit/utils';
 import { formatTime } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
-import { bubbleRadiusSx } from '../support-chat/calmStyles';
+import BubbleContent from './BubbleContent';
 import MessageQuote from './MessageQuote';
-import MessageText from './MessageText';
+import ReactionRow from './ReactionRow';
 
 interface MessageBubbleProps {
   message: any;
@@ -20,6 +21,21 @@ interface MessageBubbleProps {
   onJumpTo?: (id: string) => void;
   /** A highlighted @mention was activated. */
   onOpenProfile?: (userId: string) => void;
+  /** Where the line sits in its sender's run; a line on its own when omitted. */
+  edges?: ChatGroupEdges;
+}
+
+const ALONE: ChatGroupEdges = { first: true, last: true };
+const AVATAR = 30;
+
+/** The face beside someone else's bubble: shown at the end of their run, held open above it. */
+function Lead({ name, photo, last }: Readonly<{ name?: string | null; photo?: string | null; last: boolean }>) {
+  if (!last) return <Box aria-hidden sx={{ width: AVATAR, flexShrink: 0 }} />;
+  return (
+    <Avatar alt="" src={photo || undefined} sx={{ width: AVATAR, height: AVATAR, fontSize: 13 }}>
+      {(name || '?').charAt(0)}
+    </Avatar>
+  );
 }
 
 /**
@@ -50,67 +66,46 @@ export default function MessageBubble({
   onOpenImage,
   onJumpTo,
   onOpenProfile,
+  edges = ALONE,
 }: Readonly<MessageBubbleProps>) {
   const { t } = useTranslation();
   const m = message;
   // Muted ink only on the paper bubble: faded white on the red fill fails 4.5:1.
   const metaInk = mine ? 'inherit' : 'text.secondary';
-  const messageContent =
-    m.type === 'IMAGE' ? (
-      <ButtonBase
-        aria-label={t('mweb.common.zoomImage')}
-        data-testid={`chat-message-image-${m.id}`}
-        onClick={() => onOpenImage?.(m.id)}
-        // A tap on the photo opens it; it is not the bubble's double-tap to react.
-        onDoubleClick={(e) => e.stopPropagation()}
-        sx={{ borderRadius: '12px', overflow: 'hidden', cursor: 'zoom-in', display: 'block' }}
-      >
-        <Box
-          component="img"
-          src={m.image_url}
-          alt={t('mweb.chatRoom.image')}
-          sx={{ maxWidth: 240, maxHeight: 240, borderRadius: '12px', display: 'block' }}
-        />
-      </ButtonBase>
-    ) : (
-      <MessageText
-        text={m.text}
-        mine={mine}
-        mentioned={m.mention_users ?? []}
-        onOpenProfile={(userId) => onOpenProfile?.(userId)}
-      />
-    );
+  const corners = chatBubbleCorners(mine, edges);
   return (
     <Stack
       direction="row"
       spacing={1}
       data-testid={`chat-message-${m.id}`}
       data-message-id={m.id}
-      sx={{ mb: 1, justifyContent: mine ? 'flex-end' : 'flex-start', alignItems: 'flex-end' }}
+      sx={{ justifyContent: mine ? 'flex-end' : 'flex-start', alignItems: 'flex-end' }}
     >
-      {!mine && (
-        <Avatar alt="" src={m.user_photo || undefined} sx={{ width: 32, height: 32 }}>
-          {(m.user_name || '?').charAt(0)}
-        </Avatar>
-      )}
+      {!mine && <Lead name={m.user_name} photo={m.user_photo} last={edges.last} />}
+      <Box
+        sx={{ display: 'flex', flexDirection: 'column', alignItems: mine ? 'flex-end' : 'flex-start', maxWidth: '78%', minWidth: 0 }}
+      >
       <Paper
         {...reactTriggerProps(onOpenReact, m.id)}
         sx={{
           p: 1.15,
           px: 1.5,
-          maxWidth: '78%',
+          maxWidth: '100%',
           bgcolor: mine ? 'primary.main' : 'background.paper',
           color: mine ? 'primary.contrastText' : 'text.primary',
-          ...bubbleRadiusSx(mine),
+          borderTopLeftRadius: `${corners.topLeft}px`,
+          borderTopRightRadius: `${corners.topRight}px`,
+          borderBottomLeftRadius: `${corners.bottomLeft}px`,
+          borderBottomRightRadius: `${corners.bottomRight}px`,
           cursor: onOpenReact ? 'pointer' : 'default',
           border: mine ? 0 : '1px solid var(--duncit-card-border)',
           boxShadow: 'none',
         }}
       >
-        {!mine && (
+        {!mine && edges.first && (
           <Typography
             variant="caption"
-            sx={{ fontWeight: 600, color: 'text.secondary', display: 'block' }}
+            sx={{ fontWeight: 700, color: 'accent.main', display: 'block' }}
           >
             {m.user_name || 'User'}
           </Typography>
@@ -123,39 +118,15 @@ export default function MessageBubble({
             deleted
           </Typography>
         ) : (
-          messageContent
+          <BubbleContent message={m} mine={mine} onOpenImage={onOpenImage} onOpenProfile={onOpenProfile} />
         )}
         <Typography variant="caption" sx={{ color: metaInk, display: 'block', mt: 0.5, textAlign: 'right' }}>
           {formatTime(m.createdAt)}
           {m.edited_at && !m.deleted ? ` · ${t('mweb.chatRoom.edited')}` : ''}
         </Typography>
-        {m.reactions?.length > 0 && (
-          <Stack direction="row" spacing={0.5} sx={{ mt: 0.5, flexWrap: 'wrap' }}>
-            {Object.entries(
-              m.reactions.reduce((acc: any, r: any) => {
-                acc[r.emoji] = (acc[r.emoji] || 0) + 1;
-                return acc;
-              }, {})
-            ).map(([emoji, count]) => (
-              <Box
-                key={emoji}
-                data-testid={`reaction-${m.id}-${emoji}`}
-                sx={{
-                  fontSize: 12,
-                  bgcolor: 'rgba(0,0,0,0.1)',
-                  color: mine ? 'primary.contrastText' : 'text.primary',
-                  // A reaction count is a pill like a Chip, so it keeps its
-                  // round ends under the 4px corner cap.
-                  borderRadius: 999,
-                  px: 0.75,
-                }}
-              >
-                {emoji} {String(count)}
-              </Box>
-            ))}
-          </Stack>
-        )}
       </Paper>
+      <ReactionRow messageId={m.id} reactions={m.reactions} />
+      </Box>
       {onOpenActions && !m.deleted && (
         <IconButton
           size="small"

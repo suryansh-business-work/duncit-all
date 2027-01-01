@@ -4670,6 +4670,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       editMessage: 'Edit message',
       edited: 'Edited',
       deleteFailed: 'Could not delete this message. Please try again.',
+      connectionLost: 'Chat is not connected. Trying again…',
       sendFailed: 'Could not send your message. Please try again.',
       reactFailed: 'Could not add your reaction. Please try again.',
       reportMessage: 'Report message',

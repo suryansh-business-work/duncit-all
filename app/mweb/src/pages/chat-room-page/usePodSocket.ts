@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { io, Socket } from 'socket.io-client';
+import { logs } from '@duncit/logs';
+import { useTranslation } from '../../i18n/useTranslation';
 import { getSocketUrl } from '../../lib/socket-url';
 import type { ChatMessage, ChatSocketMessage } from './chat.types';
 
@@ -37,6 +39,7 @@ export function usePodSocket({
   onError,
 }: UsePodSocketParams) {
   const socketRef = useRef<Socket | null>(null);
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (!podId) return;
@@ -49,9 +52,12 @@ export function usePodSocket({
       transports: ['websocket', 'polling'],
     });
     socketRef.current = s;
+    let lost = false;
     s.on('connect', () => {
       s.emit(join, podId, (ok: boolean, err?: string) => {
         if (!ok) onError(err || 'Cannot join chat');
+        else if (lost) onError('');
+        if (ok) lost = false;
       });
     });
     s.on(`${prefix}message`, (msg: ChatMessage) => {
@@ -67,7 +73,12 @@ export function usePodSocket({
       if (msg?.id) onDeleted?.(msg);
       refetch();
     });
-    s.on('connect_error', (e: Error) => onError(e?.message || 'Socket error'));
+    // socket.io retries by itself: say so, and keep the technical reason for the logs.
+    s.on('connect_error', (error: Error) => {
+      logs.mWeb.warn('usePodSocket', 'connect', { error, podId, kind });
+      lost = true;
+      onError(t('mweb.chatRoom.connectionLost'));
+    });
     return () => {
       s.emit(leave, podId);
       s.disconnect();

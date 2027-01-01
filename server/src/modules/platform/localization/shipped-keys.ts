@@ -33747,6 +33747,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "mweb.chatRoom.alert.newMessageIn": "New message in {title}",
   "mweb.chatRoom.alert.open": "Open",
   "mweb.chatRoom.clubHint": "Club chat · tap to open club",
+  "mweb.chatRoom.connectionLost": "Chat is not connected. Trying again…",
   "mweb.chatRoom.deleteFailed": "Could not delete this message. Please try again.",
   "mweb.chatRoom.deleteMessage": "Delete message",
   "mweb.chatRoom.deletesAfterDays": "Messages older than {days} days are deleted.",

@@ -3,6 +3,7 @@ import { io, type Socket } from 'socket.io-client';
 import { logs } from '@duncit/logs';
 
 import { config } from '@/constants/config';
+import { useTranslation } from '@/hooks/useTranslation';
 import { getAuthToken } from '@/services/auth-token';
 import type { ChatMessage } from '@/hooks/useChat';
 
@@ -37,6 +38,7 @@ function createPodSocket(
   roomId: string,
   kind: ChatRoomKind,
   handlers: PodSocketHandlersRef,
+  connectionLost: string,
 ): Socket {
   const { join, prefix } = EVENTS[kind];
   const s = io(config.apiUrl, {
@@ -46,9 +48,12 @@ function createPodSocket(
     // networks) instead of failing to connect. Mirrors mWeb's usePodSocket.
     transports: ['websocket', 'polling'],
   });
+  let lost = false;
   s.on('connect', () => {
     s.emit(join, roomId, (ok: boolean, err?: string) => {
       if (!ok) handlers.current.onError(err || 'Cannot join chat');
+      else if (lost) handlers.current.onError('');
+      if (ok) lost = false;
     });
   });
   s.on(`${prefix}message`, (msg: ChatMessage) => {
@@ -60,7 +65,12 @@ function createPodSocket(
   s.on(`${prefix}deleted`, (msg: ChatMessage) => {
     if (roomIdOf(msg, kind) === roomId) handlers.current.onDeleted(msg);
   });
-  s.on('connect_error', (e: Error) => handlers.current.onError(e?.message || 'Socket error'));
+  // socket.io retries by itself: say so, and keep the technical reason for the logs.
+  s.on('connect_error', (error: Error) => {
+    logs.mobileApp.warn('usePodSocket', 'connect', { error, podId: roomId, kind });
+    lost = true;
+    handlers.current.onError(connectionLost);
+  });
   return s;
 }
 
@@ -80,6 +90,8 @@ export function usePodSocket({
 }: UsePodSocketParams) {
   const handlers = useRef({ onMessage, onReaction, onDeleted, onError });
   handlers.current = { onMessage, onReaction, onDeleted, onError };
+  const { t } = useTranslation();
+  const connectionLost = t('mweb.chatRoom.connectionLost');
 
   useEffect(() => {
     let socket: Socket | undefined;
@@ -88,7 +100,7 @@ export function usePodSocket({
     getAuthToken()
       .then((token) => {
         if (cancelled || !token) return;
-        socket = createPodSocket(token, podId, kind, handlers);
+        socket = createPodSocket(token, podId, kind, handlers, connectionLost);
       })
       .catch((error) => logs.mobileApp.error('usePodSocket', 'connect', { error, podId, kind }));
 

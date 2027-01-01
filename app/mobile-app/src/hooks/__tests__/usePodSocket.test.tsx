@@ -70,9 +70,16 @@ describe('usePodSocket', () => {
     expect(cbs.onDeleted).toHaveBeenCalledTimes(1);
 
     act(() => socket.fire('connect_error', { message: 'boom' }));
-    expect(cbs.onError).toHaveBeenCalledWith('boom');
+    expect(cbs.onError).toHaveBeenCalledWith('Chat is not connected. Trying again…');
     act(() => socket.fire('connect_error', {}));
-    expect(cbs.onError).toHaveBeenCalledWith('Socket error');
+    expect(cbs.onError).toHaveBeenLastCalledWith('Chat is not connected. Trying again…');
+    // Back again: the message clears once the room is rejoined.
+    act(() => socket.fire('connect'));
+    const rejoin = socket.emit.mock.calls.filter((c) => c[0] === 'join_pod').pop()![2];
+    rejoin(false, 'Not a member');
+    expect(cbs.onError).toHaveBeenLastCalledWith('Not a member');
+    rejoin(true);
+    expect(cbs.onError).toHaveBeenLastCalledWith('');
 
     unmount();
     expect(socket.emit).toHaveBeenCalledWith('leave_pod', 'p1');

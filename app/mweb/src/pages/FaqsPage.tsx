@@ -24,6 +24,7 @@ import SupportFeatureOff from './support-hub/SupportFeatureOff';
 import { PUBLIC_FAQS } from './support-hub/faqQueries';
 import { useFeatureFlag } from '../hooks/useFeatureFlag';
 import SectionHeader from '../components/SectionHeader';
+import HowToBookLink from '../components/how-to-book/HowToBookLink';
 
 /** A filter chip: surface pill at rest, the green primary pill when chosen. */
 function chipSx(selected: boolean) {
@@ -76,6 +77,7 @@ export default function FaqsPage() {
   return (
     <SupportShell title={t('mweb.meta.faqs.title')}>
       <Stack spacing={2.5} data-testid="faqs-screen">
+        <HowToBookLink />
         <TextField
           fullWidth
           size="small"

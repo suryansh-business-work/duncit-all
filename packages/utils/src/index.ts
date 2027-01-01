@@ -1194,6 +1194,7 @@ export {
   type OrderingSection,
 } from './pod-ordering';
 export { coinTerms } from './coin-terms';
+export { howToBook, type BookingGuide, type BookingQuestion, type BookingStep } from './how-to-book';
 export {
   CONTACT_CHANNELS,
   CONTACT_NUMBER_FIELDS,

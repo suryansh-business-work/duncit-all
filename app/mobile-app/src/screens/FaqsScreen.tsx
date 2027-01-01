@@ -10,6 +10,7 @@ import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
 import { withSupportFlag } from '@/components/support/withSupportFlag';
 import { FaqFeedback } from '@/components/support/FaqFeedback';
+import { HowToBookLink } from '@/components/how-to-book/HowToBookLink';
 import { StillNeedHelpDialog } from '@/components/support/StillNeedHelpDialog';
 import { useFaqs, type FaqGroup } from '@/hooks/useLibrary';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -110,6 +111,9 @@ function FaqsContent() {
         <RefreshScrollView
           contentContainerStyle={{ padding: 16, paddingTop: 12, paddingBottom: 24 }}
         >
+          <YStack marginBottom={16}>
+            <HowToBookLink />
+          </YStack>
           {filteredGroups.map((group, groupIndex) => (
             <Reveal key={group.super_category?.id ?? 'general'} index={groupIndex}>
               <YStack gap={12} marginBottom={16}>

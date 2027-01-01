@@ -380,6 +380,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       happeningNearby: { title: 'Happening nearby' },
       search: { title: 'Search' },
       podOrdering: { title: 'What you see first' },
+      howToBook: { title: 'How to book a pod' },
       saved: { title: 'Saved' },
       contacts: { title: 'Your Contacts on Duncit' },
       clubs: { title: 'Clubs' },
@@ -1010,6 +1011,25 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       validation: {
         otpInvalid: 'Enter the 6 digit OTP',
       },
+    },
+    // The "How to book a pod" page (howToBook in @duncit/utils). The answers must match the booking rules.
+    howToBook: {
+      title: 'How to book a pod',
+      pickTitle: 'Pick a pod',
+      pickText: 'Check the date, place and spots left',
+      bookTitle: 'Book your spot',
+      bookText: 'Pay for the seats you want. A free pod is one seat, with nothing to pay',
+      ticketTitle: 'Get your ticket',
+      ticketText: 'Find it any time in Pod History',
+      enjoyTitle: 'Show up and enjoy',
+      enjoyText: 'Show your ticket at the venue',
+      questions: 'Common questions',
+      cancelQuestion: 'Can I cancel my booking?',
+      cancelAnswer:
+        'Yes, until the pod starts. On a paid pod use Backout: the refund comes only if someone fills your spot, after a deduction. On a free pod use Cancel Spot.',
+      friendQuestion: 'Can I bring a friend?',
+      friendAnswer:
+        'On a paid pod, choose more than one seat when you book: you cannot add seats to the same booking later. A free pod is one seat each, so your friend books their own.',
     },
     // What decides the order of each list (podOrderingSections in @duncit/utils). It must match the code that sorts them.
     podOrdering: {

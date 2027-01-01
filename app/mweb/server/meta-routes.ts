@@ -224,6 +224,7 @@ export const STATIC_ROUTES: StaticRoute[] = [
   { pattern: '/previous-pods', titleKey: 'mweb.meta.previousPods.title' },
   { pattern: '/happening-nearby', titleKey: 'mweb.meta.happeningNearby.title' },
   { pattern: '/how-pods-are-ordered', titleKey: 'mweb.meta.podOrdering.title' },
+  { pattern: '/how-to-book', titleKey: 'mweb.meta.howToBook.title' },
   { pattern: '/search', titleKey: 'mweb.meta.search.title' },
   { pattern: '/saved', titleKey: 'mweb.meta.saved.title' },
   { pattern: '/contacts', titleKey: 'mweb.meta.contacts.title' },

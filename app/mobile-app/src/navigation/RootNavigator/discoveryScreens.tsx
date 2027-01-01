@@ -23,6 +23,7 @@ import { GiftCardsScreen } from '@/screens/GiftCardsScreen';
 import { HappeningNearbyScreen } from '@/screens/HappeningNearbyScreen';
 import { MarketingPreferenceScreen } from '@/screens/MarketingPreferenceScreen';
 import { PodOrderingScreen } from '@/screens/PodOrderingScreen';
+import { HowToBookScreen } from '@/screens/HowToBookScreen';
 import { DiscoverNearbyScreen } from '@/screens/DiscoverNearbyScreen';
 import { HostPageScreen } from '@/screens/HostPageScreen';
 import { HostsVenuesScreen } from '@/screens/HostsVenuesScreen';
@@ -81,6 +82,7 @@ export function renderDiscoveryScreens() {
       <Stack.Screen name="HappeningNearby" component={HappeningNearbyScreen} />
       <Stack.Screen name="MarketingPreference" component={MarketingPreferenceScreen} />
       <Stack.Screen name="PodOrdering" component={PodOrderingScreen} />
+      <Stack.Screen name="HowToBook" component={HowToBookScreen} />
       <Stack.Screen name="DiscoverNearby" component={DiscoverNearbyScreen} />
       <Stack.Screen name="Faqs" component={FaqsScreen} />
       <Stack.Screen name="Mcp" component={McpScreen} />

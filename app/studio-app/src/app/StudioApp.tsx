@@ -42,11 +42,11 @@ const containerLinking = linkingFor(
  */
 export function StudioApp() {
   const ready = useStudioAppBoot();
-  const { config, mode, navTheme } = useStudioAppTheme();
+  const { config, mode, navTheme, festive } = useStudioAppTheme();
   if (!ready) {
     return (
       <TamaguiProvider config={config} defaultTheme={mode}>
-        <ColorThemeLayer mode={mode}>
+        <ColorThemeLayer mode={mode} festive={festive}>
           <ErrorBoundary scope="root">
             <BootScreen />
           </ErrorBoundary>
@@ -58,7 +58,7 @@ export function StudioApp() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <TamaguiProvider config={config} defaultTheme={mode}>
-        <ColorThemeLayer mode={mode}>
+        <ColorThemeLayer mode={mode} festive={festive}>
           <SafeAreaProvider>
             <ErrorBoundary scope="root">
               <OfflineBanner />

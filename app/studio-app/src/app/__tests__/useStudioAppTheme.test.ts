@@ -31,7 +31,7 @@ jest.mock('@/hooks/useBrandTamaguiConfig', () => ({
 
 it('runs the member theme chain end to end', () => {
   const { result } = renderHook(() => useStudioAppTheme());
-  expect(result.current).toEqual({ config: 'config', mode: 'dark', navTheme: 'nav' });
+  expect(result.current).toEqual({ config: 'config', mode: 'dark', navTheme: 'nav', festive: false });
   expect(mockChain).toEqual([
     ['branding', { id: 'b' }],
     ['palettes', true, 'branding'],

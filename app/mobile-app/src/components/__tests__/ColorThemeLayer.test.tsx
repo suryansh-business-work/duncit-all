@@ -27,8 +27,8 @@ function Lifecycle() {
   return null;
 }
 
-const tree = (mode: 'light' | 'dark') => (
-  <ColorThemeLayer mode={mode}>
+const tree = (mode: 'light' | 'dark', festive?: boolean) => (
+  <ColorThemeLayer mode={mode} festive={festive}>
     <Probe />
     <Lifecycle />
   </ColorThemeLayer>
@@ -86,5 +86,20 @@ describe('ColorThemeLayer', () => {
     pick('violet');
     expect(mounts).toBe(1);
     expect(unmounts).toBe(0);
+  });
+
+  // The bug this guards: `base` is built before the saved theme is read back,
+  // so an app reopened on Duncit Red stayed violet.
+  it('paints the saved theme the app opened with, not the config’s base', () => {
+    useThemeStore.getState().setTheme('duncitRed');
+    const { shown } = setup('dark');
+    expect(shown()).toBe(colorThemes.duncitRed.dark.primary);
+  });
+
+  it('keeps the launch palettes for the launch theme while a festive look paints', () => {
+    useThemeStore.getState().setTheme('duncitRed');
+    renderWithProviders(tree('dark', true));
+    // The bundled config's `base` stands in for the look's palettes here.
+    expect(screen.getByTestId('primary').props.children).toBe(dark.primary);
   });
 });

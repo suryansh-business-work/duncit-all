@@ -218,20 +218,22 @@ describe('buying', () => {
       return text;
     };
     const full = 'Delivery is about ₹79. The exact charge depends on your pincode.Delivery is free on orders of ₹499 or more.';
-    expect(await costs({ cod_fee: 30 })).toBe(`${full}Cash on Delivery adds ₹30.`);
-    expect(await costs({ cod_fee: 30 }, { cod_available: false })).toBe(full);
-    expect(await costs({ cod_fee: 30, cod_enabled: false })).toBe(full);
-    expect(await costs({ flat_shipping_fee: 0, free_shipping_above: 0 })).toBe('The delivery charge depends on your pincode.');
+    const both = 'Pay online at checkout, or by Cash on Delivery.';
+    const online = 'Pay online at checkout.';
+    expect(await costs({ cod_fee: 30 })).toBe(`${full}${both}Cash on Delivery adds ₹30.`);
+    expect(await costs({ cod_fee: 30 }, { cod_available: false })).toBe(`${full}${online}`);
+    expect(await costs({ cod_fee: 30, cod_enabled: false })).toBe(`${full}${online}`);
+    expect(await costs({ flat_shipping_fee: 0, free_shipping_above: 0, cod_enabled: false })).toBe(`The delivery charge depends on your pincode.${online}`);
   });
 });
 
 describe('what the seller states', () => {
-  const facts = { ...NO_FACTS, seller: 'Seller Co, Lucknow', country_of_origin: 'India', shelf_life_days: 180, return_shipping: 'The buyer pays' };
+  const facts = { ...NO_FACTS, seller: 'Seller Co, Lucknow', country_of_origin: 'India', shelf_life_days: 180, return_shipping: 'The buyer pays', warranty: '6 months on stitching' };
   const stated = () => within(screen.getByTestId('product-stated-facts')).getAllByRole('term').map((term) => `${term.textContent}: ${term.nextSibling?.textContent}`);
 
   it('is listed without the facts nobody filled in', async () => {
     const { unmount } = await openProduct({ facts });
-    expect(stated()).toEqual(['Seller: Seller Co, Lucknow', 'Country of origin: India', 'Stays good for: 180 days while sealed', 'Cost of sending it back: The buyer pays']);
+    expect(stated()).toEqual(['Seller: Seller Co, Lucknow', 'Country of origin: India', 'Stays good for: 180 days while sealed', 'Cost of sending it back: The buyer pays', 'Warranty or guarantee: 6 months on stitching']);
     unmount();
     await openProduct({ facts, returnable: false });
     expect(stated()).not.toContain('Cost of sending it back: The buyer pays');

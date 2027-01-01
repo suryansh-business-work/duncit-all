@@ -26,6 +26,7 @@ const FACTS = {
   best_before: '12 months from packing',
   customer_care: 'care@example.test',
   return_shipping: 'The seller pays',
+  warranty: '6 months on stitching',
 };
 
 const variant = (over: Partial<StoreProductVariant> = {}): StoreProductVariant => ({
@@ -97,7 +98,7 @@ describe('product facts in the editor', () => {
     const { onSave, save } = openForm(null);
     expect(screen.queryByTestId('product-missing-facts')).toBeNull();
     fireEvent.change(box('product-name'), { target: { value: 'Rope toy' } });
-    const typed = { seller: 'S', manufacturer: 'M', country_of_origin: 'Nepal', importer: 'I', net_quantity: '1 piece', best_before: '2 years', customer_care: 'C', return_shipping: 'R' };
+    const typed = { seller: 'S', manufacturer: 'M', country_of_origin: 'Nepal', importer: 'I', net_quantity: '1 piece', best_before: '2 years', customer_care: 'C', return_shipping: 'R', warranty: 'W' };
     for (const [key, value] of Object.entries(typed)) fireEvent.change(box(`product-fact-${key}`), { target: { value } });
     await save();
     await waitFor(() => expect(onSave).toHaveBeenCalledOnce());

@@ -25,6 +25,7 @@ const factsOf = (facts: ProductFacts): ProductFacts => ({
   best_before: facts.best_before,
   customer_care: facts.customer_care,
   return_shipping: facts.return_shipping,
+  warranty: facts.warranty,
 });
 
 const toVariantValues = (v: StoreProductVariant): VariantValues => ({
@@ -107,7 +108,7 @@ const blankProduct = (): ProductValues => ({
   sale_price: '',
   sale_starts_at: '',
   sale_ends_at: '',
-  facts: { seller: '', manufacturer: '', country_of_origin: '', importer: '', net_quantity: '', best_before: '', customer_care: '', return_shipping: '' },
+  facts: { seller: '', manufacturer: '', country_of_origin: '', importer: '', net_quantity: '', best_before: '', customer_care: '', return_shipping: '', warranty: '' },
 });
 
 const fromProduct = (p: StoreProduct): ProductValues => ({

@@ -38,6 +38,7 @@ export const ECOMM_PORTAL_BUNDLE: NestedCatalogue = {
       carts: 'Abandoned carts',
       stockAlerts: 'Stock alerts',
       autoship: 'Autoship',
+      newsletter: 'Newsletter',
       settings: 'Settings',
       pages: 'Policies & pages',
       logs: 'Logs',
@@ -88,6 +89,18 @@ export const ECOMM_PORTAL_BUNDLE: NestedCatalogue = {
       subtitle: 'Shown on the pet store, as the consumer law requires. They are separate from Duncit’s own details in the Legal portal.',
       business: 'Business details',
       officer: 'Grievance Officer of the store',
+      audit: 'Dark-pattern self-audit',
+      auditHint: 'The law asks for one every year. Record it only after someone has really checked the store for dark patterns: the store then shows the certificate for a year.',
+      auditedOn: 'Audited on',
+      certifiedBy: 'Certified by',
+      certifiedByHint: 'Name and designation of who signs it',
+      auditSave: 'Publish certificate',
+      auditSaved: 'Certificate published',
+      auditCurrent: 'The store is showing this certificate.',
+      auditExpired: 'This audit is more than a year old, so the store no longer shows it.',
+      auditNeededDate: 'Choose the day of the audit',
+      auditFuture: 'The audit date cannot be in the future',
+      auditNeededName: 'Enter who certifies it',
     },
 
     // Words several screens share.
@@ -479,6 +492,8 @@ export const ECOMM_PORTAL_BUNDLE: NestedCatalogue = {
       customer_careHint: 'Phone, email and address for complaints about this product',
       return_shipping: 'Return shipping cost',
       return_shippingHint: 'Who pays to send it back, and how much. Not needed when it cannot be returned.',
+      warranty: 'Warranty or guarantee',
+      warrantyHint: 'Period and what it covers. Leave blank when there is none.',
     },
     productEditor: {
       pairs: 'Goes well with',
@@ -1293,6 +1308,15 @@ export const ECOMM_PORTAL_BUNDLE: NestedCatalogue = {
       reminded: 'Reminder sent to {email}',
     },
 
+    newsletter: {
+      subtitle: 'People who signed up for offers and pet-care tips on the pet store.',
+      search: 'Search email',
+      empty: 'Nobody has signed up on the pet store yet.',
+      active: 'Subscribed',
+      unsubscribed: 'Unsubscribed',
+      joined: 'Signed up on',
+      left: 'Left on',
+    },
     stockAlerts: {
       subtitle: 'Shoppers waiting on a sold-out product. The store emails them on its own once it is back; Send now runs that pass immediately.',
       search: 'Search email',

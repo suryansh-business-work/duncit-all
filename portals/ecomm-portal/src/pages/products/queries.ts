@@ -12,6 +12,7 @@ export const PRODUCT_FACT_KEYS = [
   'best_before',
   'customer_care',
   'return_shipping',
+  'warranty',
 ] as const;
 export type ProductFactKey = (typeof PRODUCT_FACT_KEYS)[number];
 export type ProductFacts = Record<ProductFactKey, string>;
@@ -223,6 +224,7 @@ const PRODUCT_FIELDS = `
     best_before
     customer_care
     return_shipping
+    warranty
   }
 `;
 

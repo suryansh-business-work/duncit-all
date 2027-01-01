@@ -7,7 +7,8 @@ import type { LegalDetailsKind } from '@duncit/forms/schemas';
 import { useTranslation } from '@duncit/shell';
 import { PageHeader, QueryGuard, SectionCard } from '@duncit/ui';
 import { runAction } from '../../lib/actions';
-import { SAVE_STORE_LEGAL_INFO, SAVE_STORE_OFFICER, STORE_LEGAL_INFO, type StoreLegalInfoData } from './queries';
+import AuditCertificateForm, { type DarkPatternAudit } from './audit-certificate';
+import { SAVE_STORE_AUDIT, SAVE_STORE_LEGAL_INFO, SAVE_STORE_OFFICER, STORE_LEGAL_INFO, type StoreLegalInfoData } from './queries';
 
 interface DetailsSectionProps {
   kind: LegalDetailsKind;
@@ -35,6 +36,20 @@ function DetailsSection({ kind, title, document, saved, updatedAt }: Readonly<De
   );
 }
 
+function AuditSection({ saved }: Readonly<{ saved: DarkPatternAudit }>) {
+  const { t } = useTranslation();
+  const [save, { loading }] = useMutation(SAVE_STORE_AUDIT, { refetchQueries: ['StoreLegalInfo'], awaitRefetchQueries: true });
+  return (
+    <SectionCard title={t('ecommPortal.legalDetails.audit')}>
+      <AuditCertificateForm
+        saved={saved}
+        saving={loading}
+        onSubmit={(input) => runAction(() => save({ variables: { input } }), t('ecommPortal.legalDetails.auditSaved'))}
+      />
+    </SectionCard>
+  );
+}
+
 /** Who runs the pet store and who answers its complaints, as the store publishes them. */
 export default function LegalDetailsPage() {
   const { t } = useTranslation();
@@ -56,6 +71,7 @@ export default function LegalDetailsPage() {
                 updatedAt={info.updated_at ? formatDateTime(new Date(info.updated_at)) : ''}
               />
               <DetailsSection kind="officer" title={t('ecommPortal.legalDetails.officer')} document={SAVE_STORE_OFFICER} saved={info.officer} />
+              <AuditSection saved={info.dark_pattern_audit} />
             </Stack>
           )
         }

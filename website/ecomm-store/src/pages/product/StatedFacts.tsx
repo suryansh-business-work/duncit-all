@@ -19,6 +19,7 @@ export function StatedFacts({ product }: Readonly<{ product: StoreProduct }>) {
     { key: 'shelfLife', text: days > 0 ? t('ecommStore.facts.shelfLifeDays', { count: days }) : '' },
     { key: 'customerCare', text: facts.customer_care },
     { key: 'returnShipping', text: product.returnable ? facts.return_shipping : '' },
+    { key: 'warranty', text: facts.warranty },
   ].filter((row) => row.text !== '');
   if (rows.length === 0) return null;
   return (

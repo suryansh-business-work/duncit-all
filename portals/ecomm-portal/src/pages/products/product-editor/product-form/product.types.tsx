@@ -110,6 +110,7 @@ export const makeProductSchema = (t: Translate) => {
       best_before: r.optionalText(200),
       customer_care: r.optionalText(400),
       return_shipping: r.optionalText(200),
+      warranty: r.optionalText(200),
     }),
   }).superRefine((values, ctx) => {
     for (const issue of saleIssues(values)) {

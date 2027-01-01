@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import type { DarkPatternAudit } from './audit-certificate';
 
 export type ComplaintStatus = 'RECEIVED' | 'IN_REVIEW' | 'RESOLVED' | 'REJECTED';
 
@@ -106,11 +107,16 @@ const LEGAL_FIELDS = gql`
       phone
       address
     }
+    dark_pattern_audit {
+      audited_on
+      certified_by
+      current
+    }
   }
 `;
 
 export interface StoreLegalInfoData {
-  storeLegalInfo: { updated_at: string | null; officer: object };
+  storeLegalInfo: { updated_at: string | null; officer: object; dark_pattern_audit: DarkPatternAudit };
 }
 
 export const STORE_LEGAL_INFO = gql`
@@ -134,6 +140,15 @@ export const SAVE_STORE_LEGAL_INFO = gql`
 export const SAVE_STORE_OFFICER = gql`
   mutation StoreSaveGrievanceOfficer($input: StoreGrievanceOfficerInput!) {
     storeSaveGrievanceOfficer(input: $input) {
+      ...StoreLegalInfoFields
+    }
+  }
+  ${LEGAL_FIELDS}
+`;
+
+export const SAVE_STORE_AUDIT = gql`
+  mutation StoreSaveDarkPatternAudit($input: StoreDarkPatternAuditInput!) {
+    storeSaveDarkPatternAudit(input: $input) {
       ...StoreLegalInfoFields
     }
   }

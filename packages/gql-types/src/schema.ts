@@ -33948,6 +33948,7 @@ export type Mutation = {
   storeSaveCombo: StoreCombo;
   /** Create (no id) or update a STORE-scoped coupon. */
   storeSaveCoupon: Coupon;
+  storeSaveDarkPatternAudit: StoreLegalInfo;
   storeSaveFacet: StoreFacet;
   storeSaveFeedback: StoreFeedback;
   storeSaveGrievanceOfficer: StoreLegalInfo;
@@ -43746,6 +43747,11 @@ export type MutationStoreSaveCouponArgs = {
 };
 
 
+export type MutationStoreSaveDarkPatternAuditArgs = {
+  input: StoreDarkPatternAuditInput;
+};
+
+
 export type MutationStoreSaveFacetArgs = {
   id?: InputMaybe<Scalars['ID']['input']>;
   input: StoreFacetInput;
@@ -46774,6 +46780,7 @@ export type NearbyVenue = {
 
 export type NewsletterSource =
   | 'ADMIN'
+  | 'ECOMM_STORE'
   | 'MWEB'
   | 'OTHER'
   | 'WEBSITE_FOOTER'
@@ -59402,6 +59409,8 @@ export type Query = {
   /** The signed-in shopper's own pet-store tickets, latest activity first. */
   storeMySupportTickets: Array<StoreShopperTicket>;
   storeNavigation: StoreNavigation;
+  /** Pet store admins only: the people who signed up on the pet store. */
+  storeNewsletterSubscribersTable: NewsletterSubscriberTablePage;
   /** The ecomm store's festive windows, managed in Marketing → Occasions (store operators and marketing). */
   storeOccasions: Array<StoreOccasion>;
   /** With agreed, only the people who said yes to that channel. */
@@ -66642,6 +66651,11 @@ export type QueryStoreListingArgs = {
 
 export type QueryStoreMyBreedsArgs = {
   cart_token?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryStoreNewsletterSubscribersTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -79269,6 +79283,23 @@ export type StoreCustomerTablePage = {
   total: Scalars['Int']['output'];
 };
 
+/** The yearly self-audit for dark patterns the E-Commerce Rules ask for. */
+export type StoreDarkPatternAudit = {
+  __typename?: 'StoreDarkPatternAudit';
+  /** yyyy-MM-dd; blank until an audit is recorded. */
+  audited_on: Scalars['String']['output'];
+  certified_by: Scalars['String']['output'];
+  /** True for a year from the day of the audit. Only then does the store show the certificate. */
+  current: Scalars['Boolean']['output'];
+};
+
+export type StoreDarkPatternAuditInput = {
+  /** yyyy-MM-dd, not in the future. */
+  audited_on: Scalars['String']['input'];
+  /** Name and designation of the person who signs that the store is free of dark patterns. */
+  certified_by: Scalars['String']['input'];
+};
+
 export type StoreDashboard = {
   __typename?: 'StoreDashboard';
   abandoned_carts: Scalars['Int']['output'];
@@ -79683,6 +79714,7 @@ export type StoreHomeSectionKind =
 export type StoreLegalInfo = {
   __typename?: 'StoreLegalInfo';
   business_address: Scalars['String']['output'];
+  dark_pattern_audit: StoreDarkPatternAudit;
   entity_type: Scalars['String']['output'];
   /** Blank while it is not GST registered. */
   gstin: Scalars['String']['output'];
@@ -80533,6 +80565,8 @@ export type StoreProductFacts = {
   seller: Scalars['String']['output'];
   /** Days a sealed unit stays good; null when not stated. */
   shelf_life_days?: Maybe<Scalars['Int']['output']>;
+  /** Warranty or guarantee; blank when the product carries none. */
+  warranty: Scalars['String']['output'];
 };
 
 export type StoreProductFactsInput = {
@@ -80544,6 +80578,7 @@ export type StoreProductFactsInput = {
   net_quantity?: InputMaybe<Scalars['String']['input']>;
   return_shipping?: InputMaybe<Scalars['String']['input']>;
   seller?: InputMaybe<Scalars['String']['input']>;
+  warranty?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type StoreProductOption = {

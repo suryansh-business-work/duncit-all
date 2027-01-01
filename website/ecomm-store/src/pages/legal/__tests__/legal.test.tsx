@@ -8,11 +8,11 @@ import type { StoreComplaint, StoreLegalInfo, StoreOfficer } from '../../../grap
 setUpStoreApp();
 
 const NO_OFFICER: StoreOfficer = { name: '', designation: '', email: '', phone: '', address: '' };
-const BLANK: StoreLegalInfo = { legal_name: '', entity_type: '', registration_no: '', gstin: '', registered_address: '', business_address: '', support_email: '', support_phone: '', officer: NO_OFFICER };
+const BLANK: StoreLegalInfo = { legal_name: '', entity_type: '', registration_no: '', gstin: '', registered_address: '', business_address: '', support_email: '', support_phone: '', officer: NO_OFFICER, dark_pattern_audit: { audited_on: '', certified_by: '', current: false } };
 
 const legalInfo = (over: Partial<StoreLegalInfo> = {}): Answers => {
   const info = { ...BLANK, ...over };
-  return { EcommStoreLegalInfo: { storeLegalInfo: { ...info, officer: { ...info.officer, __typename: 'StoreGrievanceOfficer' }, __typename: 'StoreLegalInfo' } } };
+  return { EcommStoreLegalInfo: { storeLegalInfo: { ...info, officer: { ...info.officer, __typename: 'StoreGrievanceOfficer' }, dark_pattern_audit: { ...info.dark_pattern_audit, __typename: 'StoreDarkPatternAudit' }, __typename: 'StoreLegalInfo' } } };
 };
 
 const complaint = (over: Partial<StoreComplaint> = {}) => ({
@@ -53,6 +53,21 @@ describe('/legal', () => {
     await user.click((await section('legal-complain')).getByRole('link', { name: 'Raise a complaint' }));
     await screen.findByRole('heading', { level: 1, name: 'Complaints & disputes' });
     expect(at()).toBe('/grievance');
+  });
+
+  it('shows a current dark-pattern certificate on the page and points to it from the footer', async () => {
+    await openStore('/legal', legalInfo({ dark_pattern_audit: { audited_on: '2027-01-01', certified_by: 'Test Person, Director', current: true } }));
+    const certificate = await section('legal-audit');
+    expect(certificate.getByText(/was audited for dark patterns on .*2027.*found free of them/)).toBeTruthy();
+    expect(certificate.getByText('Certified by Test Person, Director')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Dark-pattern self-audit certificate' }).getAttribute('href')).toBe('/legal');
+  });
+
+  it('shows no certificate once the audit is a year old', async () => {
+    await openStore('/legal', legalInfo({ dark_pattern_audit: { audited_on: '2025-01-01', certified_by: 'Test Person', current: false } }));
+    await section('legal-business');
+    expect(screen.queryByTestId('legal-audit')).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Dark-pattern self-audit certificate' })).toBeNull();
   });
 
   it('keeps the complaint link when the details cannot load', async () => {

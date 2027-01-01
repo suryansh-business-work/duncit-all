@@ -4305,4 +4305,5 @@ export {
   type GigCategoryIconKey,
 } from './gig-jobs-ui';
 
+export { isLineIcon } from './line-icon';
 export { mapDirectionsUrl } from './map-links';

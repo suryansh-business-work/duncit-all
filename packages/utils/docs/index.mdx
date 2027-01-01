@@ -288,6 +288,7 @@ exports:
   - 'nothingUpcoming'
   - 'comingUpCount'
   - 'mapDirectionsUrl'
+  - 'isLineIcon'
   - 'withinHappeningNearbyWindow'
   - 'DEFAULT_HAPPENING_NEARBY_DAYS'
   - 'hostPodSection'
@@ -2065,6 +2066,7 @@ rails can never place the same pod differently.
 | `nothingUpcoming` | `(pods, now = Date.now()) => boolean` | True when every pod is PREVIOUS, or there are none — the cue a host's or venue's page reads to offer "Request an event" (mWeb + native). |
 | `comingUpCount` | `(pods, now = Date.now()) => number` | Pods still upcoming or running — the "N pods coming up" line on the venue page (mWeb + native). |
 | `mapDirectionsUrl` | `(query) => string` | Google Maps directions to `lat,lng` or a written address. |
+| `isLineIcon` | `(url) => boolean` | True for the catalogue's one-colour line icons, which both apps paint in the theme's colour. |
 | `canCompletePod` | `(pod, now = Date.now()) => boolean` | True from `POD_COMPLETE_LEAD_MINUTES` before the end onwards, and never before the start (even on a pod shorter than the lead). Completion settles the payout off the seats scanned in, so Host Studio keeps the row greyed until then, saying when it opens. The server refuses an earlier host completion with the same rule. |
 | `POD_COMPLETE_LEAD_MINUTES` | `number` | 15 — how long before a pod's end its host may complete it. Mirrored on the server in `pod.lifecycle.ts`. |
 | `POD_SCAN_LEAD_MINUTES` | `number` | 15 — how long before the start a pod's door opens to the host's scanner. |

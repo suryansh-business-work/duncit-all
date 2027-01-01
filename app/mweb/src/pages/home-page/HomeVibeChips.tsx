@@ -79,7 +79,7 @@ export function VibeChip({ testId, label, icon, selected, onClick }: Readonly<Vi
               display: 'grid',
               placeItems: 'center',
               bgcolor: selected ? 'background.paper' : 'action.hover',
-              color: 'text.primary',
+              color: 'accent.main',
               // An admin image fills the circle, as on the category chips (VibeTab).
               '& img': { width: '100%', height: '100%', objectFit: 'cover', borderRadius: 0 },
             }}

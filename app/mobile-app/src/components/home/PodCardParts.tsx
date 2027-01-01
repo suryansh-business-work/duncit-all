@@ -1,7 +1,9 @@
 import { Text, XStack, YStack } from 'tamagui';
+import { isLineIcon } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
 import { DateBlock } from '@/components/ui-standard';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import type { PodCardText } from '@/utils/pod-card-text';
 
 interface ImagePillProps {
@@ -14,6 +16,7 @@ interface ImagePillProps {
 /** A small surface pill at a photo's top-left — the category. */
 export function ImagePill({ label, icon, maxWidth }: Readonly<ImagePillProps>) {
   const picture = icon?.startsWith('http') ? icon : null;
+  const { accent } = useThemeColors();
   return (
     <XStack
       position="absolute"
@@ -27,7 +30,13 @@ export function ImagePill({ label, icon, maxWidth }: Readonly<ImagePillProps>) {
       borderRadius={999}
       backgroundColor="$surface"
     >
-      {picture ? <AppImage source={{ uri: picture }} style={{ width: 20, height: 20 }} /> : null}
+      {picture ? (
+        <AppImage
+          source={{ uri: picture }}
+          style={{ width: 20, height: 20 }}
+          tintColor={isLineIcon(picture) ? accent : undefined}
+        />
+      ) : null}
       <Text fontSize={12} fontWeight="600" color="$color" numberOfLines={1} flexShrink={1}>
         {label}
       </Text>

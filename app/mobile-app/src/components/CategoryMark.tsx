@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
+import { isLineIcon } from '@duncit/utils';
 import { Text } from 'tamagui';
 
 import { AppImage } from '@/components/AppImage';
@@ -25,6 +26,7 @@ export function CategoryMark({ testID, icon, size, tint }: Readonly<Props>) {
         source={{ uri: value }}
         style={{ width: size, height: size }}
         resizeMode="contain"
+        tintColor={isLineIcon(value) ? tint : undefined}
         onError={() => setFailed(true)}
       />
     );

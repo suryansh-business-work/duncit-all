@@ -21,7 +21,9 @@ export default function CategoryPill({ label, icon }: Readonly<{ label: string; 
         color: 'text.primary',
       }}
     >
-      {renderSuperCategoryMark(icon, 20)}
+      <Box component="span" sx={{ display: 'inline-flex', color: 'accent.main' }}>
+        {renderSuperCategoryMark(icon, 20)}
+      </Box>
       <Typography component="span" noWrap sx={{ fontSize: 12, fontWeight: 600, lineHeight: 1 }}>
         {label}
       </Typography>

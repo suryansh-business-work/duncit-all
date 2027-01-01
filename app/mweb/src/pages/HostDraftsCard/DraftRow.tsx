@@ -1,7 +1,6 @@
 import { Link as RouterLink } from 'react-router';
-import { Box, Chip, Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
-import ScheduleIcon from '@mui/icons-material/Schedule';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { draftHoursLeft } from '@duncit/utils';
 import { formatDateTime } from '../../utils/dateFormat';
@@ -16,8 +15,8 @@ interface DraftRowProps {
   onDelete: (id: string) => void;
 }
 
-/** One resumable draft row. The expiring variant is the same row wearing the
- * warning colour, so the two groups stay visually one list. */
+/** One resumable draft row. The expiring variant adds the countdown and a solid
+ * Continue, so the two groups stay visually one list. */
 export default function DraftRow({ draft, expiring, onDelete }: Readonly<DraftRowProps>) {
   const { t } = useTranslation();
   const step = Math.min(draft.step ?? 0, STEP_TITLES.length - 1);
@@ -33,7 +32,7 @@ export default function DraftRow({ draft, expiring, onDelete }: Readonly<DraftRo
       direction="row"
       spacing={1}
       data-testid={expiring ? `draft-expiring-${draft.id}` : `draft-row-${draft.id}`}
-      sx={{ alignItems: 'center', px: 2, py: 1.75 }}
+      sx={{ alignItems: 'center', px: 2, py: 2 }}
     >
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Typography noWrap sx={{ fontSize: '0.9375rem', fontWeight: 600 }}>
@@ -48,21 +47,17 @@ export default function DraftRow({ draft, expiring, onDelete }: Readonly<DraftRo
           {when ? ` · ${when}` : ''}
         </Typography>
         {expiring ? (
-          <Chip
-            color="warning"
-            variant="outlined"
-            icon={<ScheduleIcon />}
-            label={countdown}
-            sx={{ mt: 0.75, height: 24 }}
-          />
+          <Typography sx={{ fontSize: 13, fontWeight: 700, color: 'warning.main', pt: 0.25 }}>
+            {countdown}
+          </Typography>
         ) : null}
       </Box>
       <DuncitButton
         component={RouterLink}
         to={`/create-pod/${draft.id}`}
-        size="small"
         variant={expiring ? 'contained' : 'outlined'}
-        color={expiring ? 'warning' : 'primary'}
+        color={expiring ? 'primary' : 'secondary'}
+        sx={expiring ? undefined : { bgcolor: 'action.hover', border: 0 }}
       >
         {t('mweb.common.continue')}
       </DuncitButton>

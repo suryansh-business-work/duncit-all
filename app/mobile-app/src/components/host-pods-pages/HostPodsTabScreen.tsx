@@ -13,6 +13,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { PillTabs } from '@/components/PillTabs';
+import { GroupLabel } from '@/components/host-manage/GroupLabel';
 import { RowGroup } from '@/components/host-manage/RowGroup';
 import { useHostPodSheets } from '@/components/host-manage/HostPodsSection/useHostPodSheets';
 import type { HostPod } from '@/hooks/useHostPods';
@@ -150,7 +151,9 @@ export function HostPodsTabScreen({
               ariaLabel={title}
               testIDPrefix={`${testID}-tab`}
             />
-          ) : null}
+          ) : (
+            <GroupLabel text={t(tab.labelKey)} />
+          )}
           <HostPodsSearchRow
             testID={testID}
             search={list.search}

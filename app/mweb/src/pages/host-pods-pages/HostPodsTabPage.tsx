@@ -7,6 +7,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { DuncitTabs, useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import { HOST_POD_TABS, activeHostPodFilterCount, hostPodTab, type HostPodPage } from '@duncit/utils';
 import HostPodActionsBridge from '../host-manage-page/HostPodActionsBridge';
+import GroupLabel from '../host-manage-page/GroupLabel';
 import RowGroup from '../host-manage-page/RowGroup';
 import type { HostPodRowActions } from '../host-manage-page/hostPodRowActions';
 import StudioSearchField from '../studio-options/StudioSearchField';
@@ -97,7 +98,11 @@ function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<
   return (
     <Stack spacing={2}>
       {before}
-      {tabs.length > 1 ? <DuncitTabs {...state} items={counted} idPrefix={testId} aria-label={t('studioMenu.pods.searchLabel')} searchable={false} /> : null}
+      {tabs.length > 1 ? (
+        <DuncitTabs {...state} items={counted} idPrefix={testId} aria-label={t('studioMenu.pods.searchLabel')} searchable={false} />
+      ) : (
+        <GroupLabel text={t(tabs[0].labelKey)} />
+      )}
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <Box sx={{ flex: 1, minWidth: 0, '& .MuiOutlinedInput-root': { borderRadius: 999, minHeight: 52, bgcolor: 'background.paper' } }}>
           <StudioSearchField value={list.search} onChange={list.setSearch} />

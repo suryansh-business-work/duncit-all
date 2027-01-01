@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { Stack, Typography } from '@mui/material';
-import ScheduleRoundedIcon from '@mui/icons-material/ScheduleRounded';
+import { Stack, Typography, alpha } from '@mui/material';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { splitDraftsByExpiry } from '@duncit/utils';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import { useDraftRetentionDays } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
-import HostSectionHeader from '../host-manage-page/HostSectionHeader';
+import GroupLabel from '../host-manage-page/GroupLabel';
 import RowGroup from '../host-manage-page/RowGroup';
 import DraftRow from './DraftRow';
 import ExpiringDraftsPanel from './ExpiringDraftsPanel';
@@ -50,25 +50,24 @@ export default function HostDraftsCard() {
 
   return (
     <Stack spacing={1.5} data-testid="host-drafts-card">
-      <HostSectionHeader title={t('mweb.hostManage.draftPods')} count={drafts.length} />
       <Stack
         direction="row"
-        spacing={1}
-        sx={{ alignItems: 'flex-start' }}
+        spacing={1.5}
+        sx={(theme) => ({ alignItems: 'flex-start', p: 2, borderRadius: 2, bgcolor: alpha(theme.palette.warning.main, 0.12) })}
         data-testid="draft-retention-note"
       >
-        <ScheduleRoundedIcon sx={{ fontSize: 16, color: 'warning.main', mt: '2px' }} />
-        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+        <InfoOutlinedIcon sx={{ fontSize: 20, color: 'warning.main' }} />
+        <Typography sx={{ fontSize: 13 }}>
           {t('mweb.hostManage.draftRetentionNote', { vars: { days: retentionDays } })}
         </Typography>
       </Stack>
       {expiring.length > 0 ? (
         <ExpiringDraftsPanel drafts={expiring} onDelete={setTarget} />
       ) : null}
-      {expiring.length > 0 && rest.length > 0 ? (
-        <Typography variant="overline" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-          {t('mweb.hostManage.otherDrafts')}
-        </Typography>
+      {rest.length > 0 ? (
+        <GroupLabel
+          text={`${t(expiring.length > 0 ? 'mweb.hostManage.otherDrafts' : 'mweb.hostManage.draftPods')} (${rest.length})`}
+        />
       ) : null}
       {rest.length > 0 ? (
         <RowGroup testId="host-drafts-rest">

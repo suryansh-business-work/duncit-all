@@ -80,22 +80,19 @@ describe('HostDraftsCard', () => {
     const { container } = renderCard([draftsMock([]), settingsMock]);
     await waitFor(() => expect(container).toBeEmptyDOMElement());
     // still empty after query resolves
-    expect(screen.queryByText('Draft pods')).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Draft pods \(/)).not.toBeInTheDocument();
   });
 
   it('renders drafts with retention note, step label and continue link', async () => {
     renderCard([draftsMock(sampleDrafts), settingsMock]);
 
-    await screen.findByText('Draft pods');
+    await screen.findByText('Draft pods (2)');
     // retention days come from settings mock
     await waitFor(() =>
       expect(
         screen.getByText(/automatically deleted 7 days after/i),
       ).toBeInTheDocument(),
     );
-
-    // count chip
-    expect(screen.getByText('2')).toBeInTheDocument();
 
     // populated title + fallback title for empty pod_title
     expect(screen.getByText('Sunday Football')).toBeInTheDocument();
@@ -153,6 +150,17 @@ describe('HostDraftsCard', () => {
     expect(screen.getByText('Sunday Football')).toBeInTheDocument();
   });
 
+  it('puts a draft about to be deleted in its own group, with its countdown', async () => {
+    const soon = new Date(Date.now() + 5 * 60 * 60 * 1000 + 60_000).toISOString();
+    renderCard([draftsMock([{ ...sampleDrafts[0], expires_at: soon }, sampleDrafts[1]]), settingsMock]);
+
+    await screen.findByText('Deleted in the next 24 hours (1)');
+    expect(screen.getByText('Other drafts (1)')).toBeInTheDocument();
+    const expiring = screen.getByTestId('draft-expiring-d1');
+    expect(expiring).toHaveTextContent(/Deleted in \dh/);
+    expect(screen.getByTestId('draft-row-d2')).not.toHaveTextContent(/Deleted in/);
+  });
+
   it('falls back to default retention days when settings query errors', async () => {
     const erroringSettings = {
       request: { query: PUBLIC_APP_SETTINGS },
@@ -160,7 +168,7 @@ describe('HostDraftsCard', () => {
     };
     renderCard([draftsMock(sampleDrafts), erroringSettings]);
 
-    await screen.findByText('Draft pods');
+    await screen.findByText('Draft pods (2)');
     await waitFor(() =>
       expect(screen.getByText(/automatically deleted 3 days after/i)).toBeInTheDocument(),
     );

@@ -1,14 +1,16 @@
 import { useCallback, useRef } from 'react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Spinner, Text } from 'tamagui';
+import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { SurfaceCard } from '@/components/SurfaceCard';
+import { IconDisc } from '@/studio/components/IconDisc';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { AuthScaffold } from '@/components/AuthScaffold';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EarnMeetingActions } from '@/components/earn/EarnMeetingActions';
 import { useMe } from '@/hooks/useMe';
-import { formatDateTime } from '@/utils/date-format';
+import { formatDate, formatDateTime, formatTime } from '@/utils/date-format';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 import type { StudioStackParamList } from '@studio/navigation/StudioStackParamList';
 import { currentStudio } from '@studio/variant/currentStudio';
@@ -72,12 +74,30 @@ export function NoAccessScreen() {
         </>
       ) : null}
       {meeting ? (
-        <EarnMeetingActions
-          kind={meeting.kind}
-          rescheduleCount={meeting.reschedule_count}
-          currentSlot={meeting.scheduled_at ?? meeting.requested_at}
-          onChanged={reload}
-        />
+        <SurfaceCard testID="studio-gate-meeting" gap={16}>
+          <XStack alignItems="center" gap={16}>
+            <IconDisc name="event" />
+            <YStack flex={1} gap={2}>
+              <Text fontSize={15} fontWeight="700" color="$color">
+                {formatDate(meeting.scheduled_at ?? meeting.requested_at)}
+              </Text>
+              <Text fontSize={13} color="$muted">
+                {formatTime(meeting.scheduled_at ?? meeting.requested_at)}
+              </Text>
+            </YStack>
+          </XStack>
+          <EarnMeetingActions
+            kind={meeting.kind}
+            rescheduleCount={meeting.reschedule_count}
+            currentSlot={meeting.scheduled_at ?? meeting.requested_at}
+            onChanged={reload}
+          />
+        </SurfaceCard>
+      ) : null}
+      {stage === 'review' ? (
+        <SurfaceCard testID="studio-gate-review" alignItems="center" paddingVertical={24}>
+          <IconDisc name="hourglass-empty" size={72} />
+        </SurfaceCard>
       ) : null}
       {stage === 'meeting' || stage === 'review' ? (
         <DuncitButton

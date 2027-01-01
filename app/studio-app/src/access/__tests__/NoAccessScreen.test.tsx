@@ -1,7 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { logs } from '@duncit/logs';
 
-import { formatDateTime } from '@/utils/date-format';
+import { formatDateTime, formatTime } from '@/utils/date-format';
 import { renderWithProviders } from '@/utils/test-utils';
 import { STUDIO_VARIANTS, type StudioVariant } from '@/studio/variant/studioVariants';
 
@@ -134,9 +134,8 @@ describe('after applying', () => {
     meetings([{ id: 'm1', kind: 'VENUE', status: 'SCHEDULED', reschedule_count: 0, ...times }]);
     await open();
     expect(screen.getByText('Your meeting is booked')).toBeTruthy();
-    expect(
-      screen.getByText(new RegExp(formatDateTime(WHEN).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))),
-    ).toBeTruthy();
+    expect(screen.getByText(formatDateTime(WHEN), { exact: false })).toBeTruthy();
+    expect(screen.getByText(formatTime(WHEN))).toBeTruthy();
     expect(screen.queryByTestId('studio-gate-apply')).toBeNull();
   });
 
@@ -154,6 +153,7 @@ describe('after applying', () => {
     meetings([{ id: 'm1', kind: 'VENUE', status: 'DONE', approval_status: 'PENDING' }]);
     await open();
     expect(screen.getByText('We are reviewing your application')).toBeTruthy();
+    expect(screen.getByTestId('studio-gate-review')).toBeTruthy();
     expect(screen.queryByTestId('studio-gate-apply')).toBeNull();
     const before = asked();
     await act(async () => {

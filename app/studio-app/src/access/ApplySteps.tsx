@@ -17,12 +17,12 @@ export function ApplySteps() {
   const { t } = useStudioCopy();
   const pictures = useIntroSlides();
   return (
-    <YStack gap={12} testID="studio-apply-steps">
+    <YStack gap={16} testID="studio-apply-steps">
       {STEPS.map((step, index) => (
         <XStack
           key={step.title}
-          gap={12}
-          padding={8}
+          gap={16}
+          padding={16}
           alignItems="center"
           borderRadius={radii.lg}
           borderWidth={1}

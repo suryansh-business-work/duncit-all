@@ -62,20 +62,15 @@ export function NearbySearchBody({
 
   return (
     <YStack gap={16}>
+      <SearchFilters state={state} />
       <XStack alignItems="center" gap={12} testID="nearby-location">
         <Text flex={1} fontSize={14} fontWeight="600" color="$color" numberOfLines={2}>
           {state.placeName || t('podRequests.pickLocation')}
         </Text>
         <LocationButton />
       </XStack>
-      <SearchFilters state={state} />
       {quota ? (
-        <Text
-          testID="nearby-quota"
-          fontSize={13}
-          fontWeight="600"
-          color={quotaReached ? '$danger' : '$muted'}
-        >
+        <Text testID="nearby-quota" fontSize={13} color={quotaReached ? '$danger' : '$muted'}>
           {quotaReached
             ? t('podRequests.quotaReached', { vars: { limit: quota.limit } })
             : t('podRequests.quotaLeft', {

@@ -5,6 +5,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { widerPodRequestRadius } from '@duncit/utils';
 import { SearchingNearby } from '../../components/searching-nearby';
 import { useTranslation } from '../../i18n/useTranslation';
+import RowGroup from '../host-manage-page/RowGroup';
 import NearbyCard, { type NearbyItem } from './NearbyCard';
 import type { NearbySearchState } from './useNearbySearch';
 
@@ -71,10 +72,10 @@ export default function NearbyResults({ kind, state, placeName, items, loading, 
     );
   }
   return (
-    <Stack spacing={1.5} data-testid="nearby-results">
+    <RowGroup testId="nearby-results">
       {items.map((item) => (
         <NearbyCard key={item.id} item={item} disabled={quotaReached} onRequest={onRequest} />
       ))}
-    </Stack>
+    </RowGroup>
   );
 }

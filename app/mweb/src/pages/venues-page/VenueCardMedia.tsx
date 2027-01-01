@@ -1,9 +1,9 @@
 import { useRef } from 'react';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { Box, ButtonBase } from '@mui/material';
-import { alpha, type Theme } from '@mui/material/styles';
 import StorefrontIcon from '@mui/icons-material/StorefrontOutlined';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
@@ -19,7 +19,7 @@ const FRAME = { width: '100%', aspectRatio: '3 / 2', maxHeight: 300 } as const;
 /** Media inside a card carries its own 18px corners. */
 const MEDIA_RADIUS = '18px';
 
-const arrowSx = (theme: Theme) => ({
+const arrowSx = {
   position: 'absolute' as const,
   top: '50%',
   transform: 'translateY(-50%)',
@@ -27,10 +27,10 @@ const arrowSx = (theme: Theme) => ({
   width: 30,
   height: 30,
   minHeight: 30,
-  bgcolor: alpha(theme.palette.common.black, 0.4),
+  bgcolor: MEDIA_SCRIM.control,
   color: 'common.white',
-  '&:hover': { bgcolor: alpha(theme.palette.common.black, 0.55) },
-});
+  '&:hover': { bgcolor: MEDIA_SCRIM.text },
+};
 
 function PrevArrow({ onClick }: Readonly<{ onClick?: () => void }>) {
   const { t } = useTranslation();
@@ -39,7 +39,7 @@ function PrevArrow({ onClick }: Readonly<{ onClick?: () => void }>) {
       size="small"
       onClick={onClick}
       aria-label={t('mweb.details.previousImage')}
-      sx={(theme) => ({ ...arrowSx(theme), left: 8 })}
+      sx={{ ...arrowSx, left: 8 }}
       data-testid="venue-card-media-prev"
     >
       <ChevronLeftIcon fontSize="small" />
@@ -54,7 +54,7 @@ function NextArrow({ onClick }: Readonly<{ onClick?: () => void }>) {
       size="small"
       onClick={onClick}
       aria-label={t('mweb.details.nextImage')}
-      sx={(theme) => ({ ...arrowSx(theme), right: 8 })}
+      sx={{ ...arrowSx, right: 8 }}
       data-testid="venue-card-media-next"
     >
       <ChevronRightIcon fontSize="small" />

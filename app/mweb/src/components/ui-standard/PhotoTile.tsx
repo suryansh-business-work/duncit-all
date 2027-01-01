@@ -1,5 +1,6 @@
 import type { SvgIconComponent } from '@mui/icons-material';
 import { Box, ButtonBase, Typography } from '@mui/material';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import { AIRY } from './layout';
 
 interface Props {
@@ -10,8 +11,8 @@ interface Props {
   testId: string;
 }
 
-/** Dark enough at both ends for the white icon and label, whatever the photo. */
-const SHADE = 'linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.35) 50%, rgba(0,0,0,.75))';
+/** Dark enough for the white icon on top and the label in the lower half, whatever the photo. */
+const SHADE = `linear-gradient(180deg, ${MEDIA_SCRIM.control}, ${MEDIA_SCRIM.text} 40%)`;
 
 /**
  * A way into another part of the app, as a small photo card: the icon on top,

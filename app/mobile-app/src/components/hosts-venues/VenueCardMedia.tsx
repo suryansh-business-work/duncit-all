@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import { FlatList, type LayoutChangeEvent } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { XStack, YStack } from 'tamagui';
@@ -41,7 +42,7 @@ function Arrow({
       borderRadius={15}
       alignItems="center"
       justifyContent="center"
-      backgroundColor="rgba(0,0,0,0.4)"
+      backgroundColor={MEDIA_SCRIM.control}
       role="button"
       tabIndex={0}
       aria-label={label}

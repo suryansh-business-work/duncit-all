@@ -12,6 +12,7 @@ import {
 import HomeRail from './HomeRail';
 import HomeSection from './HomeSection';
 import { useTranslation } from '../../i18n/useTranslation';
+import { mediaScrimSx } from '../../theme/mediaScrim';
 
 const SOMETHING_FOR_YOU = gql`
   query PublicSomethingForYou {
@@ -40,8 +41,6 @@ const CARD_HEIGHT = 200;
  * the native twin uses the same number so the two rails match.
  */
 const CARD_RADIUS = '24px';
-/** Darkens the photo's foot, where the words are. */
-const SHADE = 'linear-gradient(180deg, transparent, rgba(0,0,0,.8))';
 
 /**
  * The row that scrolls sideways at the bottom of Home.
@@ -106,9 +105,7 @@ export default function SomethingForYouRail() {
                 loading="lazy"
                 sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
-
-              <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: SHADE }} />
-              <Stack spacing={0.5} sx={{ position: 'absolute', left: 16, right: 16, bottom: 16, color: 'common.white' }}>
+              <Stack spacing={0.5} sx={{ position: 'absolute', left: 0, right: 0, bottom: 0, px: 2, pb: 1.5, color: 'common.white', ...mediaScrimSx('bottom') }}>
                 <Typography
                   component="span"
                   sx={{

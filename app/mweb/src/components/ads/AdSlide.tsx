@@ -1,10 +1,12 @@
 import { Box, Chip, Stack, Typography } from '@mui/material';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { DuncitButton } from '@duncit/buttons';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import AdMedia from './AdMedia';
 import { openAdLink } from './adClick';
 import type { PublicAd } from './useActiveAds';
 import { useTranslation } from '../../i18n/useTranslation';
+import { mediaScrimSx } from '../../theme/mediaScrim';
 
 /** A full-viewport sponsored slide for the Explore reel: cover media with a
  * bottom gradient carrying the Sponsored chip, title and an optional
@@ -25,15 +27,14 @@ export default function AdSlide({ ad }: Readonly<{ ad: PublicAd }>) {
           right: 0,
           bottom: 0,
           px: 2,
-          pt: 6,
           pb: 'calc(env(safe-area-inset-bottom) + 24px)',
-          background: 'linear-gradient(transparent, rgba(0,0,0,0.75))',
+          ...mediaScrimSx('bottom'),
           color: 'common.white'
         }}>
         <Chip
           label={t('mweb.ads.sponsored')}
           size="small"
-          sx={{ height: 20, fontSize: 10.5, fontWeight: 600, color: 'common.white', bgcolor: 'rgba(255,255,255,0.22)' }}
+          sx={{ height: 20, fontSize: 10.5, fontWeight: 600, color: 'common.white', bgcolor: MEDIA_SCRIM.chip }}
         />
         {ad.ad_title && (
           <Typography variant="h6" sx={{ fontWeight: 600, lineHeight: 1.2 }}>

@@ -1,17 +1,15 @@
 import { StyleSheet } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Text, YStack } from 'tamagui';
 import { coverImageUrl } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { AppImage } from '@/components/AppImage';
+import { MediaScrim } from '@/components/MediaScrim';
 import { CategoryBreadcrumb } from '@/components/CategoryBreadcrumb';
 import type { PodDetail } from '@/hooks/useDetails';
 import { useTranslation } from '@/hooks/useTranslation';
 
 type PodClub = NonNullable<PodDetail['club']>;
-
-const SHADE = ['transparent', 'rgba(0,0,0,0.8)'] as const;
 
 /** The club on the Pod Detail page: its cover with its name over it, which
  * opens the club, then its category and what it is about. mWeb twin:
@@ -40,8 +38,8 @@ export function PodClubCard({
         pressStyle={PRESS_STYLE.surface}
       >
         {cover ? <AppImage source={{ uri: cover }} style={StyleSheet.absoluteFill} /> : null}
-        <LinearGradient colors={SHADE} style={StyleSheet.absoluteFill} />
-        <YStack padding={16} zIndex={1}>
+        <YStack paddingHorizontal={16} paddingBottom={12} zIndex={1}>
+          <MediaScrim />
           <Text fontSize={16} lineHeight={24} fontWeight="600" color="white" numberOfLines={1}>
             {club.club_name}
           </Text>

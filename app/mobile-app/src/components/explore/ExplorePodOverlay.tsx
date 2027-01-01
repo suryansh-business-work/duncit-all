@@ -1,7 +1,7 @@
 import { useState } from 'react';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import { StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { PressScale } from '@/animations/PressScale';
@@ -9,11 +9,10 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { ExplorePod } from '@/stores/explore.store';
 import { podDateLabel, podPriceLabel } from '@/utils/pod-format';
+import { MediaScrim } from '@/components/MediaScrim';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 const CAPTION_COLLAPSE_AT = 90;
-/** Translucent white over the scrim — every chip and the club disc on a reel. */
-const GLASS = 'rgba(255,255,255,0.16)';
 
 function Chip({ icon, label }: Readonly<{ icon?: string; label: string }>) {
   const { onPrimary } = useThemeColors();
@@ -24,7 +23,7 @@ function Chip({ icon, label }: Readonly<{ icon?: string; label: string }>) {
       height={28}
       borderRadius={999}
       paddingHorizontal={12}
-      backgroundColor={GLASS}
+      backgroundColor={MEDIA_SCRIM.chip}
     >
       {icon ? <MaterialIcons name={icon as never} size={14} color={onPrimary} /> : null}
       <Text color="$onPrimary" fontSize={12} fontWeight="600">
@@ -51,7 +50,7 @@ function ClubLink({
           width={26}
           height={26}
           borderRadius={13}
-          backgroundColor={GLASS}
+          backgroundColor={MEDIA_SCRIM.chip}
           alignItems="center"
           justifyContent="center"
         >
@@ -61,7 +60,12 @@ function ClubLink({
           {clubName}
         </Text>
         {isVerified ? (
-          <MaterialIcons testID="explore-club-verified" name="verified" size={16} color="#1d9bf0" />
+          <MaterialIcons
+            testID="explore-club-verified"
+            name="verified"
+            size={16}
+            color={onPrimary}
+          />
         ) : null}
       </XStack>
     </PressScale>
@@ -95,13 +99,7 @@ function Caption({
       {...toggleA11y}
       onPress={collapsible ? onToggle : undefined}
     >
-      <Text
-        testID="explore-caption"
-        color="$onPrimary"
-        opacity={0.9}
-        fontSize={14}
-        numberOfLines={lines}
-      >
+      <Text testID="explore-caption" color="$onPrimary" fontSize={14} numberOfLines={lines}>
         {description}
       </Text>
       {collapsible ? (
@@ -121,7 +119,7 @@ interface ExplorePodOverlayProps {
   bottom?: number;
 }
 
-/** The dark gradient scrim + pod info (club, title, description, chips) anchored
+/** The pod info on its own scrim (club, title, description, chips) anchored
  * above the join bar of a reel. RN port of mWeb's ExplorePodOverlay. */
 export function ExplorePodOverlay({
   pod,
@@ -136,33 +134,39 @@ export function ExplorePodOverlay({
   const collapsible = description.length > CAPTION_COLLAPSE_AT;
   const toggleCaption = () => setExpanded((v) => !v);
 
+  // Down to the reel's foot, so the scrim also grounds the join bar.
   return (
-    <>
-      <LinearGradient
-        colors={['rgba(0,0,0,0.42)', 'rgba(0,0,0,0.02)', 'rgba(0,0,0,0.88)']}
-        locations={[0, 0.34, 1]}
-        style={[StyleSheet.absoluteFill, { pointerEvents: 'none' }]}
-      />
-      <YStack position="absolute" left={16} right={80} bottom={bottom} gap={8}>
-        {clubName ? (
-          <ClubLink clubName={clubName} isVerified={isVerified} onOpenClub={onOpenClub} />
-        ) : null}
-        <Text color="$onPrimary" fontSize={22} fontWeight="600" lineHeight={26} numberOfLines={2}>
-          {pod.pod_title}
-        </Text>
-        {description ? (
-          <Caption
-            description={description}
-            collapsible={collapsible}
-            expanded={expanded}
-            onToggle={toggleCaption}
-          />
-        ) : null}
-        <XStack gap={8} flexWrap="wrap">
-          <Chip label={podPriceLabel(pod, t)} />
-          {pod.pod_date_time ? <Chip icon="event" label={podDateLabel(pod)} /> : null}
-        </XStack>
-      </YStack>
-    </>
+    <YStack
+      position="absolute"
+      left={0}
+      right={0}
+      bottom={0}
+      zIndex={1}
+      paddingLeft={16}
+      paddingRight={80}
+      paddingBottom={bottom}
+      gap={8}
+      pointerEvents="box-none"
+    >
+      <MediaScrim />
+      {clubName ? (
+        <ClubLink clubName={clubName} isVerified={isVerified} onOpenClub={onOpenClub} />
+      ) : null}
+      <Text color="$onPrimary" fontSize={22} fontWeight="600" lineHeight={26} numberOfLines={2}>
+        {pod.pod_title}
+      </Text>
+      {description ? (
+        <Caption
+          description={description}
+          collapsible={collapsible}
+          expanded={expanded}
+          onToggle={toggleCaption}
+        />
+      ) : null}
+      <XStack gap={8} flexWrap="wrap">
+        <Chip label={podPriceLabel(pod, t)} />
+        {pod.pod_date_time ? <Chip icon="event" label={podDateLabel(pod)} /> : null}
+      </XStack>
+    </YStack>
   );
 }

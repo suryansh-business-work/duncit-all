@@ -1707,6 +1707,10 @@ export {
   type StudioTrendBar,
 } from './studio-home';
 export {
+  MEDIA_SCRIM,
+  MEDIA_SCRIM_FADE,
+} from './media-scrim';
+export {
   hiddenVenueFlags,
   venueFeatureSections,
   type VenueFeatureRow,

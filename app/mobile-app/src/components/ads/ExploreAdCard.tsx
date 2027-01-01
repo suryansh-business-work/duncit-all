@@ -5,6 +5,7 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import type { ActiveAd } from '@/hooks/useActiveAds';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { MediaScrim } from '@/components/MediaScrim';
 import { AdMedia } from './AdMedia';
 import { SponsoredBadge } from './AdCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -35,7 +36,17 @@ export function ExploreAdCard({ ad, width, height, isActive }: Readonly<ExploreA
       <YStack position="absolute" top={insets.top + 12} left={16}>
         <SponsoredBadge testID={`ad-reel-${ad.id}-sponsored`} />
       </YStack>
-      <YStack position="absolute" left={16} right={16} bottom={insets.bottom + 96} gap={12}>
+      <YStack
+        position="absolute"
+        left={0}
+        right={0}
+        bottom={0}
+        zIndex={1}
+        paddingHorizontal={16}
+        paddingBottom={insets.bottom + 96}
+        gap={12}
+      >
+        <MediaScrim />
         <Text color="#ffffff" fontSize={18} fontWeight="600" numberOfLines={2}>
           {ad.ad_title}
         </Text>

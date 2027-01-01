@@ -8,6 +8,7 @@ import MomentLightbox from '../moments/MomentLightbox';
 import { AIRY } from '../ui-standard';
 import CategoryBreadcrumb from '../CategoryBreadcrumb';
 import { useTranslation } from '../../i18n/useTranslation';
+import { mediaScrimSx } from '../../theme/mediaScrim';
 
 interface Props {
   club: any;
@@ -44,7 +45,6 @@ export default function PodClubSection({ club, categoryCrumbs = [] }: Readonly<P
           position: 'relative',
           width: '100%',
           height: 144,
-          p: 2,
           alignItems: 'flex-end',
           justifyContent: 'flex-start',
           textAlign: 'left',
@@ -63,11 +63,7 @@ export default function PodClubSection({ club, categoryCrumbs = [] }: Readonly<P
             sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
           />
         )}
-        <Box
-          aria-hidden
-          sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent, rgba(0,0,0,.8))' }}
-        />
-        <Box component="span" sx={{ position: 'relative', minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+        <Box component="span" sx={{ position: 'relative', width: '100%', minWidth: 0, px: 2, pb: 1.5, ...mediaScrimSx('bottom'), display: 'flex', flexDirection: 'column' }}>
           <Typography component="span" noWrap data-testid="pod-club-name" sx={{ fontSize: 16, fontWeight: 600, lineHeight: '24px' }}>
             {club.club_name}
           </Typography>

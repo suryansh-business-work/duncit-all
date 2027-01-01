@@ -10,6 +10,7 @@ import { openPod } from '../../lib/open-pod';
 import { clubImageUrl, clubMetaText } from '../../utils/clubMeta';
 import { clubUrl } from '../../utils/seoUrls';
 import ClubPodRow from './ClubPodRow';
+import { mediaScrimSx } from '../../theme/mediaScrim';
 
 interface ClubSectionProps {
   club: any;
@@ -21,7 +22,6 @@ interface ClubSectionProps {
 
 /** The pods a card names; the club's own page has the rest. */
 const PODS_SHOWN = 2;
-const SHADE = 'linear-gradient(180deg, transparent, rgba(0,0,0,.8))';
 
 /** One club on Home: its photo with its name over it (opens the club), then its
  * next pods and a link to the club for the rest. Native twin: ClubSection. */
@@ -47,7 +47,6 @@ export default function ClubSection({ club, clubPods, categoryLabelOf, categoryI
           position: 'relative',
           width: '100%',
           height: 144,
-          p: 2,
           alignItems: 'flex-end',
           justifyContent: 'flex-start',
           textAlign: 'left',
@@ -64,9 +63,8 @@ export default function ClubSection({ club, clubPods, categoryLabelOf, categoryI
             sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
           />
         )}
-        <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: SHADE }} />
         {category && <CategoryPill label={category} icon={categoryIconOf?.(firstPod)} />}
-        <Box sx={{ position: 'relative', minWidth: 0 }}>
+        <Box sx={{ position: 'relative', width: '100%', minWidth: 0, px: 2, pb: 1.5, ...mediaScrimSx('bottom') }}>
           <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
             <Typography
               data-testid={`${testId}-header-title`}

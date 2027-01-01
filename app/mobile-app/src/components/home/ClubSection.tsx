@@ -1,10 +1,10 @@
 import { StyleSheet, useWindowDimensions } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { AppImage } from '@/components/AppImage';
+import { MediaScrim } from '@/components/MediaScrim';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { TrackedView, podExposure } from '@/components/clickstream';
 import { ClubPodRow } from '@/components/home/ClubPodRow';
@@ -27,7 +27,6 @@ interface ClubSectionProps extends ClubWithPods {
 const CARD_MAX_WIDTH = 320;
 /** The pods a card names; the club's own page has the rest. */
 const PODS_SHOWN = 2;
-const SHADE = ['transparent', 'rgba(0,0,0,0.8)'] as const;
 
 /** One club on Home: its photo with its name over it (opens the club), then its
  * next pods and a link to the club for the rest — RN port of mWeb's ClubSection. */
@@ -72,9 +71,9 @@ export function ClubSection({
         pressStyle={PRESS_STYLE.surface}
       >
         {image ? <AppImage source={{ uri: image }} style={StyleSheet.absoluteFill} /> : null}
-        <LinearGradient colors={SHADE} style={StyleSheet.absoluteFill} />
         {category ? <ImagePill label={category} icon={categoryIcon} maxWidth={width - 16} /> : null}
-        <YStack padding={16} zIndex={1}>
+        <YStack paddingHorizontal={16} paddingBottom={12} zIndex={1}>
+          <MediaScrim />
           <XStack alignItems="center" gap={4}>
             <Text
               testID={`${sectionTestID}-header-title`}

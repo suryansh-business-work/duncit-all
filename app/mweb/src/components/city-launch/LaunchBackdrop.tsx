@@ -12,7 +12,7 @@ const GROUND = '#09090f';
  * in the middle so the admin's frame still reads. White copy stays at 4.5:1
  * over any frame. */
 const SCRIM =
-  'linear-gradient(180deg, rgba(9, 9, 15, 0.55) 0%, rgba(9, 9, 15, 0.38) 40%, rgba(9, 9, 15, 0.9) 100%)';
+  'linear-gradient(180deg, rgba(9, 9, 15, 0.6) 0%, rgba(9, 9, 15, 0.6) 40%, rgba(9, 9, 15, 0.9) 100%)';
 
 const COVER = {
   position: 'absolute',

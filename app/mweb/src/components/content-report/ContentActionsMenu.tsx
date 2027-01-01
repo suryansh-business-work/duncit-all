@@ -4,7 +4,7 @@ import MoreVertIcon from '@mui/icons-material/MoreVert';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import { DuncitIconButton } from '@duncit/buttons';
-import { REPORT_COPY, type ReportableKind } from '@duncit/utils';
+import { REPORT_COPY, type ReportableKind, MEDIA_SCRIM } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 
 /** Where the 3-dot button sits: over media (a story) or on a plain surface (a post header). */
@@ -28,10 +28,10 @@ interface Props {
 const TRIGGER_SX: Record<MenuTone, object> = {
   overlay: {
     color: 'common.white',
-    bgcolor: 'rgba(0,0,0,0.4)',
+    bgcolor: MEDIA_SCRIM.control,
     minWidth: 44,
     minHeight: 44,
-    '&:hover': { bgcolor: 'rgba(0,0,0,0.6)' },
+    '&:hover': { bgcolor: MEDIA_SCRIM.text },
   },
   surface: {},
 };

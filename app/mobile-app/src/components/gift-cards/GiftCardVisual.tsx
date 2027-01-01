@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Animated, StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { XStack, YStack } from 'tamagui';
-import { canFlipGiftCard, giftCardArtwork } from '@duncit/utils';
+import { canFlipGiftCard, giftCardArtwork, MEDIA_SCRIM } from '@duncit/utils';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { type GiftCardTheme } from '@/utils/gift-cards';
@@ -111,7 +111,7 @@ export function GiftCardVisual({
         borderRadius={16}
         alignItems="center"
         justifyContent="center"
-        backgroundColor="rgba(0,0,0,0.35)"
+        backgroundColor={MEDIA_SCRIM.control}
         pressStyle={PRESS_STYLE.row}
       >
         <MaterialIcons name="flip" size={18} color="#ffffff" />

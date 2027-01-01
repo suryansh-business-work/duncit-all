@@ -1,5 +1,5 @@
 import { CircularProgress, Stack } from '@mui/material';
-import { alpha, type Theme } from '@mui/material/styles';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import ArrowBackIcon from '@mui/icons-material/ArrowBackRounded';
 import ShareIcon from '@mui/icons-material/ShareRounded';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
@@ -12,17 +12,15 @@ import { useTranslation } from '../../i18n/useTranslation';
 
 /** The dark disc every control over the hero photo sits on — a black scrim
  * over media, legible on any photo in either theme. */
-const heroScrim = (theme: Theme) => alpha(theme.palette.common.black, 0.45);
-
-const ROUND_SX = (theme: Theme) => ({
+const ROUND_SX = {
   width: 40,
   height: 40,
   minHeight: 40,
-  bgcolor: heroScrim(theme),
+  bgcolor: MEDIA_SCRIM.control,
   color: 'common.white',
   backdropFilter: 'blur(6px)',
-  '&:hover': { bgcolor: alpha(theme.palette.common.black, 0.6) },
-});
+  '&:hover': { bgcolor: MEDIA_SCRIM.text },
+};
 
 interface Props {
   saved: boolean;
@@ -51,7 +49,7 @@ export default function ClubHeroActions({
   const { t } = useTranslation();
   const savedIcon = saved ? <BookmarkIcon fontSize="small" /> : <BookmarkBorderIcon fontSize="small" />;
   const followSx = following
-    ? (theme: Theme) => ({ height: 40, minHeight: 40, px: 1.75, bgcolor: heroScrim(theme), color: 'common.white', backdropFilter: 'blur(6px)' })
+    ? { height: 40, minHeight: 40, px: 1.75, bgcolor: MEDIA_SCRIM.text, color: 'common.white', backdropFilter: 'blur(6px)' }
     : { height: 40, minHeight: 40, px: 1.75 };
   return (
     <Stack

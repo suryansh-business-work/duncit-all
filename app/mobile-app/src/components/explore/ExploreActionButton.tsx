@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -10,7 +11,7 @@ type IconName = ComponentProps<typeof MaterialIcons>['name'];
 
 /** The dark translucent disc every control over a reel sits on — a black scrim
  * over media, legible on any frame in either theme. */
-export const REEL_SCRIM = 'rgba(0,0,0,0.4)';
+export const REEL_SCRIM = MEDIA_SCRIM.control;
 
 interface ExploreActionButtonProps {
   icon: IconName;
@@ -88,6 +89,10 @@ export function ExploreActionButton({
           onPress={onLabelPress}
           fontSize={11}
           fontWeight="600"
+          paddingHorizontal={6}
+          borderRadius={999}
+          overflow="hidden"
+          backgroundColor={MEDIA_SCRIM.text}
           color="$onPrimary"
         >
           {caption}

@@ -3,8 +3,7 @@ import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { Box, ButtonBase, useMediaQuery } from '@mui/material';
-import { alpha, type Theme } from '@mui/material/styles';
-import { isVideoMedia } from '@duncit/utils';
+import { isVideoMedia, MEDIA_SCRIM } from '@duncit/utils';
 import MomentLightbox from '../../components/moments/MomentLightbox';
 import GroupsIcon from '@mui/icons-material/GroupsRounded';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
@@ -38,25 +37,25 @@ const FRAME_SX = {
   overflow: 'hidden',
 } as const;
 
-const arrowBtn = (theme: Theme) => ({
+const arrowBtn = {
   position: 'absolute' as const,
   top: '50%',
   transform: 'translateY(-50%)',
   zIndex: 2,
-  bgcolor: alpha(theme.palette.common.black, 0.35),
+  bgcolor: MEDIA_SCRIM.control,
   color: 'common.white',
   width: 40,
   height: 40,
   minHeight: 40,
   backdropFilter: 'blur(10px)',
   WebkitBackdropFilter: 'blur(10px)',
-  '&:hover': { bgcolor: alpha(theme.palette.common.black, 0.5) },
-});
+  '&:hover': { bgcolor: MEDIA_SCRIM.text },
+};
 
 function PrevArrow({ onClick }: Readonly<{ onClick?: () => void }>) {
   const { t } = useTranslation();
   return (
-    <DuncitIconButton data-testid="club-hero-prev" size="small" onClick={onClick} aria-label={t('mweb.common.previous')} sx={(theme) => ({ ...arrowBtn(theme), left: 12 })}>
+    <DuncitIconButton data-testid="club-hero-prev" size="small" onClick={onClick} aria-label={t('mweb.common.previous')} sx={{ ...arrowBtn, left: 12 }}>
       <ChevronLeftIcon />
     </DuncitIconButton>
   );
@@ -65,7 +64,7 @@ function PrevArrow({ onClick }: Readonly<{ onClick?: () => void }>) {
 function NextArrow({ onClick }: Readonly<{ onClick?: () => void }>) {
   const { t } = useTranslation();
   return (
-    <DuncitIconButton data-testid="club-hero-next" size="small" onClick={onClick} aria-label={t('mweb.clubDetails.next')} sx={(theme) => ({ ...arrowBtn(theme), right: 12 })}>
+    <DuncitIconButton data-testid="club-hero-next" size="small" onClick={onClick} aria-label={t('mweb.clubDetails.next')} sx={{ ...arrowBtn, right: 12 }}>
       <ChevronRightIcon />
     </DuncitIconButton>
   );

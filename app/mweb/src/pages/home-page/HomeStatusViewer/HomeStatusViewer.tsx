@@ -137,7 +137,6 @@ export default function HomeStatusViewer({
           mediaUrl={current?.mediaUrl}
           label={item.label}
         />
-        <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.52) 0%, transparent 30%, rgba(0,0,0,0.82) 100%)' }} />
 
         {/* Tap zones — real buttons, so a keyboard and a screen reader can step
             through the slides too (2.1.1). */}
@@ -186,7 +185,9 @@ export default function HomeStatusViewer({
             variant="contained"
             endIcon={<ArrowForwardIcon />}
             onClick={openTarget}
-            size="large" sx={{ position: 'absolute', left: 12, right: 12, bottom: 'calc(18px + env(safe-area-inset-bottom))' }}
+            size="large"
+            // Above the details' scrim, which runs down to the screen's foot.
+            sx={{ position: 'absolute', zIndex: 4, left: 12, right: 12, bottom: 'calc(18px + env(safe-area-inset-bottom))' }}
           >
             {t(chrome.linkKey)}
           </DuncitButton>

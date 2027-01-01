@@ -1,5 +1,4 @@
-import { Pressable, StyleSheet } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { Pressable } from 'react-native';
 import * as Linking from 'expo-linking';
 import { Text, YStack } from 'tamagui';
 import {
@@ -11,6 +10,7 @@ import {
 
 import { AppImage } from '@/components/AppImage';
 import { HomeSection } from '@/components/home/HomeSection';
+import { MediaScrim } from '@/components/MediaScrim';
 import { ScrollRail } from '@/components/ScrollRail';
 import { AIRY_SPACE } from '@/components/ui-standard';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -23,8 +23,6 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 const CARD_WIDTH = 152;
 const CARD_HEIGHT = 200;
 const CARD_RADIUS = 24;
-/** Darkens the photo's foot, where the words are. */
-const SHADE = ['transparent', 'rgba(0,0,0,0.8)'] as const;
 
 /**
  * Carry out what a promo card was set to do — Home's `onOpen`. A ROUTE goes
@@ -112,8 +110,17 @@ function SomethingForYouTile({
         recyclingKey={item.id}
       />
 
-      <LinearGradient colors={SHADE} style={StyleSheet.absoluteFill} />
-      <YStack position="absolute" left={16} right={16} bottom={16} gap={4}>
+      <YStack
+        position="absolute"
+        left={0}
+        right={0}
+        bottom={0}
+        zIndex={1}
+        paddingHorizontal={16}
+        paddingBottom={12}
+        gap={4}
+      >
+        <MediaScrim />
         <Text
           fontSize={14}
           lineHeight={20}

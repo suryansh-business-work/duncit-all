@@ -388,6 +388,8 @@ exports:
   - 'StudioEarningBar'
   - 'StudioEarnings'
   - 'StudioTrendBar'
+  - 'MEDIA_SCRIM'
+  - 'MEDIA_SCRIM_FADE'
   - 'STUDIO_HOMES'
   - 'studioQuickActions'
   - 'studioPathOfRoute'
@@ -6505,3 +6507,20 @@ import { STUDIO_HOMES, studioHomeTabs, venueSmartFlagReader } from '@duncit/util
 studioHomeTabs(STUDIO_HOMES.VENUE.id, venueSmartFlagReader(flags)).map((tab) => tab.name);
 // → ['HomeTab', 'PosTab', 'MoreTab'] with only the counter POS on
 ```
+
+## White words over a photo — `media-scrim`
+
+The black that goes behind white words and icons over a photo or video, on mWeb and in the app. Nobody
+knows the picture beforehand, so each strength is the lightest that keeps WCAG 2.2 AA on plain white, the
+worst case. It goes behind the words alone, so the rest of the picture stays as it is.
+
+| Export | What it is for |
+| --- | --- |
+| `MEDIA_SCRIM.text` | Behind full white words: 4.5:1. A softer white does not reach it. |
+| `MEDIA_SCRIM.chip` | A chip on the scrim, one step darker than it. |
+| `MEDIA_SCRIM.control` | Behind an icon on its own: 3:1. |
+| `MEDIA_SCRIM_FADE` | How far past the words the scrim fades out, in px. |
+
+Use the ready-made block instead of drawing a gradient: `mediaScrimSx('bottom')` on mWeb
+(`src/theme/mediaScrim`), `<MediaScrim />` in the app (`src/components/MediaScrim`). Both ground the whole
+text block however tall it grows; a gradient over the photo leaves a longer name on the clear part.

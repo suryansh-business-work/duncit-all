@@ -5,12 +5,11 @@ import type { ActiveAd } from '@/hooks/useActiveAds';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { MediaScrim } from '@/components/MediaScrim';
 import { AdMedia } from './AdMedia';
 
 export type AdVariant = 'banner' | 'card' | 'tile';
 
-/** Dark caption scrim so the title stays readable over any media frame. */
-const SCRIM = 'rgba(0,0,0,0.45)';
 /** Matches the sidebar rail's featured cards so it stays visually consistent. */
 const CARD_HEIGHT = 132;
 const BANNER_HEIGHT = 120;
@@ -112,14 +111,8 @@ export function AdCard({
       <YStack position="absolute" top={10} left={10}>
         <SponsoredBadge testID={`${id}-sponsored`} />
       </YStack>
-      <YStack
-        position="absolute"
-        left={0}
-        right={0}
-        bottom={0}
-        padding={10}
-        style={{ backgroundColor: SCRIM }}
-      >
+      <YStack position="absolute" left={0} right={0} bottom={0} zIndex={1} padding={10}>
+        <MediaScrim />
         <Text fontSize={13} fontWeight="600" color="white" numberOfLines={1}>
           {ad.ad_title}
         </Text>

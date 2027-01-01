@@ -1,4 +1,5 @@
 import { AppImage } from '@/components/AppImage';
+import { MEDIA_SCRIM } from '@duncit/utils';
 
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
@@ -74,7 +75,7 @@ export function StatusTile({
           right={0}
           alignItems="center"
           justifyContent="center"
-          backgroundColor="rgba(0,0,0,0.5)"
+          backgroundColor={MEDIA_SCRIM.text}
         >
           <Text fontSize={15} fontWeight="600" color="#ffffff">
             {Math.round(progress)}%

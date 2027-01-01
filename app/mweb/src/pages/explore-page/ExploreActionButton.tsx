@@ -1,5 +1,5 @@
 import { CircularProgress, Stack, Typography } from '@mui/material';
-import { alpha, type Theme } from '@mui/material/styles';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import { DuncitIconButton } from '@duncit/buttons';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -23,14 +23,15 @@ interface Props {
 }
 
 /** The count under the disc; `clickable` when it opens something. */
-const captionSx = (clickable: boolean) => (theme: Theme) => ({
+const captionSx = (clickable: boolean) => ({
   border: 0,
-  p: 0,
-  bgcolor: 'transparent',
+  py: 0,
+  px: 0.75,
+  borderRadius: 999,
+  bgcolor: MEDIA_SCRIM.text,
   color: 'common.white',
   fontWeight: 600,
   fontSize: '0.6875rem',
-  textShadow: `0 1px 6px ${alpha(theme.palette.common.black, 0.45)}`,
   cursor: clickable ? 'pointer' : 'default',
 });
 
@@ -80,16 +81,16 @@ export default function ExploreActionButton({
         aria-label={ariaLabel}
         aria-disabled={dimmed || undefined}
         title={tooltip}
-        sx={(theme) => ({
+        sx={{
           width: 44,
           height: 44,
           minHeight: 44,
           opacity: dimmed ? 0.5 : 1,
-          bgcolor: active ? 'secondary.main' : alpha(theme.palette.common.black, 0.4),
+          bgcolor: active ? 'secondary.main' : MEDIA_SCRIM.control,
           color: 'common.white',
           backdropFilter: 'blur(10px)',
-          '&:hover': { bgcolor: active ? 'secondary.main' : alpha(theme.palette.common.black, 0.55) },
-        })}
+          '&:hover': { bgcolor: active ? 'secondary.main' : MEDIA_SCRIM.text },
+        }}
       >
         {loading ? <CircularProgress size={19} color="inherit" /> : icon}
       </DuncitIconButton>

@@ -4,10 +4,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBackRounded';
 import ShareIcon from '@mui/icons-material/ShareRounded';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import BookmarkIcon from '@mui/icons-material/Bookmark';
-import CheckIcon from '@mui/icons-material/CheckRounded';
-import AddIcon from '@mui/icons-material/AddRounded';
-import ChatIcon from '@mui/icons-material/ChatBubbleOutlineRounded';
-import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
+import { DuncitIconButton } from '@duncit/buttons';
 import { useTranslation } from '../../i18n/useTranslation';
 
 /** The dark disc every control over the hero photo sits on — a black scrim
@@ -25,32 +22,16 @@ const ROUND_SX = {
 interface Props {
   saved: boolean;
   saveLoading?: boolean;
-  following: boolean;
   onBack: () => void;
-  onToggleFollow: () => void;
   onToggleSave: () => void;
   onShare: () => void;
-  /** Opens the club's chat — offered once the viewer has joined the club. */
-  onOpenChat?: () => void;
 }
 
-/** Back on the left; Follow (green, or a dark "Following" pill once followed),
- * Save and Share on the right — all round 40px controls over the hero. */
-export default function ClubHeroActions({
-  saved,
-  saveLoading,
-  following,
-  onBack,
-  onToggleFollow,
-  onToggleSave,
-  onShare,
-  onOpenChat,
-}: Readonly<Props>) {
+/** Back on the left; Save and Share on the right — round 40px controls over the
+ * hero. Joining and the club chat are in the bar under the page. */
+export default function ClubHeroActions({ saved, saveLoading, onBack, onToggleSave, onShare }: Readonly<Props>) {
   const { t } = useTranslation();
   const savedIcon = saved ? <BookmarkIcon fontSize="small" /> : <BookmarkBorderIcon fontSize="small" />;
-  const followSx = following
-    ? { height: 40, minHeight: 40, px: 1.75, bgcolor: MEDIA_SCRIM.text, color: 'common.white', backdropFilter: 'blur(6px)' }
-    : { height: 40, minHeight: 40, px: 1.75 };
   return (
     <Stack
       data-testid="club-hero-actions"
@@ -72,26 +53,6 @@ export default function ClubHeroActions({
       <Stack direction="row" spacing={1} sx={{
         alignItems: "center"
       }}>
-        <DuncitButton
-          data-testid="club-follow"
-          variant={following ? 'text' : 'contained'}
-          aria-label={following ? 'Following' : 'Follow'}
-          onClick={onToggleFollow}
-          startIcon={following ? <CheckIcon sx={{ fontSize: 16 }} /> : <AddIcon sx={{ fontSize: 16 }} />}
-          sx={followSx}
-        >
-          {following ? 'Following' : 'Follow'}
-        </DuncitButton>
-        {following && onOpenChat && (
-          <DuncitIconButton
-            data-testid="club-hero-chat"
-            aria-label={t('mweb.chat.openChat')}
-            onClick={onOpenChat}
-            sx={ROUND_SX}
-          >
-            <ChatIcon fontSize="small" />
-          </DuncitIconButton>
-        )}
         <DuncitIconButton
           data-testid="club-hero-save"
           aria-label={saved ? 'Saved' : 'Save'}

@@ -3,7 +3,6 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 
 import ClubSegments, { pickPodMoments } from '../ClubSegments';
-import ClubFriendsSection from '../ClubFriendsSection';
 import ClubHostsSection from '../ClubHostsSection';
 import ClubMomentsSection from '../ClubMomentsSection';
 import ClubFaqsSection from '../ClubFaqsSection';
@@ -95,79 +94,68 @@ describe('ClubSegments', () => {
     expect(pickPodMoments([], 12)).toEqual([]);
   });
 
-  it('offers a pill for each section the club has, starting on the pods schedule', () => {
+  const tab = (key: string) => screen.getByTestId(`club-tab-${key}`);
+  const tabIds = () => screen.getAllByRole('tab').map((t) => t.getAttribute('data-testid'));
+
+  it('offers a tab for each kind of content, starting on the pods with a moments preview', () => {
     segments(club());
-    ['PODS', 'MOMENTS', 'WHO', 'WHAT', 'PERKS', 'VALUES', 'FAQS', 'HOSTS', 'ADMINS'].forEach((key) => expect(screen.getByTestId(`club-tab-${key}`)).toBeInTheDocument());
-    expect(screen.getByTestId('club-tab-PODS')).toHaveAttribute('aria-pressed', 'true');
+    expect(tabIds()).toEqual(['PODS', 'MOMENTS', 'ABOUT', 'HOSTS', 'FAQS'].map((key) => `club-tab-${key}`));
+    expect(tab('PODS')).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByTestId('schedule')).toBeInTheDocument();
+    expect(screen.getByTestId('club-moments-preview')).toBeInTheDocument();
     expect(document.querySelector('[data-tour="club-pods"]')).not.toBeNull();
   });
 
   it('treats content a club never set as absent', () => {
     segments({}, []);
-    expect(screen.getAllByRole('button').map((b) => b.getAttribute('data-testid'))).toEqual(['club-tab-PODS']);
+    expect(tabIds()).toEqual(['club-tab-PODS']);
+    expect(screen.queryByTestId('club-moments-preview')).not.toBeInTheDocument();
   });
 
-  it('hides pills for sections the club has no content for, and does not spotlight an empty schedule', () => {
+  it('hides tabs the club has no content for, and does not spotlight an empty schedule', () => {
     segments(club({ who_we_are: [], what_we_do: undefined, perks: [], values: [], faqs: [], hosts: [], club_admins: [] }), []);
-    expect(screen.getAllByRole('button').map((b) => b.getAttribute('data-testid'))).toEqual(['club-tab-PODS']);
+    expect(tabIds()).toEqual(['club-tab-PODS']);
     expect(document.querySelector('[data-tour="club-pods"]')).toBeNull();
   });
 
   it.each([
-    ['WHO', 'club-bullets'],
-    ['WHAT', 'club-bullets'],
-    ['PERKS', 'club-bullets'],
-    ['VALUES', 'club-bullets'],
-    ['FAQS', 'club-faqs'],
-    ['HOSTS', 'club-hosts'],
-    ['ADMINS', 'club-admins'],
-    ['MOMENTS', 'club-moments'],
-  ])('shows the %s section when its pill is chosen', (key, testId) => {
+    ['ABOUT', ['club-bullets']],
+    ['FAQS', ['club-faqs']],
+    ['HOSTS', ['club-hosts', 'club-admins']],
+    ['MOMENTS', ['club-moments']],
+  ])('shows the %s content when its tab is chosen', (key, testIds) => {
     segments(club());
-    fireEvent.click(screen.getByTestId(`club-tab-${key}`));
-    expect(screen.getByTestId('club-tab-' + key)).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByTestId(testId)).toBeInTheDocument();
+    fireEvent.click(tab(key));
+    expect(tab(key)).toHaveAttribute('aria-selected', 'true');
+    testIds.forEach((testId) => expect(screen.getAllByTestId(testId).length).toBeGreaterThan(0));
     expect(screen.queryByTestId('schedule')).not.toBeInTheDocument();
   });
-});
 
-describe('ClubFriendsSection', () => {
-  const friends = (list: object[] | undefined, ids = ['u1']) => {
-    h.useQuery.mockReturnValue({ data: list ? { publicUsersByIds: list } : undefined });
-    render(<ClubFriendsSection friendIds={ids} />);
-  };
-
-  it('renders nothing when there are no friends, and skips the query for no ids', () => {
-    friends([], []);
-    expect(screen.queryByTestId('club-friends')).not.toBeInTheDocument();
-    expect(h.useQuery.mock.calls[0][1]).toMatchObject({ skip: true });
+  it('puts who we are, what we do, perks and values together under About', () => {
+    segments(club());
+    fireEvent.click(tab('ABOUT'));
+    expect(screen.getAllByTestId('club-bullets')).toHaveLength(4);
   });
 
-  it('renders nothing while the profiles have not loaded', () => {
-    friends(undefined);
-    expect(screen.queryByTestId('club-friends')).not.toBeInTheDocument();
+  it.each([
+    ['only hosts', { club_admins: undefined }, 'club-hosts', 'club-admins'],
+    ['only admins', { hosts: undefined }, 'club-admins', 'club-hosts'],
+  ])('shows the Hosts tab for a club with %s', (_label, over, shown, hidden) => {
+    segments(club(over));
+    fireEvent.click(tab('HOSTS'));
+    expect(screen.getByTestId(shown)).toBeInTheDocument();
+    expect(screen.queryByTestId(hidden)).not.toBeInTheDocument();
   });
 
-  it('names a single friend', () => {
-    friends([{ user_id: 'u1', full_name: 'Asha Rao', profile_photo: null }]);
-    expect(screen.getByTestId('club-friends')).toHaveTextContent('Asha Rao');
-    expect(screen.getByTestId('club-friends')).not.toHaveTextContent('more');
-  });
-
-  it('names the first friend and counts the rest, listing everyone in the dialog', async () => {
-    friends([
-      { user_id: 'u1', full_name: 'Asha Rao', profile_photo: 'https://img/a.jpg' },
-      { user_id: 'u2', full_name: 'Bela Shah', profile_photo: null },
-      { user_id: 'u3', full_name: '', profile_photo: null },
-    ]);
-    expect(screen.getByTestId('club-friends')).toHaveTextContent('Asha Rao and 2 more');
-    fireEvent.click(screen.getByTestId('club-friends-view-all'));
-    expect(await screen.findByTestId('club-friends-dialog')).toBeInTheDocument();
-    expect(screen.getByTestId('club-friend-u2')).toHaveTextContent('Bela Shah');
-    expect(screen.getByTestId('club-friend-u3')).toBeInTheDocument();
-    fireEvent.keyDown(screen.getByTestId('club-friends-dialog'), { key: 'Escape' });
-    await waitFor(() => expect(screen.queryByTestId('club-friend-u2')).not.toBeInTheDocument());
+  it('opens the moments tab from the preview, which has its own viewer', () => {
+    segments(club());
+    const tile = screen.getByTestId('club-moments-preview').querySelector('[data-testid^="moment-tile-"]') as HTMLElement;
+    fireEvent.click(tile);
+    fireEvent.click(screen.getByTestId('lb-close'));
+    expect(screen.queryByTestId('lightbox')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('club-moments-preview-all'));
+    expect(tab('MOMENTS')).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByTestId('club-moments')).toBeInTheDocument();
   });
 });
 
@@ -252,38 +240,25 @@ describe('ClubFaqsSection, ClubSocialLinks, ClubAdminsSection and ClubBulletsSec
 
 describe('ClubHeroActions', () => {
   const actions = (props: Partial<Parameters<typeof ClubHeroActions>[0]> = {}) => {
-    const handlers = { onBack: vi.fn(), onToggleFollow: vi.fn(), onToggleSave: vi.fn(), onShare: vi.fn() };
-    render(<ClubHeroActions saved={false} following={false} {...handlers} {...props} />);
+    const handlers = { onBack: vi.fn(), onToggleSave: vi.fn(), onShare: vi.fn() };
+    render(<ClubHeroActions saved={false} {...handlers} {...props} />);
     return handlers;
   };
 
-  it('offers Follow, Save and Share, and goes back', () => {
+  it('offers Save and Share, and goes back', () => {
     const handlers = actions();
-    expect(screen.getByTestId('club-follow')).toHaveTextContent('Follow');
     expect(screen.getByTestId('club-hero-save')).toHaveAccessibleName('Save');
-    fireEvent.click(screen.getByTestId('club-follow'));
     fireEvent.click(screen.getByTestId('club-hero-save'));
     fireEvent.click(screen.getByTestId('hb-share'));
     fireEvent.click(screen.getByTestId('detail-back'));
-    expect(handlers.onToggleFollow).toHaveBeenCalledTimes(1);
     expect(handlers.onToggleSave).toHaveBeenCalledTimes(1);
     expect(handlers.onShare).toHaveBeenCalledTimes(1);
     expect(handlers.onBack).toHaveBeenCalledTimes(1);
-    expect(screen.queryByTestId('club-hero-chat')).not.toBeInTheDocument();
   });
 
-  it('shows Following and Saved states, and the chat shortcut only once following with a handler', () => {
-    const onOpenChat = vi.fn();
-    actions({ following: true, saved: true, onOpenChat });
-    expect(screen.getByTestId('club-follow')).toHaveTextContent('Following');
+  it('shows the Saved state', () => {
+    actions({ saved: true });
     expect(screen.getByTestId('club-hero-save')).toHaveAccessibleName('Saved');
-    fireEvent.click(screen.getByTestId('club-hero-chat'));
-    expect(onOpenChat).toHaveBeenCalledTimes(1);
-  });
-
-  it('hides the chat shortcut when following without a chat handler or when not following', () => {
-    actions({ following: true });
-    expect(screen.queryByTestId('club-hero-chat')).not.toBeInTheDocument();
   });
 
   it('shows a spinner and disables save while it saves', () => {

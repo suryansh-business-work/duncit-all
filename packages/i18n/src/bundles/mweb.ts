@@ -4750,6 +4750,32 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       faqs: 'FAQs',
       clubAdmins: 'Club Admins',
       happeningSoon: 'Happening soon',
+      // The tabbed club page: the info card, the underline tabs and the bar under it.
+      tabPods: 'Pods',
+      tabMoments: 'Moments',
+      tabAbout: 'About',
+      whereWeMeet: 'Where we meet',
+      locating: 'Locating…',
+      showOnMap: 'Show {name} on the map',
+      connect: 'Connect',
+      clubChat: 'Club chat',
+      friendsTitle: 'Friends in this club',
+      meetsAt: {
+        one: 'Meets at {count} venue',
+        other: 'Meets at {count} venues',
+      },
+      members: {
+        one: '{count} member',
+        other: '{count} members',
+      },
+      friends: {
+        one: '{count} friend',
+        other: '{count} friends',
+      },
+      ratings: {
+        one: '{count} rating',
+        other: '{count} ratings',
+      },
     },
     clubDetailsPage: {
       moments: 'Moments',

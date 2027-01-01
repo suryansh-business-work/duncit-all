@@ -41,12 +41,11 @@ const VIDEO = { url: 'https://img.example/c.mp4', type: 'VIDEO' };
 function renderHero(media: { url: string; type: string }[], over: Record<string, unknown> = {}) {
   const handlers = {
     onBack: vi.fn(),
-    onToggleFollow: vi.fn(),
     onToggleSave: vi.fn(),
     onShare: vi.fn(),
   };
   render(
-    <ClubHero media={media} title="Badminton Buddies" saved={false} following={false} {...handlers} {...over} />,
+    <ClubHero media={media} title="Badminton Buddies" saved={false} {...handlers} {...over} />,
   );
   return handlers;
 }
@@ -74,25 +73,22 @@ afterEach(() => {
 
 describe('ClubHero', () => {
   it('shows a placeholder with the actions when the club has no media', () => {
-    const { onBack, onToggleFollow, onToggleSave, onShare } = renderHero([]);
+    const { onBack, onToggleSave, onShare } = renderHero([]);
 
     expect(screen.getByTestId('club-hero')).toBeInTheDocument();
     expect(screen.queryByTestId('slider')).not.toBeInTheDocument();
     expect(screen.getByTestId('GroupsRoundedIcon')).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('detail-back'));
-    fireEvent.click(screen.getByTestId('club-follow'));
     fireEvent.click(screen.getByTestId('club-hero-save'));
     fireEvent.click(screen.getByTestId('hb-share'));
     expect(onBack).toHaveBeenCalledTimes(1);
-    expect(onToggleFollow).toHaveBeenCalledTimes(1);
     expect(onToggleSave).toHaveBeenCalledTimes(1);
     expect(onShare).toHaveBeenCalledTimes(1);
   });
 
-  it('reflects the following and saved state in the overlay actions', () => {
-    renderHero([], { following: true, saved: true });
-    expect(screen.getByTestId('club-follow')).toHaveTextContent('Following');
+  it('reflects the saved state in the overlay actions', () => {
+    renderHero([], { saved: true });
     expect(screen.getByRole('button', { name: 'Saved' })).toBeInTheDocument();
   });
 

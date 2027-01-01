@@ -82,17 +82,16 @@ describe('ClubSegments', () => {
     fireEvent.press(screen.getByTestId('pod-card-pod-u'));
     expect(onOpenPod).toHaveBeenCalled();
 
-    fireEvent.press(screen.getByTestId('club-tab-MOMENTS'));
+    // The pods tab ends with a moments preview whose See all opens the tab.
+    expect(screen.getByTestId('club-moments-preview')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('club-moments-preview-all'));
     expect(screen.getByTestId('club-moments')).toBeOnTheScreen();
+    expect(screen.getByTestId('club-tab-MOMENTS').props['aria-selected']).toBe(true);
 
-    fireEvent.press(screen.getByTestId('club-tab-WHO'));
-    expect(screen.getByText('Builders')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('club-tab-WHAT'));
-    expect(screen.getByText('Hack nights')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('club-tab-PERKS'));
-    expect(screen.getByText('Coffee')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('club-tab-VALUES'));
-    expect(screen.getByText('Curiosity')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('club-tab-ABOUT'));
+    for (const line of ['Builders', 'Hack nights', 'Coffee', 'Curiosity']) {
+      expect(screen.getByText(line)).toBeOnTheScreen();
+    }
 
     fireEvent.press(screen.getByTestId('club-tab-FAQS'));
     expect(screen.getByTestId('club-faqs')).toBeOnTheScreen();
@@ -108,7 +107,6 @@ describe('ClubSegments', () => {
     fireEvent.press(screen.getByTestId('club-host-h1'));
     expect(onOpenHost).toHaveBeenCalledWith('h1');
 
-    fireEvent.press(screen.getByTestId('club-tab-ADMINS'));
     expect(screen.getByTestId('club-admins')).toBeOnTheScreen();
     expect(screen.getByText('Chitra Admin')).toBeOnTheScreen();
 
@@ -138,8 +136,10 @@ describe('ClubSegments', () => {
     );
     expect(screen.getByTestId('club-tab-PODS')).toBeOnTheScreen();
     expect(screen.queryByTestId('club-tab-MOMENTS')).toBeNull();
+    expect(screen.queryByTestId('club-tab-ABOUT')).toBeNull();
     expect(screen.queryByTestId('club-tab-HOSTS')).toBeNull();
-    expect(screen.queryByTestId('club-tab-ADMINS')).toBeNull();
+    expect(screen.queryByTestId('club-tab-FAQS')).toBeNull();
+    expect(screen.queryByTestId('club-moments-preview')).toBeNull();
     expect(screen.getByTestId('club-no-pods')).toBeOnTheScreen();
   });
 });

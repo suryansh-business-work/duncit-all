@@ -37,9 +37,7 @@ vi.mock('../../club-details-page/ClubHero', () => ({
     <div>
       <div>hero:{p.title}</div>
       <div>saved:{String(p.saved)}</div>
-      <div>following:{String(p.following)}</div>
       <button onClick={p.onBack}>back</button>
-      <button onClick={p.onToggleFollow}>hero-follow</button>
       <button onClick={p.onToggleSave}>hero-save</button>
       <button onClick={p.onShare}>hero-share</button>
     </div>
@@ -55,11 +53,23 @@ vi.mock('../../club-details-page/ClubSummaryHeader', () => ({
 }));
 vi.mock('../../club-details-page/ClubStoriesSection', () => ({ default: () => <div>stories</div> }));
 vi.mock('../../club-details-page/ClubSocialLinks', () => ({ default: () => <div>social</div> }));
-vi.mock('../../club-details-page/ClubMembersSection', () => ({
-  default: (p: any) => <div>members:{p.memberIds.join(',')}</div>,
+vi.mock('../../club-details-page/ClubInfoCard', () => ({
+  default: (p: any) => (
+    <div>
+      <div>members:{p.memberIds.join(',')}</div>
+      <div>friends:{p.friendIds.join(',')}</div>
+      <div>meets:{p.venueCount}</div>
+    </div>
+  ),
 }));
-vi.mock('../../club-details-page/ClubFriendsSection', () => ({
-  default: (p: any) => <div>friends:{p.friendIds.join(',')}</div>,
+vi.mock('../../club-details-page/ClubBottomBar', () => ({
+  default: (p: any) => (
+    <div>
+      <div>following:{String(p.following)}</div>
+      <button onClick={p.onToggleFollow}>bar-follow</button>
+      <button onClick={p.onOpenChat}>bar-chat</button>
+    </div>
+  ),
 }));
 vi.mock('../../club-details-page/ClubRatingSection', () => ({
   default: (p: any) => <div>rating:{p.rating}/{p.ratingsCount}</div>,
@@ -180,6 +190,7 @@ describe('ClubDetailsPage', () => {
     expect(screen.getByText('friends:u1')).toBeInTheDocument();
     expect(screen.getByText('rating:4.5/10')).toBeInTheDocument();
     expect(screen.getByText('venues:1')).toBeInTheDocument();
+    expect(screen.getByText('meets:1')).toBeInTheDocument();
     expect(screen.getByText(/open-pod/)).toBeInTheDocument();
   });
 
@@ -192,15 +203,21 @@ describe('ClubDetailsPage', () => {
     expect(h.navigate).toHaveBeenCalledWith('/club/CLB1/pod/POD1');
   });
 
+  it('opens the club chat from the bar', async () => {
+    renderPage([slugMock({ clubBySlug: club }), relatedMock(), catMock]);
+    fireEvent.click(await screen.findByText('bar-chat'));
+    expect(h.navigate).toHaveBeenCalledWith('/chats/club/club-doc-1');
+  });
+
   it('toggles follow and notifies on success then error', async () => {
     h.toggleFollow.mockResolvedValueOnce(true);
     renderPage([slugMock({ clubBySlug: club }), relatedMock(), catMock]);
     await screen.findByText('hero:Chess Club');
-    fireEvent.click(screen.getByText('hero-follow'));
+    fireEvent.click(screen.getByText('bar-follow'));
     await waitFor(() => expect(h.notify).toHaveBeenCalledWith('Following Chess Club', 'success'));
 
     h.toggleFollow.mockRejectedValueOnce(new Error('nope'));
-    fireEvent.click(screen.getByText('hero-follow'));
+    fireEvent.click(screen.getByText('bar-follow'));
     await waitFor(() => expect(h.notify).toHaveBeenCalledWith('nope', 'error'));
   });
 
@@ -216,7 +233,7 @@ describe('ClubDetailsPage', () => {
     h.toggleFollow.mockResolvedValueOnce(false);
     renderPage([slugMock({ clubBySlug: club }), relatedMock(), catMock]);
     await screen.findByText('hero:Chess Club');
-    fireEvent.click(screen.getByText('hero-follow'));
+    fireEvent.click(screen.getByText('bar-follow'));
     await waitFor(() => expect(h.notify).toHaveBeenCalledWith('Unfollowed Chess Club', 'success'));
   });
 

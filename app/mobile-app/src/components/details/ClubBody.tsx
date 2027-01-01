@@ -1,62 +1,43 @@
 import { useMemo } from 'react';
-import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 
-import { AttendeesSection, buildAttendeePeople } from '@/components/details/PodSections';
-import { CategoryBreadcrumb } from '@/components/CategoryBreadcrumb';
+import { ClubInfoCard } from '@/components/details/club/ClubInfoCard';
 import { ClubSegments } from '@/components/details/club/ClubSegments';
-import { ClubFriendsSection } from '@/components/details/club/ClubFriendsSection';
 import { ClubMeetupVenuesSection } from '@/components/details/club/ClubMeetupVenuesSection';
 import { ClubRatingSection } from '@/components/details/club/ClubRatingSection';
 import { ClubSocialLinks } from '@/components/details/club/ClubSocialLinks';
 import { ClubStoriesRail } from '@/components/details/club/ClubStoriesRail';
+import { ClubSummary } from '@/components/details/club/ClubSummary';
 import type { ClubDetail, ClubPod, PodPerson } from '@/hooks/useDetails';
-import { FollowPillButton } from '@/components/FollowPillButton';
-import { DuncitButton } from '@/components/DuncitButton';
 import { useTranslation } from '@/hooks/useTranslation';
-import { useThemeColors } from '@/hooks/useThemeColors';
-import { LocalityChip } from '@/components/LocalityChip';
-import { SectionHeader } from '@/components/SectionHeader';
-import { SurfaceCard } from '@/components/SurfaceCard';
-import { TwoToneHeading } from '@/components/TwoToneHeading';
-import { TourAnchor } from '@/tours/TourAnchor';
 import { pickPodMoments } from '@/utils/club-detail';
 import { isClubAdminOf } from '@duncit/utils';
 import { useMeStore } from '@/stores/me.store';
 
-/** The club-details body — the summary card, stories, WhatsApp chats, members
- * and the tabbed segments (pods schedule, moments, content sections, hosts).
- * mWeb twin: ClubDetailsPage's body, section for section. */
+/** The club-details body — summary, the place-and-people card, stories, the
+ * underline tabs, where the club meets, its chats and ratings. Joining lives in
+ * the screen's bottom bar. mWeb twin: ClubDetailsPage's body, section for
+ * section. */
 export function ClubBody({
   club,
   pods,
   members,
   followingUserIds,
   categoryCrumbs,
-  following,
-  followBusy,
-  onToggleFollow,
   onOpenPod,
   onOpenMember,
   onOpenVenue,
-  onOpenChat,
 }: Readonly<{
   club: ClubDetail;
   pods: ClubPod[];
   members: PodPerson[];
   followingUserIds: string[];
   categoryCrumbs: readonly string[];
-  following: boolean;
-  followBusy: boolean;
-  onToggleFollow: () => void;
   onOpenPod: (pod: ClubPod) => void;
   onOpenMember: (userId: string) => void;
   onOpenVenue: (venueId: string) => void;
-  /** Opens the club's chat — offered once the viewer has joined the club. */
-  onOpenChat?: () => void;
 }>) {
   const { t } = useTranslation();
-  const { primary } = useThemeColors();
   const viewerId = useMeStore((s) => s.data?.me?.user_id);
   const moments = useMemo(() => pickPodMoments(pods, 12), [pods]);
 
@@ -74,75 +55,31 @@ export function ClubBody({
   const canPostStory = isClubAdminOf(club.club_admins, viewerId);
 
   return (
-    <YStack padding={16} gap={20}>
-      {/* Identity and the one thing to do about it, on one surface card. The
-          description reads once, here — there is no separate About block. */}
-      <SurfaceCard gap={16}>
-        {/* Folding three siblings into one child hands the parent's gap to the
-            wrapper, so it is restated here or the block sits flush mid-tour. */}
-        <TourAnchor tour="club" anchor="club-header" style={{ gap: 6 }}>
-          <TwoToneHeading lead={club.club_name} />
-          <LocalityChip locality={club.locality} testID="club-summary-header-locality" />
-          <CategoryBreadcrumb crumbs={categoryCrumbs} />
-          {club.club_description ? (
-            <Text fontSize={14} color="$muted" lineHeight={20} paddingTop={4}>
-              {club.club_description}
-            </Text>
-          ) : null}
-        </TourAnchor>
-        <XStack gap={8} alignItems="center" flexWrap="wrap">
-          <TourAnchor tour="club" anchor="club-follow" style={{ alignSelf: 'flex-start' }}>
-            <FollowPillButton
-              testID="club-follow"
-              following={following}
-              busy={followBusy}
-              onToggle={onToggleFollow}
-            />
-          </TourAnchor>
-          {following && onOpenChat ? (
-            <DuncitButton
-              testID="club-open-chat"
-              label={t('mweb.chat.openChat')}
-              variant="outline"
-              size="sm"
-              icon={<MaterialIcons name="chat-bubble-outline" size={16} color={primary} />}
-              onPress={onOpenChat}
-            />
-          ) : null}
-        </XStack>
-      </SurfaceCard>
-      {/* Ephemeral 24h club stories + the "Add" tile — directly under the club
-          summary, as on mWeb. */}
-      <ClubStoriesRail clubId={club.id} clubName={club.club_name} canPost={canPostStory} />
-      <ClubSocialLinks club={club} />
-      {/* Who is actually in the club — real people, from real pods — rather
-          than a follower count. mWeb twin (rule 27). */}
-      {members.length > 0 ? (
-        <SurfaceCard gap={12} testID="club-members">
-          <SectionHeader title="Club Members" />
-          <AttendeesSection
-            people={buildAttendeePeople(
-              members,
-              members.map((member) => member.user_id),
-              [],
-            )}
-            onOpenProfile={onOpenMember}
-          />
-        </SurfaceCard>
-      ) : null}
-      <ClubFriendsSection friendIds={friendIds} onOpenProfile={onOpenMember} />
-      <ClubRatingSection
-        clubId={club.id}
-        rating={club.rating ?? 0}
-        ratingsCount={club.ratings_count ?? 0}
+    <YStack padding={16} gap={24}>
+      <ClubSummary club={club} categoryCrumbs={categoryCrumbs} />
+      <ClubInfoCard
+        locality={club.locality}
+        venueCount={club.matched_venues.length}
+        memberIds={memberIds}
+        members={members}
+        friendIds={friendIds}
+        onOpenProfile={onOpenMember}
       />
-      <ClubMeetupVenuesSection venues={club.matched_venues} onOpenVenue={onOpenVenue} />
+      {/* Ephemeral 24h club stories + the "Add" tile, as on mWeb. */}
+      <ClubStoriesRail clubId={club.id} clubName={club.club_name} canPost={canPostStory} />
       <ClubSegments
         club={club}
         pods={pods}
         moments={moments}
         onOpenPod={onOpenPod}
         onOpenHost={onOpenMember}
+      />
+      <ClubMeetupVenuesSection venues={club.matched_venues} onOpenVenue={onOpenVenue} />
+      <ClubSocialLinks club={club} title={t('mweb.clubDetails.connect')} />
+      <ClubRatingSection
+        clubId={club.id}
+        rating={club.rating ?? 0}
+        ratingsCount={club.ratings_count ?? 0}
       />
     </YStack>
   );

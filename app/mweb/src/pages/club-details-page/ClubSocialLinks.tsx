@@ -1,13 +1,15 @@
 import ChatIcon from '@mui/icons-material/Chat';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import { Stack } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import SectionHeader from '../../components/SectionHeader';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
   club: any;
 }
 
+/** The club's WhatsApp community and group chat, under Connect. */
 export default function ClubSocialLinks({ club }: Readonly<Props>) {
   const { t } = useTranslation();
   const social = [
@@ -18,21 +20,24 @@ export default function ClubSocialLinks({ club }: Readonly<Props>) {
   if (social.length === 0) return null;
 
   return (
-    <Stack data-testid="club-social-links" direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }}>
-      {social.map((item) => (
-        <DuncitButton
-          key={item.label}
-          data-testid={`club-chat-${item.key}`}
-          startIcon={item.icon}
-          component="a"
-          href={item.href}
-          target="_blank"
-          rel="noreferrer"
-          sx={{ bgcolor: 'background.paper', color: 'text.primary', border: '1px solid var(--duncit-card-border)' }}
-        >
-          {item.label}
-        </DuncitButton>
-      ))}
-    </Stack>
+    <Box data-testid="club-social-links">
+      <SectionHeader testId="club-social-header" title={t('mweb.clubDetails.connect')} />
+      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 1.25 }}>
+        {social.map((item) => (
+          <DuncitButton
+            key={item.key}
+            data-testid={`club-chat-${item.key}`}
+            startIcon={item.icon}
+            component="a"
+            href={item.href}
+            target="_blank"
+            rel="noreferrer"
+            sx={{ bgcolor: 'action.hover', color: 'text.primary', px: 2.5 }}
+          >
+            {item.label}
+          </DuncitButton>
+        ))}
+      </Stack>
+    </Box>
   );
 }

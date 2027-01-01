@@ -11,7 +11,7 @@ vi.mock('../../../components/VenueMapPreview', () => ({
 }));
 
 const venues = [
-  { id: 'v1', venue_name: 'Cafe One', locality: 'Indiranagar', city: 'Bengaluru', state: 'KA', lat: 12.97, lng: 77.64 },
+  { id: 'v1', venue_name: 'Cafe One', venue_type: 'Cafe', cover_image_url: 'https://img/c.jpg', locality: 'Indiranagar', city: 'Bengaluru', state: 'KA', lat: 12.97, lng: 77.64 },
   { id: 'v2', venue_name: 'Park Two', locality: '', city: 'Mysuru', lat: undefined, lng: undefined },
 ];
 
@@ -36,9 +36,12 @@ describe('ClubMeetupVenuesSection', () => {
     view();
     expect(screen.getByTestId('club-venue-address')).toHaveTextContent('Cafe One, Indiranagar, Bengaluru, KA');
     expect(screen.getByTestId('map')).toHaveAttribute('data-title', 'Cafe One');
-    expect(screen.getByTestId('club-venue-open-selected')).toHaveAttribute('href', expect.stringContaining('v1'));
+    expect(screen.getByTestId('club-venue-details-v1')).toHaveAttribute('href', expect.stringContaining('v1'));
+    expect(screen.getByTestId('club-venue-details-v1')).toHaveTextContent('Cafe · Indiranagar');
+    expect(screen.getByTestId('club-venue-map-v1')).toHaveAttribute('aria-pressed', 'true');
 
-    fireEvent.click(screen.getByText('Park Two'));
+    fireEvent.click(screen.getByTestId('club-venue-map-v2'));
+    expect(screen.getByTestId('club-venue-map-v2')).toHaveAccessibleName('Show Park Two on the map');
     expect(screen.getByTestId('club-venue-address')).toHaveTextContent('Park Two, Mysuru');
     expect(screen.getByTestId('map')).toHaveAttribute('data-title', 'Park Two');
     expect(screen.getByTestId('club-venue-details-v2')).toHaveAttribute('href', expect.stringContaining('v2'));
@@ -46,13 +49,15 @@ describe('ClubMeetupVenuesSection', () => {
 
   it('falls back to the first venue when the selected one disappears from the list', () => {
     const { rerender } = view();
-    fireEvent.click(screen.getByText('Park Two'));
+    fireEvent.click(screen.getByTestId('club-venue-map-v2'));
     rerender(
       <MemoryRouter>
         <ClubMeetupVenuesSection venues={[venues[0]]} />
       </MemoryRouter>
     );
     expect(screen.getByTestId('club-venue-address')).toHaveTextContent('Cafe One');
+    // One venue needs no map switch: its row just opens it.
+    expect(screen.queryByTestId('club-venue-map-v1')).not.toBeInTheDocument();
   });
 
   it('shows distances from the visitor position and hides the locate button', () => {
@@ -64,8 +69,8 @@ describe('ClubMeetupVenuesSection', () => {
     view();
     fireEvent.click(screen.getByTestId('club-venues-locate'));
     expect(screen.queryByTestId('club-venues-locate')).not.toBeInTheDocument();
-    expect(screen.getByText('0 m away')).toBeInTheDocument();
-    // v2 has no coordinates, so it gets no distance chip: exactly one chip overall.
+    expect(screen.getByTestId('club-venue-details-v1')).toHaveTextContent('0 m away');
+    // v2 has no coordinates, so it gets no distance: exactly one overall.
     expect(screen.getAllByText(/ away$/)).toHaveLength(1);
   });
 

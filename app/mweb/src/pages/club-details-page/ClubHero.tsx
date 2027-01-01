@@ -19,12 +19,9 @@ interface Props {
   title: string;
   saved: boolean;
   saveLoading?: boolean;
-  following: boolean;
   onBack: () => void;
-  onToggleFollow: () => void;
   onToggleSave: () => void;
   onShare: () => void;
-  onOpenChat?: () => void;
 }
 
 /** Full-bleed hero with the calm design's 24px bottom corners (the native
@@ -75,12 +72,9 @@ export default function ClubHero({
   title,
   saved,
   saveLoading,
-  following,
   onBack,
-  onToggleFollow,
   onToggleSave,
   onShare,
-  onOpenChat,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -91,12 +85,9 @@ export default function ClubHero({
     <ClubHeroActions
       saved={saved}
       saveLoading={saveLoading}
-      following={following}
       onBack={onBack}
-      onToggleFollow={onToggleFollow}
       onToggleSave={onToggleSave}
       onShare={onShare}
-      onOpenChat={onOpenChat}
     />
   );
 

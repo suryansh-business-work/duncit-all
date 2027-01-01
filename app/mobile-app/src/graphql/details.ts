@@ -490,6 +490,7 @@ export const ClubDetailsDocument = gql(`
       id
       club_id
       club_name
+      is_verified
       location_id
       locality
       club_description
@@ -528,6 +529,8 @@ export const ClubDetailsDocument = gql(`
       matched_venues {
         id
         venue_name
+        venue_type
+        cover_image_url
         address_line1
         address_line2
         locality

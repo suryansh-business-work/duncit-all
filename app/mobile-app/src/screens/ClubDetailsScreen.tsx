@@ -9,10 +9,10 @@ import { Reveal } from '@/animations/Reveal';
 import { EmptyState } from '@/components/EmptyState';
 import { useGoBack } from '@/hooks/useGoBack';
 import { AppBackground } from '@/components/AppBackground';
+import { ClubBottomBar } from '@/components/details/club/ClubBottomBar';
 import { ClubBody } from '@/components/details/ClubBody';
 import { DetailHero, HeroButton } from '@/components/details/DetailHero';
 import { DetailSkeleton } from '@/components/Skeleton';
-import { useBottomInset } from '@/hooks/useBottomNavSpace';
 import { useDetailNav } from '@/hooks/useDetailNav';
 import { useClubDetails, useResolvedClubId } from '@/hooks/useDetails';
 import { useLocationMismatch } from '@/hooks/useLocationMismatch';
@@ -49,10 +49,6 @@ export function ClubDetailsScreen() {
   const locationPrompt = useLocationMismatch(
     club ? { id: club.location_id, zone: club.locality } : null,
   );
-  // Nothing floats over this scroll (the follow CTA sits inline in the body), so
-  // the last row only has to clear the Android navigation bar the edge-to-edge
-  // window paints over the app — plus the page's own bottom breathing room.
-  const bottomInset = useBottomInset();
 
   const handleShare = async () => {
     /* istanbul ignore next */
@@ -61,8 +57,14 @@ export function ClubDetailsScreen() {
     await Share.share({ title: club.club_name, message: `${club.club_name} — ${url}`, url });
   };
 
+  const openChat = () => {
+    /* istanbul ignore next */
+    if (!club) return;
+    navigation.navigate('ChatRoom', { clubId: club.id, title: club.club_name });
+  };
+
   const content = club ? (
-    <RefreshScrollView flex={1} contentContainerStyle={{ paddingBottom: bottomInset + 16 }}>
+    <RefreshScrollView flex={1}>
       <DetailHero
         media={club.club_feature_images_and_videos}
         onBack={goBack}
@@ -83,24 +85,13 @@ export function ClubDetailsScreen() {
           members={members}
           followingUserIds={followingUserIds}
           categoryCrumbs={categoryCrumbs}
-          following={following}
-          followBusy={followBusy}
-          onToggleFollow={() => fireAndForget(toggleFollow())}
           onOpenPod={(pod) => openPod(pod.club_slug, pod.pod_id, pod.id)}
           onOpenMember={(userId) => navigation.navigate('PublicProfile', { userId })}
           onOpenVenue={(venueId) => navigation.navigate('VenueDetails', { venueId })}
-          onOpenChat={() =>
-            navigation.navigate('ChatRoom', { clubId: club.id, title: club.club_name })
-          }
         />
       </Reveal>
       <YStack height={20} />
-      <ChatPreviewCard
-        kind="CLUB"
-        id={club.id}
-        onOpen={() => navigation.navigate('ChatRoom', { clubId: club.id, title: club.club_name })}
-        onJoinClub={toggleFollow}
-      />
+      <ChatPreviewCard kind="CLUB" id={club.id} onOpen={openChat} onJoinClub={toggleFollow} />
       <YStack height={24} />
     </RefreshScrollView>
   ) : (
@@ -127,6 +118,14 @@ export function ClubDetailsScreen() {
           notification/status bar (matches the StackScreen scaffold). */}
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
         {showSkeleton ? <DetailSkeleton testID="club-details-loading" /> : content}
+        {club && !showSkeleton ? (
+          <ClubBottomBar
+            following={following}
+            busy={followBusy}
+            onToggleFollow={() => fireAndForget(toggleFollow())}
+            onOpenChat={openChat}
+          />
+        ) : null}
       </SafeAreaView>
       <LocationMismatchDialog kind="CLUB" {...locationPrompt} />
     </YStack>

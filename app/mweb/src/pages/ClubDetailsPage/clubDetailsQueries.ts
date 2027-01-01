@@ -8,6 +8,7 @@ export const CLUB_BY_SLUG = gql`
       club_name
       location_id
       locality
+      is_verified
       club_description
       club_feature_images_and_videos {
         url
@@ -40,6 +41,8 @@ export const CLUB_BY_SLUG = gql`
         postal_code
         lat
         lng
+        venue_type
+        cover_image_url
       }
       followers_count
       rating

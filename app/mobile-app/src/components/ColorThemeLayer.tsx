@@ -1,8 +1,11 @@
-import { useState, type ReactNode } from 'react';
+import { createContext, useState, type ReactNode } from 'react';
 import { Theme } from 'tamagui';
 
 import { useThemeStore } from '@/stores/theme.store';
 import { BASE_SUB_THEME } from '../../tamagui.config';
+
+/** The colour sub-theme on screen, for what has to re-apply it (ModalThemeScope). */
+export const ColorSubThemeContext = createContext(BASE_SUB_THEME);
 
 interface ColorThemeLayerProps {
   /** The mode on screen (a festive look may pin it). */
@@ -24,8 +27,10 @@ export function ColorThemeLayer({ mode, children }: Readonly<ColorThemeLayerProp
   const subTheme = themeId === launchThemeId ? BASE_SUB_THEME : themeId;
 
   return (
-    <Theme name={mode}>
-      <Theme name={subTheme}>{children}</Theme>
-    </Theme>
+    <ColorSubThemeContext.Provider value={subTheme}>
+      <Theme name={mode}>
+        <Theme name={subTheme}>{children}</Theme>
+      </Theme>
+    </ColorSubThemeContext.Provider>
   );
 }

@@ -35,7 +35,13 @@ interface VibeSubChipProps {
 }
 
 /** A compact pill: a sub-category below the tiles, a category in the pinned bar. */
-export function VibeSubChip({ testID, label, icon, selected, onPress }: Readonly<VibeSubChipProps>) {
+export function VibeSubChip({
+  testID,
+  label,
+  icon,
+  selected,
+  onPress,
+}: Readonly<VibeSubChipProps>) {
   const hasMark = Boolean(icon);
   return (
     <XStack

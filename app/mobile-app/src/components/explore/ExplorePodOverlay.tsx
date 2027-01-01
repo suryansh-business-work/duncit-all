@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { MEDIA_SCRIM } from '@duncit/utils';
-import { StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 

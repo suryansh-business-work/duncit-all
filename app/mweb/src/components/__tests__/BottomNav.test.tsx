@@ -199,3 +199,51 @@ describe('BottomNav while a page is read', () => {
     expect(shift()).toBe('');
   });
 });
+
+describe('BottomNav swipes', () => {
+  const swipe = (from: number, to: number) => {
+    const page = screen.getByTestId('page');
+    fireEvent.touchStart(page, { touches: [{ clientX: from, clientY: 300 }] });
+    fireEvent.touchEnd(page, { changedTouches: [{ clientX: to, clientY: 300 }] });
+  };
+  const renderWithPage = (path: string) =>
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <div id="main-scroll">
+          <p data-testid="page">page</p>
+        </div>
+        <BottomNav />
+      </MemoryRouter>,
+    );
+
+  it('steps to the next tab on a swipe left', () => {
+    renderWithPage('/');
+    swipe(320, 100);
+    expect(navigateMock).toHaveBeenCalledWith('/explore');
+  });
+
+  it('opens the menu on a swipe past the first tab', () => {
+    renderWithPage('/');
+    swipe(100, 320);
+    expect(navigateMock).toHaveBeenCalledWith('/menu');
+  });
+
+  it('counts the cart as the last tab only while it is on the bar', () => {
+    renderWithPage('/venues');
+    swipe(320, 100);
+    expect(navigateMock).toHaveBeenLastCalledWith('/menu');
+  });
+
+  it('goes on to the cart once products are visible', () => {
+    visibility.visible = true;
+    renderWithPage('/venues');
+    swipe(320, 100);
+    expect(navigateMock).toHaveBeenLastCalledWith('/cart');
+  });
+
+  it('does nothing on a page that is not a tab', () => {
+    renderWithPage('/club/c1');
+    swipe(320, 100);
+    expect(navigateMock).not.toHaveBeenCalled();
+  });
+});

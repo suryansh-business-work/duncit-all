@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { useUserData } from '@duncit/user-context';
 import MenuPanel from '../../components/app-header/profile-drawer/MenuPanel';
 import { useUserInfo } from '../../user-info/useUserInfo';
+import { usePageSwipe } from '../../hooks/usePageSwipe';
 
 /**
  * The account menu as a real page (/menu) — it used to be a full-viewport
@@ -29,6 +30,8 @@ export default function MenuPage() {
     }
     navigate('/', { replace: true });
   };
+  // A sideways swipe puts the menu away, as it opened it.
+  usePageSwipe(close);
 
   // On a refresh or a deep link the cache is empty, and rendering `me` as
   // undefined would paint a stranger's menu for a beat — an anonymous "User"

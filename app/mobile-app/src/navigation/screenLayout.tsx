@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { TabSwipe } from '@/components/PageSwipe';
 import { ScreenRefreshProvider } from '@/components/PullToRefresh';
 import { ScreenScrollProvider, ScrollTopOnTabEntry } from '@/components/ScreenScroll';
 
@@ -33,15 +34,16 @@ export const screenLayout = ({ children, route }: Readonly<LayoutArgs>) => (
 
 /**
  * A bottom tab: `screenLayout`, plus opening at the top when the user switches
- * to it — mWeb's bottom nav opens every tab page at the top.
+ * to it — mWeb's bottom nav opens every tab page at the top — and the sideways
+ * swipe to the next tab or the menu.
  */
 export const tabScreenLayout = ({ children, route }: Readonly<LayoutArgs>) =>
   screenLayout({
     route,
     children: (
-      <>
+      <TabSwipe tab={route.name}>
         <ScrollTopOnTabEntry />
         {children}
-      </>
+      </TabSwipe>
     ),
   });

@@ -6,9 +6,11 @@ import StoreIcon from '@mui/icons-material/Store';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import { useLocation, useNavigate } from 'react-router';
 import { useProductVisibility } from '@duncit/app-settings';
+import { SWIPE_MENU, swipeDestination } from '@duncit/utils';
 import BottomBar from './BottomBar';
 import BottomNavIcon from './BottomNavIcon';
 import { useBarOnScroll } from '../hooks/useBarOnScroll';
+import { usePageSwipe } from '../hooks/usePageSwipe';
 import { useCart } from './cart/CartContext';
 import { useTranslation } from '../i18n/useTranslation';
 
@@ -53,6 +55,11 @@ export default function BottomNav() {
     return false;
   };
   const active = matchActive();
+  // A swipe steps along the bar, and past either end it opens the account menu.
+  usePageSwipe((way) => {
+    const to = swipeDestination(tabs.map((tab) => tab.value), pathname, way);
+    if (to) navigate(to === SWIPE_MENU ? '/menu' : to);
+  });
   const hidden = useBarOnScroll(READING_PAGES.has(pathname), pathname);
   // The badge is a bare number; the tab's name says what it counts. It starts
   // with the visible label (WCAG 2.5.3), and an empty cart keeps the plain name.

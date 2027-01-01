@@ -4240,3 +4240,11 @@ export { duplicateCategoryRows, EMPTY_CATEGORY, isCompleteCategory, type AdminCa
 export { splashMediaFor, WIDE_SPLASH_RATIO, type SplashAsset } from './splash-media';
 
 export { BAR_SHOWN, barAfterScroll, type BarScrollState } from './bar-on-scroll';
+
+export {
+  SWIPE_MENU,
+  SWIPE_MIN_PX,
+  swipeDestination,
+  swipeDirection,
+  type SwipeDirection,
+} from './page-swipe';

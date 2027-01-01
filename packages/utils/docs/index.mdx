@@ -6560,3 +6560,14 @@ page.onscroll = () => {
   bar = barAfterScroll(bar, page.scrollTop, page.scrollHeight - page.clientHeight);
 };
 ```
+
+## Swiping between tabs — `page-swipe`
+
+`swipeDirection(dx, dy)` reads a finished drag: `'left'`, `'right'`, or null when it was shorter than
+`SWIPE_MIN_PX` or more vertical than sideways. `swipeDestination(tabs, current, direction)` says where it
+lands: the neighbouring tab in bar order, `SWIPE_MENU` past either end, null when `current` is not a tab.
+
+```ts
+const way = swipeDirection(end.x - start.x, end.y - start.y);
+const to = way && swipeDestination(['/', '/explore', '/clubs', '/venues'], pathname, way);
+```

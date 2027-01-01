@@ -13,10 +13,16 @@ vi.mock('@duncit/host-pod-actions', async (orig) => {
     HostPodActionsMenu: (props: {
       podId: string;
       requestChangeLabel: string;
+      sheet?: { moreLabel: string };
       onSlotRequest: () => void;
       onRequestChange: () => void;
     }) => (
-      <div data-testid="menu-stub" data-pod={props.podId} data-label={props.requestChangeLabel}>
+      <div
+        data-testid="menu-stub"
+        data-pod={props.podId}
+        data-label={props.requestChangeLabel}
+        data-more={props.sheet?.moreLabel}
+      >
         <button type="button" onClick={props.onSlotRequest}>
           slot
         </button>
@@ -109,6 +115,7 @@ describe('VenueRequestRow', () => {
     const menu = screen.getByTestId('menu-stub');
     expect(menu).toHaveAttribute('data-pod', 'p1');
     expect(menu).toHaveAttribute('data-label', 'Request change host');
+    expect(menu).toHaveAttribute('data-more', 'More options');
     fireEvent.click(screen.getByText('slot'));
     fireEvent.click(screen.getByText('change'));
     expect(handlers.onSlotRequest).toHaveBeenCalledTimes(1);

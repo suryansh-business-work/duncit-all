@@ -1,6 +1,7 @@
 import { Text, YStack } from 'tamagui';
 
 import { ActionRow, type ActionIconName } from '@/components/host-manage/ActionRow';
+import { useInRowGroup } from '@/components/host-manage/RowGroup';
 
 interface GatedActionRowProps {
   testID: string;
@@ -33,6 +34,7 @@ export function GatedActionRow({
   reason,
   onPress,
 }: Readonly<GatedActionRowProps>) {
+  const grouped = useInRowGroup();
   return (
     <YStack>
       <ActionRow
@@ -47,7 +49,8 @@ export function GatedActionRow({
       {enabled ? null : (
         <Text
           testID={`${testID}-why`}
-          marginTop={-8}
+          // Tucked under a bare row; clear of the border a standalone one draws.
+          marginTop={grouped ? -8 : 4}
           paddingLeft={48}
           paddingRight={16}
           paddingBottom={12}

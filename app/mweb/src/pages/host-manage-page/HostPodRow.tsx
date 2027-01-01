@@ -92,6 +92,7 @@ export default function HostPodRow({
         />
         <HostPodActionsMenu
           {...actions}
+          sheet={{ moreLabel: t('mweb.createPod.moreOptions') }}
           podId={pod.id}
           onClubAdmin={onClubAdmin}
           onSeeAttendance={onSeeAttendance}

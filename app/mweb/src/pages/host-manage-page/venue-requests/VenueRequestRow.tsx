@@ -122,6 +122,7 @@ export default function VenueRequestRow({
         />
         <HostPodActionsMenu
           {...actions}
+          sheet={{ moreLabel: t('mweb.createPod.moreOptions') }}
           podId={pod.id}
           onClubAdmin={onClubAdmin}
           onSeeAttendance={onSeeAttendance}

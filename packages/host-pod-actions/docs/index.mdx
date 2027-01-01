@@ -144,6 +144,24 @@ const { menuHandlers, dialogs } = useHostPodActions(() => refetch());
 `HostPodActionsItems`, which the menu spreads its remaining props onto. The split happened when the
 menu passed the 200-line ceiling (rule 9) — nothing about the menu's public props changed.
 
+Every action is described once, in `src/host-pod-action-list.ts`: label, icon, colour, the reason
+it is closed and what it runs. The dropdown rows and the sheet both draw from that list, so a new
+action or guard is added there and nowhere else.
+
+### On a phone: the bottom sheet
+
+Pass `sheet` and the same button opens a bottom sheet instead of the dropdown:
+
+```tsx
+<HostPodActionsMenu {...menuHandlers(pod)} sheet={{ moreLabel: t('mweb.createPod.moreOptions') }} />
+```
+
+Scan, attendance, venue chat and edit are tiles, two to a line, with the reason under them when one
+is greyed. Challenges, slot request and Complete follow as rows. The media and feedback links sit
+behind one fold, and Host again, Pod Club Admin, Request Change Host and Cancel behind
+`moreLabel`. Both folds start shut each time the sheet opens. mWeb uses this (the native twin is
+`PodActionsSheet`); a desktop console omits the prop and keeps the dropdown.
+
 ### "Request Change Host" is opt-in
 
 Pass `onRequestChange` and an already-translated `requestChangeLabel` and the menu grows one row,

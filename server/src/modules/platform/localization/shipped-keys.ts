@@ -35336,6 +35336,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "mweb.hostManage.yourCommission": "Your Commission",
   "mweb.hostManage.yourCommissionPct": "Your Commission ({pct}%)",
   "mweb.hostManage.youReceive": "You receive",
+  "mweb.hostManage.yourHostingCategories": "Your hosting categories",
   "mweb.hostPodActions.amendClosed": "This pod has ended — it can no longer be edited, re-hosted or cancelled.",
   "mweb.hostPodActions.cancel": "Cancel",
   "mweb.hostPodActions.cancelEmailOnly": "All attendees will be emailed about the cancellation.",

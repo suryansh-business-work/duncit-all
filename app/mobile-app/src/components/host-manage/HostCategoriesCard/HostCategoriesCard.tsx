@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Text, XStack } from 'tamagui';
+import { MaterialIcons } from '@expo/vector-icons';
+import { Text, XStack, YStack } from 'tamagui';
 
-import { SurfaceCard } from '@/components/SurfaceCard';
+import { HostSectionHeader } from '@/components/host-manage/HostSectionHeader';
+import { RowGroup } from '@/components/host-manage/RowGroup';
 import { MyHostCategoriesDocument } from '@/graphql/host-request';
+import { useThemeColors } from '@/hooks/useThemeColors';
+import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
 
 interface HostCategory {
@@ -11,19 +15,45 @@ interface HostCategory {
   sub_category_name: string;
 }
 
-/** "Super › Category › Sub" — drops empty parts; separator " › " (kept in sync with mWeb). */
-function formatCategoryPath(cat: HostCategory): string {
-  return [cat.super_category_name, cat.category_name, cat.sub_category_name]
-    .filter(Boolean)
-    .join(' › ');
+function CategoryRow({ category }: Readonly<{ category: HostCategory }>) {
+  const { primary, success } = useThemeColors();
+  // The most specific name leads; the path it sits under follows.
+  const [title, ...parents] = [
+    category.sub_category_name,
+    category.category_name,
+    category.super_category_name,
+  ].filter(Boolean);
+  return (
+    <XStack
+      testID="host-category-row"
+      alignItems="center"
+      gap={12}
+      paddingHorizontal={16}
+      paddingVertical={12}
+    >
+      <MaterialIcons name="category" size={22} color={primary} />
+      <YStack flex={1}>
+        <Text fontSize={15} fontWeight="600" color="$color">
+          {title}
+        </Text>
+        {parents.length > 0 ? (
+          <Text fontSize={13} color="$muted">
+            {parents.reverse().join(' · ')}
+          </Text>
+        ) : null}
+      </YStack>
+      <MaterialIcons name="check-circle" size={22} color={success} />
+    </XStack>
+  );
 }
 
 /**
- * Host Studio card listing the categories this host is approved to operate in,
- * as soft pills. Renders null when the host holds none (or the query fails).
+ * Host Studio: the categories this host is approved to operate in, one ticked
+ * row each. Renders null when the host holds none (or the query fails).
  * mWeb twin: host-apply-page/HostCategoriesCard.
  */
 export function HostCategoriesCard() {
+  const { t } = useTranslation();
   const [categories, setCategories] = useState<HostCategory[]>([]);
 
   useEffect(() => {
@@ -39,42 +69,23 @@ export function HostCategoriesCard() {
   if (categories.length === 0) return null;
 
   return (
-    <SurfaceCard testID="host-categories-card" gap={12}>
-      <Text
+    <YStack testID="host-categories-card" gap={12}>
+      <HostSectionHeader
         testID="host-categories-card-title"
-        role="heading"
-        fontSize={16}
-        fontWeight="600"
-        color="$color"
-      >
-        Your hosting categories
-      </Text>
-      <XStack flexWrap="wrap" gap={8}>
-        {categories.map((cat) => {
-          const path = formatCategoryPath(cat);
-          return (
-            <XStack
-              key={path}
-              maxWidth="100%"
-              height={32}
-              paddingHorizontal={12}
-              alignItems="center"
-              borderRadius={999}
-              backgroundColor="$soft"
-            >
-              <Text
-                testID="host-category-row"
-                fontSize={13}
-                fontWeight="600"
-                color="$color"
-                numberOfLines={1}
-              >
-                {path}
-              </Text>
-            </XStack>
-          );
-        })}
-      </XStack>
-    </SurfaceCard>
+        title={t('mweb.hostManage.yourHostingCategories')}
+      />
+      <RowGroup>
+        {categories.map((category) => (
+          <CategoryRow
+            key={[
+              category.super_category_name,
+              category.category_name,
+              category.sub_category_name,
+            ].join('|')}
+            category={category}
+          />
+        ))}
+      </RowGroup>
+    </YStack>
   );
 }

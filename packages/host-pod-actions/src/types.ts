@@ -74,6 +74,8 @@ export interface MediaFieldRenderProps {
   deviceOnly?: boolean;
   /** Set where the field is the pod's cover: the crop every upload is cut to. */
   cropKey?: string;
+  /** Draw the empty field as one full-width button instead of the dashed drop zone. */
+  appearance?: 'button';
 }
 
 export type RenderMediaField = (props: Readonly<MediaFieldRenderProps>) => ReactElement;

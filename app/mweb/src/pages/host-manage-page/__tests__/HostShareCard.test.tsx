@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { describe, expect, it } from 'vitest';
 import HostShareCard, { MY_HOST_PAYOUTS } from '../HostShareCard';
@@ -57,7 +57,32 @@ const mocks = [
   },
 ];
 
+const renderCard = (cardMocks: React.ComponentProps<typeof MockedProvider>['mocks']) =>
+  render(
+    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={cardMocks}>
+      <HostShareCard />
+    </MockedProvider>,
+  );
+
 describe('HostShareCard', () => {
+  it('says so when no pod has been completed yet', async () => {
+    renderCard([
+      {
+        request: { query: MY_HOST_PAYOUTS },
+        result: { data: { myHostPayouts: [], publicFinanceSettings: null } },
+      },
+    ]);
+    expect(screen.getByTestId('host-share-loading')).toBeInTheDocument();
+    expect(await screen.findByTestId('host-share-empty')).toBeInTheDocument();
+    expect(screen.getByText('0')).toBeInTheDocument();
+  });
+
+  it('shows why the payouts could not load', async () => {
+    renderCard([{ request: { query: MY_HOST_PAYOUTS }, error: new Error('network down') }]);
+    expect(await screen.findByTestId('host-share-error')).toHaveTextContent('network down');
+    expect(screen.queryByTestId('host-share-empty')).not.toBeInTheDocument();
+  });
+
   it('renders v2 payouts as your-amount − commission = payout', async () => {
     render(
       <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
@@ -68,13 +93,21 @@ describe('HostShareCard', () => {
     expect(screen.getByText('Your amount')).toBeInTheDocument();
     expect(screen.getByText('₹505.09')).toBeInTheDocument();
     expect(screen.getByText('− Commission (10%)')).toBeInTheDocument();
-    expect(screen.getByText('Payout')).toBeInTheDocument();
-    expect(screen.getByText('₹454.58')).toBeInTheDocument();
+    // The payable amount is on the folded header and again under the lines.
+    expect(screen.getAllByText('Payout')).toHaveLength(2);
+    expect(screen.getAllByText('₹454.58').length).toBeGreaterThan(1);
+
+    // Only the newest payout starts open; the older one unfolds on a tap.
+    expect(screen.getByText('Legacy Pod')).toBeInTheDocument();
+    expect(screen.queryByText('Venue bill')).not.toBeInTheDocument();
+    const toggle = screen.getByTestId('host-share-row-v1-payout-toggle');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
 
     // The v1 payout keeps the legacy venue-bill/GST lines.
-    expect(screen.getByText('Legacy Pod')).toBeInTheDocument();
     expect(screen.getByText('Venue bill')).toBeInTheDocument();
     expect(screen.getByText('GST (18%)')).toBeInTheDocument();
-    expect(screen.getByText('Your Commission (35%)')).toBeInTheDocument();
+    expect(screen.getAllByText('Your Commission (35%)').length).toBeGreaterThan(1);
   });
 });

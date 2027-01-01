@@ -1,5 +1,5 @@
 import type React from 'react';
-import { screen } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
 
 import { HostShareSection } from '@/components/host-manage/HostShareSection';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -149,25 +149,38 @@ describe('HostShareSection', () => {
 
   it('renders payouts with and without a breakdown', () => {
     renderWithProviders(<HostShareSection {...(api() as unknown as ShareProps)} />);
+    // Only the newest payout starts open; the rest unfold on a tap.
+    expect(screen.queryByText('Your amount')).toBeNull();
+    for (const id of ['r2', 'r3', 'r4', 'r5']) {
+      fireEvent.press(screen.getByTestId(`host-share-row-${id}-toggle`));
+    }
     // Approved payout uses approved_amount and shows the breakdown lines.
-    expect(screen.getByText('₹800.00')).toBeOnTheScreen();
+    expect(screen.getAllByText('₹800.00').length).toBeGreaterThan(1);
     expect(screen.getByText('Duncit Taken (70%)')).toBeOnTheScreen();
-    expect(screen.getByText('Your Commission (30%)')).toBeOnTheScreen();
+    expect(screen.getAllByText('Your Commission (30%)').length).toBeGreaterThan(0);
     // Breakdown-less payout falls back to amount_requested and a bare label.
-    expect(screen.getByText('₹400.00')).toBeOnTheScreen();
-    expect(screen.getAllByText('Your Commission')).toHaveLength(2);
+    expect(screen.getAllByText('₹400.00').length).toBeGreaterThan(1);
+    expect(screen.getAllByText('Your Commission')).toHaveLength(4);
     expect(screen.getAllByText('APPROVED')).toHaveLength(2);
     expect(screen.getByText('WEIRD')).toBeOnTheScreen();
     // Pending payout (no approved amount) shows the breakdown's payout amount.
-    expect(screen.getByText('₹700.00')).toBeOnTheScreen();
+    expect(screen.getAllByText('₹700.00').length).toBeGreaterThan(1);
     // v2 payout renders "your amount − commission = payout", in mWeb's words.
     expect(screen.getByText('Your amount')).toBeOnTheScreen();
     expect(screen.getByText('₹505.09')).toBeOnTheScreen();
     expect(screen.getByText('− Commission (10%)')).toBeOnTheScreen();
     expect(screen.getByText('₹50.51')).toBeOnTheScreen();
-    expect(screen.getByText('Payout')).toBeOnTheScreen();
-    expect(screen.getByText('₹454.58')).toBeOnTheScreen();
+    expect(screen.getAllByText('Payout').length).toBeGreaterThan(1);
+    expect(screen.getAllByText('₹454.58').length).toBeGreaterThan(1);
     // Zero-amount payout + the pending payout's zero venue bill render as ₹0.00.
-    expect(screen.getAllByText('₹0.00')).toHaveLength(2);
+    expect(screen.getAllByText('₹0.00')).toHaveLength(3);
+  });
+
+  it('folds the open payout away again', () => {
+    renderWithProviders(<HostShareSection {...(api() as unknown as ShareProps)} />);
+    const toggle = screen.getByTestId('host-share-row-r1-toggle');
+    expect(screen.getByText('Duncit Taken (70%)')).toBeOnTheScreen();
+    fireEvent.press(toggle);
+    expect(screen.queryByText('Duncit Taken (70%)')).toBeNull();
   });
 });

@@ -1,9 +1,7 @@
-import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import type { PodMediaLabels } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import type { PodMediaItem } from '@/hooks/usePodMediaBoard';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -18,18 +16,17 @@ interface Props {
   busy?: boolean;
 }
 
-/** Who added a tile — the host in the brand green, a guest in ink. */
-function SourcePill({ host, label }: Readonly<{ host: boolean; label: string }>) {
+/** Who added a tile — the host or a guest. */
+function SourcePill({ label }: Readonly<{ label: string }>) {
   return (
     <XStack
-      height={22}
-      paddingHorizontal={8}
+      height={24}
+      paddingHorizontal={10}
       alignItems="center"
       borderRadius={999}
-      borderWidth={1}
-      borderColor={host ? '$primary' : '$borderColor'}
+      backgroundColor="$surface"
     >
-      <Text fontSize={11} fontWeight="600" color={host ? '$accent' : '$color'}>
+      <Text fontSize={11} fontWeight="700" color="$accent">
         {label}
       </Text>
     </XStack>
@@ -45,8 +42,6 @@ function SourcePill({ host, label }: Readonly<{ host: boolean; label: string }>)
  * find their own to take it back down.
  */
 export function PodMediaGrid({ items, labels, onRemove, busy = false }: Readonly<Props>) {
-  const { danger } = useThemeColors();
-
   if (items.length === 0) {
     return (
       <Text testID="pod-media-empty" fontSize={14} color="$muted">
@@ -66,41 +61,34 @@ export function PodMediaGrid({ items, labels, onRemove, busy = false }: Readonly
               recyclingKey={item.url}
               accessibilityLabel={labels.uploadedBy(item.uploaded_by_name)}
             />
+            <YStack position="absolute" top={8} left={8}>
+              <SourcePill label={item.source === 'HOST' ? labels.byHost : labels.byGuest} />
+            </YStack>
+          </YStack>
+          <XStack alignItems="center" gap={6} minHeight={44}>
+            <Text fontSize={12} color="$muted" numberOfLines={1} flex={1}>
+              {labels.uploadedBy(item.uploaded_by_name)}
+            </Text>
             {onRemove && item.can_remove ? (
               <XStack
-                pressStyle={PRESS_STYLE.control}
                 testID={`pod-media-remove-${item.url}`}
-                position="absolute"
-                top={6}
-                right={6}
-                width={32}
-                height={32}
-                alignItems="center"
-                justifyContent="center"
-                borderRadius={999}
-                backgroundColor="$surface"
-                opacity={busy ? 0.5 : 1}
-                onPress={() => {
-                  if (!busy) onRemove(item.url);
-                }}
                 role="button"
                 aria-label={labels.remove}
                 aria-disabled={busy}
                 tabIndex={0}
-                hitSlop={6}
+                minHeight={44}
+                alignItems="center"
+                opacity={busy ? 0.5 : 1}
+                pressStyle={PRESS_STYLE.control}
+                onPress={() => {
+                  if (!busy) onRemove(item.url);
+                }}
               >
-                <MaterialIcons name="delete-outline" size={18} color={danger} />
+                <Text fontSize={13} fontWeight="700" color="$danger">
+                  {labels.remove}
+                </Text>
               </XStack>
             ) : null}
-          </YStack>
-          <XStack alignItems="center" gap={6}>
-            <SourcePill
-              host={item.source === 'HOST'}
-              label={item.source === 'HOST' ? labels.byHost : labels.byGuest}
-            />
-            <Text fontSize={12} color="$muted" numberOfLines={1} flex={1}>
-              {item.uploaded_by_name}
-            </Text>
           </XStack>
         </YStack>
       ))}

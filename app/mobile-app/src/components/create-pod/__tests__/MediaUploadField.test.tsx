@@ -87,6 +87,33 @@ describe('MediaUploadField', () => {
     expect(mockPick).not.toHaveBeenCalled();
   });
 
+  it('draws one button carrying the label when asked, and opens the picker from it', () => {
+    renderWithProviders(
+      <MediaUploadField value="" onChange={jest.fn()} label="Add photos" appearance="button" />,
+    );
+    // The button is the label: no separate field label and no dashed tile copy.
+    expect(screen.queryByTestId('media-label')).toBeNull();
+    expect(screen.getAllByText('Add photos')).toHaveLength(1);
+    expect(screen.queryByText('Add photos or video')).toBeNull();
+    fireEvent.press(screen.getByTestId('media-upload-add'));
+    expect(screen.getByTestId('cover-picker')).toBeOnTheScreen();
+  });
+
+  it('falls back to the tile, which says it is full, once a button field reaches its cap', () => {
+    renderWithProviders(
+      <MediaUploadField
+        value="https://cdn/a.jpg"
+        onChange={jest.fn()}
+        label="Add photos"
+        appearance="button"
+        maxImages={1}
+      />,
+    );
+    expect(screen.queryByText('Add photos')).toBeNull();
+    fireEvent.press(screen.getByTestId('media-upload-add'));
+    expect(screen.queryByTestId('cover-picker')).toBeNull();
+  });
+
   it('shows a settings-driven format + size hint when settings are loaded', () => {
     mockSettings = {
       allowed_image_formats: ['jpg', 'png'],

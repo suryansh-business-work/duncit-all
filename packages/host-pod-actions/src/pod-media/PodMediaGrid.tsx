@@ -1,6 +1,5 @@
-import { Box, Chip, Stack, Tooltip, Typography } from '@mui/material';
-import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
-import { DuncitIconButton } from '@duncit/buttons';
+import { Box, Chip, Stack, Typography } from '@mui/material';
+import { DuncitButton } from '@duncit/buttons';
 import type { PodMediaLabels } from '@duncit/utils';
 import type { PodMediaBoardItem } from './queries';
 
@@ -58,33 +57,28 @@ export default function PodMediaGrid({ items, labels, onRemove, busy = false }: 
                 sx={{ width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block' }}
               />
             )}
-            {onRemove && item.can_remove && (
-              <Tooltip title={labels.remove}>
-                <span style={{ position: 'absolute', top: 4, right: 4 }}>
-                  <DuncitIconButton
-                    size="small"
-                    aria-label={labels.remove}
-                    disabled={busy}
-                    onClick={() => onRemove(item.url)}
-                    data-testid={`pod-media-remove-${item.url}`}
-                    sx={{ bgcolor: 'background.paper', '&:hover': { bgcolor: 'background.paper' } }}
-                  >
-                    <DeleteOutlinedIcon fontSize="small" color="error" />
-                  </DuncitIconButton>
-                </span>
-              </Tooltip>
-            )}
-          </Box>
-          <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', minWidth: 0 }}>
             <Chip
               size="small"
-              variant="outlined"
               label={item.source === 'HOST' ? labels.byHost : labels.byGuest}
-              color={item.source === 'HOST' ? 'primary' : 'default'}
+              sx={{ position: 'absolute', top: 8, left: 8, bgcolor: 'background.paper', color: 'primary.main', fontWeight: 700 }}
             />
-            <Typography variant="caption" noWrap sx={{ color: 'text.secondary', minWidth: 0 }}>
-              {item.uploaded_by_name}
+          </Box>
+          <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', minWidth: 0, minHeight: 44 }}>
+            <Typography variant="caption" noWrap sx={{ color: 'text.secondary', minWidth: 0, flex: 1 }}>
+              {labels.uploadedBy(item.uploaded_by_name)}
             </Typography>
+            {onRemove && item.can_remove && (
+              <DuncitButton
+                size="small"
+                color="error"
+                disabled={busy}
+                onClick={() => onRemove(item.url)}
+                data-testid={`pod-media-remove-${item.url}`}
+                sx={{ minWidth: 0, minHeight: 44, fontWeight: 700 }}
+              >
+                {labels.remove}
+              </DuncitButton>
+            )}
           </Stack>
         </Stack>
       ))}

@@ -1,13 +1,35 @@
-import { Paper, Stack, Typography } from '@mui/material';
+import type { ReactNode } from 'react';
+import { Box, ButtonBase, Divider, Paper, Stack, Typography } from '@mui/material';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import IosShareIcon from '@mui/icons-material/IosShare';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
-import { DuncitButton } from '@duncit/buttons';
 import { useHostPodActionsConfig } from '../HostPodActionsProvider';
 import { useHostPodMediaLink } from '../usePodLinkActions';
 
 interface Props {
   podId: string;
   podTitle: string;
+}
+
+function LinkRow({
+  icon,
+  label,
+  onClick,
+  testId,
+}: Readonly<{ icon: ReactNode; label: string; onClick: () => void; testId: string }>) {
+  return (
+    <ButtonBase
+      onClick={onClick}
+      data-testid={testId}
+      sx={{ width: '100%', minHeight: 52, gap: 1.5, px: 2, justifyContent: 'flex-start' }}
+    >
+      {icon}
+      <Typography component="span" sx={{ flex: 1, textAlign: 'left', fontWeight: 600 }}>
+        {label}
+      </Typography>
+      <ChevronRightIcon fontSize="small" sx={{ color: 'text.secondary' }} />
+    </ButtonBase>
+  );
 }
 
 /**
@@ -29,36 +51,35 @@ export default function PodMediaShareCard({ podId, podTitle }: Readonly<Props>) 
   };
 
   return (
-    <Paper variant="outlined" data-testid="pod-media-share-card" sx={{ p: 1.5, borderRadius: 3 }}>
-      <Stack spacing={1}>
-        <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-          {podMediaLabels.shareHeading}
-        </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {podMediaLabels.shareBody}
-        </Typography>
-        <Stack direction="row" spacing={1}>
-          <DuncitButton
-            size="small"
-            variant="contained"
-            startIcon={<IosShareIcon fontSize="small" />}
-            onClick={fire(() => media.share(pod))}
-            data-testid="pod-media-share"
-            sx={{ borderRadius: 999, fontWeight: 700 }}
-          >
-            {podMediaLabels.shareLink}
-          </DuncitButton>
-          <DuncitButton
-            size="small"
-            variant="outlined"
-            startIcon={<ContentCopyIcon fontSize="small" />}
-            onClick={fire(() => media.copy(pod))}
-            data-testid="pod-media-copy"
-            sx={{ borderRadius: 999, fontWeight: 700 }}
-          >
-            {podMediaLabels.copyLink}
-          </DuncitButton>
+    <Paper
+      variant="outlined"
+      data-testid="pod-media-share-card"
+      sx={{ borderRadius: 3, overflow: 'hidden' }}
+    >
+      <Stack divider={<Divider sx={{ mx: 2 }} />}>
+        <Stack direction="row" spacing={1.5} sx={{ px: 2, py: 1.5 }}>
+          <IosShareIcon color="primary" aria-hidden />
+          <Box>
+            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+              {podMediaLabels.shareHeading}
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              {podMediaLabels.shareBody}
+            </Typography>
+          </Box>
         </Stack>
+        <LinkRow
+          icon={<IosShareIcon fontSize="small" color="primary" />}
+          label={podMediaLabels.shareLink}
+          onClick={fire(() => media.share(pod))}
+          testId="pod-media-share"
+        />
+        <LinkRow
+          icon={<ContentCopyIcon fontSize="small" color="primary" />}
+          label={podMediaLabels.copyLink}
+          onClick={fire(() => media.copy(pod))}
+          testId="pod-media-copy"
+        />
       </Stack>
     </Paper>
   );

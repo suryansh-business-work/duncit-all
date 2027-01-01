@@ -75,14 +75,9 @@ export function PodMediaScreen() {
     const isHost = board.viewer === 'HOST';
     return (
       <YStack gap={16}>
-        <YStack gap={4}>
-          <Text fontSize={16} fontWeight="600" color="$color">
-            {board.pod_title}
-          </Text>
-          <Text fontSize={13} color="$muted" lineHeight={18}>
-            {isHost ? labels.hostIntro : labels.guestIntro}
-          </Text>
-        </YStack>
+        <Text fontSize={16} fontWeight="600" color="$color">
+          {board.pod_title}
+        </Text>
 
         {board.viewer === 'NONE' ? (
           <NoticeCard testID="pod-media-not-invited" tone="info" title={labels.notInvited} />
@@ -90,9 +85,6 @@ export function PodMediaScreen() {
         {board.is_cancelled ? (
           <NoticeCard testID="pod-media-cancelled" tone="warning" title={labels.cancelled} />
         ) : null}
-
-        {/* Only the host hands the link out — a guest already has it. */}
-        {isHost ? <PodMediaShareCard pod={board} labels={labels} /> : null}
 
         {board.can_upload ? (
           <YStack gap={8}>
@@ -103,6 +95,7 @@ export function PodMediaScreen() {
               folder="/pod-media"
               required={false}
               deviceOnly
+              appearance="button"
             />
             {busy ? (
               <Text fontSize={13} color="$muted">
@@ -112,7 +105,9 @@ export function PodMediaScreen() {
           </YStack>
         ) : null}
 
-        <YStack height={1} backgroundColor="$borderColor" />
+        {/* Only the host hands the link out — a guest already has it. */}
+        {isHost ? <PodMediaShareCard pod={board} labels={labels} /> : null}
+
         <Text fontSize={15} fontWeight="600" color="$color">
           {labels.itemsHeading(board.count)}
         </Text>
@@ -127,6 +122,9 @@ export function PodMediaScreen() {
             {error}
           </Text>
         ) : null}
+        <Text fontSize={13} color="$muted" lineHeight={18}>
+          {isHost ? labels.hostIntro : labels.guestIntro}
+        </Text>
       </YStack>
     );
   };

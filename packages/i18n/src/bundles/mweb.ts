@@ -5016,6 +5016,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       },
     },
     hostManage: {
+      yourHostingCategories: 'Your hosting categories',
       applyNow: 'Apply Now',
       create: 'Create',
       cancelPod: 'Cancel pod',

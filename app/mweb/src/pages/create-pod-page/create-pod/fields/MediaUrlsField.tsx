@@ -7,6 +7,7 @@ import VideocamIcon from '@mui/icons-material/Videocam';
 import { DuncitRoundButton } from '@duncit/buttons';
 import { coverSearchTerm, isVideoUrl, pickerBatchSize } from '@duncit/utils';
 import MediaPickerDialog from '../../../../components/MediaPickerDialog';
+import MediaEmptyState from './MediaEmptyState';
 import { requiredLabel } from '../../../../forms/components/requiredLabel';
 import { useTranslation } from '../../../../i18n/useTranslation';
 
@@ -45,6 +46,8 @@ interface Props {
   pickerTitle?: string;
   /** Crop preset every device image is cut to; the pod cover passes its shape. */
   cropKey?: string;
+  /** `button`: the empty field is one full-width button that carries the label. */
+  appearance?: 'button';
 }
 
 /** Pod media — a dashed upload dropzone (empty state) that opens the shared
@@ -63,7 +66,9 @@ export default function MediaUrlsField({
   deviceOnly = false,
   pickerTitle,
   cropKey,
+  appearance,
 }: Readonly<Props>) {
+  const asButton = appearance === 'button';
   const [pickerOpen, setPickerOpen] = useState(false);
   const { t } = useTranslation();
   const fieldLabel = label ?? t('mweb.createPod.coverImageLabel');
@@ -89,44 +94,13 @@ export default function MediaUrlsField({
 
   return (
     <Box data-testid="media">
-      <Typography variant="subtitle2" component="div">
-        {requiredLabel(fieldLabel, required)}
-      </Typography>
+      {asButton ? null : (
+        <Typography variant="subtitle2" component="div">
+          {requiredLabel(fieldLabel, required)}
+        </Typography>
+      )}
       {urls.length === 0 ? (
-        <Box
-          data-testid="media-upload-add"
-          role="button"
-          tabIndex={0}
-          aria-label={t('mweb.createPod.uploadImage')}
-          onClick={openPicker}
-          onKeyDown={openOnKey}
-          sx={{
-            mt: 1,
-            cursor: 'pointer',
-            borderRadius: '16px',
-            border: '2px dashed',
-            borderColor: error ? 'error.main' : 'divider',
-            bgcolor: 'action.hover',
-            px: 2,
-            py: 4,
-            display: 'grid',
-            placeItems: 'center',
-            gap: 1,
-            textAlign: 'center',
-            transition: 'border-color 160ms ease',
-            '&:hover': { borderColor: 'primary.main' },
-          }}
-        >
-          <Box sx={{ width: 56, height: 56, borderRadius: '50%', display: 'grid', placeItems: 'center', bgcolor: 'background.paper' }}>
-            <AddPhotoAlternateOutlinedIcon color="primary" />
-          </Box>
-          <Typography variant="subtitle2" sx={{
-            fontWeight: 600
-          }}>{t('mweb.createPod.uploadImage')}</Typography>
-          <Typography variant="caption" sx={{
-            color: "text.secondary"
-          }}>{t('mweb.createPod.uploadImageHint')}</Typography>
-        </Box>
+        <MediaEmptyState buttonLabel={asButton ? fieldLabel : undefined} error={Boolean(error)} onOpen={openPicker} />
       ) : (
         <Stack direction="row" sx={{ mt: 1, flexWrap: 'wrap', gap: 1 }}>
           {urls.map((url) => (

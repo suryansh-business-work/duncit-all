@@ -164,7 +164,7 @@ const wrap = (ui: React.ReactNode, mocks: readonly MockedResponse[] = [], config
       <ThemeProvider theme={testTheme}>
         <HostPodActionsProvider {...hostActionsConfig(config)}>{ui}</HostPodActionsProvider>
       </ThemeProvider>
-    </MockedProvider>
+    </MockedProvider>,
   );
 
 afterEach(() => {
@@ -252,10 +252,18 @@ describe('SettlementPreview', () => {
   // A booking priced with Duncit's fee inside it: the fee comes out of the agreed
   // amount and of any extra charges, and the host is told so under the venue's side.
   it("says Duncit's fee is inside the price when the booking was priced that way", async () => {
-    preview([previewMock({ venue_agreed_model: 'FLAT', venue_agreed_rate: 1000, venue_commission_inclusive: true })]);
+    preview([
+      previewMock({
+        venue_agreed_model: 'FLAT',
+        venue_agreed_rate: 1000,
+        venue_commission_inclusive: true,
+      }),
+    ]);
     await settle();
 
-    expect(screen.getByTestId('settlement-venue-fee-included')).toHaveTextContent(labels.shareVenueFeeIncluded);
+    expect(screen.getByTestId('settlement-venue-fee-included')).toHaveTextContent(
+      labels.shareVenueFeeIncluded,
+    );
   });
 
   // The preview is asked at the bill AND the extra charges — the mock only
@@ -302,7 +310,9 @@ describe('SettlementPreview', () => {
     expect(screen.getByTestId('settlement-agreed-terms').textContent).toBe(
       `${labels.agreedTerms.title}${labels.agreedTerms.value('PER_GUEST', '₹300.00')}`,
     );
-    expect(billLine('paid-guests')).toBe(`${labels.venueBill.paidGuests}${labels.venueBill.paidGuestsValue(9, 8)}`);
+    expect(billLine('paid-guests')).toBe(
+      `${labels.venueBill.paidGuests}${labels.venueBill.paidGuestsValue(9, 8)}`,
+    );
   });
 
   it('states no agreed terms when the settlement carries a model but no rate', async () => {
@@ -405,7 +415,10 @@ describe('SettlementPreview', () => {
     await settle();
 
     rerender(
-      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[previewMock({ attended_seats: 9 })]}>
+      <MockedProvider
+        mockLinkDefaultOptions={{ delay: 0 }}
+        mocks={[previewMock({ attended_seats: 9 })]}
+      >
         <ThemeProvider theme={testTheme}>
           <HostPodActionsProvider {...hostActionsConfig()}>
             <SettlementPreview
@@ -431,7 +444,15 @@ describe('SettlementPreview', () => {
     preview(
       [
         previewMock({
-          attendees: [attendee(), attendee({ membership_id: 'm-2', name: 'Vikram S', attended: false, attended_at: null })],
+          attendees: [
+            attendee(),
+            attendee({
+              membership_id: 'm-2',
+              name: 'Vikram S',
+              attended: false,
+              attended_at: null,
+            }),
+          ],
         }),
       ],
       { onScan },
@@ -454,7 +475,9 @@ describe('SettlementPreview', () => {
     expect(screen.queryByText(labels.shareTitle)).not.toBeInTheDocument();
     expect(screen.getByTestId('settlement-free-note')).toHaveTextContent(labels.shareFreeNote);
     expect(screen.getByText('Asha Rao')).toBeInTheDocument();
-    expect(screen.getByTestId('pod-complete-attendance-row-m-1')).toHaveTextContent(/^Asha Rao2 seats$/);
+    expect(screen.getByTestId('pod-complete-attendance-row-m-1')).toHaveTextContent(
+      /^Asha Rao2 seats$/,
+    );
     expect(screen.queryByTestId('earnings-split')).not.toBeInTheDocument();
     expect(screen.queryByTestId('settlement-attendees')).not.toBeInTheDocument();
     expect(screen.queryByTestId('venue-bill-summary')).not.toBeInTheDocument();
@@ -465,7 +488,9 @@ describe('SettlementPreview', () => {
     preview([previewMock()]);
     await settle();
 
-    expect(screen.getByTestId('pod-complete-attendance-row-m-1')).toHaveTextContent('2 seats · ₹500.00');
+    expect(screen.getByTestId('pod-complete-attendance-row-m-1')).toHaveTextContent(
+      '2 seats · ₹500.00',
+    );
     expect(screen.queryByTestId('settlement-free')).not.toBeInTheDocument();
   });
 
@@ -498,7 +523,9 @@ describe('PodMediaSummary', () => {
     await settle();
 
     expect(screen.getByText(labels.podMedia)).toBeInTheDocument();
-    expect(screen.getByText('Asha Rao')).toBeInTheDocument();
+    expect(
+      screen.getByText(hostActionsConfig().podMediaLabels.uploadedBy('Asha Rao')),
+    ).toBeInTheDocument();
     // The Complete dialog shows the strip, it does not edit it.
     expect(screen.queryByRole('button', { name: /remove/i })).not.toBeInTheDocument();
   });
@@ -515,7 +542,9 @@ describe('PodMediaSummary', () => {
     cleanup();
     wrap(<PodMediaSummary podId="pod-1" />, [mediaBoardMock()], { onOpenPodMedia: undefined });
     await settle();
-    expect(screen.queryByRole('button', { name: podMediaLabels.pageTitle })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: podMediaLabels.pageTitle }),
+    ).not.toBeInTheDocument();
   });
 });
 
@@ -557,7 +586,8 @@ describe('PodCompleteDialog settlement', () => {
     fireEvent.change(billInput(), { target: { value: amount } });
     await settle();
   };
-  const uploadBill = () => fireEvent.change(screen.getByLabelText('media'), { target: { value: BILL } });
+  const uploadBill = () =>
+    fireEvent.change(screen.getByLabelText('media'), { target: { value: BILL } });
   const submitForm = async () => {
     fireEvent.submit(document.querySelector('#pod-complete-form') as HTMLFormElement);
     await settle();
@@ -675,7 +705,11 @@ describe('PodCompleteDialog settlement', () => {
     await waitForPreview();
     await settle();
 
-    expect(asked[asked.length - 1]).toEqual({ pod_id: 'pod-1', venue_bill_amount: 450, venue_extra_amount: 120 });
+    expect(asked[asked.length - 1]).toEqual({
+      pod_id: 'pod-1',
+      venue_bill_amount: 450,
+      venue_extra_amount: 120,
+    });
     expect(asked.every((variables) => !('include_slot_price' in variables))).toBe(true);
 
     await submitForm();
@@ -711,9 +745,12 @@ describe('PodCompleteDialog settlement', () => {
     fireEvent.change(within(screen.getByTestId('pod-complete-venue-pax')).getByRole('spinbutton'), {
       target: { value: '18' },
     });
-    fireEvent.change(within(screen.getByTestId('pod-complete-overtime-hours')).getByRole('spinbutton'), {
-      target: { value: '1.5' },
-    });
+    fireEvent.change(
+      within(screen.getByTestId('pod-complete-overtime-hours')).getByRole('spinbutton'),
+      {
+        target: { value: '1.5' },
+      },
+    );
     await settle();
     await submitForm();
 

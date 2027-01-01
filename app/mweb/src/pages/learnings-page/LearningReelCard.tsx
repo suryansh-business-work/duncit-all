@@ -12,6 +12,7 @@ import {
 import { useTranslation } from '../../i18n/useTranslation';
 import { glass } from './glass';
 import LearningActionRail from './LearningActionRail';
+import LearningBackdrop from './LearningBackdrop';
 import LearningCaption from './LearningCaption';
 import LearningPlayerControls from './LearningPlayerControls';
 import LearningSeekBar from './LearningSeekBar';
@@ -56,7 +57,6 @@ const stageSx = (portrait: boolean) => ({
   height: '100%',
   width: '100cqw',
   overflow: 'hidden',
-  bgcolor: 'common.black',
   ...(portrait ? { '@container (min-width: 600px)': { width: 'min(100cqw, max(360px, calc(100cqh * 9 / 16)))' } } : {}),
 });
 
@@ -104,8 +104,9 @@ export default function LearningReelCard(props: Readonly<Props>) {
     <Box
       ref={root}
       data-testid={`learning-card-${card.id}`}
-      sx={{ height: '100%', bgcolor: 'common.black', overflow: 'hidden', containerType: 'size', display: 'grid', justifyItems: 'center' }}
+      sx={{ position: 'relative', height: '100%', bgcolor: 'common.black', overflow: 'hidden', containerType: 'size', display: 'grid', justifyItems: 'center' }}
     >
+      {preload && card.thumbnail_url ? <LearningBackdrop src={card.thumbnail_url} /> : null}
       <Box ref={stage} data-testid={`learning-stage-${card.id}`} sx={stageSx(player.portrait)}>
         <LearningStage card={card} src={src} player={player} soundBlocked={sound.blocked} onUnblockSound={sound.unblock} />
         {sound.blocked && active && <LearningSoundPill />}

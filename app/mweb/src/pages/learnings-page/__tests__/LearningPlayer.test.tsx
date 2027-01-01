@@ -58,6 +58,20 @@ describe('play and pause', () => {
     expect(await video()).toHaveStyle({ objectFit: 'contain', top: '0px', maxHeight: '100%' });
   });
 
+  it('fills the bare space around the video with a foggy copy of its cover', async () => {
+    renderLearnings(page());
+    await video();
+    const backdrop = screen.getByTestId('learning-backdrop');
+    expect(backdrop).toHaveAttribute('aria-hidden', 'true');
+    expect(backdrop.querySelector('img')).toHaveAttribute('src', 'https://ik.imagekit.io/duncit/a.jpg');
+  });
+
+  it('keeps a plain black card when the video has no cover', async () => {
+    renderLearnings(page([card({ thumbnail_url: '' })]));
+    await video();
+    expect(screen.queryByTestId('learning-backdrop')).toBeNull();
+  });
+
   it('plays the stored file, not ImageKit\'s metered re-encode', async () => {
     renderLearnings(page());
     expect(await video()).toHaveAttribute('src', expect.stringContaining('tr=orig-true'));

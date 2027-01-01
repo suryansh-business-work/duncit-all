@@ -28,7 +28,7 @@ export default function BottomBarHighlight({
         ),
         // Moved by transform alone, so the slide stays smooth on a slow phone.
         transform: `translateX(${index * 100}%)`,
-        transition: `transform ${motion.slide}ms ${EASE_SPRING}`,
+        transition: theme.transitions.create('transform', { duration: motion.slide, easing: EASE_SPRING }),
         [REDUCED_MOTION]: { transition: 'none' },
       })}
     />

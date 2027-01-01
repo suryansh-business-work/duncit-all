@@ -33,7 +33,7 @@ export default function TintedPicture({ src, width, height }: Readonly<{ src: st
   if (!maskable) {
     return <Box component="img" src={src} alt="" sx={{ width, height, objectFit: 'contain', flex: '0 0 auto' }} />;
   }
-  const mask = `url("${src.replaceAll('"', '%22')}") center / contain no-repeat`;
+  const mask = [`url("${src.replaceAll('"', '%22')}")`, 'center / contain no-repeat'].join(' ');
   return (
     <Box
       component="span"

@@ -74,12 +74,12 @@ export default function BottomBar({ label, testId, value, onChange, hidden = fal
   return (
     <Box
       ref={publishHeight}
-      sx={{
+      sx={(theme) => ({
         position: 'fixed',
         left: 0,
         right: 0,
         bottom: 0,
-        zIndex: (t) => t.zIndex.appBar,
+        zIndex: theme.zIndex.appBar,
         px: `${dock.inset}px`,
         pb: `calc(${dock.gap}px + env(safe-area-inset-bottom))`,
         display: 'flex',
@@ -88,11 +88,11 @@ export default function BottomBar({ label, testId, value, onChange, hidden = fal
         pointerEvents: 'none',
         // Past its own height, so the shadow leaves the screen with it.
         transform: hidden ? 'translateY(calc(100% + 24px))' : 'none',
-        transition: `transform ${motion.base}ms ${EASE_STANDARD}`,
+        transition: theme.transitions.create('transform', { duration: motion.base, easing: EASE_STANDARD }),
         // A keyboard reaching a tab brings the bar back.
         '&:focus-within': { transform: 'none' },
         [REDUCED_MOTION]: { transition: 'none' },
-      }}
+      })}
     >
       <Paper
         component="nav"
@@ -118,7 +118,7 @@ export default function BottomBar({ label, testId, value, onChange, hidden = fal
           showLabels
           value={value}
           onChange={(_e, next) => onChange(next)}
-          sx={{
+          sx={(theme) => ({
             position: 'relative',
             height: dock.height - 2,
             px: `${dock.padding}px`,
@@ -131,7 +131,7 @@ export default function BottomBar({ label, testId, value, onChange, hidden = fal
               py: 0.5,
               borderRadius: `${dock.pillRadius}px`,
               color: 'text.secondary',
-              transition: `color ${motion.fast}ms ${EASE_STANDARD}`,
+              transition: theme.transitions.create('color', { duration: motion.fast, easing: EASE_STANDARD }),
             },
             '& .MuiBottomNavigationAction-root.Mui-selected': {
               color: 'text.primary',
@@ -155,7 +155,7 @@ export default function BottomBar({ label, testId, value, onChange, hidden = fal
               fontSize: dock.labelSize,
               color: 'text.primary',
             },
-          }}
+          })}
         >
           {children}
         </BottomNavigation>

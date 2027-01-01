@@ -910,6 +910,7 @@ export {
   canCompletePod,
   canScanPodTickets,
   nothingUpcoming,
+  comingUpCount,
   nextPodByClub,
   clubCardFacts,
   type ClubCardFacts,
@@ -4303,3 +4304,5 @@ export {
   gigRolesText,
   type GigCategoryIconKey,
 } from './gig-jobs-ui';
+
+export { mapDirectionsUrl } from './map-links';

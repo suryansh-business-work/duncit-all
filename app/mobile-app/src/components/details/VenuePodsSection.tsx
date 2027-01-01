@@ -20,7 +20,14 @@ export function VenuePodsSection({
   venueId,
   title = 'Pods at this venue',
   venueName,
-}: Readonly<{ venueId: string; title?: string; venueName?: string }>) {
+  onLoaded,
+}: Readonly<{
+  venueId: string;
+  title?: string;
+  venueName?: string;
+  /** Hands the loaded pods up, so the venue page can count them without asking again. */
+  onLoaded?: (pods: ClubPod[]) => void;
+}>) {
   const loadingRegion = useLoadingRegion();
   const { openPod } = useDetailNav();
   const [pods, setPods] = useState<ClubPod[]>([]);
@@ -29,13 +36,17 @@ export function VenuePodsSection({
   useEffect(() => {
     let active = true;
     graphqlRequest(MobileVenuePodsDocument, { venueId }, { auth: true })
-      .then((d) => active && setPods(d.pods as ClubPod[]))
+      .then((d) => {
+        if (!active) return;
+        setPods(d.pods as ClubPod[]);
+        onLoaded?.(d.pods as ClubPod[]);
+      })
       .catch(() => undefined)
       .finally(() => active && setIsLoading(false));
     return () => {
       active = false;
     };
-  }, [venueId]);
+  }, [venueId, onLoaded]);
 
   return (
     <YStack gap={10} testID="venue-pods-section">

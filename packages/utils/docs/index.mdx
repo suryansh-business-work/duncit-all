@@ -286,6 +286,8 @@ exports:
   - 'POD_COMPLETE_LEAD_MINUTES'
   - 'splitPodsByPhase'
   - 'nothingUpcoming'
+  - 'comingUpCount'
+  - 'mapDirectionsUrl'
   - 'withinHappeningNearbyWindow'
   - 'DEFAULT_HAPPENING_NEARBY_DAYS'
   - 'hostPodSection'
@@ -2061,6 +2063,8 @@ rails can never place the same pod differently.
 | `splitPodsByPhase` | `(pods, now = Date.now()) => { upcoming, ongoing, previous }` | One pass, one clock read, so the three rails cannot disagree at a boundary. |
 | `withinHappeningNearbyWindow` | `(pods, days, now = Date.now()) => pods` | The Home "Happening nearby" rail and page: upcoming pods starting within the next `days` days (admin-set in Pods > Pod Settings, `DEFAULT_HAPPENING_NEARBY_DAYS` = 7 until it loads). A pod with no usable start is left out. |
 | `nothingUpcoming` | `(pods, now = Date.now()) => boolean` | True when every pod is PREVIOUS, or there are none — the cue a host's or venue's page reads to offer "Request an event" (mWeb + native). |
+| `comingUpCount` | `(pods, now = Date.now()) => number` | Pods still upcoming or running — the "N pods coming up" line on the venue page (mWeb + native). |
+| `mapDirectionsUrl` | `(query) => string` | Google Maps directions to `lat,lng` or a written address. |
 | `canCompletePod` | `(pod, now = Date.now()) => boolean` | True from `POD_COMPLETE_LEAD_MINUTES` before the end onwards, and never before the start (even on a pod shorter than the lead). Completion settles the payout off the seats scanned in, so Host Studio keeps the row greyed until then, saying when it opens. The server refuses an earlier host completion with the same rule. |
 | `POD_COMPLETE_LEAD_MINUTES` | `number` | 15 — how long before a pod's end its host may complete it. Mirrored on the server in `pod.lifecycle.ts`. |
 | `POD_SCAN_LEAD_MINUTES` | `number` | 15 — how long before the start a pod's door opens to the host's scanner. |

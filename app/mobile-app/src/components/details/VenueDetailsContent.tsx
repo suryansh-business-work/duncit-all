@@ -1,78 +1,38 @@
-import { useState } from 'react';
-import { useWindowDimensions } from 'react-native';
+import { useCallback, useRef, useState } from 'react';
+import { useWindowDimensions, type LayoutChangeEvent, type ScrollView } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { useRoute, type RouteProp } from '@react-navigation/native';
+import { YStack } from 'tamagui';
 
+import { DuncitButton } from '@/components/DuncitButton';
 import { ImageViewerModal } from '@/components/ImageViewerModal';
-import { MapEmbed } from '@/components/MapEmbed';
+import { PinnedBottomBar } from '@/components/PinnedBottomBar';
 import { RefreshScrollView } from '@/components/PullToRefresh';
-import { SectionHeader } from '@/components/SectionHeader';
-import { SurfaceCard } from '@/components/SurfaceCard';
-import { TwoToneHeading } from '@/components/TwoToneHeading';
 import { HeroCarousel } from '@/components/details/DetailHero';
 import { VenueImagesGrid } from '@/components/details/VenueImagesGrid';
 import { VenueVideosSection } from '@/components/details/VenueVideosSection';
 import { VenuePodsSection } from '@/components/details/VenuePodsSection';
 import { VenueHostTermsCard } from '@/components/details/VenueHostTermsCard';
+import { CartOpensMenu } from '@/components/details/venue/CartOpensMenu';
+import { VenueFoodPreview } from '@/components/details/venue/VenueFoodPreview';
+import { VenueInfoCard } from '@/components/details/venue/VenueInfoCard';
+import { VenueOffers } from '@/components/details/venue/VenueOffers';
+import { VenueSummary } from '@/components/details/venue/VenueSummary';
 import { OwnPublicPageNotice } from '@/components/public-page/OwnPublicPageNotice';
 import { FOOD_CART_BUTTON_SPACE } from '@/components/details/venue-food/FoodCartBar';
 import { VenueFoodMenuSection } from '@/components/details/venue-food/VenueFoodMenuSection';
 import { VenueFoodOrderingScope } from '@/components/details/venue-food/VenueFoodOrderingScope';
 import { VenueDuncitRatingCard } from '@/components/venue-feedback/VenueDuncitRatingCard';
+import type { ClubPod } from '@/hooks/useDetails';
 import type { PublicVenueDetails as PublicVenue } from '@/hooks/useHostsVenues';
 import { useOwnPublicPage } from '@/hooks/useOwnPublicPage';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import type { VenueDuncitRating } from '@/hooks/useVenueFeedback';
+import type { RootStackParamList } from '@/navigation/types';
 
 /** The scroll body's side padding — the hero spans the width inside it. */
 const PAGE_PADDING = 16;
-
-function addressLine(venue: PublicVenue): string {
-  return [
-    venue.address_line1,
-    venue.address_line2,
-    venue.locality,
-    venue.city,
-    venue.state,
-    venue.postal_code,
-    venue.country,
-  ]
-    .map((p) => p?.trim())
-    .filter(Boolean)
-    .join(', ');
-}
-
-/** The map preview's place: the pin when the venue has one, else its address
- * (mWeb twin: VenueLocationCard's VenueMapPreview). */
-const mapQuery = (venue: PublicVenue): string =>
-  venue.lat != null && venue.lng != null ? `${venue.lat},${venue.lng}` : addressLine(venue);
-
-/** A soft info pill — venue type, capacity, tags, amenities. */
-function Chip({ label }: Readonly<{ label: string }>) {
-  return (
-    <XStack borderRadius={999} paddingHorizontal={12} paddingVertical={6} backgroundColor="$soft">
-      <Text fontSize={13} fontWeight="600" color="$color">
-        {label}
-      </Text>
-    </XStack>
-  );
-}
-
-/** Amenities / Facilities / Security: a surface card of soft pills. mWeb twin:
- * venues-page/VenueChipsSection. */
-function ChipsGroup({ title, items }: Readonly<{ title: string; items?: string[] | null }>) {
-  if (!items?.length) return null;
-  return (
-    <SurfaceCard gap={12}>
-      <SectionHeader title={title} />
-      <XStack flexWrap="wrap" gap={8}>
-        {items.map((item) => (
-          <Chip key={item} label={item} />
-        ))}
-      </XStack>
-    </SurfaceCard>
-  );
-}
 
 interface Props {
   venue: PublicVenue;
@@ -81,20 +41,47 @@ interface Props {
   onRefresh: () => Promise<unknown>;
 }
 
-/** The scrollable venue body — cover, chips, description, menu, location,
- * amenities and gallery — with the food cart button floating over it when the
- * venue serves food. Split out of the screen so its loading/error chain stays simple. */
+/**
+ * The scrollable venue body. A guest who came to order (a table sticker, or a
+ * cart already started) gets the full menu; everyone else sees a short rail of
+ * dishes that opens it, with "Order food" pinned below. mWeb twin:
+ * VenueDetailsPage/VenueDetailsBody.
+ */
 export function VenueDetailsContent({ venue, gallery, onRefresh }: Readonly<Props>) {
-  const { accent, brand } = useThemeColors();
+  const { brand, onPrimary } = useThemeColors();
   const { t } = useTranslation();
+  const params = useRoute<RouteProp<RootStackParamList, 'VenueDetails'>>().params;
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
+  const [menuAsked, setMenuAsked] = useState(false);
+  const [pods, setPods] = useState<ClubPod[]>([]);
+  const [rating, setRating] = useState<VenueDuncitRating | null>(null);
+  const scrollRef = useRef<ScrollView>(null);
+  const jumping = useRef(false);
   const { width: windowWidth } = useWindowDimensions();
   const ownPage = useOwnPublicPage(venue.owner_user_id);
-  // Room under the last row for the floating cart button, wherever a venue can show one.
-  const paddingBottom = 32 + (venue.offers_food ? FOOD_CART_BUTTON_SPACE : 0);
+
+  const serves = Boolean(venue.offers_food);
+  const menuOpen =
+    serves && (menuAsked || Boolean(params?.table || params?.qr) || venue.food_menu.length === 0);
+  const preview = serves && !menuOpen;
+  const showMenu = useCallback(() => setMenuAsked(true), []);
+  const openMenu = () => {
+    jumping.current = true;
+    showMenu();
+  };
+  const jumpToMenu = (event: LayoutChangeEvent) => {
+    if (!jumping.current) return;
+    jumping.current = false;
+    scrollRef.current?.scrollTo({ y: event.nativeEvent.layout.y, animated: true });
+  };
+  // Room under the last row for the floating cart button, wherever a menu is open.
+  const paddingBottom = 32 + (menuOpen ? FOOD_CART_BUTTON_SPACE : 0);
+
   return (
     <VenueFoodOrderingScope venue={venue} onRefresh={onRefresh}>
+      {serves ? <CartOpensMenu onOpen={showMenu} /> : null}
       <RefreshScrollView
+        ref={scrollRef}
         flex={1}
         contentContainerStyle={{ padding: PAGE_PADDING, gap: 20, paddingBottom }}
       >
@@ -106,57 +93,27 @@ export function VenueDetailsContent({ venue, gallery, onRefresh }: Readonly<Prop
           placeholder={<MaterialIcons name="storefront" size={44} color={brand} />}
           onOpen={setViewerIndex}
         />
-
-        <YStack gap={10}>
-          <TwoToneHeading lead={venue.venue_name} />
-          <XStack flexWrap="wrap" gap={8}>
-            {venue.venue_type ? <Chip label={venue.venue_type} /> : null}
-            {venue.capacity ? <Chip label={`${venue.capacity} capacity`} /> : null}
-            {(venue.tags ?? []).map((tag) => (
-              <Chip key={tag} label={tag} />
-            ))}
-          </XStack>
-          {venue.description ? (
-            <Text fontSize={14} color="$muted" lineHeight={20}>
-              {venue.description}
-            </Text>
-          ) : null}
-        </YStack>
-        {/* Hosts only: the venue's fees and minimums, and the way to start a pod here. */}
-        <VenueHostTermsCard venueId={venue.id} />
-        {venue.offers_food ? <VenueFoodMenuSection venue={venue} /> : null}
-        {/* Duncit's own rating of the venue; a Google rating is never shown to guests. */}
-        <VenueDuncitRatingCard venueId={venue.id} />
-
-        <SurfaceCard gap={12}>
-          <SectionHeader title={t('mweb.common.location')} />
-          <XStack alignItems="center" gap={12}>
-            <YStack
-              width={36}
-              height={36}
-              borderRadius={18}
-              backgroundColor="$soft"
-              alignItems="center"
-              justifyContent="center"
-            >
-              <MaterialIcons name="place" size={18} color={accent} />
-            </YStack>
-            <Text testID="venue-address" flex={1} fontSize={14} color="$muted">
-              {addressLine(venue) || 'Address not provided'}
-            </Text>
-          </XStack>
-          <MapEmbed query={mapQuery(venue)} />
-        </SurfaceCard>
-
+        <VenueSummary venue={venue} rating={rating} />
+        <VenueInfoCard venue={venue} pods={pods} />
+        {menuOpen ? (
+          <YStack testID="venue-menu-open" onLayout={jumpToMenu}>
+            <VenueFoodMenuSection venue={venue} />
+          </YStack>
+        ) : null}
         {/* Requesting an event of yourself makes no sense, so the owner gets no request card. */}
-        <VenuePodsSection venueId={venue.id} venueName={ownPage ? undefined : venue.venue_name} />
-
-        <ChipsGroup title={t('mweb.common.amenities')} items={venue.amenities} />
-        <ChipsGroup title={t('mweb.common.facilities')} items={venue.facilities} />
-        <ChipsGroup title={t('mweb.common.venueSecurity')} items={venue.security} />
-
+        <VenuePodsSection
+          venueId={venue.id}
+          venueName={ownPage ? undefined : venue.venue_name}
+          onLoaded={setPods}
+        />
+        {preview ? <VenueFoodPreview venue={venue} onOpen={openMenu} /> : null}
+        <VenueOffers venue={venue} />
         <VenueImagesGrid images={gallery} onOpen={setViewerIndex} />
         <VenueVideosSection videos={venue.videos} venueName={venue.venue_name} />
+        {/* Duncit's own rating of the venue; a Google rating is never shown to guests. */}
+        <VenueDuncitRatingCard venueId={venue.id} onLoaded={setRating} />
+        {/* Hosts only: the venue's fees and minimums, and the way to start a pod here. */}
+        <VenueHostTermsCard venueId={venue.id} />
 
         <ImageViewerModal
           images={gallery}
@@ -164,6 +121,19 @@ export function VenueDetailsContent({ venue, gallery, onRefresh }: Readonly<Prop
           onClose={() => setViewerIndex(null)}
         />
       </RefreshScrollView>
+      {preview ? (
+        <PinnedBottomBar testID="venue-bottom-bar">
+          <YStack flex={1}>
+            <DuncitButton
+              testID="venue-order-food"
+              label={t('mweb.venueDetailsPage.orderFood')}
+              icon={<MaterialIcons name="restaurant-menu" size={18} color={onPrimary} />}
+              fullWidth
+              onPress={openMenu}
+            />
+          </YStack>
+        </PinnedBottomBar>
+      ) : null}
     </VenueFoodOrderingScope>
   );
 }

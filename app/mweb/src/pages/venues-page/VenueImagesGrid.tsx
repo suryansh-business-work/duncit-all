@@ -14,8 +14,17 @@ interface Props {
   videos?: string[];
 }
 
-/** The venue's remaining photos as a tap-to-maximise grid, then its videos.
- * Native twin: the gallery block in VenueDetailsScreen. */
+/** How many photos the mosaic shows; "See all" opens every one in the viewer. */
+const TILES = 3;
+
+/** One large photo beside two small ones; a lone photo fills the row. */
+const tileArea = (tile: number, count: number) => ({
+  gridColumn: count === 1 ? '1 / -1' : undefined,
+  gridRow: tile === 0 || count === 2 ? 'span 2' : undefined,
+});
+
+/** The venue's remaining photos as a tap-to-maximise mosaic, then its videos.
+ * Native twin: VenueImagesGrid. */
 export default function VenueImagesGrid({ images, venueName, onOpen, videos }: Readonly<Props>) {
   const { t } = useTranslation();
   const playable = venueVideosOf(videos);
@@ -25,15 +34,20 @@ export default function VenueImagesGrid({ images, venueName, onOpen, videos }: R
     <Stack spacing={1.25} data-testid="venue-images-grid">
       {images.length > 1 && (
         <>
-          <SectionHeader testId="venue-images-grid-header" title={t('mweb.venues.images')} />
-          <Box sx={{ display: 'grid', gap: 1, gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(3, 1fr)' } }}>
-            {images.slice(1).map((url, tileIndex) => (
+          <SectionHeader
+            testId="venue-images-grid-header"
+            title={t('mweb.venues.images')}
+            actionLabel={t('mweb.venueDetailsPage.seeAllPhotos', { vars: { count: images.length } })}
+            onAction={() => onOpen(0)}
+          />
+          <Box sx={{ display: 'grid', gap: 1, gridTemplateColumns: '2fr 1fr', gridTemplateRows: { xs: '88px 88px', sm: '160px 160px' } }}>
+            {images.slice(1, TILES + 1).map((url, tileIndex, tiles) => (
               <ButtonBase
                 key={url}
                 onClick={() => onOpen(tileIndex + 1)}
                 focusRipple
                 aria-label={t('mweb.podDetails.viewImage')}
-                sx={{ width: '100%', aspectRatio: '4 / 3', borderRadius: '18px', overflow: 'hidden' }}
+                sx={{ width: '100%', height: '100%', borderRadius: 2, overflow: 'hidden', ...tileArea(tileIndex, tiles.length) }}
                 data-testid="venue-gallery-image"
               >
                 <Box component="img" src={url} alt={venueName} loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />

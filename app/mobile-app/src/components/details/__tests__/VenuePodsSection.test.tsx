@@ -115,4 +115,20 @@ describe('VenuePodsSection', () => {
     await waitFor(() => expect(screen.getByTestId('venue-no-pods')).toBeOnTheScreen());
     expect(screen.queryByTestId('request-event-card')).toBeNull();
   });
+
+  it('hands the loaded pods up, unless the page has already gone', async () => {
+    const onLoaded = jest.fn();
+    mockRequest.mockResolvedValue({ pods: [pod] });
+    const { unmount } = renderWithProviders(<VenuePodsSection venueId="v1" onLoaded={onLoaded} />);
+    await waitFor(() => expect(onLoaded).toHaveBeenCalledWith([pod]));
+    unmount();
+
+    let answer: (value: { pods: (typeof pod)[] }) => void = () => undefined;
+    mockRequest.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    onLoaded.mockClear();
+    renderWithProviders(<VenuePodsSection venueId="v2" onLoaded={onLoaded} />).unmount();
+    answer({ pods: [pod] });
+    await new Promise((resolve) => setImmediate(resolve));
+    expect(onLoaded).not.toHaveBeenCalled();
+  });
 });

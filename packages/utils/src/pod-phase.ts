@@ -86,6 +86,12 @@ export function nothingUpcoming(pods: readonly PodPhaseFields[], now: number = D
   return pods.every((pod) => podPhase(pod.pod_date_time, pod.pod_end_date_time, now) === 'PREVIOUS');
 }
 
+/** How many of these pods are still to happen — upcoming or running now. */
+export function comingUpCount(pods: readonly PodPhaseFields[], now: number = Date.now()): number {
+  return pods.filter((pod) => podPhase(pod.pod_date_time, pod.pod_end_date_time, now) !== 'PREVIOUS')
+    .length;
+}
+
 /** What a club's list card needs beyond the club itself, looked up by id. */
 export interface ClubCardFacts<P, C> {
   /** The club's live pods, by club id. */

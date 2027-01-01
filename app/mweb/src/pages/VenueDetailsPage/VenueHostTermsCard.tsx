@@ -1,11 +1,13 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Alert, Box, Stack, Typography } from '@mui/material';
+import { Alert, Box, ButtonBase, Stack, Typography } from '@mui/material';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlineRounded';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMoreRounded';
+import PaymentsIcon from '@mui/icons-material/PaymentsOutlined';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutlineRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
 import { PICK_VENUE_PARAM, formatStatementMoney, venueHostTermLines, type VenueHostTerms } from '@duncit/utils';
-import SectionHeader from '../../components/SectionHeader';
 import { usePricing } from '../../hooks/usePricing';
 import { useVenueHostTerms } from '../../hooks/useVenueHostTerms';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -52,17 +54,42 @@ export default function VenueHostTermsCard({ venueId }: Readonly<{ venueId: stri
 /** The terms and the button — only ever mounted for a host. */
 function HostTermsBody({ venueId, terms }: Readonly<{ venueId: string; terms: VenueHostTerms }>) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { currency } = usePricing();
   const lines = venueHostTermLines(terms, t, (value) => formatStatementMoney(value, currency));
+  const [open, setOpen] = useState(false);
   return (
     <Stack spacing={1.5} sx={{ ...SURFACE_SX, p: 2 }} data-testid="venue-host-terms">
-      <Box>
-        <SectionHeader testId="venue-host-terms-header" title={t('mweb.studioOptions.venueFees')} />
-        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
-          {t('availability.hostTerms.hint')}
-        </Typography>
-      </Box>
+      <ButtonBase
+        data-testid="venue-host-terms-toggle"
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+        sx={{ width: '100%', gap: 1.5, textAlign: 'left', borderRadius: 1, minHeight: 44 }}
+      >
+        <PaymentsIcon aria-hidden sx={{ color: 'accent.main' }} />
+        <Box component="span" sx={{ flex: 1, minWidth: 0 }}>
+          <Typography component="span" sx={{ display: 'block', fontWeight: 700 }}>
+            {t('mweb.venueDetailsPage.hostingTitle')}
+          </Typography>
+          <Typography component="span" variant="body2" sx={{ display: 'block', color: 'text.secondary' }}>
+            {t('mweb.venueDetailsPage.hostingHint')}
+          </Typography>
+        </Box>
+        <ExpandMoreIcon aria-hidden sx={{ transform: open ? 'rotate(180deg)' : 'none' }} />
+      </ButtonBase>
+      {open && <HostTermsDetail venueId={venueId} suitsHost={terms.suits_host} lines={lines} />}
+    </Stack>
+  );
+}
+
+/** The minimums, the fees and the way to start a pod here. */
+function HostTermsDetail({ venueId, suitsHost, lines }: Readonly<{ venueId: string; suitsHost: boolean; lines: ReturnType<typeof venueHostTermLines> }>) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  return (
+    <>
+      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
+        {t('availability.hostTerms.hint')}
+      </Typography>
       {lines.length > 0 ? (
         <Stack component="ul" spacing={0.75} sx={{ m: 0, p: 0, listStyle: 'none' }}>
           {lines.map((line) => (
@@ -77,7 +104,7 @@ function HostTermsBody({ venueId, terms }: Readonly<{ venueId: string; terms: Ve
           {t('availability.hostTerms.none')}
         </Typography>
       )}
-      {terms.suits_host ? (
+      {suitsHost ? (
         <>
           <DuncitButton
             data-testid="venue-pick-for-pod"
@@ -99,6 +126,6 @@ function HostTermsBody({ venueId, terms }: Readonly<{ venueId: string; terms: Ve
           {t('availability.hostTerms.notForYourCategories')}
         </Typography>
       )}
-    </Stack>
+    </>
   );
 }

@@ -8,6 +8,7 @@ import {
   canCompletePod,
   canScanPodTickets,
   clubCardFacts,
+  comingUpCount,
   nextPodByClub,
   nothingUpcoming,
   podPhase,
@@ -241,6 +242,18 @@ describe('withinHappeningNearbyWindow', () => {
 
   it('reads the clock when no `now` is passed', () => {
     expect(withinHappeningNearbyWindow([{ pod_date_time: new Date(Date.now() + HOUR).toISOString() }], 7)).toHaveLength(1);
+  });
+});
+
+describe('comingUpCount', () => {
+  it('counts the pods still to come or running, never the finished ones', () => {
+    const pods = [
+      { pod_date_time: at(-5 * HOUR), pod_end_date_time: at(-4 * HOUR) },
+      { pod_date_time: at(-HOUR), pod_end_date_time: at(HOUR) },
+      { pod_date_time: at(HOUR), pod_end_date_time: at(2 * HOUR) },
+    ];
+    expect(comingUpCount(pods, NOW)).toBe(2);
+    expect(comingUpCount([], NOW)).toBe(0);
   });
 });
 

@@ -53,6 +53,9 @@ beforeEach(() => {
   answer = (input) => report(input);
   serve();
 });
+afterEach(() => {
+  jest.useRealTimers();
+});
 
 describe('Your recent activity on Home', () => {
   it('opens on Today and shows calls, stage changes and manual logs with a day-by-day breakdown', async () => {
@@ -117,6 +120,9 @@ describe('Your recent activity on Home', () => {
   });
 
   it('names a year by its number with a month-by-month breakdown, and a day in the admin’s date format', async () => {
+    // Mid-year, so the year's window differs from today's: on 1 January they are
+    // the same two days and one mocked answer would serve both.
+    jest.useFakeTimers({ advanceTimers: true }).setSystemTime(new Date('2027-06-15T12:00:00'));
     const yearStart = `${today().getFullYear()}-01-01`;
     answer = (input) =>
       input.from === yearStart

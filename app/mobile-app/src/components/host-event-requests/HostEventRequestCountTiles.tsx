@@ -1,7 +1,6 @@
 import { Text, XStack, YStack } from 'tamagui';
 import { formatCount } from '@duncit/utils';
 
-import { StatTile } from '@/components/studio/StatTile';
 import type { HostEventRequestCounts } from '@/hooks/useHostEventRequests';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -22,6 +21,7 @@ export function HostEventRequestCountTiles({
     );
   }
   const tiles = [
+    { id: 'total', label: t('publicPage.eventRequests.total'), value: counts?.total },
     { id: 'open', label: t('publicPage.eventRequests.statusOpen'), value: counts?.open },
     {
       id: 'accepted',
@@ -48,17 +48,22 @@ export function HostEventRequestCountTiles({
       label: t('publicPage.eventRequests.statusDismissed'),
       value: counts?.dismissed,
     },
-    { id: 'total', label: t('publicPage.eventRequests.total'), value: counts?.total },
   ];
   return (
     <XStack flexWrap="wrap" gap={8} role="list">
       {tiles.map((tile) => (
-        <YStack key={tile.id} role="listitem" flexBasis="30%" flexGrow={1}>
-          <StatTile
-            label={tile.label}
-            value={formatCount(tile.value ?? 0)}
-            testID={`host-event-requests-tile-${tile.id}`}
-          />
+        <YStack
+          key={tile.id}
+          role="listitem"
+          testID={`host-event-requests-tile-${tile.id}`}
+          paddingHorizontal={14}
+          paddingVertical={8}
+          borderRadius={999}
+          backgroundColor={tile.id === 'total' ? '$primarySoft' : '$soft'}
+        >
+          <Text fontSize={13} fontWeight="700" color="$color">
+            {`${tile.label} ${formatCount(tile.value ?? 0)}`}
+          </Text>
         </YStack>
       ))}
     </XStack>

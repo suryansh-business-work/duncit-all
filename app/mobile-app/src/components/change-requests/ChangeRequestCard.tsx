@@ -73,7 +73,8 @@ export function ChangeRequestCard({
       default: colors.muted,
     }[toneName] ?? colors.muted;
 
-  const showWithdraw = Boolean(onWithdraw) && canWithdrawChangeRequest(row);
+  // The handler only exists while the request is still the requester's to pull.
+  const withdraw = canWithdrawChangeRequest(row) ? onWithdraw : undefined;
 
   return (
     // A hairline even in light mode, like mWeb's outlined card: a studio draws
@@ -120,38 +121,44 @@ export function ChangeRequestCard({
         </Text>
       </YStack>
 
-      {onApprove || onPass || showWithdraw ? (
-        <XStack gap={8} justifyContent="flex-end" flexWrap="wrap">
-          {showWithdraw ? (
-            <DuncitButton
-              testID={`${testID}-withdraw`}
-              label={t('changeRequest.withdraw')}
-              onPress={onWithdraw ?? (() => undefined)}
-              variant="outline"
-              size="sm"
-              disabled={busy}
-            />
+      {onApprove || onPass || withdraw ? (
+        <XStack gap={8}>
+          {withdraw ? (
+            <YStack flex={1}>
+              <DuncitButton
+                testID={`${testID}-withdraw`}
+                label={t('changeRequest.withdraw')}
+                onPress={withdraw}
+                variant="outline"
+                tone="danger"
+                disabled={busy}
+                fullWidth
+              />
+            </YStack>
           ) : null}
           {onPass ? (
-            <DuncitButton
-              testID={`${testID}-pass`}
-              label={t('changeRequest.pass')}
-              onPress={onPass}
-              variant="outline"
-              tone="danger"
-              size="sm"
-              disabled={busy}
-            />
+            <YStack flex={1}>
+              <DuncitButton
+                testID={`${testID}-pass`}
+                label={t('changeRequest.pass')}
+                onPress={onPass}
+                variant="outline"
+                tone="neutral"
+                disabled={busy}
+                fullWidth
+              />
+            </YStack>
           ) : null}
           {onApprove ? (
-            <DuncitButton
-              testID={`${testID}-approve`}
-              label={t('changeRequest.approve')}
-              onPress={onApprove}
-              tone="success"
-              size="sm"
-              disabled={busy}
-            />
+            <YStack flex={1}>
+              <DuncitButton
+                testID={`${testID}-approve`}
+                label={t('changeRequest.approve')}
+                onPress={onApprove}
+                disabled={busy}
+                fullWidth
+              />
+            </YStack>
           ) : null}
         </XStack>
       ) : null}

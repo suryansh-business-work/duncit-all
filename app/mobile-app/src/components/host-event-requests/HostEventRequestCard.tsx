@@ -57,11 +57,11 @@ export function HostEventRequestCard({ request, busyId, onClose }: Readonly<Prop
     <SurfaceCard gap={10} testID={`host-event-request-${request.id}`}>
       <XStack justifyContent="space-between" alignItems="center" gap={8}>
         <YStack flex={1} gap={2}>
-          <Text fontSize={12} color="$muted">
-            {t('publicPage.eventRequests.colRequester')}
-          </Text>
           <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={2}>
             {request.requester_name}
+          </Text>
+          <Text fontSize={12} color="$muted">
+            {`${t('publicPage.eventRequests.colRequester')} · ${fmt.formatDateTime(request.created_at)}`}
           </Text>
         </YStack>
         <ToneChip
@@ -76,34 +76,33 @@ export function HostEventRequestCard({ request, busyId, onClose }: Readonly<Prop
       {request.response_note ? (
         <Line label={t('publicPage.eventRequests.colOffer')}>{request.response_note}</Line>
       ) : null}
-      <Line label={t('publicPage.eventRequests.colRequested')}>
-        {fmt.formatDateTime(request.created_at)}
-      </Line>
       {request.closed_at ? (
         <Line label={t('publicPage.eventRequests.colClosed')}>
           {fmt.formatDateTime(request.closed_at)}
         </Line>
       ) : null}
       {request.status === EventRequestStatus.Open ? (
-        <XStack gap={8} flexWrap="wrap">
-          <DuncitButton
-            testID={`host-event-request-${request.id}-fulfil`}
-            label={t('publicPage.eventRequests.markFulfilled')}
-            onPress={() => onClose(request, EventRequestStatus.Fulfilled)}
-            disabled={busy}
-            variant="outline"
-            tone="neutral"
-            size="sm"
-          />
-          <DuncitButton
-            testID={`host-event-request-${request.id}-dismiss`}
-            label={t('publicPage.eventRequests.dismiss')}
-            onPress={() => onClose(request, EventRequestStatus.Dismissed)}
-            disabled={busy}
-            variant="ghost"
-            tone="neutral"
-            size="sm"
-          />
+        <XStack gap={8}>
+          <YStack flex={1}>
+            <DuncitButton
+              testID={`host-event-request-${request.id}-dismiss`}
+              label={t('publicPage.eventRequests.dismiss')}
+              onPress={() => onClose(request, EventRequestStatus.Dismissed)}
+              disabled={busy}
+              variant="outline"
+              tone="neutral"
+              fullWidth
+            />
+          </YStack>
+          <YStack flex={1}>
+            <DuncitButton
+              testID={`host-event-request-${request.id}-fulfil`}
+              label={t('publicPage.eventRequests.markFulfilled')}
+              onPress={() => onClose(request, EventRequestStatus.Fulfilled)}
+              disabled={busy}
+              fullWidth
+            />
+          </YStack>
         </XStack>
       ) : null}
     </SurfaceCard>

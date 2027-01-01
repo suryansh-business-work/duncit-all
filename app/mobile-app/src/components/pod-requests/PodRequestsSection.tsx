@@ -61,13 +61,6 @@ export function PodRequestsSection({ side, venueId }: Readonly<Props>) {
         title={isHost ? t('podRequests.fromVenuesTitle') : t('podRequests.fromHostsTitle')}
         testID="pod-requests-title"
       />
-      <DuncitButton
-        testID="pod-requests-search"
-        label={searchLabel}
-        variant="outline"
-        icon={<MaterialIcons name="travel-explore" size={18} color={primary} />}
-        onPress={() => navigation.navigate(isHost ? 'NearbyVenues' : 'NearbyHosts')}
-      />
       <GiftCardSegmented options={options} value={tab} onChange={setTab} />
       {problem ? (
         <Text role="alert" testID="pod-requests-error" fontSize={13} color="$danger">
@@ -112,6 +105,13 @@ export function PodRequestsSection({ side, venueId }: Readonly<Props>) {
           testID="pod-requests-sent"
         />
       )}
+      <DuncitButton
+        testID="pod-requests-search"
+        label={searchLabel}
+        variant="outline"
+        icon={<MaterialIcons name="travel-explore" size={18} color={primary} />}
+        onPress={() => navigation.navigate(isHost ? 'NearbyVenues' : 'NearbyHosts')}
+      />
     </YStack>
   );
 }

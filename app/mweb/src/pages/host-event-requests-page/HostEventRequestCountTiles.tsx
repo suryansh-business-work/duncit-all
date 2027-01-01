@@ -1,18 +1,17 @@
-import { Alert, Box, Typography } from '@mui/material';
+import { Alert, Box, Stack, Typography } from '@mui/material';
 import { formatCount } from '@duncit/utils';
-import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { HostEventRequestCounts } from './queries';
 
 /** Each tile: its count field and its label — literal keys, so the copy gate sees each one. */
 const TILES: ReadonlyArray<{ id: keyof HostEventRequestCounts; label: string }> = [
+  { id: 'total', label: 'publicPage.eventRequests.total' },
   { id: 'open', label: 'publicPage.eventRequests.statusOpen' },
   { id: 'accepted', label: 'publicPage.eventRequests.statusAccepted' },
   { id: 'countered', label: 'publicPage.eventRequests.statusCountered' },
   { id: 'rejected', label: 'publicPage.eventRequests.statusRejected' },
   { id: 'fulfilled', label: 'publicPage.eventRequests.statusFulfilled' },
   { id: 'dismissed', label: 'publicPage.eventRequests.statusDismissed' },
-  { id: 'total', label: 'publicPage.eventRequests.total' },
 ];
 
 /**
@@ -29,17 +28,19 @@ export default function HostEventRequestCountTiles({ counts, failed }: Readonly<
     );
   }
   return (
-    <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))', gap: 1 }}>
+    <Stack component="ul" direction="row" useFlexGap sx={{ listStyle: 'none', m: 0, p: 0, flexWrap: 'wrap', gap: 1 }}>
       {TILES.map((tile) => (
-        <Box component="li" key={tile.id} sx={{ ...SURFACE_SX, p: 1.25 }} data-testid={`host-event-requests-tile-${tile.id}`}>
-          <Typography variant="h6" component="p" sx={{ fontWeight: 800 }}>
-            {formatCount(counts?.[tile.id] ?? 0)}
-          </Typography>
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            {t(tile.label)}
+        <Box
+          component="li"
+          key={tile.id}
+          data-testid={`host-event-requests-tile-${tile.id}`}
+          sx={{ px: 1.75, py: 1, borderRadius: 999, bgcolor: tile.id === 'total' ? 'action.selected' : 'action.hover' }}
+        >
+          <Typography variant="body2" sx={{ fontWeight: 700 }}>
+            {`${t(tile.label)} ${formatCount(counts?.[tile.id] ?? 0)}`}
           </Typography>
         </Box>
       ))}
-    </Box>
+    </Stack>
   );
 }

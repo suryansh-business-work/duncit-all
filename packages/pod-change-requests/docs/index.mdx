@@ -72,7 +72,7 @@ from — so it lives here rather than four times over (rule 40).
 | Export | What it is |
 | --- | --- |
 | `ChangeRequestBoard` | The studio section: "waiting on you" over "your requests". Pass `role` to scope it to one studio, and `testId` (default `change-requests`) — a studio passes `change-requests-${role}`, as the native twin does. |
-| `ChangeRequestCard` | One request, rendered the same whichever end you read it from. Takes a required `testId`; the board passes `${listId}-${row.id}`, and `-role`, `-state`, `-approve`, `-pass`, `-withdraw` hang off it. |
+| `ChangeRequestCard` | One request, rendered the same whichever end you read it from. Takes a required `testId`; the board passes `${listId}-${row.id}`, and `-role`, `-state`, `-approve`, `-pass`, `-withdraw` hang off it. The answers share the card's width: Pass outlined, Approve filled, Withdraw outlined in the error colour. |
 | `RequestChangeDialog` | The confirm that states the health cost and the seats already sold before anything is filed. |
 | `useRequestPodChange` | The pod-row action. Returns `{ open, dialog, busy }`; render `dialog` once per screen. |
 | `useTranslation` / `fallbackT` | `changeRequest.*`, layered over the host surface's bundle. |

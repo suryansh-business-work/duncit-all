@@ -1,8 +1,12 @@
 import {
   canRevealGigContact,
   gigBoardFilter,
+  gigCategoryIconKey,
+  gigCategoryShortTitle,
+  gigFormStepOf,
   gigJobToValues,
   gigPlaceText,
+  gigRolesText,
   toGigJobInput,
   type GigJob,
   type GigJobFilter,
@@ -17,7 +21,30 @@ interface GigPlaceMock {
   job: GigJob;
 }
 
+interface GigDrawMock {
+  category: string;
+  roles: string[];
+  /** The fields a submit was refused on. */
+  refused: string[];
+}
+
 export const gigJobsDemos: PackageDemo[] = [
+  defineDemo<GigDrawMock>({
+    id: 'gig-jobs-how-a-gig-is-drawn',
+    title: 'The picture, short name and roles line of a gig, and where a refused post goes',
+    note: 'Rename the category to see its picture change; add a fourth role to see "+1"; put "contact_phone" alone in refused to land on the last step (steps count from 0).',
+    mock: {
+      category: 'Photography & Videography',
+      roles: ['Photographer', 'Videographer', 'Editor', 'Drone pilot'],
+      refused: ['budget', 'contact_phone'],
+    },
+    compute: (mock) => ({
+      'Tile picture': gigCategoryIconKey(mock.category),
+      'Tile label': gigCategoryShortTitle(mock.category),
+      'Roles line': gigRolesText(mock.roles),
+      'Refused post opens step': gigFormStepOf(mock.refused),
+    }),
+  }),
   defineDemo<GigPlaceMock>({
     id: 'gig-jobs-place-and-contact',
     title: 'Where a gig is, which city the board starts on, and who gets "View contact"',

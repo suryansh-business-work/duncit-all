@@ -64,6 +64,20 @@ The native app cannot import MUI, so everything that is not drawing lives in
 conversion between form values and mutation inputs. The form rules are `@duncit/forms/schemas` → `gig-job.ts`. Copy is
 the `gigJobs` namespace.
 
+## The screens
+
+- **Board**: search with the city as a chip inside it, a row of category tiles, the count of open
+  gigs, a freelancer invite for non-freelancers and a floating "Post a gig" for posters.
+- **A gig**: what it is and what it pays first; the one action for this viewer (and "View
+  contact") sits in a dock at the bottom. The poster reads who is interested above the facts.
+- **Posting** is three steps (what, when and where, contact). Nothing is sent before the last
+  step, and a field refused at submit takes the poster back to its step.
+- Every screen opens with `GigScreenHeader`; its back button shows when the surface passes
+  `GigSurfaceConfig.back` (mWeb does; the Partners console has its own chrome).
+
+How a gig is drawn (category picture, roles line, form steps) is `@duncit/utils` →
+`gig-jobs-ui.ts`, shared with the app.
+
 ## Mounting it
 
 Every screen needs a `GigSurfaceProvider` that says where links go:
@@ -76,6 +90,8 @@ Every screen needs a `GigSurfaceProvider` that says where links go:
     openFreelancerProfile: () => navigate(FREELANCER_PROFILE_PATH),
     // Background refreshes and failed loads report against this logger.
     logger: logs.mWeb,
+    // Optional: one step back, for the round button each screen opens with.
+    back,
     // Optional: the city the board starts on (mWeb passes the header's).
     selectedLocationId: locationId,
   }}

@@ -2,11 +2,57 @@ import { useCallback, useState } from 'react';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import type { GigInterest } from '@duncit/utils';
 
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { GigJobInterestsDocument } from '@/graphql/gigs';
 import { useReloadableQuery } from '@/hooks/useReloadableQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
-import { GigContactCard } from './GigContactCard';
+import { GigContactActions } from './GigContactActions';
+import { ContactSharingNotice } from './GigNote';
+
+function InterestCard({ row }: Readonly<{ row: GigInterest }>) {
+  const { t } = useTranslation();
+  const { contact } = row;
+  const testID = `gig-interest-${row.id}`;
+  return (
+    <SurfaceCard gap={10} testID={testID}>
+      <XStack gap={12} alignItems="center">
+        <XStack
+          width={44}
+          height={44}
+          borderRadius={22}
+          alignItems="center"
+          justifyContent="center"
+          backgroundColor="$primary"
+          aria-hidden
+        >
+          <Text fontSize={17} fontWeight="700" color="$onPrimary">
+            {row.freelancer_name.charAt(0).toUpperCase()}
+          </Text>
+        </XStack>
+        <YStack flex={1} gap={2}>
+          <Text fontSize={15} fontWeight="700" color="$color">
+            {row.freelancer_name}
+          </Text>
+          {row.skills.length > 0 ? (
+            <Text fontSize={13} color="$muted" aria-label={t('gigJobs.interests.skills')}>
+              {row.skills.join(', ')}
+            </Text>
+          ) : null}
+        </YStack>
+      </XStack>
+      {row.message ? (
+        <Text fontSize={13.5} color="$color">
+          {row.message}
+        </Text>
+      ) : null}
+      <Text fontSize={12.5} color="$muted">
+        {[contact.name, contact.phone, contact.email].filter(Boolean).join(' · ')}
+      </Text>
+      <GigContactActions contact={contact} testID={testID} />
+    </SurfaceCard>
+  );
+}
 
 /** The poster's view of who is interested, each with their contact. mWeb twin: GigInterestsList. */
 export function GigInterestsList({ jobId }: Readonly<{ jobId: string }>) {
@@ -38,43 +84,22 @@ export function GigInterestsList({ jobId }: Readonly<{ jobId: string }>) {
       </Text>
     );
   } else {
-    body = rows.map((row) => (
-      <YStack key={row.id} gap={6}>
-        <GigContactCard
-          contact={row.contact}
-          title={row.freelancer_name}
-          testID={`gig-interest-${row.id}`}
-        />
-        {row.skills.length > 0 ? (
-          <XStack gap={6} flexWrap="wrap" aria-label={t('gigJobs.interests.skills')}>
-            {row.skills.map((skill) => (
-              <XStack
-                key={skill}
-                paddingHorizontal={10}
-                paddingVertical={3}
-                borderRadius={999}
-                backgroundColor="$soft"
-              >
-                <Text fontSize={12} color="$color">
-                  {skill}
-                </Text>
-              </XStack>
-            ))}
-          </XStack>
-        ) : null}
-        {row.message ? (
-          <Text fontSize={13} color="$color">
-            {row.message}
-          </Text>
-        ) : null}
-      </YStack>
-    ));
+    body = (
+      <>
+        {rows.map((row) => (
+          <InterestCard key={row.id} row={row} />
+        ))}
+        <ContactSharingNotice />
+      </>
+    );
   }
 
   return (
     <YStack gap={12} testID="gig-interests">
       <Text fontSize={16} fontWeight="700" color="$color" role="heading">
-        {t('gigJobs.interests.title')}
+        {rows && rows.length > 0
+          ? t('gigJobs.interests.count', { count: rows.length })
+          : t('gigJobs.interests.title')}
       </Text>
       {body}
     </YStack>

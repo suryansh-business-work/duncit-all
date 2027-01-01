@@ -4286,3 +4286,16 @@ export {
   type AskOrbDocumentOptions,
   type AskOrbState,
 } from './ask-duncit-orb';
+export {
+  GIG_FORM_STEPS,
+  gigCategoryIconKey,
+  gigCategoryShortTitle,
+  gigFormNextKey,
+  gigFormStepFields,
+  gigFormStepKeys,
+  gigFormStepMoves,
+  gigFormStepOf,
+  gigJobFormOptions,
+  gigRolesText,
+  type GigCategoryIconKey,
+} from './gig-jobs-ui';

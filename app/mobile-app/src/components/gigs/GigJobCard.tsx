@@ -5,6 +5,7 @@ import {
   gigEventTypeKey,
   gigPlaceText,
   gigPosterRoleKey,
+  gigRolesText,
   gigStatusKey,
   type GigJobRow,
 } from '@duncit/utils';
@@ -14,18 +15,9 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-
-const MAX_ROLES = 3;
-
-function Pill({ label }: Readonly<{ label: string }>) {
-  return (
-    <XStack paddingHorizontal={10} paddingVertical={3} borderRadius={999} backgroundColor="$soft">
-      <Text fontSize={11.5} fontWeight="600" color="$color">
-        {label}
-      </Text>
-    </XStack>
-  );
-}
+import { GigIconTile } from './GigIconTile';
+import { gigCategoryIcon } from './gigIcons';
+import { GigPill } from './GigPill';
 
 /** One gig on the board or in My posts. mWeb twin: @duncit/gig-jobs GigJobCard. */
 export function GigJobCard({ job, onOpen }: Readonly<{ job: GigJobRow; onOpen: () => void }>) {
@@ -35,61 +27,64 @@ export function GigJobCard({ job, onOpen }: Readonly<{ job: GigJobRow; onOpen: (
   const date = job.event_date
     ? fmt.formatDay(job.event_date.slice(0, 10))
     : t('gigJobs.card.noDate');
-  const extra = job.roles.length - MAX_ROLES;
 
   return (
     <YStack
       onPress={onOpen}
       role="button"
+      tabIndex={0}
       aria-label={job.title}
       pressStyle={PRESS_STYLE.control}
       testID={`gig-card-${job.id}`}
     >
-      <SurfaceCard gap={6}>
-        <XStack gap={6} flexWrap="wrap">
-          <Pill label={job.category_title} />
-          <Pill label={t(gigEventTypeKey(job.event_type))} />
-          {job.status === 'OPEN' ? null : <Pill label={t(gigStatusKey(job.status))} />}
-          {job.is_mine ? <Pill label={t('gigJobs.card.mine')} /> : null}
-          {job.viewer_interested ? <Pill label={t('gigJobs.card.shared')} /> : null}
+      <SurfaceCard gap={12}>
+        <XStack gap={12} alignItems="flex-start">
+          <GigIconTile icon={gigCategoryIcon(job.category_title)} />
+          <YStack flex={1} gap={2}>
+            <Text fontSize={15} fontWeight="700" color="$color">
+              {job.title}
+            </Text>
+            <Text fontSize={13} color="$muted">
+              {t('gigJobs.card.postedBy', {
+                vars: { name: job.poster_name, role: t(gigPosterRoleKey(job.poster_role)) },
+              })}
+            </Text>
+            <Text fontSize={12} color="$muted">
+              {t(gigEventTypeKey(job.event_type))} · {job.category_title}
+            </Text>
+          </YStack>
+          <YStack gap={4} alignItems="flex-end">
+            {job.status === 'OPEN' ? null : <GigPill label={t(gigStatusKey(job.status))} />}
+            {job.is_mine ? <GigPill label={t('gigJobs.card.mine')} /> : null}
+            {job.viewer_interested ? <GigPill label={t('gigJobs.card.shared')} done /> : null}
+          </YStack>
         </XStack>
-        <Text fontSize={15} fontWeight="700" color="$color">
-          {job.title}
-        </Text>
-        <Text fontSize={13} color="$muted" numberOfLines={1}>
-          {job.roles.slice(0, MAX_ROLES).join(' · ')}
-          {extra > 0 ? ` +${extra}` : ''}
-        </Text>
-        <XStack gap={12} flexWrap="wrap" alignItems="center">
+        <XStack gap={16} flexWrap="wrap" alignItems="center">
           <XStack gap={4} alignItems="center">
-            <MaterialIcons name="event" size={14} color={muted} />
-            <Text fontSize={12.5} color="$muted">
+            <MaterialIcons name="event" size={16} color={muted} />
+            <Text fontSize={13} color="$muted">
               {date}
             </Text>
           </XStack>
           <XStack gap={4} alignItems="center">
-            <MaterialIcons name="place" size={14} color={muted} />
-            <Text fontSize={12.5} color="$muted">
+            <MaterialIcons name="place" size={16} color={muted} />
+            <Text fontSize={13} color="$muted">
               {gigPlaceText(job)}
             </Text>
           </XStack>
         </XStack>
-        <XStack gap={12} flexWrap="wrap">
-          <Text fontSize={13} fontWeight="700" color="$color">
+        <XStack gap={8} flexWrap="wrap" alignItems="center">
+          <Text fontSize={16} fontWeight="700" color="$color">
             {gigBudgetText(job.budget) ?? t('gigJobs.card.budgetOpen')}
           </Text>
-          <Text fontSize={12.5} color="$muted">
-            {t('gigJobs.card.openings', { count: job.openings })}
+          <Text flex={1} minWidth={80} fontSize={13} color="$muted" numberOfLines={1}>
+            {gigRolesText(job.roles)}
           </Text>
           <Text fontSize={12.5} color="$muted">
+            {t('gigJobs.card.openings', { count: job.openings })} ·{' '}
             {t('gigJobs.card.interested', { count: job.interest_count })}
           </Text>
         </XStack>
-        <Text fontSize={12} color="$muted">
-          {t('gigJobs.card.postedBy', {
-            vars: { name: job.poster_name, role: t(gigPosterRoleKey(job.poster_role)) },
-          })}
-        </Text>
       </SurfaceCard>
     </YStack>
   );

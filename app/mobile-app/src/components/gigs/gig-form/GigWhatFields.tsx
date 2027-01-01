@@ -17,6 +17,7 @@ import {
 import { ChipSelectField } from '@/components/create-pod/ChipSelectField';
 import { FormTextField } from '@/components/FormTextField';
 import { useTranslation } from '@/hooks/useTranslation';
+import { GigCategoryTiles } from './GigCategoryTiles';
 import { MultiChipField } from '../MultiChipField';
 
 interface Props {
@@ -67,14 +68,12 @@ export function GigWhatFields({
         control={control}
         name="category_id"
         render={({ field, fieldState }) => (
-          <ChipSelectField
-            testID="gig-form-category"
+          <GigCategoryTiles
             label={t('gigJobs.form.category')}
-            options={categories.map((category) => ({ value: category.id, label: category.title }))}
+            categories={categories}
             value={field.value}
             onChange={(next) => pickCategory(next, field.onChange)}
             error={fieldState.error?.message}
-            required
           />
         )}
       />

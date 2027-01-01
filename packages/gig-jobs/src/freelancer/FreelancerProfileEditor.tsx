@@ -12,6 +12,7 @@ import {
   type FreelancerFormValues,
 } from '@duncit/utils';
 import { MY_FREELANCER_PROFILE, SAVE_FREELANCER_PROFILE } from '../documents';
+import GigScreenHeader from '../GigScreenHeader';
 import { useGigSurface } from '../GigSurfaceProvider';
 import { useGigContext } from '../useGigContext';
 import { useLoggedError } from '../useLoggedError';
@@ -24,7 +25,7 @@ import FreelancerProfileForm from './freelancer-profile';
  */
 export default function FreelancerProfileEditor() {
   const { t } = useTranslation();
-  const { go } = useGigSurface();
+  const { go, back } = useGigSurface();
   const { categories, viewer, loading, error } = useGigContext();
   const profile = useQuery(MY_FREELANCER_PROFILE, { fetchPolicy: 'cache-and-network' });
   useLoggedError(profile.error, 'freelancer-profile', 'loadProfile');
@@ -49,9 +50,7 @@ export default function FreelancerProfileEditor() {
   return (
     <Stack spacing={3} data-testid="freelancer-editor">
       <Stack spacing={1}>
-        <Typography variant="h5" component="h1">
-          {t('gigJobs.freelancer.title')}
-        </Typography>
+        <GigScreenHeader title={t('gigJobs.freelancer.title')} onBack={back} backLabel={t('gigJobs.board.back')} />
         <Typography variant="body2" color="text.secondary">
           {t('gigJobs.freelancer.intro')}
         </Typography>

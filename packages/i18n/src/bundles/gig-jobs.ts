@@ -48,6 +48,17 @@ export const GIG_JOBS_BUNDLE: NestedCatalogue = {
       myProfile: 'My freelancer profile',
       joinAsFreelancer: 'Join as a freelancer',
       freelancerHint: 'Freelancers can show interest in a gig and share their profile with the poster. Join from Earn with Duncit — it takes a minute.',
+      back: 'Back',
+      joinTitle: 'Work on gigs? Join as a freelancer',
+      joinSub: 'Free, takes a minute',
+      openCount: {
+        one: '{count} open gig',
+        other: '{count} open gigs',
+      },
+      openCountIn: {
+        one: '{count} open gig in {city}',
+        other: '{count} open gigs in {city}',
+      },
     },
     card: {
       openings: {
@@ -66,6 +77,8 @@ export const GIG_JOBS_BUNDLE: NestedCatalogue = {
     },
     detail: {
       back: 'Back to gigs',
+      title: 'Gig',
+      interestNote: 'Your profile goes to the poster, and you get their contact.',
       notFound: 'This gig is no longer available.',
       roles: 'Looking for',
       when: 'When',
@@ -107,6 +120,10 @@ export const GIG_JOBS_BUNDLE: NestedCatalogue = {
     },
     interests: {
       title: 'Interested freelancers',
+      count: {
+        one: '{count} interested freelancer',
+        other: '{count} interested freelancers',
+      },
       empty: 'Nobody has shown interest yet.',
       skills: 'Skills',
       loadFailed: 'We could not load interested freelancers.',
@@ -115,6 +132,12 @@ export const GIG_JOBS_BUNDLE: NestedCatalogue = {
       createTitle: 'Post a gig',
       editTitle: 'Edit gig',
       intro: 'Tell freelancers what your event or workshop needs.',
+      stepWhat: 'What you need',
+      stepWhen: 'When, where',
+      stepsLabel: 'Form steps',
+      nextWhen: 'Next: when and where',
+      nextContact: 'Next: contact',
+      previous: 'Back',
       postingAs: 'Posting as',
       category: 'Category',
       roles: 'Roles needed',

@@ -14,9 +14,10 @@ jest.mock('@/hooks/useTranslation', () => {
   return { useTranslation: () => ({ t }) };
 });
 const mockReplace = jest.fn();
+const mockGoBack = jest.fn();
 let mockParams: { id?: string } | undefined;
 jest.mock('@react-navigation/native', () => ({
-  useNavigation: () => ({ replace: mockReplace }),
+  useNavigation: () => ({ replace: mockReplace, goBack: mockGoBack }),
   useRoute: () => ({ params: mockParams }),
 }));
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
@@ -25,9 +26,11 @@ jest.mock('@/components/gigs/useGigJob', () => ({ useGigJob: jest.fn() }));
 jest.mock('@/components/StackScreen', () => ({
   StackScreen: ({
     title,
+    info,
     testID,
     children,
   }: {
+    info?: string;
     title: string;
     testID: string;
     children: unknown;
@@ -37,6 +40,7 @@ jest.mock('@/components/StackScreen', () => ({
     return (
       <View testID={testID}>
         <Text testID="screen-title">{title}</Text>
+        <Text>{info}</Text>
         {children}
       </View>
     );
@@ -140,10 +144,18 @@ const mount = ({
   renderWithProviders(<GigJobFormScreen />);
 };
 
-const submit = async () =>
+const press = async (testID: string) =>
   act(async () => {
-    fireEvent.press(screen.getByTestId('gig-form-submit'));
+    fireEvent.press(screen.getByTestId(testID));
   });
+/** The dock's forward button once: on the last step it sends. */
+const forward = () => press('gig-form-submit');
+/** Through all three steps to the send. */
+const submit = async () => {
+  await forward();
+  await forward();
+  await forward();
+};
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -208,22 +220,48 @@ describe('GigJobFormScreen — what shows', () => {
     mount();
     expect(screen.getByText('gigJobs.form.intro')).toBeOnTheScreen();
     expect(screen.getByTestId('what-stub')).toHaveTextContent('what:HOST:1');
-    expect(screen.getByLabelText('gigJobs.form.submitCreate')).toBeOnTheScreen();
+    expect(screen.getByLabelText('gigJobs.form.nextWhen')).toBeOnTheScreen();
   });
 
-  it('words the button for an edit', () => {
+  it('starts on the first step, and cancels back out of it', async () => {
     mount({ params: { id: 'g1' }, gig: { job: JOB } });
+    expect(screen.getByLabelText('gigJobs.form.nextWhen')).toBeOnTheScreen();
+    await press('gig-form-back');
+    expect(mockGoBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('moves through the steps and back again, wording the last for an edit', async () => {
+    mount({ params: { id: 'g1' }, gig: { job: JOB } });
+    await forward();
+    expect(screen.getByLabelText('gigJobs.form.nextContact')).toBeOnTheScreen();
+    expect(screen.queryByTestId('what-stub')).toBeNull();
+    await press('gig-form-back');
+    expect(screen.getByTestId('what-stub')).toBeOnTheScreen();
+    await forward();
+    await forward();
     expect(screen.getByLabelText('gigJobs.form.submitEdit')).toBeOnTheScreen();
+    expect(request).not.toHaveBeenCalled();
+    expect(mockGoBack).not.toHaveBeenCalled();
   });
 });
 
 describe('GigJobFormScreen — saving', () => {
-  it('refuses to send a post that is not filled in, and sends nothing', async () => {
+  it('does not leave a step that is not filled in, and sends nothing', async () => {
     mount();
-    await submit();
-    await act(async () => undefined);
+    await forward();
+    expect(screen.getByTestId('what-stub')).toBeOnTheScreen();
     expect(request).not.toHaveBeenCalled();
     expect(mockReplace).not.toHaveBeenCalled();
+  });
+
+  it('stays on the last step when a contact is refused at the send', async () => {
+    mount({
+      context: { viewer: { ...VIEWER, default_contact: { name: '', phone: '', email: '' } } },
+    });
+    await press('what-stub');
+    await submit();
+    expect(screen.getByLabelText('gigJobs.form.submitCreate')).toBeOnTheScreen();
+    expect(request).not.toHaveBeenCalled();
   });
 
   it('saves an edit with the gig values, typed for the request, and opens the gig', async () => {
@@ -248,7 +286,7 @@ describe('GigJobFormScreen — saving', () => {
   it('saves a new post through the create mutation and opens the gig the server made', async () => {
     request.mockResolvedValue({ createGigJob: { id: 'g9' } });
     mount({ context: { viewer: { ...VIEWER, poster_roles: ['HOST'] } } });
-    fireEvent.press(screen.getByTestId('what-stub'));
+    await press('what-stub');
     await submit();
     await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('GigJobDetail', { id: 'g9' }));
     const [doc, vars] = request.mock.calls[0];

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { Alert, Skeleton, Stack, Typography } from '@mui/material';
+import { Alert, Skeleton, Stack } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import { notifySuccess } from '@duncit/dialogs';
 import {
@@ -14,6 +14,7 @@ import {
   type GigJobFormValues,
 } from '@duncit/utils';
 import { CREATE_GIG_JOB, GIG_JOB, UPDATE_GIG_JOB } from '../documents';
+import GigScreenHeader from '../GigScreenHeader';
 import { useGigSurface } from '../GigSurfaceProvider';
 import { useGigContext } from '../useGigContext';
 import GigJobForm from './gig-job';
@@ -24,7 +25,7 @@ import GigJobForm from './gig-job';
  */
 export default function GigJobEditor({ id }: Readonly<{ id?: string }>) {
   const { t } = useTranslation();
-  const { go } = useGigSurface();
+  const { go, back } = useGigSurface();
   const { categories, viewer, loading, error } = useGigContext();
   const existing = useQuery(GIG_JOB, { variables: { id: id ?? '' }, skip: !id });
   const [apiError, setApiError] = useState<string | null>(null);
@@ -70,15 +71,8 @@ export default function GigJobEditor({ id }: Readonly<{ id?: string }>) {
   };
 
   return (
-    <Stack spacing={3} data-testid="gig-editor">
-      <Stack spacing={1}>
-        <Typography variant="h5" component="h1">
-          {title}
-        </Typography>
-        <Typography variant="body2" color="text.secondary">
-          {t('gigJobs.form.intro')}
-        </Typography>
-      </Stack>
+    <Stack spacing={2} data-testid="gig-editor">
+      <GigScreenHeader title={title} info={t('gigJobs.form.intro')} onBack={back} backLabel={t('gigJobs.board.back')} />
       {body()}
     </Stack>
   );

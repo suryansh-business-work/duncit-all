@@ -1,10 +1,13 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { PRESS_STYLE } from '@duncit/buttons-native';
 import {
   GIG_STUDIO_APP,
   canPostGigs,
+  clubCityName,
   gigBoardFilter,
   type GigJobFilter,
   type StudioAppTarget,
@@ -12,14 +15,16 @@ import {
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { GigFilters } from '@/components/gigs/GigFilters';
+import { GigFreelancerBanner } from '@/components/gigs/GigFreelancerBanner';
 import { GigList } from '@/components/gigs/GigList';
-import { GigNote } from '@/components/gigs/GigNote';
+import { GigPostFab } from '@/components/gigs/GigPostFab';
 import { useGigContext } from '@/components/gigs/useGigContext';
 import { usePagedGigs } from '@/components/gigs/usePagedGigs';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { StudioAppCard } from '@/components/StudioAppCard';
 import { useLocations } from '@/hooks/useLocations';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 
@@ -35,56 +40,71 @@ export function GigJobsScreen() {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { categories, viewer } = useGigContext();
-  const { selectedId } = useLocations();
+  const { selectedId, locations } = useLocations();
+  const { color } = useThemeColors();
   // Null until the viewer touches a filter: the board follows the header's city, as the pods lists do.
   const [picked, setPicked] = useState<GigJobFilter | null>(null);
   const filter = useMemo(() => gigBoardFilter(picked, selectedId), [picked, selectedId]);
   const onFilter = useCallback((next: GigJobFilter) => setPicked(next), []);
   const board = usePagedGigs('BOARD', filter);
   const canPost = canPostGigs(viewer);
+  const location = locations.find((item) => item.id === filter.location_id);
+  const toProfile = () => navigation.navigate('FreelancerProfile');
+
+  const actions = (
+    <XStack alignItems="center" gap={4}>
+      {canPost ? (
+        <DuncitButton
+          label={t('gigJobs.board.myPosts')}
+          variant="ghost"
+          size="sm"
+          onPress={() => navigation.navigate('MyGigJobs')}
+          testID="gig-my-posts"
+        />
+      ) : null}
+      {viewer?.is_freelancer ? (
+        <XStack
+          testID="gig-freelancer"
+          role="button"
+          tabIndex={0}
+          aria-label={t('gigJobs.board.myProfile')}
+          onPress={toProfile}
+          width={40}
+          height={40}
+          alignItems="center"
+          justifyContent="center"
+          pressStyle={PRESS_STYLE.control}
+        >
+          <MaterialIcons name="badge" size={22} color={color} />
+        </XStack>
+      ) : null}
+    </XStack>
+  );
 
   return (
-    <StackScreen title={t('gigJobs.board.title')} testID="gig-jobs-screen">
+    <StackScreen
+      title={t('gigJobs.board.title')}
+      info={t('gigJobs.board.subtitle')}
+      right={actions}
+      testID="gig-jobs-screen"
+    >
       <RefreshScrollView
         flex={1}
-        contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 32 }}
+        // The room under the list keeps its last card clear of the floating button.
+        contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: canPost ? 96 : 32 }}
       >
-        <Text fontSize={13.5} color="$muted">
-          {t('gigJobs.board.subtitle')}
-        </Text>
-        <XStack gap={8} flexWrap="wrap">
-          {canPost ? (
-            <>
-              <DuncitButton
-                label={t('gigJobs.board.postGig')}
-                onPress={() => navigation.navigate('GigJobForm', {})}
-                testID="gig-post"
-              />
-              <DuncitButton
-                label={t('gigJobs.board.myPosts')}
-                variant="outline"
-                onPress={() => navigation.navigate('MyGigJobs')}
-                testID="gig-my-posts"
-              />
-            </>
-          ) : null}
-          {viewer ? (
-            <DuncitButton
-              label={
-                viewer.is_freelancer
-                  ? t('gigJobs.board.myProfile')
-                  : t('gigJobs.board.joinAsFreelancer')
-              }
-              variant="outline"
-              onPress={() => navigation.navigate('FreelancerProfile')}
-              testID="gig-freelancer"
-            />
-          ) : null}
-        </XStack>
-        {viewer && !viewer.is_freelancer ? (
-          <GigNote text={t('gigJobs.board.freelancerHint')} testID="gig-freelancer-hint" />
-        ) : null}
         <GigFilters categories={categories} value={filter} onChange={onFilter} />
+        {viewer && !viewer.is_freelancer ? <GigFreelancerBanner onJoin={toProfile} /> : null}
+        {board.total > 0 ? (
+          <Text fontSize={16} fontWeight="700" color="$color" role="heading" testID="gig-count">
+            {location
+              ? t('gigJobs.board.openCountIn', {
+                  count: board.total,
+                  vars: { city: clubCityName(location) },
+                })
+              : t('gigJobs.board.openCount', { count: board.total })}
+          </Text>
+        ) : null}
         <YStack>
           <GigList
             rows={board.rows}
@@ -99,6 +119,7 @@ export function GigJobsScreen() {
         </YStack>
         <StudioAppCard target={GIG_APP_TARGET} />
       </RefreshScrollView>
+      {canPost ? <GigPostFab onPress={() => navigation.navigate('GigJobForm', {})} /> : null}
     </StackScreen>
   );
 }

@@ -11,7 +11,7 @@ import { graphqlRequest } from '@/services/graphql.client';
 import { renderWithProviders } from '@/utils/test-utils';
 import { GigInterestsList } from '../GigInterestsList';
 import { GigOwnerActions } from '../GigOwnerActions';
-import { GigViewerActions } from '../GigViewerActions';
+import { GigDetailDock } from '../GigDetailDock';
 import { InterestSheet } from '../InterestSheet';
 
 jest.mock('@/hooks/useTranslation', () => {
@@ -51,12 +51,6 @@ describe('GigOwnerActions', () => {
     renderWithProviders(<GigOwnerActions job={job} onChanged={onChanged} />);
     return onChanged;
   };
-
-  it('offers editing, which opens the form for this gig', () => {
-    mount();
-    fireEvent.press(screen.getByTestId('gig-edit'));
-    expect(mockNavigate).toHaveBeenCalledWith('GigJobForm', { id: 'g1' });
-  });
 
   it('asks before closing an open gig, and closes nothing yet', () => {
     mount();
@@ -130,33 +124,49 @@ describe('GigOwnerActions', () => {
   });
 });
 
-describe('GigViewerActions', () => {
-  const mount = (job: GigJob, viewer: { is_freelancer: boolean } | null) => {
-    const onChanged = jest.fn();
-    renderWithProviders(<GigViewerActions job={job} viewer={viewer} onChanged={onChanged} />);
-    return onChanged;
-  };
+describe('GigDetailDock', () => {
+  const dock = (
+    job: GigJob,
+    viewer: { is_freelancer: boolean } | null,
+    patch: Partial<React.ComponentProps<typeof GigDetailDock>> = {},
+  ) => (
+    <GigDetailDock
+      job={job}
+      viewer={viewer}
+      onChanged={jest.fn()}
+      onReveal={null}
+      revealing={false}
+      revealFailed={false}
+      {...patch}
+    />
+  );
+  const mount = (
+    job: GigJob,
+    viewer: { is_freelancer: boolean } | null,
+    patch: Partial<React.ComponentProps<typeof GigDetailDock>> = {},
+  ) => renderWithProviders(dock(job, viewer, patch));
 
-  it('gives the poster their own controls', () => {
+  it('gives the poster the close control and no note', () => {
     mount(jobOf({ is_mine: true }), { is_freelancer: false });
-    expect(screen.getByTestId('gig-edit')).toBeOnTheScreen();
     expect(screen.getByTestId('gig-toggle-status')).toBeOnTheScreen();
+    expect(screen.queryByTestId('gig-dock-note')).toBeNull();
+    expect(screen.queryByTestId('gig-contact-view')).toBeNull();
   });
 
-  it('shows nothing to a freelancer who already shared their contact, until they do it now', () => {
+  it('draws nothing for a freelancer whose contact is already shared and shown', () => {
     mount(jobOf({ viewer_interested: true }), { is_freelancer: true });
-    expect(screen.queryByTestId('gig-interest-sent')).toBeNull();
-    expect(screen.queryByTestId('gig-interest-open')).toBeNull();
+    expect(screen.queryByTestId('gig-dock')).toBeNull();
   });
 
   it('says the gig is closed to someone who cannot act on a closed gig', () => {
     mount(jobOf({ status: 'CLOSED' }), { is_freelancer: true });
-    expect(screen.getByTestId('gig-closed')).toHaveTextContent('gigJobs.detail.closed');
+    expect(screen.getByTestId('gig-dock-note')).toHaveTextContent('gigJobs.detail.closed');
+    expect(screen.queryByTestId('gig-interest-open')).toBeNull();
   });
 
   it('sends a member who is not a freelancer to join first', () => {
     mount(jobOf(), { is_freelancer: false });
-    expect(screen.getByTestId('gig-join-hint')).toBeOnTheScreen();
+    expect(screen.getByTestId('gig-dock-note')).toHaveTextContent('gigJobs.interest.joinBody');
     fireEvent.press(screen.getByTestId('gig-join-freelancer'));
     expect(mockNavigate).toHaveBeenCalledWith('FreelancerProfile');
   });
@@ -166,9 +176,37 @@ describe('GigViewerActions', () => {
     expect(screen.getByTestId('gig-join-freelancer')).toBeOnTheScreen();
   });
 
-  it('lets a freelancer show interest, and confirms once contacts are swapped', async () => {
+  it('says what "I\'m interested" shares, beside the contact button', () => {
+    const onReveal = jest.fn();
+    mount(jobOf(), { is_freelancer: true }, { onReveal });
+    expect(screen.getByTestId('gig-dock-note')).toHaveTextContent('gigJobs.detail.interestNote');
+    fireEvent.press(screen.getByTestId('gig-contact-view'));
+    expect(onReveal).toHaveBeenCalledTimes(1);
+  });
+
+  it('says the contact is hidden when viewing it is the only thing to do', () => {
+    mount(jobOf({ viewer_interested: true }), { is_freelancer: true }, { onReveal: jest.fn() });
+    expect(screen.getByTestId('gig-dock-note')).toHaveTextContent('gigJobs.contact.hidden');
+    expect(screen.queryByTestId('gig-interest-open')).toBeNull();
+  });
+
+  it('holds the contact button while it reads, and says when the read failed', () => {
+    mount(
+      jobOf(),
+      { is_freelancer: true },
+      { onReveal: jest.fn(), revealing: true, revealFailed: true },
+    );
+    expect(screen.getByTestId('gig-contact-view')).toBeDisabled();
+    expect(screen.getByTestId('gig-contact-reveal-error')).toHaveTextContent(
+      'gigJobs.contact.viewFailed',
+    );
+  });
+
+  it('lets a freelancer show interest, and confirms once the gig carries the swapped contact', async () => {
     request.mockResolvedValue({ expressGigInterest: jobOf({ viewer_interested: true }) });
-    const onChanged = mount(jobOf(), { is_freelancer: true });
+    const onChanged = jest.fn();
+    const viewer = { is_freelancer: true };
+    const view = mount(jobOf(), viewer, { onChanged });
     fireEvent.press(screen.getByTestId('gig-interest-open'));
     await act(async () => {
       fireEvent.press(await screen.findByTestId('gig-interest-submit'));
@@ -176,26 +214,8 @@ describe('GigViewerActions', () => {
     await waitFor(() =>
       expect(onChanged).toHaveBeenCalledWith(expect.objectContaining({ viewer_interested: true })),
     );
-  });
-  it('confirms the share once the gig comes back carrying the swapped contact', async () => {
-    request.mockResolvedValue({ expressGigInterest: jobOf({ viewer_interested: true }) });
-    const onChanged = jest.fn();
-    const view = renderWithProviders(
-      <GigViewerActions job={jobOf()} viewer={{ is_freelancer: true }} onChanged={onChanged} />,
-    );
-    fireEvent.press(screen.getByTestId('gig-interest-open'));
-    await act(async () => {
-      fireEvent.press(await screen.findByTestId('gig-interest-submit'));
-    });
-    await waitFor(() => expect(onChanged).toHaveBeenCalled());
-    view.rerender(
-      <GigViewerActions
-        job={jobOf({ viewer_interested: true })}
-        viewer={{ is_freelancer: true }}
-        onChanged={onChanged}
-      />,
-    );
-    expect(screen.getByTestId('gig-interest-sent')).toHaveTextContent(/gigJobs.interest.sent/);
+    view.rerender(dock(jobOf({ viewer_interested: true }), viewer, { onChanged }));
+    expect(screen.getByTestId('gig-dock-note')).toHaveTextContent('gigJobs.interest.sent');
   });
 
   it('closes the interest sheet without sharing anything', async () => {
@@ -313,17 +333,30 @@ describe('GigInterestsList', () => {
     expect(screen.queryByText('gigJobs.interests.empty')).toBeNull();
   });
 
-  it('lists each freelancer with their contact, skills and message', async () => {
+  it('lists each freelancer with their initial, contact, skills and message', async () => {
     request.mockResolvedValue({
-      gigJobInterests: [interest('i1'), interest('i2', { skills: [], message: '' })],
+      gigJobInterests: [
+        interest('i1'),
+        interest('i2', {
+          skills: [],
+          message: '',
+          freelancer_name: 'meena',
+          contact: { name: 'Meena', phone: '', email: '' },
+        }),
+      ],
     });
     renderWithProviders(<GigInterestsList jobId="g1" />);
     expect(await screen.findByText('Freelancer i1')).toBeOnTheScreen();
     expect(request).toHaveBeenCalledWith(GigJobInterestsDocument, { job_id: 'g1' }, AUTH);
-    expect(screen.getByText('Freelancer i2')).toBeOnTheScreen();
-    expect(screen.getAllByText('DJ')).toHaveLength(1);
+    expect(screen.getByRole('heading', { name: 'gigJobs.interests.count' })).toBeOnTheScreen();
+    expect(screen.getByText('M', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getAllByText('DJ, MC')).toHaveLength(1);
     expect(screen.getByText('Available all month')).toBeOnTheScreen();
+    expect(screen.getByText('Ravi · +91 99999 00000 · ravi@x.com')).toBeOnTheScreen();
+    expect(screen.getByText('Meena')).toBeOnTheScreen();
     expect(screen.getByTestId('gig-interest-i1-call')).toBeOnTheScreen();
+    expect(screen.queryByTestId('gig-interest-i2-call')).toBeNull();
+    expect(screen.getAllByTestId('gig-contact-notice')).toHaveLength(1);
   });
 
   it('says nobody has shown interest yet', async () => {

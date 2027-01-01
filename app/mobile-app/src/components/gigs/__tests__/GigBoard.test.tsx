@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen } from '@testing-library/react-native';
 import type { GigCategory, GigJobFilter, GigJobRow } from '@duncit/utils';
 
 import { renderWithProviders } from '@/utils/test-utils';
@@ -19,23 +19,29 @@ jest.mock('@/hooks/useDateFormat', () => ({
   useDateFormat: () => ({ formatDay: (key: string) => `day:${key}` }),
 }));
 jest.mock('@/hooks/useDebouncedValue', () => ({ useDebouncedValue: (value: string) => value }));
-const mockPicker = jest.fn();
-jest.mock('@/components/LocationPickerField/LocationPickerField', () => ({
-  LocationPickerField: (props: {
-    locationId: string;
-    onChange: (locationId: string, locality: string) => void;
-    [key: string]: unknown;
+const mockDialog = jest.fn();
+jest.mock('@/components/LocationDialog', () => ({
+  LocationDialog: (props: {
+    open: boolean;
+    onClose: () => void;
+    onApply: (picked: { id: string }) => void;
   }) => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { Pressable } = require('react-native');
-    mockPicker(props);
+    mockDialog(props);
+    if (!props.open) return null;
     return (
-      <Pressable
-        testID="pick-city"
-        onPress={() => props.onChange(props.locationId ? '' : 'loc9', '')}
-      />
+      <>
+        <Pressable testID="pick-city" onPress={() => props.onApply({ id: 'loc9' })} />
+        <Pressable testID="close-city" onPress={props.onClose} />
+      </>
     );
   },
+}));
+jest.mock('@/hooks/useLocations', () => ({
+  useLocations: () => ({
+    locations: [{ id: 'loc1', city: 'Lucknow', location_name: 'Lucknow' }],
+  }),
 }));
 
 const rowOf = (patch: Record<string, unknown> = {}) =>
@@ -125,24 +131,20 @@ describe('GigJobCard', () => {
     expect(screen.getByTestId('gig-card-g1').props['aria-label']).toBe('Wedding DJ');
   });
 
-  it('shows the title, category, date, place, budget, openings, interest and poster', () => {
+  it('shows the title, kind, category, date, place, budget, openings, interest and poster', () => {
     mount(rowOf());
     expect(screen.getByText('Wedding DJ')).toBeOnTheScreen();
-    expect(screen.getByText('Music')).toBeOnTheScreen();
+    expect(screen.getByText(/· Music$/)).toBeOnTheScreen();
     expect(screen.getByText('day:2030-02-14')).toBeOnTheScreen();
-    expect(screen.getByText('gigJobs.card.openings|2')).toBeOnTheScreen();
-    expect(screen.getByText('gigJobs.card.interested|4')).toBeOnTheScreen();
+    expect(
+      screen.getByText('gigJobs.card.openings|2 · gigJobs.card.interested|4'),
+    ).toBeOnTheScreen();
     expect(screen.getByText(/^gigJobs\.card\.postedBy\|Asha,/)).toBeOnTheScreen();
   });
 
   it('shows the first three roles and how many more', () => {
     mount(rowOf());
     expect(screen.getByText('DJ · MC · Sound +2')).toBeOnTheScreen();
-  });
-
-  it('shows all the roles with no count when there are three or fewer', () => {
-    mount(rowOf({ roles: ['DJ', 'MC'] }));
-    expect(screen.getByText('DJ · MC')).toBeOnTheScreen();
   });
 
   it('says there is no date and that the budget is open', () => {
@@ -236,18 +238,25 @@ describe('GigList', () => {
 describe('GigFilters', () => {
   beforeEach(() => jest.clearAllMocks());
 
-  const CATEGORIES: GigCategory[] = [{ id: 'cat1', title: 'Music', examples: [] }];
+  const CATEGORIES: GigCategory[] = [{ id: 'cat1', title: 'Music & Sound', examples: [] }];
   const mount = (value: GigJobFilter = {}) => {
     const onChange = jest.fn();
     renderWithProviders(<GigFilters categories={CATEGORIES} value={value} onChange={onChange} />);
     return onChange;
   };
+  const openCities = () =>
+    act(async () => {
+      fireEvent.press(screen.getByTestId('gig-filter-city'));
+    });
 
   it('shows the search, the city and every category with an all option', () => {
     mount({ search: 'dj' });
     expect(screen.getByTestId('gig-filter-search').props.value).toBe('dj');
     expect(screen.getByTestId('gig-filter-category-')).toBeOnTheScreen();
-    expect(screen.getByTestId('gig-filter-category-cat1')).toBeOnTheScreen();
+    expect(screen.getByTestId('gig-filter-category-cat1').props['aria-label']).toBe(
+      'Music & Sound',
+    );
+    expect(screen.getByText('Music')).toBeOnTheScreen();
     expect(screen.getByText('gigJobs.board.allCategories')).toBeOnTheScreen();
   });
 
@@ -276,32 +285,32 @@ describe('GigFilters', () => {
     expect(onChange).toHaveBeenLastCalledWith({ search: '', category_id: null });
   });
 
-  it('hands the shared picker the filter city and the board wording', () => {
-    mount({ search: '', location_id: 'loc1' });
-    const props = mockPicker.mock.calls[0][0];
-    expect(props).toMatchObject({ locationId: 'loc1', locality: '', testID: 'gig-filter' });
-    expect(props.copy).toMatchObject({
-      label: 'gigJobs.board.city',
-      placeholder: 'gigJobs.board.allCities',
-      clear: 'gigJobs.board.allCities',
-    });
-    expect(props.copy.cityAria('Lucknow')).toBe('gigJobs.form.cityAria|Lucknow');
+  it('names the filter city, opens the city list on it and clears it', () => {
+    const onChange = mount({ search: '', location_id: 'loc1' });
+    expect(screen.getByText('Lucknow')).toBeOnTheScreen();
+    expect(mockDialog.mock.calls[0][0]).toMatchObject({ open: false, initialLocationId: 'loc1' });
+    fireEvent.press(screen.getByTestId('gig-filter-city-clear'));
+    expect(onChange).toHaveBeenLastCalledWith({ search: '', location_id: null });
   });
 
-  it('shows no city when the filter has none', () => {
-    mount({ search: '' });
-    expect(mockPicker.mock.calls[0][0].locationId).toBe('');
-  });
-
-  it('sets the city when one is picked, and clears it when the picker answers blank', () => {
+  it('reads "All cities" with no city, and sets the one picked', async () => {
     const onChange = mount({ search: '' });
-    fireEvent.press(screen.getByTestId('pick-city'));
+    expect(screen.getByText('gigJobs.board.allCities')).toBeOnTheScreen();
+    expect(screen.queryByTestId('gig-filter-city-clear')).toBeNull();
+    await openCities();
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('pick-city'));
+    });
     expect(onChange).toHaveBeenLastCalledWith({ search: '', location_id: 'loc9' });
   });
 
-  it('clears the city to null when the picker answers blank', () => {
-    const onChange = mount({ search: '', location_id: 'loc1' });
-    fireEvent.press(screen.getByTestId('pick-city'));
-    expect(onChange).toHaveBeenLastCalledWith({ search: '', location_id: null });
+  it('closes the city list without a pick', async () => {
+    const onChange = mount({ search: '' });
+    await openCities();
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('close-city'));
+    });
+    expect(screen.queryByTestId('pick-city')).toBeNull();
+    expect(onChange).not.toHaveBeenCalled();
   });
 });

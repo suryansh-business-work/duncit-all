@@ -1,17 +1,13 @@
 import { useMutation } from '@apollo/client/react';
-import { Stack } from '@mui/material';
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import { notifyError, notifySuccess, useConfirm } from '@duncit/dialogs';
-import { gigJobEditPath, type GigJob } from '@duncit/utils';
+import type { GigJob } from '@duncit/utils';
 import { SET_GIG_JOB_STATUS } from '../documents';
-import { useGigSurface } from '../GigSurfaceProvider';
 
-/** The poster's controls: edit, and close (after a confirm) or reopen. */
+/** The poster's close (after a confirm) or reopen; Edit sits in the header. */
 export default function GigOwnerActions({ job }: Readonly<{ job: GigJob }>) {
   const { t } = useTranslation();
-  const { go } = useGigSurface();
   const confirm = useConfirm();
   const [setStatus, { loading }] = useMutation(SET_GIG_JOB_STATUS);
   const open = job.status === 'OPEN';
@@ -35,13 +31,15 @@ export default function GigOwnerActions({ job }: Readonly<{ job: GigJob }>) {
   };
 
   return (
-    <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
-      <DuncitButton variant="contained" startIcon={<EditOutlinedIcon />} onClick={() => go(gigJobEditPath(job.id))}>
-        {t('gigJobs.detail.edit')}
-      </DuncitButton>
-      <DuncitButton variant="outlined" color={open ? 'error' : 'primary'} onClick={toggle} loading={loading} disabled={loading}>
-        {open ? t('gigJobs.detail.close') : t('gigJobs.detail.reopen')}
-      </DuncitButton>
-    </Stack>
+    <DuncitButton
+      variant="outlined"
+      color={open ? 'error' : 'primary'}
+      onClick={toggle}
+      loading={loading}
+      disabled={loading}
+      sx={{ borderRadius: 999, minHeight: 48, flex: 1 }}
+    >
+      {open ? t('gigJobs.detail.close') : t('gigJobs.detail.reopen')}
+    </DuncitButton>
   );
 }

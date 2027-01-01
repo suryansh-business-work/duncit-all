@@ -1,30 +1,28 @@
 import { useEffect, useState } from 'react';
-import { MenuItem, Stack, TextField } from '@mui/material';
+import { InputBase, Stack } from '@mui/material';
+import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import { useTranslation } from '@duncit/app-settings';
-import { useAdminLocations } from '@duncit/location';
 import { useDebouncedValue } from '@duncit/ui';
-import {
-  GIG_FILTER_SETTLE_MS,
-  clubCityName,
-  settledGigFilter,
-  type GigCategory,
-  type GigJobFilter,
-} from '@duncit/utils';
+import { GIG_FILTER_SETTLE_MS, settledGigFilter, type GigCategory, type GigJobFilter } from '@duncit/utils';
+import GigCategoryStrip from './GigCategoryStrip';
+import GigCityPill from './GigCityPill';
+import type { GigCity } from './useGigCities';
 
 interface Props {
   categories: readonly GigCategory[];
+  cities: readonly GigCity[];
   value: GigJobFilter;
   onChange: (next: GigJobFilter) => void;
 }
 
 /**
- * Free-text search, category and city. The search settles before it queries;
- * the city is a pick from the admin Location list (the viewer's selected city
- * until they change it), so "Lu" can no longer miss Lucknow.
+ * One search bar with the city inside it, then the categories. The search
+ * settles before it queries; the city is a pick from the admin Location list
+ * (the viewer's selected city until they change it), so "Lu" can no longer
+ * miss Lucknow.
  */
-export default function GigFilters({ categories, value, onChange }: Readonly<Props>) {
+export default function GigFilters({ categories, cities, value, onChange }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { locations } = useAdminLocations();
   const [search, setSearch] = useState(value.search ?? '');
   const settled = useDebouncedValue(search, GIG_FILTER_SETTLE_MS);
 
@@ -34,47 +32,40 @@ export default function GigFilters({ categories, value, onChange }: Readonly<Pro
   }, [settled, value, onChange]);
 
   return (
-    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-      <TextField
-        label={t('gigJobs.board.search')}
-        value={search}
-        onChange={(event) => setSearch(event.target.value)}
-        size="small"
-        fullWidth
-        type="search"
-      />
-      <TextField
-        select
-        label={t('gigJobs.board.category')}
+    <Stack spacing={2}>
+      <Stack
+        direction="row"
+        spacing={1}
+        sx={{
+          alignItems: 'center',
+          minHeight: 52,
+          pl: 2,
+          pr: 0.75,
+          borderRadius: 999,
+          bgcolor: 'background.paper',
+          '&:focus-within': { outline: 2, outlineStyle: 'solid', outlineColor: 'primary.main' },
+        }}
+      >
+        <SearchRoundedIcon aria-hidden sx={{ color: 'text.secondary' }} />
+        <InputBase
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder={t('gigJobs.board.search')}
+          slotProps={{ input: { 'aria-label': t('gigJobs.board.search') } }}
+          sx={{ flex: 1, minWidth: 0 }}
+        />
+        <GigCityPill
+          cities={cities}
+          value={value.location_id}
+          onChange={(locationId) => onChange({ ...value, location_id: locationId })}
+        />
+      </Stack>
+      <GigCategoryStrip
+        categories={categories}
         value={value.category_id ?? ''}
-        onChange={(event) => onChange({ ...value, category_id: event.target.value || null })}
-        size="small"
-        fullWidth
-      >
-        <MenuItem value="">{t('gigJobs.board.allCategories')}</MenuItem>
-        {categories.map((category) => (
-          <MenuItem key={category.id} value={category.id}>
-            {category.title}
-          </MenuItem>
-        ))}
-      </TextField>
-      <TextField
-        select
-        label={t('gigJobs.board.city')}
-        // A city the list no longer offers (switched off since) reads as "All cities".
-        value={locations.some((location) => location.id === value.location_id) ? value.location_id : ''}
-        onChange={(event) => onChange({ ...value, location_id: event.target.value || null })}
-        size="small"
-        fullWidth
-        data-testid="gig-filter-city"
-      >
-        <MenuItem value="">{t('gigJobs.board.allCities')}</MenuItem>
-        {locations.map((location) => (
-          <MenuItem key={location.id} value={location.id}>
-            {clubCityName({ id: location.id, city: location.city, location_name: location.location_name ?? '' })}
-          </MenuItem>
-        ))}
-      </TextField>
+        onChange={(categoryId) => onChange({ ...value, category_id: categoryId || null })}
+      />
     </Stack>
   );
 }

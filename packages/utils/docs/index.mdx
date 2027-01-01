@@ -5226,6 +5226,12 @@ native included — shares:
   `toFreelancerInput` (drops skills no chosen category offers). Phones go out compacted. The place
   goes out as `location_id` + `locality`, never a typed city; a gig or profile saved before the
   picker loads with no city, so its editor asks for one. Demo: **utils › gig-jobs-place-and-contact**.
+- **How a gig is drawn** (`gig-jobs-ui`) — `gigCategoryIconKey(title)` names the picture a category
+  gets (each app maps it to its own icons), `gigCategoryShortTitle` fits it under a tile,
+  `gigRolesText` puts the roles on one line ("DJ · Chef · Host +2"), and the post form's three
+  steps are `GIG_FORM_STEPS` (set up with `gigJobFormOptions`) with `gigFormStepMoves` (forward once the step's fields pass, back to
+  the step holding a refused field), `gigFormStepFields`, `gigFormStepOf`, `gigFormStepKeys` and
+  `gigFormNextKey`. Demo: **utils › gig-jobs-how-a-gig-is-drawn**.
 
 ## A venue's food menu and its QR order — `venue-food`
 

@@ -2,6 +2,7 @@ import { useAppPopupStore } from '@/stores/app-popup.store';
 import { useHiddenVenueOptionsStore } from '@/stores/hidden-venue-options.store';
 import { useAuthStore } from '@/stores/auth.store';
 import { useLocationStore } from '@/stores/location.store';
+import { useLoyaltyTeaserStore } from '@/stores/loyalty-teaser.store';
 import { useCoinBalanceStore, useCoinLedgerStore } from '@/stores/coin.store';
 import { resetNotifications } from '@/stores/notifications.store';
 
@@ -28,6 +29,8 @@ export async function endSession(): Promise<void> {
   // and flash in the next user's sidebar while their own balance loads.
   useCoinBalanceStore.getState().reset();
   useCoinLedgerStore.getState().reset();
+  // Referral terms are read per account, so they go with it.
+  useLoyaltyTeaserStore.getState().reset();
   // Which popups somebody has already closed is per-account, so the cached
   // answer must not decide what the NEXT user who signs in on this phone sees.
   useAppPopupStore.getState().reset();

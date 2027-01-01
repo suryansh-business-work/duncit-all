@@ -2654,6 +2654,15 @@ export {
   type GroupableLine,
 } from './chat-grouping';
 export {
+  LOYALTY_TEASER_COLORS,
+  LOYALTY_TEASER_MS,
+  loyaltyTeaserSlides,
+  smallestGiftAmount,
+  splitAround,
+  type LoyaltyTeaserFace,
+  type LoyaltyTeaserSlide,
+} from './loyalty-teaser';
+export {
   CHAT_HISTORY_PAGE,
   CHAT_HISTORY_TRIGGER_PX,
   anchoredScrollTop,

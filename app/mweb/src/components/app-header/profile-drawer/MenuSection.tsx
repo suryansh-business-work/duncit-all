@@ -5,11 +5,21 @@ import { RADIUS, SURFACE_SX } from '../../../theme';
 import { profileIcon } from './profileIcons';
 import type { ProfileIconKey } from './profileSections';
 
+/** What the card shows instead of its icon and line while it is closed. */
+export interface MenuSectionTeaser {
+  art: ReactNode;
+  caption: ReactNode;
+  /** Drawn over the header; never takes a press. */
+  shine: ReactNode;
+}
+
 interface Props {
   id: string;
   icon: ProfileIconKey;
   title: string;
   subtitle: string;
+  teaser?: MenuSectionTeaser | null;
+  onOpen?: () => void;
   children: ReactNode;
 }
 
@@ -20,9 +30,14 @@ interface Props {
  * hairline in the same card. The header is a real button (Enter/Space) with
  * `aria-expanded`; the opened rows are a region named by the title. Native twin: Sidebar/SidebarSection.
  */
-export default function MenuSection({ id, icon, title, subtitle, children }: Readonly<Props>) {
+export default function MenuSection({ id, icon, title, subtitle, teaser, onOpen, children }: Readonly<Props>) {
   const [open, setOpen] = useState(false);
   const rows = Children.toArray(children).filter(isValidElement);
+  const shown = open ? null : teaser;
+  const toggle = () => {
+    if (!open) onOpen?.();
+    setOpen((v) => !v);
+  };
 
   return (
     <Box sx={{ px: 2, pb: 1.5 }}>
@@ -30,12 +45,17 @@ export default function MenuSection({ id, icon, title, subtitle, children }: Rea
         <ButtonBase
           data-testid={`sidebar-section-${id}-toggle`}
           aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
+          // The moving words are decoration to a screen reader: the name stays put.
+          aria-label={shown ? `${title} ${subtitle}` : undefined}
+          onClick={toggle}
           sx={{
             width: '100%',
             display: 'flex',
             alignItems: 'center',
             gap: 1.5,
+            position: 'relative',
+            overflow: 'hidden',
+            borderRadius: 'inherit',
             minHeight: 68,
             px: 2,
             py: 1.5,
@@ -44,35 +64,39 @@ export default function MenuSection({ id, icon, title, subtitle, children }: Rea
             '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 },
           }}
         >
-          <Box
-            component="span"
-            aria-hidden
-            sx={{
-              width: 40,
-              height: 40,
-              flexShrink: 0,
-              borderRadius: `${RADIUS.tooltip}px`,
-              display: 'grid',
-              placeItems: 'center',
-              bgcolor: 'action.hover',
-              color: 'secondary.main',
-              '& svg': { fontSize: 22 },
-            }}
-          >
-            {profileIcon(icon)}
-          </Box>
+          {shown?.art ?? (
+            <Box
+              component="span"
+              aria-hidden
+              sx={{
+                width: 40,
+                height: 40,
+                flexShrink: 0,
+                borderRadius: `${RADIUS.tooltip}px`,
+                display: 'grid',
+                placeItems: 'center',
+                bgcolor: 'action.hover',
+                color: 'secondary.main',
+                '& svg': { fontSize: 22 },
+              }}
+            >
+              {profileIcon(icon)}
+            </Box>
+          )}
           <Box component="span" sx={{ flex: 1, minWidth: 0 }}>
             <Typography component="span" noWrap sx={{ display: 'block', fontSize: 15, fontWeight: 700 }}>
               {title}
             </Typography>
-            <Typography
-              component="span"
-              data-testid={`sidebar-section-${id}-subtitle`}
-              noWrap
-              sx={{ display: 'block', fontSize: 12, color: 'text.secondary' }}
-            >
-              {subtitle}
-            </Typography>
+            {shown?.caption ?? (
+              <Typography
+                component="span"
+                data-testid={`sidebar-section-${id}-subtitle`}
+                noWrap
+                sx={{ display: 'block', fontSize: 12, color: 'text.secondary' }}
+              >
+                {subtitle}
+              </Typography>
+            )}
           </Box>
           <ChevronRightIcon
             aria-hidden
@@ -84,6 +108,7 @@ export default function MenuSection({ id, icon, title, subtitle, children }: Rea
               '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
             }}
           />
+          {shown?.shine}
         </ButtonBase>
         <Collapse in={open} timeout="auto" unmountOnExit>
           <Box role="region" aria-label={title}>

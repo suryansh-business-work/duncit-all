@@ -35,6 +35,9 @@ jest.mock('@react-navigation/native', () => ({
   // The menu pushes its pages as a dispatched action; the name is what matters.
   StackActions: { push: (...args: unknown[]) => mockPush(...args) },
 }));
+jest.mock('@/components/Sidebar/loyalty/useLoyaltyTeaser', () => ({
+  useLoyaltyTeaser: () => ({ line: null, moving: false, rest: jest.fn() }),
+}));
 jest.mock('@/hooks/useLogout', () => ({ useLogout: () => jest.fn() }));
 jest.mock('@/services/secure-storage', () => ({
   getItem: jest.fn(async () => null),

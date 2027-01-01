@@ -27,6 +27,9 @@ jest.mock('@/services/secure-storage', () => ({
   getItem: jest.fn(async () => null),
   setItem: jest.fn(async () => undefined),
 }));
+jest.mock('@/components/Sidebar/loyalty/useLoyaltyTeaser', () => ({
+  useLoyaltyTeaser: () => ({ line: null, moving: false, rest: jest.fn() }),
+}));
 jest.mock('@/hooks/useLogout', () => ({ useLogout: () => mockLogout }));
 jest.mock('@/hooks/useActiveAds', () => ({
   useActiveAds: () => ({ ads: [], loading: false }),

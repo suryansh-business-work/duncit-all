@@ -5612,6 +5612,10 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       sectionExplore: 'Explore & Community',
       sectionWork: 'Work & Earnings',
       sectionLoyalty: 'Loyalty',
+      // The closed Loyalty card cycles through these.
+      loyaltyRefer: 'Refer a friend, get {coins} Duncit Coins',
+      loyaltyFriend: 'Your friend gets {coins} coins too',
+      loyaltyGift: 'Gift cards from {amount}',
       sectionShopping: 'Shopping & Orders',
       sectionAccount: 'Account & Preferences',
       sectionSupport: 'Support & Legal',

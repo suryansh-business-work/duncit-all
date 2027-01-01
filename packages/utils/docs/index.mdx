@@ -6592,3 +6592,16 @@ const corners = chatBubbleCorners(mine, edges); // radii in px
 isNewerChatLine(message.createdAt, newestAtOpen); // only these animate in
 chatRoomInitials('Cricket Champs Indirapuram'); // 'CC', the header tile
 ```
+
+## The menu's Loyalty teaser — `loyalty-teaser`
+
+The lines the closed Loyalty card cycles through on both apps. The numbers are
+the server's; a line without its number, or whose row is hidden, is left out.
+
+```ts
+import { loyaltyTeaserSlides, smallestGiftAmount, splitAround } from '@duncit/utils';
+
+const slides = loyaltyTeaserSlides({ items, coins, giftAmount: '₹500' });
+smallestGiftAmount(settings); // cheapest preset, else the minimum
+splitAround('get 50 coins', '50'); // ['get ', '50', ' coins']
+```

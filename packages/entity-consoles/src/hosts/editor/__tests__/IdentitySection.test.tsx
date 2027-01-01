@@ -71,9 +71,11 @@ describe('Host IdentitySection', () => {
     await waitFor(() => expect(form().getValues('full_name')).toBe('Only Name'));
     expect(form().getValues('email')).toBe('');
     expect(form().getValues('phone')).toBe('');
+    // Wait for the first list to go, so the second pick cannot land on a closing option.
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
 
     fireEvent.mouseDown(screen.getByRole('combobox', { name: /Duncit account/ }));
-    fireEvent.click(await screen.findByText('only@example.com'));
+    fireEvent.click(await screen.findByRole('option', { name: /only@example\.com/ }));
     await waitFor(() => expect(form().getValues('email')).toBe('only@example.com'));
     expect(form().getValues('full_name')).toBe('');
   });

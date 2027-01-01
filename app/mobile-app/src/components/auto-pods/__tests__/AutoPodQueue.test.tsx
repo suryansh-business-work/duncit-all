@@ -18,8 +18,8 @@ jest.mock('@/components/auto-pods/AutoPodCard', () => ({
     earnings,
   }: {
     row: { id: string };
-    action: unknown;
-    earningsAction: unknown;
+    action: (dismiss: () => void) => unknown;
+    earningsAction: (dismiss: () => void) => unknown;
     earnings: number | null;
   }) => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -27,8 +27,8 @@ jest.mock('@/components/auto-pods/AutoPodCard', () => ({
     return (
       <View testID={`card-${row.id}`}>
         <RNText testID={`earn-${row.id}`}>{String(earnings)}</RNText>
-        {action}
-        {earningsAction}
+        {action(() => undefined)}
+        {earningsAction(() => undefined)}
       </View>
     );
   },

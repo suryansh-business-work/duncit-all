@@ -42,6 +42,8 @@ interface SectionProps extends AutoPodCardChrome {
   renderAction: (row: AutoPodRow) => ReactNode;
   renderEarningsAction: (row: AutoPodRow) => ReactNode;
   earnings: Readonly<Record<string, number>>;
+  /** Rows this viewer is already on. */
+  mine: boolean;
 }
 
 /** One titled block of cards. Hoisted to module scope so it is never redefined
@@ -53,11 +55,12 @@ function AutoPodSection({
   renderAction,
   renderEarningsAction,
   earnings,
+  mine,
   ...chrome
 }: Readonly<SectionProps>) {
   return (
     <Box data-testid={`auto-pod-section-${sectionKey}`}>
-      <Typography variant="subtitle2" gutterBottom sx={{ color: 'text.secondary' }}>
+      <Typography variant="overline" component="h2" sx={{ display: 'block', color: 'text.secondary', fontWeight: 600, mb: 1 }}>
         {heading}
       </Typography>
       <Grid container spacing={2}>
@@ -68,6 +71,7 @@ function AutoPodSection({
               action={renderAction(row)}
               earningsAction={renderEarningsAction(row)}
               earnings={earnings[row.id] ?? null}
+              mine={mine}
               {...chrome}
             />
           </Grid>
@@ -140,6 +144,7 @@ export function AutoPodQueue({
           rows={section.rows}
           renderAction={section.key === 'actionable' ? renderAction : mineAction}
           renderEarningsAction={renderEarningsAction ?? noNode}
+          mine={section.key !== 'actionable'}
           earnings={earnings ?? NO_EARNINGS}
           {...chrome}
         />

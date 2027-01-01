@@ -84,12 +84,15 @@ export function ClubAutoPodsScreen() {
     );
   };
 
-  const renderAction = (row: AutoPodRow) =>
+  const renderAction = (row: AutoPodRow, dismiss: () => void) =>
     autoPodActionable(row, 'club') ? (
       <DuncitButton
         testID={`auto-pod-claim-${row.id}`}
         label={labels.claimForClubCta}
-        onPress={() => setOfferId(row.id)}
+        onPress={() => {
+          dismiss();
+          setOfferId(row.id);
+        }}
         fullWidth
       />
     ) : null;

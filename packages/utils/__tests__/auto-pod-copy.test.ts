@@ -46,7 +46,7 @@ const BUNDLE_KEYS = [
   'liveNow', 'viewPod', 'cancelled', 'expired', 'claimedElsewhere', 'dismiss',
   'emptyVenue', 'emptyHost', 'emptyClub',
   'noSlots', 'addAvailability', 'loadFailed', 'retry',
-  'viewEarningsCta', 'earningsTitle', 'earningsSpacesHint', 'earningsSpaceCapacity',
+  'viewDetails', 'viewEarningsCta', 'earningsTitle', 'earningsSpacesHint', 'earningsSpaceCapacity',
   'earningsWholeVenue', 'earningsNoSpaces', 'earningsFormula', 'earningsTotalSpots',
   'earningsAddPrice', 'earningsPricePositive', 'earningsEnterPrice', 'earningsUnknown',
   'close', 'closeAria',

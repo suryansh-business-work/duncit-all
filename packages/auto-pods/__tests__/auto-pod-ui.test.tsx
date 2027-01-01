@@ -10,7 +10,7 @@ import type { ReactNode } from 'react';
 import { type MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { mwebAutoPodLabels, shellPodKindLabels, type AutoPodLocation, type AutoPodRow } from '@duncit/utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -94,13 +94,17 @@ describe('AutoPodTicks', () => {
     expect(partial.container.innerHTML).not.toBe('');
   });
 
-  it('renders at either size', () => {
-    for (const size of ['small', 'medium'] as const) {
-      const { container } = render(
-        <AutoPodTicks row={{ venue_claim: null, host_claim: null, club_claim: null }} labels={labels} size={size} />
-      );
-      expect(container.innerHTML).not.toBe('');
-    }
+  it('says in words who has enrolled and who is still to', () => {
+    render(
+      <AutoPodTicks
+        row={{ venue_claim: VENUE_CLAIM, host_claim: null, club_claim: null }}
+        labels={labels}
+      />
+    );
+
+    expect(screen.getByTestId('auto-pod-tick-venue').textContent).toContain(labels.tickDone);
+    expect(screen.getByTestId('auto-pod-tick-host').textContent).toContain(labels.tickPending);
+    expect(screen.getByTestId('auto-pod-tick-club').textContent).toContain(labels.tickPending);
   });
 });
 
@@ -111,7 +115,14 @@ describe('AutoPodCard', () => {
     );
 
     expect(container.textContent).toContain('Weekly Badminton');
-    expect(container.textContent).toContain('₹250');
+    expect(container.textContent).toContain(labels.expectedEarnings('₹1400'));
+    // The price is one tap away, not on the card.
+    expect(container.textContent).not.toContain('₹250');
+
+    fireEvent.click(screen.getByTestId('auto-pod-details-ap-1'));
+    const sheet = screen.getByRole('dialog');
+    expect(sheet.textContent).toContain('DUN-AP-001');
+    expect(sheet.textContent).toContain('₹250');
   });
 
   it('renders the role action the caller owns', () => {
@@ -321,6 +332,74 @@ const card = (over: Partial<AutoPodRow> = {}) =>
     <AutoPodCard role="host" row={row(over)} labels={labels} formatWhen={formatWhen} formatMoney={formatMoney} />
   );
 
+/** Opens the card's sheet and hands it back. */
+const details = () => {
+  fireEvent.click(screen.getByTestId('auto-pod-details-ap-1'));
+  return screen.getByRole('dialog');
+};
+
+describe('AutoPodCard details sheet', () => {
+  const props = { role: 'venue' as const, labels, formatWhen, formatMoney };
+
+  it('ticks off who has enrolled, and names the city, venue and slot', () => {
+    render(<AutoPodCard {...props} row={row({ venue_claim: VENUE_CLAIM, location: BENGALURU })} />);
+    const sheet = details();
+
+    expect(screen.getByTestId('auto-pod-tick-venue').textContent).toContain(labels.tickDone);
+    expect(screen.getByTestId('auto-pod-tick-host').textContent).toContain(labels.tickPending);
+    expect(sheet.textContent).toContain(labels.pinnedTo('Bengaluru, Karnataka'));
+    expect(sheet.textContent).toContain('Indiranagar Court');
+    expect(sheet.textContent).toContain('when:2026-09-01T10:00:00.000Z');
+  });
+
+  it('says a virtual offer needs no venue, with no picture to show', () => {
+    render(<AutoPodCard {...props} row={row({ pod_mode: 'VIRTUAL', pod_images_and_videos: [] })} />);
+    const sheet = details();
+
+    expect(sheet.textContent).toContain(labels.virtualPod);
+    expect(sheet.textContent).toContain(labels.unpinned);
+    expect(sheet.querySelector('img')).toBeNull();
+  });
+
+  // The button in the sheet is the card's own, so running it must also put the
+  // sheet away — otherwise the caller's dialog opens underneath it.
+  it('runs the card’s buttons from the sheet and then closes it', async () => {
+    const onEnrol = vi.fn();
+    const onCalculate = vi.fn();
+    render(
+      <AutoPodCard
+        {...props}
+        row={row()}
+        action={<button type="button" onClick={onEnrol}>Enrol</button>}
+        earningsAction={<button type="button" onClick={onCalculate}>Calculate</button>}
+      />
+    );
+
+    fireEvent.click(within(details()).getByRole('button', { name: 'Enrol' }));
+    expect(onEnrol).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+    fireEvent.click(within(details()).getByRole('button', { name: 'Calculate' }));
+    expect(onCalculate).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
+  it('keeps a withdraw button on the card only, and says there who it waits on', () => {
+    const { container } = render(
+      <AutoPodCard {...props} row={row({ venue_claim: VENUE_CLAIM })} mine action={<button type="button">Withdraw</button>} />
+    );
+    expect(container.textContent).toContain(labels.waitingFor(['host', 'club']));
+
+    expect(within(details()).queryByRole('button', { name: 'Withdraw' })).toBeNull();
+  });
+
+  it('closes on Escape', async () => {
+    render(<AutoPodCard {...props} row={row()} />);
+    fireEvent.keyDown(details(), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+});
+
 describe('AutoPodCard details', () => {
   it('names the city an offer is pinned to, and says so when nobody has pinned one', () => {
     expect(card({ location: BENGALURU }).container.textContent).toContain(
@@ -338,8 +417,14 @@ describe('AutoPodCard details', () => {
   });
 
   it('appends the category to the Auto Pod number, and leaves it off when there is none', () => {
-    expect(card().container.textContent).toContain('DUN-AP-001 · Badminton');
-    expect(card({ category_name: null }).container.textContent).toContain('DUN-AP-001');
+    const first = card();
+    expect(details().textContent).toContain('DUN-AP-001 · Badminton');
+    first.unmount();
+
+    card({ category_name: null });
+    const sheet = details();
+    expect(sheet.textContent).toContain('DUN-AP-001');
+    expect(sheet.textContent).not.toContain('DUN-AP-001 ·');
   });
 
   it('states the earnings once the server has worked them out, and says so plainly until then', () => {
@@ -396,7 +481,9 @@ describe('AutoPodCard details', () => {
   });
 
   it('says who the offer is still waiting on, and stops once all three have enrolled', () => {
-    expect(card().container.textContent).toContain(labels.waitingFor(['venue', 'host', 'club']));
+    const first = card();
+    expect(details().textContent).toContain(labels.waitingFor(['venue', 'host', 'club']));
+    first.unmount();
 
     const full = card({
       venue_claim: VENUE_CLAIM,
@@ -409,7 +496,8 @@ describe('AutoPodCard details', () => {
       },
       stage: 'LIVE',
     });
-    expect(full.container.textContent).not.toContain(labels.waitingFor(['venue']));
+    expect(details().textContent).not.toContain('mweb.autoPods.waitingFor');
+    full.unmount();
   });
 
   // A template cover 404s at request time rather than arriving empty, so the
@@ -565,7 +653,7 @@ describe('a virtual offer', () => {
         labels={labels}
       />
     );
-    expect(container.querySelectorAll('.MuiChip-root')).toHaveLength(2);
+    expect(container.querySelectorAll('[data-testid^="auto-pod-tick-"]')).toHaveLength(2);
 
     wrapped(
       <AutoPodCard role="host" row={row({ pod_mode: 'VIRTUAL' })} labels={labels} formatWhen={formatWhen} formatMoney={formatMoney} />

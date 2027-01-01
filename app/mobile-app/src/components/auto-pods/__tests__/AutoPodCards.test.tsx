@@ -1,15 +1,9 @@
-import { Image } from 'react-native';
 import { fireEvent, screen, act } from '@testing-library/react-native';
 import { Text } from 'tamagui';
 import { autoPodCityLabel, autoPodMissingRoles } from '@duncit/utils';
 
 import { AutoPodCard } from '@/components/auto-pods/AutoPodCard';
-import {
-  AutoPodCover,
-  DetailLine,
-  FactChip,
-  ModeTag,
-} from '@/components/auto-pods/AutoPodCard/AutoPodCardParts';
+import { DetailLine, ModeTag } from '@/components/auto-pods/AutoPodCard/AutoPodCardParts';
 import {
   AutoPodEarningsButton,
   autoPodEarningsRenderer,
@@ -122,9 +116,11 @@ describe('AutoPodEarningsButton', () => {
     const open = jest.fn();
     const render = autoPodEarningsRenderer(labels, open);
     const row = makeAutoPodRow({ id: 'ap7' });
-    renderWithProviders(<>{render(row)}</>);
+    const dismiss = jest.fn();
+    renderWithProviders(<>{render(row, dismiss)}</>);
     fireEvent.press(screen.getByTestId('auto-pod-view-earnings-ap7'));
     expect(open).toHaveBeenCalledWith(row);
+    expect(dismiss).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -142,23 +138,6 @@ describe('AutoPodCardParts', () => {
     renderWithProviders(<ModeTag virtual label="Online" />);
     expect(screen.getByText('Online')).toBeOnTheScreen();
     expect(screen.UNSAFE_getByProps({ name: 'videocam' })).toBeTruthy();
-  });
-
-  it('shows a fact chip', () => {
-    renderWithProviders(<FactChip text="Spots: 10" />);
-    expect(screen.getByText('Spots: 10')).toBeOnTheScreen();
-  });
-
-  it('shows the cover image, and a placeholder once the image fails to load', () => {
-    renderWithProviders(<AutoPodCover url="https://cdn/cover.jpg" />);
-    // The soft backdrop, then the whole picture over it.
-    const [backdrop, image] = screen.UNSAFE_getAllByType(Image);
-    expect(backdrop?.props.blurRadius).toBeGreaterThan(0);
-    expect(image?.props.source).toEqual({ uri: 'https://cdn/cover.jpg' });
-    expect(image?.props.contentFit).toBe('contain');
-    act(() => image?.props.onError());
-    expect(screen.UNSAFE_queryAllByType(Image)).toHaveLength(0);
-    expect(screen.UNSAFE_getByProps({ name: 'broken-image' })).toBeTruthy();
   });
 });
 
@@ -178,15 +157,25 @@ describe('AutoPodCard', () => {
       />,
     );
 
-  it('shows the title, number, ticks, an unpinned city and the price and spots', () => {
+  /** Opens the card's details sheet. */
+  const details = () => fireEvent.press(screen.getByTestId('auto-pod-details-ap1'));
+
+  it('keeps the card to the picture, place and money, and the rest behind details', () => {
     mount();
     expect(screen.getByTestId('auto-pod-card-ap1')).toBeOnTheScreen();
     expect(screen.getByText('Morning Run')).toBeOnTheScreen();
+    expect(screen.getByText(labels.unpinned)).toBeOnTheScreen();
+    expect(screen.queryByText('AP-1')).toBeNull();
+    expect(screen.queryByTestId('auto-pod-tick-venue')).toBeNull();
+
+    details();
+    expect(screen.getByTestId('auto-pod-sheet-ap1')).toBeOnTheScreen();
     expect(screen.getByText('AP-1')).toBeOnTheScreen();
     expect(screen.getByTestId('auto-pod-tick-venue')).toBeOnTheScreen();
-    expect(screen.getByText(labels.unpinned)).toBeOnTheScreen();
-    expect(screen.getByText(`${labels.priceLabel}: ₹200`)).toBeOnTheScreen();
-    expect(screen.getByText(`${labels.spotsLabel}: 10`)).toBeOnTheScreen();
+    expect(screen.getByText(labels.priceLabel)).toBeOnTheScreen();
+    expect(screen.getByText('₹200')).toBeOnTheScreen();
+    expect(screen.getByText(labels.spotsLabel)).toBeOnTheScreen();
+    expect(screen.getByText('10')).toBeOnTheScreen();
     expect(screen.getByTestId('auto-pod-mode-tag')).toHaveTextContent(
       new RegExp(labels.modePhysical),
     );
@@ -194,50 +183,98 @@ describe('AutoPodCard', () => {
 
   it('adds the category to the number when there is one', () => {
     mount(makeAutoPodRow({ category_name: 'Running' }));
+    details();
     expect(screen.getByText('AP-1 · Running')).toBeOnTheScreen();
   });
 
-  it('shows the city the offer is pinned to', () => {
+  it('shows the city the offer is pinned to, on the card and in the sheet', () => {
     mount(makeAutoPodRow({ location: autoPodLocation }));
-    expect(screen.getByText(labels.pinnedTo(autoPodCityLabel(autoPodLocation)))).toBeOnTheScreen();
+    const pinned = labels.pinnedTo(autoPodCityLabel(autoPodLocation));
+    expect(screen.getByText(pinned)).toBeOnTheScreen();
+    details();
+    expect(screen.getAllByText(pinned)).toHaveLength(2);
   });
 
   it('shows the venue and the slot window once a venue has enrolled', () => {
     mount(makeAutoPodRow({ venue_claim: venueClaim }));
     expect(screen.getByText('Court Nine')).toBeOnTheScreen();
     expect(screen.getByText(`when:${venueClaim.pod_date_time}`)).toBeOnTheScreen();
+    details();
+    expect(screen.getAllByText('Court Nine')).toHaveLength(2);
+    expect(screen.getAllByText(`when:${venueClaim.pod_date_time}`)).toHaveLength(2);
   });
 
   it('shows no venue lines before a venue has enrolled', () => {
     mount();
+    details();
     expect(screen.queryByText('Court Nine')).toBeNull();
   });
 
   it('marks a virtual offer', () => {
     mount(makeAutoPodRow({ pod_mode: 'VIRTUAL' }));
+    expect(screen.getByText(labels.virtualPod)).toBeOnTheScreen();
+    details();
     expect(screen.getByTestId('auto-pod-mode-tag')).toHaveTextContent(
       new RegExp(labels.modeVirtual),
     );
-    expect(screen.getByText(labels.virtualPod)).toBeOnTheScreen();
+    expect(screen.getAllByText(labels.virtualPod)).toHaveLength(2);
   });
 
-  it('says who will price a template that carries no price, and shows no price chips', () => {
+  it('says who will price a template that carries no price, and shows no price', () => {
     mount(makeAutoPodRow({ pod_amount: 0, no_of_spots: 0 }));
+    details();
     expect(screen.getByTestId('auto-pod-priced-by-host')).toHaveTextContent(labels.pricedByHost);
-    expect(screen.queryByText(`${labels.priceLabel}: ₹0`)).toBeNull();
+    expect(screen.queryByText(labels.priceLabel)).toBeNull();
   });
 
-  it('shows the cover when the offer has an image, and no cover without one', () => {
+  it('shows the thumbnail when the offer has an image, and none without one', () => {
     const { unmount } = mount(
       makeAutoPodRow({ pod_images_and_videos: [{ url: 'https://cdn/a.jpg', type: 'IMAGE' }] }),
     );
-    expect(screen.UNSAFE_getAllByType(Image).map((image) => image.props.source)).toEqual([
-      { uri: 'https://cdn/a.jpg' },
-      { uri: 'https://cdn/a.jpg' },
-    ]);
+    expect(screen.getByTestId('pod-thumb')).toBeOnTheScreen();
     unmount();
     mount();
-    expect(screen.UNSAFE_queryAllByType(Image)).toHaveLength(0);
+    expect(screen.queryByTestId('pod-thumb')).toBeNull();
+    expect(screen.queryByTestId('pod-thumb-fallback')).toBeNull();
+  });
+
+  it('closes the sheet from its close control', () => {
+    mount();
+    details();
+    fireEvent.press(screen.getByTestId('auto-pod-sheet-ap1-backdrop'));
+    expect(screen.queryByTestId('auto-pod-sheet-ap1')).toBeNull();
+  });
+
+  // The button in the sheet is the card's own; it is handed `dismiss` so the
+  // sheet is gone before the caller opens its own.
+  it('lets a button in the sheet put the sheet away', () => {
+    const onPress = jest.fn();
+    mount(makeAutoPodRow(), {
+      action: (dismiss) => (
+        <Text
+          testID="enrol"
+          onPress={() => {
+            dismiss();
+            onPress();
+          }}
+        >
+          enrol
+        </Text>
+      ),
+    });
+    details();
+    const [, inSheet] = screen.getAllByTestId('enrol');
+    fireEvent.press(inSheet!);
+    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId('auto-pod-sheet-ap1')).toBeNull();
+  });
+
+  it('keeps a withdraw button on the card only, and says there who it waits on', () => {
+    const row = makeAutoPodRow({ venue_claim: venueClaim });
+    mount(row, { mine: true, action: () => <Text testID="withdraw">withdraw</Text> });
+    expect(screen.getByText(labels.waitingFor(autoPodMissingRoles(row)))).toBeOnTheScreen();
+    details();
+    expect(screen.getAllByTestId('withdraw')).toHaveLength(1);
   });
 
   it('reads the role own earnings, and says so plainly when it is not known yet', () => {
@@ -262,18 +299,21 @@ describe('AutoPodCard', () => {
   it('says who the offer is still waiting for, and nothing once everyone has enrolled', () => {
     const row = makeAutoPodRow({ venue_claim: venueClaim });
     const { unmount } = mount(row);
+    details();
     expect(screen.getByText(labels.waitingFor(autoPodMissingRoles(row)))).toBeOnTheScreen();
     unmount();
     mount(
       makeAutoPodRow({ venue_claim: venueClaim, host_claim: hostClaim, club_claim: clubClaim }),
+      { mine: true },
     );
+    details();
     expect(screen.queryByText(/waitingFor/)).toBeNull();
   });
 
   it('draws the role button and the earnings control the caller gave it', () => {
     mount(makeAutoPodRow(), {
-      action: <Text testID="the-action">act</Text>,
-      earningsAction: <Text testID="the-earnings">earn</Text>,
+      action: () => <Text testID="the-action">act</Text>,
+      earningsAction: () => <Text testID="the-earnings">earn</Text>,
     });
     expect(screen.getByTestId('the-action')).toBeOnTheScreen();
     expect(screen.getByTestId('the-earnings')).toBeOnTheScreen();

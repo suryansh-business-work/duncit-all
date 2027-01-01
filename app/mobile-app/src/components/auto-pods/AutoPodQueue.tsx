@@ -3,18 +3,24 @@ import { Text, YStack } from 'tamagui';
 import { autoPodQueueSections, type AutoPodCardChrome, type AutoPodRow } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { GroupLabel } from '@/components/host-manage/GroupLabel';
 import { LoadingIndicator } from '@/components/LoadingIndicator';
 import { AutoPodCard } from '@/components/auto-pods/AutoPodCard';
 
-const noAction = () => null;
+/** Draws a row's control; `dismiss` closes the card's details sheet first. */
+export type AutoPodRowControl = (row: AutoPodRow, dismiss: () => void) => ReactNode;
+
+const noAction: AutoPodRowControl = () => null;
 const NO_EARNINGS: Readonly<Record<string, number>> = {};
 
 interface SectionProps extends AutoPodCardChrome {
   heading: string;
   rows: AutoPodRow[];
-  renderAction: (row: AutoPodRow) => ReactNode;
-  renderEarningsAction: (row: AutoPodRow) => ReactNode;
+  renderAction: AutoPodRowControl;
+  renderEarningsAction: AutoPodRowControl;
   earnings: Readonly<Record<string, number>>;
+  /** Rows this viewer is already on. */
+  mine: boolean;
 }
 
 /** One titled block of cards, hoisted to module scope (S6478). */
@@ -24,20 +30,20 @@ function AutoPodSection({
   renderAction,
   renderEarningsAction,
   earnings,
+  mine,
   ...chrome
 }: Readonly<SectionProps>) {
   return (
     <YStack gap={10}>
-      <Text fontSize={14} fontWeight="600" color="$muted">
-        {heading}
-      </Text>
+      <GroupLabel text={heading} />
       {rows.map((row) => (
         <AutoPodCard
           key={row.id}
           row={row}
-          action={renderAction(row)}
-          earningsAction={renderEarningsAction(row)}
+          action={(dismiss) => renderAction(row, dismiss)}
+          earningsAction={(dismiss) => renderEarningsAction(row, dismiss)}
           earnings={earnings[row.id] ?? null}
+          mine={mine}
           {...chrome}
         />
       ))}
@@ -51,11 +57,11 @@ interface Props extends AutoPodCardChrome {
   error: boolean;
   onRetry: () => void;
   /** The role's button for a row it can still act on. */
-  renderAction: (row: AutoPodRow) => ReactNode;
+  renderAction: AutoPodRowControl;
   /** Anything to show on a row this viewer already enrolled in. */
-  renderMineAction?: (row: AutoPodRow) => ReactNode;
+  renderMineAction?: AutoPodRowControl;
   /** The row's "View Potential Earnings" control. */
-  renderEarningsAction?: (row: AutoPodRow) => ReactNode;
+  renderEarningsAction?: AutoPodRowControl;
   /** This viewer's own figures, by Auto Pod id — they beat the server's. */
   earnings?: Readonly<Record<string, number>>;
 }
@@ -118,6 +124,7 @@ export function AutoPodQueue({
           }
           renderEarningsAction={renderEarningsAction ?? noAction}
           earnings={earnings ?? NO_EARNINGS}
+          mine={section.key !== 'actionable'}
           {...chrome}
         />
       ))}

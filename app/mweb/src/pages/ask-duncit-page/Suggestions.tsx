@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Alert, Box, Chip, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
-import { alertText, suggestionText } from '@duncit/utils';
+import { alertText, suggestionText, type AskOrbState } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import AskOrb from './AskOrb';
 import type { Bootstrap } from './queries';
@@ -75,11 +75,11 @@ export function AlertsBar({ alerts, onAsk }: Readonly<AlertsProps>) {
 }
 
 /** The empty conversation: who it is, a greeting by name, and the questions to start from. */
-export function EmptyState({ name, children }: Readonly<{ name?: string | null; children?: ReactNode }>) {
+export function EmptyState({ name, orb, children }: Readonly<{ name?: string | null; orb?: AskOrbState; children?: ReactNode }>) {
   const { t } = useTranslation();
   return (
     <Stack sx={{ alignItems: 'center', textAlign: 'center', gap: 2, py: 2, width: '100%', maxWidth: 480, mx: 'auto' }}>
-      <AskOrb />
+      <AskOrb state={orb} />
       <Stack sx={{ alignItems: 'center', gap: 1, px: 1 }}>
         <Typography variant="h5" component="p" sx={{ fontWeight: 700 }}>
           {name ? t('askDuncit.empty.greeting', { vars: { name } }) : t('askDuncit.empty.greetingAnon')}

@@ -2,7 +2,12 @@ import { memo } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Animated } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
-import { errorKey, type AskDuncitMessageView } from '@duncit/utils';
+import {
+  askOrbAnswerState,
+  errorKey,
+  runningToolTitle,
+  type AskDuncitMessageView,
+} from '@duncit/utils';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -67,9 +72,15 @@ function AnswerCard({ message, voice, speaking, onRate, onSpeak }: Readonly<Answ
   const { t } = useTranslation();
   const done = message.status === 'COMPLETE' || message.status === 'STOPPED';
   const failed = message.status === 'FAILED' || Boolean(message.error_code);
+  const orb = askOrbAnswerState({
+    streaming: message.status === 'STREAMING',
+    hasText: Boolean(message.content),
+    runningStep: Boolean(runningToolTitle(message.tool_calls)),
+    speaking,
+  });
   return (
     <XStack alignSelf="stretch" alignItems="flex-start" gap={8}>
-      <AskAvatar />
+      <AskAvatar state={orb} />
       <YStack
         testID="ask-duncit-answer"
         flex={1}

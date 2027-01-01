@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Box, Chip, Stack, Typography } from '@mui/material';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
-import { errorKey } from '@duncit/utils';
+import { askOrbAnswerState, errorKey, runningToolTitle } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { bubbleRadiusSx } from '../support-chat/calmStyles';
 import ActionCard from './ActionCard';
@@ -51,9 +51,15 @@ function AnswerCard({ message, voice, speaking, onRate, onSpeak }: Readonly<Pick
   const { t } = useTranslation();
   const done = message.status === 'COMPLETE' || message.status === 'STOPPED';
   const failed = message.status === 'FAILED' || Boolean(message.error_code);
+  const orb = askOrbAnswerState({
+    streaming: message.status === 'STREAMING',
+    hasText: Boolean(message.content),
+    runningStep: Boolean(runningToolTitle(message.tool_calls)),
+    speaking,
+  });
   return (
     <Stack direction="row" sx={[{ gap: 1, alignItems: 'flex-start', width: '100%' }, riseInSx(false)]}>
-      <AssistantAvatar />
+      <AssistantAvatar state={orb} />
       <Box data-testid="ask-duncit-answer" sx={{ flex: 1, minWidth: 0, p: 1.75, borderRadius: '6px 20px 20px 20px', bgcolor: 'background.paper' }}>
         <ToolSteps calls={message.tool_calls} />
         <AssistantBody message={message} />

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { ScrollView } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
-import { alertText, suggestionText } from '@duncit/utils';
+import { alertText, suggestionText, type AskOrbState } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -123,8 +123,9 @@ export function AskAlertsBar({
 /** The empty conversation: who it is, a greeting by name, and the questions to start from — the twin of mWeb's EmptyState. */
 export function AskEmptyState({
   name,
+  orb,
   children,
-}: Readonly<{ name?: string | null; children?: ReactNode }>) {
+}: Readonly<{ name?: string | null; orb?: AskOrbState; children?: ReactNode }>) {
   const { t } = useTranslation();
   return (
     <ScrollView
@@ -132,7 +133,7 @@ export function AskEmptyState({
       contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
     >
       <YStack alignItems="center" gap={16} paddingVertical={16} paddingHorizontal={16}>
-        <AskOrb />
+        <AskOrb state={orb} />
         <YStack alignItems="center" gap={8} paddingHorizontal={8}>
           <YStack alignItems="center">
             <Text fontSize={24} fontWeight="700" color="$color" textAlign="center">

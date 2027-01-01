@@ -15,10 +15,17 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('@/hooks/useMe', () => ({ useMe: () => ({ data: { me: { first_name: 'Asha' } } }) }));
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn().mockResolvedValue({}) }));
 jest.mock('@/hooks/useAskDuncit', () => ({ useAskDuncit: jest.fn() }));
+let mockPhase = 'IDLE';
 jest.mock('@/hooks/useAskDuncitVoice', () => ({
   useAskDuncitVoice: () => ({
     speakingId: null,
-    dictation: { phase: 'IDLE', levels: [], start: jest.fn(), stop: jest.fn(), cancel: jest.fn() },
+    dictation: {
+      phase: mockPhase,
+      levels: [],
+      start: jest.fn(),
+      stop: jest.fn(),
+      cancel: jest.fn(),
+    },
     speak: jest.fn(),
   }),
 }));
@@ -76,7 +83,17 @@ function liftAbove(testID: string): number | undefined {
 }
 
 describe('AskDuncitScreen', () => {
-  beforeEach(() => mockAssistant());
+  beforeEach(() => {
+    mockPhase = 'IDLE';
+    mockAssistant();
+  });
+
+  it('has the orb hear the person while the microphone listens', () => {
+    mockPhase = 'LISTENING';
+    renderWithProviders(<AskDuncitScreen />);
+    const web = screen.getByTestId('ask-duncit-orb-web', { includeHiddenElements: true });
+    expect(web.props.source.html).toContain('"state":"listen"');
+  });
 
   it('shows the assistant as an experimental Beta, with what that means', () => {
     renderWithProviders(<AskDuncitScreen />);

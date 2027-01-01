@@ -54,7 +54,7 @@ const calls = {
   speak: vi.fn(),
 };
 
-function show(over: Record<string, unknown> = {}, messages: Message[] = [], streamingId: string | null = null, conversationId: string | null = messages.length ? 'c1' : null) {
+function show(over: Record<string, unknown> = {}, messages: Message[] = [], streamingId: string | null = null, conversationId: string | null = messages.length ? 'c1' : null, phase: 'IDLE' | 'LISTENING' = 'IDLE') {
   hook.ai = {
     ...calls,
     bootstrap: bootstrap(),
@@ -67,7 +67,7 @@ function show(over: Record<string, unknown> = {}, messages: Message[] = [], stre
     handingOver: false,
     ...over,
   };
-  hook.voice = { speak: calls.speak, speakingId: null, dictation: { phase: 'IDLE', levels: [], start: vi.fn(), stop: vi.fn(), cancel: vi.fn() } };
+  hook.voice = { speak: calls.speak, speakingId: null, dictation: { phase, levels: [], start: vi.fn(), stop: vi.fn(), cancel: vi.fn() } };
   return render(
     <MemoryRouter>
       <AskDuncitPage />
@@ -118,6 +118,11 @@ describe('before a chat', () => {
 });
 
 describe('the opening screen', () => {
+  it('has the orb hear the person while the microphone listens', () => {
+    show({}, [], null, null, 'LISTENING');
+    expect(screen.getByTestId('ask-duncit-orb')).toHaveAttribute('data-orb-state', 'listen');
+  });
+
   it('greets the person by name and describes each question', () => {
     show({ bootstrap: bootstrap({ suggestions: [{ id: 's2', label_key: 'askDuncit.suggestions.findPodsNearMe', label: null }] }) });
     expect(screen.getByText(fallbackT('askDuncit.empty.greeting').replace('{name}', 'Asha'))).toBeInTheDocument();

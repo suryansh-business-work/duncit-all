@@ -4275,3 +4275,14 @@ export {
 } from './page-swipe';
 
 export { askDuncitSuggestionCard, type AskDuncitCardIcon, type AskDuncitSuggestionCard } from './ask-duncit-cards';
+export {
+  ASK_ORB_MOTION,
+  askOrbAnswerState,
+  askOrbChannels,
+  askOrbDocument,
+  askOrbStateScript,
+  askOrbVoiceState,
+  type AskOrbColors,
+  type AskOrbDocumentOptions,
+  type AskOrbState,
+} from './ask-duncit-orb';

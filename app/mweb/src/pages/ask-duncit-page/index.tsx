@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { Alert, CircularProgress, Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { useAiSwitchedOff } from '@duncit/user-context';
-import { unavailableKey, type AskDuncitAttachmentView } from '@duncit/utils';
+import { askOrbVoiceState, unavailableKey, type AskDuncitAttachmentView } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useGoBack } from '../../hooks/useGoBack';
 import { useUserInfo } from '../../user-info/useUserInfo';
@@ -101,7 +101,7 @@ export default function AskDuncitPage() {
             voice={Boolean(features?.voice)}
             speakingId={voice.speakingId}
             empty={
-              <EmptyState name={me?.first_name}>
+              <EmptyState name={me?.first_name} orb={askOrbVoiceState(voice.dictation.phase)}>
                 <SuggestionCards suggestions={suggestions} disabled={ai.sending} onPick={send} />
               </EmptyState>
             }

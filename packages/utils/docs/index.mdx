@@ -6578,6 +6578,27 @@ const way = swipeDirection(end.x - start.x, end.y - start.y);
 const to = way && swipeDestination(['/', '/explore', '/clubs', '/venues'], pathname, way);
 ```
 
+## Ask Duncit's orb — `ask-duncit-orb`
+
+The assistant's living picture, the same on both apps: a glass sphere drawn by one WebGL shader inside a
+self-contained page. mWeb shows it in a sandboxed `<iframe srcDoc>`, the native app in a see-through
+WebView, so the two cannot move differently. Its three colours come from the member's theme.
+
+| Export | What it is for |
+| --- | --- |
+| `askOrbDocument({ colors, state, halo?, still? })` | The page. `halo: false` for the small mark; `still` draws one frame per state (a device that asks for reduced motion gets this by itself). |
+| `ASK_ORB_MOTION` | How `idle`, `listen`, `think` and `write` move. |
+| `askOrbVoiceState(phase)` | The state for the microphone: listening, then thinking while the words are read. |
+| `askOrbAnswerState(answer)` | The state beside one answer (think, write, or listen while read aloud), or `null` when it is at rest. |
+| `askOrbStateScript(state)` | What the app injects to change a loaded orb; mWeb posts `{ askOrb: state }` to its frame. |
+
+```ts
+const html = askOrbDocument({ colors: { primary, brand, info }, state: 'idle' });
+const next = askOrbAnswerState({ streaming: true, hasText: false, runningStep: false, speaking: false }); // 'think'
+```
+
+A device with no WebGL shows a plain sphere in the theme colour instead.
+
 ## Ask Duncit's suggestion cards — `ask-duncit-cards`
 
 `askDuncitSuggestionCard(suggestion)` says how a suggested question is drawn on the opening screen: the

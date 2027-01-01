@@ -3,7 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, YStack } from 'tamagui';
-import { unavailableKey, type AskDuncitAttachmentView } from '@duncit/utils';
+import { askOrbVoiceState, unavailableKey, type AskDuncitAttachmentView } from '@duncit/utils';
 
 import { AskComposer } from '@/components/ask-duncit/AskComposer';
 import { AskGround } from '@/components/ask-duncit/AskGround';
@@ -109,7 +109,10 @@ export function AskDuncitScreen() {
                 voice={features.voice}
                 speakingId={voice.speakingId}
                 empty={
-                  <AskEmptyState name={me?.first_name}>
+                  <AskEmptyState
+                    name={me?.first_name}
+                    orb={askOrbVoiceState(voice.dictation.phase)}
+                  >
                     <AskSuggestionCards
                       suggestions={bootstrap.suggestions}
                       disabled={ai.sending}

@@ -4,7 +4,6 @@ import { ClubBulletsSection } from '@/components/details/club/ClubBulletsSection
 import { ClubFaqsSection } from '@/components/details/club/ClubFaqsSection';
 import { ClubHostsRail } from '@/components/details/club/ClubHostsRail';
 import { ClubMomentsRail } from '@/components/details/club/ClubMomentsRail';
-import { ClubPodsSchedule } from '@/components/details/club/ClubPodsSchedule';
 import { ClubSegments } from '@/components/details/club/ClubSegments';
 import { clubPodPhase, pickPodMoments } from '@/utils/club-detail';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -142,24 +141,6 @@ describe('ClubSegments', () => {
     expect(screen.queryByTestId('club-tab-HOSTS')).toBeNull();
     expect(screen.queryByTestId('club-tab-ADMINS')).toBeNull();
     expect(screen.getByTestId('club-no-pods')).toBeOnTheScreen();
-  });
-});
-
-describe('ClubPodsSchedule', () => {
-  it('hides empty rails', () => {
-    const { getByText, queryByText } = renderWithProviders(
-      <ClubPodsSchedule pods={[upcomingPod] as never} onOpenPod={jest.fn()} />,
-    );
-    expect(getByText('Upcoming')).toBeOnTheScreen();
-    expect(queryByText('Happening soon')).toBeNull();
-    expect(queryByText('Previous')).toBeNull();
-  });
-
-  it('shows the empty copy when there are no pods', () => {
-    const { getByTestId } = renderWithProviders(
-      <ClubPodsSchedule pods={[] as never} onOpenPod={jest.fn()} />,
-    );
-    expect(getByTestId('club-no-pods')).toBeOnTheScreen();
   });
 });
 

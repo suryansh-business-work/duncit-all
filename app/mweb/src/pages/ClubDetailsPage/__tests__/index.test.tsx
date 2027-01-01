@@ -74,7 +74,7 @@ vi.mock('../../../components/chat-preview/ChatPreviewCard', () => ({
 }));
 vi.mock('../../club-details-page/ClubSegments', () => ({
   default: (p: any) => (
-    <button onClick={() => p.onOpenPod('pod-doc-1')}>open-pod {p.priceFormat(5)}</button>
+    <button onClick={() => p.onOpenPod('pod-doc-1')}>open-pod</button>
   ),
 }));
 
@@ -180,7 +180,6 @@ describe('ClubDetailsPage', () => {
     expect(screen.getByText('friends:u1')).toBeInTheDocument();
     expect(screen.getByText('rating:4.5/10')).toBeInTheDocument();
     expect(screen.getByText('venues:1')).toBeInTheDocument();
-    // priceFormat passed through
     expect(screen.getByText(/open-pod/)).toBeInTheDocument();
   });
 

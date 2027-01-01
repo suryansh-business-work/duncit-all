@@ -5,7 +5,6 @@ import { Alert, Stack } from '@mui/material';
 import { isClubAdminOf } from '@duncit/utils';
 import { useFollowedClubs } from '../../hooks/useFollowedClubs';
 import { notify } from '../../components/notify';
-import { usePricing } from '../../hooks/usePricing';
 import ClubHero from '../club-details-page/ClubHero';
 import ClubDetailsSkeleton from '../club-details-page/ClubDetailsSkeleton';
 import ClubMeetupVenuesSection from '../club-details-page/ClubMeetupVenuesSection';
@@ -33,7 +32,6 @@ export default function ClubDetailsPage() {
   const { t } = useTranslation();
   const { clubSlug = '' } = useParams();
   const navigate = useNavigate();
-  const { format: pricingFormat } = usePricing();
   const { isFollowing, toggle: toggleFollow } = useFollowedClubs();
 
   const slugQuery = useQuery<any>(CLUB_BY_SLUG, {
@@ -176,7 +174,7 @@ export default function ClubDetailsPage() {
         ratingsCount={club.ratings_count ?? 0}
       />
       <ClubMeetupVenuesSection venues={venues} />
-      <ClubSegments club={club} pods={pods} priceFormat={pricingFormat} onOpenPod={openPod} />
+      <ClubSegments club={club} pods={pods} onOpenPod={openPod} />
       <ChatPreviewCard kind="CLUB" id={club.id} onJoinClub={toggleClubFollow} />
     </Stack>
   );

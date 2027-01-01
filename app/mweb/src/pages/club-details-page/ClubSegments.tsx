@@ -14,7 +14,6 @@ type SegmentKey = 'PODS' | 'MOMENTS' | 'WHO' | 'WHAT' | 'PERKS' | 'VALUES' | 'FA
 interface Props {
   club: any;
   pods: any[];
-  priceFormat: (value: number) => string;
   onOpenPod: (id: string) => void;
 }
 
@@ -46,7 +45,7 @@ function renderSegment(active: SegmentKey, ctx: RenderCtx, t: Translate) {
   if (active === 'HOSTS') return <ClubHostsSection hosts={ctx.club.hosts} />;
   if (active === 'ADMINS') return <ClubAdminsSection admins={ctx.club.club_admins} />;
   const schedule = (
-    <ClubPodsScheduleSection pods={ctx.pods} priceFormat={ctx.priceFormat} onOpen={ctx.onOpenPod} />
+    <ClubPodsScheduleSection pods={ctx.pods} onOpen={ctx.onOpenPod} />
   );
   // The anchor goes HERE and not inside ClubPodsScheduleSection, which the Venue
   // Details page renders too: an anchor in the shared component resolves on the
@@ -58,7 +57,7 @@ function renderSegment(active: SegmentKey, ctx: RenderCtx, t: Translate) {
 }
 
 /** The tabbed Club Detail segments (Pods Schedule, Club Moments, content sections, hosts). */
-export default function ClubSegments({ club, pods, priceFormat, onOpenPod }: Readonly<Props>) {
+export default function ClubSegments({ club, pods, onOpenPod }: Readonly<Props>) {
   const { t } = useTranslation();
   const moments = useMemo(() => pickPodMoments(pods, 12), [pods]);
   const segments = useMemo(() => {
@@ -93,7 +92,7 @@ export default function ClubSegments({ club, pods, priceFormat, onOpenPod }: Rea
           />
         ))}
       </Stack>
-      <Box>{renderSegment(active, { club, pods, moments, priceFormat, onOpenPod }, t)}</Box>
+      <Box>{renderSegment(active, { club, pods, moments, onOpenPod }, t)}</Box>
     </Stack>
   );
 }

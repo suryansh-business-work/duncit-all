@@ -11,7 +11,6 @@ import ClubSocialLinks from '../ClubSocialLinks';
 import ClubAdminsSection from '../ClubAdminsSection';
 import ClubBulletsSection from '../ClubBulletsSection';
 import ClubHeroActions from '../ClubHeroActions';
-import ClubPodRailCard from '../ClubPodRailCard';
 import ClubStoriesSection from '../ClubStoriesSection';
 import { fallbackT } from '../../../i18n/fallback';
 
@@ -86,7 +85,7 @@ describe('ClubSegments', () => {
     club_admins: [{ id: 'a1', name: 'Adi' }],
     ...over,
   });
-  const segments = (c: object, p = pods) => inRouter(<ClubSegments club={c} pods={p} priceFormat={(v) => `₹${v}`} onOpenPod={vi.fn()} />);
+  const segments = (c: object, p = pods) => inRouter(<ClubSegments club={c} pods={p} onOpenPod={vi.fn()} />);
 
   it('picks a bounded sample of the club pod media, tolerating pods with none', () => {
     const picked = pickPodMoments(pods, 1);
@@ -291,43 +290,6 @@ describe('ClubHeroActions', () => {
     actions({ saveLoading: true });
     expect(screen.getByTestId('club-hero-save')).toBeDisabled();
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
-  });
-});
-
-describe('ClubPodRailCard', () => {
-  const card = (pod: object) => {
-    const onOpen = vi.fn();
-    render(<ClubPodRailCard pod={{ id: 'p1', pod_title: 'Sunday Run', pod_type: 'PAID', pod_amount: 250, pod_date_time: '2026-07-04T06:00:00.000Z', pod_images_and_videos: [], ...pod }} priceFormat={(v) => `₹${v}`} onOpen={onOpen} />);
-    return onOpen;
-  };
-
-  it('shows the title, a formatted price and opens the pod, with a placeholder when there is no photo', () => {
-    const onOpen = card({});
-    expect(screen.getByTestId('pod-card-p1')).toHaveTextContent('Sunday Run');
-    expect(screen.getByTestId('pod-card-p1-price')).toHaveTextContent('₹250');
-    expect(screen.getByTestId('EventRoundedIcon')).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId('pod-card-p1-price'));
-    expect(onOpen).toHaveBeenCalledWith('p1');
-    expect(screen.queryByTestId('pod-card-locality')).not.toBeInTheDocument();
-  });
-
-  it('says Free for a free pod, shows the cover photo and the locality chip', () => {
-    card({ pod_type: 'FREE', pod_images_and_videos: [{ url: 'https://img/c.jpg', type: 'IMAGE' }], locality: 'Indiranagar' });
-    expect(screen.getByTestId('pod-card-p1-price')).toHaveTextContent('Free');
-    expect(screen.getByRole('img', { name: 'Sunday Run' })).toBeInTheDocument();
-    expect(screen.getByTestId('pod-card-locality')).toHaveTextContent('Indiranagar');
-  });
-
-  it('never says plain Free when every guest pays at the venue', () => {
-    card({ pod_type: 'FREE', mandatory_charges_total: 200 });
-    expect(screen.getByTestId('pod-card-p1-price')).toHaveTextContent('₹200');
-    expect(screen.getByTestId('pod-card-p1-price')).not.toHaveTextContent('Free');
-  });
-
-  it('shows TBA for a pod with no date, and ignores a blank locality', () => {
-    card({ pod_date_time: null, locality: '   ' });
-    expect(screen.getByTestId('pod-card-p1')).toHaveTextContent('TBA');
-    expect(screen.queryByTestId('pod-card-locality')).not.toBeInTheDocument();
   });
 });
 

@@ -23,6 +23,9 @@ const STATUS_COLOR: Record<string, 'default' | 'success' | 'error' | 'warning' |
   ROLLED_BACK: 'info',
 };
 
+/** Cancel and Approve share the row, each a full touch target. */
+const DECIDE_SX = { flex: 1, minHeight: 48, borderRadius: '99px' } as const;
+
 /**
  * A change the assistant proposed. Nothing happens until the person taps
  * Approve; the server re-checks their permission at that moment. Destructive
@@ -37,7 +40,7 @@ export default function ActionCard({ action, canRollback, onDecide, onRollback }
       data-testid="ask-duncit-action"
       role="group"
       aria-label={t('askDuncit.action.ariaLabel')}
-      sx={[{ border: 1, borderColor: destructive ? 'error.main' : 'divider', borderRadius: 2, p: 1.5, bgcolor: 'background.paper' }, riseInSx(false)]}
+      sx={[{ border: 1, borderColor: destructive ? 'error.main' : 'divider', borderRadius: '20px', p: 1.75, bgcolor: 'background.paper' }, riseInSx(false)]}
     >
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
@@ -56,11 +59,11 @@ export default function ActionCard({ action, canRollback, onDecide, onRollback }
       )}
       {pending && (
         <Stack direction="row" spacing={1}>
-          <DuncitButton data-testid="ask-duncit-approve" variant="contained" color={destructive ? 'error' : 'primary'} size="small" onClick={() => onDecide(action.id, true)}>
-            {t('askDuncit.action.approve')}
-          </DuncitButton>
-          <DuncitButton data-testid="ask-duncit-reject" variant="outlined" size="small" onClick={() => onDecide(action.id, false)}>
+          <DuncitButton data-testid="ask-duncit-reject" variant="outlined" sx={DECIDE_SX} onClick={() => onDecide(action.id, false)}>
             {t('askDuncit.action.reject')}
+          </DuncitButton>
+          <DuncitButton data-testid="ask-duncit-approve" variant="contained" color={destructive ? 'error' : 'primary'} sx={DECIDE_SX} onClick={() => onDecide(action.id, true)}>
+            {t('askDuncit.action.approve')}
           </DuncitButton>
         </Stack>
       )}

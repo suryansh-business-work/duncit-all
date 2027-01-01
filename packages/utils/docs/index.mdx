@@ -6571,3 +6571,9 @@ lands: the neighbouring tab in bar order, `SWIPE_MENU` past either end, null whe
 const way = swipeDirection(end.x - start.x, end.y - start.y);
 const to = way && swipeDestination(['/', '/explore', '/clubs', '/venues'], pathname, way);
 ```
+
+## Ask Duncit's suggestion cards — `ask-duncit-cards`
+
+`askDuncitSuggestionCard(suggestion)` says how a suggested question is drawn on the opening screen: the
+picture (`AskDuncitCardIcon`, which each app maps to its own icon set) and the copy key of the line under
+it. A question an admin wrote gets `chat` and no line.

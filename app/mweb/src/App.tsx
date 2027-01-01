@@ -25,7 +25,7 @@ import ChatNewAlerts from './components/chat-state/ChatNewAlerts';
 import AppRoutes from './app/AppRoutes';
 import RouteFallback from './app/RouteFallback';
 import { AppLocationProvider } from './app/AppLocationContext';
-import { APP_SHELL_MAX_WIDTH, MAIN_CONTENT_ID, bottomNavReserve, isFullHeightRoute, isHostCreatePodRoute, pageKey } from './app/appLayout';
+import { APP_SHELL_MAX_WIDTH, MAIN_CONTENT_ID, bottomNavReserve, isFullHeightRoute, isHostCreatePodRoute, ownsScreen, pageKey } from './app/appLayout';
 import { useActivePing } from './app/useActivePing';
 import { useClickstreamTracking } from './app/useClickstreamTracking';
 import { useHapticFeedback } from './app/useHapticFeedback';
@@ -52,9 +52,10 @@ export default function App() {
   // exactly like the full-screen drawer it replaced. A trailing slash still
   // resolves to the same route, so normalise before comparing.
   const isMenu = location.pathname === '/menu' || location.pathname === '/menu/';
-  const showAppHeader = isAuthed && !isMenu;
+  const bare = ownsScreen(location.pathname);
+  const showAppHeader = isAuthed && !bare;
   const comingSoon = useComingSoonPage(locationId);
-  const showBottomNav = isAuthed && !isSignupSurvey && !isMenu && !comingSoon && !isHostCreatePodRoute(location.pathname);
+  const showBottomNav = isAuthed && !isSignupSurvey && !bare && !comingSoon && !isHostCreatePodRoute(location.pathname);
   const navPadBottom = bottomNavReserve(showBottomNav, location.pathname);
   const contentPadBottom = fullBleed ? 0 : `calc(${navPadBottom} + ${APP_BANNER_CONTENT_OFFSET})`;
 

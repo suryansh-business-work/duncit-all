@@ -6,6 +6,8 @@ import { useTranslation } from '@/hooks/useTranslation';
 export interface PillTab<T extends string> {
   key: T;
   labelKey: string;
+  /** Drawn after the label as it is: a count. */
+  suffix?: string;
 }
 
 interface Props<T extends string> {
@@ -61,7 +63,7 @@ export function PillTabs<T extends string>({
             pressStyle={PRESS_STYLE.control}
           >
             <Text fontSize={13.5} fontWeight="600" color={selected ? '$onPrimary' : '$muted'}>
-              {t(tab.labelKey)}
+              {tab.suffix ? `${t(tab.labelKey)} ${tab.suffix}` : t(tab.labelKey)}
             </Text>
           </XStack>
         );

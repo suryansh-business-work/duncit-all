@@ -37,10 +37,10 @@ export function AskActionCard({ action, canRollback, onDecide, onRollback }: Rea
         aria-label={t('askDuncit.action.ariaLabel')}
         borderWidth={1}
         borderColor={destructive ? '$danger' : '$borderColor'}
-        borderRadius={12}
-        padding={12}
+        borderRadius={20}
+        padding={14}
         gap={8}
-        backgroundColor="$background"
+        backgroundColor="$surface"
       >
         <XStack alignItems="center" justifyContent="space-between" gap={8}>
           <Text flex={1} fontSize={14} fontWeight="700" color="$color">
@@ -61,21 +61,25 @@ export function AskActionCard({ action, canRollback, onDecide, onRollback }: Rea
         ) : null}
         {pending && (
           <XStack gap={8}>
-            <DuncitButton
-              testID="ask-duncit-approve"
-              size="sm"
-              tone={destructive ? 'danger' : 'primary'}
-              label={t('askDuncit.action.approve')}
-              onPress={() => onDecide(action.id, true)}
-            />
-            <DuncitButton
-              testID="ask-duncit-reject"
-              size="sm"
-              variant="outline"
-              tone="neutral"
-              label={t('askDuncit.action.reject')}
-              onPress={() => onDecide(action.id, false)}
-            />
+            <YStack flex={1}>
+              <DuncitButton
+                testID="ask-duncit-reject"
+                fullWidth
+                variant="outline"
+                tone="neutral"
+                label={t('askDuncit.action.reject')}
+                onPress={() => onDecide(action.id, false)}
+              />
+            </YStack>
+            <YStack flex={1}>
+              <DuncitButton
+                testID="ask-duncit-approve"
+                fullWidth
+                tone={destructive ? 'danger' : 'primary'}
+                label={t('askDuncit.action.approve')}
+                onPress={() => onDecide(action.id, true)}
+              />
+            </YStack>
           </XStack>
         )}
         {canRollback && action.can_rollback && (

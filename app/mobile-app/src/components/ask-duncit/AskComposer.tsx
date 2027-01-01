@@ -141,6 +141,7 @@ export function AskComposer(props: Readonly<Props>) {
                 onModeChange={dictation.setMode}
                 liveSupported={dictation.liveSupported}
                 busy={reading}
+                filled={!showSend && !streaming}
                 onStart={() => {
                   startMic().catch(() => undefined);
                 }}

@@ -4248,3 +4248,5 @@ export {
   swipeDirection,
   type SwipeDirection,
 } from './page-swipe';
+
+export { askDuncitSuggestionCard, type AskDuncitCardIcon, type AskDuncitSuggestionCard } from './ask-duncit-cards';

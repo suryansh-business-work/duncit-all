@@ -1,16 +1,18 @@
 import { StyleSheet } from 'react-native';
-import { screen } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
 
 import { AskDuncitScreen } from '@/screens/AskDuncitScreen';
 import { useAskDuncit } from '@/hooks/useAskDuncit';
 import { useKeyboardInset } from '@/hooks/useKeyboardInset';
 import { renderWithProviders } from '@/utils/test-utils';
 
+const mockGoBack = jest.fn();
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
-  useNavigation: () => ({ setParams: jest.fn() }),
+  useNavigation: () => ({ setParams: jest.fn(), canGoBack: () => true, goBack: mockGoBack }),
   useRoute: () => ({ params: {} }),
 }));
+jest.mock('@/hooks/useMe', () => ({ useMe: () => ({ data: { me: { first_name: 'Asha' } } }) }));
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn().mockResolvedValue({}) }));
 jest.mock('@/hooks/useAskDuncit', () => ({ useAskDuncit: jest.fn() }));
 jest.mock('@/hooks/useAskDuncitVoice', () => ({
@@ -39,7 +41,7 @@ const bootstrap = {
   limits: { max_input_chars: 2000, max_attachments: 0 },
 };
 
-function mockAssistant() {
+function mockAssistant(over: Record<string, unknown> = {}) {
   jest.mocked(useAskDuncit).mockReturnValue({
     bootstrap,
     bootstrapError: null,
@@ -58,6 +60,7 @@ function mockAssistant() {
     handover: jest.fn(),
     clearError: jest.fn(),
     retryBootstrap: jest.fn(),
+    ...over,
   } as unknown as ReturnType<typeof useAskDuncit>);
 }
 
@@ -92,5 +95,28 @@ describe('AskDuncitScreen', () => {
     jest.mocked(useKeyboardInset).mockReturnValue(0);
     renderWithProviders(<AskDuncitScreen />);
     expect(liftAbove('ask-duncit-screen')).toBeUndefined();
+  });
+
+  it('greets the member by name and sends a suggested question', () => {
+    const send = jest.fn().mockResolvedValue(undefined);
+    const suggestions = [{ id: 'own', label_key: null, label: 'Diwali pods' }];
+    mockAssistant({ bootstrap: { ...bootstrap, suggestions }, send });
+    renderWithProviders(<AskDuncitScreen />);
+    expect(screen.getByText('Good to see you, Asha.')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('ask-duncit-suggestion-own'));
+    expect(send).toHaveBeenCalledWith('Diwali pods', []);
+  });
+
+  it('keeps a way back while loading, and retries a failed start', () => {
+    mockAssistant({ bootstrap: null });
+    const loading = renderWithProviders(<AskDuncitScreen />);
+    fireEvent.press(screen.getByTestId('ask-duncit-back'));
+    expect(mockGoBack).toHaveBeenCalled();
+    loading.unmount();
+    const retryBootstrap = jest.fn().mockResolvedValue(undefined);
+    mockAssistant({ bootstrap: null, bootstrapError: new Error('offline'), retryBootstrap });
+    renderWithProviders(<AskDuncitScreen />);
+    fireEvent.press(screen.getByText('Try again'));
+    expect(retryBootstrap).toHaveBeenCalled();
   });
 });

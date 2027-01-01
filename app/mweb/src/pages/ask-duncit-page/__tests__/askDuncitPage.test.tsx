@@ -8,6 +8,7 @@ import type { Message } from '../queries';
 /** The page around the conversation: what it shows before, during and after a chat, and where each tap goes. */
 const hook = vi.hoisted(() => ({ ai: {} as Record<string, unknown>, voice: {} as Record<string, unknown> }));
 vi.mock('../useAskDuncit', () => ({ useAskDuncit: () => hook.ai }));
+vi.mock('../../../user-info/useUserInfo', () => ({ useUserInfo: () => ({ me: { first_name: 'Asha' } }) }));
 vi.mock('@duncit/user-context', async (original) => ({ ...(await original<object>()), useAiSwitchedOff: () => false }));
 vi.mock('../useVoice', () => ({ useVoice: () => hook.voice }));
 vi.mock('../../../utils/imagekit', () => ({ useImagekitUpload: () => ({ upload: vi.fn(), uploading: false }) }));
@@ -83,6 +84,8 @@ describe('before a chat', () => {
     show({ bootstrap: undefined, bootstrapLoading: true });
     expect(screen.getByLabelText(fallbackT('askDuncit.loading'))).toBeInTheDocument();
     expect(screen.queryByTestId('ask-duncit-page')).not.toBeInTheDocument();
+    // With no app header or bottom bar, the wait still has a way out.
+    expect(screen.getByTestId('ask-duncit-back')).toBeInTheDocument();
   });
 
   it('offers to try again when that failed', () => {
@@ -111,6 +114,16 @@ describe('before a chat', () => {
     expect(unknown.className).toContain('colorInfo');
     fireEvent.click(within(critical).getByRole('button', { name: fallbackT('askDuncit.alerts.ask') }));
     expect(calls.send).toHaveBeenCalledWith(fallbackT('askDuncit.title'), []);
+  });
+});
+
+describe('the opening screen', () => {
+  it('greets the person by name and describes each question', () => {
+    show({ bootstrap: bootstrap({ suggestions: [{ id: 's2', label_key: 'askDuncit.suggestions.findPodsNearMe', label: null }] }) });
+    expect(screen.getByText(fallbackT('askDuncit.empty.greeting').replace('{name}', 'Asha'))).toBeInTheDocument();
+    const card = screen.getByTestId('ask-duncit-suggestion-s2');
+    expect(card).toHaveTextContent(fallbackT('askDuncit.suggestions.findPodsNearMe'));
+    expect(card).toHaveTextContent(fallbackT('askDuncit.suggestionHints.findPodsNearMe'));
   });
 });
 

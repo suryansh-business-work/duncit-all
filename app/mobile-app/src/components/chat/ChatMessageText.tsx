@@ -25,11 +25,19 @@ export function ChatMessageText({ text, ink, mentioned, onOpenProfile }: Readonl
       {splitMentions(text).map((part, index) => {
         const userId = part.mention ? mentionTarget(part.text, mentioned) : null;
         const key = `${index}:${part.text}`;
-        if (!userId) return <Text key={key}>{part.text}</Text>;
+        // A nested Text takes the theme's own colour unless told, which left
+        // dark words on the reader's tinted bubble.
+        if (!userId)
+          return (
+            <Text key={key} color={ink}>
+              {part.text}
+            </Text>
+          );
         const name = mentioned.find((m) => m.user_id === userId)?.full_name ?? part.text;
         return (
           <Text
             key={key}
+            color={ink}
             testID={`chat-mention-${userId}`}
             role="link"
             aria-label={t('mweb.chatRoom.mention.openProfile', { vars: { name } })}

@@ -6,7 +6,7 @@ import SearchOffIcon from '@mui/icons-material/SearchOff';
 import { buildFeedRows, computeColumns, filterByQuery, rowForPodIndex } from '@duncit/virtual-scroll';
 import type { PublicAd } from '../../components/ads/useActiveAds';
 import EmptyState from '../../components/EmptyState';
-import PodOrderingLink from '../../components/PodOrderingLink';
+import PodOrderingInfo from '../../components/pod-ordering/PodOrderingInfo';
 import PageHeader from '../../components/PageHeader';
 import { useVirtualRows } from '../../hooks/useVirtualRows';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -24,6 +24,8 @@ const USER_INTENT_EVENTS = ['wheel', 'touchstart', 'pointerdown'] as const;
 
 interface PodListPageProps {
   title: string;
+  /** Which ordering rules the ⓘ beside the title explains. */
+  list: 'pods' | 'previous';
   pods: any[];
   ads?: PublicAd[];
   loading: boolean;
@@ -39,7 +41,7 @@ interface PodListPageProps {
  * and `?from=N` jumps to where the home rail stopped.
  */
 export default function PodListPage(props: Readonly<PodListPageProps>) {
-  const { title, pods, ads = NO_ADS, loading, error, emptyText, filterAction } = props;
+  const { title, list, pods, ads = NO_ADS, loading, error, emptyText, filterAction } = props;
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { t } = useTranslation();
@@ -150,7 +152,12 @@ export default function PodListPage(props: Readonly<PodListPageProps>) {
 
   return (
     <Stack data-testid="pod-list-page" spacing={2} sx={{ p: { xs: 1.5, sm: 2 }, minHeight: '100%' }}>
-      <PageHeader testId="pod-list-page-header" title={title} onBack={() => navigate(-1)} />
+      <PageHeader
+        testId="pod-list-page-header"
+        title={title}
+        titleAfter={<PodOrderingInfo list={list} />}
+        onBack={() => navigate(-1)}
+      />
       <Stack direction="row" spacing={1} sx={{
         alignItems: "center"
       }}>
@@ -162,7 +169,6 @@ export default function PodListPage(props: Readonly<PodListPageProps>) {
         />
         {filterAction}
       </Stack>
-      <PodOrderingLink />
       {body}
     </Stack>
   );

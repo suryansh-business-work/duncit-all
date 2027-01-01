@@ -4,6 +4,7 @@ import { HomeFilterButton } from '@/components/home/HomeFilterButton';
 import { HomeFilterSheet } from '@/components/home/HomeFilterSheet';
 import { PodListView } from '@/components/pod-list/PodListView';
 import { usePodListFilters } from '@/components/pod-list/usePodListFilters';
+import { PodOrderingInfo } from '@/components/pod-ordering/PodOrderingInfo';
 import { StackScreen } from '@/components/StackScreen';
 import { useActiveAds } from '@/hooks/useActiveAds';
 import { useHomeFeed } from '@/hooks/useHomeFeed';
@@ -26,7 +27,11 @@ export function HappeningNearbyScreen() {
   const route = useRoute<RouteProp<RootStackParamList, 'HappeningNearby'>>();
 
   return (
-    <StackScreen title={t('mweb.home.happeningNearbyTitle')} testID="happening-nearby-screen">
+    <StackScreen
+      title={t('mweb.home.happeningNearbyTitle')}
+      titleAfter={<PodOrderingInfo list="pods" />}
+      testID="happening-nearby-screen"
+    >
       <PodListView
         pods={nearbyPods}
         ads={ads}

@@ -6462,8 +6462,10 @@ reads as it always did. A pod with a mandatory charge never reads plain "Free". 
 
 ## What decides the order of a list, and the coin rules — `pod-ordering`, `coin-terms`
 
-`podOrderingSections(t)` is the public "How pods are ordered" page: one section per list, the strongest reason
-first. It describes the sorting code, so a change to the order changes the words too. `coinTerms(t, place)`
+`podOrderingSections(t)` is the public "What you see first" page: one section per list, the strongest reason
+first. `podOrderingQuick(t, list)` is the short answer behind the ⓘ beside a list's title (`'pods'`,
+`'previous'`, `'search'` or `'shop'`): the sheet's title and up to three reasons, each with a `key` the app
+picks its icon from. Both describe the sorting code, so a change to the order changes the words too. `coinTerms(t, place)`
 gives the coin and round-up rules: `'checkout'` has the two that change the bill, `'coinPage'` has them all.
 
 ## A guest's Duncit feedback on a venue — `venue-feedback`

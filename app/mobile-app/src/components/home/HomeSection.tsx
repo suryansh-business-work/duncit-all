@@ -9,6 +9,8 @@ interface Props {
   title: string;
   /** The section's own id; its link is `${testID}-see-all`. */
   testID: string;
+  /** Sits right after the title's words (an ⓘ about the section). */
+  titleAfter?: ReactNode;
   /** Shows "See all" and opens the full list. */
   onSeeAll?: () => void;
   /** What "See all" opens, spoken; the title by default. */
@@ -18,7 +20,14 @@ interface Props {
 
 /** One section of Home: its title on the page's gutter, then the content edge
  * to edge (a rail pads itself). mWeb twin: home-page/HomeSection. */
-export function HomeSection({ title, testID, onSeeAll, seeAllLabel, children }: Readonly<Props>) {
+export function HomeSection({
+  title,
+  titleAfter,
+  testID,
+  onSeeAll,
+  seeAllLabel,
+  children,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   return (
     <YStack testID={testID} gap={AIRY_SPACE.title}>
@@ -26,6 +35,7 @@ export function HomeSection({ title, testID, onSeeAll, seeAllLabel, children }: 
         <SectionHeader
           testID={`${testID}-header`}
           title={title}
+          titleAfter={titleAfter}
           actionLabel={t('mweb.home.seeAll')}
           onAction={onSeeAll}
           actionTestID={`${testID}-see-all`}

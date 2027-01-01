@@ -30,6 +30,7 @@ export default function PreviousPodsPage({ superCategorySlug, locationId, zoneNa
 
   return (
     <PodListPage
+      list="previous"
       title={t('mweb.home.previousPodsTitle')}
       pods={previousPods}
       loading={loading}

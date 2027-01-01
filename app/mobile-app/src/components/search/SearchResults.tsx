@@ -3,13 +3,13 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
 import { SearchResultsSection } from './SearchResultsSection';
-import { PodOrderingLink } from '@/components/pod-ordering/PodOrderingLink';
 import { SearchEmptyState } from './SearchEmptyState';
 import { SearchSortSheet } from './SearchSortSheet';
 import { SearchFilterSheet } from './SearchFilterSheet';
 import { sortClubResults, type SearchSort } from '@/utils/search-sort';
 import type { SearchCategory, SearchClubResult } from '@/hooks/useSearch';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { PodOrderingInfo } from '@/components/pod-ordering/PodOrderingInfo';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -59,7 +59,7 @@ export function SearchResults({
 
   return (
     <YStack gap={20}>
-      <XStack gap={10}>
+      <XStack gap={10} alignItems="center">
         <XStack
           testID="search-sort-button"
           role="button"
@@ -104,9 +104,8 @@ export function SearchResults({
             Filter
           </Text>
         </XStack>
+        <PodOrderingInfo list="search" />
       </XStack>
-
-      <PodOrderingLink />
 
       {loading && isEmpty ? (
         <YStack alignItems="center" paddingVertical={24}>

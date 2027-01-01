@@ -4,6 +4,7 @@ import { HomeFilterButton } from '@/components/home/HomeFilterButton';
 import { HomeFilterSheet } from '@/components/home/HomeFilterSheet';
 import { PodListView } from '@/components/pod-list/PodListView';
 import { usePodListFilters } from '@/components/pod-list/usePodListFilters';
+import { PodOrderingInfo } from '@/components/pod-ordering/PodOrderingInfo';
 import { StackScreen } from '@/components/StackScreen';
 import { useHomeFeed } from '@/hooks/useHomeFeed';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -23,7 +24,11 @@ export function PreviousPodsScreen() {
   const route = useRoute<RouteProp<RootStackParamList, 'PreviousPods'>>();
 
   return (
-    <StackScreen title={t('mweb.home.previousPodsTitle')} testID="previous-pods-screen">
+    <StackScreen
+      title={t('mweb.home.previousPodsTitle')}
+      titleAfter={<PodOrderingInfo list="previous" />}
+      testID="previous-pods-screen"
+    >
       <PodListView
         pods={previousPods}
         initialIndex={route.params?.initialIndex}

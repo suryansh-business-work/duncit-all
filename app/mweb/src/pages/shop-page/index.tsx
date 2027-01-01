@@ -11,6 +11,7 @@ import { usePricing } from '../../hooks/usePricing';
 import SectionHeader from '../../components/SectionHeader';
 import EmptyState from '../../components/EmptyState';
 import PageHeader from '../../components/PageHeader';
+import PodOrderingInfo from '../../components/pod-ordering/PodOrderingInfo';
 import PodShopSlider from './PodShopSlider';
 import ShopProductCard from './ShopProductCard';
 import ShopFilterBar from './ShopFilterBar';
@@ -85,7 +86,11 @@ export default function ShopPage({ hideHeader = false }: Readonly<{ hideHeader?:
   return (
     <Stack data-testid="shop-page" spacing={2.5} sx={{ py: 0.5 }}>
       {/* The cart lives in the app header now, on every page — not just here. */}
-      {!hideHeader && <PageHeader testId="shop-page-header" title={t('mweb.shop.title')} />}
+      {!hideHeader && <PageHeader
+        testId="shop-page-header"
+        title={t('mweb.shop.title')}
+        titleAfter={<PodOrderingInfo list="shop" />}
+      />}
       <ShopFilterBar filters={filters} />
       <PodShopSlider />
       {filters.superOptions.length > 0 && (

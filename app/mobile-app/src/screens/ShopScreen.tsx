@@ -14,6 +14,7 @@ import { DeliveryAddressBar } from '@/components/shop/DeliveryAddressBar';
 import { PodShopSlider } from '@/components/shop/PodShopSlider';
 import { ShopFilterBar } from '@/components/shop/ShopFilterBar';
 import { ShopProductCard } from '@/components/shop/ShopProductCard';
+import { PodOrderingInfo } from '@/components/pod-ordering/PodOrderingInfo';
 import { StackScreen } from '@/components/StackScreen';
 import { PillTabs, type PillTab } from '@/components/PillTabs';
 import { RentablePodsList } from '@/components/shop/RentablePodsList';
@@ -154,7 +155,11 @@ export function ShopScreen() {
   // The cart entry point comes from the StackScreen back-bar now — it is the
   // same header cart every other screen shows.
   return (
-    <StackScreen title={t('mweb.shop.title')} testID="shop-screen">
+    <StackScreen
+      title={t('mweb.shop.title')}
+      titleAfter={<PodOrderingInfo list="shop" />}
+      testID="shop-screen"
+    >
       {/* Where the shop's orders ship to — the shop's stand-in for the city pill. */}
       <DeliveryAddressBar onPincodeChange={setPincode} />
       <YStack paddingHorizontal={16} paddingTop={8}>

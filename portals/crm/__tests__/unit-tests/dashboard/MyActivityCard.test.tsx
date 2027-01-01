@@ -1,5 +1,5 @@
 import '../helpers/agGridEnv';
-import { describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { GraphQLError } from 'graphql';
@@ -40,6 +40,16 @@ const mockFor = (input: CrmActivityWindow, answer: ReturnType<typeof report> | G
 const pickPeriod = (period: string) => fireEvent.click(screen.getByTestId(`activity-period-${period}`));
 
 describe('Your recent activity on the CRM home', () => {
+  // A mid-month day: on the 1st, "today", "this month" and "this year" are one
+  // and the same window, so the answers mocked for each could not be told apart.
+  beforeAll(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2027, 5, 17, 12));
+  });
+  afterAll(() => {
+    vi.useRealTimers();
+  });
+
   it('opens on Today and shows calls, stage changes and manual logs with a day-by-day breakdown', async () => {
     const input = windowOf('today');
     renderWithApollo(<MyActivityCard />, [mockFor(input, report(input))]);

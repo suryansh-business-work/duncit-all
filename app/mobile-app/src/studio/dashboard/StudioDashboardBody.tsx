@@ -13,7 +13,6 @@ import { useDateFormat } from '@/hooks/useDateFormat';
 import { useStudioEmailGate } from '@/hooks/useStudioEmailGate';
 import type { RootStackParamList } from '@/navigation/types';
 import type { DashboardVenue } from '@/hooks/useStudioDashboards';
-import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 import { studioEntry, useStudioAppMenu } from '@/studio/menu/useStudioAppMenu';
 import type { StudioVariant } from '@/studio/variant/studioVariants';
 
@@ -52,7 +51,6 @@ export function StudioDashboardBody({
   venue = null,
   lead,
 }: Readonly<Props>) {
-  const { t } = useStudioCopy();
   const navigation = useNavigation<Navigation>();
   const menu = useStudioAppMenu(mode);
   const emailGate = useStudioEmailGate();

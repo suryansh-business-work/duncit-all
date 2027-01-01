@@ -49,7 +49,7 @@ export function HostPodRow({
   const { t } = useTranslation();
   return (
     <YStack gap={10} paddingHorizontal={16} paddingVertical={14}>
-      <XStack alignItems="center" gap={8}>
+      <XStack alignItems="flex-start" gap={8}>
         <XStack
           testID={`host-pod-open-${id}`}
           tabIndex={0}
@@ -57,27 +57,27 @@ export function HostPodRow({
           aria-label={t('mweb.common.openPod')}
           onPress={onOpen}
           flex={1}
-          alignItems="center"
+          alignItems="flex-start"
           gap={12}
           pressStyle={PRESS_STYLE.row}
         >
           <PodThumb uri={cover} />
-          <YStack flex={1} gap={2}>
-            <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
+          <YStack flex={1} gap={4}>
+            <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={2}>
               {title}
             </Text>
-            <Text fontSize={12} color="$muted" numberOfLines={1}>
+            <Text fontSize={13} color="$muted">
               {when}
               {zoneName ? ` · ${zoneName}` : ''}
             </Text>
-            {approval ? (
-              <YStack paddingTop={4}>
+            <XStack flexWrap="wrap" gap={8} paddingTop={4}>
+              <TypePill label={typeLabel} free={free} />
+              {approval ? (
                 <ApprovalPill approval={approval} testID={`host-pod-approval-${id}`} />
-              </YStack>
-            ) : null}
+              ) : null}
+            </XStack>
           </YStack>
         </XStack>
-        <TypePill label={typeLabel} free={free} />
         <OverflowButton
           testID={`host-pod-actions-${id}`}
           label={`Actions for ${title}`}

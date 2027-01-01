@@ -10,7 +10,7 @@ describe('PodThumb', () => {
     const image = screen.UNSAFE_getByType(Image);
     expect(image.props.source).toEqual({ uri: 'https://cdn/cover.jpg' });
     expect(image.props.contentFit).toBe('contain');
-    expect(image.props.style).toMatchObject({ width: 80, height: 45 });
+    expect(image.props.style).toMatchObject({ width: 96, height: 54 });
     act(() => image.props.onError());
     expect(screen.getByTestId('pod-thumb-fallback')).toBeOnTheScreen();
   });

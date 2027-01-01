@@ -1,9 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Input, Spinner, Text, XStack, YStack } from 'tamagui';
+import { Spinner, Text, YStack } from 'tamagui';
 import {
   HOST_POD_TABS,
   activeHostPodFilterCount,
@@ -14,7 +13,7 @@ import {
 import { DuncitButton } from '@/components/DuncitButton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
-import { FilterChip } from '@/components/leaderboard/LeaderboardFilters';
+import { PillTabs } from '@/components/PillTabs';
 import { RowGroup } from '@/components/host-manage/RowGroup';
 import { useHostPodSheets } from '@/components/host-manage/HostPodsSection/useHostPodSheets';
 import type { HostPod } from '@/hooks/useHostPods';
@@ -24,6 +23,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { HostPodFiltersSheet } from './HostPodFiltersSheet';
+import { HostPodsSearchRow } from './HostPodsSearchRow';
 
 /** The counts query's fields — one per tab key (HOST_POD_TABS). */
 const COUNT_FIELDS = ['upcoming', 'live', 'past', 'waiting', 'rejected', 'saved'] as const;
@@ -50,7 +50,7 @@ interface Props {
  */
 export function HostPodsTabScreen({ page, title, testID, renderRow, before }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { muted } = useThemeColors();
+  const { onPrimary } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const tabs = HOST_POD_TABS[page];
   const [tabKey, setTabKey] = useState(tabs[0].key);
@@ -63,6 +63,15 @@ export function HostPodsTabScreen({ page, title, testID, renderRow, before }: Re
     const field = COUNT_FIELDS.find((name) => name === key);
     return field ? list.counts?.[field]?.total : undefined;
   };
+
+  const counted = tabs.map((item) => {
+    const total = countOf(item.key);
+    return {
+      key: item.key,
+      labelKey: item.labelKey,
+      suffix: typeof total === 'number' ? `(${total})` : undefined,
+    };
+  });
 
   let body: ReactNode;
   if (list.isLoading) {
@@ -103,8 +112,18 @@ export function HostPodsTabScreen({ page, title, testID, renderRow, before }: Re
       </YStack>
     );
   } else {
-    body = list.rows.map((pod) => renderRow(pod, { onOpen: openPod, onActions: openActions }));
+    // One card per pod.
+    body = (
+      <YStack gap={12}>
+        {list.rows.map((pod) => (
+          <RowGroup key={pod.id}>
+            {renderRow(pod, { onOpen: openPod, onActions: openActions })}
+          </RowGroup>
+        ))}
+      </YStack>
+    );
   }
+  const listed = !list.isLoading && !list.failed && list.rows.length > 0;
 
   return (
     <StackScreen header title={title} testID={testID}>
@@ -112,76 +131,35 @@ export function HostPodsTabScreen({ page, title, testID, renderRow, before }: Re
         <YStack gap={16} padding={16} paddingBottom={48}>
           <DuncitButton
             label={t('mweb.hostManage.createAPod')}
+            icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
             onPress={() => navigation.navigate('CreatePod')}
             testID={`${testID}-create`}
             fullWidth
           />
           {before}
           {tabs.length > 1 ? (
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ gap: 8 }}
-              role="tablist"
-            >
-              {tabs.map((item) => {
-                const total = countOf(item.key);
-                const label = t(item.labelKey);
-                return (
-                  <FilterChip
-                    key={item.key}
-                    testID={`${testID}-tab-${item.key}`}
-                    label={typeof total === 'number' ? `${label} (${total})` : label}
-                    selected={item.key === tab.key}
-                    onPress={() => setTabKey(item.key)}
-                  />
-                );
-              })}
-            </ScrollView>
+            <PillTabs
+              underline
+              tabs={counted}
+              value={tab.key}
+              onChange={setTabKey}
+              ariaLabel={title}
+              testIDPrefix={`${testID}-tab`}
+            />
           ) : null}
-          <XStack
-            alignItems="center"
-            gap={8}
-            borderWidth={1}
-            borderColor="$inputBorder"
-            borderRadius={12}
-            paddingHorizontal={12}
-          >
-            <MaterialIcons name="search" size={18} color={muted} />
-            <Input
-              testID={`${testID}-search`}
-              flex={1}
-              borderWidth={0}
-              backgroundColor="transparent"
-              value={list.search}
-              onChangeText={list.setSearch}
-              placeholder={t('studioMenu.pods.searchLabel')}
-              aria-label={t('studioMenu.pods.searchLabel')}
-              autoCapitalize="none"
-              returnKeyType="search"
-            />
-          </XStack>
-          <XStack alignItems="center" justifyContent="space-between">
-            <Text fontSize={13} color="$muted" testID={`${testID}-total`}>
-              {t('studioMenu.pods.count', { vars: { count: list.total } })}
-            </Text>
-            <FilterChip
-              testID={`${testID}-filters`}
-              label={
-                filterCount
-                  ? t('studioMenu.pods.filterCount', { vars: { count: filterCount } })
-                  : t('studioMenu.pods.filter')
-              }
-              selected={filterCount > 0}
-              onPress={() => setFiltersOpen(true)}
-            />
-          </XStack>
+          <HostPodsSearchRow
+            testID={testID}
+            search={list.search}
+            onSearch={list.setSearch}
+            filterCount={filterCount}
+            onFilters={() => setFiltersOpen(true)}
+          />
           {notice ? (
             <Text fontSize={13} color="$success">
               {notice}
             </Text>
           ) : null}
-          <RowGroup>{body}</RowGroup>
+          {listed ? body : <RowGroup>{body}</RowGroup>}
           {list.hasMore && !list.isLoading ? (
             <DuncitButton
               label={t('studioMenu.pods.showMore')}
@@ -191,6 +169,9 @@ export function HostPodsTabScreen({ page, title, testID, renderRow, before }: Re
               fullWidth
             />
           ) : null}
+          <Text fontSize={13} color="$muted" textAlign="center" testID={`${testID}-total`}>
+            {t('studioMenu.pods.count', { vars: { count: list.total } })}
+          </Text>
         </YStack>
       </RefreshScrollView>
       <HostPodFiltersSheet

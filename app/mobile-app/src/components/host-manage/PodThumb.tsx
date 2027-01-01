@@ -5,7 +5,7 @@ import { YStack } from 'tamagui';
 import { AppImage } from '@/components/AppImage';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
-const THUMB_STYLE = { width: 80, height: 45, borderRadius: 8 };
+const THUMB_STYLE = { width: 96, height: 54, borderRadius: 12 };
 
 /**
  * A pod's 16:9 cover thumbnail. A pod with no still — or one whose image fails

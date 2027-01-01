@@ -19,7 +19,7 @@ export default function VenueCounteredChip({ podId, status }: Readonly<Props>) {
       data-testid={`host-pod-countered-${podId}`}
       label={t(venueOfferStatusKey(status))}
       color="info"
-      sx={{ mt: 0.5, height: 24 }}
+      sx={{ height: 24 }}
     />
   );
 }

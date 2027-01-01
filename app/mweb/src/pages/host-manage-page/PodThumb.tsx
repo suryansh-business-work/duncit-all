@@ -14,10 +14,10 @@ export default function PodThumb({ src }: Readonly<{ src?: string }>) {
       src={src}
       alt=""
       sx={{
-        width: 80,
-        height: 45,
+        width: 96,
+        height: 54,
         flexShrink: 0,
-        borderRadius: '8px',
+        borderRadius: '12px',
         '& img': { objectFit: 'contain' },
         bgcolor: 'action.hover',
         color: 'secondary.main',

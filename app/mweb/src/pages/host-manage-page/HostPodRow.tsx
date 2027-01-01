@@ -44,7 +44,7 @@ export default function HostPodRow({
   const podPath = pod.club_slug && pod.pod_id ? `/club/${pod.club_slug}/pod/${pod.pod_id}` : '#';
   return (
     <Stack data-testid={`host-pod-row-${pod.id}`} spacing={1} sx={{ px: 2, py: 1.75 }}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
         <Box
           component={RouterLink}
           to={podPath}
@@ -53,7 +53,7 @@ export default function HostPodRow({
             flex: 1,
             minWidth: 0,
             display: 'flex',
-            alignItems: 'center',
+            alignItems: 'flex-start',
             gap: 1.5,
             textDecoration: 'none',
             color: 'inherit',
@@ -61,7 +61,7 @@ export default function HostPodRow({
         >
           <PodThumb src={coverImageUrl(pod.pod_images_and_videos)} />
           <Box sx={{ minWidth: 0 }}>
-            <Typography noWrap sx={{ fontSize: '0.9375rem', fontWeight: 600 }}>
+            <Typography sx={{ fontSize: '0.9375rem', fontWeight: 600 }}>
               {pod.pod_title}
             </Typography>
             <Typography
@@ -72,24 +72,24 @@ export default function HostPodRow({
               {formatDate(pod.pod_date_time)}
               {pod.zone_name ? ` · ${pod.zone_name}` : ''}
             </Typography>
-            {approvalChip && (
+            <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1, mt: 0.5 }}>
               <Chip
-                data-testid={`host-pod-approval-${pod.id}`}
-                label={approvalChip.label}
-                color={approvalChip.color}
-                sx={{ mt: 0.5, height: 24 }}
+                data-testid={`host-pod-type-${pod.id}`}
+                label={free ? t('mweb.podType.free') : t('mweb.podType.paid')}
+                sx={{ height: 24, bgcolor: 'action.hover', color: free ? 'success.main' : 'secondary.main', fontWeight: 600 }}
               />
-            )}
-            <VenueCounteredChip podId={pod.id} status={pod.venue_offer_status} />
+              {approvalChip && (
+                <Chip
+                  data-testid={`host-pod-approval-${pod.id}`}
+                  label={approvalChip.label}
+                  color={approvalChip.color}
+                  sx={{ height: 24 }}
+                />
+              )}
+              <VenueCounteredChip podId={pod.id} status={pod.venue_offer_status} />
+            </Stack>
           </Box>
         </Box>
-        <Chip
-          data-testid={`host-pod-type-${pod.id}`}
-          label={free ? t('mweb.podType.free') : t('mweb.podType.paid')}
-          color={free ? 'success' : 'primary'}
-          variant="outlined"
-          sx={{ height: 24 }}
-        />
         <HostPodActionsMenu
           {...actions}
           sheet={{ moreLabel: t('mweb.createPod.moreOptions') }}

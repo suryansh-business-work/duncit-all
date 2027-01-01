@@ -1,7 +1,6 @@
 import { useQuery } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
 import {
-  Avatar,
   Box,
   Skeleton,
   Stack,
@@ -9,9 +8,9 @@ import {
   type SxProps,
   type Theme,
 } from '@mui/material';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEventsOutlined';
 import { sortBadgeProgress } from '@duncit/utils';
 import SectionHeader from '../../components/SectionHeader';
+import BadgeArt from '../../components/badges/BadgeArt';
 import { MY_BADGE_PROGRESS, type BadgeProgressRow, type MyBadgeProgressData } from '../badges-page/queries';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -71,20 +70,7 @@ function StripBody({ loading, earned }: Readonly<StripBodyProps>) {
           spacing={0.75}
           sx={{ alignItems: 'center', minWidth: 0 }}
         >
-          <Avatar
-            variant="square"
-            src={row.badge.image_url || undefined}
-            alt=""
-            sx={{
-              width: 52,
-              height: 58,
-              bgcolor: 'transparent',
-              color: 'secondary.main',
-              '& img': { objectFit: 'contain' },
-            }}
-          >
-            {!row.badge.image_url && <EmojiEventsIcon />}
-          </Avatar>
+          <BadgeArt src={row.badge.image_url} width={56} height={58} />
           <Typography
             sx={{ fontSize: 11, fontWeight: 600, textAlign: 'center', lineHeight: 1.3 }}
           >

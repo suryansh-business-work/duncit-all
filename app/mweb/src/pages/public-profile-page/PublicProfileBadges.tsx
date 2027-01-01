@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
-import { Avatar, Box, ButtonBase, Card, CardContent, Stack, Typography } from '@mui/material';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEventsOutlined';
+import { Box, ButtonBase, Card, CardContent, Stack, Typography } from '@mui/material';
+import BadgeArt from '../../components/badges/BadgeArt';
 import BadgeDetailsSheet from '../../components/badges/BadgeDetailsSheet';
 
 const USER_BADGES = gql`
@@ -75,13 +75,9 @@ export default function PublicProfileBadges({ userId }: Readonly<Props>) {
                 '&:focus-visible': { outline: '2px solid', outlineColor: 'accent.main', outlineOffset: 2 },
               }}
             >
-              <Avatar
-                alt=""
-                src={ub.badge?.image_url || undefined}
-                sx={{ width: 56, height: 56, bgcolor: 'action.hover', color: 'secondary.main', mb: 0.75 }}
-              >
-                {!ub.badge?.image_url && <EmojiEventsIcon />}
-              </Avatar>
+              <Box sx={{ mb: 0.75 }}>
+                <BadgeArt src={ub.badge?.image_url} width={56} />
+              </Box>
               <Typography
                 noWrap
                 sx={{ fontSize: 13, fontWeight: 600, width: '100%', textAlign: 'center' }}

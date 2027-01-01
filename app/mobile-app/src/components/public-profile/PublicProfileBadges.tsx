@@ -1,9 +1,7 @@
 import { useState } from 'react';
-import { AppImage } from '@/components/AppImage';
-
-import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { BadgeArt } from '@/components/badges/BadgeArt';
 import { DuncitDialog } from '@/components/DuncitDialog';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -43,25 +41,7 @@ export function PublicProfileBadges({ badges }: Readonly<{ badges: UserBadge[] }
             gap={4}
             pressStyle={PRESS_STYLE.control}
           >
-            <YStack
-              width={56}
-              height={56}
-              borderRadius={28}
-              overflow="hidden"
-              backgroundColor="$soft"
-              alignItems="center"
-              justifyContent="center"
-            >
-              {item.badge?.image_url ? (
-                <AppImage
-                  source={{ uri: item.badge.image_url }}
-                  style={{ width: '100%', height: '100%' }}
-                  resizeMode="cover"
-                />
-              ) : (
-                <MaterialIcons name="emoji-events" size={26} color={accent} />
-              )}
-            </YStack>
+            <BadgeArt uri={item.badge?.image_url} width={56} iconColor={accent} />
             <Text fontSize={13} fontWeight="600" color="$color" numberOfLines={1}>
               {item.badge?.title}
             </Text>
@@ -99,25 +79,7 @@ export function PublicProfileBadges({ badges }: Readonly<{ badges: UserBadge[] }
         }
       >
         <YStack gap={10} alignItems="center">
-          <YStack
-            width={72}
-            height={72}
-            borderRadius={36}
-            overflow="hidden"
-            backgroundColor="$soft"
-            alignItems="center"
-            justifyContent="center"
-          >
-            {active?.badge?.image_url ? (
-              <AppImage
-                source={{ uri: active.badge.image_url }}
-                style={{ width: '100%', height: '100%' }}
-                resizeMode="cover"
-              />
-            ) : (
-              <MaterialIcons name="emoji-events" size={32} color={accent} />
-            )}
-          </YStack>
+          <BadgeArt uri={active?.badge?.image_url} width={72} iconColor={accent} />
           {active?.badge?.description ? (
             <Text fontSize={13} color="$muted" textAlign="center">
               {active.badge.description}

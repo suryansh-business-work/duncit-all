@@ -6,14 +6,13 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { sortBadgeProgress } from '@duncit/utils';
 import { Skeleton, useLoadingRegion } from '@/components/Skeleton';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useBadges, type BadgeProgressRow } from '@/hooks/useBadges';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
-const ART_STYLE = { width: 56, height: 56, borderRadius: 28 };
+const ART_STYLE = { width: 52, height: 58 };
 
 /** Stable keys for the placeholder tiles shown while the first read is out. */
 const PLACEHOLDER_IDS = ['first', 'second', 'third', 'fourth'];
@@ -52,13 +51,14 @@ function StripBody({ isLoading, earned }: Readonly<StripBodyProps>) {
     );
   }
   return (
-    <XStack gap={12} flexWrap="wrap">
+    <XStack gap={8} flexWrap="wrap">
       {earned.map((row) => (
         <YStack key={row.badge.id} width={72} alignItems="center" gap={6}>
           {row.badge.image_url ? (
             <Image
               source={{ uri: row.badge.image_url }}
               style={ART_STYLE}
+              resizeMode="contain"
               accessible={false}
               accessibilityIgnoresInvertColors
             />
@@ -74,7 +74,7 @@ function StripBody({ isLoading, earned }: Readonly<StripBodyProps>) {
               <MaterialIcons name="emoji-events" size={26} color={accent} />
             </YStack>
           )}
-          <Text fontSize={13} fontWeight="600" color="$color" textAlign="center">
+          <Text fontSize={11} fontWeight="600" color="$color" textAlign="center">
             {row.badge.title}
           </Text>
         </YStack>
@@ -98,9 +98,9 @@ export function ProfileBadgesStrip() {
   const earned = sortBadgeProgress(rows).filter((row) => row.achieved);
 
   return (
-    <SurfaceCard testID="profile-badges" gap={12} marginHorizontal={16}>
+    <YStack testID="profile-badges" gap={12} paddingHorizontal={24} paddingTop={32}>
       <XStack alignItems="center" justifyContent="space-between" gap={8}>
-        <Text role="heading" flexShrink={1} fontSize={17} fontWeight="600" color="$color">
+        <Text role="heading" flexShrink={1} fontSize={15} fontWeight="700" color="$color">
           {t('mweb.profile.badges')}
         </Text>
         <Text
@@ -117,6 +117,6 @@ export function ProfileBadgesStrip() {
         </Text>
       </XStack>
       <StripBody isLoading={isLoading} earned={earned} />
-    </SurfaceCard>
+    </YStack>
   );
 }

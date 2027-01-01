@@ -1,6 +1,3 @@
-import GridOnIcon from '@mui/icons-material/GridOn';
-import EventAvailableIcon from '@mui/icons-material/EventAvailable';
-import CampaignIcon from '@mui/icons-material/CampaignOutlined';
 import { DuncitTabs, useTabParam, type DuncitTabItem, type DuncitTabsState } from '@duncit/tabs';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { Translate } from '../../i18n/fallback';
@@ -13,15 +10,13 @@ interface Props {
 
 const tabItems = (t: Translate, isHost: boolean, isOwner: boolean): DuncitTabItem<ProfileTab>[] => {
   const items: DuncitTabItem<ProfileTab>[] = [
-    { value: 'posts', label: t('mweb.profile.tabPosts'), icon: <GridOnIcon fontSize="small" />, iconPosition: 'start', testId: 'profile-tab-posts' },
-    { value: 'joined', label: t('mweb.podHistory.joinedPods'), icon: <EventAvailableIcon fontSize="small" />, iconPosition: 'start', testId: 'profile-tab-joined' },
+    { value: 'posts', label: t('mweb.profile.tabPosts'), testId: 'profile-tab-posts' },
+    { value: 'joined', label: t('mweb.podHistory.joinedPods'), testId: 'profile-tab-joined' },
   ];
   if (isHost) {
     items.push({
       value: 'hosted',
       label: isOwner ? t('mweb.profile.tabMyPods') : t('mweb.profile.tabTheirPods'),
-      icon: <CampaignIcon fontSize="small" />,
-      iconPosition: 'start',
       testId: 'profile-tab-hosted',
     });
   }
@@ -49,7 +44,12 @@ export default function ProfileTabs({ tabs }: Readonly<Props>) {
       data-testid="profile-tabs"
       variant="fullWidth"
       aria-label={t('mweb.profile.profileSections')}
-      sx={{ minHeight: 44, borderBottom: 1, borderColor: 'divider', '& .MuiTab-root': { minHeight: 44 } }}
+      sx={{
+        minHeight: 48,
+        borderBottom: 1,
+        borderColor: 'divider',
+        '& .MuiTab-root': { minHeight: 48, fontSize: 13.5, fontWeight: 700, textTransform: 'none' },
+      }}
     />
   );
 }

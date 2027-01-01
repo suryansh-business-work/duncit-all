@@ -33,9 +33,9 @@ export function ProfileTabs({ value, onChange, isHost, isOwner }: Readonly<Props
   }
   return (
     <XStack
-      gap={8}
-      paddingHorizontal={16}
-      paddingVertical={8}
+      backgroundColor="$background"
+      borderBottomWidth={1}
+      borderColor="$borderColor"
       role="tablist"
       aria-label={t('mweb.profile.profileSections')}
     >
@@ -50,18 +50,18 @@ export function ProfileTabs({ value, onChange, isHost, isOwner }: Readonly<Props
             tabIndex={0}
             onPress={() => onChange(tab.key)}
             flex={1}
-            height={40}
+            height={48}
             paddingHorizontal={8}
             alignItems="center"
             justifyContent="center"
-            borderRadius={999}
-            backgroundColor={selected ? '$primary' : '$surface'}
+            borderBottomWidth={2}
+            borderColor={selected ? '$primary' : 'transparent'}
             pressStyle={PRESS_STYLE.control}
           >
             <Text
-              fontSize={13}
-              fontWeight="600"
-              color={selected ? '$onPrimary' : '$color'}
+              fontSize={13.5}
+              fontWeight="700"
+              color={selected ? '$color' : '$muted'}
               numberOfLines={1}
             >
               {tab.label}

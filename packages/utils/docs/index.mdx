@@ -451,6 +451,8 @@ exports:
   - 'STUDIO_EMAIL_GATE_KEYS'
   - 'studioSwitcherRows'
   - 'STUDIO_HINT_KEY'
+  - 'profilePostColumns'
+  - 'ProfilePostTile'
   - 'VENUE_POD_PHASES'
   - 'venuePodPhase'
   - 'podsByPhase'
@@ -6604,4 +6606,16 @@ import { loyaltyTeaserSlides, smallestGiftAmount, splitAround } from '@duncit/ut
 const slides = loyaltyTeaserSlides({ items, coins, giftAmount: '₹500' });
 smallestGiftAmount(settings); // cheapest preset, else the minimum
 splitAround('get 50 coins', '50'); // ['get ', '50', ' coins']
+```
+
+## Profile post grid
+
+A member's own profile shows their posts as two staggered columns on mWeb and
+the native app. `profilePostColumns(posts)` deals them out left to right, newest
+first, and gives every tile its width / height `ratio`.
+
+```ts
+import { profilePostColumns } from '@duncit/utils';
+
+const [left, right] = profilePostColumns(posts); // { post, ratio }[]
 ```

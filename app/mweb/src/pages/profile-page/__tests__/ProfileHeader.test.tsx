@@ -5,17 +5,16 @@ import ProfileHeader from '../ProfileHeader';
 
 const h = vi.hoisted(() => ({ share: vi.fn() }));
 
+vi.mock('../../../hooks/useRoleLabels', () => ({
+  useRoleLabels: () => ({ labelFor: (role: string) => `Role ${role}` }),
+}));
+
 vi.mock('../../../utils/share', () => ({ shareProfile: h.share }));
 vi.mock('../../../components/profile-avatar', () => ({
   default: (p: { name: string; photo?: string | null; onChanged?: () => void }) => (
     <div data-testid="avatar" data-name={p.name} data-photo={p.photo ?? ''}>
       <button data-testid="avatar-changed" onClick={p.onChanged} />
     </div>
-  ),
-}));
-vi.mock('../ProfileHandleLink', () => ({
-  default: (p: { username: string | null; fallback: string }) => (
-    <div data-testid="handle" data-username={p.username ?? ''} data-fallback={p.fallback} />
   ),
 }));
 vi.mock('../../../components/FollowListDialog', () => ({
@@ -41,7 +40,7 @@ const me = (over: object = {}) => ({
   ...over,
 });
 const header = (m: object, props: { onChanged?: () => void } = {}) => {
-  const spies = { onNewPost: vi.fn(), onSettings: vi.fn() };
+  const spies = { onEdit: vi.fn() };
   render(<ProfileHeader me={m} postsCount={5} {...spies} {...props} />);
   return spies;
 };
@@ -49,30 +48,24 @@ const header = (m: object, props: { onChanged?: () => void } = {}) => {
 beforeEach(() => vi.clearAllMocks());
 
 describe('ProfileHeader', () => {
-  it('shows the name with a verified tick, the bio, handle, photo and stats', () => {
-    header(me());
+  it('shows the name with a verified tick, the roles, bio, photo and stats', () => {
+    header(me({ roles: ['HOST', 'USER'] }));
     expect(screen.getByTestId('profile-header-name')).toHaveTextContent('Asha Rao');
     expect(screen.getByTitle('Email verified')).toBeInTheDocument();
+    expect(screen.getByTestId('profile-header-roles')).toHaveTextContent('Role HOST · Role USER');
     expect(screen.getByText('Runner')).toBeInTheDocument();
-    expect(screen.getByTestId('handle')).toHaveAttribute('data-username', 'asha');
-    expect(screen.getByTestId('handle')).toHaveAttribute('data-fallback', 'a@x.com');
     expect(screen.getByTestId('avatar')).toHaveAttribute('data-photo', 'https://img/a.png');
-    expect(screen.getByTestId('profile-header-stat-posts')).toHaveTextContent('5');
-    expect(screen.getByTestId('profile-header-stat-followers')).toHaveTextContent('12');
-    expect(screen.getByTestId('profile-header-stat-following')).toHaveTextContent('3');
+    expect(screen.getByTestId('profile-header-stat-posts')).toHaveTextContent('5Posts');
+    expect(screen.getByTestId('profile-header-stat-followers')).toHaveTextContent('12Followers');
+    expect(screen.getByTestId('profile-header-stat-following')).toHaveTextContent('3Following');
   });
 
-  it('joins first and last name when there is no full name, and shows no tick or bio when absent', () => {
+  it('joins first and last name when there is no full name, and shows no tick, roles or bio when absent', () => {
     header(me({ full_name: '', is_email_verified: false, bio: null }));
     expect(screen.getByTestId('profile-header-name')).toHaveTextContent('Asha Rao');
     expect(screen.queryByTitle('Email verified')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('profile-header-roles')).not.toBeInTheDocument();
     expect(screen.queryByText('Runner')).not.toBeInTheDocument();
-  });
-
-  it('falls back to the user id handle when there is no email and no username', () => {
-    header(me({ username: undefined, email: undefined }));
-    expect(screen.getByTestId('handle')).toHaveAttribute('data-username', '');
-    expect(screen.getByTestId('handle')).toHaveAttribute('data-fallback', '@u1');
   });
 
   it('counts missing follow numbers as zero and shortens thousands', () => {
@@ -103,13 +96,10 @@ describe('ProfileHeader', () => {
     expect(screen.getByTestId('follow-dialog')).toHaveAttribute('data-tab', 'followers');
   });
 
-  it('wires the new post, edit, settings and share actions', () => {
-    const { onNewPost, onSettings } = header(me());
-    fireEvent.click(screen.getByTestId('profile-header-new-post'));
+  it('wires the edit and share actions', () => {
+    const { onEdit } = header(me());
     fireEvent.click(screen.getByTestId('profile-header-edit'));
-    fireEvent.click(screen.getByTestId('profile-header-settings'));
-    expect(onNewPost).toHaveBeenCalledTimes(1);
-    expect(onSettings).toHaveBeenCalledTimes(2);
+    expect(onEdit).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByTestId('profile-header-share'));
     expect(h.share).toHaveBeenCalledWith('u1', 'Asha Rao', 'asha');
   });

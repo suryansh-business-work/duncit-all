@@ -115,7 +115,7 @@ export function AvatarStoryButton({
         {saving ? (
           <Spinner size="small" color="$primary" />
         ) : (
-          <MaterialIcons name="edit" size={badge * 0.5} color={color} />
+          <MaterialIcons name="photo-camera" size={badge * 0.5} color={color} />
         )}
       </YStack>
     </YStack>

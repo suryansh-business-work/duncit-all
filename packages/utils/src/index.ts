@@ -920,6 +920,7 @@ export {
   type PodScanWindow,
   type PodsByPhase,
 } from './pod-phase';
+export { profilePostColumns, type ProfilePostTile } from './profile-grid';
 export {
   hostPodSection,
   splitHostPods,

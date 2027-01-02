@@ -1,6 +1,7 @@
 import { backoutAttemptsLeft as attemptsLeftFor } from '@duncit/utils';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { Alert, Box, Stack } from '@mui/material';
+import { VenueAgreementCard } from '@duncit/availability-calendar';
 import { usePricing } from '../../hooks/usePricing';
 import { useTranslation } from '../../i18n/useTranslation';
 import { categoryPath } from '../../utils/category-match';
@@ -123,6 +124,8 @@ export default function PodDetailsPage() {
         <PodMapSection pod={pod} location={location} venue={venue} onJoinMeeting={onJoinMeeting}>
           <PodGoingRow pod={pod} attendees={allPeople} spotFills={spotFillData?.podSpotFills ?? []} seatsByUser={seatsByUser} isExpired={isExpired} />
         </PodMapSection>
+        {/* Only the pod's host and the venue's owner are sent one, each their own side. */}
+        {pod.my_venue_agreement && <VenueAgreementCard agreement={pod.my_venue_agreement} />}
         <PodSocialBar
           podId={pod.id}
           initialLiked={!!pod.liked_by_me}

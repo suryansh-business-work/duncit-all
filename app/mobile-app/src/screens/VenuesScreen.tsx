@@ -26,7 +26,7 @@ import { useLoadingRegion } from '@/components/Skeleton';
  * sit two to a row, as the mWeb grid does; below it, one full-width card. */
 const TWO_COLUMN_MIN_WIDTH = 600;
 const SIDE_PADDING = spacing.screen;
-const GAP = 16;
+const GAP = spacing.lg;
 
 /** Venues discovery — venues in the header's selected location with a
  * server-side debounced search, filtered by the header's Super-category tiles
@@ -92,7 +92,7 @@ export function VenuesScreen() {
               alignItems="baseline"
               justifyContent="space-between"
               gap={8}
-              paddingTop={8}
+              paddingTop={spacing.sm}
             >
               <Text role="heading" flex={1} fontSize={18} fontWeight="700" color="$color">
                 {city ? t('mweb.venues.inCity', { vars: { city } }) : t('mweb.nav.venues')}

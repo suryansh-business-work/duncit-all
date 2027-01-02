@@ -5,9 +5,10 @@ import { spacing } from '@duncit/auth-tokens';
 import { AIRY, DateBlock, PhotoTile, SectionHeader, SquareTile, TicketEdge } from '..';
 
 describe('AIRY spacing', () => {
-  it('takes spacing.screen (15px) at the sides, 40px between sections and 16px under a title', () => {
-    expect([AIRY.gutter, AIRY.section, AIRY.cluster, AIRY.title].map((step) => step * 8)).toEqual([spacing.screen, 40, 24, 16]);
+  it('takes spacing.screen (15px) at the sides, spacing.sectionGap between sections and 16px under a title', () => {
+    expect([AIRY.gutter, AIRY.section, AIRY.cluster, AIRY.title].map((step) => step * 8)).toEqual([spacing.screen, spacing.sectionGap, 24, 16]);
     expect(spacing.screen).toBe(15);
+    expect(spacing.sectionGap).toBe(24);
   });
 });
 

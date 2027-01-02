@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 import type { ReactElement } from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -268,6 +268,46 @@ describe('PodDetailsPage', () => {
     expect(screen.getByText('commerce')).toBeInTheDocument();
     // The pod's chat sits at the foot of its details, for this pod's room.
     expect(screen.getByText('chat:POD:pod1')).toBeInTheDocument();
+  });
+
+  describe('the venue booking agreed for the pod', () => {
+    /** The agreement as the server sends it to a venue's owner, who is not the pod's host. */
+    const agreement = {
+      __typename: 'VenueAgreementView',
+      agreement_no: 'DA-2026-00042',
+      agreed_at: '2026-12-02T06:30:00.000Z',
+      auto_accepted: false,
+      side: 'HOST',
+      model: 'FLAT',
+      rate: 7000,
+      venue_min_guests: 0,
+      venue_total: 7700,
+      ticket_price: 500,
+      min_paid_guests: 8,
+      confirm_at_paid_guests: 8,
+      max_paid_guests: 19,
+      booking_cutoff_at: '2026-12-04T12:30:00.000Z',
+      payout_min: 916,
+      payout_max: 2136,
+      outcome: null,
+      pdf_url: 'https://api.duncit.com/agreements/DA-2026-00042.pdf?sig=abc',
+    };
+
+    it('shows whoever was sent one the terms and the contract, under the map card', async () => {
+      const agreed = { ...podData, pod: { ...podData.pod, my_venue_agreement: agreement } };
+      setup([slugMock('pod1'), { ...detailsMock, result: { data: agreed } }, peopleMock]);
+      const region = await screen.findByRole('region', { name: 'Terms agreed' });
+      expect(screen.getByTestId('map').compareDocumentPosition(region) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      const card = within(region);
+      expect(card.getByTestId('offer-payout-cards')).toHaveAttribute('aria-label', '₹916 min / ₹2,136 max');
+      expect(card.getByRole('link', { name: 'View contract (PDF)' })).toHaveAttribute('href', agreement.pdf_url);
+    });
+
+    it('shows nothing of it to anyone who was sent none', async () => {
+      setup([slugMock('pod1'), detailsMock, peopleMock]);
+      expect(await screen.findByText('Sunset Yoga')).toBeInTheDocument();
+      expect(screen.queryByRole('region', { name: 'Terms agreed' })).not.toBeInTheDocument();
+    });
   });
 
   it('reads the pod again once a guest answers a changed plan', async () => {

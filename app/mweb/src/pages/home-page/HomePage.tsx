@@ -97,7 +97,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
 
   // One page gutter (`spacing.screen`); the rails bleed out of it to the screen
   // edges. The top group (search, stories, tiles) sits 16px apart, sections
-  // 40px — the same as native.
+  // `spacing.sectionGap` — the same as native.
   return (
     <Stack
       data-testid="home-screen"
@@ -154,6 +154,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
       <HomeClubsSection
         clubs={clubs}
         podsByClub={podsByClub}
+        hasFeaturedPods={featuredPods.length > 0}
         categoryLabelOf={categoryLabelOf}
         categoryIconOf={categoryIconOf}
       />

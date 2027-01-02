@@ -27,7 +27,14 @@ export function ClubsSearchFilter({
   const options: CategoryOption[] = [['', t('mweb.common.all')], ...categoryOptions];
 
   return (
-    <YStack gap={16} paddingHorizontal={spacing.screen} paddingTop={16} paddingBottom={4}>
+    <YStack
+      testID="clubs-search-filter"
+      gap={spacing.lg}
+      paddingHorizontal={spacing.screen}
+      paddingTop={spacing.lg}
+      // With the list's own top padding: one section gap down to the results.
+      paddingBottom={spacing.sm}
+    >
       <XStack>
         <SearchPill
           testID="clubs-search-input"

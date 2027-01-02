@@ -155,11 +155,21 @@ describe('HomePage', () => {
     expect(useHomeDataMock).toHaveBeenLastCalledWith(expect.objectContaining({ categoryId: 'chip-1' }));
   });
 
+  it('does not call the feed empty while Happening Nearby has pods but no club does', () => {
+    // As native: the club rail just leaves, the empty line stays for an empty feed.
+    useHomeDataMock.mockReturnValue({ ...baseReturn(), clubs: [] });
+    renderPage();
+    expect(screen.queryByTestId('home-empty')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('home-clubs')).not.toBeInTheDocument();
+    expect(screen.getByText(/^featured:2/)).toBeInTheDocument();
+  });
+
   it('shows the empty-clubs info alert and disables search/filter when no content', () => {
     useHomeDataMock.mockReturnValue({
       ...baseReturn(),
       data: { pods: [], clubs: [] },
       clubs: [],
+      featuredPods: [],
       totalPods: 0,
     });
     renderPage();

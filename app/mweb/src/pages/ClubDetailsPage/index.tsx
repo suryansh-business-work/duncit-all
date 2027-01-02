@@ -14,6 +14,7 @@ import ClubInfoCard from '../club-details-page/ClubInfoCard';
 import ClubStoriesSection from '../club-details-page/ClubStoriesSection';
 import ClubSegments from '../club-details-page/ClubSegments';
 import ClubBottomBar from '../club-details-page/ClubBottomBar';
+import { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import ClubRatingSection from '../club-details-page/ClubRatingSection';
 import {
   CLUB_BY_SLUG,
@@ -136,7 +137,7 @@ export default function ClubDetailsPage() {
       sx={{
         pt: 0,
         // Room for the join bar pinned under the page.
-        pb: 11,
+        pb: PINNED_BAR_ROOM,
         minHeight: '100%',
         ...RISE_CHILDREN_SX,
       }}

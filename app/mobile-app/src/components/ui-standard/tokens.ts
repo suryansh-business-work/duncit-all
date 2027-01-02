@@ -33,7 +33,7 @@ export const UI_SPACE = {
  */
 export const AIRY_SPACE = {
   gutter: spacing.screen,
-  section: 40,
+  section: spacing.sectionGap,
   cluster: 24,
   title: 16,
 } as const;

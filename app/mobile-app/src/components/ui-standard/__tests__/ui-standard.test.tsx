@@ -27,6 +27,7 @@ describe('the Home standard measurements', () => {
     // The page gutter is the token's 15px; every other step stays on the 8px grid.
     const { gutter, ...steps } = AIRY_SPACE;
     expect(gutter).toBe(15);
+    expect(steps.section).toBe(24);
     for (const step of Object.values(steps)) expect(step % 8).toBe(0);
   });
 

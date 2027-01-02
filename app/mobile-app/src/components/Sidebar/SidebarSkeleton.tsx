@@ -78,7 +78,7 @@ export function SidebarSkeleton() {
       </YStack>
 
       <XStack
-        paddingHorizontal={16}
+        paddingHorizontal={spacing.screen}
         paddingBottom={12}
         flexWrap="wrap"
         gap={12}

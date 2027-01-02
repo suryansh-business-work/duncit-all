@@ -1,6 +1,8 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { Linking } from 'react-native';
 
+import { spacing } from '@duncit/auth-tokens';
+
 import { StatusRail } from '@/components/status/StatusRail';
 import { RecordAppCampaignEventDocument } from '@/graphql/app-campaign';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -95,6 +97,14 @@ afterEach(() => {
 });
 
 describe('StatusRail', () => {
+  it('puts the first ring, not its wider tile, on the page gutter', () => {
+    renderWithProviders(<StatusRail userName="You" />);
+    expect(screen.getByTestId('status-rail-scroll').props.contentContainerStyle).toMatchObject({
+      paddingHorizontal: spacing.screen - spacing.xs,
+      gap: spacing.lg,
+    });
+  });
+
   it('opens and closes the status viewer', () => {
     renderWithProviders(<StatusRail userName="You" />);
     fireEvent.press(screen.getByTestId('status-user-a1'));

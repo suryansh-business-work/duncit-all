@@ -25,8 +25,8 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 const POD_HEIGHT = POD_CARD_HEIGHT;
 const AD_HEIGHT = 120;
-const GAP = 16;
-const LEAD = 16;
+const GAP = spacing.lg;
+const LEAD = spacing.lg;
 const AD_EVERY = 4;
 /** Stable default so an ad-less list does not rebuild its rows every render. */
 const NO_ADS: ActiveAd[] = [];
@@ -134,7 +134,7 @@ export function PodListView({
       <YStack paddingHorizontal={spacing.screen} height={POD_HEIGHT}>
         <PodCard
           pod={pod}
-          width={width - 32}
+          width={width - spacing.screen * 2}
           onPress={() => openPod(pod.club_slug, pod.pod_id, pod.id)}
         />
       </YStack>

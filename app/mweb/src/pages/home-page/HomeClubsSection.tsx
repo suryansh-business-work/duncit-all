@@ -12,17 +12,19 @@ import type { CardClub, CardPod } from '../../utils/cardTypes';
 interface Props {
   clubs: CardClub[];
   podsByClub: Map<string, CardPod[]>;
+  /** Happening Nearby has cards, so an empty club rail is not an empty feed. */
+  hasFeaturedPods: boolean;
   categoryLabelOf?: (pod: CardPod) => string | null;
   categoryIconOf?: (pod: CardPod) => string | null | undefined;
 }
 
 /** "Clubs near you": one rail of the clubs with pods coming up, each card
- * carrying its next pods, or the empty state when there are none. Native twin:
- * HomeClubRails. */
-export default function HomeClubsSection({ clubs, podsByClub, ...card }: Readonly<Props>) {
+ * carrying its next pods, or the empty state when the feed has nothing. Native
+ * twin: HomeClubRails. */
+export default function HomeClubsSection({ clubs, podsByClub, hasFeaturedPods, ...card }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  if (clubs.length === 0) return <HomeEmptyState />;
+  if (clubs.length === 0) return hasFeaturedPods ? null : <HomeEmptyState />;
   return (
     <Box data-tour="home-clubs">
       <HomeSection testId="home-clubs" title={t('mweb.home.clubsNearYou')} onSeeAll={() => navigate('/clubs')}>

@@ -107,7 +107,7 @@ export function HostsVenuesScreen() {
           pill — mWeb's DuncitTabs strip draws the same (rule 27). */}
       <XStack
         gap={4}
-        marginHorizontal={16}
+        marginHorizontal={spacing.screen}
         marginBottom={8}
         padding={4}
         borderRadius={999}

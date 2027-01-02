@@ -19,8 +19,8 @@ export const UI = {
 export const AIRY = {
   /** The page's left/right inset (`spacing.screen`), in theme units. */
   gutter: spacing.screen / 8,
-  /** Between sections: 40px. */
-  section: 5,
+  /** Between sections (`spacing.sectionGap`), in theme units. */
+  section: spacing.sectionGap / 8,
   /** Between the rows of the top group: 24px. */
   cluster: 3,
   /** Between a section's title and its content, and between cards: 16px. */

@@ -57,9 +57,9 @@ export function FeedList<T>({
       onScroll={onScroll}
       scrollEventThrottle={32}
       contentContainerStyle={{
-        padding: 16,
+        padding: spacing.lg,
         paddingHorizontal: spacing.screen,
-        gap: 14,
+        gap: spacing.cardGap,
         paddingBottom: bottomSpace,
       }}
       ListEmptyComponent={

@@ -84,7 +84,7 @@ export function ClubsScreen() {
         onCategoryChange={setCategoryId}
       />
       {openCity ? (
-        <YStack paddingHorizontal={spacing.screen} paddingTop={12}>
+        <YStack paddingHorizontal={spacing.screen} paddingTop={spacing.lg}>
           <SectionHeader
             testID="clubs-city-heading"
             title={clubCityName(openCity)}
@@ -102,9 +102,10 @@ export function ClubsScreen() {
         emptyComponent={emptyState}
         data={feed}
         keyExtractor={(entry) => entry.key}
-        renderItem={(entry) => (
+        renderItem={(entry, index) => (
           <ClubsFeedRow
             entry={entry}
+            first={index === 0}
             facts={facts}
             onOpenCity={setOpenCityId}
             onOpenClub={openClub}

@@ -93,7 +93,7 @@ export function HomeFeed() {
         onScroll={sticky.onScroll}
         scrollEventThrottle={32}
       >
-        {/* The airy spacing: the page gutter (rows pad themselves), 16 in the top cluster, 40 between sections. */}
+        {/* The airy spacing: the page gutter (rows pad themselves), 16 in the top cluster, spacing.sectionGap between sections. */}
         <YStack gap={AIRY_SPACE.section} paddingBottom={bottomSpace} testID="home-feed">
           <YStack
             testID="home-top"

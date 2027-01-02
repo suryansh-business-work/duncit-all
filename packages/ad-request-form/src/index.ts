@@ -18,3 +18,4 @@ export {
   type SubmitAdRequestInput,
 } from './ad-request.types';
 export * from './ad-options';
+export { default as OptionalFold } from './AdRequestForm/OptionalFold';

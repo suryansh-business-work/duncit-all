@@ -1,5 +1,4 @@
 import { useFieldArray, useFormState, useWatch } from 'react-hook-form';
-import { XStack } from 'tamagui';
 import { emptyVariant } from '@duncit/forms/schemas';
 
 import { ChipSelectField } from '@/components/create-pod/ChipSelectField';
@@ -38,18 +37,16 @@ export function VariantsStep({ state }: Readonly<{ state: ListingFormState }>) {
         onChange={(next) => setVariant(Number(next))}
         testID="listing-variants"
       />
-      <XStack>
-        <DuncitButton
-          label={t('partners.listProductsPage.addVariant')}
-          variant="outline"
-          size="sm"
-          testID="listing-variant-add"
-          onPress={() => {
-            append({ ...emptyVariant });
-            setVariant(fields.length);
-          }}
-        />
-      </XStack>
+      <DuncitButton
+        label={t('partners.listProductsPage.addVariant')}
+        variant="outline"
+        fullWidth
+        testID="listing-variant-add"
+        onPress={() => {
+          append({ ...emptyVariant });
+          setVariant(fields.length);
+        }}
+      />
       <FieldError
         message={errors.variants?.root?.message ?? errors.variants?.message}
         testID="listing-variants-error"

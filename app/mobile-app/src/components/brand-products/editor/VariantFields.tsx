@@ -4,9 +4,9 @@ import { Text, XStack, YStack } from 'tamagui';
 import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
 import { useTranslation } from '@/hooks/useTranslation';
-import { PackagingFields } from './PackagingFields';
 import type { ListingFormApi } from './useListingForm';
 import { VariantImages } from './VariantImages';
+import { VariantParcelFold } from './VariantParcelFold';
 
 const SKU_MAX = 60;
 
@@ -58,52 +58,60 @@ export function VariantFields({ form, index, canRemove, onRemove }: Readonly<Pro
         multiline
         required
       />
-      <FormTextField
-        control={control}
-        name={`variants.${index}.unit_cost`}
-        label={t('partners.listProductsPage.priceRupees')}
-        keyboardType="decimal-pad"
-        required
-      />
-      <FormTextField
-        control={control}
-        name={`variants.${index}.mrp`}
-        label={t('partners.listProductsPage.mrp')}
-        keyboardType="decimal-pad"
-      />
-      <FormTextField
-        control={control}
-        name={`variants.${index}.inventory_count`}
-        label={t('partners.listProductsPage.stock')}
-        keyboardType="number-pad"
-        digitsOnly
-        required
-      />
-      <FormTextField
-        control={control}
-        name={`variants.${index}.sku`}
-        label={t('partners.listProductsPage.variantSku')}
-        hint={t('partners.listProductsPage.variantSkuHint')}
-        autoCapitalize="characters"
-        maxLength={SKU_MAX}
-        format={(text) => text.toUpperCase()}
-      />
-      <PackagingFields
-        form={form}
-        variant={index}
-        note={t('partners.listProductsPage.variantParcelHint')}
-      />
-      <XStack>
-        <DuncitButton
-          label={t('partners.listProductsPage.removeVariant')}
-          variant="ghost"
-          tone="danger"
-          size="sm"
-          disabled={!canRemove}
-          testID={`listing-variant-${index}-remove`}
-          onPress={onRemove}
-        />
+      <XStack gap={12} alignItems="flex-start">
+        <YStack flex={1}>
+          <FormTextField
+            control={control}
+            name={`variants.${index}.unit_cost`}
+            label={t('partners.listProductsPage.priceRupees')}
+            keyboardType="decimal-pad"
+            required
+          />
+        </YStack>
+        <YStack flex={1}>
+          <FormTextField
+            control={control}
+            name={`variants.${index}.mrp`}
+            label={t('partners.listProductsPage.mrp')}
+            keyboardType="decimal-pad"
+          />
+        </YStack>
       </XStack>
+      <XStack gap={12} alignItems="flex-start">
+        <YStack flex={1}>
+          <FormTextField
+            control={control}
+            name={`variants.${index}.inventory_count`}
+            label={t('partners.listProductsPage.stock')}
+            keyboardType="number-pad"
+            digitsOnly
+            required
+          />
+        </YStack>
+        <YStack flex={1}>
+          <FormTextField
+            control={control}
+            name={`variants.${index}.sku`}
+            label={t('partners.listProductsPage.variantSku')}
+            autoCapitalize="characters"
+            maxLength={SKU_MAX}
+            format={(text) => text.toUpperCase()}
+          />
+        </YStack>
+      </XStack>
+      <Text fontSize={12} color="$muted">
+        {t('partners.listProductsPage.variantSkuHint')}
+      </Text>
+      <VariantParcelFold form={form} index={index} />
+      <DuncitButton
+        label={t('partners.listProductsPage.removeVariant')}
+        variant="outline"
+        tone="danger"
+        fullWidth
+        disabled={!canRemove}
+        testID={`listing-variant-${index}-remove`}
+        onPress={onRemove}
+      />
     </YStack>
   );
 }

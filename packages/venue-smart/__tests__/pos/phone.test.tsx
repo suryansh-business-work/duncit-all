@@ -26,4 +26,13 @@ describe('Counter POS on a phone', () => {
     fireEvent.click(screen.getByTestId('pos-register-chip-reg-2'));
     await waitFor(() => expect(screen.getByTestId('pos-register-chip-reg-2').getAttribute('aria-pressed')).toBe('true'));
   });
+
+  it('draws Close shift after the counter, not in the register bar', async () => {
+    mountSmart(posTool(), { flags: ALL_POS_FLAGS, answers: counterReads() });
+    const close = await screen.findByTestId('pos-close-till');
+    const bar = screen.getByTestId('pos-register-bar');
+    expect(screen.getAllByTestId('pos-close-till')).toHaveLength(1);
+    expect(bar.contains(close)).toBe(false);
+    expect(bar.compareDocumentPosition(close) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
 });

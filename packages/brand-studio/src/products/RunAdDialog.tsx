@@ -51,11 +51,13 @@ interface Props {
   open: boolean;
   onClose: () => void;
   onSubmitted: (traceId: string) => void;
+  /** The member apps' phone layout: the optional fields fold into rows. */
+  foldOptional?: boolean;
 }
 
 /** "Run ad" dialog: the shared ad-request form + live estimate, prefilled from
  * the brand's product. Submits a PRODUCT_AD / BRAND_AD to Marketing's queue. */
-export default function RunAdDialog({ product, adKind, open, onClose, onSubmitted }: Readonly<Props>) {
+export default function RunAdDialog({ product, adKind, open, onClose, onSubmitted, foldOptional }: Readonly<Props>) {
   const { t } = useTranslation();
   const { data: pricingData, loading: pricingLoading } = useQuery<{ adPricing: AdPricing }>(AD_PRICING, { skip: !open });
   const [submitAd, { loading: saving }] = useMutation<any>(SUBMIT_AD_REQUEST);
@@ -112,6 +114,7 @@ export default function RunAdDialog({ product, adKind, open, onClose, onSubmitte
                 onValuesChange={setDraft}
                 onSubmit={(values) => handleSubmit(product, values)}
                 submitLabel={title}
+                foldOptional={foldOptional}
                 durationWindow={adDurationWindow(pricingData?.adPricing)}
               />
             )}

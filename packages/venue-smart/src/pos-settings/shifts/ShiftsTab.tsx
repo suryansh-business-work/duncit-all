@@ -13,6 +13,9 @@ import LoadState from '../../pos/shared/LoadState';
 import { useReread } from '../../common/host';
 import { showPaise } from '../../pos/shared/money';
 import PosDialog from '../../pos/shared/PosDialog';
+import { useIsPhone } from '../../common/phone';
+import { PhoneCard } from '../phone/phoneParts';
+import { shiftsOnPhone } from '../phone/phoneRows';
 
 interface Props {
   venueId: string;
@@ -32,13 +35,14 @@ const moneyOr = (paise: number | null, symbol: string, none: string) => (paise =
 export default function ShiftsTab({ venueId, symbol }: Readonly<Props>) {
   const { t } = useVenueSmartCopy();
   const reread = useReread();
+  const isPhone = useIsPhone();
   const { data, error, refetch } = useQuery(POS_SHIFTS, { variables: { venue_id: venueId, limit: SHIFT_LIMIT }, fetchPolicy: 'cache-and-network' });
   const rows = useMemo(() => data?.venueShifts ?? [], [data]);
   const none = t('venueSmartWebPos.common.none');
   const [printing, setPrinting] = useState<PosShift | null>(null);
   const close = () => setPrinting(null);
 
-  const columns = useMemo<DuncitColumn<PosShift>[]>(
+  const allColumns = useMemo<DuncitColumn<PosShift>[]>(
     () => [
       { field: 'register_name', headerName: t(`${KEY}.colRegister`), width: 150, type: 'text', valueGetter: (row) => row.register_name },
       { field: 'cashier_name', headerName: t(`${KEY}.colCashier`), width: 150, type: 'text', valueGetter: (row) => row.cashier_name },
@@ -72,18 +76,21 @@ export default function ShiftsTab({ venueId, symbol }: Readonly<Props>) {
     ],
     [t, symbol, none],
   );
+  const columns = useMemo(() => (isPhone ? shiftsOnPhone(allColumns, t) : allColumns), [allColumns, isPhone, t]);
   const fetchRows = useMemo(() => clientTableFetch(rows, (row) => `${row.register_name} ${row.cashier_name}`, columns), [rows, columns]);
 
   return (
     <LoadState loading={!data} error={data ? null : error} onRetry={reread(refetch, 'pos.settings.shifts')} testId="settings-shifts">
-      <DuncitTable
-        tableId="venue-smart-pos-shifts"
-        columns={columns}
-        fetchRows={fetchRows}
-        getRowId={getRowId}
-        emptyText={t(`${KEY}.empty`)}
-        ariaLabel={t('venueSmartWebPos.settings.shiftsTab')}
-      />
+      <PhoneCard>
+        <DuncitTable
+          tableId="venue-smart-pos-shifts"
+          columns={columns}
+          fetchRows={fetchRows}
+          getRowId={getRowId}
+          emptyText={t(`${KEY}.empty`)}
+          ariaLabel={t('venueSmartWebPos.settings.shiftsTab')}
+        />
+      </PhoneCard>
       {printing ? (
         <PosDialog open printable title={t('venueSmartPos.summary.title')} onClose={close} testId="shift-summary-dialog">
           <ShiftSummary shift={printing} symbol={symbol} onClose={close} testId="shift-summary" />

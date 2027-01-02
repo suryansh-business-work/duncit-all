@@ -12,8 +12,8 @@ interface Props {
   prefix?: string;
   /** Package type, HSN code, handling flags and shelf life — product-wide, so off for a variant. */
   productFields: boolean;
-  /** The line under the heading saying what this parcel is. */
-  note: string;
+  /** The line under the heading saying what this parcel is; none where a fold already says both. */
+  note?: string;
 }
 
 /**
@@ -25,13 +25,17 @@ export default function PackagingSection({ control, setValue, prefix = '', produ
   const { t } = useTranslation();
   const headingId = useId();
   return (
-    <Stack spacing={1.5} component="section" aria-labelledby={headingId}>
-      <Typography id={headingId} variant="subtitle2" component="h3" sx={{ fontWeight: 800 }}>
-        {t('packaging.title')}
-      </Typography>
-      <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-        {note}
-      </Typography>
+    <Stack spacing={1.5} component="section" aria-labelledby={note ? headingId : undefined}>
+      {note && (
+        <>
+          <Typography id={headingId} variant="subtitle2" component="h3" sx={{ fontWeight: 800 }}>
+            {t('packaging.title')}
+          </Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+            {note}
+          </Typography>
+        </>
+      )}
       <PackagingFields control={control} setValue={setValue} t={t} prefix={prefix} productFields={productFields} />
     </Stack>
   );

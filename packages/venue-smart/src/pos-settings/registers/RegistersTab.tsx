@@ -4,6 +4,10 @@ import { Chip, Stack } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { DuncitButton } from '@duncit/buttons';
 import { DuncitTable, actionsColumn, clientTableFetch, type DuncitColumn } from '@duncit/table';
+import { PinnedAction } from '@duncit/ui/pinned-action';
+import { useIsPhone } from '../../common/phone';
+import { PhoneCard } from '../phone/phoneParts';
+import { registersOnPhone } from '../phone/phoneRows';
 import { POS_REGISTERS } from '../../pos/pos.documents';
 import type { PosRegister } from '../../pos/pos.types';
 import { useVenueSmartCopy } from '../../pos/shared/copy';
@@ -24,13 +28,14 @@ const KEY = 'venueSmartWebPos.settings.registers';
 export default function RegistersTab({ venueId }: Readonly<{ venueId: string }>) {
   const { t } = useVenueSmartCopy();
   const reread = useReread();
+  const isPhone = useIsPhone();
   const [editing, setEditing] = useState<Editing>(undefined);
   const { data, error, refetch } = useQuery(POS_REGISTERS, { variables: { venue_id: venueId }, fetchPolicy: 'cache-and-network' });
   const [saveRegister] = useMutation(SAVE_REGISTER, { refetchQueries: ['WebPosRegisters'] });
   const write = useSettingsWrite();
   const rows = useMemo(() => data?.venueRegisters ?? [], [data]);
 
-  const columns = useMemo<DuncitColumn<PosRegister>[]>(
+  const allColumns = useMemo<DuncitColumn<PosRegister>[]>(
     () => [
       { field: 'name', headerName: t(`${KEY}.colName`), width: 180, type: 'text', valueGetter: (row) => row.name },
       { field: 'location', headerName: t(`${KEY}.colLocation`), width: 160, type: 'text', valueGetter: (row) => row.location },
@@ -53,6 +58,7 @@ export default function RegistersTab({ venueId }: Readonly<{ venueId: string }>)
     ],
     [t],
   );
+  const columns = useMemo(() => (isPhone ? registersOnPhone(allColumns, t) : allColumns), [allColumns, isPhone, t]);
   const fetchRows = useMemo(() => clientTableFetch(rows, (row) => `${row.name} ${row.location}`, columns), [rows, columns]);
 
   const close = () => setEditing(undefined);
@@ -68,20 +74,25 @@ export default function RegistersTab({ venueId }: Readonly<{ venueId: string }>)
 
   return (
     <Stack spacing={1.5} data-testid="settings-registers">
-      <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
-        <DuncitButton variant="contained" startIcon={<AddIcon />} onClick={() => setEditing(null)} data-testid="register-add">
-          {t(`${KEY}.add`)}
-        </DuncitButton>
-      </Stack>
+      <PinnedAction testId="register-add-bar">
+        <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
+          <DuncitButton variant="contained" startIcon={<AddIcon />} onClick={() => setEditing(null)} data-testid="register-add">
+            {t(`${KEY}.add`)}
+          </DuncitButton>
+        </Stack>
+      </PinnedAction>
       <LoadState loading={!data} error={data ? null : error} onRetry={reread(refetch, 'pos.settings.registers')} testId="settings-registers">
-        <DuncitTable
-          tableId="venue-smart-pos-registers"
-          columns={columns}
-          fetchRows={fetchRows}
-          getRowId={getRowId}
-          emptyText={t(`${KEY}.empty`)}
-          ariaLabel={t('venueSmartWebPos.settings.registersTab')}
-        />
+        <PhoneCard>
+          <DuncitTable
+            tableId="venue-smart-pos-registers"
+            columns={columns}
+            fetchRows={fetchRows}
+            getRowId={getRowId}
+            onRowClick={isPhone ? setEditing : undefined}
+            emptyText={t(`${KEY}.empty`)}
+            ariaLabel={t('venueSmartWebPos.settings.registersTab')}
+          />
+        </PhoneCard>
       </LoadState>
       <PosDialog
         open={editing !== undefined}

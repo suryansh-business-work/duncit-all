@@ -49,13 +49,13 @@ export default function BrandStepBody({
     case 'business':
       return <BusinessStep {...shared} />;
     case 'address':
-      return <AddressStep {...shared} />;
+      return <AddressStep {...shared} appLayout={appLayout} />;
     case 'payout':
       return <PayoutStep {...shared} razorpay={brand?.integrations?.razorpay} />;
     case 'categories':
       return <CategoriesStep {...shared} appLayout={appLayout} />;
     case 'media':
-      return <MediaStep {...shared} onPickImage={onPickImage} />;
+      return <MediaStep {...shared} onPickImage={onPickImage} appLayout={appLayout} />;
     case 'documents':
       return <DocumentsStep {...shared} onPickImage={onPickImage} appLayout={appLayout} />;
     case 'integration':
@@ -80,11 +80,12 @@ export default function BrandStepBody({
           integrations={brand?.integrations}
           locked={locked}
           onJump={onJump}
+          appLayout={appLayout}
         />
       );
     default:
       return (
-        <ConsentStep brandId={brandId} consent={brand?.consent} locked={locked} ensureBrandId={ensureBrandId} onChanged={onChanged} />
+        <ConsentStep brandId={brandId} consent={brand?.consent} locked={locked} ensureBrandId={ensureBrandId} onChanged={onChanged} appLayout={appLayout} />
       );
   }
 }

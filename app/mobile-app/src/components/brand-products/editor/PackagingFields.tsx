@@ -73,8 +73,8 @@ interface Props {
   form: ListingFormApi;
   /** One variant's own parcel; null for the product's, which every variant falls back to. */
   variant: number | null;
-  /** The line under the heading saying what this parcel is. */
-  note: string;
+  /** The line under the heading saying what this parcel is; none where a fold already says it. */
+  note?: string;
 }
 
 /**
@@ -110,14 +110,16 @@ export function PackagingFields({ form, variant, note }: Readonly<Props>) {
 
   return (
     <YStack gap={14} testID={testID}>
-      <YStack gap={2}>
-        <Text role="heading" fontSize={15} fontWeight="700" color="$color">
-          {t('packaging.title')}
-        </Text>
-        <Text fontSize={12} color="$muted">
-          {note}
-        </Text>
-      </YStack>
+      {note ? (
+        <YStack gap={2}>
+          <Text role="heading" fontSize={15} fontWeight="700" color="$color">
+            {t('packaging.title')}
+          </Text>
+          <Text fontSize={12} color="$muted">
+            {note}
+          </Text>
+        </YStack>
+      ) : null}
       <YStack gap={8}>
         <Text fontSize={13} fontWeight="600" color="$color">
           {t('packaging.presets')}
@@ -138,7 +140,7 @@ export function PackagingFields({ form, variant, note }: Readonly<Props>) {
       </YStack>
       <XStack flexWrap="wrap" gap={12}>
         {DIMS.map(({ key, label }) => (
-          <YStack key={key} width="47%">
+          <YStack key={key} width={key === 'weight_kg' ? '100%' : '47%'}>
             <FormTextField
               control={control}
               name={path(key)}

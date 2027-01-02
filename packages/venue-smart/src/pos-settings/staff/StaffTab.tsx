@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { Stack } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import { DuncitButton } from '@duncit/buttons';
 import { useConfirm } from '@duncit/dialogs';
@@ -17,6 +17,10 @@ import { StaffForm, type StaffValues } from '../forms/staff';
 import { StaffPinForm, type StaffPinValues } from '../forms/staff-pin';
 import { REMOVE_STAFF, SAVE_STAFF, SET_STAFF_PIN } from '../settings.documents';
 import { useSettingsWrite } from '../useSettingsWrite';
+import { useIsPhone } from '../../common/phone';
+import { PhoneCard } from '../phone/phoneParts';
+import { staffOnPhone } from '../phone/phoneRows';
+import StaffPhoneActions from './StaffPhoneActions';
 import { staffColumns } from './staffColumns';
 
 type Dialog = { kind: 'edit'; staff: PosStaff | null } | { kind: 'pin'; staff: PosStaff } | null;
@@ -29,6 +33,7 @@ export default function StaffTab({ venueId }: Readonly<{ venueId: string }>) {
   const { t } = useVenueSmartCopy();
   const { logger } = useSmartHost();
   const reread = useReread();
+  const isPhone = useIsPhone();
   const confirm = useConfirm();
   const [dialog, setDialog] = useState<Dialog>(null);
   const { data, error, refetch } = useQuery(POS_STAFF, { variables: { venue_id: venueId }, fetchPolicy: 'cache-and-network' });
@@ -54,15 +59,18 @@ export default function StaffTab({ venueId }: Readonly<{ venueId: string }>) {
     },
     [t, confirm, removeStaff, venueId, write],
   );
-  const columns = useMemo(
-    () =>
-      staffColumns(t, {
-        onEdit: (staff) => setDialog({ kind: 'edit', staff }),
-        onPin: (staff) => setDialog({ kind: 'pin', staff }),
-        onRemove: (staff) => fireAndForget(removeOne(staff), logger, 'venue-smart', 'pos.settings.staff.remove'),
-      }),
-    [t, removeOne, logger],
+  const handlers = useMemo(
+    () => ({
+      onEdit: (staff: PosStaff) => setDialog({ kind: 'edit', staff }),
+      onPin: (staff: PosStaff) => setDialog({ kind: 'pin', staff }),
+      onRemove: (staff: PosStaff) => fireAndForget(removeOne(staff), logger, 'venue-smart', 'pos.settings.staff.remove'),
+    }),
+    [removeOne, logger],
   );
+  const columns = useMemo(() => {
+    const all = staffColumns(t, handlers);
+    return isPhone ? staffOnPhone(all, t) : all;
+  }, [t, handlers, isPhone]);
   const fetchRows = useMemo(() => clientTableFetch(rows, (row) => row.name, columns), [rows, columns]);
 
   const close = () => setDialog(null);
@@ -75,8 +83,18 @@ export default function StaffTab({ venueId }: Readonly<{ venueId: string }>) {
     if (await write(() => setPin({ variables: { venue_id: venueId, input } }), t('venueSmartWebPos.settings.staff.pinSaved'))) close();
   };
 
+  const removeFromSheet = (staff: PosStaff) => {
+    close();
+    handlers.onRemove(staff);
+  };
+
   return (
     <Stack spacing={1.5} data-testid="settings-staff">
+      {isPhone ? (
+        <Typography variant="body2" color="text.secondary">
+          {t('venueSmartPos.staff.hint')}
+        </Typography>
+      ) : null}
       <PinnedAction testId="staff-add-bar">
         <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
           <DuncitButton variant="contained" startIcon={<PersonAddIcon />} onClick={() => setDialog({ kind: 'edit', staff: null })} data-testid="staff-add">
@@ -85,14 +103,17 @@ export default function StaffTab({ venueId }: Readonly<{ venueId: string }>) {
         </Stack>
       </PinnedAction>
       <LoadState loading={!data} error={data ? null : error} onRetry={reread(refetch, 'pos.settings.staff')} testId="settings-staff">
-        <DuncitTable
-          tableId="venue-smart-pos-staff"
-          columns={columns}
-          fetchRows={fetchRows}
-          getRowId={getRowId}
-          emptyText={t('venueSmartWebPos.settings.staff.empty')}
-          ariaLabel={t('venueSmartWebPos.settings.staffTab')}
-        />
+        <PhoneCard>
+          <DuncitTable
+            tableId="venue-smart-pos-staff"
+            columns={columns}
+            fetchRows={fetchRows}
+            getRowId={getRowId}
+            onRowClick={isPhone ? handlers.onEdit : undefined}
+            emptyText={t('venueSmartWebPos.settings.staff.empty')}
+            ariaLabel={t('venueSmartWebPos.settings.staffTab')}
+          />
+        </PhoneCard>
       </LoadState>
       <PosDialog
         open={dialog?.kind === 'edit'}
@@ -100,7 +121,14 @@ export default function StaffTab({ venueId }: Readonly<{ venueId: string }>) {
         onClose={close}
         testId="staff-dialog"
       >
-        {dialog?.kind === 'edit' ? <StaffForm staff={dialog.staff} onSubmit={(values) => onSave(dialog.staff, values)} onCancel={close} /> : null}
+        {dialog?.kind === 'edit' ? (
+          <StaffForm
+            staff={dialog.staff}
+            onSubmit={(values) => onSave(dialog.staff, values)}
+            onCancel={close}
+            extra={isPhone && dialog.staff ? <StaffPhoneActions staff={dialog.staff} onPin={handlers.onPin} onRemove={removeFromSheet} /> : null}
+          />
+        ) : null}
       </PosDialog>
       <PosDialog
         open={dialog?.kind === 'pin'}

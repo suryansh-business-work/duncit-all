@@ -112,3 +112,7 @@ When a surface passes an app frame (the member app's mobile web), the wizard's
 steps and the product details use the app's layout: a pinned footer, category and
 document cards, and Analytics and Ratings & reviews as two rows that open in a
 dialog. Without a frame (the partners portal) nothing changes.
+
+## Phone layout of the ad sheet, product wizard and brand wizard
+
+Only an app that passes its own frame gets it: `foldAdOptional` on `useListingManager`, `ActionsFrame` on `ProductListingEditorPage` (variant chips, folded options and parcel) and `Frame` on `BrandWizardRoute`. The Partner portal passes none and is unchanged.

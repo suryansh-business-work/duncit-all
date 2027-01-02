@@ -135,6 +135,7 @@ export default function ListProductsForm({ brandId, product = null, onSaved, Act
                         watch={watch}
                         setValue={setValue}
                         onPickImage={setPickerIndex}
+                        phone={Boolean(ActionsFrame)}
                       />
                       <StepActions
                         isFirst={index === 0}

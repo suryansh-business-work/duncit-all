@@ -39,9 +39,11 @@ interface StepProps {
   watch: UseFormWatch<ProductListingValues>;
   setValue: UseFormSetValue<ProductListingValues>;
   onPickImage: (index: number) => void;
+  /** The member apps' phone layout. */
+  phone?: boolean;
 }
 
-export function StepBody({ step, brandId, control, watch, setValue, onPickImage }: Readonly<StepProps>) {
+export function StepBody({ step, brandId, control, watch, setValue, onPickImage, phone }: Readonly<StepProps>) {
   const { t } = useTranslation();
   if (step === 0) {
     return <CategoryRows control={control} />;
@@ -64,13 +66,13 @@ export function StepBody({ step, brandId, control, watch, setValue, onPickImage 
   if (step === 2) {
     return (
       <Stack spacing={2.5}>
-        <OptionsEditor control={control} />
-        <VariantTabs control={control} watch={watch} setValue={setValue} onPickImage={onPickImage} />
+        <OptionsEditor control={control} phone={phone} />
+        <VariantTabs control={control} watch={watch} setValue={setValue} onPickImage={onPickImage} phone={phone} />
       </Stack>
     );
   }
   if (step === 3) {
-    return <CommissionField control={control} />;
+    return <CommissionField control={control} phone={phone} />;
   }
   if (step === 4) {
     return <DeliveryField control={control} brandId={brandId} />;
@@ -78,7 +80,7 @@ export function StepBody({ step, brandId, control, watch, setValue, onPickImage 
   return <ListProductsPreview values={watch()} brandId={brandId} />;
 }
 
-function CommissionField({ control }: Readonly<{ control: Control<ProductListingValues> }>) {
+function CommissionField({ control, phone }: Readonly<{ control: Control<ProductListingValues>; phone?: boolean }>) {
   const { t } = useTranslation();
   return (
     <Controller
@@ -86,8 +88,14 @@ function CommissionField({ control }: Readonly<{ control: Control<ProductListing
       name="commission_pct"
       render={({ field }) => (
         <Box>
+          {phone && (
+            <Typography variant="h3" component="p" aria-hidden sx={{ fontWeight: 700, textAlign: 'center' }}>
+              {field.value}%
+            </Typography>
+          )}
           <Typography id="product-commission-label" sx={{
-            fontWeight: 900
+            fontWeight: 900,
+            textAlign: phone ? 'center' : undefined
           }}>{t('partners.listProductsPage.commissionValue', { vars: { percent: field.value } })}</Typography>
           <Slider min={COMMISSION_RANGE.min} max={COMMISSION_RANGE.max} value={field.value} onChange={(_, value) => field.onChange(value)} valueLabelDisplay="auto" aria-labelledby="product-commission-label" />
           <Alert severity="info">

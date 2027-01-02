@@ -94,4 +94,31 @@ describe('BrandWizardRoute with an app Frame', () => {
     fireEvent.click(screen.getByTestId('brand-wizard-document-remove'));
     expect(screen.queryByTestId('brand-wizard-document-list')).toBeNull();
   });
+
+  it('pairs the short address fields', async () => {
+    openStep('address');
+    expect(await screen.findByTestId('brand-wizard-city')).toBeTruthy();
+    for (const id of ['brand-wizard-state', 'brand-wizard-postal-code', 'brand-wizard-country']) {
+      expect(screen.getByTestId(id)).toBeTruthy();
+    }
+  });
+
+  it('keeps the upload action of each picture in the phone layout', async () => {
+    openStep('media');
+    expect(await screen.findByTestId('brand-wizard-logo')).toBeTruthy();
+    expect(screen.getByTestId('brand-wizard-cover')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /upload|change/i })).toHaveLength(2);
+  });
+
+  it('lists each reviewed value beside its label, with an Edit per section', async () => {
+    openStep('review');
+    expect(await screen.findByTestId('brand-review-edit-details')).toBeTruthy();
+    expect(screen.getByText('Brand name')).toBeTruthy();
+  });
+
+  it('shows the consent wording with its signing action', async () => {
+    openStep('consent');
+    expect(await screen.findByTestId('brand-consent-policy')).toBeTruthy();
+    expect(screen.getByTestId('brand-consent-sign')).toBeTruthy();
+  });
 });

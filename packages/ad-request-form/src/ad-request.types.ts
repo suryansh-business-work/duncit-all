@@ -27,4 +27,6 @@ export interface AdRequestFormProps {
    * so what the form offers is what the server will accept.
    */
   durationWindow?: { min: number; max: number };
+  /** Fold the two optional fields into expandable rows (the member apps' phone layout). */
+  foldOptional?: boolean;
 }

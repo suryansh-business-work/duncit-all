@@ -33,7 +33,7 @@ export default function ProductListingCards({ brandId, canManageProducts, onEdit
     sortBy: 'updated_at',
     extra: { brand_id: brandId },
   });
-  const manager = useListingManager({ brandId, canManageProducts, onEdit, onSettings, refetch: desk.retry });
+  const manager = useListingManager({ brandId, canManageProducts, onEdit, onSettings, refetch: desk.retry, foldAdOptional: true });
 
   return (
     <Stack spacing={2} component="section" aria-label={t('partners.listProductsPage.yourListedProducts')} data-testid="product-listing-cards">

@@ -422,6 +422,27 @@ describe('running an ad', () => {
     expect(screen.queryByTestId('run-ad-sheet')).toBeNull();
   });
 
+  it('keeps the two optional fields behind their own rows, and sends what is typed', async () => {
+    handlers.set(SubmitAdRequestDocument, () => ({ submitAdRequest: { trace_id: 'AD-8' } }));
+    await openList();
+    pickAction('p1', 'product-ad');
+    await screen.findByTestId('ad-estimate');
+    expect(screen.queryByTestId('field-redirect_url')).toBeNull();
+    press('ad-fold-redirect-header');
+    fireEvent.changeText(screen.getByTestId('field-redirect_url'), 'https://duncit.com/x');
+    press('ad-fold-audience-header');
+    fireEvent.changeText(screen.getByTestId('field-target_audience'), 'Dog owners');
+    press('ad-fold-redirect-header');
+    expect(screen.queryByTestId('field-redirect_url')).toBeNull();
+    press('ad-start');
+    press('run-ad-submit');
+    await waitFor(() => expect(screen.queryByTestId('run-ad-sheet')).toBeNull());
+    expect(sent()).toMatchObject({
+      redirect_url: 'https://duncit.com/x',
+      target_audience: 'Dog owners',
+    });
+  });
+
   it('asks for a video afresh when the ad becomes a video', async () => {
     handlers.set(SubmitAdRequestDocument, () => ({ submitAdRequest: { trace_id: '' } }));
     await openList();

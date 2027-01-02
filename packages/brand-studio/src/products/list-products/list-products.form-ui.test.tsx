@@ -184,3 +184,19 @@ describe('StepBody — preview', () => {
     expect(screen.getByText('No free-delivery offer')).toBeTruthy();
   });
 });
+
+describe('StepBody on a phone', () => {
+  it('reads the commission out large above its slider', () => {
+    renderWithProviders(
+      <ProductFormHarness
+        defaultValues={{ commission_pct: 15 }}
+        renderFields={({ control, watch, setValue }) => (
+          <StepBody step={3} brandId="b1" control={control} watch={watch} setValue={setValue} onPickImage={vi.fn()} phone />
+        )}
+      />,
+      { mocks: [commissionGstTermsMock()] },
+    );
+    expect(screen.getByText('15%')).toBeTruthy();
+    expect(screen.getByRole('slider')).toBeTruthy();
+  });
+});

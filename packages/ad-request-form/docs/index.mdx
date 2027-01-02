@@ -350,3 +350,7 @@ package re-exports.
 `vitest.config.ts` sets no thresholds, so this package is **not** on the 100% gate. The
 schema is exercised by `packages/forms/__tests__/schemas.ad-request.test.ts`; the real form flows are covered from
 the consuming portals (`portals/ads-portal/__tests__/unit-tests/CreateAdPage.test.tsx`).
+
+## Folded optional fields
+
+Pass `foldOptional` to `AdRequestForm` for the member apps' phone layout: Redirect URL and Target Audience each sit behind an expandable row, which stays open while the field is invalid. The row itself is exported as `OptionalFold`.

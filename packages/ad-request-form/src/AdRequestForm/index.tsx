@@ -17,6 +17,7 @@ import {
 } from '../ad-request.types';
 import AdScheduleFields from './AdScheduleFields';
 import AdTypeField from './AdTypeField';
+import OptionalFields from './OptionalFields';
 
 /** The shared ad-request form (RHF + Zod), used by the Ads portal Create Ad page
  * and the Partner portal's "Run ad" dialog. */
@@ -28,6 +29,7 @@ export default function AdRequestForm({
   onSubmit,
   submitLabel,
   durationWindow = AD_DURATION_FALLBACK,
+  foldOptional = false,
 }: Readonly<AdRequestFormProps>) {
   const { t } = useTranslation();
   // Marketing's window, not a constant: the slider, the sentence above it, its
@@ -126,24 +128,7 @@ export default function AdRequestForm({
             )}
           />
         </Grid>
-        <Grid size={12}>
-          <RhfTextField
-            control={control}
-            name="redirect_url"
-            label={t('adRequest.form.redirectUrl')}
-            hint={t('adRequest.form.redirectUrlHint')}
-          />
-        </Grid>
-        <Grid size={12}>
-          <RhfTextField
-            control={control}
-            name="target_audience"
-            label={t('adRequest.form.targetAudience')}
-            multiline
-            minRows={2}
-            hint={t('adRequest.form.targetAudienceHint')}
-          />
-        </Grid>
+        <OptionalFields control={control} folded={foldOptional} />
         <FormActionsRow
           errorMessage={errorMessage}
           busy={busy}

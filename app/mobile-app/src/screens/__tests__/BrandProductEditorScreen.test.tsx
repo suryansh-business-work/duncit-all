@@ -335,6 +335,7 @@ describe('options and variants', () => {
       await edit(2);
       expect(screen.getByTestId('field-variants.0.option_label').props.value).toBe('One');
       expect(screen.getByTestId('listing-variant-0-remove')).toBeDisabled();
+      press('listing-options-header');
       press('listing-option-add');
       // Still without a name and a value: the variants are left alone.
       act(() => jest.advanceTimersByTime(400));
@@ -382,6 +383,7 @@ describe('options and variants', () => {
 
   it('lets a variant pack in a parcel of its own, and warns when the box bills heavier', async () => {
     await edit(2);
+    press('listing-variant-0-parcel-fold-header');
     type('variants.0.weight_kg', '0.1');
     type('variants.0.length_cm', '60');
     type('variants.0.breadth_cm', '50');

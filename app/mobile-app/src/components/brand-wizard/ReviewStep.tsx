@@ -4,6 +4,7 @@ import type { BrandStepState, BrandWizardStepKey } from '@duncit/utils';
 
 import { Fact } from '@/components/brand-returns/ReturnDetailSections';
 import { DuncitButton } from '@/components/DuncitButton';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import type { WizardBrand } from '@/hooks/useBrandWizard';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { BrandWizardFormApi } from './useBrandWizardForm';
@@ -71,13 +72,16 @@ export function ReviewStep({ form, brand, states, locked, onJump }: Readonly<Pro
               />
             )}
           </XStack>
-          {rows.map((row) => (
-            <Fact
-              key={row.label}
-              label={row.label}
-              value={row.value || t('partners.brandWizard.review.notProvided')}
-            />
-          ))}
+          <SurfaceCard gap={10}>
+            {rows.map((row) => (
+              <Fact
+                key={row.label}
+                split
+                label={row.label}
+                value={row.value || t('partners.brandWizard.review.notProvided')}
+              />
+            ))}
+          </SurfaceCard>
         </YStack>
       ))}
     </>

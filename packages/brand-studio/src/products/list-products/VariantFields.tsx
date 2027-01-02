@@ -8,6 +8,8 @@ import { type Control, type Path, type UseFormSetValue, type UseFormWatch } from
 import { RhfTextField } from '@duncit/forms';
 import type { ProductListingValues, VariantOptionValue } from './list-products.types';
 import PackagingSection from './PackagingSection';
+import VariantPhoneFigures from './VariantPhoneFigures';
+import { skuSlotProps } from './variant-sku';
 import { useTranslation } from '@duncit/app-settings';
 
 interface VariantImagesProps {
@@ -57,10 +59,12 @@ interface Props {
   onPickImage: (index: number) => void;
   onRemove: () => void;
   canRemove: boolean;
+  /** The member apps' phone layout: figures two-up and the parcel folded away. */
+  phone?: boolean;
 }
 
 /** All inputs for one variant — its own media, copy, dimensions, price and stock. */
-export default function VariantFields({ control, index, watch, setValue, onPickImage, onRemove, canRemove }: Readonly<Props>) {
+export default function VariantFields({ control, index, watch, setValue, onPickImage, onRemove, canRemove, phone = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const nm = (fieldName: string) => `variants.${index}.${fieldName}` as Path<ProductListingValues>;
   const imagePath = `variants.${index}.image_urls` as Path<ProductListingValues>;
@@ -82,14 +86,16 @@ export default function VariantFields({ control, index, watch, setValue, onPickI
       ) : (
         <RhfTextField control={control} name={nm('option_label')} label={t('partners.listProductsPage.variantNameEGDefault')} />
       )}
-      <RhfTextField
-        control={control}
-        name={nm('sku')}
-        label={t('partners.listProductsPage.variantSku')}
-        hint={t('partners.listProductsPage.variantSkuHint')}
-        slotProps={{ htmlInput: { maxLength: 60, style: { textTransform: 'uppercase' }, 'data-testid': `variant-${index}-sku` } }}
-        sx={{ maxWidth: 320 }}
-      />
+      {!phone && (
+        <RhfTextField
+          control={control}
+          name={nm('sku')}
+          label={t('partners.listProductsPage.variantSku')}
+          hint={t('partners.listProductsPage.variantSkuHint')}
+          slotProps={skuSlotProps(index)}
+          sx={{ maxWidth: 320 }}
+        />
+      )}
       <VariantImages images={images} onAdd={() => onPickImage(index)} onRemove={removeImage} />
       <RhfTextField
         control={control}
@@ -99,19 +105,34 @@ export default function VariantFields({ control, index, watch, setValue, onPickI
         minRows={3}
         hint={t('partners.listProductsPage.variantDescriptionHint')}
       />
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-        {numberField(control, nm('unit_cost'), t('partners.listProductsPage.priceRupees'))}
-        {numberField(control, nm('mrp'), t('partners.listProductsPage.mrp'))}
-        {numberField(control, nm('inventory_count'), t('partners.listProductsPage.stock'))}
-      </Stack>
-      <PackagingSection
-        control={control}
-        setValue={setValue}
-        prefix={`variants.${index}.`}
-        productFields={false}
-        note={t('partners.listProductsPage.variantParcelHint')}
-      />
-      <DuncitButton color="error" size="small" startIcon={<DeleteOutlineIcon />} onClick={onRemove} disabled={!canRemove} sx={{ alignSelf: 'flex-start' }}>
+      {phone ? (
+        <VariantPhoneFigures control={control} index={index} setValue={setValue} />
+      ) : (
+        <>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+            {numberField(control, nm('unit_cost'), t('partners.listProductsPage.priceRupees'))}
+            {numberField(control, nm('mrp'), t('partners.listProductsPage.mrp'))}
+            {numberField(control, nm('inventory_count'), t('partners.listProductsPage.stock'))}
+          </Stack>
+          <PackagingSection
+            control={control}
+            setValue={setValue}
+            prefix={`variants.${index}.`}
+            productFields={false}
+            note={t('partners.listProductsPage.variantParcelHint')}
+          />
+        </>
+      )}
+      <DuncitButton
+        color="error"
+        size={phone ? 'medium' : 'small'}
+        variant={phone ? 'outlined' : undefined}
+        fullWidth={phone}
+        startIcon={<DeleteOutlineIcon />}
+        onClick={onRemove}
+        disabled={!canRemove}
+        sx={{ alignSelf: phone ? 'stretch' : 'flex-start' }}
+      >
         {t('partners.listProductsPage.removeVariant')}
       </DuncitButton>
     </Stack>

@@ -46,7 +46,7 @@ export function ProfilePodLists({
       {rows.length > 0 ? (
         <YStack gap={16}>
           {when === 'upcoming' ? (
-            <Text role="heading" fontSize={15} fontWeight="700" color="$color">
+            <Text role="heading" fontSize={15} fontWeight="700" color="$color" paddingTop={8}>
               {t('mweb.profile.pastPods')}
             </Text>
           ) : null}

@@ -32,7 +32,9 @@ export default function ProfilePodPills({
             onClick={() => onChange(pill.key)}
             sx={{
               height: 36,
+              minHeight: '36px !important',
               px: 2,
+              '&::after': { content: '""', position: 'absolute', inset: '-4px 0' },
               borderRadius: 5,
               fontSize: 13,
               fontWeight: 700,

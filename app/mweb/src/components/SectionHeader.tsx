@@ -13,6 +13,8 @@ interface Props {
   testId?: string;
   /** Id of the action itself, where a screen already addresses its "See all". */
   actionTestId?: string;
+  /** The smaller heading and plain link of a section inside a profile. */
+  compact?: boolean;
 }
 
 /**
@@ -27,19 +29,21 @@ export default function SectionHeader({
   onAction,
   testId = 'section-header',
   actionTestId,
+  compact = false,
 }: Readonly<Props>) {
   return (
     <Stack
       data-testid={testId}
       direction="row"
-      sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1, minHeight: 28 }}
+      // A compact row is no taller than its words; the link keeps its 44px.
+      sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1, minHeight: 28, ...(compact && { height: 20, minHeight: 20 }) }}
     >
       <Stack direction="row" sx={{ alignItems: 'center', gap: 0.5, minWidth: 0 }}>
         <Typography
           data-testid={`${testId}-title`}
           component="h2"
           noWrap
-          sx={{ fontSize: '1.1875rem', fontWeight: 700, letterSpacing: '-0.01em', minWidth: 0 }}
+          sx={{ fontSize: compact ? 15 : '1.1875rem', fontWeight: 700, letterSpacing: '-0.01em', minWidth: 0 }}
         >
           {title}
         </Typography>
@@ -57,13 +61,13 @@ export default function SectionHeader({
             borderRadius: 1,
             color: 'accent.main',
             fontFamily: 'inherit',
-            fontSize: 14,
-            fontWeight: 600,
+            fontSize: compact ? 13 : 14,
+            fontWeight: compact ? 700 : 600,
             '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 2 },
           })}
         >
           {actionLabel}
-          <ChevronRightRoundedIcon aria-hidden sx={{ fontSize: 18 }} />
+          {compact ? null : <ChevronRightRoundedIcon aria-hidden sx={{ fontSize: 18 }} />}
         </ButtonBase>
       ) : null}
     </Stack>

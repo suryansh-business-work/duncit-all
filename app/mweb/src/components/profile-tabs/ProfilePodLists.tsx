@@ -54,7 +54,7 @@ export default function ProfilePodLists({
       {rows.length > 0 && (
         <Stack spacing={2}>
           {when === 'upcoming' && (
-            <Typography component="h2" sx={{ fontSize: 15, fontWeight: 700 }}>
+            <Typography component="h2" sx={{ fontSize: 15, fontWeight: 700, pt: 1 }}>
               {t('mweb.profile.pastPods')}
             </Typography>
           )}

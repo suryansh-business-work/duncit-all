@@ -48,7 +48,9 @@ export default function ProfileTabs({ tabs }: Readonly<Props>) {
         minHeight: 48,
         borderBottom: 1,
         borderColor: 'divider',
-        '& .MuiTab-root': { minHeight: 48, fontSize: 13.5, fontWeight: 700, textTransform: 'none' },
+        '& .MuiTab-root': { minHeight: 48, fontSize: 13.5, fontWeight: 700, textTransform: 'none', color: 'text.secondary' },
+        '& .MuiTab-root.Mui-selected': { color: 'text.primary' },
+        '& .MuiTabs-indicator': { height: 2, bgcolor: 'primary.main' },
       }}
     />
   );

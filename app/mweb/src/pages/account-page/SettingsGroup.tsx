@@ -10,7 +10,7 @@ interface Props {
 /** A titled card of settings rows. Native twin: components/account/SettingsGroup. */
 export default function SettingsGroup({ title, children, testId }: Readonly<Props>) {
   return (
-    <Stack spacing={1}>
+    <Stack spacing={1} sx={title ? { pt: 1 } : undefined}>
       {title ? (
         <Typography component="h2" sx={{ fontSize: 13, fontWeight: 700, color: 'text.secondary', px: 2 }}>
           {title}

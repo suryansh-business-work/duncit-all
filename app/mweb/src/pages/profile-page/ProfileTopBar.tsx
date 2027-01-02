@@ -1,12 +1,12 @@
 import { Box, Stack } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import SettingsIcon from '@mui/icons-material/SettingsOutlined';
+import SettingsIcon from '@mui/icons-material/Settings';
 import { DuncitIconButton } from '@duncit/buttons';
 import ProfileHandleLink from './ProfileHandleLink';
 import { useGoBack } from '../../hooks/useGoBack';
 import { useTranslation } from '../../i18n/useTranslation';
 
-const ROUND_SX = { width: 48, height: 48 } as const;
+const ROUND_SX = { width: 48, height: 48, color: 'text.primary' } as const;
 
 /** Back, the member's @handle (a tap copies its link) and Profile settings.
  * Native twin: components/profile/ProfileTopBar. */

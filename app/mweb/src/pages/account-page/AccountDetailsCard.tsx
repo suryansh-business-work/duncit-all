@@ -1,7 +1,7 @@
-import EmailIcon from '@mui/icons-material/EmailOutlined';
-import PhoneIcon from '@mui/icons-material/PhoneOutlined';
-import LocationOnIcon from '@mui/icons-material/LocationOnOutlined';
-import CakeIcon from '@mui/icons-material/CakeOutlined';
+import EmailIcon from '@mui/icons-material/Email';
+import PhoneIcon from '@mui/icons-material/Phone';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
+import CakeIcon from '@mui/icons-material/Cake';
 import AccountInfoRow from './AccountInfoRow';
 import SettingsGroup from './SettingsGroup';
 import { useDateFormat } from '../../utils/dateFormat';

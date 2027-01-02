@@ -33,7 +33,8 @@ export default function CompletionMeter({ profile, onFinish }: Readonly<Completi
             variant="text"
             size="small"
             onClick={onFinish}
-            sx={{ minWidth: 0, fontWeight: 700 }}
+            // Keeps its 44px target without making the row that tall.
+            sx={{ minWidth: 0, fontWeight: 700, my: -1.5 }}
           >
             {t('mweb.account.finishProfile')}
           </DuncitButton>

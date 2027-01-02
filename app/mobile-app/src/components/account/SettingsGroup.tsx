@@ -7,7 +7,7 @@ export function SettingsGroup({
   children,
 }: Readonly<{ title?: string; children: ReactNode }>) {
   return (
-    <YStack gap={8}>
+    <YStack gap={8} paddingTop={title ? 8 : 0}>
       {title ? (
         <Text role="heading" fontSize={13} fontWeight="700" color="$muted" paddingHorizontal={16}>
           {title}

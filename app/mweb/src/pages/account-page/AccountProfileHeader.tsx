@@ -23,10 +23,10 @@ export default function AccountProfileHeader({
   const name = me.full_name || `${me.first_name ?? ''} ${me.last_name ?? ''}`.trim();
 
   return (
-    <Stack data-testid="account-profile-header" direction="row" spacing={1.5} sx={{ alignItems: 'center', px: 0.5 }}>
+    <Stack data-testid="account-profile-header" direction="row" spacing={1} sx={{ alignItems: 'center', px: 1 }}>
       <ProfileAvatar photo={me.profile_photo} name={name} size={56} onChanged={onChanged} />
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography component="h1" noWrap sx={{ fontSize: 18, fontWeight: 700 }}>
+        <Typography component="h2" sx={{ fontSize: 17, fontWeight: 700, lineHeight: 1.3, overflowWrap: 'anywhere' }}>
           {name}
         </Typography>
         {me.username ? (

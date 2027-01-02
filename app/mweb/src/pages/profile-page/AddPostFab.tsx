@@ -12,7 +12,7 @@ export default function AddPostFab({ onClick }: Readonly<{ onClick: () => void }
       data-testid="profile-add-post-dock"
       sx={{
         position: 'sticky',
-        bottom: 'calc(var(--duncit-bottom-nav-overlay-offset, 88px) + 16px)',
+        bottom: (theme) => theme.spacing(3),
         display: 'flex',
         justifyContent: 'flex-end',
         pr: 0.5,
@@ -32,9 +32,7 @@ export default function AddPostFab({ onClick }: Readonly<{ onClick: () => void }
           gap: 1,
           textTransform: 'none',
           fontWeight: 700,
-          // Slides with the bottom menu as the page is scrolled.
-          transform: 'translateY(var(--duncit-bottom-nav-shift, 0px))',
-          transition: (theme) => theme.transitions.create('transform', { duration: theme.transitions.duration.short }),
+          px: 2.5,
         }}
       >
         <AddIcon fontSize="small" />

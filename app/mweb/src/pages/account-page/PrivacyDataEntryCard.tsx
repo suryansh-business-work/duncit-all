@@ -1,4 +1,4 @@
-import PrivacyTipOutlinedIcon from '@mui/icons-material/PrivacyTipOutlined';
+import PrivacyTipIcon from '@mui/icons-material/PrivacyTip';
 import { useTranslation } from '@duncit/app-settings';
 import SettingsRow from './SettingsRow';
 
@@ -11,7 +11,7 @@ export default function PrivacyDataEntryCard() {
   return (
     <SettingsRow
       testId="privacy-entry"
-      icon={<PrivacyTipOutlinedIcon />}
+      icon={<PrivacyTipIcon />}
       title={t('privacy.page.title')}
       subtitle={t('privacy.page.entryHint')}
       to={PRIVACY_PATH}

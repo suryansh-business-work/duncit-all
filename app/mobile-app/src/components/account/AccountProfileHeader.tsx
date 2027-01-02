@@ -28,16 +28,15 @@ export function AccountProfileHeader({
   const name = me.full_name || `${me.first_name} ${me.last_name}`.trim();
 
   return (
-    <XStack testID="account-profile-header" alignItems="center" gap={12} paddingHorizontal={4}>
+    <XStack testID="account-profile-header" alignItems="center" gap={8} paddingHorizontal={8}>
       <ProfileAvatar photo={me.profile_photo} initial={initial} size={56} onChanged={onChanged} />
       <YStack flex={1}>
         <Text
           testID="account-profile-name"
           role="heading"
-          fontSize={18}
+          fontSize={17}
           fontWeight="700"
           color="$color"
-          numberOfLines={1}
         >
           {name}
         </Text>

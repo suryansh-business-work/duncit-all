@@ -16,6 +16,8 @@ interface Props {
   onPress?: () => void;
   /** What sits at the row's end: a switch, a chip, a value. */
   right?: ReactNode;
+  /** `right` already says how the row ends, so no chevron follows it. */
+  noChevron?: boolean;
   tone?: 'accent' | 'danger';
 }
 
@@ -29,6 +31,7 @@ export function SettingsRow({
   onPress,
   right,
   tone = 'accent',
+  noChevron = false,
 }: Readonly<Props>) {
   const { accent, danger, muted } = useThemeColors();
   const press = onPress
@@ -63,7 +66,7 @@ export function SettingsRow({
         ) : null}
       </YStack>
       {right}
-      {onPress && tone === 'accent' ? (
+      {onPress && tone === 'accent' && !noChevron ? (
         <MaterialIcons name="chevron-right" size={22} color={muted} />
       ) : null}
     </XStack>

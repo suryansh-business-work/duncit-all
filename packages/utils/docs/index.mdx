@@ -19,6 +19,16 @@ exports:
   - 'hostRequestRows'
   - 'hostRequestTone'
   - 'hostRequestPrefill'
+  - 'hostRequestWords'
+  - 'liveCardText'
+  - 'ROLE_META'
+  - 'livePlace'
+  - 'untilStart'
+  - 'venueNames'
+  - 'podPendingReaders'
+  - 'telUrl'
+  - 'mailtoUrl'
+  - 'whatsappUrl'
   - 'windowToKeep'
   - 'hasHiddenQuickError'
   - 'quickStartValues'
@@ -6776,6 +6786,21 @@ A host watcher passes `waiting: (rows) => rows` to `watchVenueRequests`: the
 server only sends what is theirs to act on. `QuickResubmit` is the fast mode the
 resubmit forms take, and `hasHiddenQuickError(errors)` says when a fault sits in
 a folded field, so the whole form has to open.
+
+`hostRequestWords(rows, t)` words the host's card and its rows, so mWeb and the app say the same
+thing; each adds its own colour and icon for the `key` it returns.
+
+## Live pod cards — `live-role-cards`
+
+`liveCardText(group, { t, formatTime, now })` words the card for each part a person plays in a live
+pod (guest, host, venue, club admin). `ROLE_META`, `livePlace`, `untilStart` and `venueNames` are the
+helpers behind it.
+
+## Waiting on a venue — `pod-pending-state`
+
+`podPendingReaders(fallbackT)` returns `approvalBadge`, `pendingBannerState` and `podPendingStatus`
+for the venue-approval waiting page, bound to the app's fallback strings. `telUrl`, `mailtoUrl` and
+`whatsappUrl` build its contact links.
 
 ## Booking requests waiting on a venue — `venue-request-toast`
 

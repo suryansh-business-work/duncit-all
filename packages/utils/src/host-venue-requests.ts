@@ -5,6 +5,7 @@
  * only in how the card and the sheet are drawn.
  */
 import type { VenueOfferPrefill } from './venue-offer';
+import type { WaitingRow } from './venue-request-toast';
 
 export type HostVenueRequestKind = 'COUNTERED' | 'REJECTED' | 'EXPIRED' | 'HOST_REJECTED';
 
@@ -125,3 +126,58 @@ export const quickStartValues = <
   offer_end: '',
   space_label: '',
 });
+
+/** The card's title, caption and action for each of the three things a host hears. */
+const HOST_REQUEST_COPY: Record<HostRequestTone, { title: string; caption: string; action: string; tag: string }> = {
+  countered: {
+    title: 'mweb.hostRequestToast.titleCountered',
+    caption: 'mweb.hostRequestToast.captionCountered',
+    action: 'mweb.hostRequestToast.actionCountered',
+    tag: 'mweb.hostRequestToast.tagCountered',
+  },
+  rejected: {
+    title: 'mweb.hostRequestToast.titleRejected',
+    caption: 'mweb.hostRequestToast.captionRejected',
+    action: 'mweb.hostRequestToast.actionDeclined',
+    tag: 'mweb.hostRequestToast.tagRejected',
+  },
+  expired: {
+    title: 'mweb.hostRequestToast.titleExpired',
+    caption: 'mweb.hostRequestToast.captionExpired',
+    action: 'mweb.hostRequestToast.actionDeclined',
+    tag: 'mweb.hostRequestToast.tagExpired',
+  },
+};
+
+/** A rejected external venue is answered by fixing it, not by choosing another venue partner. */
+const EXTERNAL_VENUE_COPY = {
+  title: 'mweb.hostVenue.rejectedTitle',
+  caption: 'mweb.hostVenue.rejectedCaption',
+  action: 'mweb.hostVenue.toastAction',
+};
+
+type HostRequestTranslate = (key: string, options?: { vars?: Record<string, string | number> }) => string;
+
+/**
+ * The host's card as the first (most urgent) update words it, with its title. Null with nothing to
+ * say. Each platform adds its own colour and icon for `key`.
+ */
+export function hostRequestWords(rows: readonly WaitingRow<HostVenueRequestRow>[], t: HostRequestTranslate) {
+  const [first] = rows;
+  if (!first) return null;
+  const key = hostRequestTone(first.kind);
+  const copy = first.own_venue ? EXTERNAL_VENUE_COPY : HOST_REQUEST_COPY[key];
+  const look = {
+    testId: 'host-request-toast',
+    region: t('mweb.hostRequestToast.region'),
+    listLabel: t('mweb.hostRequestToast.listLabel'),
+    action: t(copy.action),
+    caption: t(copy.caption),
+    openLabel: (row: WaitingRow<HostVenueRequestRow>) =>
+      t('mweb.hostRequestToast.open', { vars: { pod: row.pod_title, venue: row.venue_name } }),
+    rowNote: (row: WaitingRow<HostVenueRequestRow>) =>
+      `${t(HOST_REQUEST_COPY[hostRequestTone(row.kind)].tag)} · ${row.pod_title}`,
+  };
+  const title = rows.length === 1 ? t(copy.title) : t('mweb.hostRequestToast.titleMany', { vars: { count: rows.length } });
+  return { key, look, title };
+}

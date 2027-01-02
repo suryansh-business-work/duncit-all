@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   hasHiddenQuickError,
+  hostRequestWords,
   hostRequestPrefill,
   hostRequestRows,
   hostRequestTone,
@@ -110,5 +111,40 @@ describe('the fast mode', () => {
     const values = { venue_id: 'v1', offer_start: 's', offer_end: 'e', space_label: 'Hall', pax: 20 };
     expect(quickStartValues(values)).toEqual({ venue_id: '', offer_start: '', offer_end: '', space_label: '', pax: 20 });
     expect(values.venue_id).toBe('v1');
+  });
+});
+
+describe('hostRequestWords', () => {
+  const t = (key: string, options?: { vars?: Record<string, string | number> }) =>
+    [key.replace(/^mweb\.host(RequestToast|Venue)\./, ''), ...Object.values(options?.vars ?? {})].join(' ');
+  const row = (over: Partial<HostVenueRequestUpdate> = {}): WaitingRow<HostVenueRequestRow> => {
+    const [first] = hostRequestRows([update(over)]);
+    return { ...(first as HostVenueRequestRow), cancels_at: null };
+  };
+
+  it('says nothing when there is no update', () => {
+    expect(hostRequestWords([], t)).toBeNull();
+  });
+
+  it('words a single counter offer and names the pod and venue on its row', () => {
+    const countered = row({ kind: 'COUNTERED' });
+    const words = hostRequestWords([countered], t);
+    expect(words?.key).toBe('countered');
+    expect(words?.title).toBe('titleCountered');
+    expect(words?.look).toMatchObject({ action: 'actionCountered', caption: 'captionCountered' });
+    expect(words?.look.openLabel(countered)).toBe('open Rooftop Jam Sky Deck');
+    expect(words?.look.rowNote(countered)).toBe('tagCountered · Rooftop Jam');
+  });
+
+  it('counts several updates and follows the most urgent one', () => {
+    const words = hostRequestWords([row({ kind: 'EXPIRED' }), row()], t);
+    expect(words?.key).toBe('expired');
+    expect(words?.title).toBe('titleMany 2');
+  });
+
+  it("asks a host to fix a rejected external venue rather than choose another partner's", () => {
+    const words = hostRequestWords([row({ own_venue: true })], t);
+    expect(words?.title).toBe('rejectedTitle');
+    expect(words?.look).toMatchObject({ action: 'toastAction', caption: 'rejectedCaption' });
   });
 });

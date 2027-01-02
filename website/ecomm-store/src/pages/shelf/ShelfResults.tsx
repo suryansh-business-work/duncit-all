@@ -39,7 +39,7 @@ export function ShelfResults({ input, first, pages, onMore }: Readonly<ShelfResu
   const further = Array.from({ length: pages - 1 }, (_, index) => index + 2);
   return (
     <>
-      <ProductGridList>
+      <ProductGridList beside>
         <ProductGridItems products={first.items} />
         {further.map((page) => (
           <MorePage key={page} input={input} page={page} />

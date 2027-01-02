@@ -1,8 +1,8 @@
-import { Avatar, Chip, Stack } from '@mui/material';
+import { Chip, Stack } from '@mui/material';
 
 import type { StoreCategoryTile } from '../../graphql/catalog';
 import { useStoreT } from '../../i18n';
-import { STORE_TOKENS as T } from '../../theme/tokens';
+import { AISLE_ROW_SX, aisleChipSx } from './chipSx';
 
 interface PetCategoryChipsProps {
   petName: string;
@@ -13,21 +13,7 @@ interface PetCategoryChipsProps {
   onSelect: (slug: string) => void;
 }
 
-const chipSx = (selected: boolean) => ({
-  minHeight: 44,
-  height: 'auto',
-  borderRadius: T.radius.pill,
-  fontWeight: 700,
-  px: 0.5,
-  bgcolor: selected ? T.navBar : T.surface,
-  color: selected ? T.onBrand : T.ink,
-  border: 1,
-  borderColor: selected ? T.navBar : T.inputBorder,
-  '&:hover': { bgcolor: selected ? T.navBar : T.surface },
-  '& .MuiChip-label': { py: 1 },
-});
-
-/** One pet's aisles as a scrolling row of chips: "All" first, the chosen one drawn dark. */
+/** One pet's aisles as a row of chips: "All" first, the chosen one edged red. */
 export function PetCategoryChips({ petName, categories, selected, onSelect }: Readonly<PetCategoryChipsProps>) {
   const { t } = useStoreT();
   const none = selected === '';
@@ -35,35 +21,34 @@ export function PetCategoryChips({ petName, categories, selected, onSelect }: Re
     <Stack
       component="ul"
       direction="row"
-      spacing={1}
+      useFlexGap
       aria-label={t('ecommStore.shelf.categoriesFor', { vars: { pet: petName } })}
-      sx={{ listStyle: 'none', p: 0, m: 0, overflowX: 'auto', pb: 0.5 }}
+      sx={AISLE_ROW_SX}
       data-testid="pet-category-chips"
     >
-      <Stack component="li" sx={{ flexShrink: 0 }}>
+      <li>
         <Chip
           clickable
           label={t('ecommStore.shelf.allCategories')}
           aria-pressed={none}
           onClick={() => onSelect(selected)}
-          sx={chipSx(none)}
+          sx={aisleChipSx(none)}
           data-testid="pet-category-chip-all"
         />
-      </Stack>
+      </li>
       {categories.map((category) => {
         const on = category.slug === selected;
         return (
-          <Stack component="li" key={category.id} sx={{ flexShrink: 0 }}>
+          <li key={category.id}>
             <Chip
               clickable
               label={category.name}
               aria-pressed={on}
               onClick={() => onSelect(category.slug)}
-              avatar={category.image_url ? <Avatar src={category.image_url} alt="" /> : undefined}
-              sx={chipSx(on)}
+              sx={aisleChipSx(on)}
               data-testid={`pet-category-chip-${category.id}`}
             />
-          </Stack>
+          </li>
         );
       })}
     </Stack>

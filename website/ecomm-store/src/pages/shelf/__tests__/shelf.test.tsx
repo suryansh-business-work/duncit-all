@@ -16,10 +16,10 @@ const CATEGORY = { id: 'gear', name: 'Dog accessories', slug: 'gear', banner_url
 
 const page = (over: Partial<StoreSearchPage> = {}) => searchPage(cards(24), { total: 24, brands: [BRAND], facets: [SIZE], pet_types: [DOGS, CATS], ...over });
 const openShelf = (path = '/shop', found: Partial<StoreSearchPage> = {}, answers = {}) => openStore(path, { EcommStoreSearch: { storeSearch: page(found) }, ...answers });
-const filters = () => screen.findByRole('group', { name: 'Filter' });
+const filters = () => screen.findByRole('complementary', { name: 'Filter' });
 
 describe('a shelf’s filters', () => {
-  it('switch on and off from their chips and live in the address', async () => {
+  it('switch on and off from their chips beside the grid and live in the address', async () => {
     const { user, at, asked } = await openShelf('/shop?stock=1');
     const bar = await filters();
     expect(within(bar).getByRole('button', { name: 'In stock only' }).getAttribute('aria-pressed')).toBe('true');
@@ -46,28 +46,33 @@ describe('a shelf’s filters', () => {
   it('offer the brands only where a link picked one, and take it off again', async () => {
     const { user, at } = await openShelf('/shop?q=bed&brand=brand-duncit');
     const bar = await filters();
-    await user.click(await within(bar).findByRole('button', { name: 'Brand' }));
-    await user.click(within(await screen.findByRole('dialog', { name: 'Brand' })).getByRole('checkbox', { name: /Duncit/ }));
+    await user.click(await within(bar).findByRole('checkbox', { name: /Duncit/ }));
     expect(at()).toBe('/shop?q=bed');
-    await waitFor(() => expect(screen.queryByRole('button', { name: 'Brand' })).toBeNull());
+    await waitFor(() => expect(within(bar).queryByRole('group', { name: 'Brand' })).toBeNull());
   });
 
-  it('open the size choices in a panel that Escape closes', async () => {
+  it('open in a sheet on a phone, which Escape and its cross both close', async () => {
     const { user, at } = await openShelf('/shop?q=bed');
-    const bar = await filters();
-    await user.click(within(bar).getByRole('button', { name: 'Size' }));
-    await user.click(within(await screen.findByRole('dialog', { name: 'Size' })).getByRole('checkbox', { name: /Small/ }));
+    await screen.findAllByRole('article');
+    const opener = screen.getByRole('button', { name: 'Filter' });
+    expect(opener.getAttribute('aria-expanded')).toBe('false');
+    await user.click(opener);
+    const sheet = within(await screen.findByRole('dialog', { name: 'Filter' }));
+    await user.click(sheet.getByRole('checkbox', { name: /Small/ }));
     expect(at()).toContain('f_size=small');
     await user.keyboard('{Escape}');
-    await user.click(await within(bar).findByRole('button', { name: 'Clear all' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Filter' })).toBeNull());
+    await user.click(screen.getByRole('button', { name: 'Filter' }));
+    await user.click(await screen.findByRole('button', { name: 'Close filters' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Filter' })).toBeNull());
+    await user.click(within(await filters()).getByRole('button', { name: 'Clear all' }));
     expect(at()).toBe('/shop?q=bed');
   });
 
   it('find one breed in a long list', async () => {
     const breeds = ['Pug', 'Pomeranian', ...Array.from({ length: 12 }, (_, n) => `Breed ${n}`)].map((label) => ({ label, slug: label.toLowerCase().replaceAll(' ', '-'), count: 2, selected: false, __typename: 'StoreFacetOption' }));
     const { user, at } = await openShelf('/shop', { facets: [{ id: 'breed', name: 'Breed', slug: 'breed', options: breeds, __typename: 'StoreFacetPanel' } as never] });
-    await user.click(within(await filters()).getByRole('button', { name: 'Breed' }));
-    const panel = within(await screen.findByRole('dialog', { name: 'Breed' }));
+    const panel = within(await within(await filters()).findByRole('group', { name: 'Breed' }));
     expect(panel.getAllByRole('checkbox')).toHaveLength(14);
     await user.type(panel.getByRole('textbox', { name: 'Find in Breed' }), 'zebra');
     expect(panel.getByRole('status').textContent).toBe('Nothing by that name');
@@ -78,9 +83,8 @@ describe('a shelf’s filters', () => {
   });
 
   it('cap the price from the slider, and lift the cap at its top end', async () => {
-    const { user, at } = await openShelf('/shop?max=500');
-    await user.click(within(await filters()).getByRole('button', { name: 'Price' }));
-    const slider = within(await screen.findByRole('dialog', { name: 'Price' })).getByRole('slider', { name: 'Highest price' }) as HTMLInputElement;
+    const { at } = await openShelf('/shop?max=500');
+    const slider = (await within(await filters()).findByRole('slider', { name: 'Highest price' })) as HTMLInputElement;
     expect(slider.value).toBe('500');
     fireEvent.change(slider, { target: { value: 700 } });
     fireEvent.mouseUp(slider);
@@ -92,9 +96,11 @@ describe('a shelf’s filters', () => {
 
   it('offer only what the shelf can be narrowed by', async () => {
     await openShelf('/c/gear', { brands: [], facets: [{ ...SIZE, options: [] }], pet_types: [DOGS], price_max: 0 }, { EcommStoreCategory: { storeCategory: CATEGORY } });
+    await screen.findAllByRole('article');
     const bar = await filters();
-    expect(within(bar).queryByRole('button', { name: 'Brand' })).toBeNull();
-    for (const name of ['Dogs', 'Price', 'Size']) expect(within(bar).queryByRole('button', { name })).toBeNull();
+    expect(within(bar).queryByRole('button', { name: 'Dogs' })).toBeNull();
+    expect(within(bar).queryByRole('slider')).toBeNull();
+    for (const name of ['Brand', 'Size']) expect(within(bar).queryByRole('group', { name })).toBeNull();
   });
 
   it('keep the one pet in force, so it can be let go', async () => {
@@ -113,7 +119,7 @@ describe('a shelf’s filters', () => {
     expect(within(chips).getByRole('button', { name: 'All' }).getAttribute('aria-pressed')).toBe('true');
     unmount();
     await openShelf('/brand/duncit', {}, { EcommStoreBrands: { storeBrands: [{ id: 'brand-duncit', name: 'Duncit', slug: 'duncit', logo_url: '', tagline: '', __typename: 'StoreBrandInfo' }] } });
-    expect(within(await filters()).queryByRole('button', { name: 'Brand' })).toBeNull();
+    expect(within(await filters()).queryByRole('group', { name: 'Brand' })).toBeNull();
   });
 
   it('pick an aisle of the pet and let it go again', async () => {
@@ -181,7 +187,7 @@ describe('a shelf’s products', () => {
 });
 
 describe('an aisle’s heading', () => {
-  it('shows the way back, its words, its banner and its sub-aisles', async () => {
+  it('shows the way back, its words and its sub-aisles, with no banner', async () => {
     await openShelf('/c/gear', {}, {
       EcommStoreCategory: { storeCategory: { ...CATEGORY, banner_url: 'https://img.test/banner.jpg', parent: { id: 'dogs', name: 'All dog things', slug: 'dog-things', __typename: 'StoreRef' }, children: [{ id: 'beds', name: 'Beds', slug: 'beds', __typename: 'StoreRef' }] } },
     });
@@ -190,8 +196,17 @@ describe('an aisle’s heading', () => {
     expect(within(trail).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/', '/c/dog-things']);
     expect(within(trail).getByText('Dog accessories').getAttribute('aria-current')).toBe('page');
     expect(screen.getByText('Collars and beds.')).toBeTruthy();
-    expect(document.querySelector('img[src="https://img.test/banner.jpg"]')).toBeTruthy();
+    expect(document.querySelector('img[src="https://img.test/banner.jpg"]')).toBeNull();
     expect(within(screen.getByRole('list', { name: 'More in this aisle' })).getByRole('link', { name: 'Beds' }).getAttribute('href')).toBe('/c/beds');
+  });
+});
+
+describe('a collection’s heading', () => {
+  it('shows its banner beside its name', async () => {
+    const winter = { id: 'w', name: 'Winter', slug: 'winter', description: '', image_url: '', banner_url: 'https://img.test/winter.jpg', seo_title: '', seo_description: '', __typename: 'StoreCollectionPage' };
+    await openShelf('/collections/winter', {}, { EcommStoreCollection: { storeCollection: winter } });
+    expect(await screen.findByRole('heading', { level: 1, name: 'Winter' })).toBeTruthy();
+    expect(document.querySelector('img[src="https://img.test/winter.jpg"]')).toBeTruthy();
   });
 });
 
@@ -236,7 +251,7 @@ describe('a product card', () => {
   it('explains its order one tap away, what counts most first', async () => {
     const { user, at } = await show({});
     await theCard();
-    await user.click(within(screen.getByRole('group', { name: 'Filter' })).getByRole('link', { name: 'How we order products' }));
+    await user.click(within(screen.getByRole('main')).getByRole('link', { name: 'How we order products' }));
     expect(at()).toBe('/how-we-order-products');
     expect(await screen.findByRole('heading', { level: 1, name: 'How we order products' })).toBeTruthy();
     const factors = within(within(screen.getByRole('main')).getByRole('list')).getAllByRole('listitem').map((li) => li.textContent);

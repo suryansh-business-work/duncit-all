@@ -30,7 +30,7 @@ export function PetTypePage() {
     <ShelfView
       scope={scope}
       header={
-        <ShelfHeading title={pet.name} description={pet.description} banner={pet.image_url}>
+        <ShelfHeading title={pet.name} description={pet.description}>
           <PetTypeChips pets={pets} selectedSlug={slug} label={t('ecommStore.filters.petType')} />
           {pet.categories.length > 0 ? (
             <PetCategoryChips petName={pet.name} categories={pet.categories} selected={filters.category} onSelect={setCategory} />

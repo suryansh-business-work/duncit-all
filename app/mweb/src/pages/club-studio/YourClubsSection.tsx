@@ -7,6 +7,7 @@ import SearchPillField from '../pod-list/SearchPillField';
 import AdminClubRowCard from './AdminClubRow';
 import { MWEB_MY_ADMIN_CLUBS, type AdminClubRow } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** More clubs than one person administers; the list is not paged. */
 const CLUBS_PAGE = { page: 1, page_size: 50, sort_by: 'club_name', sort_dir: 'asc' };
@@ -42,7 +43,7 @@ function ClubsBody({ clubs, loading, error }: Readonly<BodyProps>) {
     );
   }
   return (
-    <Stack divider={<Divider sx={{ mx: 2 }} />}>
+    <Stack divider={<Divider sx={{ mx: 2 }} />} sx={RISE_CHILDREN_SX}>
       {clubs.map((club) => (
         <AdminClubRowCard key={club.id} club={club} />
       ))}

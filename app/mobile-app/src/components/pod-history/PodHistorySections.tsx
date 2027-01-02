@@ -9,6 +9,7 @@ import type { PodMembership } from '@/utils/pod-history';
 
 import { PodHistoryNextCard } from './PodHistoryNextCard';
 import { PodHistoryRow } from './PodHistoryRow';
+import { RiseItem } from '@/animations/RiseItem';
 
 interface Props {
   items: PodMembership[];
@@ -40,26 +41,31 @@ function Section({ title, children }: Readonly<{ title: string; children: ReactN
 export function PodHistorySections({ items, onOpen }: Readonly<Props>) {
   const { t } = useTranslation();
   const { next, upcoming, months } = sectionPodHistory(items);
+  // The sections above the months, so each month takes the turn after them.
+  const before = Number(Boolean(next)) + Number(upcoming.length > 0);
   const rows = (list: PodMembership[]) =>
     list.map((item) => <PodHistoryRow key={item.id} item={item} onPress={() => onOpen(item.id)} />);
 
   return (
     <YStack testID="pod-history-list" gap={spacing.sectionGap}>
       {next ? (
-        <Section title={t('mweb.podHistory.nextUp')}>
-          <PodHistoryNextCard item={next} onPress={() => onOpen(next.id)} />
-        </Section>
+        <RiseItem index={0}>
+          <Section title={t('mweb.podHistory.nextUp')}>
+            <PodHistoryNextCard item={next} onPress={() => onOpen(next.id)} />
+          </Section>
+        </RiseItem>
       ) : null}
       {upcoming.length > 0 ? (
-        <Section title={t('mweb.podHistory.upcomingHeading')}>{rows(upcoming)}</Section>
+        <RiseItem index={Number(Boolean(next))}>
+          <Section title={t('mweb.podHistory.upcomingHeading')}>{rows(upcoming)}</Section>
+        </RiseItem>
       ) : null}
-      {months.map((month) => (
-        <Section
-          key={month.key}
-          title={month.date ? appFormatter().formatPattern(month.date, 'MMMM yyyy') : ''}
-        >
-          {rows(month.items)}
-        </Section>
+      {months.map((month, index) => (
+        <RiseItem key={month.key} index={before + index}>
+          <Section title={month.date ? appFormatter().formatPattern(month.date, 'MMMM yyyy') : ''}>
+            {rows(month.items)}
+          </Section>
+        </RiseItem>
       ))}
     </YStack>
   );

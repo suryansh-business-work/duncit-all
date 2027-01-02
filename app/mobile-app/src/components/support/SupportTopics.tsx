@@ -10,6 +10,7 @@ import type { FaqGroup } from '@/hooks/useLibrary';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { useTranslation } from '@/hooks/useTranslation';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** Renders a super-category `icon`: an image thumbnail for a URL, an emoji for a
  * short string, or a MaterialIcons fallback (mirrors VibeCategoryTab's TabIcon
@@ -97,12 +98,13 @@ export function SupportTopics({ groups, onOpenTopic }: Readonly<SupportTopicsPro
       <SectionHeader testID="support-topics-header" title={t('mweb.supportHub.topics')} />
       <SurfaceCard padding={0} overflow="hidden">
         {groups.map((group, index) => (
-          <SupportTopicRow
-            key={group.super_category?.id ?? 'general'}
-            group={group}
-            isLast={index === groups.length - 1}
-            onOpen={onOpenTopic}
-          />
+          <RiseItem key={group.super_category?.id ?? 'general'} index={index}>
+            <SupportTopicRow
+              group={group}
+              isLast={index === groups.length - 1}
+              onOpen={onOpenTopic}
+            />
+          </RiseItem>
         ))}
       </SurfaceCard>
     </YStack>

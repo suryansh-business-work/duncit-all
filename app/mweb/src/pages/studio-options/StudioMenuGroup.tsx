@@ -3,6 +3,7 @@ import { Box, ButtonBase, Collapse, Divider, Typography } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { layout } from '@duncit/auth-tokens';
 import { SURFACE_SX } from '../../theme';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** A fold the parent owns and remembers (Recent), shown as a word, not a chevron. */
 export interface StudioGroupFold {
@@ -34,7 +35,7 @@ export default function StudioMenuGroup({ id, title, rows, fold }: Readonly<Prop
   const toggle = fold?.onToggle ?? (() => setOwnOpen((value) => !value));
   const panelId = `studio-group-${id}`;
   const card = (
-    <Box id={panelId} data-testid={panelId} sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
+    <Box id={panelId} data-testid={panelId} sx={{ ...SURFACE_SX, overflow: 'hidden', ...RISE_CHILDREN_SX }}>
       {rows.map((row, index) => (
         <Fragment key={row.key}>
           {index > 0 ? <Divider sx={{ mx: 2 }} /> : null}

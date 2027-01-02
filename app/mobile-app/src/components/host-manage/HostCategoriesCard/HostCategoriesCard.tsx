@@ -74,7 +74,7 @@ export function HostCategoriesCard() {
         testID="host-categories-card-title"
         title={t('mweb.hostManage.yourHostingCategories')}
       />
-      <RowGroup>
+      <RowGroup rise>
         {categories.map((category) => (
           <CategoryRow
             key={[

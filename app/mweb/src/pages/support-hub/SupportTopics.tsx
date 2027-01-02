@@ -7,6 +7,7 @@ import SectionHeader from '../../components/SectionHeader';
 import { SURFACE_SX } from '../../theme';
 import type { FaqGroup } from './faqQueries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface SupportTopicsProps {
   groups: FaqGroup[];
@@ -21,7 +22,7 @@ export default function SupportTopics({ groups }: Readonly<SupportTopicsProps>) 
     <Stack data-testid="support-topics" spacing={1.5}>
       <SectionHeader testId="support-topics-header" title={t('mweb.supportHub.topics')} />
       <Paper sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
-        <List disablePadding>
+        <List disablePadding sx={RISE_CHILDREN_SX}>
           {groups.map((group, index) => {
             const id = group.super_category?.id ?? 'GENERIC';
             const name = group.super_category?.name ?? 'General';

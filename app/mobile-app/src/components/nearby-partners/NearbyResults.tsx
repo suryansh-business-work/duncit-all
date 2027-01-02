@@ -8,6 +8,7 @@ import type { NearbyItem } from '@/hooks/useNearbyPartners';
 import type { NearbySearchState } from '@/hooks/useNearbySearch';
 import { useTranslation } from '@/hooks/useTranslation';
 import { NearbyCard } from './NearbyCard';
+import { RiseItem } from '@/animations/RiseItem';
 
 interface Props {
   /** What is being searched for. */
@@ -91,9 +92,11 @@ export function NearbyResults({
   return (
     <SurfaceCard gap={0} padding={0} testID="nearby-results">
       {items.map((item, index) => (
-        <YStack key={item.id} borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
-          <NearbyCard item={item} disabled={quotaReached} onRequest={onRequest} />
-        </YStack>
+        <RiseItem key={item.id} index={index}>
+          <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
+            <NearbyCard item={item} disabled={quotaReached} onRequest={onRequest} />
+          </YStack>
+        </RiseItem>
       ))}
     </SurfaceCard>
   );

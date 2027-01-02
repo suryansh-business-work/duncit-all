@@ -114,6 +114,8 @@ describe('SearchClubCard', () => {
     const { container } = card();
 
     expect(container.textContent).toContain('Sunday Badminton');
+    // Each pod in the rail is one depth entry.
+    expect(container.querySelectorAll('[data-depth]')).toHaveLength(1);
   });
 
   it('renders a club with nothing coming up', () => {

@@ -28,6 +28,7 @@ import { useLocationMismatch } from '../../hooks/useLocationMismatch';
 import LocationMismatchDialog from '../../components/LocationMismatchDialog';
 import ChatPreviewCard from '../../components/chat-preview/ChatPreviewCard';
 import DetailNotice from '../../components/DetailNotice';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 export default function ClubDetailsPage() {
   const { t } = useTranslation();
@@ -137,6 +138,7 @@ export default function ClubDetailsPage() {
         // Room for the join bar pinned under the page.
         pb: 11,
         minHeight: '100%',
+        ...RISE_CHILDREN_SX,
       }}
     >
       <ClubHero

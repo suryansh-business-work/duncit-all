@@ -102,7 +102,7 @@ export function VenueRequestsSection({
   return (
     <YStack gap={12} testID={testID}>
       <HostSectionHeader title={title} count={pods.length} />
-      <RowGroup>{body}</RowGroup>
+      <RowGroup rise>{body}</RowGroup>
     </YStack>
   );
 }

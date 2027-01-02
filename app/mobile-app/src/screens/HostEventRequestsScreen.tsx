@@ -14,6 +14,7 @@ import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useHostEventRequests } from '@/hooks/useHostEventRequests';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { RiseItem } from '@/animations/RiseItem';
 
 /**
  * Host Options › Event Requests (/host/event-requests) — the RN twin of the
@@ -78,13 +79,14 @@ export function HostEventRequestsScreen() {
               {t('publicPage.eventRequests.empty')}
             </Text>
           ) : null}
-          {inbox.rows.map((request) => (
-            <HostEventRequestCard
-              key={request.id}
-              request={request}
-              busyId={inbox.busyId}
-              onClose={(row, status) => fireAndForget(inbox.close(row, status))}
-            />
+          {inbox.rows.map((request, index) => (
+            <RiseItem key={request.id} index={index}>
+              <HostEventRequestCard
+                request={request}
+                busyId={inbox.busyId}
+                onClose={(row, status) => fireAndForget(inbox.close(row, status))}
+              />
+            </RiseItem>
           ))}
           {inbox.hasMore ? (
             <XStack justifyContent="center">

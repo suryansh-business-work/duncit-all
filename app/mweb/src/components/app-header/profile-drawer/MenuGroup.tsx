@@ -3,6 +3,7 @@ import { spacing } from '@duncit/auth-tokens';
 import { Box, Divider } from '@mui/material';
 import SectionHeader from '../../SectionHeader';
 import { SURFACE_SX } from '../../../theme';
+import { RISE_CHILDREN_SX } from '../../motion/riseChildren';
 
 /**
  * A grouped list of menu rows: an optional section title, then one surface
@@ -14,7 +15,8 @@ export default function MenuGroup({
   title,
   testId,
   children,
-}: Readonly<{ title?: string; testId?: string; children: ReactNode }>) {
+  rise = false,
+}: Readonly<{ title?: string; testId?: string; children: ReactNode; rise?: boolean }>) {
   const rows = Children.toArray(children).filter(isValidElement);
   const sectionTestId = testId ? `${testId}-header` : undefined;
   return (
@@ -24,7 +26,7 @@ export default function MenuGroup({
           <SectionHeader title={title} testId={sectionTestId} />
         </Box>
       ) : null}
-      <Box data-testid={testId} sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
+      <Box data-testid={testId} sx={{ ...SURFACE_SX, overflow: 'hidden', ...(rise && RISE_CHILDREN_SX) }}>
         {rows.map((row, index) => (
           <Fragment key={row.key}>
             {index > 0 ? <Divider sx={{ mx: 2 }} /> : null}

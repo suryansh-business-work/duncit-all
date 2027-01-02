@@ -35,7 +35,7 @@ export default function PoliciesListPage() {
     // The group brings its own page gutter, so it bleeds out of the shell's.
     body = (
       <Box sx={{ mx: -AIRY.gutter }}>
-        <MenuGroup testId="policies-list">
+        <MenuGroup testId="policies-list" rise>
           {policies.map((policy) => (
             <MenuRow
               key={policy.id}

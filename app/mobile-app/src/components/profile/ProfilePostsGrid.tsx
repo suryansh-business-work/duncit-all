@@ -10,6 +10,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import type { ProfilePost } from '@/hooks/useProfile';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** The user's posts in two staggered columns; tapping opens a full-screen
  * viewer. With none yet, it offers the first one. */
@@ -75,13 +76,10 @@ export function ProfilePostsGrid({
           {profilePostColumns(posts).map((column, index) => (
             // The two columns never change places, so their position names them.
             <YStack key={index === 0 ? 'left' : 'right'} flex={1} gap={12}>
-              {column.map(({ post, ratio }) => (
-                <ProfilePostTile
-                  key={post.id}
-                  post={post}
-                  ratio={ratio}
-                  onPress={() => setActive(post)}
-                />
+              {column.map(({ post, ratio }, place) => (
+                <RiseItem key={post.id} index={place}>
+                  <ProfilePostTile post={post} ratio={ratio} onPress={() => setActive(post)} />
+                </RiseItem>
               ))}
             </YStack>
           ))}

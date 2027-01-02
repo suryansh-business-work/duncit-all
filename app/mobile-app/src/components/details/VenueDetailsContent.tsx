@@ -32,6 +32,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { VenueDuncitRating } from '@/hooks/useVenueFeedback';
 import type { RootStackParamList } from '@/navigation/types';
+import { Reveal } from '@/animations/Reveal';
 
 /** The scroll body's side padding — the hero spans the width inside it. */
 const PAGE_PADDING = spacing.screen;
@@ -91,14 +92,18 @@ export function VenueDetailsContent({ venue, gallery, onRefresh }: Readonly<Prop
         contentContainerStyle={{ padding: PAGE_PADDING, gap: 20, paddingBottom }}
       >
         {ownPage ? <OwnPublicPageNotice kind="VENUE" /> : null}
-        <HeroCarousel
-          media={gallery.map((url) => ({ url, type: 'IMAGE' }))}
-          width={windowWidth - PAGE_PADDING * 2}
-          height={240}
-          placeholder={<MaterialIcons name="storefront" size={44} color={brand} />}
-          onOpen={setViewerIndex}
-        />
-        <VenueSummary venue={venue} rating={rating} />
+        <Reveal enter={0}>
+          <HeroCarousel
+            media={gallery.map((url) => ({ url, type: 'IMAGE' }))}
+            width={windowWidth - PAGE_PADDING * 2}
+            height={240}
+            placeholder={<MaterialIcons name="storefront" size={44} color={brand} />}
+            onOpen={setViewerIndex}
+          />
+        </Reveal>
+        <Reveal enter={1}>
+          <VenueSummary venue={venue} rating={rating} />
+        </Reveal>
         <VenueInfoCard venue={venue} pods={pods} />
         {menuOpen ? (
           <YStack testID="venue-menu-open" onLayout={jumpToMenu}>

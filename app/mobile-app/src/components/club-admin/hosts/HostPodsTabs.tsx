@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
@@ -13,6 +13,7 @@ import { LoadErrorNotice } from '../LoadErrorNotice';
 import { LoadMoreButton } from '../LoadMoreButton';
 import { RowDivider } from '../NavRow';
 import { ClubPodRow } from '../pods/ClubPodRow';
+import { RiseItem } from '@/animations/RiseItem';
 
 const TABS: readonly PillTab<HostPodsTab>[] = [
   { key: 'upcoming', labelKey: 'clubAdmin.hosts.tabUpcoming' },
@@ -66,7 +67,7 @@ export function HostPodsTabs({ clubId, hostId }: Readonly<Props>) {
       {pods.rows.length > 0 ? (
         <SurfaceCard padding={0} overflow="hidden">
           {pods.rows.map((pod, index) => (
-            <Fragment key={pod.id}>
+            <RiseItem key={pod.id} index={index}>
               {index > 0 ? <RowDivider /> : null}
               <ClubPodRow
                 pod={pod}
@@ -74,7 +75,7 @@ export function HostPodsTabs({ clubId, hostId }: Readonly<Props>) {
                 testID={`club-host-pod-${pod.id}`}
                 onOpen={() => navigation.navigate('ClubPodDetails', { clubId, podId: pod.id })}
               />
-            </Fragment>
+            </RiseItem>
           ))}
         </SurfaceCard>
       ) : null}

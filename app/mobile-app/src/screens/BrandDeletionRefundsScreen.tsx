@@ -14,6 +14,7 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import { useBrandDeletionRefunds } from '@/hooks/useBrandDeletionRefunds';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
+import { RiseItem } from '@/animations/RiseItem';
 
 /**
  * Brand Studio → Deletion Refunds (/products/deletion-refunds): the buyers
@@ -70,16 +71,14 @@ export function BrandDeletionRefundsScreen() {
               overflow="hidden"
             >
               {desk.rows.map((row, index) => (
-                <YStack
-                  key={row.id}
-                  borderTopWidth={index === 0 ? 0 : 1}
-                  borderColor="$borderColor"
-                >
-                  <DeletionRefundRow
-                    row={row}
-                    onOpen={() => navigation.navigate('BrandOrderDetail', { id: row.id })}
-                  />
-                </YStack>
+                <RiseItem key={row.id} index={index}>
+                  <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
+                    <DeletionRefundRow
+                      row={row}
+                      onOpen={() => navigation.navigate('BrandOrderDetail', { id: row.id })}
+                    />
+                  </YStack>
+                </RiseItem>
               ))}
             </SurfaceCard>
             <DeskPager

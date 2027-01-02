@@ -75,6 +75,8 @@ describe('SearchClubCard', () => {
       />,
     );
     expect(screen.getByText('Sports')).toBeOnTheScreen();
+    // The pod rail has depth.
+    expect(screen.getByTestId('search-club-club-1-pods-depth-0')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('search-follow-club-1'));
     expect(toggle).toHaveBeenCalled();
     fireEvent.press(screen.getByLabelText('Badminton Club'));

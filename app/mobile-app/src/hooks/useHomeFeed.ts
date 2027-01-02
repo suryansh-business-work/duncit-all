@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo } from 'react';
 import {
   activeCategories,
   DEFAULT_HAPPENING_NEARBY_DAYS,
+  matchingFirst,
   splitPodsByPhase,
   withinHappeningNearbyWindow,
 } from '@duncit/utils';
@@ -86,9 +87,11 @@ function deriveVibeCategories(
   };
   const isVisible = (c: HomeCategory) => isActiveCategory(c) && (showAllVibes || chipHasPods(c.id));
   const inSuper = (chipId: string) => !selectedSuperId || isDescendant(chipId, selectedSuperId);
-  const categories = allChips
-    .filter((c) => c.level === 'CATEGORY' && inSuper(c.id) && isVisible(c))
-    .sort((a, b) => a.name.localeCompare(b.name));
+  const categories = matchingFirst(
+    allChips
+      .filter((c) => c.level === 'CATEGORY' && inSuper(c.id) && isVisible(c))
+      .sort((a, b) => a.name.localeCompare(b.name)),
+  );
   const subsByParent = new Map<string, HomeCategory[]>();
   allChips
     .filter((c) => c.level === 'SUB' && inSuper(c.id) && isVisible(c))
@@ -106,7 +109,7 @@ function deriveVibeCategories(
     name: c.name,
     icon: c.icon ?? undefined,
     iconLayout: c.icon_layout_native ?? null,
-    subs: (subsByParent.get(c.id) ?? []).map((s) => ({
+    subs: matchingFirst(subsByParent.get(c.id) ?? []).map((s) => ({
       id: s.id,
       name: s.name,
       icon: s.icon ?? undefined,
@@ -181,7 +184,7 @@ function deriveHome(
   // in @duncit/utils so mWeb's twin (useHomeData) reads exactly the same one.
   const phases = splitPodsByPhase(pods);
   const activePods = phases.upcoming;
-  const ongoingPods = phases.ongoing.slice().sort(byDateAsc);
+  const ongoingPods = matchingFirst(phases.ongoing.slice().sort(byDateAsc));
   const previousPods = phases.previous.slice().sort((a, b) => byDateAsc(b, a));
 
   const podsByClub = new Map<string, HomePod[]>();
@@ -201,8 +204,10 @@ function deriveHome(
   // "Happening nearby" (the rail, its count and its See all screen) reaches only
   // as far ahead as the admin's window (Pods > Pod Settings, a week by
   // default); the club sections keep every upcoming pod. mWeb twin: useHomeData.
-  const nearbyPods = withinHappeningNearbyWindow(activePods, nearbyDays);
-  nearbyPods.sort(byDateAsc);
+  // Within it the member's picks lead, each half still by date.
+  const nearbyPods = matchingFirst(
+    withinHappeningNearbyWindow(activePods, nearbyDays).sort(byDateAsc),
+  );
   const featuredPods = nearbyPods.slice(0, 10);
 
   // The pod card's category chip (mock: "Sports") — the pod's club's CATEGORY

@@ -85,5 +85,5 @@ export function HostPodsList({ pods, visible, isLoading, onOpen, onActions }: Re
     });
   }
 
-  return <RowGroup>{body}</RowGroup>;
+  return <RowGroup rise>{body}</RowGroup>;
 }

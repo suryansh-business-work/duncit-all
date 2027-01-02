@@ -247,3 +247,26 @@ describe('ClubsPage', () => {
     expect(screen.getByRole('button', { name: 'Tennis' })).toBeInTheDocument();
   });
 });
+
+describe('ClubsPage with sign-up interests', () => {
+  it("lists the clubs on the viewer's picks first, each half by name", async () => {
+    setup(
+      [
+        allClubsMock(noVars, [
+          club('1', { club_name: 'Alpha', matches_interests: false }),
+          club('2', { club_name: 'Zulu', matches_interests: true }),
+          club('3', { club_name: 'Mike', matches_interests: true }),
+        ]),
+        catMock,
+        adMock(),
+      ],
+      <ClubsPage />,
+    );
+    const mike = await screen.findByText('Mike');
+    const zulu = screen.getByText('Zulu');
+    const alpha = screen.getByText('Alpha');
+
+    expect(mike.compareDocumentPosition(zulu) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(zulu.compareDocumentPosition(alpha) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});

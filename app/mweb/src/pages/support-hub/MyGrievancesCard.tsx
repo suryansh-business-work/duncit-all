@@ -4,6 +4,7 @@ import { isGrievanceOpen, type TrackedGrievance } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SURFACE_SX } from '../../theme';
 import { useDateFormat } from '../../utils/dateFormat';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** The signed-in person's own grievances: where each one stands, by when, and what was decided. */
 export default function MyGrievancesCard({ grievances }: Readonly<{ grievances: TrackedGrievance[] }>) {
@@ -18,7 +19,7 @@ export default function MyGrievancesCard({ grievances }: Readonly<{ grievances: 
       <Typography component="h2" sx={{ fontSize: '1rem', fontWeight: 600, mb: 1 }}>
         {t('grievance.mineTitle')}
       </Typography>
-      <Stack spacing={2}>
+      <Stack spacing={2} sx={RISE_CHILDREN_SX}>
         {grievances.map((row) => (
           <Stack key={row.grievance_no} data-testid={`my-grievance-${row.grievance_no}`} spacing={0.25}>
             <Typography variant="body2" sx={{ fontWeight: 600 }}>

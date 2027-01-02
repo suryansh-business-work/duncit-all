@@ -13,6 +13,7 @@ import { clubImageUrl, clubMetaText } from '@/utils/club-format';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import type { HomeClub } from '@/hooks/useHomeFeed';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { preferMatching } from '@duncit/utils';
 
 interface Props {
   clubs: HomeClub[];
@@ -22,7 +23,8 @@ interface Props {
 /**
  * Random club recommendation (mock: "The Smashers United · Join Club"). One
  * club is picked at random per visit — preferring clubs the viewer doesn't
- * follow yet — and Join follows it in place. Tamagui twin of mWeb's row.
+ * follow yet, on their sign-up interests — and Join follows it in place.
+ * Tamagui twin of mWeb's row.
  */
 export function ClubRecommendationRow({ clubs, onOpenClub }: Readonly<Props>) {
   const { accent } = useThemeColors();
@@ -61,7 +63,8 @@ export function ClubRecommendationRow({ clubs, onOpenClub }: Readonly<Props>) {
     if (clubs.length === 0) return null;
     const fresh = clubs.filter((c) => !isFollowing(c.id));
     const pool = fresh.length > 0 ? fresh : clubs;
-    const next = pool[Math.floor(Math.random() * pool.length)];
+    const picks = preferMatching(pool);
+    const next = picks[Math.floor(Math.random() * picks.length)];
     if (next) setPickedId(next.id);
     return next ?? null;
     // isFollowing is deliberately absent: a follow must not re-roll the pick.

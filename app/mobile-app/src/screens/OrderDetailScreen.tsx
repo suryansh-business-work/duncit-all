@@ -10,7 +10,7 @@ import { EmptyState } from '@/components/EmptyState';
 import {
   OrderActionsCard,
   OrderDetailTimeline,
-  OrderItemsCard,
+  OrderItemsSection,
   OrderShipmentCard,
   OrderSummaryCard,
 } from '@/components/order-detail';
@@ -92,7 +92,7 @@ export function OrderDetailScreen() {
           <OrderShipmentCard order={order} onNotice={setNotice} />
         </SurfaceCard>
         <SurfaceCard>
-          <OrderItemsCard order={order} />
+          <OrderItemsSection order={order} />
         </SurfaceCard>
         {desk.returnsError ? (
           <Text role="alert" fontSize={13} color="$danger" testID="order-returns-error">

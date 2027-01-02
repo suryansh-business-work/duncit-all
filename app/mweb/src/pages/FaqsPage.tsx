@@ -25,6 +25,7 @@ import { PUBLIC_FAQS } from './support-hub/faqQueries';
 import { useFeatureFlag } from '../hooks/useFeatureFlag';
 import SectionHeader from '../components/SectionHeader';
 import HowToBookLink from '../components/how-to-book/HowToBookLink';
+import { RISE_CHILDREN_SX } from '../components/motion/riseChildren';
 
 /** A filter chip: surface pill at rest, the green primary pill when chosen. */
 function chipSx(selected: boolean) {
@@ -151,7 +152,7 @@ export default function FaqsPage() {
           return (
           <Stack key={groupId} spacing={1.5}>
             <SectionHeader testId={`faqs-group-${groupId}-header`} title={g.super_category?.name ?? 'General'} />
-            <Stack spacing={1}>
+            <Stack spacing={1} sx={RISE_CHILDREN_SX}>
               {g.faqs.map((f: any) => (
                 <Accordion
                   key={f.id}

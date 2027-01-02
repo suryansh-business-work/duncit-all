@@ -4,7 +4,6 @@ import { Input, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import { SUPPORT_FLAGS } from '@duncit/utils';
 
-import { Reveal } from '@/animations/Reveal';
 import { Accordion } from '@/components/details/Accordion';
 import { SectionHeader } from '@/components/SectionHeader';
 import { DetailSkeleton } from '@/components/Skeleton';
@@ -17,6 +16,7 @@ import { useFaqs, type FaqGroup } from '@/hooks/useLibrary';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** Keeps only the groups (and their questions) whose question or answer text
  * matches the query — mirrors mWeb's FAQ search. */
@@ -133,16 +133,15 @@ function FaqsContent() {
           <YStack marginBottom={16}>
             <HowToBookLink />
           </YStack>
-          {filteredGroups.map((group, groupIndex) => (
-            <Reveal key={group.super_category?.id ?? 'general'} index={groupIndex}>
-              <YStack gap={12} marginBottom={16}>
-                <SectionHeader
-                  testID={groupHeaderTestId(group)}
-                  title={group.super_category?.name ?? 'General'}
-                />
-                {group.faqs.map((faq) => (
+          {filteredGroups.map((group) => (
+            <YStack key={group.super_category?.id ?? 'general'} gap={12} marginBottom={16}>
+              <SectionHeader
+                testID={groupHeaderTestId(group)}
+                title={group.super_category?.name ?? 'General'}
+              />
+              {group.faqs.map((faq, index) => (
+                <RiseItem key={faq.id} index={index}>
                   <Accordion
-                    key={faq.id}
                     title={faq.question}
                     icon="help-outline"
                     open={openId === faq.id}
@@ -159,9 +158,9 @@ function FaqsContent() {
                       onNotHelpful={() => setStillNeedHelp(true)}
                     />
                   </Accordion>
-                ))}
-              </YStack>
-            </Reveal>
+                </RiseItem>
+              ))}
+            </YStack>
           ))}
         </RefreshScrollView>
       )}

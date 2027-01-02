@@ -12,6 +12,7 @@ import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useBrandReturns } from '@/hooks/useBrandReturns';
 import { useTranslation } from '@/hooks/useTranslation';
+import { RiseItem } from '@/animations/RiseItem';
 
 /**
  * Brand Studio → Product Returns (/products/returns): the returns buyers raised
@@ -60,13 +61,11 @@ export function BrandReturnsScreen() {
               overflow="hidden"
             >
               {desk.rows.map((row, index) => (
-                <YStack
-                  key={row.id}
-                  borderTopWidth={index === 0 ? 0 : 1}
-                  borderColor="$borderColor"
-                >
-                  <ReturnRow row={row} onOpen={() => desk.open(row)} />
-                </YStack>
+                <RiseItem key={row.id} index={index}>
+                  <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
+                    <ReturnRow row={row} onOpen={() => desk.open(row)} />
+                  </YStack>
+                </RiseItem>
               ))}
             </SurfaceCard>
             <DeskPager

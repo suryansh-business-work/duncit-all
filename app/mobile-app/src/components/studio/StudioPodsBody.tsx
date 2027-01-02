@@ -12,6 +12,7 @@ import { StudioPodActionsSheet } from './StudioPodActionsSheet';
 import { StudioPodRow } from './StudioPodRow';
 import type { StudioPodsState } from './useStudioPods';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { RiseItem } from '@/animations/RiseItem';
 
 /**
  * The per-pod actions a studio may offer.
@@ -130,18 +131,20 @@ export function StudioPodsBody({
       {/* One list, hairlines between the rows — not a card per pod. */}
       <YStack>
         {rows.map((pod, index) => (
-          <YStack key={pod.id} borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
-            <StudioPodRow
-              testID={`${testID}-row-${pod.id}`}
-              pod={pod}
-              when={formatDateTime(pod.pod_date_time)}
-              currencySymbol={state.figures.currency_symbol}
-              onOpen={onOpenPod ? () => onOpenPod(pod) : undefined}
-              onOpenActions={
-                onCancelPod || onRequestChange || onChat ? () => setActionsPod(pod) : undefined
-              }
-            />
-          </YStack>
+          <RiseItem key={pod.id} index={index}>
+            <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
+              <StudioPodRow
+                testID={`${testID}-row-${pod.id}`}
+                pod={pod}
+                when={formatDateTime(pod.pod_date_time)}
+                currencySymbol={state.figures.currency_symbol}
+                onOpen={onOpenPod ? () => onOpenPod(pod) : undefined}
+                onOpenActions={
+                  onCancelPod || onRequestChange || onChat ? () => setActionsPod(pod) : undefined
+                }
+              />
+            </YStack>
+          </RiseItem>
         ))}
       </YStack>
       <StudioPodActionsSheet

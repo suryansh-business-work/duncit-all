@@ -11,6 +11,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import { useBrandWarehouses } from './useBrandWarehouses';
 import WarehouseRow from './WarehouseRow';
 import type { BrandPickupSync } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** Said once a sync is back: what ShipRocket answered, and what it brought in. */
 function SyncOutcome({ result }: Readonly<{ result: BrandPickupSync }>) {
@@ -65,7 +66,7 @@ export default function BrandWarehousesPage() {
     body = <Alert severity="info" data-testid="brand-warehouses-empty">{t('mweb.brandWarehouses.empty')}</Alert>;
   } else {
     body = (
-      <Box component="ul" data-testid="brand-warehouses-list" sx={{ ...SURFACE_SX, overflow: 'hidden', listStyle: 'none', m: 0, p: 0 }}>
+      <Box component="ul" data-testid="brand-warehouses-list" sx={{ ...SURFACE_SX, overflow: 'hidden', listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }}>
         {desk.warehouses.map((w, index) => (
           <Box component="li" key={w.id}>
             {index > 0 && <Divider sx={{ mx: 2 }} />}

@@ -1,12 +1,12 @@
 import { Spinner, YStack } from 'tamagui';
 
-import { Reveal } from '@/animations/Reveal';
 import { EmptyState } from '@/components/EmptyState';
 import { SectionHeader } from '@/components/SectionHeader';
 import type { PodIdea } from '@/hooks/usePodIdeas';
 import { useTranslation } from '@/hooks/useTranslation';
 import { IdeaCard } from './IdeaCard';
 import { useLoadingRegion } from '@/components/Skeleton';
+import { RiseItem } from '@/animations/RiseItem';
 
 interface Props {
   isLoading: boolean;
@@ -48,9 +48,9 @@ export function IdeasList({
         <YStack gap={12} marginBottom={12}>
           <SectionHeader testID="ideas-list-mine-header" title="Your submissions" />
           {myIdeas.map((idea, index) => (
-            <Reveal key={idea.id} index={index} scale>
+            <RiseItem key={idea.id} index={index}>
               <IdeaCard idea={idea} myId={myId} showStatus {...cardActions(idea)} />
-            </Reveal>
+            </RiseItem>
           ))}
         </YStack>
       ) : null}
@@ -70,9 +70,9 @@ export function IdeasList({
       ) : null}
 
       {ideas.map((idea, index) => (
-        <Reveal key={idea.id} index={index} scale>
+        <RiseItem key={idea.id} index={index}>
           <IdeaCard idea={idea} myId={myId} {...cardActions(idea)} />
-        </Reveal>
+        </RiseItem>
       ))}
     </YStack>
   );

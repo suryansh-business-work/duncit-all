@@ -13,6 +13,7 @@ import { useMyVenues } from '@/hooks/useMyVenues';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
+import { RiseItem } from '@/animations/RiseItem';
 
 /**
  * Venue Options → Your Venues (/venues/list): every venue the owner has, with
@@ -68,18 +69,16 @@ export function VenueListScreen() {
           {venues.length > 0 ? (
             <SurfaceCard testID="venue-list" padding={0} paddingVertical={4} overflow="hidden">
               {venues.map((venue, index) => (
-                <YStack
-                  key={venue.id}
-                  borderTopWidth={index === 0 ? 0 : 1}
-                  borderColor="$borderColor"
-                >
-                  <VenueListRow
-                    venue={venue}
-                    selected={venue.id === venueId}
-                    onOpen={() => open(venue.id)}
-                    onEdit={() => navigation.navigate('VenueForm', { venueId: venue.id })}
-                  />
-                </YStack>
+                <RiseItem key={venue.id} index={index}>
+                  <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
+                    <VenueListRow
+                      venue={venue}
+                      selected={venue.id === venueId}
+                      onOpen={() => open(venue.id)}
+                      onEdit={() => navigation.navigate('VenueForm', { venueId: venue.id })}
+                    />
+                  </YStack>
+                </RiseItem>
               ))}
             </SurfaceCard>
           ) : null}

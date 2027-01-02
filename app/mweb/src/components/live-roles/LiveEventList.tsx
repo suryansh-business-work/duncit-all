@@ -6,6 +6,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import { livePlace, type LivePod, type LiveRole } from './liveRoleGroups';
 import { LIVE_CARD_SX, liveText, TOUCH_TARGET } from './liveStyles';
 import LiveThumb from './LiveThumb';
+import { RISE_CHILDREN_SX } from '../motion/riseChildren';
 
 const THUMB = 52;
 
@@ -23,7 +24,7 @@ export default function LiveEventList({ role, pods, onPick }: Readonly<Props>) {
     <Box
       component="ul"
       data-testid="live-event-list"
-      sx={{ m: 0, p: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: `${spacing.sm}px` }}
+      sx={{ m: 0, p: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: `${spacing.sm}px`, ...RISE_CHILDREN_SX }}
     >
       {pods.map((pod) => {
         // A guest is told when and where; a job is told where and whose.

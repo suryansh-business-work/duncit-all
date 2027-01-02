@@ -6,6 +6,7 @@ import SupportShell from './SupportShell';
 import { MY_UNIFIED_SUPPORT_TICKETS } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SURFACE_SX } from '../../theme';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface UnifiedTicket {
   id: string;
@@ -58,7 +59,7 @@ export default function AllTicketsPage() {
     );
   } else {
     body = (
-      <Paper sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
+      <Paper sx={{ ...SURFACE_SX, overflow: 'hidden', ...RISE_CHILDREN_SX }}>
         {rows.map((row, index) => {
           const target = targetFor(row);
           return (

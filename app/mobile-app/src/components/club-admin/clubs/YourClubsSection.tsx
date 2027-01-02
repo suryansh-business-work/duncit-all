@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
 import { Field } from '@/components/Field';
@@ -10,6 +9,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { LoadErrorNotice } from '../LoadErrorNotice';
 import { RowDivider } from '../NavRow';
 import { AdminClubRow } from './AdminClubRow';
+import { RiseItem } from '@/animations/RiseItem';
 
 interface Props {
   state: AdminClubsState;
@@ -74,7 +74,7 @@ export function YourClubsSection({
           </Text>
         ) : null}
         {state.clubs.map((club, index) => (
-          <Fragment key={club.id}>
+          <RiseItem key={club.id} index={index}>
             {index > 0 ? <RowDivider /> : null}
             <AdminClubRow
               club={club}
@@ -83,7 +83,7 @@ export function YourClubsSection({
               onEdit={() => onEdit(club.id)}
               onOpenHosts={() => onOpenHosts(club.id)}
             />
-          </Fragment>
+          </RiseItem>
         ))}
       </SurfaceCard>
     </YStack>

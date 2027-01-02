@@ -4,6 +4,7 @@ import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternateOutlined
 import { DuncitButton } from '@duncit/buttons';
 import ProfilePostTile, { type ProfileGridPost } from './ProfilePostTile';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Props {
   posts: any[];
@@ -41,7 +42,7 @@ export default function ProfilePostsGrid({ posts, onOpenPost, onNewPost }: Reado
         <Stack data-testid="profile-posts-grid" direction="row" spacing={1.5} sx={{ alignItems: 'flex-start' }}>
           {profilePostColumns<ProfileGridPost>(posts).map((column, index) => (
             // The two columns never change places, so their position names them.
-            <Stack key={index === 0 ? 'left' : 'right'} spacing={1.5} sx={{ flex: 1, minWidth: 0 }}>
+            <Stack key={index === 0 ? 'left' : 'right'} spacing={1.5} sx={{ flex: 1, minWidth: 0, ...RISE_CHILDREN_SX }}>
               {column.map(({ post, ratio }) => (
                 <ProfilePostTile key={post.id} post={post} ratio={ratio} onOpen={() => onOpenPost(post.id)} />
               ))}

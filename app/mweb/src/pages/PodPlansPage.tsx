@@ -16,6 +16,7 @@ import { useNavigate } from 'react-router';
 import { radii } from '@duncit/auth-tokens';
 import PageHeader from '../components/PageHeader';
 import { useTranslation } from '../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../components/motion/riseChildren';
 
 const PUBLIC_PLANS = gql`
   query PublicPodPlans {
@@ -70,7 +71,7 @@ export default function PodPlansPage() {
       )}
       {error && <Alert severity="error" data-testid="pod-plans-error">{error.message}</Alert>}
 
-      <Stack spacing={1.5} data-testid="pod-plans-list">
+      <Stack spacing={1.5} data-testid="pod-plans-list" sx={RISE_CHILDREN_SX}>
         {(data?.publicPodPlans ?? []).map((p) => (
           <Card key={p.id} data-testid={`pod-plans-plan-${p.id}`}>
             <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>

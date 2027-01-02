@@ -11,6 +11,7 @@ import DeskSearch from '../brand-studio-shared/DeskSearch';
 import ReturnDetailDialog from './ReturnDetailDialog';
 import ReturnRow from './ReturnRow';
 import { useBrandReturns } from './useBrandReturns';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Brand Studio → Product Returns (/products/returns): the returns buyers
@@ -36,7 +37,7 @@ export default function BrandReturnsPage() {
         onRetry={desk.retry}
         testId="brand-returns"
       >
-        <Box component="ul" data-testid="brand-returns-list" sx={{ ...SURFACE_SX, overflow: 'hidden', listStyle: 'none', m: 0, p: 0 }}>
+        <Box component="ul" data-testid="brand-returns-list" sx={{ ...SURFACE_SX, overflow: 'hidden', listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }}>
           {desk.rows.map((row, index) => (
             <Box component="li" key={row.id}>
               {index > 0 && <Divider />}

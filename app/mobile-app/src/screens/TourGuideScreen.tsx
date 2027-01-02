@@ -15,6 +15,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** One walkthrough: a play (or replay) disc, the title and what it covers, a
  * Completed pill once shown, and the chevron. mWeb twin: TourRow on the
@@ -115,14 +116,18 @@ export function TourGuideScreen() {
         <YStack paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={40}>
           <SurfaceCard padding={0} overflow="hidden">
             {tours.map((tour, index) => (
-              <YStack key={tour.id}>
-                {index > 0 ? <Separator borderColor="$borderColor" marginHorizontal={16} /> : null}
-                <TourRow
-                  tour={tour}
-                  done={isTourCompleted(completed, tour.id)}
-                  onStart={() => run(tour)}
-                />
-              </YStack>
+              <RiseItem key={tour.id} index={index}>
+                <YStack>
+                  {index > 0 ? (
+                    <Separator borderColor="$borderColor" marginHorizontal={16} />
+                  ) : null}
+                  <TourRow
+                    tour={tour}
+                    done={isTourCompleted(completed, tour.id)}
+                    onStart={() => run(tour)}
+                  />
+                </YStack>
+              </RiseItem>
             ))}
           </SurfaceCard>
         </YStack>

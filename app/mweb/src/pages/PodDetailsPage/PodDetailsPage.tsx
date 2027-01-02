@@ -31,6 +31,7 @@ import SmartIncentiveOfferDialog from '../pod-details-page/SmartIncentiveOfferDi
 import PodHashtagsAndSupport from './PodHashtagsAndSupport';
 import { usePodDetailsData } from './usePodDetailsData';
 import { PlaceChargesConfirmDialog, usePlaceChargesConfirm } from '../pod-details-page/place-charges';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 export default function PodDetailsPage() {
   const { clubSlug = '', podSlug = '' } = useParams();
@@ -105,7 +106,7 @@ export default function PodDetailsPage() {
         pb: 'calc(var(--duncit-bottom-nav-height, 72px) + env(safe-area-inset-bottom) + 48px)',
       }}
     >
-      <Stack useFlexGap spacing={AIRY.cluster}>
+      <Stack useFlexGap spacing={AIRY.cluster} sx={RISE_CHILDREN_SX}>
         <Box sx={{ mx: -AIRY.gutter }}>
           <PodHero
             media={pod.pod_images_and_videos ?? []}

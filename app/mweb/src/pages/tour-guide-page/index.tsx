@@ -10,6 +10,7 @@ import { useTours } from '../../tours/useTours';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SURFACE_SX } from '../../theme';
 import TourRow from './TourRow';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Tour Guide centre — every guided walkthrough, restartable at any time.
@@ -58,7 +59,7 @@ export default function TourGuidePage() {
           {t('mweb.tourGuide.tourGuide')}
         </Typography>
       </Stack>
-      <Box sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
+      <Box sx={{ ...SURFACE_SX, overflow: 'hidden', ...RISE_CHILDREN_SX }}>
         {tours.map((tour, index) => (
           <Fragment key={tour.id}>
             {index > 0 ? <Divider sx={{ mx: 2 }} /> : null}

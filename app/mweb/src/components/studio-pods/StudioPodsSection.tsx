@@ -5,6 +5,7 @@ import SectionHeader from '../SectionHeader';
 import StudioPodRow from './StudioPodRow';
 import StudioPodsFigures from './StudioPodsFigures';
 import type { StudioPod, StudioPodSummary } from './types';
+import { RISE_CHILDREN_SX } from '../motion/riseChildren';
 
 /** Per-row hooks a studio may add; Club Studio passes neither. */
 interface RowActions {
@@ -88,7 +89,7 @@ export function StudioPodsBody({
     );
   }
   return (
-    <Stack divider={<Divider flexItem />}>
+    <Stack divider={<Divider flexItem />} sx={RISE_CHILDREN_SX}>
       {pods.map((pod) => (
         <StudioPodRow
           key={pod.id}

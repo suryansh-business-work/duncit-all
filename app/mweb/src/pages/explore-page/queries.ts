@@ -13,6 +13,7 @@ export const EXPLORE_PODS = gql`
       pod_description
       pod_date_time
       pod_end_date_time
+      matches_interests
       pod_type
       pod_amount
       mandatory_charges_total

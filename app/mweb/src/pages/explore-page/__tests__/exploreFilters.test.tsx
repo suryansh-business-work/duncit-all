@@ -263,3 +263,30 @@ describe('activeExploreFilterCount', () => {
     expect(activeExploreFilterCount(baseFilters({ search: '   ' }))).toBe(0);
   });
 });
+
+describe('filterExplorePods with sign-up interests', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(NOW);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const pods = [
+    makePod({ pod_title: 'Soon', pod_date_time: iso(NOW, 1), pod_amount: 10 }),
+    makePod({ pod_title: 'MineLate', pod_date_time: iso(NOW, 5), pod_amount: 30, matches_interests: true }),
+    makePod({ pod_title: 'MineSoon', pod_date_time: iso(NOW, 3), pod_amount: 20, matches_interests: true }),
+  ];
+  const titles = (filters: ExploreFilters) => run(pods, [makeClub()], filters).map((pod) => pod.pod_title);
+
+  it('leads the default order with the matching reels, each half soonest first', () => {
+    expect(titles(baseFilters())).toEqual(['MineSoon', 'MineLate', 'Soon']);
+  });
+
+  it('leaves a chosen price sort and the trending order as asked', () => {
+    expect(titles(baseFilters({ sort: 'PRICE_LOW' }))).toEqual(['Soon', 'MineSoon', 'MineLate']);
+    expect(titles(baseFilters({ sort: 'PRICE_HIGH' }))).toEqual(['MineLate', 'MineSoon', 'Soon']);
+    expect(titles(baseFilters({ preset: 'TRENDING' }))).toEqual(['Soon', 'MineSoon', 'MineLate']);
+  });
+});

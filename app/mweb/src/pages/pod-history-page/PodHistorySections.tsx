@@ -6,6 +6,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import PodHistoryNextCard from './PodHistoryNextCard';
 import PodHistoryRow from './PodHistoryRow';
 import type { PodHistoryItem } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 function Section({ title, children }: Readonly<{ title: string; children: React.ReactNode }>) {
   return (
@@ -30,7 +31,7 @@ export default function PodHistorySections({ items }: Readonly<{ items: PodHisto
   const formatter = ambientDateFormatter();
 
   return (
-    <Stack data-testid="pod-history-list" sx={{ gap: `${spacing.sectionGap}px` }}>
+    <Stack data-testid="pod-history-list" sx={{ gap: `${spacing.sectionGap}px`, ...RISE_CHILDREN_SX }}>
       {next && (
         <Section title={t('mweb.podHistory.nextUp')}>
           <PodHistoryNextCard item={next} />

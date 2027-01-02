@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Avatar, Divider, Stack, Typography } from '@mui/material';
 import { formatMoney } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -21,7 +22,10 @@ function Row({ label, value, strong, testId }: Readonly<{ label: string; value: 
  * price, then the bill — items, delivery, any discount or coins, the total,
  * and how it was paid. Native twin: components/order-detail/OrderItemsCard.
  */
-export default function OrderItemsCard({ order }: Readonly<{ order: OrderDetail }>) {
+export default function OrderItemsCard({
+  order,
+  lineAction,
+}: Readonly<{ order: OrderDetail; lineAction?: (line: OrderDetail['line_items'][number]) => ReactNode }>) {
   const { t } = useTranslation();
   const money = (amount: number) => formatMoney(amount, { symbol: order.currency_symbol });
   const cod = order.payment_method === 'COD';
@@ -31,18 +35,21 @@ export default function OrderItemsCard({ order }: Readonly<{ order: OrderDetail 
       <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.orderDetail.items')}</Typography>
       <Stack component="ul" spacing={1} sx={{ listStyle: 'none', m: 0, p: 0 }}>
         {order.line_items.map((line) => (
-          <Stack key={`${line.product_id}-${line.variant_id || 'base'}`} component="li" direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
-            <Avatar alt="" src={line.image_url || undefined} variant="rounded" sx={{ width: 48, height: 48, bgcolor: 'action.hover' }} />
-            <Stack sx={{ flex: 1, minWidth: 0 }}>
-              <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                {line.name}
-                {line.variant_label ? ` — ${line.variant_label}` : ''}
-              </Typography>
-              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                {t('mweb.orderDetail.qtyPrice', { vars: { qty: String(line.qty), price: money(line.unit_cost) } })}
-              </Typography>
+          <Stack key={`${line.product_id}-${line.variant_id || 'base'}`} component="li" spacing={0.5} sx={{ alignItems: 'flex-start' }}>
+            <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', alignSelf: 'stretch' }}>
+              <Avatar alt="" src={line.image_url || undefined} variant="rounded" sx={{ width: 48, height: 48, bgcolor: 'action.hover' }} />
+              <Stack sx={{ flex: 1, minWidth: 0 }}>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  {line.name}
+                  {line.variant_label ? ` — ${line.variant_label}` : ''}
+                </Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                  {t('mweb.orderDetail.qtyPrice', { vars: { qty: String(line.qty), price: money(line.unit_cost) } })}
+                </Typography>
+              </Stack>
+              <Typography variant="body2" sx={{ fontWeight: 700 }}>{money(line.gross)}</Typography>
             </Stack>
-            <Typography variant="body2" sx={{ fontWeight: 700 }}>{money(line.gross)}</Typography>
+            {lineAction?.(line)}
           </Stack>
         ))}
       </Stack>

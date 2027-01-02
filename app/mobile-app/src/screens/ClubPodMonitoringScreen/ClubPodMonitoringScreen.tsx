@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import type { PodAuditLog } from '@duncit/utils';
@@ -18,6 +18,7 @@ import { useDateFormat } from '@/hooks/useDateFormat';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { RiseItem } from '@/animations/RiseItem';
 
 /**
  * Pod Monitoring (AI) — the twin of mWeb's /clubs/monitoring (rule 27): every
@@ -70,7 +71,7 @@ export function ClubPodMonitoringScreen() {
           {rows.length > 0 ? (
             <SurfaceCard padding={0} overflow="hidden">
               {rows.map((log, index) => (
-                <Fragment key={log.id}>
+                <RiseItem key={log.id} index={index}>
                   {index > 0 ? <RowDivider /> : null}
                   <AuditLogRow
                     log={log}
@@ -78,7 +79,7 @@ export function ClubPodMonitoringScreen() {
                     testID={`club-monitoring-row-${log.id}`}
                     onPress={() => setOpen(log)}
                   />
-                </Fragment>
+                </RiseItem>
               ))}
             </SurfaceCard>
           ) : null}

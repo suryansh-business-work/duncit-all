@@ -15,6 +15,7 @@ import { useMyCoupons } from '@/hooks/useMyCoupons';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** How long the "copied" line stays up before it stops being news. */
 const NOTICE_MS = 3000;
@@ -49,8 +50,10 @@ export function CouponsScreen() {
         <Text role="heading" fontSize={17} fontWeight="600" color="$color">
           {heading}
         </Text>
-        {coupons.map((coupon) => (
-          <CouponCard key={coupon.id} coupon={coupon} onCopy={onCopy} />
+        {coupons.map((coupon, index) => (
+          <RiseItem key={coupon.id} index={index}>
+            <CouponCard coupon={coupon} onCopy={onCopy} />
+          </RiseItem>
         ))}
       </YStack>
     ) : null;

@@ -4,6 +4,7 @@ import { useQuery } from '@apollo/client/react';
 import { Box, ButtonBase, Card, CardContent, Stack, Typography } from '@mui/material';
 import BadgeArt from '../../components/badges/BadgeArt';
 import BadgeDetailsSheet from '../../components/badges/BadgeDetailsSheet';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const USER_BADGES = gql`
   query UserBadgesPublic($user_id: ID!) {
@@ -54,6 +55,7 @@ export default function PublicProfileBadges({ userId }: Readonly<Props>) {
             display: 'grid',
             gap: 1.5,
             gridTemplateColumns: { xs: 'repeat(4,1fr)', sm: 'repeat(6,1fr)' },
+            ...RISE_CHILDREN_SX,
           }}
         >
           {badges.map((ub: any) => (

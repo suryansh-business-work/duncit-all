@@ -14,6 +14,7 @@ import { useReloadableQuery } from '@/hooks/useReloadableQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
 import { formatDateTime } from '@/utils/date-format';
+import { RiseItem } from '@/animations/RiseItem';
 
 const PAGE_SIZE = 20;
 
@@ -103,8 +104,10 @@ export function MyRentedItemsScreen() {
             testID="rented-items-empty"
           />
         ) : null}
-        {(rows ?? []).map((row) => (
-          <RentalRow key={row.id} row={row} />
+        {(rows ?? []).map((row, index) => (
+          <RiseItem key={row.id} index={index}>
+            <RentalRow row={row} />
+          </RiseItem>
         ))}
         {rows && rows.length >= limit ? (
           <DuncitButton

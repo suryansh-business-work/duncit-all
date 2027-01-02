@@ -9,6 +9,7 @@ import type { UserBadge } from '@/hooks/usePublicProfile';
 import { formatDate } from '@/utils/date-format';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** Badge grid with a details sheet — RN twin of mWeb's PublicProfileBadges. */
 export function PublicProfileBadges({ badges }: Readonly<{ badges: UserBadge[] }>) {
@@ -28,24 +29,25 @@ export function PublicProfileBadges({ badges }: Readonly<{ badges: UserBadge[] }
         </Text>
       </XStack>
       <XStack flexWrap="wrap" gap={12}>
-        {badges.map((item) => (
-          <YStack
-            key={item.id}
-            testID={`badge-${item.id}`}
-            role="button"
-            tabIndex={0}
-            aria-label={item.badge?.title ?? 'Badge'}
-            onPress={() => setActive(item)}
-            width={72}
-            alignItems="center"
-            gap={4}
-            pressStyle={PRESS_STYLE.control}
-          >
-            <BadgeArt uri={item.badge?.image_url} width={56} iconColor={accent} />
-            <Text fontSize={13} fontWeight="600" color="$color" numberOfLines={1}>
-              {item.badge?.title}
-            </Text>
-          </YStack>
+        {badges.map((item, index) => (
+          <RiseItem key={item.id} index={index}>
+            <YStack
+              testID={`badge-${item.id}`}
+              role="button"
+              tabIndex={0}
+              aria-label={item.badge?.title ?? 'Badge'}
+              onPress={() => setActive(item)}
+              width={72}
+              alignItems="center"
+              gap={4}
+              pressStyle={PRESS_STYLE.control}
+            >
+              <BadgeArt uri={item.badge?.image_url} width={56} iconColor={accent} />
+              <Text fontSize={13} fontWeight="600" color="$color" numberOfLines={1}>
+                {item.badge?.title}
+              </Text>
+            </YStack>
+          </RiseItem>
         ))}
       </XStack>
 

@@ -9,6 +9,7 @@ import {
 import { YStack } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** True for anything rendered inside a RowGroup — a row there drops its own
  * surface, because the group already draws the card and the dividers. */
@@ -24,6 +25,10 @@ interface Props {
   /** For a card that must stand out, e.g. the drafts about to be deleted. */
   borderColor?: string;
   testID?: string;
+  /** The rows rise in turn on entry (mWeb's RowGroup does by default). */
+  rise?: boolean;
+  /** The whole card's turn, where a list is one card per entry. */
+  place?: number;
 }
 
 /**
@@ -32,9 +37,9 @@ interface Props {
  * are fine: only the rows actually rendered are counted. mWeb twin:
  * host-manage-page/RowGroup.
  */
-export function RowGroup({ children, borderColor, testID }: Readonly<Props>) {
+export function RowGroup({ children, borderColor, testID, rise, place }: Readonly<Props>) {
   const rows = Children.toArray(children).filter(isValidElement);
-  return (
+  const card = (
     <InRowGroupContext.Provider value>
       <SurfaceCard
         testID={testID}
@@ -47,10 +52,11 @@ export function RowGroup({ children, borderColor, testID }: Readonly<Props>) {
             {index > 0 ? (
               <YStack height={1} marginHorizontal={16} backgroundColor="$borderColor" />
             ) : null}
-            {row}
+            {rise ? <RiseItem index={index}>{row}</RiseItem> : row}
           </Fragment>
         ))}
       </SurfaceCard>
     </InRowGroupContext.Provider>
   );
+  return place === undefined ? card : <RiseItem index={place}>{card}</RiseItem>;
 }

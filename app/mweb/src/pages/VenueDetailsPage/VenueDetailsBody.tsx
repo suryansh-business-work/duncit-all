@@ -19,6 +19,7 @@ import VenueHostTermsCard from './VenueHostTermsCard';
 import VenueInfoCard from './VenueInfoCard';
 import VenueOffers from './VenueOffers';
 import VenueSummary from './VenueSummary';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** The links that mean "I came to order": a table sticker, or a chosen tab. */
 const ORDER_PARAMS = [FOOD_TABLE_PARAM, FOOD_TABLE_QR_PARAM, TAB_PARAM];
@@ -70,7 +71,7 @@ export default function VenueDetailsBody({ venue, images, ownPage, onOpenImage, 
   const preview = serves && !menuOpen;
 
   return (
-    <Stack spacing={3} sx={{ pb: preview ? 10 : 0 }} data-testid="venue-details-body">
+    <Stack spacing={3} sx={{ pb: preview ? 10 : 0, ...RISE_CHILDREN_SX }} data-testid="venue-details-body">
       <VenueSummary venue={venue} />
       <VenueInfoCard venue={venue} />
       {menuOpen ? (

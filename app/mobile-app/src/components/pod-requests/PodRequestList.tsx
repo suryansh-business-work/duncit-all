@@ -3,6 +3,7 @@ import { Text, YStack } from 'tamagui';
 
 import type { PodRequestRow as Row } from '@/hooks/usePodRequests';
 import { PodRequestRow } from './PodRequestRow';
+import { RiseItem } from '@/animations/RiseItem';
 
 interface Props {
   requests: readonly Row[];
@@ -22,8 +23,10 @@ export function PodRequestList({ requests, emptyText, testID, renderActions }: R
   }
   return (
     <YStack gap={10} testID={testID}>
-      {requests.map((request) => (
-        <PodRequestRow key={request.id} request={request} actions={renderActions?.(request)} />
+      {requests.map((request, index) => (
+        <RiseItem key={request.id} index={index}>
+          <PodRequestRow request={request} actions={renderActions?.(request)} />
+        </RiseItem>
       ))}
     </YStack>
   );

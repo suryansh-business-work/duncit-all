@@ -7,6 +7,7 @@ import { useLoadingRegion } from '@/components/Skeleton';
 import type { MyGiftCards } from '@/hooks/useGiftCards';
 import { useTranslation } from '@/hooks/useTranslation';
 import { GiftCardRow } from './GiftCardRow';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** How long the "copied" line stays up before it stops being news. */
 const NOTICE_MS = 3000;
@@ -72,27 +73,24 @@ export function MyGiftCardsList({ cards, loading, error, currency, senderName }:
           {notice}
         </Text>
       ) : null}
-      {owned.map((card) => (
-        <GiftCardRow
-          key={card.id}
-          card={card}
-          currency={currency}
-          senderName={senderName}
-          onNotice={flash}
-        />
+      {owned.map((card, index) => (
+        <RiseItem key={card.id} index={index}>
+          <GiftCardRow card={card} currency={currency} senderName={senderName} onNotice={flash} />
+        </RiseItem>
       ))}
       {gifted.length > 0 ? (
         <YStack gap={12}>
           <SectionHeader title={t('mweb.giftCards.giftedHeading')} />
-          {gifted.map((card) => (
-            <GiftCardRow
-              key={card.id}
-              card={card}
-              currency={currency}
-              senderName={senderName}
-              showRecipient
-              onNotice={flash}
-            />
+          {gifted.map((card, index) => (
+            <RiseItem key={card.id} index={index}>
+              <GiftCardRow
+                card={card}
+                currency={currency}
+                senderName={senderName}
+                showRecipient
+                onNotice={flash}
+              />
+            </RiseItem>
           ))}
         </YStack>
       ) : null}

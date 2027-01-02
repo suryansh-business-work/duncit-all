@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
@@ -19,6 +19,7 @@ import { useDateFormat } from '@/hooks/useDateFormat';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
+import { RiseItem } from '@/animations/RiseItem';
 
 /**
  * Club Admin › Your Clubs › Hosts — everyone who hosts this club's pods, how
@@ -99,7 +100,7 @@ export function ClubHostsScreen() {
           {hosts.rows.length > 0 ? (
             <SurfaceCard padding={0} overflow="hidden">
               {hosts.rows.map((host, index) => (
-                <Fragment key={host.user_id}>
+                <RiseItem key={host.user_id} index={index}>
                   {index > 0 ? <RowDivider /> : null}
                   <ClubHostRow
                     host={host}
@@ -109,7 +110,7 @@ export function ClubHostsScreen() {
                       navigation.navigate('ClubHostDetail', { clubId, userId: host.user_id })
                     }
                   />
-                </Fragment>
+                </RiseItem>
               ))}
             </SurfaceCard>
           ) : null}

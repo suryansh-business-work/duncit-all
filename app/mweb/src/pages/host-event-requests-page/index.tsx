@@ -12,6 +12,7 @@ import LoadErrorAlert from '../banner-kit-page/LoadErrorAlert';
 import HostEventRequestCard from './HostEventRequestCard';
 import HostEventRequestCountTiles from './HostEventRequestCountTiles';
 import { useHostEventRequests } from './useHostEventRequests';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Host Options › Event Requests (/host/event-requests) — the Partner app's
@@ -57,7 +58,7 @@ export default function HostEventRequestsPage() {
         </Typography>
       )}
       {inbox.rows.length > 0 && (
-        <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1.5 }}>
+        <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1.5, ...RISE_CHILDREN_SX }}>
           {inbox.rows.map((request) => (
             <HostEventRequestCard key={request.id} request={request} busyId={inbox.busyId} onClose={(row, status) => fireAndForget(inbox.close(row, status), logs.mWeb, 'HostEventRequests', 'close')} />
           ))}

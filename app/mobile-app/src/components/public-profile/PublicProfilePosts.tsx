@@ -14,6 +14,7 @@ import type { PublicProfilePost, PublicProfileStory } from '@/hooks/usePublicPro
 import { useTranslation } from '@/hooks/useTranslation';
 import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** Posts grid + active stories on a member's public profile. Shows a lock card
  * for a private account the viewer doesn't follow. */
@@ -120,21 +121,22 @@ export function PublicProfilePosts({
         ) : (
           <XStack flexWrap="wrap" gap={4} justifyContent="flex-start">
             {posts.map((post, index) => (
-              <XStack
-                pressStyle={PRESS_STYLE.surface}
-                key={post.id}
-                testID={`public-profile-post-${index}`}
-                role="button"
-                tabIndex={0}
-                aria-label={t('mweb.common.openPost')}
-                onPress={() => setOpenPostId(post.id)}
-              >
-                <AppImage
-                  source={{ uri: post.image_url }}
-                  style={{ width: cell, height: cell, borderRadius: radii.xs }}
-                  resizeMode="cover"
-                />
-              </XStack>
+              <RiseItem key={post.id} index={index}>
+                <XStack
+                  pressStyle={PRESS_STYLE.surface}
+                  testID={`public-profile-post-${index}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={t('mweb.common.openPost')}
+                  onPress={() => setOpenPostId(post.id)}
+                >
+                  <AppImage
+                    source={{ uri: post.image_url }}
+                    style={{ width: cell, height: cell, borderRadius: radii.xs }}
+                    resizeMode="cover"
+                  />
+                </XStack>
+              </RiseItem>
             ))}
           </XStack>
         ))}

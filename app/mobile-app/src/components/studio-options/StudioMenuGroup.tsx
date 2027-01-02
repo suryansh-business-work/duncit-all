@@ -5,6 +5,7 @@ import { layout } from '@duncit/auth-tokens';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** A fold the parent owns and remembers (Recent), shown as a word, not a chevron. */
 export interface StudioGroupFold {
@@ -37,9 +38,11 @@ export function StudioMenuGroup({ id, title, rows, fold }: Readonly<Props>) {
   const card = (
     <SurfaceCard testID={`studio-group-${id}`} padding={0} overflow="hidden">
       {rows.map((row, index) => (
-        <YStack key={row.key} borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
-          {row.node}
-        </YStack>
+        <RiseItem key={row.key} index={index}>
+          <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
+            {row.node}
+          </YStack>
+        </RiseItem>
       ))}
     </SurfaceCard>
   );

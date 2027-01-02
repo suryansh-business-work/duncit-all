@@ -24,6 +24,7 @@ export const HomeStaticDocument = gql(`
       level
       parent_id
       is_active
+      matches_interests
       icon_layout_native {
         position
         width
@@ -41,6 +42,7 @@ export const HomeStaticDocument = gql(`
       }
       category_id
       super_category_id
+      matches_interests
       location_id
       locality
       followers_count
@@ -58,6 +60,7 @@ export const HomePodsDocument = gql(`
       pod_title
       pod_date_time
       pod_end_date_time
+      matches_interests
       pod_type
       pod_amount
       mandatory_charges_total

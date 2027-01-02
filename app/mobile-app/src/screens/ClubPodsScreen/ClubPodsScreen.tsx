@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
@@ -23,6 +23,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import type { Translate } from '@/i18n/fallback';
 import type { RootStackParamList } from '@/navigation/types';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** The confirmation line: a delete just done, else what the editor did. */
 function noticeText(kind: string | undefined, deleted: boolean, t: Translate): string | null {
@@ -126,7 +127,7 @@ export function ClubPodsScreen() {
           {pods.rows.length > 0 ? (
             <SurfaceCard padding={0} overflow="hidden">
               {pods.rows.map((pod, index) => (
-                <Fragment key={pod.id}>
+                <RiseItem key={pod.id} index={index}>
                   {index > 0 ? <RowDivider /> : null}
                   <ClubPodRow
                     pod={pod}
@@ -135,7 +136,7 @@ export function ClubPodsScreen() {
                     onOpen={() => sheets.openPod(pod)}
                     onActions={() => sheets.openActions(pod)}
                   />
-                </Fragment>
+                </RiseItem>
               ))}
             </SurfaceCard>
           ) : null}

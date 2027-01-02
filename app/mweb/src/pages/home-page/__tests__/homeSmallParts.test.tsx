@@ -312,3 +312,27 @@ describe('ClubRecommendationRow', () => {
     expect(screen.getByTestId('club-recommendation-join')).toBeDisabled();
   });
 });
+
+describe('ClubRecommendationRow with sign-up interests', () => {
+  const club = (id: string, matches: boolean) => ({
+    id,
+    club_id: `slug-${id}`,
+    club_name: `Club ${id}`,
+    matches_interests: matches,
+    club_feature_images_and_videos: [],
+  });
+
+  it("draws from the clubs on the viewer's picks, whatever the dice say", () => {
+    h.isFollowing.mockReturnValue(false);
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    inRouter(<ClubRecommendationRow clubs={[club('a', false), club('b', true)]} />);
+    expect(screen.getByTestId('club-recommendation')).toHaveTextContent('Club b');
+  });
+
+  it('still prefers a club not followed yet over a followed one on the picks', () => {
+    h.isFollowing.mockImplementation((id: string) => id === 'b');
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    inRouter(<ClubRecommendationRow clubs={[club('a', false), club('b', true)]} />);
+    expect(screen.getByTestId('club-recommendation')).toHaveTextContent('Club a');
+  });
+});

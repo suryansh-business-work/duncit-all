@@ -3,6 +3,7 @@ import { YStack } from 'tamagui';
 import { SectionHeader } from '@/components/SectionHeader';
 import { SearchClubCard } from './SearchClubCard';
 import type { SearchClubResult } from '@/hooks/useSearch';
+import { RiseItem } from '@/animations/RiseItem';
 
 type SearchPod = SearchClubResult['upcoming_pods'][number];
 
@@ -31,14 +32,15 @@ export function SearchResultsSection({
   return (
     <YStack gap={12} testID={testID}>
       <SectionHeader title={heading} />
-      {results.map((result) => (
-        <SearchClubCard
-          key={result.club.id}
-          result={result}
-          categoryName={categoryNameOf(result.club)}
-          onOpenClub={onOpenClub}
-          onOpenPod={onOpenPod}
-        />
+      {results.map((result, index) => (
+        <RiseItem key={result.club.id} index={index}>
+          <SearchClubCard
+            result={result}
+            categoryName={categoryNameOf(result.club)}
+            onOpenClub={onOpenClub}
+            onOpenPod={onOpenPod}
+          />
+        </RiseItem>
       ))}
     </YStack>
   );

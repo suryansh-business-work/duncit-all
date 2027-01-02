@@ -22,7 +22,7 @@ import {
 } from '../orders-history-page/podShopReturns.queries';
 import OrderActionsCard from './OrderActionsCard';
 import OrderDetailTimeline from './OrderDetailTimeline';
-import OrderItemsCard from './OrderItemsCard';
+import OrderItemsSection from './OrderItemsSection';
 import OrderShipmentCard from './OrderShipmentCard';
 import { MY_PRODUCT_ORDER, type OrderDetail } from './queries';
 
@@ -104,7 +104,7 @@ export default function OrderDetailPage() {
           <OrderShipmentCard order={order} />
         </Stack>
         <Stack sx={SECTION_SX}>
-          <OrderItemsCard order={order} />
+          <OrderItemsSection order={order} />
         </Stack>
         {returns.error && (
           <Alert severity="warning" data-testid="order-returns-error">{t('mweb.podShopReturns.loadFailed')}</Alert>

@@ -40,7 +40,7 @@ export function SearchClubCard({ result, categoryName, onOpenClub, onOpenPod }: 
   let body: ReactNode = null;
   if (pods.length > 0) {
     body = (
-      <ScrollRail testID={`search-club-${club.club_id}-pods`} gap={12} paddingVertical={2}>
+      <ScrollRail testID={`search-club-${club.club_id}-pods`} gap={12} paddingVertical={2} depth>
         {pods.map((pod) => (
           <PodCard
             key={pod.id}

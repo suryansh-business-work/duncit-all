@@ -15,6 +15,7 @@ import { useDeskTable } from '../brand-studio-shared/useDeskTable';
 import { MY_BRAND_OPTIONS } from '../brand-warehouses-page/queries';
 import DeletionRefundRow from './DeletionRefundRow';
 import { BRAND_DELETION_REFUNDS } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Brand Studio → Deletion Refunds (/products/deletion-refunds): orders
@@ -48,7 +49,7 @@ export default function BrandDeletionRefundsPage() {
         onRetry={desk.retry}
         testId="deletion-refunds"
       >
-        <Box component="ul" data-testid="deletion-refunds-list" sx={{ ...SURFACE_SX, overflow: 'hidden', listStyle: 'none', m: 0, p: 0 }}>
+        <Box component="ul" data-testid="deletion-refunds-list" sx={{ ...SURFACE_SX, overflow: 'hidden', listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }}>
           {desk.rows.map((row, index) => (
             <Box component="li" key={row.id}>
               {index > 0 && <Divider />}

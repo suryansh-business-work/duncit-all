@@ -5,6 +5,7 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import type { BrandWarehouse } from '@/hooks/useBrandWarehouses';
 import { useTranslation } from '@/hooks/useTranslation';
 import { WarehouseCard, type WarehouseCardProps } from './WarehouseCard';
+import { RiseItem } from '@/animations/RiseItem';
 
 interface Props extends Omit<WarehouseCardProps, 'warehouse'> {
   isLoading: boolean;
@@ -68,9 +69,11 @@ export function WarehouseDeskBody({
   return (
     <SurfaceCard testID="brand-warehouses-list" padding={0} paddingVertical={4} overflow="hidden">
       {warehouses.map((w, index) => (
-        <YStack key={w.id} borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
-          <WarehouseCard warehouse={w} {...card} />
-        </YStack>
+        <RiseItem key={w.id} index={index}>
+          <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
+            <WarehouseCard warehouse={w} {...card} />
+          </YStack>
+        </RiseItem>
       ))}
     </SurfaceCard>
   );

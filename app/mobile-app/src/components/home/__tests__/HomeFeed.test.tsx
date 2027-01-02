@@ -340,3 +340,29 @@ describe('HomeFeed, the random pods at the foot', () => {
     expect(screen.queryByText('More pods to try')).toBeNull();
   });
 });
+
+describe('HomeFeed with sign-up interests', () => {
+  it('recommends a club on the viewer picks, whatever the dice say', () => {
+    const random = jest.spyOn(Math, 'random').mockReturnValue(0);
+    const mine = {
+      ...club,
+      id: 'c2',
+      club_id: 'cl-2',
+      club_name: 'Readers',
+      matches_interests: true,
+    };
+    mockedFeed.mockReturnValue({
+      ...base,
+      clubsWithPods: [
+        { club, pods: [pod] },
+        { club: mine, pods: [pod] },
+      ],
+    });
+    renderWithProviders(<HomeFeed />);
+
+    const row = within(screen.getByTestId('club-recommendation'));
+    expect(row.getByText('Readers')).toBeOnTheScreen();
+    expect(row.queryByText('Runners')).toBeNull();
+    random.mockRestore();
+  });
+});

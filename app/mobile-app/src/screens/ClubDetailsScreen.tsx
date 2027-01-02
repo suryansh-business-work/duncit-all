@@ -5,7 +5,6 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { YStack } from 'tamagui';
 
-import { Reveal } from '@/animations/Reveal';
 import { EmptyState } from '@/components/EmptyState';
 import { useGoBack } from '@/hooks/useGoBack';
 import { AppBackground } from '@/components/AppBackground';
@@ -80,18 +79,16 @@ export function ClubDetailsScreen() {
           onPress={handleShare}
         />
       </DetailHero>
-      <Reveal>
-        <ClubBody
-          club={club}
-          pods={pods}
-          members={members}
-          followingUserIds={followingUserIds}
-          categoryCrumbs={categoryCrumbs}
-          onOpenPod={(pod) => openPod(pod.club_slug, pod.pod_id, pod.id)}
-          onOpenMember={(userId) => navigation.navigate('PublicProfile', { userId })}
-          onOpenVenue={(venueId) => navigation.navigate('VenueDetails', { venueId })}
-        />
-      </Reveal>
+      <ClubBody
+        club={club}
+        pods={pods}
+        members={members}
+        followingUserIds={followingUserIds}
+        categoryCrumbs={categoryCrumbs}
+        onOpenPod={(pod) => openPod(pod.club_slug, pod.pod_id, pod.id)}
+        onOpenMember={(userId) => navigation.navigate('PublicProfile', { userId })}
+        onOpenVenue={(venueId) => navigation.navigate('VenueDetails', { venueId })}
+      />
       <YStack height={20} />
       <ChatPreviewCard kind="CLUB" id={club.id} onOpen={openChat} onJoinClub={toggleFollow} />
       {/* The join bar floats over the page's foot. */}

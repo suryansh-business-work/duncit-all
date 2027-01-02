@@ -16,6 +16,7 @@ import PostDialog from '../profile-page/post-dialog/PostDialog';
 import PublicProfileStories, { type ProfileStory } from './PublicProfileStories';
 import { ProfilePodsPanel, ProfileTabs, useProfileTabs } from '../../components/profile-tabs';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const PUBLIC_USER_POSTS = gql`
   query PublicUserPosts($id: ID!) {
@@ -109,7 +110,7 @@ export default function PublicProfilePosts({
   const stories: ProfileStory[] = data?.stories ?? [];
 
   const postsGrid = (
-    <ImageList cols={3} gap={4} sx={{ m: 0 }}>
+    <ImageList cols={3} gap={4} sx={{ m: 0, ...RISE_CHILDREN_SX }}>
       {posts.map((post: any) => (
         <ImageListItem
           key={post.id}

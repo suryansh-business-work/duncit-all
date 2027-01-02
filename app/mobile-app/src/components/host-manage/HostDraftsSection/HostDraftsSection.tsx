@@ -64,7 +64,7 @@ export function HostDraftsSection({ drafts, isLoading, onContinue, onDelete }: R
       {expiring.length > 0 ? (
         <>
           <GroupLabel text={`${t('mweb.hostManage.draftsExpiringSoon')} (${expiring.length})`} />
-          <RowGroup testID="drafts-expiring-panel">
+          <RowGroup testID="drafts-expiring-panel" rise>
             {expiring.map((draft) => (
               <DraftRow
                 key={draft.id}
@@ -83,7 +83,7 @@ export function HostDraftsSection({ drafts, isLoading, onContinue, onDelete }: R
         />
       ) : null}
       {rest.length > 0 ? (
-        <RowGroup>
+        <RowGroup rise>
           {rest.map((draft) => (
             <DraftRow
               key={draft.id}

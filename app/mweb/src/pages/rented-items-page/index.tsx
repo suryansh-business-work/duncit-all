@@ -12,6 +12,7 @@ import EmptyState from '../../components/EmptyState';
 import PageHeader from '../../components/PageHeader';
 import { useTranslation } from '../../i18n/useTranslation';
 import RentalBookingCard from './RentalBookingCard';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const MY_RENTAL_BOOKINGS: TypedDocumentNode<
   { myRentalBookings: RentalBookingRow[] },
@@ -62,9 +63,13 @@ export default function RentedItemsPage() {
           testId="rented-items-empty"
         />
       )}
-      {rows.map((row) => (
-        <RentalBookingCard key={row.id} row={row} />
-      ))}
+      {rows.length > 0 && (
+        <Stack spacing={2} sx={RISE_CHILDREN_SX}>
+          {rows.map((row) => (
+            <RentalBookingCard key={row.id} row={row} />
+          ))}
+        </Stack>
+      )}
       {hasMore && (
         <DuncitButton onClick={() => setLimit((current) => current + PAGE_SIZE)} loading={loading} data-testid="rented-items-more">
           {t('venueRentals.guest.loadMore')}

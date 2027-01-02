@@ -9,6 +9,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { livePlace, type LivePod, type LiveRole } from '@/utils/live-roles';
 
 import { LiveThumb } from './LiveThumb';
+import { RiseItem } from '@/animations/RiseItem';
 
 const THUMB = 52;
 
@@ -25,7 +26,7 @@ export function LiveEventList({ role, pods, onPick }: Readonly<Props>) {
   const { primary } = useThemeColors();
   return (
     <YStack gap={spacing.sm} testID="live-event-list">
-      {pods.map((pod) => {
+      {pods.map((pod, index) => {
         // A guest is told when and where; a job is told where and whose.
         const detail =
           role === 'ticket'
@@ -39,37 +40,38 @@ export function LiveEventList({ role, pods, onPick }: Readonly<Props>) {
                 vars: { present: pod.attended_count, total: pod.guest_count },
               });
         return (
-          <XStack
-            key={pod.pod_id}
-            testID={`live-event-${pod.pod_id}`}
-            role="button"
-            tabIndex={0}
-            aria-label={[pod.title, line, arrived].filter(Boolean).join(', ')}
-            onPress={() => onPick(pod.pod_id)}
-            alignItems="center"
-            gap={spacing.md}
-            minHeight={TOUCH_TARGET}
-            padding={spacing.md}
-            borderRadius={radii.lg}
-            backgroundColor="$surface"
-            pressStyle={PRESS_STYLE.surface}
-          >
-            <LiveThumb url={pod.image_url} size={THUMB} />
-            <YStack flex={1} minWidth={0}>
-              <Text fontSize={typography.size.body} fontWeight="800" color="$color">
-                {pod.title}
-              </Text>
-              <Text fontSize={typography.size.min} color="$muted">
-                {line}
-              </Text>
-              {arrived ? (
-                <Text fontSize={typography.size.min} fontWeight="700" color="$success">
-                  {arrived}
+          <RiseItem key={pod.pod_id} index={index}>
+            <XStack
+              testID={`live-event-${pod.pod_id}`}
+              role="button"
+              tabIndex={0}
+              aria-label={[pod.title, line, arrived].filter(Boolean).join(', ')}
+              onPress={() => onPick(pod.pod_id)}
+              alignItems="center"
+              gap={spacing.md}
+              minHeight={TOUCH_TARGET}
+              padding={spacing.md}
+              borderRadius={radii.lg}
+              backgroundColor="$surface"
+              pressStyle={PRESS_STYLE.surface}
+            >
+              <LiveThumb url={pod.image_url} size={THUMB} />
+              <YStack flex={1} minWidth={0}>
+                <Text fontSize={typography.size.body} fontWeight="800" color="$color">
+                  {pod.title}
                 </Text>
-              ) : null}
-            </YStack>
-            <MaterialIcons name="chevron-right" size={24} color={primary} />
-          </XStack>
+                <Text fontSize={typography.size.min} color="$muted">
+                  {line}
+                </Text>
+                {arrived ? (
+                  <Text fontSize={typography.size.min} fontWeight="700" color="$success">
+                    {arrived}
+                  </Text>
+                ) : null}
+              </YStack>
+              <MaterialIcons name="chevron-right" size={24} color={primary} />
+            </XStack>
+          </RiseItem>
         );
       })}
     </YStack>

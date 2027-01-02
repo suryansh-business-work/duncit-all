@@ -8,6 +8,7 @@ import PodCard from '../home-page/PodCard';
 import FollowButton from '../../components/FollowButton';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
+import DepthItem from '../../components/motion/DepthItem';
 
 interface ClubResult {
   is_following: boolean;
@@ -124,11 +125,9 @@ export default function SearchClubCard({
       {pods.length > 0 ? (
         <ScrollRail testId={`search-club-card-${club.id}-pods`} gap={1.5} sx={{ scrollSnapType: 'x mandatory' }}>
           {pods.map((pod) => (
-            <PodCard
-              key={pod.id}
-              pod={pod}
-              onOpen={() => onOpenPod(pod.club_slug, pod.pod_id)}
-            />
+            <DepthItem key={pod.id}>
+              <PodCard pod={pod} onOpen={() => onOpenPod(pod.club_slug, pod.pod_id)} />
+            </DepthItem>
           ))}
         </ScrollRail>
       ) : (

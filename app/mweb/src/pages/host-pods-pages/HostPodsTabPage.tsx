@@ -17,6 +17,7 @@ import { useHostPodRowProps } from './useHostPodRowProps';
 import HostPodFiltersSheet from './HostPodFiltersSheet';
 import { useHostPodsTab } from './useHostPodsTab';
 import { HOST_POD_COUNT_FIELDS, type HostPodsPageRow } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Props {
   page: HostPodPage;
@@ -89,7 +90,7 @@ function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<
     );
   } else {
     // One card per pod.
-    body = list.rows.map((pod) => <RowGroup key={pod.id}>{renderRow(pod, rowProps(pod))}</RowGroup>);
+    body = list.rows.map((pod) => <RowGroup key={pod.id} rise={false}>{renderRow(pod, rowProps(pod))}</RowGroup>);
   }
   const listed = !list.loading && !list.errorMessage && list.rows.length > 0;
   // The empty state already offers to create one.
@@ -122,7 +123,13 @@ function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<
           </Badge>
         </IconButton>
       </Stack>
-      {listed ? <Stack spacing={1.5}>{body}</Stack> : <RowGroup>{body}</RowGroup>}
+      {listed ? (
+        <Stack spacing={1.5} sx={RISE_CHILDREN_SX}>
+          {body}
+        </Stack>
+      ) : (
+        <RowGroup>{body}</RowGroup>
+      )}
       {list.hasMore && !list.loading ? (
         <DuncitButton variant="outlined" onClick={list.showMore} data-testid={`${testId}-more`}>
           {t('studioMenu.pods.showMore')}

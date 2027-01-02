@@ -12,6 +12,7 @@ import { useSelectedVenue } from '../../hooks/useSelectedVenue';
 import { useTranslation } from '../../i18n/useTranslation';
 import { MY_VENUES_SWITCHER } from '../venue-manage-page/queries';
 import { venueStatusColor } from './venueStatusColor';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Venue Options → Your Venues: every venue the owner runs — name, city and
@@ -36,7 +37,7 @@ export default function VenueListPage() {
     body = <Alert severity="info" data-testid="venue-list-empty">{t('mweb.studioOptions.noVenuesYet')}</Alert>;
   } else {
     body = (
-      <Box component="ul" data-testid="venue-list" sx={{ ...SURFACE_SX, overflow: 'hidden', listStyle: 'none', m: 0, p: 0 }}>
+      <Box component="ul" data-testid="venue-list" sx={{ ...SURFACE_SX, overflow: 'hidden', listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }}>
         {venues.map((venue, index) => (
           <Box component="li" key={venue.id}>
             {index > 0 && <Divider sx={{ mx: 2 }} />}

@@ -124,8 +124,8 @@ export function HostPodsTabScreen({
     // One card per pod.
     body = (
       <YStack gap={12}>
-        {list.rows.map((pod) => (
-          <RowGroup key={pod.id}>
+        {list.rows.map((pod, index) => (
+          <RowGroup key={pod.id} place={index}>
             {renderRow(pod, { onOpen: openPod, onActions: openActions })}
           </RowGroup>
         ))}

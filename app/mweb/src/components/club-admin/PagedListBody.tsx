@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Alert, Card, CircularProgress, Divider, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../motion/riseChildren';
 
 interface Props {
   loading: boolean;
@@ -49,7 +50,7 @@ export default function PagedListBody({
     <Stack data-testid="paged-list-body" spacing={1.5}>
       {error && <Alert data-testid="paged-list-body-error">{error}</Alert>}
       <Card>
-        <Stack divider={<Divider sx={{ mx: 2 }} />}>{children}</Stack>
+        <Stack divider={<Divider sx={{ mx: 2 }} />} sx={RISE_CHILDREN_SX}>{children}</Stack>
       </Card>
       {hasMore && (
         <DuncitButton

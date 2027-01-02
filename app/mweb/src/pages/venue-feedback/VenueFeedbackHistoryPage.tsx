@@ -13,6 +13,7 @@ import { SURFACE_SX } from '../../theme';
 import { useDateFormat } from '../../utils/dateFormat';
 import { venueUrl } from '../../utils/seoUrls';
 import { MY_VENUE_FEEDBACK_HISTORY, type MyVenueFeedbackHistoryData } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Your venue feedback (/venue-feedback), signed in: every Duncit feedback the
@@ -36,7 +37,7 @@ export default function VenueFeedbackHistoryPage() {
   let body: ReactNode;
   if (rows && rows.length > 0) {
     body = (
-      <Stack component="ul" divider={<Divider />} sx={{ ...SURFACE_SX, listStyle: 'none', m: 0, p: 0 }} data-testid="venue-feedback-history-list">
+      <Stack component="ul" divider={<Divider />} sx={{ ...SURFACE_SX, listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }} data-testid="venue-feedback-history-list">
         {rows.map((row) => (
           <Stack component="li" key={row.id} spacing={0.75} sx={{ p: 2 }} data-testid={`venue-feedback-history-${row.id}`}>
             <Rating

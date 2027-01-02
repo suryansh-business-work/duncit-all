@@ -27,8 +27,14 @@ export const POD_CARD_HEIGHT = podCoverHeight(POD_CARD_RAIL_WIDTH) + INFO_HEIGHT
 
 /** Only the home feed selects attendance (it feeds Previous Pods), and saved,
  * profile and search pods reach the card without it. Those queries skip the
- * locality, end time and location too: the card works without them. */
-type PodCardOptional = 'attendance' | 'locality' | 'pod_end_date_time' | 'location_id';
+ * locality, end time, location and interest mark too: the card works without
+ * them. */
+type PodCardOptional =
+  | 'attendance'
+  | 'locality'
+  | 'pod_end_date_time'
+  | 'location_id'
+  | 'matches_interests';
 export type PodCardPod = Omit<HomePod, PodCardOptional> & Partial<Pick<HomePod, PodCardOptional>>;
 
 interface PodCardProps {

@@ -66,6 +66,21 @@ describe('Reveal entrance', () => {
   });
 });
 
+describe('Reveal for less motion', () => {
+  it('shows an entering piece in place, in the same view it would have risen in', () => {
+    jest.mocked(useReduceMotion).mockReturnValueOnce(true);
+    renderWithProviders(
+      <Reveal testID="reveal-still" enter={1}>
+        <Text>still</Text>
+      </Reveal>,
+    );
+    expect(screen.getByTestId('reveal-still')).toHaveStyle({
+      opacity: 1,
+      transform: [{ translateY: 0 }],
+    });
+  });
+});
+
 describe('PressScale', () => {
   it('fires onPress', () => {
     const onPress = jest.fn();

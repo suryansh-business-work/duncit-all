@@ -1,6 +1,7 @@
 import { Stack } from '@mui/material';
 import SectionHeader from '../../components/SectionHeader';
 import SearchClubCard from './SearchClubCard';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface ClubResult {
   is_following: boolean;
@@ -48,7 +49,7 @@ export default function SearchResultsSection({
 }: Readonly<Props>) {
   if (results.length === 0) return null;
   return (
-    <Stack data-testid={testId} component="section" spacing={1.5}>
+    <Stack data-testid={testId} component="section" spacing={1.5} sx={RISE_CHILDREN_SX}>
       <SectionHeader testId={`${testId}-header`} title={heading} />
       {results.map((result) => (
         <SearchClubCard

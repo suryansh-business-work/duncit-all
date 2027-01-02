@@ -9,7 +9,7 @@ import type { TableQueryInput } from '@utils/table-query';
 import { coHostService } from './coHost.service';
 import { podMediaService } from './podMedia.service';
 import { loadClub } from '@modules/clubs/club/club.loaders';
-import { loadPodAttendance } from './pod.attendance.loader';
+import { attendanceSummary, loadPodAttendance } from './pod.attendance.loader';
 import type { GraphQLContext } from '@context';
 import type { VenueAgreement } from '@modules/venues/venueOffer/venueOffer.types';
 import { requireRole, requireAuth } from '@middleware/rbac';
@@ -169,15 +169,8 @@ export const podResolvers = {
      */
     attendance: async (parent: any, _a: unknown, ctx: GraphQLContext) => {
       const id = parent?.id ?? parent?._id;
-      if (!id) return { attended_seats: 0, booked_seats: 0, recorded: false };
-      const roster = await loadPodAttendance(ctx, String(id));
-      return {
-        attended_seats: roster.attended_seats,
-        booked_seats: roster.booked_seats,
-        // "Nobody scanned" is not "nobody came" — a virtual pod, or a host who
-        // never opened the scanner, must not read as total absence.
-        recorded: roster.attended_seats > 0,
-      };
+      if (!id) return attendanceSummary();
+      return attendanceSummary(await loadPodAttendance(ctx, String(id)));
     },
     club: async (parent: any, _a: unknown, ctx: GraphQLContext) => {
       if (!parent.club_id) return null;

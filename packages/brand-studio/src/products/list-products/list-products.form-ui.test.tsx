@@ -199,4 +199,20 @@ describe('StepBody on a phone', () => {
     expect(screen.getByText('15%')).toBeTruthy();
     expect(screen.getByRole('slider')).toBeTruthy();
   });
+
+  it('reads each delivery field’s label and hint before its box, and keeps them named', async () => {
+    renderWithProviders(
+      <ProductFormHarness
+        renderFields={({ control, watch, setValue }) => (
+          <StepBody step={4} brandId="b1" control={control} watch={watch} setValue={setValue} onPickImage={vi.fn()} phone />
+        )}
+      />,
+      { mocks: [warehousesMock([warehouseRow()])] },
+    );
+
+    const hint = screen.getByText(/Order value of this product/);
+    const box = screen.getByRole('spinbutton', { name: 'Free delivery above (₹)' });
+    expect(hint.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole('combobox', { name: /Pickup address/ })).toBeTruthy();
+  });
 });

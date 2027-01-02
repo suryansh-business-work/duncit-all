@@ -235,6 +235,96 @@ describe('chat unread', () => {
   });
 });
 
+describe('chat list last line', () => {
+  const clubRow = async (clubId: string, uid: unknown) => {
+    const rows = await Q.myClubChatRooms({}, {}, ctx(uid));
+    return rows.find((r: { id: string }) => r.id === clubId);
+  };
+
+  it('previews a club room’s newest line with its sender, a photo by type only', async () => {
+    const { clubId, admin, ravi } = await seedClubRoom();
+    expect(await clubRow(clubId, ravi._id)).toMatchObject({
+      last_message_at: null,
+      last_message_preview: null,
+      last_message_type: null,
+      last_message_sender: null,
+    });
+    await send(clubId, admin._id, { text: 'New batch open' });
+    expect(await clubRow(clubId, ravi._id)).toMatchObject({
+      last_message_preview: 'New batch open',
+      last_message_type: 'TEXT',
+      last_message_sender: 'Asha Doe',
+    });
+    await PodMessageModel.create({
+      club_id: clubId,
+      user_id: String(ravi._id),
+      type: 'IMAGE',
+      image_url: 'https://cdn.example/p.jpg',
+      createdAt: new Date(Date.now() + 1000),
+    });
+    expect(await clubRow(clubId, ravi._id)).toMatchObject({
+      last_message_preview: null,
+      last_message_type: 'IMAGE',
+      last_message_sender: 'Ravi Doe',
+    });
+  });
+
+  it('skips removed lines and anyone blocked, and names nobody for a system line', async () => {
+    const { clubId, admin, ravi, meera } = await seedClubRoom();
+    const line = (user: unknown, text: string, offset: number, extra: Record<string, unknown> = {}) =>
+      PodMessageModel.create({
+        club_id: clubId,
+        user_id: String(user),
+        text,
+        createdAt: new Date(Date.now() + offset),
+        ...extra,
+      });
+    await line(admin._id, 'Welcome', 1000, { type: 'SYSTEM' });
+    await line(meera._id, 'from a blocked member', 2000);
+    await line(admin._id, 'removed', 3000, { deleted: true });
+    await UserBlockModel.create({ blocker_id: ravi._id, blocked_id: meera._id });
+    expect(await clubRow(clubId, ravi._id)).toMatchObject({
+      last_message_preview: 'Welcome',
+      last_message_type: 'SYSTEM',
+      last_message_sender: null,
+    });
+    expect(await clubRow(clubId, admin._id)).toMatchObject({
+      last_message_preview: 'from a blocked member',
+      last_message_sender: 'Meera Doe',
+    });
+  });
+
+  it('gives each pod room its own last line', async () => {
+    const host = await seedUser('Neha');
+    const guest = await seedUser('Guest');
+    const pods = await Promise.all(
+      ['Quiet', 'Chatty'].map((title, i) =>
+        PodModel.create({
+          pod_id: `pod-${++seq}`,
+          pod_title: title,
+          pod_hosts_id: [host._id],
+          pod_attendees: [guest._id],
+          club_id: new Types.ObjectId(),
+          pod_description: 'desc',
+          pod_date_time: new Date(Date.now() + 86_400_000 * (i + 1)),
+          pod_type: 'PAID',
+          is_active: true,
+        })
+      )
+    );
+    await M.sendPodMessage({}, { pod_id: String(pods[1]._id), text: 'See you at 5!' }, ctx(host._id));
+    const rooms = await Q.myChatRooms({}, {}, ctx(guest._id));
+    expect(rooms[0]).toMatchObject({ pod_title: 'Quiet', last_message_at: null, last_message_sender: null });
+    expect(rooms[1]).toMatchObject({
+      pod_title: 'Chatty',
+      last_message_preview: 'See you at 5!',
+      last_message_type: 'TEXT',
+      last_message_sender: 'Neha Doe',
+    });
+    expect(rooms[1].last_message_at).toEqual(expect.any(String));
+  });
+});
+
 describe('claimChatNotify', () => {
   it('lets one caller notify about a message, never a second', async () => {
     const key = `chat:${new Types.ObjectId()}`;

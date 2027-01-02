@@ -37,6 +37,16 @@ const badge = (over: Record<string, unknown> = {}): UserBadge =>
   }) as unknown as UserBadge;
 
 describe('PublicProfileHeader', () => {
+  it('shows the post count, not as a button, only when the server gives it', () => {
+    const { rerender } = renderWithProviders(
+      <PublicProfileHeader user={user({ posts_count: 12 })} />,
+    );
+    expect(screen.getByTestId('public-posts')).toHaveProp('aria-label', '12 Posts');
+    expect(screen.getByTestId('public-posts').props.role).toBeUndefined();
+    rerender(<PublicProfileHeader user={user()} />);
+    expect(screen.queryByTestId('public-posts')).toBeNull();
+  });
+
   it('renders name, location and bio', () => {
     renderWithProviders(<PublicProfileHeader user={user()} />);
     expect(screen.getByText('Riya Sharma')).toBeOnTheScreen();
@@ -81,7 +91,19 @@ describe('PublicProfileHeader', () => {
   });
 });
 
+const unfold = () => fireEvent.press(screen.getByTestId('public-profile-badges-toggle'));
+
 describe('PublicProfileBadges', () => {
+  it('folds to one row with the unlocked count until tapped', () => {
+    renderWithProviders(<PublicProfileBadges badges={[badge()]} />);
+    expect(screen.getByText('1 unlocked')).toBeOnTheScreen();
+    expect(screen.queryByTestId('badge-ub1')).toBeNull();
+    unfold();
+    expect(screen.getByTestId('badge-ub1')).toBeOnTheScreen();
+    unfold();
+    expect(screen.queryByTestId('badge-ub1')).toBeNull();
+  });
+
   it('renders nothing when there are no badges', () => {
     renderWithProviders(<PublicProfileBadges badges={[]} />);
     expect(screen.queryByTestId('public-profile-badges')).toBeNull();
@@ -90,6 +112,7 @@ describe('PublicProfileBadges', () => {
   it('lists badges and opens/closes the details sheet', () => {
     renderWithProviders(<PublicProfileBadges badges={[badge()]} />);
     expect(screen.getByTestId('public-profile-badges')).toBeOnTheScreen();
+    unfold();
     fireEvent.press(screen.getByTestId('badge-ub1'));
     expect(screen.getByTestId('badge-sheet')).toBeOnTheScreen();
     expect(screen.getByText('Five pods')).toBeOnTheScreen();
@@ -114,6 +137,7 @@ describe('PublicProfileBadges', () => {
         ]}
       />,
     );
+    unfold();
     fireEvent.press(screen.getByTestId('badge-ub2'));
     expect(screen.getByTestId('badge-sheet')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('badge-sheet-backdrop'));

@@ -65,15 +65,12 @@ export interface CheckoutFormProps {
   beforePay?: ReactNode;
   /** A pod ticket: Pay may ask about WhatsApp. */
   pod?: boolean;
-  /** The pod and shop checkouts: details are rows that open sheets, and Pay is pinned. */
+  /** The checkout screens: details are rows that open sheets, and Pay is pinned. */
   sheets?: boolean;
   /** What paying agrees to, said under the Pay button. */
   payNote?: string;
   /** Off where the foot promises no emailed invoice (the gift card checkout). */
   receiptNote?: boolean;
-  /** Pay is pinned under a screen that keeps its contact fields on the page
-   * (the gift card checkout); `sheets` pins it by itself. */
-  pinPay?: boolean;
   onSubmit: (values: CheckoutFormValues) => void | Promise<void>;
 }
 
@@ -99,7 +96,6 @@ export function CheckoutForm({
   sheets = false,
   payNote,
   receiptNote = true,
-  pinPay = false,
   onSubmit,
 }: Readonly<CheckoutFormProps>) {
   const { t } = useTranslation();
@@ -169,7 +165,7 @@ export function CheckoutForm({
       {/* With no frame to pin to this draws in place. */}
       <ScreenFooter>
         <CheckoutPayBar
-          pinned={sheets || pinPay}
+          pinned={sheets}
           errorMessage={errorMessage}
           deliveryStatus={deliveryStatus}
           onRetryDelivery={onRetryDelivery}

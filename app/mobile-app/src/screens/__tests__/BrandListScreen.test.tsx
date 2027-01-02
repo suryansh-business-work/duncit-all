@@ -261,6 +261,10 @@ describe('BrandListScreen', () => {
     await openMenu('b2');
     fireEvent.press(screen.getByTestId('brand-action-delete'));
     expect(await screen.findByTestId('deletion-impact')).toHaveTextContent(/3/);
+    // The lists start folded; each opens on its own row.
+    expect(screen.queryByTestId('deletion-orders')).toBeNull();
+    fireEvent.press(screen.getByTestId('deletion-orders-fold'));
+    fireEvent.press(screen.getByTestId('deletion-products-fold'));
     expect(screen.getByTestId('deletion-orders')).toHaveTextContent(/ORD-1/);
     expect(screen.getByTestId('deletion-orders')).toHaveTextContent(/Showing the oldest 2 of 3/);
     expect(screen.getByTestId('deletion-product-paused-p2')).toBeTruthy();
@@ -341,7 +345,7 @@ describe('BrandListScreen', () => {
     expect(await screen.findByTestId('deletion-preview-error')).toHaveTextContent(/Preview down/);
     fireEvent.press(screen.getByTestId('deletion-preview-retry'));
     expect(await screen.findByTestId('deletion-impact')).toBeTruthy();
-    expect(screen.queryByTestId('deletion-orders')).toBeNull();
+    expect(screen.queryByTestId('deletion-orders-fold')).toBeNull();
     fireEvent.press(screen.getByTestId('deletion-request-submit'));
     expect(await screen.findByTestId('deletion-request-error')).toHaveTextContent(
       'Already requested',
@@ -363,9 +367,8 @@ describe('BrandListScreen', () => {
     renderWithProviders(<BrandListScreen />);
     await openMenu('b2');
     fireEvent.press(screen.getByTestId('brand-action-delete'));
-    expect(await screen.findByTestId('deletion-orders')).not.toHaveTextContent(
-      /Showing the oldest/,
-    );
+    fireEvent.press(await screen.findByTestId('deletion-orders-fold'));
+    expect(screen.getByTestId('deletion-orders')).not.toHaveTextContent(/Showing the oldest/);
     fireEvent.press(screen.getByTestId('deletion-request-submit'));
     expect(await screen.findByTestId('deletion-request-date-error')).toBeTruthy();
     expect(mockRequest).not.toHaveBeenCalledWith(

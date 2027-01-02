@@ -4,6 +4,7 @@ import type { PublicPageInsights } from '@duncit/utils';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { PageTrackingRow } from '../src/PageTrackingRow';
+import { PublishedLinkRows } from '../src/PublishedLinkRows';
 import { PublicPageStatsPanel } from '../src/PublicPageStatsPanel';
 import { PublishedLinkPanel } from '../src/PublishedLinkPanel';
 import { insights, LINK, stubViewport } from './support/fixtures';
@@ -44,44 +45,62 @@ describe('the published link on a wide screen', () => {
 });
 
 describe('the published link on a phone', () => {
-  it('has no Share where the browser cannot, and a row per download', () => {
+  it('has no Share where the browser cannot, and leaves the downloads to their own card', () => {
     stubViewport(true);
-    const props = linkProps({ extraRows: <span>more rows</span> });
+    const props = linkProps();
     render(<PublishedLinkPanel {...props} />);
 
     expect(screen.queryByTestId('public-page-share-link')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('public-page-download-table-label')).not.toBeInTheDocument();
-    expect(screen.getByText('more rows')).toBeInTheDocument();
+    expect(screen.queryByTestId('public-page-download-qr')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open page' })).toHaveAttribute('href', LINK.url);
     fireEvent.click(screen.getByTestId('public-page-copy-link'));
-    fireEvent.click(screen.getByTestId('public-page-download-qr'));
-    fireEvent.click(screen.getByTestId('public-page-download-poster'));
     expect(props.onCopy).toHaveBeenCalledTimes(1);
+  });
+
+  it('shares, and still copies beside it', () => {
+    stubViewport(true);
+    const props = linkProps({ onShare: vi.fn() });
+    render(<PublishedLinkPanel {...props} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Share' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Copy link' }));
+    expect(props.onShare).toHaveBeenCalledTimes(1);
+    expect(props.onCopy).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('the download rows', () => {
+  const rowProps = () => ({ posterLoading: false, onDownloadQr: vi.fn(), onDownloadPoster: vi.fn() });
+
+  it('wires each row and keeps what follows it', () => {
+    const props = rowProps();
+    const onDownloadTableLabel = vi.fn();
+    render(
+      <PublishedLinkRows {...props} onDownloadTableLabel={onDownloadTableLabel}>
+        <span>more rows</span>
+      </PublishedLinkRows>,
+    );
+
+    expect(screen.getByText('more rows')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Download QR' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Download A4 poster' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Download table label' }));
     expect(props.onDownloadQr).toHaveBeenCalledTimes(1);
     expect(props.onDownloadPoster).toHaveBeenCalledTimes(1);
+    expect(onDownloadTableLabel).toHaveBeenCalledTimes(1);
+  });
+
+  it('has no table label for a host page', () => {
+    render(<PublishedLinkRows {...rowProps()} />);
+    expect(screen.queryByTestId('public-page-download-table-label')).not.toBeInTheDocument();
   });
 
   it('blocks a row while its file is made', () => {
-    stubViewport(true);
-    const props = linkProps({
-      posterLoading: true,
-      tableLabelLoading: true,
-      onDownloadTableLabel: vi.fn(),
-      onShare: vi.fn(),
-    });
-    render(<PublishedLinkPanel {...props} />);
-
+    render(
+      <PublishedLinkRows {...rowProps()} posterLoading tableLabelLoading onDownloadTableLabel={vi.fn()} />,
+    );
     expect(screen.getByRole('button', { name: /Preparing poster…/ })).toBeDisabled();
     expect(screen.getByRole('button', { name: /Preparing table label…/ })).toBeDisabled();
-    fireEvent.click(screen.getByRole('button', { name: 'Share' }));
-    expect(props.onShare).toHaveBeenCalledTimes(1);
-  });
-
-  it('offers the table label when there is nothing in the way', () => {
-    stubViewport(true);
-    const onDownloadTableLabel = vi.fn();
-    render(<PublishedLinkPanel {...linkProps({ onDownloadTableLabel })} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Download table label' }));
-    expect(onDownloadTableLabel).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -121,7 +140,8 @@ describe('the page numbers', () => {
     render(<PageTrackingRow insights={insights()} days={30} onDaysChange={onDaysChange} />);
     fireEvent.click(screen.getByTestId('public-page-tracking'));
 
-    expect(screen.getByRole('dialog')).toHaveAccessibleName();
+    expect(screen.getByRole('dialog')).toHaveAccessibleName('Page tracking');
+    expect(screen.getAllByRole('heading', { name: 'Page tracking' })).toHaveLength(1);
     expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
     expect(screen.getByTestId('public-page-range-30')).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('public-page-range-7')).toHaveAttribute('aria-pressed', 'false');

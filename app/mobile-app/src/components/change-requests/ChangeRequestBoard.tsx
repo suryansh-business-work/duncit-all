@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, YStack } from 'tamagui';
 import type { PodChangeRole, PodChangeRow } from '@duncit/utils';
 
@@ -10,6 +12,7 @@ import { VenueTakeoverSheet } from '@/components/change-requests/VenueTakeoverSh
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useTranslation } from '@/hooks/useTranslation';
 import { usePodChangeRequests } from '@/hooks/usePodChangeRequests';
+import type { RootStackParamList } from '@/navigation/types';
 
 interface Props {
   /** Narrow to one studio's role. Omitted, every role is listed — which is what
@@ -31,6 +34,7 @@ export function ChangeRequestBoard({ role, testID = 'change-requests' }: Readonl
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
   const state = usePodChangeRequests();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [passing, setPassing] = useState<PodChangeRow | null>(null);
   const [withdrawing, setWithdrawing] = useState<PodChangeRow | null>(null);
   // A venue takes a pod over with a time and a price, not a bare "approve".
@@ -78,6 +82,9 @@ export function ChangeRequestBoard({ role, testID = 'change-requests' }: Readonl
           state.respond(row.id, 'APPROVE', '', t('changeRequest.approved')).catch(() => undefined);
         }}
         onPass={setPassing}
+        onOpen={({ pod }) =>
+          navigation.navigate('PodDetails', { clubSlug: pod.club_slug, podSlug: pod.pod_slug })
+        }
       />
 
       <BoardList
@@ -116,6 +123,7 @@ export function ChangeRequestBoard({ role, testID = 'change-requests' }: Readonl
         confirmLabel={t('changeRequest.withdraw')}
         cancelLabel={t('changeRequest.cancelCta')}
         destructive
+        outline
         onCancel={() => setWithdrawing(null)}
         onConfirm={() => {
           const row = withdrawing;

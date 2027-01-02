@@ -25,14 +25,35 @@ describe('useSearchDiscovery', () => {
   });
   afterEach(() => jest.useRealTimers());
 
-  it('stays inactive and skips the server with no query and no category', () => {
+  it('stays inactive with nothing to search, and browses what is on instead', async () => {
+    mockRequest.mockResolvedValue(discovery([clubResult('h1')], [clubResult('m1')]));
     const { result } = renderHook(() => useSearchDiscovery('   ', ''));
     act(() => {
-      jest.advanceTimersByTime(500);
+      jest.advanceTimersByTime(350);
     });
     expect(result.current.active).toBe(false);
+    expect(mockRequest).toHaveBeenCalledWith(
+      expect.anything(),
+      { input: { browse: true } },
+      { auth: true },
+    );
+    await waitFor(() => expect(result.current.happening.map((r) => r.club.id)).toEqual(['h1']));
+    expect(result.current.moreClubs.map((r) => r.club.id)).toEqual(['m1']);
+  });
+
+  it('never shows browse results as a query’s results', async () => {
+    mockRequest.mockResolvedValue(discovery([clubResult('idle')]));
+    const { result, rerender } = renderHook(
+      (props: { q: string }) => useSearchDiscovery(props.q, ''),
+      { initialProps: { q: '' } },
+    );
+    act(() => {
+      jest.advanceTimersByTime(350);
+    });
+    await waitFor(() => expect(result.current.happening).toHaveLength(1));
+    rerender({ q: 'run' });
     expect(result.current.happening).toEqual([]);
-    expect(mockRequest).not.toHaveBeenCalled();
+    expect(result.current.loading).toBe(true);
   });
 
   it('debounces then fetches grouped clubs for a query', async () => {

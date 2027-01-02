@@ -5,14 +5,14 @@ import { useNavigate } from 'react-router';
 import { Alert, Box, CircularProgress, Stack, Typography } from '@mui/material';
 import ForumIcon from '@mui/icons-material/ForumRounded';
 import GroupsIcon from '@mui/icons-material/Groups';
+import { clubChatLine } from '@duncit/utils';
 import EmptyState from '../../components/EmptyState';
 import { formatDateTime } from '../../utils/dateFormat';
 import ChatRoomRowShell from './ChatRoomRowShell';
 import { useTranslation } from '../../i18n/useTranslation';
-import type { Translate } from '../../i18n/fallback';
 import ChatSearchField from './ChatSearchField';
 import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
-import type { ClubChatRoomRow, ClubChatRoomsData } from '../chat-room-page/chat.types';
+import type { ClubChatRoomsData } from '../chat-room-page/chat.types';
 
 const MY_CLUB_CHAT_ROOMS = gql`
   query MyClubChatRooms {
@@ -24,6 +24,7 @@ const MY_CLUB_CHAT_ROOMS = gql`
       last_message_at
       last_message_preview
       last_message_type
+      last_message_sender
       unread_count
     }
     superCategories: categories(filter: { level: SUPER }) {
@@ -32,14 +33,6 @@ const MY_CLUB_CHAT_ROOMS = gql`
     }
   }
 `;
-
-/** The room's last line, in the reader's words: a photo or sticker by name. */
-function lastLine(room: ClubChatRoomRow, t: Translate): string {
-  if (!room.last_message_at) return t('mweb.chat.noMessagesYet');
-  if (room.last_message_type === 'IMAGE') return t('mweb.chat.lastPhoto');
-  if (room.last_message_type === 'STICKER') return t('mweb.chat.lastSticker');
-  return room.last_message_preview || t('mweb.chat.clubChat');
-}
 
 /** The Clubs tab of Chats: one room per club the viewer joined, admins or hosts. */
 export default function ClubChatsPanel({ superCategorySlug }: Readonly<{ superCategorySlug?: string }>) {
@@ -102,7 +95,7 @@ export default function ClubChatsPanel({ superCategorySlug }: Readonly<{ superCa
               onOpen={() => navigate(`/chats/club/${room.id}`)}
             >
               <Typography variant="body2" noWrap sx={{ color: 'text.secondary', fontSize: '0.8125rem' }}>
-                {lastLine(room, t)}
+                {clubChatLine(room, t)}
               </Typography>
               {room.last_message_at && (
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>

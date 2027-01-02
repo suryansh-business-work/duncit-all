@@ -44,6 +44,7 @@ function VenueChatInbox({ venueId }: Readonly<{ venueId: string }>) {
     <Stack spacing={1.5}>
       <Card data-testid="venue-chats" sx={{ '& ul': RISE_CHILDREN_SX }}>
         <VenueChatThreadList
+          titleBy="host"
           rows={rows}
           onOpen={(podId) => navigate(venueChatPath(podId))}
           formatWhen={formatDateTime}

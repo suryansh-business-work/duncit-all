@@ -8,6 +8,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { useConfirm } from '@duncit/dialogs';
 import { RhfTextField } from '@duncit/forms';
 import { formatDateTime, useTranslation } from '@duncit/app-settings';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { parseApiError } from '@duncit/utils';
 import { MESSAGE_CLUB_WHATSAPP_FOLLOWERS } from '../queries';
 import { followerMessageSchema, toFollowerMessageInput, type FollowerMessageForm } from './follower-message.types';
@@ -61,11 +62,13 @@ export default function FollowerMessageCard({ clubId, lastSentAt, wide = false }
         <RhfTextField control={control} name="update" label={t('directory.clubs.whatsapp.message.update')} multiline minRows={2} />
         <RhfTextField control={control} name="link" label={t('directory.clubs.whatsapp.message.link')} hint={t('directory.clubs.whatsapp.message.linkHint')} />
         {result && <Alert severity={result.ok ? 'success' : 'error'}>{result.text}</Alert>}
-        <div>
-          <DuncitButton type="submit" variant="contained" fullWidth={wide} startIcon={<SendIcon />} disabled={loading} data-testid="club-wa-follower-message-send">
-            {t('directory.clubs.whatsapp.message.send')}
-          </DuncitButton>
-        </div>
+        <PinnedAction testId="club-wa-follower-bar">
+          <div>
+            <DuncitButton type="submit" variant="contained" fullWidth={wide} startIcon={<SendIcon />} disabled={loading} data-testid="club-wa-follower-message-send">
+              {t('directory.clubs.whatsapp.message.send')}
+            </DuncitButton>
+          </div>
+        </PinnedAction>
       </Stack>
     </Box>
   );

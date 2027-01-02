@@ -48,4 +48,35 @@ describe('ChangeRequestCard answers', () => {
     render(<ChangeRequestCard testId="card" row={row({ status: 'WITHDRAWN' })} onWithdraw={vi.fn()} busy={false} />);
     expect(screen.queryByRole('button')).toBeNull();
   });
+
+  it('lays the member card out as label and value lines, with who holds the offer', () => {
+    const offer = { display_name: 'Priya Verma', slot_start_at: '2027-01-05T12:00:00.000Z' } as PodChangeRow['offer'];
+    render(<ChangeRequestCard testId="card" row={row({ offer, health_penalty: 5 })} onWithdraw={vi.fn()} busy={false} member />);
+    expect(screen.getByText('Offered to')).toBeTruthy();
+    expect(screen.getByText('Priya Verma')).toBeTruthy();
+    expect(screen.getByText('when:2027-01-05T12:00:00.000Z', { selector: 'div' })).toBeTruthy();
+    expect(screen.getByText('-5')).toBeTruthy();
+    expect(screen.getByTestId('card-reason').textContent).toBe('Travelling that week');
+  });
+
+  it('says nobody holds the offer yet, and keeps that line off a request waiting on you', () => {
+    const { unmount } = render(<ChangeRequestCard testId="card" row={row({ reason: '' })} onWithdraw={vi.fn()} busy={false} member />);
+    expect(screen.getByText('Nobody yet')).toBeTruthy();
+    expect(screen.getByTestId('card-reason').textContent).toBe('No reason given');
+    unmount();
+
+    render(<ChangeRequestCard testId="card" row={row()} onApprove={vi.fn()} busy={false} member />);
+    expect(screen.queryByText('Offered to')).toBeNull();
+  });
+
+  it('draws the Open link only where the surface can open the pod', () => {
+    const onOpen = vi.fn();
+    const { unmount } = render(<ChangeRequestCard testId="card" row={row()} busy={false} member onOpen={onOpen} />);
+    fireEvent.click(screen.getByTestId('card-open'));
+    expect(onOpen).toHaveBeenCalledTimes(1);
+    unmount();
+
+    render(<ChangeRequestCard testId="card" row={row()} busy={false} member />);
+    expect(screen.queryByTestId('card-open')).toBeNull();
+  });
 });

@@ -57,12 +57,26 @@ describe('VenueChatsScreen', () => {
     renderWithProviders(<VenueChatsScreen />);
 
     const card = within(screen.getByTestId('venue-chats-list'));
-    expect(card.getByTestId('venue-chat-thread-p1')).toHaveTextContent(/Meera · See you at six/);
+    // The host names the row; the pod leads the line under it.
+    const first = within(card.getByTestId('venue-chat-thread-p1'));
+    expect(first.getByText('Meera')).toBeOnTheScreen();
+    expect(first.getByText('Morning Run · See you at six')).toBeOnTheScreen();
     fireEvent.press(card.getByTestId('venue-chat-thread-p2'));
     expect(mockNavigate).toHaveBeenCalledWith('VenueChat', { podId: 'p2' });
 
     fireEvent.press(screen.getByTestId('venue-chats-more'));
     expect(state.loadMore).toHaveBeenCalled();
+  });
+
+  it('names a row by its pod, once, when no host is on record', () => {
+    mockedThreads.mockReturnValue(
+      inbox({ rows: [{ ...thread('p3', 'Quiz Night'), host_name: '' }], total: 1 }),
+    );
+    renderWithProviders(<VenueChatsScreen />);
+    const only = within(screen.getByTestId('venue-chat-thread-p3'));
+    expect(only.getByText('Quiz Night')).toBeOnTheScreen();
+    expect(only.getByText('See you at six')).toBeOnTheScreen();
+    expect(screen.getByTestId('venue-chat-thread-p3').props['aria-label']).toBe('Quiz Night');
   });
 
   it('says the inbox is empty without drawing a card', () => {

@@ -4,6 +4,7 @@ import { Spinner, Text, YStack } from 'tamagui';
 import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { useClubWhatsappPreview } from '@/hooks/useClubWhatsappPreview';
@@ -103,17 +104,19 @@ export function WhatsappPreviewCard({ clubId, canTest }: Readonly<Props>) {
           />
         </YStack>
       ) : null}
-      <DuncitButton
-        label={t('directory.clubs.whatsapp.sendTest')}
-        fullWidth
-        icon={<MaterialIcons name="send" size={18} color={onPrimary} />}
-        loading={sending}
-        disabled={!canTest || sending}
-        onPress={() => {
-          sendTest().catch(() => undefined);
-        }}
-        testID="club-wa-send-test"
-      />
+      <PinnedActions testID="club-wa-test-bar">
+        <DuncitButton
+          label={t('directory.clubs.whatsapp.sendTest')}
+          fullWidth
+          icon={<MaterialIcons name="send" size={18} color={onPrimary} />}
+          loading={sending}
+          disabled={!canTest || sending}
+          onPress={() => {
+            sendTest().catch(() => undefined);
+          }}
+          testID="club-wa-send-test"
+        />
+      </PinnedActions>
     </YStack>
   );
 }

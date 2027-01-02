@@ -18,6 +18,7 @@ import {
   type ChatRoomRef,
 } from './chat.access';
 import type { ClubRoomDoc, PodRoomDoc } from './chat.shape';
+import { lastLines } from './chat.last';
 import { roomAudience, validMentions } from './chat.members';
 
 /** Mirrors the clients' podStatus/isPodActive util: a pod has "ended" once it is
@@ -247,12 +248,7 @@ export const chatService = {
       .select('club_id club_name club_feature_images_and_videos super_category_id admin_user_ids')
       .sort({ club_name: 1 })
       .lean<ClubRoomDoc[]>();
-    const lastByClub = await PodMessageModel.aggregate<{ _id: string; at: Date; text: string; type: string }>([
-      { $match: { club_id: { $in: clubs.map((c) => String(c._id)) }, deleted: false } },
-      { $sort: { createdAt: -1 } },
-      { $group: { _id: '$club_id', at: { $first: '$createdAt' }, text: { $first: '$text' }, type: { $first: '$type' } } },
-    ]);
-    const last = new Map(lastByClub.map((row) => [row._id, row]));
+    const last = await lastLines(userId, 'CLUB', clubs.map((c) => String(c._id)));
     return clubs.map((club) => ({ club, last: last.get(String(club._id)) ?? null }));
   },
 

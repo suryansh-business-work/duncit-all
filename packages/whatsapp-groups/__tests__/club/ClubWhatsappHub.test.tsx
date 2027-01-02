@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { PinnedActionProvider } from '@duncit/ui/pinned-action';
 import type { MockedResponse } from '@apollo/client/testing';
 import type { ClubWaView } from '@duncit/forms/schemas';
 import { renderWithProviders } from '../testkit';
@@ -174,5 +175,19 @@ describe('ClubWhatsappPanel as a hub', () => {
     renderWithProviders(<Hub />, { mocks: mocks().slice(2) });
     expect(await screen.findByTestId('club-wa-row-log')).toBeInTheDocument();
     expect(screen.queryByTestId('club-wa-row-write')).not.toBeInTheDocument();
+  });
+
+  it('pins Save where the host has a bar, and it still submits the form', async () => {
+    const Bar = ({ children, testId }: Readonly<{ children: React.ReactNode; testId: string }>) => <div data-testid={testId}>{children}</div>;
+    renderWithProviders(
+      <PinnedActionProvider bar={Bar}>
+        <Hub />
+      </PinnedActionProvider>,
+      { mocks: mocks() },
+    );
+    await screen.findByTestId('club-wa-switches');
+    const button = within(screen.getByTestId('club-wa-settings-bar')).getByTestId('club-wa-settings-save');
+    expect(button).toHaveAttribute('type', 'submit');
+    expect(button.closest('form')).toBe(screen.getByTestId('club-wa-settings-form'));
   });
 });

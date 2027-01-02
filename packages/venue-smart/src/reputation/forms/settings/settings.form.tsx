@@ -1,9 +1,10 @@
 import { useMemo } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Card, CardContent, Divider, Stack } from '@mui/material';
 import { RhfSelect, RhfSwitch, RhfTextField } from '@duncit/forms';
 import { PinnedAction } from '@duncit/ui/pinned-action';
+import ChoiceChips from '../../../common/ChoiceChips';
 import { useIsPhone } from '../../../common/phone';
 import { useReputationCopy } from '../../copy';
 import type { ReputationSettings } from '../../reputation.documents';
@@ -23,6 +24,7 @@ export default function ReputationSettingsForm({ settings, onSubmit }: Readonly<
   const { control, handleSubmit, formState } = useForm<ReputationSettingsValues>({ resolver: zodResolver(schema), defaultValues: settingsDefaults(settings) });
   const styles = REPLY_STYLES.map((value) => ({ value, label: t(`venueReputation.reviews.styles.${value}`) }));
   const phone = useIsPhone();
+  const toneLabel = t('venueReputation.settings.replyStyle');
   const ai = <RhfSwitch control={control} name="ai_enabled" label={t('venueReputation.settings.aiEnabled')} hint={t('venueReputation.settings.aiEnabledHint')} />;
   const complaints = <RhfSwitch control={control} name="complaints_enabled" label={t('venueReputation.settings.complaints')} />;
   return (
@@ -41,7 +43,15 @@ export default function ReputationSettingsForm({ settings, onSubmit }: Readonly<
         ai
       )}
       <RhfTextField control={control} name="brand_voice" label={t('venueReputation.settings.brandVoice')} hint={t('venueReputation.settings.brandVoiceHint')} multiline minRows={2} slotProps={{ htmlInput: { maxLength: BRAND_VOICE_MAX } }} />
-      <RhfSelect control={control} name="reply_style" label={t('venueReputation.settings.replyStyle')} options={styles} />
+      {phone ? (
+        <Controller
+          control={control}
+          name="reply_style"
+          render={({ field }) => <ChoiceChips label={toneLabel} options={styles} value={field.value} onChange={field.onChange} testId="reputation-settings-tone" />}
+        />
+      ) : (
+        <RhfSelect control={control} name="reply_style" label={toneLabel} options={styles} />
+      )}
       {phone ? null : complaints}
       <PinnedAction testId="reputation-settings-bar">
         <FormActions submitLabel={t('venueReputation.common.save')} busy={formState.isSubmitting} testId="reputation-settings" />

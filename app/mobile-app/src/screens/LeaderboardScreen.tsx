@@ -8,6 +8,7 @@ import type {
   LeaderboardCategory as GqlLeaderboardCategory,
   LeaderboardPeriod as GqlLeaderboardPeriod,
 } from '@/generated/graphql/graphql';
+import { SettingsGroup } from '@/components/account/SettingsGroup';
 import { StackScreen } from '@/components/StackScreen';
 import { useLoadingRegion } from '@/components/Skeleton';
 import {
@@ -94,10 +95,12 @@ export function LeaderboardScreen() {
     );
   } else if (config) {
     configBody = (
-      <>
-        <LeaderboardHowToEarn config={config} />
-        <LeaderboardRewards config={config} category={category} />
-      </>
+      <YStack marginHorizontal={16}>
+        <SettingsGroup>
+          <LeaderboardHowToEarn config={config} />
+          <LeaderboardRewards config={config} category={category} />
+        </SettingsGroup>
+      </YStack>
     );
   }
 

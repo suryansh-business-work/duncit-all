@@ -59,15 +59,20 @@ describe('WalletStatementFields', () => {
     expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['PDF', 'CSV']);
   });
 
-  it('stacks the two custom days unless the surface asks for them side by side', () => {
-    const stacked = render(<Harness />);
-    const stackedCss = ownCss(screen.getByTestId('statement-custom-days'));
-    expect(stackedCss).toContain('flex-direction:column');
-    expect(stackedCss).not.toContain('flex-direction:row');
-    stacked.unmount();
+  it('sets the two custom days side by side, wrapping only where they cannot fit', () => {
+    const wrapping = render(<Harness />);
+    const wrappingCss = ownCss(screen.getByTestId('statement-custom-days'));
+    expect(wrappingCss).toContain('flex-direction:row');
+    expect(wrappingCss).toContain('flex-wrap:wrap');
+    expect(ownCss(screen.getByTestId('statement-from'))).toContain('flex:11140px');
+    wrapping.unmount();
 
     render(<Harness datesInline />);
-    expect(ownCss(screen.getByTestId('statement-custom-days'))).toContain('flex-direction:row');
+    const inlineCss = ownCss(screen.getByTestId('statement-custom-days'));
+    // Stacked on a phone, one row from `sm` up.
+    expect(inlineCss).toContain('flex-direction:column');
+    expect(inlineCss).toContain('flex-direction:row');
+    expect(inlineCss).toContain('flex-wrap:nowrap');
     expect(within(screen.getByTestId('statement-from')).getByLabelText('withdraw.statement.fromLabel')).toBeEnabled();
     expect(within(screen.getByTestId('statement-to')).getByLabelText('withdraw.statement.toLabel')).toBeEnabled();
   });

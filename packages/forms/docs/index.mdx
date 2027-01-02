@@ -505,6 +505,9 @@ import { PackagingFields } from '@duncit/forms';
 <PackagingFields control={control} setValue={setValue} t={t} productFields={false} required />
 ```
 
+`markPreset` is the member apps' layout: the presets are chips in a radio group, and the one whose
+measurements the form holds is filled (`matchingPreset` from `@duncit/utils`). Portals leave it off.
+
 The values stay the form's own — the consumer's Zod schema validates them. Copy comes from
 `PACKAGING_BUNDLE` (`packaging.*`), which each consuming portal layers into its `i18nFallback`.
 
@@ -553,6 +556,7 @@ function StatementForm({ onClose }: Readonly<{ onClose: () => void }>) {
 | `onClose` | `() => void` | — | Ignored while the file is being fetched. |
 | `fontWeight` | `number` | `700` | The weight of the title and the Download button. The partner console passes `900`. |
 | `spinner` | `boolean` | off | Show a spinner on Download while fetching, instead of only disabling it. |
+| `downloadIcon` | `ReactNode` | none | The surface's icon before the Download label. The package ships no icon set. |
 
 | `WalletStatementFields` prop | Type | Default | Meaning |
 | --- | --- | --- | --- |
@@ -560,7 +564,7 @@ function StatementForm({ onClose }: Readonly<{ onClose: () => void }>) {
 | `t` | `Translate` | — | The surface's translator. |
 | `dateFormat` | `WalletStatementDateFormat` | — | The clock plus `formatDay`, which prints a preset's days in the admin's format. |
 | `DateField` | `ComponentType<WalletStatementDateFieldProps>` | — | The surface's own date picker. It takes and emits `yyyy-MM-dd`. |
-| `datesInline` | `boolean` | off | Put the two custom days side by side from `sm` up. Stacked when off. |
+| `datesInline` | `boolean` | off | Stack the two custom days below `sm`, one row from there up. When off they share a row wherever both fit (140px each) and wrap where not. |
 
 The dialog owns its busy state: from the moment a valid form is submitted until the query
 settles, the fields lock, Close is disabled and Escape does nothing. A query that resolves

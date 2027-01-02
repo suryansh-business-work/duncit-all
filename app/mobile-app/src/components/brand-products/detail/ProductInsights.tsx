@@ -75,7 +75,7 @@ export function ProductInsights({ productId }: Readonly<{ productId: string }>) 
           title={t(open.title)}
           closeLabel={t('shell.common.close')}
         >
-          <open.Panel productId={productId} />
+          <open.Panel productId={productId} inSheet />
         </DuncitDialog>
       ) : null}
     </>

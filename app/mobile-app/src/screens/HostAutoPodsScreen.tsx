@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { YStack } from 'tamagui';
+import { XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import { autoPodActionable, autoPodWithdrawable, type AutoPodRow } from '@duncit/utils';
 
@@ -88,8 +88,14 @@ export function HostAutoPodsScreen() {
         }}
       >
         <YStack gap={16}>
-          <AutoPodLocationRow labels={labels} />
-          <AutoPodCategoryChips value={subCategoryId} onChange={setSubCategoryId} labels={labels} />
+          <XStack gap={8} flexWrap="wrap">
+            <AutoPodLocationRow labels={labels} />
+            <AutoPodCategoryChips
+              value={subCategoryId}
+              onChange={setSubCategoryId}
+              labels={labels}
+            />
+          </XStack>
           <AutoPodQueue
             role="host"
             rows={rows}

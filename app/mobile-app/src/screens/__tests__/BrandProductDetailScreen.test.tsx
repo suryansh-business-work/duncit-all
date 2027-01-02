@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import { PRODUCT } from '@/components/brand-products/__mocks__/brandProduct';
 import {
@@ -108,6 +108,8 @@ describe('BrandProductDetailScreen', () => {
     );
     expect(screen.getByTestId('product-analytics')).toHaveTextContent(/Sold: 6 · Orders: 4/);
     expect(screen.getByTestId('product-analytics')).toHaveTextContent(/Pune: 6 sold/);
+    // The sheet's title names it, so the card inside repeats no heading.
+    expect(within(screen.getByTestId('product-analytics')).queryByText('Analytics')).toBeNull();
     fireEvent.press(screen.getByTestId('product-insight-sheet-close'));
     expect(screen.queryByTestId('product-analytics')).toBeNull();
     const edit = screen.getByTestId('product-detail-edit');
@@ -176,6 +178,8 @@ describe('BrandProductDetailScreen', () => {
       '4.2 · 2 reviews',
     );
     expect(screen.getByTestId('product-review-r1')).toHaveTextContent(/Fits well/);
+    const sheetBody = within(screen.getByTestId('product-reviews'));
+    expect(sheetBody.queryByText('Ratings & reviews')).toBeNull();
     expect(screen.getByTestId('product-review-r1-send')).toBeDisabled();
     expect(screen.getByTestId('product-review-r2-send')).toHaveTextContent('Update');
     type('product-review-r1-reply', '  Glad it fits ');

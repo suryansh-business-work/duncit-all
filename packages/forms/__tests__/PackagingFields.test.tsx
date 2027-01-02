@@ -26,7 +26,12 @@ const empty: Parcel = { weight_kg: '', length_cm: '', breadth_cm: '', height_cm:
 const t = (key: string, options?: { vars?: Record<string, string | number> }) =>
   options?.vars ? `${key} ${JSON.stringify(options.vars)}` : key;
 
-function Harness({ prefix, productFields, initial = empty }: Readonly<{ prefix?: string; productFields?: boolean; initial?: Parcel }>) {
+function Harness({
+  prefix,
+  productFields,
+  markPreset,
+  initial = empty,
+}: Readonly<{ prefix?: string; productFields?: boolean; markPreset?: boolean; initial?: Parcel }>) {
   const { control, setValue, watch } = useForm<Values>({
     defaultValues: {
       ...initial,
@@ -46,6 +51,7 @@ function Harness({ prefix, productFields, initial = empty }: Readonly<{ prefix?:
         t={t}
         prefix={prefix}
         productFields={productFields}
+        markPreset={markPreset}
       />
       <pre data-testid="values">{JSON.stringify(watch())}</pre>
     </>
@@ -55,6 +61,18 @@ function Harness({ prefix, productFields, initial = empty }: Readonly<{ prefix?:
 const values = () => JSON.parse(screen.getByTestId('values').textContent ?? '{}');
 
 describe('PackagingFields', () => {
+  it('marks the app layout preset the measurements match, until one is edited', async () => {
+    render(<Harness markPreset />);
+    const chips = within(screen.getByRole('radiogroup', { name: 'packaging.presets' }));
+    const toyBox = chips.getByRole('radio', { name: 'packaging.preset.toyBox' });
+    expect(toyBox).toHaveAttribute('aria-checked', 'false');
+    await userEvent.click(toyBox);
+    expect(values()).toMatchObject({ weight_kg: '0.6', length_cm: '30', package_type: 'BOX' });
+    expect(toyBox).toHaveAttribute('aria-checked', 'true');
+    await userEvent.type(screen.getByLabelText('packaging.weight'), '5');
+    expect(toyBox).toHaveAttribute('aria-checked', 'false');
+  });
+
   it('renders the four dimensions, the presets and the product-wide fields', () => {
     render(<Harness />);
     expect(screen.getByLabelText('packaging.weight')).toBeInTheDocument();

@@ -44,6 +44,7 @@ const ROWS = [
   {
     id: 'pod-1',
     pod_title: 'Sunday Pottery Jam',
+    locality: 'Gomti Nagar',
     no_of_spots: 12,
     pod_amount: 799,
     pod_type: 'PAID',
@@ -52,6 +53,7 @@ const ROWS = [
   {
     id: 'pod-2',
     pod_title: 'Open Studio',
+    locality: null,
     no_of_spots: 1,
     pod_amount: 0,
     pod_type: 'FREE',
@@ -82,7 +84,7 @@ describe('CreatePodStart', () => {
       auth: true,
     });
     expect(within(paid).getByText('Sunday Pottery Jam')).toBeOnTheScreen();
-    expect(within(paid).getByText('12 spots · ₹799.00')).toBeOnTheScreen();
+    expect(within(paid).getByText('Gomti Nagar · 12 spots · ₹799.00')).toBeOnTheScreen();
     // Only the latest pod is listed until the host asks for more.
     expect(screen.queryByTestId('create-pod-start-repeat-pod-2')).toBeNull();
     const more = screen.getByTestId('create-pod-start-more');
@@ -93,7 +95,7 @@ describe('CreatePodStart', () => {
     expect(
       within(screen.getByTestId('create-pod-start-repeat-pod-2')).getByText('1 spot · Free'),
     ).toBeOnTheScreen();
-    expect(paid).toHaveProp('aria-label', 'Sunday Pottery Jam, 12 spots · ₹799.00');
+    expect(paid).toHaveProp('aria-label', 'Sunday Pottery Jam, Gomti Nagar · 12 spots · ₹799.00');
     expect(
       screen.getByText('Everything is copied from that pod. You pick a new date.'),
     ).toBeOnTheScreen();

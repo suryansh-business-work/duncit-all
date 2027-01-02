@@ -37,12 +37,13 @@ const ROWS = [
   {
     id: 'pod-1',
     pod_title: 'Sunday Pottery Jam',
+    locality: 'Gomti Nagar',
     no_of_spots: 12,
     pod_amount: 799,
     pod_type: 'PAID',
     pod_images_and_videos: [{ __typename: 'PodMedia', url: 'https://img.example/pottery.jpg', type: 'IMAGE' }],
   },
-  { id: 'pod-2', pod_title: 'Open Studio', no_of_spots: 1, pod_amount: 0, pod_type: 'FREE', pod_images_and_videos: [] },
+  { id: 'pod-2', pod_title: 'Open Studio', locality: null, no_of_spots: 1, pod_amount: 0, pod_type: 'FREE', pod_images_and_videos: [] },
 ];
 const recentMock = (rows: readonly object[]): MockedResponse => ({
   request: { query: CREATE_POD_RECENT_PODS },
@@ -79,7 +80,7 @@ describe('CreatePodStart', () => {
     // Its cover beside it; a pod with none shows the event glyph.
     expect(paid.querySelector('img')).toHaveAttribute('src', 'https://img.example/pottery.jpg');
     expect(screen.getByTestId('create-pod-start-repeat-pod-2').querySelector('img')).toBeNull();
-    expect(paid).toHaveTextContent('12 spots · ₹799.00');
+    expect(paid).toHaveTextContent('Gomti Nagar · 12 spots · ₹799.00');
     // A free pod reads Free, and one spot is singular.
     expect(screen.getByTestId('create-pod-start-repeat-pod-2')).toHaveTextContent('1 spot · Free');
     expect(screen.getByRole('region', { name: 'Repeat a pod you hosted' })).toHaveTextContent('You pick a new date.');

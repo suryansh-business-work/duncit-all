@@ -737,6 +737,8 @@ export const AVAILABILITY_BUNDLE: NestedCatalogue = {
         sendNew: 'Send a new offer',
         contactPhone: 'Phone',
         contactEmail: 'Email',
+        // The button that dials the number shown above it.
+        call: 'Call',
         // The contact sheet: both sides' details and profiles, opened from the chat's header.
         contact: 'Contact',
         contactTitle: 'Host and venue details',

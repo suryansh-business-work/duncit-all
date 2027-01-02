@@ -19,6 +19,8 @@ interface Props {
   radio?: boolean;
   /** The card's main action: filled, and as wide as its row. */
   cta?: boolean;
+  /** A quiet text action: no outline (mWeb's text button). */
+  plain?: boolean;
 }
 
 /**
@@ -35,6 +37,7 @@ export function KycPill({
   selected = false,
   radio = false,
   cta = false,
+  plain = false,
 }: Readonly<Props>) {
   const { primary, onPrimary } = useThemeColors();
   const filled = selected || cta;
@@ -56,7 +59,7 @@ export function KycPill({
       paddingHorizontal={16}
       height={44}
       borderRadius={999}
-      borderWidth={1}
+      borderWidth={plain ? 0 : 1}
       borderColor="$primary"
       backgroundColor={filled ? '$primary' : 'transparent'}
       opacity={inert ? 0.6 : 1}

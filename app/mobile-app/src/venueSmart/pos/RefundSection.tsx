@@ -122,6 +122,7 @@ export function RefundSection({ venueId, bill, onBill }: Readonly<Props>) {
           confirmLabel={t('venueSmartPos.refund.reject')}
           cancelLabel={t('venueSmartPos.common.cancel')}
           destructive
+          outline
           onCancel={() => setRejecting(null)}
           onConfirm={() => {
             setRejecting(null);

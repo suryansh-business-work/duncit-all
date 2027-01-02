@@ -2,9 +2,8 @@ import { gql } from '@/generated/graphql';
 
 /**
  * The viewer's saved pods with server-side search + category filter (matches the
- * selected node and its sub-categories) + sort. Selects the same pod fields the
- * shared PodCard needs (mirrors the retired MyPods query). RN twin of mWeb's
- * SAVED_ITEMS.
+ * selected node and its sub-categories) + sort. Selects the pod fields a compact
+ * saved row words itself from. RN twin of mWeb's SAVED_ITEMS.
  */
 export const MySavedPodsDocument = gql(`
   query MobileMySavedPods($search: String, $categoryId: ID, $sort: SavedPodSort) {
@@ -12,7 +11,10 @@ export const MySavedPodsDocument = gql(`
       id
       pod_id
       pod_title
+      pod_description
       pod_date_time
+      pod_end_date_time
+      zone_name
       pod_type
       pod_amount
       mandatory_charges_total

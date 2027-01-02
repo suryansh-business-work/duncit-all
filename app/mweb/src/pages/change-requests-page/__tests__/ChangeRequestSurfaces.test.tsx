@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { act, render, screen } from '@testing-library/react';
+import { MemoryRouter, useLocation } from 'react-router';
+import type { PodChangeRow } from '@duncit/utils';
 
 import ChangeRequestsPage from '..';
 import StudioChangeRequests from '../../../components/studio-pods/StudioChangeRequests';
@@ -26,7 +27,27 @@ describe('mWeb change request surfaces', () => {
   });
 
   it('draws it the same way inside a studio', () => {
-    render(<StudioChangeRequests role="VENUE" />);
+    render(
+      <MemoryRouter>
+        <StudioChangeRequests role="VENUE" />
+      </MemoryRouter>,
+    );
     expect(board.mock.calls.at(-1)?.[0]).toMatchObject({ role: 'VENUE', appearance: 'member' });
+  });
+
+  it.each([
+    ['the page', <ChangeRequestsPage key="page" />],
+    ['a studio', <StudioChangeRequests key="studio" role="HOST" />],
+  ])('opens a request on its pod from %s', (_name, surface) => {
+    const Where = () => <div data-testid="where">{useLocation().pathname}</div>;
+    render(
+      <MemoryRouter>
+        {surface}
+        <Where />
+      </MemoryRouter>,
+    );
+    const { onOpenPod } = board.mock.calls.at(-1)?.[0] as { onOpenPod: (row: PodChangeRow) => void };
+    act(() => onOpenPod({ pod: { club_slug: 'smash', pod_slug: 'night-smash' } } as PodChangeRow));
+    expect(screen.getByTestId('where')).toHaveTextContent('/club/smash/pod/night-smash');
   });
 });

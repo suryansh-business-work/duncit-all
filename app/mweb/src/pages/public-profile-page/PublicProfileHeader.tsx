@@ -16,30 +16,42 @@ interface Props {
     zone?: string;
     followers_count?: number;
     following_count?: number;
+    posts_count?: number | null;
   };
   viewerId?: string;
   /** What the viewer can do here (follow, or the owner's shortcuts). */
   children?: ReactNode;
 }
 
+const STAT_SX = { flex: 1, flexDirection: 'column', alignItems: 'flex-start', display: 'flex', px: 1.5, py: 1 } as const;
+
+/** One count. It is a button only when it opens a list (Posts does not). */
 function CountStat({
   value,
   label,
   onClick,
   testId,
-}: Readonly<{ value: number; label: string; onClick: () => void; testId: string }>) {
-  return (
-    <ButtonBase
-      data-testid={testId}
-      onClick={onClick}
-      sx={{ flex: 1, flexDirection: 'column', alignItems: 'flex-start', px: 1.5, py: 1 }}
-    >
+}: Readonly<{ value: number; label: string; onClick?: () => void; testId: string }>) {
+  const words = (
+    <>
       <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
         {label}
       </Typography>
       <Typography sx={{ display: 'block', fontSize: 22, fontWeight: 700, lineHeight: 1.2 }}>
         {value}
       </Typography>
+    </>
+  );
+  if (!onClick) {
+    return (
+      <Box data-testid={testId} sx={STAT_SX}>
+        {words}
+      </Box>
+    );
+  }
+  return (
+    <ButtonBase data-testid={testId} onClick={onClick} sx={STAT_SX}>
+      {words}
     </ButtonBase>
   );
 }
@@ -84,6 +96,9 @@ export default function PublicProfileHeader({ user, viewerId, children }: Readon
         )}
       </Box>
       <Stack direction="row" sx={{ width: '100%' }}>
+        {typeof user.posts_count === 'number' && (
+          <CountStat testId="public-profile-header-stat-posts" value={user.posts_count} label={t('mweb.profile.tabPosts')} />
+        )}
         <CountStat
           testId="public-profile-header-stat-followers"
           value={user.followers_count ?? 0}

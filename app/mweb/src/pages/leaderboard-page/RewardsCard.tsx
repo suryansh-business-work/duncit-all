@@ -1,8 +1,7 @@
-import { Card, CardContent, Chip, Divider, Stack, Typography } from '@mui/material';
+import { Box, Divider, Stack, Typography } from '@mui/material';
 import CardGiftcardIcon from '@mui/icons-material/CardGiftcard';
 import type { LeaderboardCategory } from '@duncit/utils';
-import SectionHeader from '../../components/SectionHeader';
-import IconDisc from '../account-page/IconDisc';
+import SettingsSheetRow from '../account-page/SettingsSheetRow';
 import type { LeaderboardConfigData, LeaderboardReward } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -21,23 +20,21 @@ function RewardRow({ reward }: Readonly<{ reward: LeaderboardReward }>) {
         });
   const rowTestId = `leaderboard-reward-${reward.period}-${reward.rank_from}-${reward.rank_to}`;
   return (
-    <Stack direction="row" spacing={1.5} data-testid={rowTestId} sx={{
-      alignItems: "flex-start"
-    }}>
-      <Chip size="small" label={rankLabel} sx={{ height: 24, fontSize: 12 }} />
-      <Stack spacing={0.25} sx={{ minWidth: 0 }}>
-        <Typography variant="body2" sx={{ fontWeight: 600 }}>
+    <Box data-testid={rowTestId}>
+      <Stack direction="row" spacing={2} sx={{ alignItems: 'flex-start', justifyContent: 'space-between' }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary', flexShrink: 0 }}>
+          {rankLabel}
+        </Typography>
+        <Typography variant="body2" sx={{ fontWeight: 700, textAlign: 'right' }}>
           {reward.title}
         </Typography>
-        {reward.description !== '' && (
-          <Typography variant="caption" sx={{
-            color: "text.secondary"
-          }}>
-            {reward.description}
-          </Typography>
-        )}
       </Stack>
-    </Stack>
+      {reward.description !== '' && (
+        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
+          {reward.description}
+        </Typography>
+      )}
+    </Box>
   );
 }
 
@@ -48,68 +45,60 @@ interface RewardGroupProps {
 }
 
 function RewardGroup({ title, rewards, testId }: Readonly<RewardGroupProps>) {
-  if (rewards.length === 0) return null;
+  const { t } = useTranslation();
   return (
     <Stack spacing={1} data-testid={testId}>
-      <Typography
-        variant="caption"
-        sx={{
-          color: "text.secondary",
-          fontWeight: 600,
-          textTransform: 'uppercase',
-          letterSpacing: 0.6
-        }}>
+      <Typography component="h3" variant="body2" sx={{ fontWeight: 700 }}>
         {title}
       </Typography>
-      {rewards.map((reward) => (
-        <RewardRow key={`${reward.period}-${reward.rank_from}-${reward.rank_to}-${reward.title}`} reward={reward} />
-      ))}
+      {rewards.length === 0 ? (
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          {t('mweb.leaderboard.rewardsEmpty')}
+        </Typography>
+      ) : (
+        rewards.map((reward) => (
+          <RewardRow key={`${reward.period}-${reward.rank_from}-${reward.rank_to}-${reward.title}`} reward={reward} />
+        ))
+      )}
     </Stack>
   );
 }
 
-/** The prizes promised for this board — month-end and year-end, admin-curated. */
+/** "Rewards" — a row that opens the prizes promised for this board, month-end
+ * and year-end, admin-curated. Native twin: LeaderboardRewards. */
 export default function RewardsCard({ config, category }: Readonly<Props>) {
   const { t } = useTranslation();
   const rewards = config.rewards.filter((reward) => reward.category === category);
   const monthly = rewards.filter((reward) => reward.period === 'MONTHLY');
   const yearly = rewards.filter((reward) => reward.period === 'YEARLY');
+  const onlyYearly = monthly.length === 0 && yearly.length > 0;
 
   return (
-    <Card data-testid="leaderboard-rewards">
-      <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+    <SettingsSheetRow
+      testId="leaderboard-rewards"
+      icon={<CardGiftcardIcon />}
+      title={t('mweb.leaderboard.rewardsTitle')}
+      subtitle={t(onlyYearly ? 'mweb.leaderboard.rewardsYearly' : 'mweb.leaderboard.rewardsMonthly')}
+    >
+      {rewards.length === 0 ? (
+        <Typography variant="body2" data-testid="leaderboard-rewards-empty" sx={{ color: 'text.secondary' }}>
+          {t('mweb.leaderboard.rewardsEmpty')}
+        </Typography>
+      ) : (
         <Stack spacing={1.5}>
-          <Stack direction="row" spacing={1.5} sx={{
-            alignItems: "center"
-          }}>
-            <IconDisc>
-              <CardGiftcardIcon />
-            </IconDisc>
-            <SectionHeader testId="leaderboard-rewards-header" title={t('mweb.leaderboard.rewardsTitle')} />
-          </Stack>
-          {rewards.length === 0 ? (
-            <Typography variant="body2" data-testid="leaderboard-rewards-empty" sx={{
-              color: "text.secondary"
-            }}>
-              {t('mweb.leaderboard.rewardsEmpty')}
-            </Typography>
-          ) : (
-            <Stack spacing={1.5}>
-              <RewardGroup
-                title={t('mweb.leaderboard.rewardsMonthly')}
-                rewards={monthly}
-                testId="leaderboard-rewards-monthly"
-              />
-              {monthly.length > 0 && yearly.length > 0 && <Divider />}
-              <RewardGroup
-                title={t('mweb.leaderboard.rewardsYearly')}
-                rewards={yearly}
-                testId="leaderboard-rewards-yearly"
-              />
-            </Stack>
-          )}
+          <RewardGroup
+            title={t('mweb.leaderboard.rewardsMonthly')}
+            rewards={monthly}
+            testId="leaderboard-rewards-monthly"
+          />
+          <Divider />
+          <RewardGroup
+            title={t('mweb.leaderboard.rewardsYearly')}
+            rewards={yearly}
+            testId="leaderboard-rewards-yearly"
+          />
         </Stack>
-      </CardContent>
-    </Card>
+      )}
+    </SettingsSheetRow>
   );
 }

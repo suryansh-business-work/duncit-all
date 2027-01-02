@@ -14,6 +14,7 @@ import {
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
+import { PinnedActions } from '@/components/PinnedActions';
 import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { MessageClubWhatsappFollowersDocument } from '@/graphql/club-whatsapp';
 import { useDateFormat } from '@/hooks/useDateFormat';
@@ -110,17 +111,19 @@ export function WhatsappFollowerMessageCard({ clubId, lastSentAt }: Readonly<Pro
           />
         </YStack>
       ) : null}
-      <DuncitButton
-        label={t('directory.clubs.whatsapp.message.send')}
-        icon={<MaterialIcons name="send" size={18} color={onPrimary} />}
-        loading={busy}
-        disabled={busy}
-        fullWidth
-        onPress={() => {
-          ask().catch(() => undefined);
-        }}
-        testID="club-wa-follower-message-send"
-      />
+      <PinnedActions testID="club-wa-follower-bar">
+        <DuncitButton
+          label={t('directory.clubs.whatsapp.message.send')}
+          icon={<MaterialIcons name="send" size={18} color={onPrimary} />}
+          loading={busy}
+          disabled={busy}
+          fullWidth
+          onPress={() => {
+            ask().catch(() => undefined);
+          }}
+          testID="club-wa-follower-message-send"
+        />
+      </PinnedActions>
       {pending ? (
         <ConfirmDialog
           open

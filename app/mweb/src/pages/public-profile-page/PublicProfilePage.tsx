@@ -6,6 +6,7 @@ import { Alert, Skeleton, Stack, Typography } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBackRounded';
 import { DuncitIconButton } from '@duncit/buttons';
 import ProfileFollowActions from './ProfileFollowActions';
+import ProfileFollowRequest from './ProfileFollowRequest';
 import ProfileActionsMenu from './ProfileActionsMenu';
 import PublicProfileHeader from './PublicProfileHeader';
 import PublicProfileOwnerActions from './PublicProfileOwnerActions';
@@ -27,6 +28,7 @@ const PUBLIC_PROFILE = gql`
       zone
       followers_count
       following_count
+      posts_count
       is_private
       is_following
       follow_status
@@ -106,6 +108,10 @@ export default function PublicProfilePage() {
           </Stack>
         )}
       </Stack>
+
+      {!isOwner && !blocked && u.inbound_request_id && (
+        <ProfileFollowRequest requestId={u.inbound_request_id} onChanged={refetch} />
+      )}
 
       <PublicProfileHeader user={u} viewerId={data?.me?.user_id}>
         {!isOwner && !blocked && <ProfileFollowActions profile={u} onChanged={refetch} />}

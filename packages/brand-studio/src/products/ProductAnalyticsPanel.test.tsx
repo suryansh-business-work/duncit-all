@@ -58,6 +58,14 @@ describe('ProductAnalyticsPanel', () => {
     expect(within(metric('Pods listed in')).getByText('12')).toBeTruthy();
   });
 
+  it('repeats no heading inside a sheet already titled Analytics', async () => {
+    renderWithProviders(<ProductAnalyticsPanel productId="p1" inSheet />, {
+      mocks: [analyticsMock({ data: { myProductAnalytics: analytics() } })],
+    });
+    expect(await screen.findByRole('heading', { name: 'By variant' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Analytics' })).toBeNull();
+  });
+
   it('breaks sales down by variant and by purchase location', async () => {
     renderPanel([analyticsMock({ data: { myProductAnalytics: analytics() } })]);
 

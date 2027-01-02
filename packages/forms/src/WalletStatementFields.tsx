@@ -50,7 +50,10 @@ export interface WalletStatementFieldsProps extends WalletStatementFormFieldsPro
   dateFormat: WalletStatementDateFormat;
   /** The surface's standard date picker (its `DateField`), so the package ships no picker of its own. */
   DateField: ComponentType<WalletStatementDateFieldProps>;
-  /** Put the two custom days side by side from `sm` up. Stacked when off. */
+  /**
+   * Stack the two custom days below `sm` and share a row from there up. When
+   * off they sit side by side wherever both dates fit, and wrap where not.
+   */
   datesInline?: boolean;
 }
 
@@ -109,12 +112,14 @@ export default function WalletStatementFields({
         </Typography>
       ) : (
         <Stack
-          direction={datesInline ? { xs: 'column', sm: 'row' } : 'column'}
-          spacing={2}
+          direction={datesInline ? { xs: 'column', sm: 'row' } : 'row'}
+          spacing={datesInline ? 2 : 1}
+          useFlexGap
+          sx={{ flexWrap: datesInline ? 'nowrap' : 'wrap' }}
           data-testid="statement-custom-days"
         >
           {CUSTOM_DAYS.map((day) => (
-            <Box key={day.name} data-testid={day.testId} sx={{ flex: 1, minWidth: 0 }}>
+            <Box key={day.name} data-testid={day.testId} sx={{ flex: datesInline ? 1 : '1 1 140px', minWidth: 0 }}>
               <Controller
                 control={control}
                 name={day.name}

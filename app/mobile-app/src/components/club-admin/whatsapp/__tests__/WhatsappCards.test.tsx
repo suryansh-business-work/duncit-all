@@ -1,5 +1,5 @@
 import { Text } from 'react-native';
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 import type { ClubWaSettingsSource } from '@duncit/forms/schemas';
 
 import { ClubWhatsappLink } from '@/components/club-admin/whatsapp/ClubWhatsappLink';
@@ -157,6 +157,10 @@ describe('WhatsappPreviewCard', () => {
     expect(screen.getByText('Sunday run at 7')).toBeOnTheScreen();
     expect(screen.getByText('Welcome aboard')).toBeOnTheScreen();
     expect(screen.queryByTestId('club-wa-no-pod')).toBeNull();
+    // The send sits on the screen's pinned bar.
+    expect(
+      within(screen.getByTestId('club-wa-test-bar')).getByTestId('club-wa-send-test'),
+    ).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('club-wa-send-test'));
     expect(sendTest).toHaveBeenCalledTimes(1);
     expect(previewMock).toHaveBeenCalledWith('c1', 'mweb.common.somethingWentWrong');

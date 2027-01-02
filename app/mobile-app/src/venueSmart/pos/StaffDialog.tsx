@@ -123,6 +123,7 @@ export function StaffDialog({ venueId, person, onClose, onSaved, onSetPin }: Rea
           confirmLabel={t('venueSmartPos.staff.remove')}
           cancelLabel={t('venueSmartPos.common.cancel')}
           destructive
+          outline
           onCancel={() => setRemoving(null)}
           onConfirm={() => {
             setRemoving(null);

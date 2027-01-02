@@ -31,7 +31,14 @@ import { useCameras, type CameraListItem } from './useCameras';
 
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
 
-function CameraRow({ camera, onOpen }: Readonly<{ camera: CameraListItem; onOpen: () => void }>) {
+interface CameraRowProps {
+  camera: CameraListItem;
+  /** Every row after the first has a hairline above it. */
+  divided: boolean;
+  onOpen: () => void;
+}
+
+function CameraRow({ camera, divided, onOpen }: Readonly<CameraRowProps>) {
   const { t } = useTranslation();
   const { muted } = useThemeColors();
   const status = cameraStatusCopy(camera);
@@ -48,6 +55,8 @@ function CameraRow({ camera, onOpen }: Readonly<{ camera: CameraListItem; onOpen
       gap={spacing.md}
       minHeight={64}
       paddingVertical={spacing.sm}
+      borderTopWidth={divided ? 1 : 0}
+      borderTopColor="$cardBorder"
     >
       <IconDisc name={status.icon} />
       <YStack flex={1} gap={4}>
@@ -94,11 +103,12 @@ function CamerasBody({ venueId }: Readonly<{ venueId: string }>) {
             hint={t('venueSmartCameras.cameras.emptyHint')}
           />
         ) : (
-          <SurfaceCard gap={4}>
-            {list.map((camera) => (
+          <SurfaceCard gap={0}>
+            {list.map((camera, index) => (
               <CameraRow
                 key={camera.id}
                 camera={camera}
+                divided={index > 0}
                 onOpen={() => navigation.navigate('VenueSmartCamera', { id: camera.id })}
               />
             ))}

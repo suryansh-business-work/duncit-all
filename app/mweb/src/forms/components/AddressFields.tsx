@@ -25,6 +25,8 @@ interface Props<T extends FieldValues> {
   required?: boolean;
   /** Format hint under the pincode field (varies by form's pincode rule). */
   pincodeHint?: string;
+  /** City and pincode side by side even on a phone, with state below (a short dialog form). */
+  pairCityPincode?: boolean;
 }
 
 const PINCODE_INPUT = { inputMode: 'numeric' as const, maxLength: 10 };
@@ -43,9 +45,22 @@ export default function AddressFields<T extends FieldValues>({
   shrinkLabels,
   required = false,
   pincodeHint,
+  pairCityPincode,
 }: Readonly<Props<T>>) {
   const { t } = useTranslation();
   const labelProps = shrinkLabels ? { shrink: true } : undefined;
+  const city = (
+    <RhfTextField control={control} name={names.city} label={t('mweb.address.city')} required={required} autoComplete="address-level2" size={size} sx={fieldSx} slotProps={{ inputLabel: labelProps }} />
+  );
+  const state = (
+    <RhfTextField control={control} name={names.state} label={t('mweb.address.state')} required={required} autoComplete="address-level1" size={size} sx={fieldSx} slotProps={{ inputLabel: labelProps }} />
+  );
+  const pincode = (
+    <RhfTextField control={control} name={names.pincode} label={t('mweb.address.pincode')} required={required} autoComplete="postal-code" hint={pincodeHint} size={size} sx={fieldSx} slotProps={{ inputLabel: labelProps, htmlInput: PINCODE_INPUT }} />
+  );
+  const country = (
+    <RhfTextField control={control} name={names.country} label={t('mweb.address.country')} autoComplete="country-name" size={size} sx={fieldSx} slotProps={{ inputLabel: labelProps }} />
+  );
   return (
     <Stack data-testid="address-fields" spacing={1.5}>
       {/* autoComplete names each part's purpose, so autofill and assistive tech
@@ -53,14 +68,27 @@ export default function AddressFields<T extends FieldValues>({
       <RhfTextField control={control} name={names.line1} label={t('mweb.address.line1')} required={required} autoComplete="address-line1" size={size} sx={fieldSx} slotProps={{ inputLabel: labelProps }} />
       <RhfTextField control={control} name={names.line2} label={t('mweb.address.line2')} autoComplete="address-line2" size={size} sx={fieldSx} slotProps={{ inputLabel: labelProps }} />
       <RhfTextField control={control} name={names.landmark} label={t('mweb.address.landmark')} autoComplete="address-line3" size={size} sx={fieldSx} slotProps={{ inputLabel: labelProps }} />
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-        <RhfTextField control={control} name={names.city} label={t('mweb.address.city')} required={required} autoComplete="address-level2" size={size} sx={fieldSx} slotProps={{ inputLabel: labelProps }} />
-        <RhfTextField control={control} name={names.state} label={t('mweb.address.state')} required={required} autoComplete="address-level1" size={size} sx={fieldSx} slotProps={{ inputLabel: labelProps }} />
-      </Stack>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-        <RhfTextField control={control} name={names.pincode} label={t('mweb.address.pincode')} required={required} autoComplete="postal-code" hint={pincodeHint} size={size} sx={fieldSx} slotProps={{ inputLabel: labelProps, htmlInput: PINCODE_INPUT }}  />
-        <RhfTextField control={control} name={names.country} label={t('mweb.address.country')} autoComplete="country-name" size={size} sx={fieldSx} slotProps={{ inputLabel: labelProps }} />
-      </Stack>
+      {pairCityPincode ? (
+        <>
+          <Stack direction="row" spacing={1.5} data-testid="address-city-pincode" sx={{ '& > *': { flex: 1, minWidth: 0 } }}>
+            {city}
+            {pincode}
+          </Stack>
+          {state}
+          {country}
+        </>
+      ) : (
+        <>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
+            {city}
+            {state}
+          </Stack>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
+            {pincode}
+            {country}
+          </Stack>
+        </>
+      )}
     </Stack>
   );
 }

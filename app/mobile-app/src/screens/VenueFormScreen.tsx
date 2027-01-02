@@ -90,9 +90,6 @@ export function VenueFormScreen() {
             paddingHorizontal={spacing.screen}
             paddingBottom={48}
           >
-            <Text fontSize={13} color="$muted">
-              {t('partners.registerVenuePage.completeEachSection')}
-            </Text>
             {error ? (
               <LoadErrorNotice
                 testID="venue-form-load-error"

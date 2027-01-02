@@ -62,6 +62,7 @@ export const PUBLIC_PAGE_BUNDLE: NestedCatalogue = {
       topSources: 'Top sources',
       topCities: 'Top cities',
       empty: 'No visits yet. Share your link or put the poster up to get started.',
+      summary: '{opens} link opens · {booked} booked',
     },
     range: {
       week: 'Last 7 days',

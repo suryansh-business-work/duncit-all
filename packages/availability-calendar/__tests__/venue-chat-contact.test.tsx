@@ -56,6 +56,9 @@ describe('VenueChatContactSheet', () => {
     expect(card.getByRole('link', { name: 'Phone +91 98000-00000' })).toHaveAttribute('href', 'tel:+919800000000');
     expect(card.getByRole('link', { name: 'Email asha@host.test' })).toHaveAttribute('href', 'mailto:asha@host.test');
     expect(card.queryByText('No phone or email on record')).not.toBeInTheDocument();
+    // The Call and Email buttons reach the same number and address.
+    expect(card.getByRole('link', { name: 'Call Asha Rao' })).toHaveAttribute('href', 'tel:+919800000000');
+    expect(card.getByRole('link', { name: 'Email Asha Rao' })).toHaveAttribute('href', 'mailto:asha@host.test');
     fireEvent.click(card.getByRole('button', { name: 'View profile' }));
     expect(onViewProfile).toHaveBeenCalledWith(host);
   });
@@ -98,7 +101,19 @@ describe('VenueChatContactSheet', () => {
     expect(venueCard.getByText('12 MG Road, Bengaluru')).toBeInTheDocument();
     expect(venueCard.queryByText(/Up to|Ask for/)).not.toBeInTheDocument();
     expect(venueCard.queryByText('No phone or email on record')).not.toBeInTheDocument();
-    expect(venueCard.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(['mailto:events@skyline.test']);
+    // With no number there is no Call button, only the address and Email.
+    expect(venueCard.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+      'mailto:events@skyline.test',
+      'mailto:events@skyline.test',
+    ]);
+    expect(venueCard.queryByRole('link', { name: 'Call Skyline Banquets' })).not.toBeInTheDocument();
+  });
+
+  it('offers Call alone where there is a number and no address', () => {
+    renderSheet({ venue: { ...venue, email: '' } });
+    const card = within(sheet().getByTestId('venue-chat-venue-card'));
+    expect(card.getByRole('link', { name: 'Call Skyline Banquets' })).toHaveAttribute('href', 'tel:08040001000');
+    expect(card.queryByRole('link', { name: 'Email Skyline Banquets' })).not.toBeInTheDocument();
   });
 
   it('names the type alone when the venue gives no capacity', () => {

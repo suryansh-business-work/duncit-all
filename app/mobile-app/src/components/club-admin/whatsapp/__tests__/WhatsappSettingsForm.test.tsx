@@ -139,6 +139,13 @@ describe('WhatsappSettingsForm', () => {
     ).toBeOnTheScreen();
   });
 
+  it('keeps Save on the screen’s pinned bar', () => {
+    mount();
+    expect(
+      within(screen.getByTestId('club-wa-settings-bar')).getByTestId('club-wa-settings-save'),
+    ).toBeOnTheScreen();
+  });
+
   it('opens each page on its own fields, without the hub’s', () => {
     mount({}, { extra: <Text testID="hub-extra">more</Text> });
     open('groups');

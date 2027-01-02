@@ -16,7 +16,7 @@ interface Props {
   productFields: boolean;
   /** The line under the heading saying what this parcel is; none where a fold already says both. */
   note?: string;
-  /** The app layout picks the package type from chips. */
+  /** The app layout picks the package type and the quick fill from chips. */
   phone?: boolean;
 }
 
@@ -42,6 +42,7 @@ export default function PackagingSection({ control, setValue, prefix = '', produ
       )}
       <PackagingFields control={control} setValue={setValue} t={t} prefix={prefix}
         productFields={productFields}
+        markPreset={phone}
         packageTypeField={
           phone && productFields ? (
             <ChipChoiceField

@@ -1034,6 +1034,7 @@ export {
   publicPageHeadlineKey,
   publicPagePosterFileName,
   publicPageQrFileName,
+  publicPageSummary,
   publicPageTableLabelFileName,
   publicPageTableStickersFileName,
   publicPageTiles,
@@ -1623,6 +1624,7 @@ export {
   PACKAGING_PRESETS,
   VOLUMETRIC_DIVISOR,
   chargeableWeightKg,
+  matchingPreset,
   packagingGaps,
   parcelWeights,
   volumetricWeightKg,
@@ -4485,3 +4487,24 @@ export {
 } from './pod-pending-state';
 
 export { compareByInterest, matchingFirst, preferMatching, type InterestMarked } from './interest-order';
+
+export {
+  cascadeRows,
+  categoriesUnder,
+  categoryPath,
+  subsUnder,
+  superCategories,
+  type CascadeCategory,
+  type CascadeLevel,
+  type CascadeRow,
+} from './category-cascade';
+
+export { comparePods, type PodSortBy, type SortablePod } from './pod-sort';
+
+export {
+  chatLastLine,
+  clubChatLine,
+  podChatLine,
+  type ChatLastMessage,
+  type ChatLineTranslate,
+} from './chat-last-line';

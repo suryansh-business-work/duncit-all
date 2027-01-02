@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 
 import { MeetingPhase } from '@/components/survey-onboarding/MeetingPhase';
 import { SlotPicker } from '@/components/survey-onboarding/SlotPicker';
@@ -158,6 +158,7 @@ const meetingProps = {
   busy: false,
   error: null,
   onSubmit: jest.fn(),
+  onBack: jest.fn(),
 };
 
 describe('SlotPicker empty fallback', () => {
@@ -172,7 +173,7 @@ describe('MeetingPhase slot picker', () => {
   it('renders day + slot chips with booked slots disabled, no answer recap', () => {
     const setSelectedSlot = jest.fn();
     renderWithProviders(<MeetingPhase {...meetingProps} setSelectedSlot={setSelectedSlot} />);
-    expect(screen.queryByText('YOUR SURVEY ANSWERS')).toBeNull();
+    expect(screen.queryByTestId('submitted-summary')).toBeNull();
     expect(screen.getByTestId('meeting-phone')).toBeOnTheScreen();
     // Open slot selects; booked slot is inert.
     fireEvent.press(screen.getByTestId('slot-tile-2027-01-04T04:30:00.000Z'));
@@ -219,5 +220,46 @@ describe('MeetingPhase slot picker', () => {
     expect(setExt).toHaveBeenCalledWith('+44');
     expect(setPhone).toHaveBeenCalledWith('9876500000');
     expect(screen.queryByText('From your profile.')).toBeNull();
+  });
+});
+
+describe('MeetingPhase actions and recap', () => {
+  const survey = {
+    id: 'sv1',
+    title: 'Survey',
+    questions: [sec('s1', 'About'), text('years', 'How long?'), text('days', 'Which days?')],
+  } as never;
+
+  it('folds the submitted answers into one row and opens to each question', () => {
+    const answer = makeAnswer({
+      years: { value: '1 – 3 years', values: [] },
+      days: { value: '', values: ['Sat', 'Sun'] },
+    });
+    renderWithProviders(<MeetingPhase {...meetingProps} survey={survey} answer={answer} />);
+    expect(screen.getByTestId('submitted-summary-preview')).toHaveTextContent(
+      '1 – 3 years · Sat, Sun',
+    );
+    const toggle = screen.getByTestId('submitted-summary-toggle');
+    expect(toggle).toHaveProp('aria-expanded', false);
+    expect(screen.queryByText('How long?')).toBeNull();
+    fireEvent.press(toggle);
+    expect(screen.getByTestId('submitted-summary-toggle')).toHaveProp('aria-expanded', true);
+    expect(screen.getByText('How long?')).toBeOnTheScreen();
+    expect(screen.getByText('Which days?')).toBeOnTheScreen();
+  });
+
+  it('keeps Back, Book and the failure on the pinned bar', () => {
+    const onBack = jest.fn();
+    const onSubmit = jest.fn();
+    renderWithProviders(
+      <MeetingPhase {...meetingProps} onBack={onBack} onSubmit={onSubmit} error="Slot taken" />,
+    );
+    const bar = within(screen.getByTestId('meeting-form-bar'));
+    expect(bar.getByText('Slot taken')).toBeOnTheScreen();
+    fireEvent.press(bar.getByTestId('meeting-back'));
+    expect(onBack).toHaveBeenCalledTimes(1);
+    expect(onSubmit).not.toHaveBeenCalled();
+    fireEvent.press(bar.getByTestId('primary-action'));
+    expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 });

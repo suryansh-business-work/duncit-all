@@ -38,6 +38,7 @@ export const VenueSmartTableDocument = gql(`
       seats
       sort
       status
+      status_changed_at
       status_source
       qr_token
       automations {

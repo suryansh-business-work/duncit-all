@@ -131,6 +131,7 @@ export function CameraManage({ camera, onSaved, onDeleted }: Readonly<Props>) {
         confirmLabel={t('venueSmartCameras.cameras.detail.delete')}
         cancelLabel={t('venueSmartCameras.common.cancel')}
         destructive
+        outline
         busy={action.busy}
         onConfirm={() => void remove()}
         onCancel={close}

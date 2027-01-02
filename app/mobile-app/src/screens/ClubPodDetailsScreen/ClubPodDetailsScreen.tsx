@@ -4,10 +4,12 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { coverImageUrl } from '@duncit/utils';
 
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { PodCoverBox } from '@/components/WholePicture';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { NavRow } from '@/components/club-admin/NavRow';
 import {
@@ -47,6 +49,7 @@ export function ClubPodDetailsScreen() {
   const { clubId, podId } = params;
   const detail = useClubPodDetail(podId);
   const pod = detail.pod;
+  const cover = coverImageUrl(pod?.pod_images_and_videos);
   const missing = !detail.isLoading && !detail.hasError && !pod;
   const { color: ink } = useThemeColors();
 
@@ -94,6 +97,7 @@ export function ClubPodDetailsScreen() {
               {t('clubAdmin.editor.notFound')}
             </Text>
           ) : null}
+          {cover ? <PodCoverBox uri={cover} testID="club-pod-detail-cover" /> : null}
           {pod ? (
             <>
               <PodDetailOverview pod={pod} />

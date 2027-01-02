@@ -235,6 +235,8 @@ describe('a new product', () => {
     type('product_name', 'Cotton collar');
     press('listing-parcel-preset-treat-box');
     expect(Number(screen.getByTestId('field-weight_kg').props.value)).toBeGreaterThan(0);
+    expect(screen.getByTestId('listing-parcel-preset-treat-box').props['aria-checked']).toBe(true);
+    expect(screen.getByTestId('listing-parcel-preset-toy-box').props['aria-checked']).toBe(false);
     press('listing-package-type-POLYBAG');
     type('hsn_code', '42a01');
     expect(screen.getByTestId('field-hsn_code').props.value).toBe('4201');
@@ -278,6 +280,7 @@ describe('a new product', () => {
     press('listing-pickup-trigger');
     press('listing-pickup-option-w1');
     expect(screen.getByTestId('listing-pickup-trigger')).toHaveTextContent(/Main store — Pune/);
+    expect(screen.getByTestId('listing-pickup-hint')).toBeOnTheScreen();
     await next(5);
 
     // Preview, then the AI check and the save.
@@ -448,7 +451,10 @@ describe('a saved product', () => {
     expect(screen.getByTestId('brand-product-editor-screen-title')).toHaveTextContent(
       'Cotton collar',
     );
-    expect(screen.getByTestId('product-reviews')).toBeTruthy();
+    // Under the editor there is no sheet title, so the card keeps its heading.
+    expect(
+      within(screen.getByTestId('product-reviews')).getByText('Ratings & reviews'),
+    ).toBeTruthy();
     expect(screen.getByTestId('listing-preview')).toHaveTextContent(/orders of ₹999 or more/);
     expect(screen.getByTestId('listing-submit')).toHaveTextContent('Update listing');
     press('listing-submit');

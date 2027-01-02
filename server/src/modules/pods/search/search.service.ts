@@ -10,10 +10,13 @@ import { matchedFirst, type ViewerInterests } from '@modules/pods/category/categ
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 const SUGGESTION_CAP = 20;
+/** How many clubs each group of the idle search screen may hold. */
+export const BROWSE_LIMIT = 12;
 
 export interface DiscoveryInput {
   query?: string | null;
   category_id?: string | null;
+  browse?: boolean | null;
 }
 
 interface ClubResult {
@@ -87,6 +90,23 @@ async function queryClause(query: string): Promise<Record<string, unknown>> {
   return { $or: or };
 }
 
+/** The idle screen's clubs: those hosting a pod this week, then the most
+ * recently updated of the rest. Each group is capped at BROWSE_LIMIT. */
+async function browseClubs() {
+  const hostingIds = await PodModel.distinct('club_id', {
+    is_active: true,
+    ...POD_VISIBLE_FILTER,
+    ...nextWeek(),
+  });
+  const visible = { is_active: true, ...CLUB_VISIBLE_FILTER };
+  const [hosting, others] = await Promise.all(
+    [{ $in: hostingIds }, { $nin: hostingIds }].map((_id) =>
+      ClubModel.find({ ...visible, _id }).sort({ updated_at: -1 }).limit(BROWSE_LIMIT).lean()
+    )
+  );
+  return [...hosting, ...others];
+}
+
 async function findCandidateClubs(input: DiscoveryInput): Promise<any[]> {
   const query = (input.query ?? '').trim();
   const and: Record<string, unknown>[] = [];
@@ -98,9 +118,15 @@ async function findCandidateClubs(input: DiscoveryInput): Promise<any[]> {
     and.push({ $or: [{ category_id: { $in: ids } }, { super_category_id: { $in: ids } }] });
   }
   if (and.length === 0) {
-    return [];
+    return input.browse ? browseClubs() : [];
   }
   return ClubModel.find({ is_active: true, ...CLUB_VISIBLE_FILTER, $and: and }).lean();
+}
+
+/** Pods starting between now and a week out. */
+function nextWeek() {
+  const now = new Date();
+  return { pod_date_time: { $gte: now, $lte: new Date(now.getTime() + WEEK_MS) } };
 }
 
 async function upcomingPodsByClub(clubIds: string[]): Promise<Map<string, any[]>> {
@@ -108,13 +134,11 @@ async function upcomingPodsByClub(clubIds: string[]): Promise<Map<string, any[]>
   if (clubIds.length === 0) {
     return map;
   }
-  const now = new Date();
-  const until = new Date(now.getTime() + WEEK_MS);
   const docs = await PodModel.find({
     is_active: true,
     ...POD_VISIBLE_FILTER,
     club_id: { $in: clubIds },
-    pod_date_time: { $gte: now, $lte: until },
+    ...nextWeek(),
   }).sort({ pod_date_time: 1 });
   const slugMap = await loadPodClubSlugMap(docs);
   for (const doc of docs) {

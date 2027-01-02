@@ -1,5 +1,7 @@
 import {
   Box,
+  Card,
+  CardContent,
   List,
   ListItem,
   ListItemText,
@@ -35,31 +37,23 @@ function BreakdownList({
 }: Readonly<{ title: string; rows: PublicPageBreakdown[]; testId: string }>) {
   if (rows.length === 0) return null;
   return (
-    <Box
-      data-testid={testId}
-      sx={{
-        flex: 1,
-        minWidth: 0,
-        border: 1,
-        borderColor: 'divider',
-        borderRadius: 2,
-        p: 2,
-      }}
-    >
-      <Typography variant="subtitle2" component="h4">
-        {title}
-      </Typography>
-      <List dense disablePadding>
-        {rows.slice(0, TOP_ROWS).map((row) => (
-          <ListItem key={row.label} disableGutters data-testid={`${testId}-${row.label}`}>
-            <ListItemText primary={row.label} />
-            <Typography variant="body2" sx={{ fontWeight: 700 }}>
-              {row.count}
-            </Typography>
-          </ListItem>
-        ))}
-      </List>
-    </Box>
+    <Card variant="outlined" data-testid={testId} sx={{ flex: 1, minWidth: 0 }}>
+      <CardContent>
+        <Typography variant="subtitle1" component="h4" sx={{ fontWeight: 700 }}>
+          {title}
+        </Typography>
+        <List dense disablePadding>
+          {rows.slice(0, TOP_ROWS).map((row) => (
+            <ListItem key={row.label} disableGutters data-testid={`${testId}-${row.label}`}>
+              <ListItemText primary={row.label} sx={{ color: 'text.secondary' }} />
+              <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                {row.count}
+              </Typography>
+            </ListItem>
+          ))}
+        </List>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -73,11 +67,15 @@ export function PublicPageStatsPanel({ insights, days, onDaysChange }: Readonly<
 
   return (
     <Stack spacing={2} data-testid="public-page-stats">
-      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
-        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>
-          {t('publicPage.stats.title')}
-        </Typography>
-        {!phone && (
+      {/* A phone shows the numbers on their own screen, which carries the title. */}
+      {!phone && (
+        <Stack
+          direction="row"
+          sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 2 }}
+        >
+          <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>
+            {t('publicPage.stats.title')}
+          </Typography>
           <TextField
             select
             size="small"
@@ -93,8 +91,8 @@ export function PublicPageStatsPanel({ insights, days, onDaysChange }: Readonly<
               </MenuItem>
             ))}
           </TextField>
-        )}
-      </Stack>
+        </Stack>
+      )}
       {phone && (
         <Stack
           direction="row"

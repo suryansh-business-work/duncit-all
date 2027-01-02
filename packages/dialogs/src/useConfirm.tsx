@@ -12,6 +12,8 @@ export interface ConfirmOptions {
   destructive?: boolean;
   /** Explicit confirm-button color; wins over `destructive`. */
   confirmColor?: ConfirmColor;
+  /** Draws the confirm button as an outline in its color instead of filled. */
+  outlined?: boolean;
 }
 
 type Resolver = (value: boolean) => void;
@@ -59,6 +61,7 @@ export function ConfirmProvider({ children }: Readonly<ProviderProps>) {
         cancelLabel={options?.cancelLabel}
         destructive={options?.destructive}
         confirmColor={options?.confirmColor}
+        outlined={options?.outlined}
         onClose={() => resolve(false)}
         onConfirm={() => resolve(true)}
       />

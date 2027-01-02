@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router';
 import { Chip, Stack, Typography } from '@mui/material';
 import GroupsIcon from '@mui/icons-material/Groups';
+import { podChatLine } from '@duncit/utils';
+import { useTranslation } from '../../i18n/useTranslation';
 import { podStatus, podStatusChip } from '../../utils/podStatus';
 import { formatDateTime } from '../../utils/dateFormat';
 import ChatRoomRowShell from './ChatRoomRowShell';
@@ -11,8 +13,9 @@ interface RowProps {
   onOpen: (id: string) => void;
 }
 
-/** One chat room card: cover, pod title, when, status and who is in it. */
+/** One chat room card: cover, pod title, last line, when, status and who is in it. */
 function ChatRoomRow({ room, onOpen }: Readonly<RowProps>) {
+  const { t } = useTranslation();
   const statusChip = podStatusChip(podStatus(room.pod_date_time, room.pod_end_date_time));
   return (
     <ChatRoomRowShell
@@ -23,7 +26,15 @@ function ChatRoomRow({ room, onOpen }: Readonly<RowProps>) {
       unreadCount={room.unread_count}
       onOpen={() => onOpen(room.id)}
     >
-      <Typography variant="body2" noWrap sx={{ color: 'text.secondary', fontSize: '0.8125rem' }}>
+      <Typography
+        variant="body2"
+        noWrap
+        data-testid={`chat-room-last-${room.id}`}
+        sx={{ color: 'text.secondary', fontSize: '0.8125rem' }}
+      >
+        {podChatLine(room, t)}
+      </Typography>
+      <Typography variant="caption" noWrap sx={{ display: 'block', color: 'text.secondary' }}>
         {room.pod_date_time ? formatDateTime(room.pod_date_time) : 'Pod chat'}
       </Typography>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 0.5 }}>

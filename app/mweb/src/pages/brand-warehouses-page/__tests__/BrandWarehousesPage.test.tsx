@@ -1,10 +1,13 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
+import { MY_BRAND_WAREHOUSES, SYNC_MY_WAREHOUSES } from '@duncit/brand-studio';
+import type { ScriptedAnswer } from '@duncit/brand-studio/test-link';
 import BrandWarehousesPage from '..';
-import { MY_BRAND_OPTIONS, MY_BRAND_WAREHOUSES, SYNC_MY_BRAND_WAREHOUSES } from '../queries';
+import { renderBrandPage } from '../../brand-studio-shared/__tests__/renderBrandPage';
+import { MY_BRAND_OPTIONS } from '../queries';
 
 const warehouse = (id: string, over: Record<string, unknown> = {}) => ({
   __typename: 'BrandPickupLocation',
@@ -21,6 +24,13 @@ const warehouse = (id: string, over: Record<string, unknown> = {}) => ({
   review_status: 'APPROVED',
   shiprocket_registered: true,
   shiprocket_error: '',
+  owner_kind: 'BRAND',
+  brand_id: 'b1',
+  email: 'asha@paws.example.com',
+  country: 'India',
+  is_active: true,
+  shiprocket_pickup_id: '',
+  updated_at: '2027-01-01T00:00:00.000Z',
   ...over,
 });
 
@@ -29,11 +39,11 @@ const brandsMock = (brands: Array<{ id: string; brand_name: string }>): MockedRe
   result: { data: { myEcommBrands: brands.map((b) => ({ __typename: 'EcommBrand', ...b })) } },
 });
 const listMock = (brandId: string, rows: unknown[]): MockedResponse => ({
-  request: { query: MY_BRAND_WAREHOUSES, variables: { brandId } },
+  request: { query: MY_BRAND_WAREHOUSES, variables: { brand_doc_id: brandId } },
   result: { data: { myBrandPickupLocations: rows } },
 });
 const syncMock = (brandId: string, result: Record<string, unknown>): MockedResponse => ({
-  request: { query: SYNC_MY_BRAND_WAREHOUSES, variables: { brandId } },
+  request: { query: SYNC_MY_WAREHOUSES, variables: { brand_doc_id: brandId } },
   result: {
     data: { syncMyBrandPickupLocations: { __typename: 'BrandPickupSync', synced_at: 'now', warehouses: [], ...result } },
   },
@@ -127,5 +137,78 @@ describe('BrandWarehousesPage', () => {
   it('says why the brands did not load', async () => {
     renderPage([{ request: { query: MY_BRAND_OPTIONS }, error: new Error('Network down') }]);
     expect(await screen.findByTestId('brand-warehouses-error')).toHaveTextContent('Network down');
+  });
+});
+
+/** The page answered operation by operation, for the changes it makes. */
+const openDesk = (rows: unknown[], answers: Record<string, ScriptedAnswer> = {}) =>
+  renderBrandPage(<BrandWarehousesPage />, {
+    path: '/products/warehouses',
+    route: '/products/warehouses',
+    answers: {
+      MwebBrandOptions: { myEcommBrands: [{ __typename: 'EcommBrand', id: 'b1', brand_name: 'Paws' }] },
+      MyBrandPickupLocations: { myBrandPickupLocations: rows },
+      MyBrandPickupLocationUsage: { myBrandPickupLocationUsage: { __typename: 'PickupUsage', count: 0, products: [] } },
+      ...answers,
+    },
+  });
+
+const named = (sent: ReturnType<typeof openDesk>, name: string) => sent.filter((op) => op.name === name);
+
+describe('BrandWarehousesPage changes', () => {
+  it('adds a pickup address from the pinned button, through the New sheet', async () => {
+    openDesk([]);
+    fireEvent.click(await screen.findByTestId('brand-warehouses-add'));
+    const sheet = within(await screen.findByTestId('warehouse-sheet'));
+    expect(sheet.getByText('New pickup address')).toBeInTheDocument();
+    expect(sheet.getByLabelText(/Address nickname/)).toHaveValue('');
+    fireEvent.click(sheet.getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByText('New pickup address')).toBeNull());
+  });
+
+  it('saves an edit, closes the sheet and says so', async () => {
+    const sent = openDesk([warehouse('w1')], { SaveMyBrandPickupLocation: { saveMyBrandPickupLocation: warehouse('w1') } });
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit WH w1' }));
+    expect(await screen.findByText('Edit pickup address')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Save pickup address' }));
+    expect(await screen.findByTestId('brand-warehouses-notice')).toHaveTextContent('Pickup address saved.');
+    await waitFor(() => expect(screen.queryByText('Edit pickup address')).toBeNull());
+    expect(named(sent, 'SaveMyBrandPickupLocation')[0].variables).toMatchObject({ brand_doc_id: 'b1', id: 'w1' });
+  });
+
+  it('makes another address primary, and shows the server refusal when it cannot', async () => {
+    const sent = openDesk([warehouse('w1')], { SetDefaultMyBrandPickupLocation: new Error('Approve it first.') });
+    fireEvent.click(await screen.findByRole('button', { name: 'Make WH w1 the primary pickup address' }));
+    expect(await screen.findByTestId('brand-warehouses-notice')).toHaveTextContent('Approve it first.');
+    expect(named(sent, 'SetDefaultMyBrandPickupLocation')[0].variables).toEqual({ brand_doc_id: 'b1', id: 'w1' });
+  });
+
+  it('asks before switching an address off', async () => {
+    const sent = openDesk([warehouse('w1')], {
+      SetMyBrandPickupLocationActive: { setMyBrandPickupLocationActive: warehouse('w1', { is_active: false }) },
+    });
+    fireEvent.click(await screen.findByRole('switch', { name: /WH w1/ }));
+    expect(await screen.findByText('Disable pickup address')).toBeInTheDocument();
+    expect(named(sent, 'SetMyBrandPickupLocationActive')).toHaveLength(0);
+    await waitFor(() => expect(screen.getByTestId('pickup-removal-confirm')).toBeEnabled());
+    fireEvent.click(screen.getByTestId('pickup-removal-confirm'));
+    await waitFor(() => expect(named(sent, 'SetMyBrandPickupLocationActive')[0].variables).toEqual({ brand_doc_id: 'b1', id: 'w1', active: false }));
+  });
+
+  it('deletes an address after checking what ships from it', async () => {
+    const sent = openDesk([warehouse('w1')], { DeleteMyBrandPickupLocation: { deleteMyBrandPickupLocation: true } });
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete WH w1' }));
+    await waitFor(() => expect(screen.getByTestId('pickup-removal-confirm')).toBeEnabled());
+    fireEvent.click(screen.getByTestId('pickup-removal-confirm'));
+    expect(await screen.findByTestId('brand-warehouses-notice')).toHaveTextContent('Pickup address deleted.');
+    expect(named(sent, 'DeleteMyBrandPickupLocation')).toHaveLength(1);
+  });
+
+  it('says what an inactive, rejected address means, and an awaiting one', async () => {
+    openDesk([warehouse('w1', { is_active: false, review_status: 'REJECTED' }), warehouse('w2', { review_status: 'PENDING' })]);
+    expect(await screen.findByTestId('pickup-inactive-w1')).toHaveTextContent('Inactive');
+    expect(screen.getByTestId('pickup-review-hint-w1')).toHaveTextContent(/rejected/i);
+    expect(screen.getByTestId('pickup-review-hint-w2')).toHaveTextContent(/approv/i);
+    expect(screen.queryByTestId('pickup-inactive-w2')).toBeNull();
   });
 });

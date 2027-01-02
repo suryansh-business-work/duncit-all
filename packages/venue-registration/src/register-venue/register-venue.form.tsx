@@ -1,4 +1,5 @@
-import { Alert, Box, Card, CardContent, Stack } from '@mui/material';
+import type { ReactNode } from 'react';
+import { Alert, Box, Card, CardContent, Stack, Typography } from '@mui/material';
 import SectionRail from '../sections/SectionRail';
 import VenueDetailsSection from '../sections/VenueDetailsSection';
 import DocumentsSection from '../sections/DocumentsSection';
@@ -29,6 +30,8 @@ interface Props {
   mode: RegisterVenueMode;
   onPersisted: () => Promise<unknown>;
   onSubmitted: (venueId: string) => void;
+  /** One line on how to fill the form, drawn under the section tabs. */
+  intro?: ReactNode;
 }
 
 export default function RegisterVenueForm({
@@ -39,6 +42,7 @@ export default function RegisterVenueForm({
   mode,
   onPersisted,
   onSubmitted,
+  intro,
 }: Readonly<Props>) {
   const { form, active, setActive, error, saved, busy, venueId, sectionState, saveSection, saveApprovedSection, submitAll } =
     useRegisterVenueForm({
@@ -66,6 +70,11 @@ export default function RegisterVenueForm({
         sx={{ flex: 1, minWidth: 0, borderWidth: { xs: 0, md: 1 }, bgcolor: { xs: 'transparent', md: 'background.paper' } }}
       >
         <CardContent sx={{ p: { xs: 0, md: 3 }, '&:last-child': { pb: { xs: 0, md: 3 } } }}>
+          {intro && (
+            <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }} data-testid="register-venue-intro">
+              {intro}
+            </Typography>
+          )}
           <fieldset
             disabled={viewOnly}
             aria-disabled={viewOnly}

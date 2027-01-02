@@ -3,12 +3,12 @@ import { Text, XStack, YStack } from 'tamagui';
 import {
   PACKAGE_TYPES,
   PACKAGING_PRESETS,
+  matchingPreset,
   parcelWeights,
   type PackagingPreset,
 } from '@duncit/utils';
 
 import { ChipSelectField } from '@/components/create-pod/ChipSelectField';
-import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
 import { FormCheckbox } from '@/forms/components/FormCheckbox';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -92,12 +92,13 @@ export function PackagingFields({ form, variant, note }: Readonly<Props>) {
     control,
     name: [path('weight_kg'), path('length_cm'), path('breadth_cm'), path('height_cm')],
   });
-  const weights = parcelWeights({
+  const dims = {
     weight_kg: Number(weight),
     length_cm: Number(length),
     breadth_cm: Number(breadth),
     height_cm: Number(height),
-  });
+  };
+  const weights = parcelWeights(dims);
   const vars = { kg: weights.chargeable };
 
   // Written as text, exactly what typing into the box gives.
@@ -120,24 +121,18 @@ export function PackagingFields({ form, variant, note }: Readonly<Props>) {
           </Text>
         </YStack>
       ) : null}
-      <YStack gap={8}>
-        <Text fontSize={13} fontWeight="600" color="$color">
-          {t('packaging.presets')}
-        </Text>
-        <XStack gap={8} flexWrap="wrap">
-          {PACKAGING_PRESETS.map((preset) => (
-            <DuncitButton
-              key={preset.id}
-              label={t(preset.labelKey)}
-              variant="outline"
-              tone="neutral"
-              size="sm"
-              testID={`${testID}-preset-${preset.id}`}
-              onPress={() => applyPreset(preset)}
-            />
-          ))}
-        </XStack>
-      </YStack>
+      <ChipSelectField
+        label={t('packaging.presets')}
+        options={PACKAGING_PRESETS.map((preset) => ({
+          value: preset.id,
+          label: t(preset.labelKey),
+        }))}
+        value={matchingPreset(dims)?.id ?? ''}
+        onChange={(id) => {
+          for (const preset of PACKAGING_PRESETS.filter((p) => p.id === id)) applyPreset(preset);
+        }}
+        testID={`${testID}-preset`}
+      />
       <XStack flexWrap="wrap" gap={12}>
         {DIMS.map(({ key, label }) => (
           <YStack key={key} width={key === 'weight_kg' ? '100%' : '47%'}>

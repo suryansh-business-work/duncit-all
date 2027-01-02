@@ -23,6 +23,7 @@ import StillNeedHelpDialog from './support-hub/StillNeedHelpDialog';
 import SupportFeatureOff from './support-hub/SupportFeatureOff';
 import { PUBLIC_FAQS } from './support-hub/faqQueries';
 import { useFeatureFlag } from '../hooks/useFeatureFlag';
+import GroupLabel from '../components/GroupLabel';
 import SectionHeader from '../components/SectionHeader';
 import HowToBookLink from '../components/how-to-book/HowToBookLink';
 import { RISE_CHILDREN_SX } from '../components/motion/riseChildren';
@@ -78,7 +79,6 @@ export default function FaqsPage() {
   return (
     <SupportShell title={t('mweb.meta.faqs.title')}>
       <Stack spacing={2.5} data-testid="faqs-screen">
-        <HowToBookLink />
         <TextField
           fullWidth
           size="small"
@@ -105,31 +105,36 @@ export default function FaqsPage() {
           }}
         />
 
+        <HowToBookLink />
+
         {groups.length > 0 && (
-          <Stack direction="row" spacing={1} sx={{ overflowX: 'auto', pb: 0.5, '&::-webkit-scrollbar': { display: 'none' } }}>
-            <Chip
-              data-testid="faqs-filter-all"
-              label={t('mweb.common.all')}
-              color={activeSuper === 'ALL' ? 'primary' : 'default'}
-              aria-pressed={activeSuper === 'ALL'}
-              onClick={() => setActiveSuper('ALL')}
-              sx={chipSx(activeSuper === 'ALL')}
-            />
-            {groups.map((g) => {
-              const id = g.super_category?.id ?? 'GENERIC';
-              const label = g.super_category?.name ?? 'General';
-              return (
-                <Chip
-                  key={id}
-                  data-testid={`faqs-filter-${id}`}
-                  label={label}
-                  color={activeSuper === id ? 'primary' : 'default'}
-                  aria-pressed={activeSuper === id}
-                  onClick={() => setActiveSuper(id)}
-                  sx={chipSx(activeSuper === id)}
-                />
-              );
-            })}
+          <Stack spacing={1}>
+            <GroupLabel testId="faqs-topics-header" title={t('mweb.supportHub.topics')} />
+            <Stack direction="row" spacing={1} sx={{ overflowX: 'auto', pb: 0.5, '&::-webkit-scrollbar': { display: 'none' } }}>
+              <Chip
+                data-testid="faqs-filter-all"
+                label={t('mweb.common.all')}
+                color={activeSuper === 'ALL' ? 'primary' : 'default'}
+                aria-pressed={activeSuper === 'ALL'}
+                onClick={() => setActiveSuper('ALL')}
+                sx={chipSx(activeSuper === 'ALL')}
+              />
+              {groups.map((g) => {
+                const id = g.super_category?.id ?? 'GENERIC';
+                const label = g.super_category?.name ?? 'General';
+                return (
+                  <Chip
+                    key={id}
+                    data-testid={`faqs-filter-${id}`}
+                    label={label}
+                    color={activeSuper === id ? 'primary' : 'default'}
+                    aria-pressed={activeSuper === id}
+                    onClick={() => setActiveSuper(id)}
+                    sx={chipSx(activeSuper === id)}
+                  />
+                );
+              })}
+            </Stack>
           </Stack>
         )}
 

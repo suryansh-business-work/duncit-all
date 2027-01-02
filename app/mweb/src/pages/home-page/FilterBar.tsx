@@ -13,7 +13,7 @@ interface Props {
   setDateFilter: (v: DateFilter) => void;
   sortBy: SortBy;
   setSortBy: (v: SortBy) => void;
-  /** Off where the page fixes the order itself — the full pod lists keep a
+  /** Off where the page fixes the order itself — Happening nearby keeps a
    * stable order so the "See all" `?from=N` jump lands on the right pod, which
    * would make a sort control here do nothing. */
   showSort?: boolean;

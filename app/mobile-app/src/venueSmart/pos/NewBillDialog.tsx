@@ -99,6 +99,7 @@ export function NewBillDialog({
               <SectionTitle>{t('venueSmartPos.newBill.guests')}</SectionTitle>
               <QtyStepper
                 testID="pos-new-bill-guests"
+                spread
                 name={t('venueSmartPos.newBill.guest')}
                 min={1}
                 max={VENUE_POS_GUESTS_MAX}

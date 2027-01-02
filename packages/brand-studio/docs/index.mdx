@@ -12,6 +12,16 @@ exports:
   - 'BrandStudioHost'
   - 'BrandWizardRoute'
   - 'BrandSettingsPage'
+  - 'usePickupActions'
+  - 'DeleteWarehouseDialog'
+  - 'useWarehouseEditor'
+  - 'WarehouseForm'
+  - 'WarehouseCardProps'
+  - 'PickupNotice'
+  - 'BrandWarehouse'
+  - 'WarehouseSyncResult'
+  - 'MY_BRAND_WAREHOUSES'
+  - 'SYNC_MY_WAREHOUSES'
   - 'BrandDeleteButton'
   - 'BrandPauseDialog'
   - 'DeletionStateChip'
@@ -78,6 +88,19 @@ app wants them, still inside the form.
 
 `useListingManager` holds the row actions (pause, delete, withdraw, quantity), so both drawings do
 the same thing. `ListingStatus` shows a switched-off listing as Paused, never as Approved.
+
+## Pickup addresses on a page of your own
+
+`BrandSettingsPage` is the whole settings screen. An app that draws its own list (mWeb's Pickup
+Addresses, `/products/warehouses`) takes the parts: `MY_BRAND_WAREHOUSES` and `SYNC_MY_WAREHOUSES`,
+`useWarehouseEditor` with `WarehouseForm` to add or edit, and `usePickupActions` with
+`DeleteWarehouseDialog` to make primary, switch on or off and delete.
+
+```tsx
+const actions = usePickupActions(brandId, refetch);
+const editor = useWarehouseEditor(brandId, refetch);
+// editor.open('new') or editor.open(warehouse), then <WarehouseForm onSave={editor.save} ... />
+```
 
 ## Where the rules live
 

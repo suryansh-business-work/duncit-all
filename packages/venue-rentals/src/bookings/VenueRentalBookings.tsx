@@ -49,6 +49,7 @@ export default function VenueRentalBookings({ venueId, surface, links, uploadSur
       updateRowRef={updateRowRef}
       renderActions={renderActions}
       detail={detail}
+      wordedOpen
     >
       <MarkRentalDialog booking={marking} onClose={() => setMarking(null)} onMarked={(row) => updateRowRef.current?.(row)} />
     </RentalBookingsBoard>

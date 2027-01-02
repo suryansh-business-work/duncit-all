@@ -28,8 +28,8 @@ interface Props {
 }
 
 /**
- * Contact, billing and GST as compact rows, each opening its sheet. The gift
- * card checkout keeps them inline. mWeb twin: checkout-page/CheckoutDetailRows.
+ * Contact, billing and GST as compact rows, each opening its sheet — on the pod,
+ * product and gift card checkouts. mWeb twin: checkout-page/CheckoutDetailRows.
  */
 export function CheckoutDetailRows({
   control,

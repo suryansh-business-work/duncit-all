@@ -6,7 +6,6 @@ import {
   FormControlLabel,
   FormLabel,
   Link,
-  MenuItem,
   Radio,
   RadioGroup,
   Slider,
@@ -16,7 +15,7 @@ import {
 import { Link as RouterLink } from 'react-router';
 import { Controller, type Control, type UseFormSetValue, type UseFormWatch } from 'react-hook-form';
 import { RhfTextField } from '@duncit/forms';
-import { COMMISSION_RANGE, pickupUnusableReason } from '@duncit/forms/schemas';
+import { COMMISSION_RANGE } from '@duncit/forms/schemas';
 import {
   MY_BRAND_WAREHOUSES,
   isWarehouseUsable,
@@ -28,6 +27,7 @@ import OptionsEditor from './OptionsEditor';
 import VariantTabs from './VariantTabs';
 import ListProductsPreview from './ListProductsPreview';
 import PackagingSection from './PackagingSection';
+import PickupFields from './PickupFields';
 import CommissionGstNote from './CommissionGstNote';
 import GstRateField from './GstRateField';
 import { useTranslation } from '@duncit/app-settings';
@@ -75,7 +75,7 @@ export function StepBody({ step, brandId, control, watch, setValue, onPickImage,
     return <CommissionField control={control} phone={phone} />;
   }
   if (step === 4) {
-    return <DeliveryField control={control} brandId={brandId} />;
+    return <DeliveryField control={control} brandId={brandId} phone={phone} />;
   }
   return <ListProductsPreview values={watch()} brandId={brandId} phone={phone} />;
 }
@@ -121,7 +121,7 @@ function PickupWarning({ brandId, message }: Readonly<{ brandId: string; message
   );
 }
 
-function DeliveryField({ control, brandId }: Readonly<{ control: Control<ProductListingValues>; brandId: string }>) {
+function DeliveryField({ control, brandId, phone }: Readonly<{ control: Control<ProductListingValues>; brandId: string; phone?: boolean }>) {
   const { t } = useTranslation();
   const { data, loading } = useQuery<any>(MY_BRAND_WAREHOUSES, {
     variables: { brand_doc_id: brandId },
@@ -150,30 +150,7 @@ function DeliveryField({ control, brandId }: Readonly<{ control: Control<Product
       {!loading && warehouses.length > 0 && approvedWarehouses.length === 0 && (
         <PickupWarning brandId={brandId} message={t('partners.listProductsPage.noApprovedPickup')} />
       )}
-      <RhfTextField
-        control={control}
-        name="pickup_location_id"
-        label={t('partners.listProductsPage.shipFromWarehouse')}
-        select
-        required
-        hint={t('partners.listProductsPage.pickupHint')}
-      >
-        {warehouses.map((warehouse) => (
-          <MenuItem key={warehouse.id} value={warehouse.id} disabled={!isWarehouseUsable(warehouse)}>
-            {warehouse.nickname} — {warehouse.city}
-            {pickupUnusableReason(t, warehouse) && ` (${pickupUnusableReason(t, warehouse)})`}
-          </MenuItem>
-        ))}
-      </RhfTextField>
-      <RhfTextField
-        control={control}
-        name="free_delivery_above"
-        label={t('partners.listProductsPage.freeDeliveryAbove')}
-        type="number"
-        slotProps={{ htmlInput: { min: 0, step: 1, inputMode: 'numeric' } }}
-        hint={t('partners.listProductsPage.freeDeliveryHint')}
-        sx={{ maxWidth: 320 }}
-      />
+      <PickupFields control={control} warehouses={warehouses} phone={phone} />
       <Alert severity="info">
         {t('partners.listProductsPage.shiprocketNote')}
       </Alert>

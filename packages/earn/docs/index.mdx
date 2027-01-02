@@ -130,6 +130,12 @@ gate (Earn onboarding) walks the same category picker and survey:
 
 At phone width each answer of a choice question is a card, outlined once picked.
 
+A surface that pins its main action (a `PinnedActionProvider` from `@duncit/ui/pinned-action`
+above the flow: mWeb) gets the app's look. Each category level is a row of pills (`CategoryChips`:
+a radiogroup, hidden while it has nothing to choose) instead of a search field, and Continue,
+Back / Next / Submit (with their warning) sit on the host's bar (`category-step-bar`,
+`survey-stepper-bar`), Back soft and narrow. The Partners portal provides no bar and is unchanged.
+
 | Element | `data-testid` |
 | --- | --- |
 | The page body / Back | `host-apply-screen`, `host-apply-back` |

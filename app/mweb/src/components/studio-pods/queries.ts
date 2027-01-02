@@ -75,6 +75,12 @@ export const CLUB_STUDIO_PODS = gql`
       ${STUDIO_POD_FIELDS}
       owner_id: club_id
       owner_name: club_name
+      pod_image_url
+      attendance {
+        attended_seats
+        booked_seats
+        recorded
+      }
     }
     studioSummary: myClubPodsSummary(club_id: $club_id) {
       ${STUDIO_SUMMARY_FIELDS}

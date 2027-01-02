@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 
+import { ToggleSavedPodDocument } from '@/graphql/explore';
 import { MySavedPodsDocument } from '@/graphql/saved';
 import { graphqlRequest } from '@/services/graphql.client';
 import type { SavedSort } from '@/utils/saved-filter';
@@ -19,7 +20,8 @@ interface SavedPodsArgs {
 /**
  * The viewer's saved pods, driven entirely by the server: a debounced (350ms)
  * search plus the category filter and sort. Mirrors useSearch — request
- * sequencing drops stale responses when the args change mid-flight.
+ * sequencing drops stale responses when the args change mid-flight. `unsave`
+ * removes one pod (mWeb twin: useUnsavePod).
  */
 export function useSavedPods({ search, categoryId, sort }: SavedPodsArgs) {
   const [pods, setPods] = useState<SavedPod[]>([]);
@@ -57,5 +59,25 @@ export function useSavedPods({ search, categoryId, sort }: SavedPodsArgs) {
 
   useRefreshRegistration(refetch);
 
-  return { pods, isLoading, error };
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [unsaveFailed, setUnsaveFailed] = useState(false);
+
+  // The server's mutation is a toggle, so a pod already removed elsewhere comes
+  // back saved — it is toggled once more, and the intent (not saved) holds.
+  const unsave = useCallback(async (podDocId: string) => {
+    setBusyId(podDocId);
+    setUnsaveFailed(false);
+    const toggle = () => graphqlRequest(ToggleSavedPodDocument, { podDocId }, { auth: true });
+    try {
+      const first = await toggle();
+      if (first.toggleSavedPod.saved) await toggle();
+      setPods((current) => current.filter((pod) => pod.id !== podDocId));
+    } catch {
+      setUnsaveFailed(true);
+    } finally {
+      setBusyId(null);
+    }
+  }, []);
+
+  return { pods, isLoading, error, unsave, busyId, unsaveFailed };
 }

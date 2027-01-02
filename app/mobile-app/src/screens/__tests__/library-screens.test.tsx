@@ -120,6 +120,33 @@ describe('SavedScreen', () => {
       .mockReturnValue({ pods: [pod('1')], isLoading: false, error: undefined });
   });
 
+  it('removes a saved pod from its bookmark and says when that failed', () => {
+    const unsave = jest.fn();
+    mockedSaved.mockReturnValue({
+      pods: [pod('1')],
+      isLoading: false,
+      error: undefined,
+      unsave,
+      busyId: null,
+      unsaveFailed: true,
+    });
+    renderWithProviders(<SavedScreen />);
+    expect(screen.getByTestId('saved-unsave-error')).toBeOnTheScreen();
+    fireEvent.press(screen.getByLabelText('Remove Pod 1 from saved'));
+    expect(unsave).toHaveBeenCalledWith('1');
+    expect(mockOpenPod).not.toHaveBeenCalled();
+  });
+
+  it('keeps the venue on the compact row', () => {
+    mockedSaved.mockReturnValue({
+      pods: [{ ...(pod('1') as object), place_label: 'Cubbon Park', place_detail: 'Gate 2' }],
+      isLoading: false,
+      error: undefined,
+    });
+    renderWithProviders(<SavedScreen />);
+    expect(screen.getByText(/Cubbon Park · Gate 2/)).toBeOnTheScreen();
+  });
+
   it('opens a saved pod and shows the empty + loading states', () => {
     const { rerender } = renderWithProviders(<SavedScreen />);
     fireEvent.press(screen.getByTestId('pod-card-p-1'));

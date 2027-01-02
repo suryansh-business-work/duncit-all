@@ -1,9 +1,11 @@
 import { Share } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
 import { venuePosRowsText, venuePosShiftRows } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import type { VsPosShiftFragment } from '@/generated/graphql/graphql';
 import { useDateFormat } from '@/hooks/useDateFormat';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 
@@ -13,9 +15,11 @@ import { money } from './money';
 export function ShareShift({
   shift,
   testID,
-}: Readonly<{ shift: VsPosShiftFragment; testID: string }>) {
+  soft = false,
+}: Readonly<{ shift: VsPosShiftFragment; testID: string; soft?: boolean }>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
+  const { accent } = useThemeColors();
   const share = () => {
     const title = t('venueSmartPos.summary.title');
     const rows = venuePosShiftRows(t, shift, {
@@ -28,8 +32,9 @@ export function ShareShift({
     <DuncitButton
       testID={testID}
       label={t('venueSmartPos.summary.share')}
-      variant="outline"
+      variant={soft ? 'soft' : 'outline'}
       tone="neutral"
+      icon={soft ? <MaterialIcons name="ios-share" size={18} color={accent} /> : undefined}
       fullWidth
       onPress={share}
     />

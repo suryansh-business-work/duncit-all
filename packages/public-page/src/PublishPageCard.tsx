@@ -15,6 +15,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { publicPageErrorKey, type PublicPageKind } from '@duncit/utils';
 import { useHeldValue } from '@duncit/ui';
 import { PublishedLinkPanel } from './PublishedLinkPanel';
+import { PublishedLinkRows } from './PublishedLinkRows';
 import { PublicPageStatsPanel } from './PublicPageStatsPanel';
 import { PageTrackingRow } from './PageTrackingRow';
 import { CardHeading } from './CardHeading';
@@ -53,6 +54,7 @@ function PublishPageCardBody({ kind, refId, title }: Readonly<PublishPageCardPro
   });
   const notice = useHeldValue(actions.notice);
   const link = page.insights?.link ?? null;
+  const downloadTableLabel = kind === 'VENUE' ? actions.downloadTableLabel : undefined;
 
   const body = () => {
     if (page.loading)
@@ -111,15 +113,8 @@ function PublishPageCardBody({ kind, refId, title }: Readonly<PublishPageCardPro
           onDownloadQr={() => actions.downloadQr(link)}
           onDownloadPoster={actions.downloadPoster}
           tableLabelLoading={actions.tableLabelLoading}
-          onDownloadTableLabel={kind === 'VENUE' ? actions.downloadTableLabel : undefined}
+          onDownloadTableLabel={downloadTableLabel}
           onShare={canShare ? () => actions.shareLink(link) : undefined}
-          extraRows={
-            <PageTrackingRow
-              insights={page.insights}
-              days={page.days}
-              onDaysChange={page.setDays}
-            />
-          }
         />
         {!phone && (
           <PublicPageStatsPanel
@@ -132,14 +127,41 @@ function PublishPageCardBody({ kind, refId, title }: Readonly<PublishPageCardPro
     );
   };
 
+  // A phone keeps the downloads and the numbers in a card of their own.
+  const rows = () => {
+    if (!phone || page.loading || page.error || !page.insights?.published || !link) return null;
+    return (
+      <Card variant="outlined">
+        <CardContent>
+          <PublishedLinkRows
+            posterLoading={actions.posterLoading}
+            onDownloadQr={() => actions.downloadQr(link)}
+            onDownloadPoster={actions.downloadPoster}
+            tableLabelLoading={actions.tableLabelLoading}
+            onDownloadTableLabel={downloadTableLabel}
+          >
+            <PageTrackingRow
+              insights={page.insights}
+              days={page.days}
+              onDaysChange={page.setDays}
+            />
+          </PublishedLinkRows>
+        </CardContent>
+      </Card>
+    );
+  };
+
   return (
-    <Card variant="outlined" data-testid="public-page-card">
-      <CardContent>
-        <Stack spacing={2}>
-          <CardHeading kind={kind} published={Boolean(page.insights?.published)} />
-          {body()}
-        </Stack>
-      </CardContent>
+    <Stack spacing={2}>
+      <Card variant="outlined" data-testid="public-page-card">
+        <CardContent>
+          <Stack spacing={2}>
+            <CardHeading kind={kind} published={Boolean(page.insights?.published)} />
+            {body()}
+          </Stack>
+        </CardContent>
+      </Card>
+      {rows()}
       <Snackbar
         open={Boolean(actions.notice)}
         autoHideDuration={4000}
@@ -154,6 +176,6 @@ function PublishPageCardBody({ kind, refId, title }: Readonly<PublishPageCardPro
           {notice?.message}
         </Alert>
       </Snackbar>
-    </Card>
+    </Stack>
   );
 }

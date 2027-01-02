@@ -148,10 +148,13 @@ describe('Close shift', () => {
     expect(mockNav.popTo).toHaveBeenCalledWith('VenueSmartPos');
   });
 
-  it('shares the summary once the shift is closed, not before', async () => {
+  it('shares the summary before closing, and with the drawer result after', async () => {
     const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
     await open();
-    expect(screen.queryByTestId('pos-close-share')).toBeNull();
+    fireEvent.press(screen.getByTestId('pos-close-share'));
+    const early = share.mock.calls[0]?.[0] as { message: string };
+    expect(early.message).toContain('Shift summary\n\nTill: Front counter');
+    expect(early.message).not.toContain('Cash counted');
     answers.set(VsPosCloseShiftDocument, {
       closeVenueShift: {
         ...SHIFT,
@@ -165,7 +168,7 @@ describe('Close shift', () => {
     fireEvent.press(screen.getByTestId('pos-close-submit'));
     await act(async () => fireEvent.press(screen.getByTestId('pos-close-confirm-confirm')));
     fireEvent.press(screen.getByTestId('pos-close-share'));
-    const { message } = share.mock.calls[0]?.[0] as { message: string };
+    const { message } = share.mock.calls[1]?.[0] as { message: string };
     expect(message).toContain('Shift summary\n\nTill: Front counter\nCashier: Asha');
     expect(message).toContain('Cash counted: ₹1,450\nCash check: Short by ₹50');
     share.mockRestore();

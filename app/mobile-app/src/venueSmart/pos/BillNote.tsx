@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { VENUE_POS_NOTE_MAX } from '@duncit/utils';
@@ -8,6 +9,7 @@ import { z } from 'zod';
 import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
 import type { VsPosBillFragment } from '@/generated/graphql/graphql';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -94,6 +96,7 @@ interface Props {
 export function BillNote({ bill, write, onBill }: Readonly<Props>) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const { color } = useThemeColors();
   const live = isLiveBill(bill.status);
   const close = () => setOpen(false);
   if (!live && !bill.note) return null;
@@ -111,6 +114,7 @@ export function BillNote({ bill, write, onBill }: Readonly<Props>) {
           variant="outline"
           tone="neutral"
           fullWidth
+          icon={<MaterialIcons name="edit-note" size={18} color={color} />}
           disabled={write.busy !== null}
           onPress={() => setOpen(true)}
         />

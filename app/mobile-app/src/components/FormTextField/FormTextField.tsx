@@ -39,6 +39,8 @@ export interface FormTextFieldProps<T extends FieldValues> extends PassthroughPr
   required?: boolean;
   /** Muted helper text shown below the field when there is no error (mirrors MUI helperText). */
   hint?: string;
+  /** Puts the hint above the box instead of under it. */
+  hintAbove?: boolean;
   /**
    * An error the FORM does not know about — a server answer such as "already
    * registered" from a debounced check. Rendered exactly like a Zod message,
@@ -50,19 +52,14 @@ export interface FormTextFieldProps<T extends FieldValues> extends PassthroughPr
   /** Trailing control rendered on the label line, right-aligned. */
   labelAction?: ReactNode;
   /**
-   * Keep only digits in what the field stores.
-   *
-   * `keyboardType` is a request, not a rule — a hardware keyboard, a paste and
-   * an autofill all get past it — so a number-only box strips on change rather
-   * than objecting afterwards. The stripping itself is `toDigits` from
-   * @duncit/regex, the same rule the Zod schema then checks the length of.
+   * Keep only digits in what the field stores. `keyboardType` is a request, not a
+   * rule (a paste or an autofill gets past it), so the box strips on change with
+   * `toDigits` from @duncit/regex, the rule the Zod schema then checks.
    */
   digitsOnly?: boolean;
   /**
-   * Store what is typed through this mask instead — a passcode grouped
-   * `XXXX-XXXX-…` as it is printed, say. Takes precedence over `digitsOnly`;
-   * the mask itself lives with the shared schema it feeds (mirrors mWeb's
-   * RhfTextField).
+   * Store what is typed through this mask instead (a passcode grouped
+   * `XXXX-XXXX-…`). Takes precedence over `digitsOnly`; mirrors mWeb's RhfTextField.
    */
   format?: (value: string) => string;
 }
@@ -90,6 +87,7 @@ export function FormTextField<T extends FieldValues>({
   label,
   required,
   hint,
+  hintAbove,
   errorText,
   labelAction,
   digitsOnly,
@@ -127,6 +125,7 @@ export function FormTextField<T extends FieldValues>({
       required={required}
       error={errorMessage}
       hint={hint}
+      hintAbove={hintAbove}
       labelAction={labelAction}
       testID={name}
     >

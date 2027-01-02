@@ -14,7 +14,7 @@ interface Props {
   children: ReactNode;
 }
 
-/** A return detail's folded block: title and standing, opened on a press. Native twin: FoldSection. */
+/** A folded block: title and standing, opened on a press. Native twin: FoldSection. */
 export default function FoldSection({ title, summary, icon, defaultOpen = false, testId, children }: Readonly<Props>) {
   const [open, setOpen] = useState(defaultOpen);
   return (

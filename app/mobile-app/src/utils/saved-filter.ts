@@ -36,20 +36,8 @@ export const DEFAULT_SAVED_FILTERS: SavedFilters = {
   sort: SavedPodSort.Recent,
 };
 
-/** Top-level (For You / For Your Pet) options for the Super Category dropdown. */
-export const superCategories = (cats: readonly SavedCategory[]): SavedCategory[] =>
-  cats.filter((c) => c.level === 'SUPER');
-
-/** Category options under a selected super (empty until a super is chosen). */
-export const categoriesUnder = (
-  cats: readonly SavedCategory[],
-  superId: string,
-): SavedCategory[] =>
-  superId ? cats.filter((c) => c.level === 'CATEGORY' && c.parent_id === superId) : [];
-
-/** Sub-category options under a selected category (empty until one is chosen). */
-export const subsUnder = (cats: readonly SavedCategory[], categoryId: string): SavedCategory[] =>
-  categoryId ? cats.filter((c) => c.level === 'SUB' && c.parent_id === categoryId) : [];
+// The cascade itself is shared with Search and mWeb.
+export { superCategories, categoriesUnder, subsUnder } from '@duncit/utils';
 
 /**
  * The deepest selected node — the single id sent to the server, which expands it

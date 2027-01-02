@@ -7,9 +7,11 @@ import { ClubAdminPodsTableDocument } from '@/graphql/club-admin';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useTablePage, type TablePageState } from './useTablePage';
 
-export type ClubAdminPodRow = ResultOf<
-  typeof ClubAdminPodsTableDocument
->['clubAdminPodsTable']['rows'][number];
+type TableRow = ResultOf<typeof ClubAdminPodsTableDocument>['clubAdminPodsTable']['rows'][number];
+
+/** The media is optional: a host's pods tabs draw this row without a cover. */
+export type ClubAdminPodRow = Omit<TableRow, 'pod_images_and_videos'> &
+  Partial<Pick<TableRow, 'pod_images_and_videos'>>;
 
 const PAGE_SIZE = 20;
 

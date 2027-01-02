@@ -211,7 +211,7 @@ describe('PodRequestsSection', () => {
     expect(mockNavigate).toHaveBeenCalledWith('NearbyVenues');
   });
 
-  it('keeps a list in one card whose rows rise in turn', async () => {
+  it('draws one card per request, each rising in turn', async () => {
     mockRequest.mockResolvedValue(
       list([req('in1', 'VENUE_TO_HOST', 'REQUESTED'), req('in2', 'VENUE_TO_HOST', 'REQUESTED')]),
     );

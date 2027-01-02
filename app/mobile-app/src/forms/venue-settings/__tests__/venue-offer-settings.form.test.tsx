@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import { BookingOffersForm, type BookingOffersFormProps } from '@/forms/venue-settings';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -25,6 +25,18 @@ const mount = (over: Partial<BookingOffersFormProps> = {}) => {
 };
 
 describe('BookingOffersForm', () => {
+  it('splits the minimums and the two switches into cards, with Save outside both', () => {
+    mount();
+    const minimums = within(screen.getByTestId('venue-offer-settings-minimums'));
+    const switches = within(screen.getByTestId('venue-offer-settings-switches'));
+    expect(minimums.getByTestId('field-min_guests')).toBeOnTheScreen();
+    expect(switches.getByTestId('venue-offer-settings-auto-accept')).toBeOnTheScreen();
+    expect(switches.queryByTestId('field-min_guests')).toBeNull();
+    expect(minimums.queryByTestId('venue-offer-settings-save')).toBeNull();
+    expect(switches.queryByTestId('venue-offer-settings-save')).toBeNull();
+    expect(screen.getByTestId('venue-offer-settings-save')).toBeOnTheScreen();
+  });
+
   it('starts from the stored numbers and says what is in effect now', () => {
     mount();
     expect(screen.getByText('Booking offers & minimum spend')).toBeOnTheScreen();

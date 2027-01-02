@@ -1,6 +1,7 @@
 import { useQuery } from '@apollo/client/react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
-import { Alert, Box, Card, Stack, Typography } from '@mui/material';
+import { Alert, Box, Stack, Typography } from '@mui/material';
+import LockRoundedIcon from '@mui/icons-material/LockRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { formatMoney } from '@duncit/utils';
 import { PinnedAction } from '@duncit/ui/pinned-action';
@@ -10,7 +11,7 @@ import PinnedActionPage from '../../components/PinnedActionPage';
 import GatewayChip from '../checkout-page/GatewayChip';
 import ProcessingBackdrop from '../checkout-page/ProcessingBackdrop';
 import { PUBLIC_FINANCE, type CheckoutContact } from '../checkout-page/queries';
-import CheckoutContactFields from '../checkout-page/CheckoutContactFields';
+import CheckoutDetailRows from '../checkout-page/CheckoutDetailRows';
 import { CHECKOUT_ERROR_SCOPES } from '../checkout-page/useCheckoutBillingForm';
 import { showFirstErrorSoon } from '../../utils/showFirstError';
 import { CHECKOUT_FIELD_SX } from '../checkout-page/checkoutFieldSx';
@@ -121,18 +122,17 @@ export default function GiftCardCheckoutPage() {
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {printed ? t('mweb.giftCards.checkoutNotePrinted') : t('mweb.giftCards.checkoutNote')}
           </Typography>
-          <Card sx={{ p: 2 }}>
-            {/* Contact (read-only) + the billing address and GST every invoice needs. */}
-            <CheckoutContactFields
-              control={billingForm.control}
-              fieldSx={CHECKOUT_FIELD_SX}
-              mainAddress={billingForm.mainAddress}
-              hasMainAddress={billingForm.hasMainAddress}
-              contact={contact}
-              contactLoading={payment.meLoading && !me}
-              addressRequired
-            />
-          </Card>
+          {/* Contact (read-only) + the billing address and GST every invoice needs,
+              as rows that open sheets. */}
+          <CheckoutDetailRows
+            control={billingForm.control}
+            fieldSx={CHECKOUT_FIELD_SX}
+            mainAddress={billingForm.mainAddress}
+            hasMainAddress={billingForm.hasMainAddress}
+            contact={contact}
+            contactLoading={payment.meLoading && !me}
+            addressRequired
+          />
           <CheckoutContactGate gate={gate} paying={payment.submitting} />
           <PinnedAction testId="gift-card-checkout-pay-bar">
             {payment.error && (
@@ -145,6 +145,7 @@ export default function GiftCardCheckoutPage() {
               variant="contained"
               size="large"
               fullWidth
+              startIcon={<LockRoundedIcon />}
               disabled={payment.submitting || payment.financeLoading || !me || gate.blocked}
               onClick={onPay}
             >

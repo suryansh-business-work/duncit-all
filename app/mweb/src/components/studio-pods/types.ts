@@ -34,6 +34,10 @@ export interface StudioPod {
   completed_at: string | null;
   cancelled_at: string | null;
   created_at: string;
+  /** Club Studio only: the pod's first photo. */
+  pod_image_url?: string | null;
+  /** Club Studio only: the door count against the seats sold. */
+  attendance?: { attended_seats: number; booked_seats: number; recorded: boolean };
 }
 
 /**

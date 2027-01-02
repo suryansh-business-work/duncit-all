@@ -15,9 +15,9 @@ function previewOf(row: VenueChatThreadItem, t: ReturnType<typeof useTranslation
   return row.last_message || t('mweb.venueChat.noMessagesYet');
 }
 
-/** One venue chat, a row of the inbox card — the host's photo, the pod, the
- * newest line, its time and the unread count. mWeb twin: @duncit/ui
- * VenueChatThreadList. */
+/** One venue chat, a row of the inbox card — the host's photo and name, the pod
+ * with its newest line, its time and the unread count. A host not on record
+ * leaves the pod to name the row. mWeb twin: @duncit/ui VenueChatThreadList. */
 export function VenueChatThreadCard({
   row,
   onPress,
@@ -25,12 +25,14 @@ export function VenueChatThreadCard({
   const { t } = useTranslation();
   const { muted } = useThemeColors();
   const unread = row.unread_count > 0;
+  const title = row.host_name || row.pod_title;
+  const line = [row.host_name ? row.pod_title : '', previewOf(row, t)].filter(Boolean).join(' · ');
   return (
     <XStack
       testID={`venue-chat-thread-${row.pod_id}`}
       role="button"
       tabIndex={0}
-      aria-label={`${row.pod_title}, ${row.host_name}`}
+      aria-label={[row.host_name, row.pod_title].filter(Boolean).join(', ')}
       onPress={onPress}
       alignItems="center"
       gap={12}
@@ -40,10 +42,10 @@ export function VenueChatThreadCard({
       <ChatRoomAvatar coverUrl={row.host_photo} fallbackIcon="forum" />
       <YStack flex={1} gap={4}>
         <Text fontSize={15} fontWeight={unread ? '700' : '600'} color="$color" numberOfLines={1}>
-          {row.pod_title}
+          {title}
         </Text>
         <Text fontSize={13} color="$muted" numberOfLines={1}>
-          {`${row.host_name} · ${previewOf(row, t)}`}
+          {line}
         </Text>
       </YStack>
       <YStack alignItems="flex-end" gap={4}>

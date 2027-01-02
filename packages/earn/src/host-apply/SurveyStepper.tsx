@@ -1,6 +1,7 @@
 import { useMemo, useState, type Dispatch, type SetStateAction } from 'react';
-import { Alert, Stack, Typography } from '@mui/material';
+import { Alert, Box, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { PinnedAction, useHasPinnedBar } from '@duncit/ui/pinned-action';
 import type { EarnTranslate } from '../labels';
 import { StepProgressBar } from './StepProgressBar';
 import { SurveyQuestionField, type FieldAnswer } from './SurveyQuestionField';
@@ -52,6 +53,8 @@ export function SurveyStepper({
   // Each section is a page of its own: Next / Back opens it at the top.
   useStepChange(step, onStepChange);
   const [error, setError] = useState<string | null>(null);
+  // On a pinned bar Back is the soft, narrow half; a console keeps two equal buttons.
+  const pinned = useHasPinnedBar();
 
   const get = (qid: string): FieldAnswer => answers[qid] ?? { value: '', values: [] };
   const set = (qid: string, patch: Partial<FieldAnswer>) => setAnswers((a) => ({ ...a, [qid]: { ...get(qid), ...patch } }));
@@ -78,7 +81,11 @@ export function SurveyStepper({
   };
 
   if (sections.length === 0) {
-    return <DuncitButton variant="contained" size="large" fullWidth onClick={() => onSubmit([])} disabled={submitting} data-testid="primary-action">{submitLabelText}</DuncitButton>;
+    return (
+      <PinnedAction testId="survey-stepper-bar">
+        <DuncitButton variant="contained" size="large" fullWidth onClick={() => onSubmit([])} disabled={submitting} data-testid="primary-action">{submitLabelText}</DuncitButton>
+      </PinnedAction>
+    );
   }
   const active = sections[step];
 
@@ -96,17 +103,32 @@ export function SurveyStepper({
           <SurveyQuestionField key={q.qid} question={q} answer={get(q.qid)} onChange={(patch) => set(q.qid, patch)} />
         ))}
       </Stack>
-      {error && <Alert severity="warning" data-testid="survey-stepper-error">{error}</Alert>}
-      <Stack direction="row" spacing={1.5} sx={{
-        justifyContent: "space-between"
-      }}>
-        <DuncitButton variant="outlined" color="inherit" size="large" disabled={step === 0 || submitting} onClick={() => setStep((s) => Math.max(0, s - 1))} sx={{ flex: 1 }} data-testid="survey-back">{t('mweb.common.back')}</DuncitButton>
-        {isLast ? (
-          <DuncitButton variant="contained" size="large" onClick={submit} disabled={submitting} sx={{ flex: 1 }} data-testid="primary-action">{submitting ? 'Submitting…' : submitLabelText}</DuncitButton>
-        ) : (
-          <DuncitButton variant="contained" size="large" onClick={next} disabled={submitting} sx={{ flex: 1 }} data-testid="primary-action">Next</DuncitButton>
-        )}
-      </Stack>
+      <PinnedAction testId="survey-stepper-bar">
+        {error && <Alert severity="warning" data-testid="survey-stepper-error">{error}</Alert>}
+        <Stack direction="row" spacing={1.5}>
+          <Box sx={{ flex: 1, display: 'flex' }}>
+            <DuncitButton
+              variant={pinned ? 'text' : 'outlined'}
+              color="inherit"
+              size="large"
+              fullWidth
+              disabled={step === 0 || submitting}
+              onClick={() => setStep((s) => Math.max(0, s - 1))}
+              sx={pinned ? { bgcolor: 'var(--duncit-soft, transparent)' } : undefined}
+              data-testid="survey-back"
+            >
+              {t('mweb.common.back')}
+            </DuncitButton>
+          </Box>
+          <Box sx={{ flex: pinned ? 2 : 1, display: 'flex' }}>
+            {isLast ? (
+              <DuncitButton variant="contained" size="large" fullWidth onClick={submit} disabled={submitting} data-testid="primary-action">{submitting ? 'Submitting…' : submitLabelText}</DuncitButton>
+            ) : (
+              <DuncitButton variant="contained" size="large" fullWidth onClick={next} disabled={submitting} data-testid="primary-action">Next</DuncitButton>
+            )}
+          </Box>
+        </Stack>
+      </PinnedAction>
     </Stack>
   );
 }

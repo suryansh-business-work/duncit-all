@@ -2,6 +2,7 @@ import { useQuery } from '@apollo/client/react';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import type { AutoPodLabels } from '@duncit/utils';
+import { AutoPodCategoryPill } from './AutoPodCategoryPill';
 import { SelectSpinner } from './SelectSpinner';
 import { MY_HOST_CATEGORIES_FOR_AUTO_POD } from './queries';
 
@@ -22,6 +23,8 @@ export interface AutoPodCategoryFilterProps {
   onChange: (subCategoryId: string) => void;
   labels: AutoPodLabels;
   size?: 'small' | 'medium';
+  /** `pill` draws the filter as a pill with a menu (mWeb); `field` is the portal's select. */
+  variant?: 'field' | 'pill';
 }
 
 /** The blank option's value — MUI needs a real string for "all". */
@@ -34,15 +37,16 @@ const pathOf = (row: HostCategory) =>
 /**
  * The host queue's category filter: the sub-categories THIS host is approved
  * in, and nothing else — the server offers a host only those anyway, so the
- * list is the host's own approvals, not the whole tree. mWeb and the Partners
- * portal render this one component; native keeps a chip-row twin over the same
- * query.
+ * list is the host's own approvals, not the whole tree. mWeb (as a pill) and the
+ * Partners portal (as a select) render this one component; native keeps a
+ * pill-and-sheet twin over the same query.
  */
 export function AutoPodCategoryFilter({
   value,
   onChange,
   labels,
   size = 'small',
+  variant = 'field',
 }: Readonly<AutoPodCategoryFilterProps>) {
   const { data, loading } = useQuery<MyHostCategories>(MY_HOST_CATEGORIES_FOR_AUTO_POD, {
     fetchPolicy: 'cache-first',
@@ -53,7 +57,23 @@ export function AutoPodCategoryFilter({
     (row): row is HostCategory & { sub_category_id: string } => !!row.sub_category_id,
   );
 
-  if (!loading && rows.length === 0) {
+  const none = !loading && rows.length === 0;
+
+  if (variant === 'pill') {
+    const options = rows.map((row) => ({ id: row.sub_category_id, label: pathOf(row) }));
+    return (
+      <AutoPodCategoryPill
+        value={value}
+        options={[{ id: ALL, label: labels.allCategories }, ...options]}
+        onChange={onChange}
+        label={labels.categoryLabel}
+        busy={loading}
+        emptyNote={none ? labels.noHostCategories : undefined}
+      />
+    );
+  }
+
+  if (none) {
     return (
       <TextField
         select

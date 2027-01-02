@@ -32,9 +32,8 @@ export interface CheckoutDetailRowsProps {
 }
 
 /**
- * Contact, billing and GST as compact rows, each opening its sheet. The gift
- * card checkout keeps them inline (CheckoutContactFields). Native twin:
- * forms/checkout/CheckoutDetailRows.
+ * Contact, billing and GST as compact rows, each opening its sheet — on the pod,
+ * product and gift card checkouts. Native twin: forms/checkout/CheckoutDetailRows.
  */
 export default function CheckoutDetailRows({
   control,

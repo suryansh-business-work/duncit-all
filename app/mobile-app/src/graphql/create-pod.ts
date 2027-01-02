@@ -363,7 +363,7 @@ export const CreatePodClubDetailsDocument = gql(`
 export const CreatePodRecentPodsDocument = gql(`
   query MobileCreatePodRecentPods {
     myHostPodsTable(query: { page_size: 3 }) {
-      rows { id pod_title no_of_spots pod_amount pod_type pod_images_and_videos { url type } }
+      rows { id pod_title locality no_of_spots pod_amount pod_type pod_images_and_videos { url type } }
     }
   }
 `);

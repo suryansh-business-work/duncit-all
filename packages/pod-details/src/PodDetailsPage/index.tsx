@@ -16,6 +16,7 @@ import PodClubAdminsCard from '../PodClubAdminsCard';
 import PodFinanceSection from '../PodFinanceSection';
 import PodFeedbackSection from '../PodFeedbackSection';
 import PodHostVenueCard from '../PodHostVenueCard';
+import PodCoverHero from '../PodCoverHero';
 import PodDetailsHeader from './PodDetailsHeader';
 import type { PodDetailsViewProps } from './types';
 
@@ -85,6 +86,8 @@ function PodDetailsView({
             actions={actions}
             editTo={editTo}
           />
+
+          <PodCoverHero pod={pod} />
 
           {/* The portal's own block, above the columns: what a reader must
               see before anything else about this pod. */}

@@ -48,7 +48,7 @@ export default function ShipToForm({ open, initial, saving, onCancel, onSubmit }
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>{t('mweb.brandOrders.addressHint')}</Typography>
           <RhfTextField control={control} name="name" label={t('mweb.brandOrders.recipientName')} required autoComplete="name" size="small" />
           <RhfTextField control={control} name="phone" label={t('mweb.brandOrders.phone')} required autoComplete="tel" size="small" />
-          <AddressFields control={control} names={ADDRESS_NAMES} size="small" required />
+          <AddressFields control={control} names={ADDRESS_NAMES} size="small" required pairCityPincode />
           <Stack direction="row" sx={{ gap: 1.5, pb: 1 }}>
             <DuncitButton variant="outlined" fullWidth onClick={onCancel} disabled={saving} data-testid="ship-to-cancel">
               {t('mweb.common.cancel')}

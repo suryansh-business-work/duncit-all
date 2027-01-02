@@ -11,7 +11,7 @@ export default function BrandOrderItems({ order }: Readonly<{ order: BrandOrderD
   const to = order.shipping_address;
   return (
     <Stack spacing={1}>
-      <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.brandOrders.items')}</Typography>
+      <Typography variant="h6" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.brandOrders.items')}</Typography>
       {order.line_items.map((line) => (
         <Stack key={`${line.product_id}-${line.variant_id || 'base'}`} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <Avatar variant="rounded" src={line.image_url || undefined} alt="" sx={{ width: 36, height: 36 }}>

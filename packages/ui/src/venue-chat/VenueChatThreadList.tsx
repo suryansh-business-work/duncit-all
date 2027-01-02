@@ -27,6 +27,11 @@ export interface VenueChatThreadListProps {
   formatWhen: (iso: string) => string;
   /** Shows each row's venue — for a list spanning several venues. */
   showVenue?: boolean;
+  /**
+   * What names a row: the pod (default), or the host — the venue owner's own
+   * inbox on a phone, where the pod then leads the line under it.
+   */
+  titleBy?: 'pod' | 'host';
 }
 
 function previewOf(row: VenueChatThreadListRow, labels: VenueChatThreadListProps['labels']) {
@@ -39,7 +44,14 @@ function previewOf(row: VenueChatThreadListRow, labels: VenueChatThreadListProps
  * console: one row per pod at the venue, newest activity first (the server
  * orders it). A row opens the thread through `onOpen`.
  */
-export function VenueChatThreadList({ rows, onOpen, labels, formatWhen, showVenue = false }: Readonly<VenueChatThreadListProps>) {
+export function VenueChatThreadList({
+  rows,
+  onOpen,
+  labels,
+  formatWhen,
+  showVenue = false,
+  titleBy = 'pod',
+}: Readonly<VenueChatThreadListProps>) {
   if (rows.length === 0) {
     return (
       <Typography variant="body2" sx={{ color: 'text.secondary', py: 3, textAlign: 'center' }}>
@@ -51,7 +63,10 @@ export function VenueChatThreadList({ rows, onOpen, labels, formatWhen, showVenu
     <List disablePadding>
       {rows.map((row) => {
         const unread = row.unread_count > 0;
-        const title = showVenue ? `${row.pod_title} · ${row.venue_name}` : row.pod_title;
+        const podTitle = showVenue ? `${row.pod_title} · ${row.venue_name}` : row.pod_title;
+        // A host not on record leaves the pod to name the row.
+        const [title, lead] =
+          titleBy === 'host' && row.host_name ? [row.host_name, podTitle] : [podTitle, row.host_name];
         return (
           <ListItemButton key={row.pod_id} onClick={() => onOpen(row.pod_id)} divider>
             <ListItemAvatar>
@@ -61,7 +76,7 @@ export function VenueChatThreadList({ rows, onOpen, labels, formatWhen, showVenu
             </ListItemAvatar>
             <ListItemText
               primary={title}
-              secondary={`${row.host_name} · ${previewOf(row, labels)}`}
+              secondary={[lead, previewOf(row, labels)].filter(Boolean).join(' · ')}
               slotProps={{
                 primary: { noWrap: true, sx: { fontWeight: unread ? 700 : 500 } },
                 secondary: { noWrap: true },

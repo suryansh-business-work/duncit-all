@@ -1,44 +1,11 @@
 /** A rental's detail: what was rented and how it stands, and the proofs on it. */
-import type { RentalBookingRow, RentalProof } from '@duncit/utils';
+import type { RentalProof } from '@duncit/utils';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import RentalProofsSection from '../src/bookings/detail/RentalProofsSection';
 import RentalSummarySection from '../src/bookings/detail/RentalSummarySection';
-
-const booking = (over: Partial<RentalBookingRow> = {}): RentalBookingRow => ({
-  id: 'rb-1',
-  currency_symbol: '₹',
-  payment_ref: 'ORD-77',
-  pod_id: 'pod-1',
-  pod_title: 'Sunday Badminton',
-  guest_name: 'Riya',
-  venue_id: 'v1',
-  item_id: 'i1',
-  name: 'Racket',
-  image_url: 'https://img.test/racket.jpg',
-  unit: 'HOUR',
-  rate: 50,
-  units: 3,
-  quantity: 2,
-  rent_amount: 300,
-  deposit_amount: 200,
-  status: 'RETURNED',
-  damage_claim: 0,
-  damage_note: '',
-  refund_due: 0,
-  refund_status: 'NONE',
-  refund_ref: '',
-  refunded_at: null,
-  deposit_at_venue: 0,
-  commission_pct: 10,
-  commission_amount: 30,
-  venue_amount: 270,
-  release_id: null,
-  marked_at: null,
-  auto_released: true,
-  created_at: '2026-12-01T10:00:00.000Z',
-  ...over,
-});
+import RentalTimelineSection from '../src/bookings/detail/RentalTimelineSection';
+import { booking } from './support/booking-fixture';
 
 describe('the rental summary', () => {
   it('shows the item, how it was charged and how it stands', () => {
@@ -117,5 +84,32 @@ describe('the rental proofs', () => {
     render(<RentalProofsSection proofs={[{ ...proofs[0], image_urls: [] }]} onAdd={vi.fn()} />);
     expect(screen.getByText('Strings broken')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Proof photo/ })).not.toBeInTheDocument();
+  });
+});
+
+describe('the rental timeline', () => {
+  it('marks every step with a dot, and says who did it and what it moved', () => {
+    render(
+      <RentalTimelineSection
+        money={{ currency_symbol: '₹' }}
+        events={[
+          { type: 'BOOKED', at: '2026-12-01T10:00:00.000Z', actor_role: 'GUEST', actor_name: 'Riya', detail: '', amount: 300 },
+          { type: 'RETURNED', at: '2026-12-02T10:00:00.000Z', actor_role: 'VENUE', actor_name: '', detail: 'All good', amount: null },
+        ]}
+      />
+    );
+    const steps = screen.getAllByTestId('rental-detail-event');
+    expect(steps).toHaveLength(2);
+    expect(screen.getAllByTestId('rental-detail-event-dot')).toHaveLength(2);
+    expect(steps[0]).toHaveTextContent('Riya');
+    expect(steps[0]).toHaveTextContent('₹300');
+    expect(steps[1]).toHaveTextContent('All good');
+    expect(steps[1]).not.toHaveTextContent('₹');
+  });
+
+  it('says when nothing is recorded yet', () => {
+    render(<RentalTimelineSection money={{ currency_symbol: '₹' }} events={[]} />);
+    expect(screen.queryByTestId('rental-detail-event-dot')).not.toBeInTheDocument();
+    expect(screen.getByText('Nothing recorded yet')).toBeInTheDocument();
   });
 });

@@ -178,7 +178,9 @@ describe('One camera: rename and delete', () => {
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Delete Front door?' })).toBeNull());
     expect(sentAs(sent, 'DeleteVenueSmartCamera')).toHaveLength(0);
     fireEvent.click(screen.getByTestId('camera-delete'));
-    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Delete Front door?' })).getByRole('button', { name: 'Delete' }));
+    const confirm = within(await screen.findByRole('dialog', { name: 'Delete Front door?' })).getByRole('button', { name: 'Delete' });
+    expect(confirm.className).toContain('MuiButton-outlinedError');
+    fireEvent.click(confirm);
     await waitFor(() => expect(host.onNavigate).toHaveBeenCalledWith({ to: 'cameras' }));
     expect(sentAs(sent, 'DeleteVenueSmartCamera')).toEqual([{ id: 'cam-1' }]);
   });

@@ -49,7 +49,7 @@ const renderForm = (mocks: unknown[], props: Partial<React.ComponentProps<typeof
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks as never}>
       <DuncitLocalizationProvider>
         <MemoryRouter>
-          <MeetingForm kind="VENUE" submitting={false} onSubmit={vi.fn()} {...props} />
+          <MeetingForm kind="VENUE" submitting={false} onSubmit={vi.fn()} onBack={vi.fn()} {...props} />
         </MemoryRouter>
       </DuncitLocalizationProvider>
     </MockedProvider>,
@@ -160,5 +160,22 @@ describe('MeetingForm', () => {
     renderForm([slotsMock(populatedSlots), meMock(null)], { submitting: true });
     const btn = await screen.findByRole('button', { name: 'Booking…' });
     expect(btn).toBeDisabled();
+  });
+});
+
+describe('MeetingForm actions', () => {
+  it('goes back without booking, and holds Back while a booking is in flight', async () => {
+    const onBack = vi.fn();
+    const onSubmit = vi.fn();
+    renderForm([slotsMock(populatedSlots), meMock(null)], { onBack, onSubmit });
+    fireEvent.click(await screen.findByTestId('meeting-back'));
+    expect(onBack).toHaveBeenCalledTimes(1);
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('disables both buttons while booking', async () => {
+    renderForm([slotsMock(populatedSlots), meMock(null)], { submitting: true });
+    expect(await screen.findByTestId('meeting-back')).toBeDisabled();
+    expect(screen.getByTestId('primary-action')).toBeDisabled();
   });
 });

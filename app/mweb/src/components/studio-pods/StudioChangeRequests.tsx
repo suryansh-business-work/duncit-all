@@ -6,6 +6,7 @@ import {
 import type { PodChangeRole } from '@duncit/utils';
 import { notifySuccess } from '../notify';
 import SectionHeader from '../SectionHeader';
+import { useOpenRequestPod } from './useOpenRequestPod';
 
 /**
  * The Change Requests section a partner studio shows, in that studio's card
@@ -21,12 +22,13 @@ import SectionHeader from '../SectionHeader';
 export default function StudioChangeRequests({ role }: Readonly<{ role: PodChangeRole }>) {
   // The board's own translator carries the `changeRequest.*` fallback bundle.
   const { t } = useChangeRequestTranslation();
+  const openPod = useOpenRequestPod();
   return (
     <Card data-testid={`studio-change-requests-${role}`}>
       <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
         <Stack spacing={2}>
           <SectionHeader testId={`studio-change-requests-${role}-header`} title={t('changeRequest.sectionTitle')} />
-          <ChangeRequestBoard role={role} hideHeader appearance="member" onChanged={notifySuccess} testId={`change-requests-${role}`} />
+          <ChangeRequestBoard role={role} hideHeader appearance="member" onChanged={notifySuccess} onOpenPod={openPod} testId={`change-requests-${role}`} />
         </Stack>
       </CardContent>
     </Card>

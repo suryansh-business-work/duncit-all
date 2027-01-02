@@ -100,6 +100,13 @@ export const chatTypeDefs = /* GraphQL */ `
     "Whether the viewer muted this room's notifications."
     is_muted: Boolean!
     muted_until: String
+    "When the newest line the viewer may see was sent; null for an empty room."
+    last_message_at: String
+    "That line's text; null for a photo or an empty room."
+    last_message_preview: String
+    last_message_type: PodMessageType
+    "Who wrote it, named now; null for a system line."
+    last_message_sender: String
   }
 
   type PodChatInfo {
@@ -142,6 +149,8 @@ export const chatTypeDefs = /* GraphQL */ `
     last_message_at: String
     last_message_preview: String
     last_message_type: PodMessageType
+    "Who wrote the last line, named now; null for a system line."
+    last_message_sender: String
     "Lines the viewer has not read yet (a never-opened room counts the last week)."
     unread_count: Int!
     "Whether the viewer muted this room's notifications."

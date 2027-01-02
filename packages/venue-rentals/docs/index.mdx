@@ -92,13 +92,14 @@ bookings stay linked.
 ## A rental's detail
 
 Every board row opens that rental's detail: click the row, press Enter on a focused cell, or use its
-**Open** button. The detail is a right-hand drawer (full width on a phone) addressed by
+**Open** button (the venue's own list passes `wordedOpen` to
+`RentalBookingsBoard`, which words the button "Open rental", or "Open" beside a row's other actions). The detail is a right-hand drawer (full width on a phone) addressed by
 `?rental=<id>` (`useRentalParam`, `RENTAL_PARAM`), so a reload or a shared link opens the same
 rental. It loads `rentalBookingDetail(id)` and shows: the item, its charge and status; **Rented by**;
 the **Pod** (with *Open pod* on mWeb); **Return to**; **Money** (rent, deposit, commission, venue
 earns, damage kept, deposit policy); **Refund** (eligible, pending, refunded, outstanding, its state
 and, in review, why); the **Razorpay refunds**; the **Payment**; the **Proofs**; and the **Activity**
-timeline.
+timeline, drawn as a line of dots.
 
 The server decides the view (`viewer`): **FINANCE** sees the guest's and venue's email, the payment
 and the Razorpay refund ids, attempts and errors, and an *Open profile* link (the Admin console's

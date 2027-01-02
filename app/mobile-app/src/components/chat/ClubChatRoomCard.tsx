@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { clubChatLine } from '@duncit/utils';
 
 import { ChatRoomAvatar } from '@/components/chat/ChatRoomAvatar';
 import { ChatUnreadBadge } from '@/components/chat/ChatUnreadBadge';
@@ -8,17 +9,7 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import type { ClubChatRoom } from '@/hooks/useClubChatRooms';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import type { Translate } from '@/i18n/fallback';
 import { formatDateTime } from '@/utils/date-format';
-import { PodMessageType } from '@/generated/graphql/graphql';
-
-/** The room's last line, in the reader's words: a photo or sticker by name. */
-function lastLine(room: ClubChatRoom, t: Translate): string {
-  if (!room.last_message_at) return t('mweb.chat.noMessagesYet');
-  if (room.last_message_type === PodMessageType.Image) return t('mweb.chat.lastPhoto');
-  if (room.last_message_type === PodMessageType.Sticker) return t('mweb.chat.lastSticker');
-  return room.last_message_preview || t('mweb.chat.clubChat');
-}
 
 /** A club room row in the Chats screen's Clubs tab — mWeb's ClubChatsPanel row. */
 export function ClubChatRoomCard({
@@ -27,7 +18,7 @@ export function ClubChatRoomCard({
 }: Readonly<{ room: ClubChatRoom; onPress: () => void }>) {
   const { t } = useTranslation();
   const { muted } = useThemeColors();
-  const line = lastLine(room, t);
+  const line = clubChatLine(room, t);
   return (
     <SurfaceCard
       testID={`club-chat-room-${room.id}`}

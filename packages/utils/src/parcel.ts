@@ -75,3 +75,13 @@ export const PACKAGING_PRESETS: readonly PackagingPreset[] = [
   { id: 'toy-box', labelKey: 'packaging.preset.toyBox', package_type: 'BOX', length_cm: 30, breadth_cm: 20, height_cm: 15, weight_kg: 0.6 },
   { id: 'bed-large', labelKey: 'packaging.preset.bedLarge', package_type: 'BOX', length_cm: 70, breadth_cm: 50, height_cm: 20, weight_kg: 2.5 },
 ];
+
+/** The preset whose four measurements are exactly what the form holds, to mark it as picked. */
+export const matchingPreset = (d: ParcelDims): PackagingPreset | undefined =>
+  PACKAGING_PRESETS.find(
+    (p) =>
+      p.weight_kg === d.weight_kg &&
+      p.length_cm === d.length_cm &&
+      p.breadth_cm === d.breadth_cm &&
+      p.height_cm === d.height_cm,
+  );

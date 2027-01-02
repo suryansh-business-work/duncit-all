@@ -20,14 +20,28 @@ export default function HostScoreCard({ host }: Readonly<{ host: ClubHostDetail 
         </Typography>
       ) : (
         <List dense disablePadding>
-          {host.score_history.map((point) => (
-            <ListItem key={point.period} disableGutters data-testid={`club-host-history-${point.period}`}>
-              <ListItemText
-                primary={`${point.period} · ${t('clubAdmin.hosts.scorePercent', { vars: { score: point.score } })}`}
-                secondary={t('clubAdmin.hosts.historyRow', { vars: { done: point.completed, target: point.target } })}
-              />
-            </ListItem>
-          ))}
+          {host.score_history.map((point) => {
+            const month = `${point.period} · ${t('clubAdmin.hosts.scorePercent', { vars: { score: point.score } })}`;
+            const pods = t('clubAdmin.hosts.historyRow', { vars: { done: point.completed, target: point.target } });
+            return (
+              <ListItem
+                key={point.period}
+                disableGutters
+                data-testid={`club-host-history-${point.period}`}
+                sx={member ? { justifyContent: 'space-between', gap: 2 } : undefined}
+              >
+                {/* The member look reads across one line, as native does. */}
+                {member ? (
+                  <>
+                    <Typography variant="body2" sx={{ color: 'text.secondary' }}>{month}</Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 700, textAlign: 'right' }}>{pods}</Typography>
+                  </>
+                ) : (
+                  <ListItemText primary={month} secondary={pods} />
+                )}
+              </ListItem>
+            );
+          })}
         </List>
       )}
     </>

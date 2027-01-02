@@ -5,7 +5,6 @@ import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import type { VenueTableStatus } from '@/generated/graphql/graphql';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -18,6 +17,7 @@ import { TableFormDialog } from './TableFormDialog';
 import { TableHistory } from './TableHistory';
 import { TableOpenOrder } from './TableOpenOrder';
 import { TableQrSection } from './TableQrSection';
+import { TableSummary } from './TableSummary';
 import type { TableDetail } from './useTableDetail';
 
 export interface TableActions {
@@ -27,32 +27,6 @@ export interface TableActions {
   setStatus: (status: VenueTableStatus) => Promise<void>;
   rotateQr: () => Promise<void>;
   remove: () => Promise<void>;
-}
-
-/** The table's name, seats, area and floor, with Edit. */
-function TableSummary({ table, onEdit }: Readonly<{ table: TableDetail; onEdit: () => void }>) {
-  const { t } = useTranslation();
-  const { accent } = useThemeColors();
-  const place = [table.area, table.floor].filter(Boolean).join(' · ');
-  return (
-    <SurfaceCard gap={8}>
-      <Text testID="table-label" fontSize={28} fontWeight="700" color="$color" numberOfLines={1}>
-        {table.label}
-      </Text>
-      <Text fontSize={14} color="$muted">
-        {t('venueSmartFloor.tables.seats', { vars: { count: table.seats } })}
-        {place ? ` · ${place}` : ''}
-      </Text>
-      <DuncitButton
-        testID="table-edit"
-        label={t('venueSmartFloor.detail.edit')}
-        variant="soft"
-        fullWidth
-        icon={<MaterialIcons name="edit" size={18} color={accent} />}
-        onPress={onEdit}
-      />
-    </SurfaceCard>
-  );
 }
 
 /** One table's page: status (one tap), its open order, name and seats, QR, what it does on its own, history and delete. */
@@ -68,7 +42,11 @@ export function TableDetailBody({
   const vars = { vars: { name: table.label } };
   return (
     <YStack gap={20}>
-      <TableSummary table={table} onEdit={() => setEditing(true)} />
+      <TableSummary
+        table={table}
+        monitoringOn={isOn(VENUE_SMART_FLAGS.TABLE_MONITORING)}
+        onEdit={() => setEditing(true)}
+      />
       {actions.actionError ? (
         <Text role="alert" testID="table-action-error" fontSize={13} color="$danger">
           {actions.actionError}

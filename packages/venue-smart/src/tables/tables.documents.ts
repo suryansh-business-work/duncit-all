@@ -24,7 +24,7 @@ export type TableHistoryLine = Pick<VenueTableHistoryEntry, 'kind' | 'at' | 'to_
 /** One table with what its page shows. */
 export type TableDetail = Pick<
   VenueTableDetail,
-  'id' | 'venue_id' | 'label' | 'area' | 'floor' | 'seats' | 'sort' | 'status' | 'status_source' | 'qr_token'
+  'id' | 'venue_id' | 'label' | 'area' | 'floor' | 'seats' | 'sort' | 'status' | 'status_changed_at' | 'status_source' | 'qr_token'
 > & {
   automations: Pick<VenueTableAutomations, 'send_paid_to_kitchen' | 'notify_staff' | 'request_cleaning'>;
   open_order?: Pick<VenueTableOpenOrder, 'id' | 'order_no' | 'status' | 'total_paise'> | null;
@@ -92,6 +92,7 @@ export const WEB_FLOOR_TABLE: TypedDocumentNode<TableDetailData, IdVars> = gql`
       seats
       sort
       status
+      status_changed_at
       status_source
       qr_token
       automations {

@@ -17,7 +17,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
-import { VerificationCard } from './VerificationCard';
+import { CardAction, VerificationCard } from './VerificationCard';
 
 interface Props {
   item: Verification;
@@ -92,31 +92,33 @@ export function AddressCard({ item, busy, onSubmit }: Readonly<Props>) {
             label={t('verification.country')}
             placeholder={t('verification.countryPlaceholder')}
           />
-          <XStack
-            testID="verification-submit-address"
-            tabIndex={0}
-            role="button"
-            aria-label={t('verification.submitAddress')}
-            aria-disabled={busy}
-            onPress={busy ? undefined : submit}
-            alignSelf="stretch"
-            alignItems="center"
-            justifyContent="center"
-            gap={8}
-            height={44}
-            paddingHorizontal={spacing.lg}
-            borderRadius={999}
-            borderWidth={1}
-            borderColor="$primary"
-            backgroundColor="$primary"
-            opacity={busy ? 0.6 : 1}
-            pressStyle={PRESS_STYLE.control}
-          >
-            {busy ? <Spinner testID="address-busy" size="small" color={onPrimary} /> : null}
-            <Text fontSize={14} fontWeight="600" color="$onPrimary">
-              {submitLabel}
-            </Text>
-          </XStack>
+          <CardAction testID="verification-address-bar">
+            <XStack
+              testID="verification-submit-address"
+              tabIndex={0}
+              role="button"
+              aria-label={t('verification.submitAddress')}
+              aria-disabled={busy}
+              onPress={busy ? undefined : submit}
+              alignSelf="stretch"
+              alignItems="center"
+              justifyContent="center"
+              gap={8}
+              height={44}
+              paddingHorizontal={spacing.lg}
+              borderRadius={999}
+              borderWidth={1}
+              borderColor="$primary"
+              backgroundColor="$primary"
+              opacity={busy ? 0.6 : 1}
+              pressStyle={PRESS_STYLE.control}
+            >
+              {busy ? <Spinner testID="address-busy" size="small" color={onPrimary} /> : null}
+              <Text fontSize={14} fontWeight="600" color="$onPrimary">
+                {submitLabel}
+              </Text>
+            </XStack>
+          </CardAction>
         </YStack>
       )}
     </VerificationCard>

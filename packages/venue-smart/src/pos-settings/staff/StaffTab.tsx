@@ -50,6 +50,7 @@ export default function StaffTab({ venueId }: Readonly<{ venueId: string }>) {
         message: t('venueSmartWebPos.settings.staff.removeBody'),
         confirmLabel: t('venueSmartWebPos.settings.staff.remove'),
         destructive: true,
+        outlined: true,
       });
       if (!sure) return;
       await write(

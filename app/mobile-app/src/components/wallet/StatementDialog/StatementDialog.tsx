@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useForm } from 'react-hook-form';
 import {
   blankWalletStatementValues,
@@ -14,6 +15,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { DuncitButton } from '@/components/DuncitButton';
 import { DuncitDialog } from '@/components/DuncitDialog';
 import { useDateFormat } from '@/hooks/useDateFormat';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { STATEMENT_SHARING_UNAVAILABLE, useWalletStatement } from '@/hooks/useWalletStatement';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -34,6 +36,7 @@ interface Props {
 export function StatementDialog({ onClose }: Readonly<Props>) {
   const { t } = useTranslation();
   const fmt = useDateFormat();
+  const { onPrimary } = useThemeColors();
   const { download, busy } = useWalletStatement();
   const [outcome, setOutcome] = useState<WalletStatementOutcome>(WALLET_STATEMENT_IDLE);
   const { control, handleSubmit } = useForm<WalletStatementValues, any, WalletStatementValues>({
@@ -77,6 +80,7 @@ export function StatementDialog({ onClose }: Readonly<Props>) {
           size="lg"
           fullWidth
           loading={busy}
+          icon={<MaterialIcons name="file-download" size={18} color={onPrimary} />}
           onPress={run}
         />
       }

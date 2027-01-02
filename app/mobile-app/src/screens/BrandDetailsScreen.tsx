@@ -110,6 +110,12 @@ export function BrandDetailsScreen() {
                   testID="brand-details-setup"
                   onPress={() => open('setup')}
                 />
+                <SettingsRow
+                  icon="settings"
+                  title={t('partners.ecommBrandPage.brandSettings')}
+                  testID="brand-details-settings"
+                  onPress={() => open('settings')}
+                />
               </SettingsGroup>
               <PillTabs
                 tabs={TABS}

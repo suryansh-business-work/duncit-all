@@ -22,11 +22,14 @@ export function StartRepeatList({ pods, currencySymbol, onRepeat }: Readonly<Pro
   const { muted } = useThemeColors();
   const podLine = (pod: RecentHostPod) =>
     [
+      pod.locality,
       t('mweb.createPod.start.spots', { count: pod.no_of_spots }),
       pod.pod_type === 'FREE'
         ? t('mweb.createPod.summaryFree')
         : formatStatementMoney(pod.pod_amount, currencySymbol),
-    ].join(' · ');
+    ]
+      .filter(Boolean)
+      .join(' · ');
 
   return (
     <SurfaceCard gap={4}>

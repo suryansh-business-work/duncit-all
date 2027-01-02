@@ -72,7 +72,7 @@ export function BrandShipToSheet({ open, initial, saving, onCancel, onSubmit }: 
         <Text fontSize={13} color="$muted">
           {t('mweb.brandOrders.addressHint')}
         </Text>
-        <ShipToFields control={control} />
+        <ShipToFields control={control} pairCityPincode />
       </YStack>
     </DuncitDialog>
   );

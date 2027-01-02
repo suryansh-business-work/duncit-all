@@ -78,6 +78,12 @@ export const ClubStudioPodsDocument = gql(`
       host_names
       owner_id: club_id
       owner_name: club_name
+      pod_image_url
+      attendance {
+        attended_seats
+        booked_seats
+        recorded
+      }
       bucket
       is_active
       is_test

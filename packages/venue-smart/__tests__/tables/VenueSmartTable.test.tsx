@@ -18,6 +18,7 @@ const detail = (over: Record<string, unknown> = {}) => ({
   automations: { send_paid_to_kitchen: true, notify_staff: false, request_cleaning: true },
   open_order: null,
   status: 'AVAILABLE',
+  status_changed_at: '2026-12-17T09:00:00.000Z',
   status_source: 'STAFF',
   qr_token: 'ABC123',
   history: [
@@ -62,7 +63,26 @@ describe('One table: reading it', () => {
     expect(screen.getByTestId('table-history-0')).toHaveTextContent('Set to Occupied');
     expect(screen.getByTestId('table-history-0')).toHaveTextContent('Ravi');
     expect(screen.getByTestId('table-history-1')).toHaveTextContent('Menu opened from the QR');
+    // One dot for each step, and the status beside the name.
+    expect(screen.getByTestId('table-history-dot-0')).toBeInTheDocument();
+    expect(screen.getByTestId('table-history-dot-1')).toBeInTheDocument();
+    expect(screen.getByTestId('table-summary-status')).toHaveTextContent('Free');
     expect(sentAs(sent, 'VenueSmartTable')).toEqual([{ id: 't-1' }]);
+  });
+
+  it('says how long it has been so, and that a camera said it while monitoring is on', async () => {
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-17T09:08:00.000Z'));
+    mount({ answers: reads({ status: 'IN_USE', status_source: 'CAMERA' }) });
+    expect(await screen.findByTestId('table-timing')).toHaveTextContent('8 min · Camera says occupied');
+    clock.mockRestore();
+  });
+
+  it('leaves the camera out of the timing line while monitoring is off', async () => {
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-17T09:08:00.000Z'));
+    mount({ flags: FLOOR_FLAGS.filter((flag) => flag !== VENUE_SMART_FLAGS.TABLE_MONITORING), answers: reads({ status: 'IN_USE', status_source: 'CAMERA' }) });
+    expect(await screen.findByTestId('table-timing')).toHaveTextContent('8 min');
+    expect(screen.getByTestId('table-timing')).not.toHaveTextContent('Camera');
+    clock.mockRestore();
   });
 
   it('says when nothing has happened at the table yet', async () => {

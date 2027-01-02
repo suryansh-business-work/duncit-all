@@ -13,24 +13,25 @@ import type { PublicProfileUser } from '@/hooks/usePublicProfile';
 import type { RootStackParamList } from '@/navigation/types';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+/** One count. It is a button only when it opens a list (Posts does not). */
 function CountStat({
   value,
   label,
   onPress,
   testID,
-}: Readonly<{ value: number; label: string; onPress: () => void; testID: string }>) {
+}: Readonly<{ value: number; label: string; onPress?: () => void; testID: string }>) {
   return (
     <YStack
       testID={testID}
-      role="button"
-      tabIndex={0}
+      {...(onPress
+        ? { role: 'button' as const, tabIndex: 0, onPress, pressStyle: PRESS_STYLE.row }
+        : null)}
+      accessible
       aria-label={`${value} ${label}`}
-      onPress={onPress}
       flex={1}
       alignItems="flex-start"
       paddingHorizontal={12}
       paddingVertical={8}
-      pressStyle={PRESS_STYLE.row}
     >
       <Text fontSize={12} fontWeight="600" color="$muted">
         {label}
@@ -108,6 +109,13 @@ export function PublicProfileHeader({
         ) : null}
       </YStack>
       <XStack alignSelf="stretch">
+        {typeof user.posts_count === 'number' ? (
+          <CountStat
+            testID="public-posts"
+            value={user.posts_count}
+            label={t('mweb.profile.tabPosts')}
+          />
+        ) : null}
         <CountStat
           testID="public-followers"
           value={user.followers_count}

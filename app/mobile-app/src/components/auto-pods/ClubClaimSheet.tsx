@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 import { autoPodCityLabel, type AutoPodLabels, type AutoPodRow } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -102,25 +102,23 @@ export function ClubClaimSheet({
   );
 
   const footer = (offerId: string) => (
-    <XStack gap={8}>
-      <YStack flex={1}>
-        <DuncitButton
-          testID="auto-pod-claim-cancel"
-          label={labels.dismiss}
-          onPress={onClose}
-          variant="soft"
-          tone="neutral"
-        />
-      </YStack>
-      <YStack flex={1}>
-        <DuncitButton
-          testID="auto-pod-claim-confirm"
-          label={labels.claimForClubCta}
-          onPress={() => fireAndForget(claim(offerId, clubId))}
-          disabled={!clubId || busy}
-        />
-      </YStack>
-    </XStack>
+    <YStack gap={8}>
+      <DuncitButton
+        testID="auto-pod-claim-confirm"
+        label={labels.claimForClubCta}
+        onPress={() => fireAndForget(claim(offerId, clubId))}
+        disabled={!clubId || busy}
+        fullWidth
+      />
+      <DuncitButton
+        testID="auto-pod-claim-cancel"
+        label={labels.dismiss}
+        onPress={onClose}
+        variant="outline"
+        tone="neutral"
+        fullWidth
+      />
+    </YStack>
   );
 
   const venue = row?.venue_claim;

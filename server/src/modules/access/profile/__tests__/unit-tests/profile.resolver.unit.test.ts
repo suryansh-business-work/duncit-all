@@ -32,10 +32,14 @@ const userService = {
   cancelFollowRequest: jest.fn(),
 };
 const hasBlocked = jest.fn();
+const countDocuments = jest.fn();
 const assertEligibleDob = jest.fn();
 
 jest.mock('@modules/access/user/user.service', () => ({ userService }));
 jest.mock('@modules/access/block/userBlock.model', () => ({ hasBlocked: (...a: unknown[]) => hasBlocked(...a) }));
+jest.mock('@modules/engagement/post/post.model', () => ({
+  PostModel: { countDocuments: (...a: unknown[]) => countDocuments(...a) },
+}));
 jest.mock('@utils/age', () => ({ assertEligibleDob: (...a: unknown[]) => assertEligibleDob(...a) }));
 jest.mock('@utils/validate', () => ({ validate: async (_schema: unknown, data: unknown) => data }));
 
@@ -222,6 +226,21 @@ describe('publicUserProfile privacy', () => {
       bio: null,
       can_view_content: false,
     });
+  });
+
+  it('counts the account’s permanent posts, and none for an id that is not a document id', async () => {
+    const id = '65f000000000000000000001';
+    countDocuments.mockResolvedValue(12);
+    userService.getByHandle.mockResolvedValue(user({ user_id: id }));
+    expect(await Q.publicUserProfile({}, { user_id: 'asha' }, ctx())).toMatchObject({ posts_count: 12 });
+    const [[filter]] = countDocuments.mock.calls;
+    expect(String(filter.author_id)).toBe(id);
+    expect(filter.kind).toEqual({ $ne: 'STORY' });
+
+    countDocuments.mockClear();
+    userService.getByHandle.mockResolvedValue(user());
+    expect(await Q.publicUserProfile({}, { user_id: 'asha' }, ctx())).toMatchObject({ posts_count: 0 });
+    expect(countDocuments).not.toHaveBeenCalled();
   });
 
   it('reads as not found when the profile owner has blocked the viewer', async () => {

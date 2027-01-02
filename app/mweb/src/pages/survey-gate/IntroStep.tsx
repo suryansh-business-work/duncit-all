@@ -1,6 +1,7 @@
 import { Box, Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { RICH_TEXT_BODY_SX } from '@duncit/ui';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
@@ -21,9 +22,11 @@ export default function IntroStep({ html, onContinue }: Readonly<Props>) {
   return (
     <Stack data-testid="survey-gate-intro" spacing={2}>
       <Box data-testid="survey-gate-intro-content" sx={RICH_TEXT_BODY_SX} dangerouslySetInnerHTML={{ __html: html }} />
-      <DuncitButton data-testid="primary-action" variant="contained" size="large" fullWidth onClick={onContinue}>
-        {t('mweb.common.continue')}
-      </DuncitButton>
+      <PinnedAction testId="survey-gate-intro-bar">
+        <DuncitButton data-testid="primary-action" variant="contained" size="large" fullWidth onClick={onContinue}>
+          {t('mweb.common.continue')}
+        </DuncitButton>
+      </PinnedAction>
     </Stack>
   );
 }

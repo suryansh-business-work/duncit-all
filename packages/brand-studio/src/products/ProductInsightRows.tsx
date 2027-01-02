@@ -56,7 +56,7 @@ export default function ProductInsightRows({ productId }: Readonly<{ productId: 
             </DuncitIconButton>
           </Stack>
           <DialogContent>
-            <open.Panel productId={productId} />
+            <open.Panel productId={productId} inSheet />
           </DialogContent>
         </Dialog>
       ) : null}

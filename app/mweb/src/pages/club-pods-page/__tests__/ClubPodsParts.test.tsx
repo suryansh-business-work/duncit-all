@@ -121,6 +121,23 @@ describe('ClubPodRow', () => {
     return handlers;
   };
 
+  it('draws the first photo as the cover, never a video', () => {
+    row(
+      pod({
+        pod_images_and_videos: [
+          { url: 'https://cdn/run.mp4', type: 'VIDEO' },
+          { url: 'https://cdn/run.jpg', type: 'IMAGE' },
+        ],
+      }),
+    );
+    expect(screen.getByTestId('club-pod-row-p1-thumb').querySelector('img')).toHaveAttribute('src', 'https://cdn/run.jpg');
+  });
+
+  it('holds the cover space with a glyph when the pod has no photo', () => {
+    row(pod({ pod_images_and_videos: [] }));
+    expect(screen.getByTestId('club-pod-row-p1-thumb').querySelector('img')).toBeNull();
+  });
+
   it('shows title, status, time, place, counts, attendance and price', () => {
     row(pod());
     const el = screen.getByTestId('club-pod-row-p1');

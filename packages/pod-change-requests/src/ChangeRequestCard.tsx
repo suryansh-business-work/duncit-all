@@ -9,20 +9,7 @@ import {
   type PodChangeRow,
 } from '@duncit/utils';
 import { useTranslation } from './i18n';
-
-/** One `Label  Value` fact. Hoisted so it is never redefined per render. */
-function Fact({ label, value }: Readonly<{ label: string; value: string }>) {
-  return (
-    <Stack sx={{ minWidth: 120 }}>
-      <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 700 }}>
-        {label}
-      </Typography>
-      <Typography variant="body2" sx={{ fontWeight: 600 }}>
-        {value}
-      </Typography>
-    </Stack>
-  );
-}
+import ChangeRequestFacts from './ChangeRequestFacts';
 
 interface Props {
   /** The card's own id — the list passes `${listId}-${row.id}`, as native does. */
@@ -34,6 +21,10 @@ interface Props {
   /** Set on the requester's own list, while the request is still theirs to pull. */
   onWithdraw?: () => void;
   busy: boolean;
+  /** The mWeb look: facts as label-and-value lines. */
+  member?: boolean;
+  /** Draws the "Open" link under the answers, to the pod itself. */
+  onOpen?: () => void;
 }
 
 /**
@@ -51,6 +42,8 @@ export default function ChangeRequestCard({
   onPass,
   onWithdraw,
   busy,
+  member = false,
+  onOpen,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
@@ -89,30 +82,14 @@ export default function ChangeRequestCard({
 
           <Divider />
 
-          <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 2 }}>
-            <Fact label={t('changeRequest.requestNo')} value={row.change_request_no} />
-            <Fact label={t('changeRequest.filedOn')} value={formatDateTime(row.created_at)} />
-            <Fact
-              label={t('changeRequest.attendees')}
-              value={String(row.pod.attendee_count)}
-            />
-            {row.health_penalty > 0 && (
-              <Fact
-                label={t('changeRequest.pointsDeducted')}
-                value={`-${row.health_penalty}`}
-              />
-            )}
-            {slotWhen && <Fact label={t('changeRequest.slot')} value={slotWhen} />}
-          </Stack>
-
-          <Stack>
-            <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 700 }}>
-              {t('changeRequest.reason')}
-            </Typography>
-            <Typography data-testid={`${testId}-reason`} variant="body2">
-              {row.reason || t('changeRequest.noReason')}
-            </Typography>
-          </Stack>
+          <ChangeRequestFacts
+            testId={testId}
+            row={row}
+            slotWhen={slotWhen}
+            filedOn={formatDateTime(row.created_at)}
+            member={member}
+            mine={Boolean(onWithdraw)}
+          />
 
           {(onApprove ?? onPass ?? showWithdraw) && (
             <Stack direction="row" spacing={1} sx={{ '& > *': { flex: 1 } }}>
@@ -137,6 +114,12 @@ export default function ChangeRequestCard({
                 </DuncitButton>
               )}
             </Stack>
+          )}
+
+          {onOpen && (
+            <DuncitButton data-testid={`${testId}-open`} variant="text" onClick={onOpen} sx={{ alignSelf: 'center' }}>
+              {t('changeRequest.open')}
+            </DuncitButton>
           )}
         </Stack>
       </CardContent>

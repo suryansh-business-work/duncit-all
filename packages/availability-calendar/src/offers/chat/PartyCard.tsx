@@ -4,7 +4,11 @@ import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded';
 import PhoneRoundedIcon from '@mui/icons-material/PhoneRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
+import { layout } from '@duncit/auth-tokens';
 import { telHref } from './contact-links';
+
+/** The two reach buttons share the row, filled softly. */
+const REACH_SX = { flex: 1, minHeight: layout.touchTargetIos, bgcolor: 'action.hover' };
 
 export interface PartyCardProps {
   /** "Host" or "Venue". */
@@ -74,6 +78,36 @@ export default function PartyCard({ role, name, photo, fallbackIcon, details, ph
               <MailOutlineRoundedIcon fontSize="small" aria-hidden />
               {email}
             </Link>
+          )}
+          {(phone || email) && (
+            <Stack direction="row" spacing={1}>
+              {phone && (
+                <DuncitButton
+                  component="a"
+                  href={telHref(phone)}
+                  color="inherit"
+                  startIcon={<PhoneRoundedIcon />}
+                  aria-label={`${t('availability.offers.chat.call')} ${name}`}
+                  sx={REACH_SX}
+                  data-testid={`${testId}-call`}
+                >
+                  {t('availability.offers.chat.call')}
+                </DuncitButton>
+              )}
+              {email && (
+                <DuncitButton
+                  component="a"
+                  href={`mailto:${email}`}
+                  color="inherit"
+                  startIcon={<MailOutlineRoundedIcon />}
+                  aria-label={`${t('availability.offers.chat.contactEmail')} ${name}`}
+                  sx={REACH_SX}
+                  data-testid={`${testId}-mail`}
+                >
+                  {t('availability.offers.chat.contactEmail')}
+                </DuncitButton>
+              )}
+            </Stack>
           )}
           {action && (
             <DuncitButton variant="outlined" onClick={action.onClick} sx={{ alignSelf: 'flex-start' }} data-testid={`${testId}-action`}>

@@ -12,6 +12,11 @@ import type { GoogleReview } from '../reputation.documents';
 import ReplyDialog from './ReplyDialog';
 import { useReviewActions } from './useReviewActions';
 
+/** At phone width Write and Remove are words alone, as in the app. */
+const NO_ICON_SX = onPhone({ '& .MuiButton-startIcon': { display: 'none' } });
+/** Remove reply at phone width: the app's neutral outline rather than red words. */
+const REMOVE_SX = onPhone({ color: 'text.primary', border: 1, borderColor: 'divider' });
+
 interface Props {
   venueId: string;
   review: GoogleReview;
@@ -57,11 +62,11 @@ export default function ReviewCard({ venueId, review, ai, style }: Readonly<Prop
                 {t('venueReputation.reviews.draftAi')}
               </DuncitButton>
             ) : null}
-            <DuncitButton size="small" variant="outlined" startIcon={<EditIcon />} disabled={actions.busy} onClick={() => setWriting(true)} data-testid="reputation-review-write">
+            <DuncitButton size="small" variant="outlined" startIcon={<EditIcon />} disabled={actions.busy} onClick={() => setWriting(true)} sx={[softButtonSx, NO_ICON_SX]} data-testid="reputation-review-write">
               {t(review.reply ? 'venueReputation.reviews.edit' : 'venueReputation.reviews.write')}
             </DuncitButton>
             {review.reply ? (
-              <DuncitButton size="small" color="error" startIcon={<DeleteOutlineIcon />} disabled={actions.busy} onClick={actions.remove} data-testid="reputation-review-remove">
+              <DuncitButton size="small" color="error" startIcon={<DeleteOutlineIcon />} disabled={actions.busy} onClick={actions.remove} sx={[REMOVE_SX, NO_ICON_SX]} data-testid="reputation-review-remove">
                 {t('venueReputation.reviews.deleteReply')}
               </DuncitButton>
             ) : null}

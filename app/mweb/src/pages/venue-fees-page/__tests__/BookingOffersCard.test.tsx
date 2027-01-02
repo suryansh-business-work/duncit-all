@@ -65,6 +65,19 @@ const field = (testId: string) => within(screen.getByTestId(testId)).getByRole('
 const row = (index: number) => within(screen.getByTestId(`booking-offers-min-business-row-${index}`));
 
 describe('BookingOffersCard', () => {
+  it('splits the minimums and the two switches into cards, with Save outside both', () => {
+    mount([]);
+    const minimums = screen.getByTestId('booking-offers-minimums');
+    const switches = screen.getByTestId('booking-offers-switches');
+    const save = screen.getByTestId('booking-offers-save');
+    expect(within(minimums).getByTestId('booking-offers-header')).toBeTruthy();
+    expect(within(minimums).getByTestId('booking-offers-min-guests')).toBeTruthy();
+    expect(within(switches).getByRole('switch', { name: 'Auto-accept offers that meet your minimums' })).toBeTruthy();
+    expect(within(switches).queryByTestId('booking-offers-min-guests')).toBeNull();
+    expect(minimums.contains(save)).toBe(false);
+    expect(switches.contains(save)).toBe(false);
+  });
+
   it('keeps auto-accept on when something else is saved', async () => {
     const { mock, sent } = saveMock();
     mount([mock], {

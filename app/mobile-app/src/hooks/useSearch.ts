@@ -25,14 +25,17 @@ const MIN_SUGGEST_LEN = 2;
 interface DiscoveryState {
   happening: SearchClubResult[];
   moreClubs: SearchClubResult[];
+  /** Whether these are the idle screen's browse results. */
+  browse: boolean;
 }
 
-const EMPTY: DiscoveryState = { happening: [], moreClubs: [] };
+const EMPTY: DiscoveryState = { happening: [], moreClubs: [], browse: false };
 
 /**
- * Debounced club-centric discovery search. Skipped (and `active=false`) when
- * there is nothing to search, so the screen can show category quick-actions.
- * Stale responses are dropped by request sequencing (mirrors usePodSearch).
+ * Debounced club-centric discovery search. With nothing to search
+ * (`active=false`) the server is asked to browse instead: what is on, for the
+ * idle screen. Stale responses are dropped by request sequencing (mirrors
+ * usePodSearch), and results of the other mode are never shown.
  */
 export function useSearchDiscovery(query: string, categoryId: string) {
   const [state, setState] = useState<DiscoveryState>(EMPTY);
@@ -45,16 +48,15 @@ export function useSearchDiscovery(query: string, categoryId: string) {
 
   useEffect(() => {
     const requestId = ++seq.current;
-    if (!active) {
-      setState(EMPTY);
-      setLoading(false);
-      return undefined;
-    }
     setLoading(true);
     const timer = setTimeout(() => {
       graphqlRequest(
         SearchDiscoveryDocument,
-        { input: { query: trimmed || undefined, category_id: categoryId || undefined } },
+        {
+          input: active
+            ? { query: trimmed || undefined, category_id: categoryId || undefined }
+            : { browse: true },
+        },
         { auth: true },
       )
         .then((data) => {
@@ -62,7 +64,10 @@ export function useSearchDiscovery(query: string, categoryId: string) {
           setState({
             happening: data.searchDiscovery.happening,
             moreClubs: data.searchDiscovery.more_clubs,
+            browse: !active,
           });
+          setLoading(false);
+          if (!active) return;
           // The query is redacted by the tracker; a zero here is a search that found nothing.
           trackProductEvent('search_performed', {
             properties: {
@@ -72,7 +77,6 @@ export function useSearchDiscovery(query: string, categoryId: string) {
                 data.searchDiscovery.happening.length + data.searchDiscovery.more_clubs.length,
             },
           });
-          setLoading(false);
         })
         .catch(() => {
           if (seq.current !== requestId) return;
@@ -87,7 +91,9 @@ export function useSearchDiscovery(query: string, categoryId: string) {
 
   useRefreshRegistration(refetch);
 
-  return { happening: state.happening, moreClubs: state.moreClubs, loading, active, refetch };
+  const shown = state.browse === active ? EMPTY : state;
+
+  return { happening: shown.happening, moreClubs: shown.moreClubs, loading, active, refetch };
 }
 
 /** Debounced type-ahead suggestions; empty until at least two characters. */
@@ -172,5 +178,5 @@ export function useSearchCategories() {
     [nameById],
   );
 
-  return { categories, groups, nameOf };
+  return { tree: active, categories, groups, nameOf };
 }

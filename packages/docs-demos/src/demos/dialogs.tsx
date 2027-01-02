@@ -9,6 +9,8 @@ interface ConfirmMock {
   message: string;
   confirmLabel: string;
   destructive: boolean;
+  /** A red-outline confirm button instead of a filled one. */
+  outlined: boolean;
 }
 
 /**
@@ -26,6 +28,7 @@ function ConfirmStage({ mock }: Readonly<{ mock: ConfirmMock }>) {
       message: mock.message,
       confirmLabel: mock.confirmLabel,
       destructive: mock.destructive,
+      outlined: mock.outlined,
     });
     setAnswer(ok ? 'confirmed' : 'cancelled');
     notify(ok ? 'Pod cancelled' : 'Nothing changed', ok ? 'success' : 'info');
@@ -95,6 +98,7 @@ export default defineDemos('dialogs', [
       message: 'All 7 attendees are refunded in full and the venue slot is released.',
       confirmLabel: 'Cancel pod',
       destructive: true,
+      outlined: false,
     },
     render: (mock) => (
       <NotifyProvider>

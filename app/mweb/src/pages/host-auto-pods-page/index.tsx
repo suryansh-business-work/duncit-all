@@ -50,12 +50,15 @@ export default function HostAutoPodsPage({ locationId }: Readonly<Props>) {
     <Stack data-testid="host-auto-pods-screen" spacing={2} sx={{ pb: 4, ...RISE_CHILDREN_SX }}>
       <StudioPageHeader title={queue.labels.hostTitle} info={t('studioMenu.info.hostAutoPods')} />
 
-      <AutoPodLocationBar locationId={locationId} cityLabel={cityLabel} labels={queue.labels} />
-      <AutoPodCategoryFilter
-        value={subCategoryId}
-        onChange={setSubCategoryId}
-        labels={queue.labels}
-      />
+      <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1 }}>
+        <AutoPodLocationBar locationId={locationId} cityLabel={cityLabel} labels={queue.labels} />
+        <AutoPodCategoryFilter
+          value={subCategoryId}
+          onChange={setSubCategoryId}
+          labels={queue.labels}
+          variant="pill"
+        />
+      </Stack>
 
       <AutoPodQueue
         role="host"
@@ -95,6 +98,7 @@ export default function HostAutoPodsPage({ locationId }: Readonly<Props>) {
       />
 
       <HostClaimDialog
+        stacked
         row={target}
         labels={queue.labels}
         open={target !== null}

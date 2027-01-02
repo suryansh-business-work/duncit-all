@@ -158,7 +158,7 @@ export function GiftCardCheckoutScreen() {
             dummyMode={dummyMode}
             receiptNote={false}
             payLabel={t('mweb.giftCards.payCta', { vars: { amount: totalLabel } })}
-            pinPay
+            sheets
             onSubmit={submit}
           />
         </FormPageScroll>

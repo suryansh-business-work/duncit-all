@@ -16,7 +16,7 @@ export function BrandOrderItems({ order }: Readonly<{ order: BrandOrder }>) {
   const to = order.shipping_address;
   return (
     <YStack gap={8}>
-      <Text role="heading" fontSize={14} fontWeight="700" color="$color">
+      <Text role="heading" fontSize={18} fontWeight="700" color="$color">
         {t('mweb.brandOrders.items')}
       </Text>
       {order.line_items.map((line) => (

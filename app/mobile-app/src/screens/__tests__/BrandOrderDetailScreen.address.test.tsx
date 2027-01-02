@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import { useBrandOrder } from '@/hooks/useBrandOrder';
 import { BrandOrderDetailScreen } from '@/screens/BrandOrderDetailScreen';
@@ -28,6 +28,10 @@ describe('BrandOrderDetailScreen — fix address sheet', () => {
     renderWithProviders(<BrandOrderDetailScreen />);
     fireEvent.press(screen.getByTestId('brand-order-fix-address'));
     expect(await screen.findByTestId('ship-to-sheet')).toBeOnTheScreen();
+    const pair = within(screen.getByTestId('ship-to-city-pincode'));
+    expect(pair.getByTestId('field-pincode')).toBeOnTheScreen();
+    expect(pair.getByTestId('field-city')).toBeOnTheScreen();
+    expect(pair.queryByTestId('field-state')).toBeNull();
 
     // The order's pincode is one digit short — the courier rule refuses it.
     fireEvent.press(screen.getByTestId('ship-to-save'));

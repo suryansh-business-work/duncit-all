@@ -31,6 +31,9 @@ describe('Cameras tool: the list', () => {
     expect(screen.getByTestId('camera-cam-2')).toHaveTextContent('Tables · Another phone');
     expect(screen.getByTestId('camera-cam-2')).toHaveTextContent('Video lost');
     expect(screen.getByTestId('camera-cam-3')).toHaveTextContent('Not counting yet');
+    // A hairline between the rows, none above the first.
+    expect(getComputedStyle(screen.getByTestId('camera-cam-2')).borderTopWidth).toBe('1px');
+    expect(getComputedStyle(screen.getByTestId('camera-cam-1')).borderTopWidth).not.toBe('1px');
     fireEvent.click(screen.getByTestId('camera-cam-2'));
     expect(host.onNavigate).toHaveBeenCalledWith({ to: 'camera', id: 'cam-2' });
   });

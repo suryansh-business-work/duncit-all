@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { useFocusEffect, useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '@/navigation/types';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { StackScreen } from '@/components/StackScreen';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { useVerifications, type Verification } from '@/hooks/useVerifications';
@@ -150,23 +151,28 @@ export function VerificationScreen() {
       title={t(selected ? VERIFICATION_LABEL_KEYS[selected.type] : 'verification.title')}
       testID="verification-screen"
     >
-      <RefreshScrollView
-        contentContainerStyle={{
-          padding: 16,
-          paddingHorizontal: spacing.screen,
-          gap: 16,
-          paddingBottom: 40,
-        }}
-      >
-        {selected ? (
-          <CardOpenContext.Provider value>{renderCard(selected)}</CardOpenContext.Provider>
-        ) : (
-          <VerificationRows
-            items={items}
-            onSelect={(type) => navigation.push('Verification', { check: type })}
-          />
-        )}
-      </RefreshScrollView>
+      {/* The address and bank forms pin their submit under the scroll. */}
+      <ScreenFooterProvider>
+        <RefreshScrollView
+          flex={1}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{
+            padding: 16,
+            paddingHorizontal: spacing.screen,
+            gap: 16,
+            paddingBottom: 40,
+          }}
+        >
+          {selected ? (
+            <CardOpenContext.Provider value>{renderCard(selected)}</CardOpenContext.Provider>
+          ) : (
+            <VerificationRows
+              items={items}
+              onSelect={(type) => navigation.push('Verification', { check: type })}
+            />
+          )}
+        </RefreshScrollView>
+      </ScreenFooterProvider>
     </StackScreen>
   );
 }

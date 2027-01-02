@@ -1,8 +1,7 @@
 import { Separator, Text, XStack, YStack } from 'tamagui';
 
 import type { LeaderboardCategory } from '@duncit/utils';
-import { IconDisc } from '@/components/account/IconDisc';
-import { SurfaceCard } from '@/components/SurfaceCard';
+import { SettingsSheetRow } from '@/components/account/SettingsSheetRow';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { LeaderboardConfigShape, LeaderboardRewardShape } from './types';
 
@@ -15,29 +14,21 @@ function RewardRow({ reward }: Readonly<{ reward: LeaderboardRewardShape }>) {
           vars: { from: reward.rank_from, to: reward.rank_to },
         });
   return (
-    <XStack gap={12} alignItems="flex-start">
-      <XStack
-        paddingHorizontal={8}
-        height={24}
-        alignItems="center"
-        borderRadius={999}
-        backgroundColor="$soft"
-      >
-        <Text fontSize={12} fontWeight="600" color="$color">
+    <YStack gap={2}>
+      <XStack gap={16} alignItems="flex-start" justifyContent="space-between">
+        <Text fontSize={14} color="$muted">
           {rankLabel}
         </Text>
-      </XStack>
-      <YStack flex={1} gap={2}>
-        <Text fontSize={14} fontWeight="600" color="$color">
+        <Text flex={1} textAlign="right" fontSize={14} fontWeight="700" color="$color">
           {reward.title}
         </Text>
-        {reward.description !== '' && (
-          <Text fontSize={12} color="$muted">
-            {reward.description}
-          </Text>
-        )}
-      </YStack>
-    </XStack>
+      </XStack>
+      {reward.description !== '' && (
+        <Text fontSize={12} color="$muted">
+          {reward.description}
+        </Text>
+      )}
+    </YStack>
   );
 }
 
@@ -45,30 +36,30 @@ function RewardGroup({
   title,
   rewards,
 }: Readonly<{ title: string; rewards: LeaderboardRewardShape[] }>) {
-  if (rewards.length === 0) return null;
+  const { t } = useTranslation();
   return (
     <YStack gap={8}>
-      <Text
-        fontSize={12}
-        fontWeight="600"
-        textTransform="uppercase"
-        letterSpacing={0.6}
-        color="$muted"
-      >
+      <Text role="heading" fontSize={14} fontWeight="700" color="$color">
         {title}
       </Text>
-      {rewards.map((reward) => (
-        <RewardRow
-          key={`${reward.period}-${reward.rank_from}-${reward.rank_to}-${reward.title}`}
-          reward={reward}
-        />
-      ))}
+      {rewards.length === 0 ? (
+        <Text fontSize={14} color="$muted">
+          {t('mweb.leaderboard.rewardsEmpty')}
+        </Text>
+      ) : (
+        rewards.map((reward) => (
+          <RewardRow
+            key={`${reward.period}-${reward.rank_from}-${reward.rank_to}-${reward.title}`}
+            reward={reward}
+          />
+        ))
+      )}
     </YStack>
   );
 }
 
-/** The prizes promised for this board — month-end and year-end, admin-curated;
- * RN twin of mWeb's <RewardsCard/>. */
+/** "Rewards" — a row that opens the prizes promised for this board, month-end
+ * and year-end, admin-curated; RN twin of mWeb's <RewardsCard/>. */
 export function LeaderboardRewards({
   config,
   category,
@@ -77,15 +68,17 @@ export function LeaderboardRewards({
   const rewards = config.rewards.filter((reward) => reward.category === category);
   const monthly = rewards.filter((reward) => reward.period === 'MONTHLY');
   const yearly = rewards.filter((reward) => reward.period === 'YEARLY');
+  const onlyYearly = monthly.length === 0 && yearly.length > 0;
 
   return (
-    <SurfaceCard testID="leaderboard-rewards" marginHorizontal={16} gap={12}>
-      <XStack alignItems="center" gap={12}>
-        <IconDisc icon="card-giftcard" />
-        <Text role="heading" flex={1} fontSize={17} fontWeight="600" color="$color">
-          {t('mweb.leaderboard.rewardsTitle')}
-        </Text>
-      </XStack>
+    <SettingsSheetRow
+      testID="leaderboard-rewards"
+      icon="card-giftcard"
+      title={t('mweb.leaderboard.rewardsTitle')}
+      subtitle={t(
+        onlyYearly ? 'mweb.leaderboard.rewardsYearly' : 'mweb.leaderboard.rewardsMonthly',
+      )}
+    >
       {rewards.length === 0 ? (
         <Text fontSize={14} color="$muted">
           {t('mweb.leaderboard.rewardsEmpty')}
@@ -93,12 +86,10 @@ export function LeaderboardRewards({
       ) : (
         <YStack gap={12}>
           <RewardGroup title={t('mweb.leaderboard.rewardsMonthly')} rewards={monthly} />
-          {monthly.length > 0 && yearly.length > 0 ? (
-            <Separator borderColor="$borderColor" />
-          ) : null}
+          <Separator borderColor="$borderColor" />
           <RewardGroup title={t('mweb.leaderboard.rewardsYearly')} rewards={yearly} />
         </YStack>
       )}
-    </SurfaceCard>
+    </SettingsSheetRow>
   );
 }

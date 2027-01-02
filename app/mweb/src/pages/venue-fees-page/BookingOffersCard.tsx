@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
-import { Card, CardContent, Stack } from '@mui/material';
+import { Box } from '@mui/material';
 import { parseApiError } from '@duncit/utils';
-import SectionHeader from '../../components/SectionHeader';
 import { notifySuccess } from '../../components/notify';
 import { BookingOffersForm, toBookingOffersInput, toBookingOffersValues, type BookingOffersValues } from './booking-offers-form';
 import { UPDATE_VENUE_BOOKING_OFFERS, type FeesVenue } from './queries';
@@ -38,19 +37,14 @@ export default function BookingOffersCard({ venue, onSaved }: Readonly<Props>) {
   };
 
   return (
-    <Card sx={{ overflow: 'visible' }} data-testid="booking-offers-card">
-      <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-        <Stack spacing={1.5}>
-          <SectionHeader testId="booking-offers-header" title={t('venueSettings.offers.title')} />
-          <BookingOffersForm
-            initialValues={initialValues}
-            effective={{ min_guests: venue.offer_min_guests, response_hours: venue.offer_response_hours }}
-            saving={saveState.loading}
-            error={apiError}
-            onSubmit={submit}
-          />
-        </Stack>
-      </CardContent>
-    </Card>
+    <Box data-testid="booking-offers-card">
+      <BookingOffersForm
+        initialValues={initialValues}
+        effective={{ min_guests: venue.offer_min_guests, response_hours: venue.offer_response_hours }}
+        saving={saveState.loading}
+        error={apiError}
+        onSubmit={submit}
+      />
+    </Box>
   );
 }

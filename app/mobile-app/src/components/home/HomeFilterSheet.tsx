@@ -14,6 +14,7 @@ import {
   SORT_OPTIONS,
   activeFilterCount,
   type HomeFilters,
+  type SortBy,
 } from '@/utils/home-filters';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -27,10 +28,12 @@ interface Props {
   filters: HomeFilters;
   onChange: (next: HomeFilters) => void;
   onReset: () => void;
-  /** Off where the screen fixes the order itself — the full pod lists keep a
+  /** Off where the screen fixes the order itself — Happening Nearby keeps a
    * stable order so the "See all" jump lands on the right pod, which would make
    * a sort control here do nothing. mWeb twin: FilterBar's showSort. */
   showSort?: boolean;
+  /** The order the screen opens in, which does not count as a filter. */
+  defaultSort?: SortBy;
 }
 
 /** Bottom-sheet filter for the home feed — category / price / when / sort,
@@ -45,9 +48,10 @@ export function HomeFilterSheet({
   onChange,
   onReset,
   showSort = true,
+  defaultSort,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const count = activeFilterCount(filters, categoryId);
+  const count = activeFilterCount(filters, categoryId, defaultSort);
   const allLabel = t('mweb.common.all');
 
   // Category chips share the generic row: prepend "All" and toggle on re-tap.

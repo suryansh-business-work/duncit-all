@@ -158,6 +158,40 @@ describe('a published page on a wide screen', () => {
 });
 
 describe('a published page on a phone', () => {
+  it.each([
+    ['the page is not published', pageMock(unpublished()), 'public-page-publish'],
+    ['it will not load', pageError('INTERNAL_SERVER_ERROR'), 'public-page-error'],
+    ['the server sends no link', pageMock(insights({ link: null })), 'public-page-publish'],
+  ])('draws no download card while %s', async (_, mock, shown) => {
+    stubViewport(true);
+    mount([mock]);
+    expect(screen.queryByTestId('public-page-rows')).not.toBeInTheDocument();
+    expect(await screen.findByTestId(shown)).toBeInTheDocument();
+    expect(screen.queryByTestId('public-page-rows')).not.toBeInTheDocument();
+  });
+
+  it('saves the QR and the venue table label from the rows', async () => {
+    stubViewport(true);
+    const names = stubDownloads();
+    mount(
+      [
+        pageMock(insights(), { kind: 'VENUE', refId: 'v1' }),
+        {
+          request: {
+            query: VENUE_TABLE_LABEL,
+            variables: { venueId: 'v1', headline: 'Scan to see the pods happening here' },
+          },
+          result: { data: { myVenueTableLabelPdfBase64: 'cGRm' } },
+        },
+      ],
+      { kind: 'VENUE', refId: 'v1', title: 'Blue Tokai' },
+    );
+    fireEvent.click(await screen.findByTestId('public-page-download-qr'));
+    fireEvent.click(screen.getByTestId('public-page-download-table-label'));
+
+    await vi.waitFor(() => expect(names).toEqual(['blue-tokai-qr.png', 'blue-tokai-table-label.pdf']));
+  });
+
   it('shares through the browser sheet and keeps the numbers behind one row', async () => {
     stubViewport(true);
     const share = vi.fn().mockResolvedValue(undefined);
@@ -167,7 +201,12 @@ describe('a published page on a phone', () => {
     fireEvent.click(await screen.findByTestId('public-page-share-link'));
     expect(share).toHaveBeenCalledWith({ text: 'Check out Asha Rao on Duncit: https://duncit.com/p/asha' });
     expect(screen.getByTestId('public-page-link')).toHaveTextContent('https://duncit.com/p/asha');
-    expect(screen.getByTestId('public-page-tracking')).toHaveTextContent('Link opens 12 · Booked 3');
     expect(screen.queryByTestId('public-page-stats')).not.toBeInTheDocument();
+    expect(screen.getByTestId('public-page-tracking')).toHaveTextContent('12 link opens · 3 booked');
+    // The downloads and the numbers have a card of their own under the publish card.
+    const card = screen.getByTestId('public-page-card');
+    expect(card).not.toContainElement(screen.getByTestId('public-page-rows'));
+    fireEvent.click(screen.getByTestId('public-page-tracking'));
+    expect(screen.getByTestId('public-page-stats')).toBeInTheDocument();
   });
 });

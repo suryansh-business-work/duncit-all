@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { Alert, CircularProgress, Stack, Typography } from '@mui/material';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import { DuncitRoundButton } from '@duncit/buttons';
+import { PinnedActionProvider } from '@duncit/ui/pinned-action';
 import {
   MY_VERIFICATIONS,
   useTranslation as useVerificationTranslation,
@@ -14,6 +15,7 @@ import {
 import { ALL_VERIFICATION_TYPES, VERIFICATION_LABEL_KEYS, type Verification, type VerificationOptions } from '@duncit/verification';
 import { useTranslation } from '../../i18n/useTranslation';
 import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
+import PinnedBottomBar, { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import { SURFACE_SX } from '../../theme';
 
 /**
@@ -40,6 +42,11 @@ export default function VerificationPage() {
   // fails) the cards stay on manual review, which always works.
   const { data: optionsData } = useQuery<{ myVerificationOptions: VerificationOptions }>(VERIFICATION_OPTIONS);
   const [snack, setSnack] = useState<string | null>(null);
+  const snackRef = useRef<HTMLDivElement>(null);
+  // A pinned button's answer can land far below what is on screen.
+  useEffect(() => {
+    snackRef.current?.scrollIntoView?.({ block: 'center' });
+  }, [snack]);
 
   const onChanged = () => {
     setSnack(tv('verification.submitted'));
@@ -57,9 +64,15 @@ export default function VerificationPage() {
 
   const verifications: Verification[] = data?.myVerifications ?? [];
   const selected = verifications.find((item) => item.type === params.get('check'));
+  // These two send a typed form: their own page pins that button, so it keeps room for the bar.
+  const pinned = selected?.type === 'ADDRESS' || selected?.type === 'BANK_ACCOUNT';
 
   return (
-    <Stack spacing={2.5} sx={{ maxWidth: 640, mx: 'auto', width: '100%', pb: 4, ...RISE_CHILDREN_SX }} data-testid="verification-page">
+    <Stack
+      spacing={2.5}
+      sx={{ maxWidth: 640, mx: 'auto', width: '100%', pb: pinned ? PINNED_BAR_ROOM : 4, ...RISE_CHILDREN_SX }}
+      data-testid="verification-page"
+    >
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <DuncitRoundButton
           onClick={() => navigate(-1)}
@@ -75,13 +88,15 @@ export default function VerificationPage() {
       </Stack>
 
       {selected ? (
-        <VerificationCards open surfaceSx={SURFACE_SX} items={[selected]} options={optionsData?.myVerificationOptions} onChanged={onChanged} onError={setSnack} />
+        <PinnedActionProvider bar={PinnedBottomBar}>
+          <VerificationCards open surfaceSx={SURFACE_SX} items={[selected]} options={optionsData?.myVerificationOptions} onChanged={onChanged} onError={setSnack} />
+        </PinnedActionProvider>
       ) : (
         <VerificationRows surfaceSx={SURFACE_SX} items={verifications} onSelect={(check) => setParams({ check })} />
       )}
 
       {snack && (
-        <Alert severity="info" onClose={() => setSnack(null)} data-testid="verification-page-snack">
+        <Alert ref={snackRef} severity="info" onClose={() => setSnack(null)} data-testid="verification-page-snack">
           {snack}
         </Alert>
       )}

@@ -3,13 +3,18 @@ import WarehouseRoundedIcon from '@mui/icons-material/WarehouseRounded';
 import SyncRoundedIcon from '@mui/icons-material/SyncRounded';
 import EditRoundedIcon from '@mui/icons-material/EditRounded';
 import { Link as RouterLink } from 'react-router';
+import { DeleteWarehouseDialog, usePickupActions, useWarehouseEditor } from '@duncit/brand-studio';
 import { DuncitButton } from '@duncit/buttons';
 import { brandPortalPath, parseApiError } from '@duncit/utils';
+import { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
+import DeskNotice from '../brand-studio-shared/DeskNotice';
+import DeskPrimaryAction from '../brand-studio-shared/DeskPrimaryAction';
 import { useBrandWarehouses } from './useBrandWarehouses';
-import WarehouseRow from './WarehouseRow';
+import WarehouseCard from './WarehouseCard';
+import WarehouseEditorSheet from './WarehouseEditorSheet';
 import type { BrandPickupSync } from './queries';
 import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
@@ -34,13 +39,21 @@ function SyncOutcome({ result }: Readonly<{ result: BrandPickupSync }>) {
 
 /**
  * Brand Studio → ShipRocket Warehouses (/products/warehouses): a brand's pickup
- * addresses with their review and ShipRocket standing, and a sync that checks
- * them against ShipRocket (taking in pickups the brand's own account has).
- * Adding and editing open the brand's settings. Native twin: BrandWarehousesScreen.
+ * addresses with their review and ShipRocket standing, added, edited, made
+ * primary, switched on or off and deleted here, and a sync that checks them
+ * against ShipRocket (taking in pickups the brand's own account has). Native
+ * twin: BrandWarehousesScreen.
  */
 export default function BrandWarehousesPage() {
   const { t } = useTranslation();
   const desk = useBrandWarehouses();
+  const actions = usePickupActions(desk.brandId, desk.reload);
+  const editor = useWarehouseEditor(desk.brandId, () => {
+    actions.setNotice({ severity: 'success', text: t('partners.ecommBrandPage.warehouseSaved') });
+    return desk.reload();
+  });
+  const notice = actions.notice ? { tone: actions.notice.severity, text: actions.notice.text } : null;
+  const busy = editor.saving || actions.busy;
   const failure = desk.brandsError ?? desk.error;
 
   let body;
@@ -69,7 +82,14 @@ export default function BrandWarehousesPage() {
       <Stack component="ul" data-testid="brand-warehouses-list" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }}>
         {desk.warehouses.map((w) => (
           <Box component="li" key={w.id} sx={SURFACE_SX}>
-            <WarehouseRow warehouse={w} />
+            <WarehouseCard
+              warehouse={w}
+              busy={busy}
+              onEdit={editor.open}
+              onDelete={actions.askDelete}
+              onSetDefault={actions.makeDefault}
+              onToggleActive={actions.toggleActive}
+            />
           </Box>
         ))}
       </Stack>
@@ -77,7 +97,11 @@ export default function BrandWarehousesPage() {
   }
 
   return (
-    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-warehouses-page">
+    <Stack
+      spacing={2.5}
+      sx={{ maxWidth: 760, mx: 'auto', width: '100%', pb: desk.brandId ? PINNED_BAR_ROOM : 0 }}
+      data-testid="brand-warehouses-page"
+    >
       <StudioPageHeader icon={<WarehouseRoundedIcon fontSize="small" />} title={t('mweb.studioOptions.brandWarehouses')} />
       {desk.brands.length > 1 && (
         <Stack direction="row" role="group" aria-label={t('mweb.brandWarehouses.brand')} data-testid="brand-warehouses-brand" sx={{ gap: 1, flexWrap: 'wrap' }}>
@@ -106,8 +130,20 @@ export default function BrandWarehousesPage() {
         </Stack>
       )}
       {desk.outcome && <SyncOutcome result={desk.outcome} />}
+      <DeskNotice notice={notice} testId="brand-warehouses-notice" />
       {body}
       {desk.brandId && <Typography variant="caption" sx={{ color: 'text.secondary' }}>{t('mweb.brandWarehouses.manageHint')}</Typography>}
+      {desk.brandId && (
+        <DeskPrimaryAction label={t('partners.warehouses.add')} disabled={busy} onClick={() => editor.open('new')} testId="brand-warehouses-add" />
+      )}
+      <WarehouseEditorSheet editor={editor} />
+      <DeleteWarehouseDialog
+        brandId={desk.brandId}
+        target={actions.removal}
+        busy={actions.removing}
+        onCancel={actions.cancelRemoval}
+        onConfirm={actions.confirmRemoval}
+      />
     </Stack>
   );
 }

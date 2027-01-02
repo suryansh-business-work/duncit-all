@@ -15,8 +15,7 @@ import { UPDATE_MY_PROFILE, type CheckoutForm } from './queries';
 import type { PostalAddressParts } from './checkout';
 
 /** Where a checkout draws its field errors: the printed gift card's delivery
- * address, then the contact and billing block — inline on the gift card
- * checkout, in sheets on the pod and product ones. */
+ * address, then the contact and billing rows and the sheets they open. */
 export const CHECKOUT_ERROR_SCOPES = [
   '[data-testid="gift-card-delivery-address"]',
   '[data-testid="checkout-contact-fields"]',

@@ -11,6 +11,7 @@ import {
   ProfileActionsTrigger,
   ProfileBlockNotices,
   ProfileFollowActions,
+  ProfileFollowRequest,
   PublicProfileBadges,
   PublicProfileHeader,
   PublicProfilePosts,
@@ -114,16 +115,16 @@ export function PublicProfileScreen() {
           flex={1}
           contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 20 }}
         >
+          {!isOwner && !blocked && inboundRequestId ? (
+            <ProfileFollowRequest busy={answerBusy} onAnswer={answerRequest} />
+          ) : null}
           <PublicProfileHeader user={user}>
             {isOwner || blocked ? null : (
               <ProfileFollowActions
                 followStatus={followStatus}
                 followsViewer={followsViewer}
                 followBusy={followBusy}
-                inboundRequestId={inboundRequestId}
-                answerBusy={answerBusy}
                 onToggleFollow={toggleFollow}
-                onAnswer={answerRequest}
               />
             )}
             {isOwner ? <EditProfileButton onPress={() => navigation.navigate('Account')} /> : null}

@@ -79,7 +79,7 @@ export function BrandOrderDetailScreen() {
           ) : null}
         </SurfaceCard>
         <SurfaceCard gap={12}>
-          <Text role="heading" fontSize={14} fontWeight="700" color="$color">
+          <Text role="heading" fontSize={18} fontWeight="700" color="$color">
             {t('mweb.brandOrders.shipment')}
           </Text>
           <BrandOrderShipment order={order} />
@@ -92,7 +92,7 @@ export function BrandOrderDetailScreen() {
           />
         </SurfaceCard>
         <SurfaceCard gap={12}>
-          <Text role="heading" fontSize={14} fontWeight="700" color="$color">
+          <Text role="heading" fontSize={18} fontWeight="700" color="$color">
             {t('mweb.brandOrders.progress')}
           </Text>
           <OrderTrackingTimeline

@@ -257,6 +257,9 @@ describe('More on an open bill', () => {
     expect(screen.getByTestId('pos-action-add')).toBeTruthy();
     expect(screen.getByTestId('pos-action-hold')).toBeTruthy();
     expect(screen.getByTestId('pos-action-merge')).toBeTruthy();
+    // A hairline between the rows, none above the first.
+    expect(screen.getByTestId('pos-action-add')).toHaveStyle({ borderTopWidth: 0 });
+    expect(screen.getByTestId('pos-action-hold')).toHaveStyle({ borderTopWidth: 1 });
     expect(screen.queryByTestId('pos-action-discount')).toBeNull();
     expect(screen.queryByTestId('pos-action-move')).toBeNull();
     expect(screen.queryByTestId('pos-action-void')).toBeNull();

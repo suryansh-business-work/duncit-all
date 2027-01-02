@@ -101,6 +101,7 @@ export default function ClubAutoPodsPage({ locationId }: Readonly<Props>) {
       />
 
       <ClubClaimDialog
+        stacked
         row={target}
         subCategoryId={target?.sub_category_id ?? null}
         labels={queue.labels}

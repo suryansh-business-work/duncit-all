@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { Box, Stack, TextField, useMediaQuery, useTheme } from '@mui/material';
 import ContentCopyRounded from '@mui/icons-material/ContentCopyRounded';
 import OpenInNewRounded from '@mui/icons-material/OpenInNewRounded';
@@ -23,14 +22,16 @@ export interface PublishedLinkProps {
   onDownloadTableLabel?: () => void;
   /** Phone only: present where the browser can open its share sheet. */
   onShare?: () => void;
-  /** Phone only: more rows under the downloads. */
-  extraRows?: ReactNode;
 }
 
 /** The QR is a print target first; this size keeps it scannable off a phone screen too. */
 const QR_SIZE = 168;
 
-/** The published link, its QR, and what an owner does with them. */
+/**
+ * The published link, its QR, and what an owner does with them. On a phone this
+ * draws the QR, link, Share, Copy and Open only; the downloads are
+ * PublishedLinkRows, in the card underneath.
+ */
 export function PublishedLinkPanel(props: Readonly<PublishedLinkProps>) {
   const {
     link,

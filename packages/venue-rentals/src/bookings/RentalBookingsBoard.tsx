@@ -20,6 +20,8 @@ interface Props {
   detail?: RentalDetailOptions;
   /** The board's dialogs. */
   children?: ReactNode;
+  /** Draws Open as a worded button after the row's own action, instead of the eye alone. */
+  wordedOpen?: boolean;
 }
 
 /**
@@ -27,7 +29,15 @@ interface Props {
  * focused cell, or its Open button) opens that rental's detail, addressed by
  * `?rental=<id>` so a reload or a shared link lands on the same rental.
  */
-export default function RentalBookingsBoard({ tableId, fetchRows, updateRowRef, renderActions, detail, children }: Readonly<Props>) {
+export default function RentalBookingsBoard({
+  tableId,
+  fetchRows,
+  updateRowRef,
+  renderActions,
+  detail,
+  children,
+  wordedOpen = false,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const [rentalId, setRentalId] = useRentalParam();
   // The setter changes with the URL; the columns must not rebuild every time a rental opens.
@@ -41,16 +51,31 @@ export default function RentalBookingsBoard({ tableId, fetchRows, updateRowRef, 
     () =>
       buildRentalBookingColumns(t, {
         showGuest: true,
-        renderActions: (row) => (
-          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-            <DuncitIconButton size="small" aria-label={t('venueRentals.table.open', { vars: { name: row.name } })} onClick={() => open(row)}>
-              <VisibilityOutlinedIcon fontSize="small" />
-            </DuncitIconButton>
-            {renderActions?.(row)}
-          </Stack>
-        ),
+        renderActions: (row) => {
+          const own = renderActions?.(row);
+          const openLabel = t(own ? 'venueRentals.table.openShort' : 'venueRentals.table.openRental');
+          return (
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+              {wordedOpen ? (
+                <>
+                  {own}
+                  <DuncitButton size="small" variant="outlined" color="inherit" aria-label={`${openLabel}, ${row.name}`} onClick={() => open(row)}>
+                    {openLabel}
+                  </DuncitButton>
+                </>
+              ) : (
+                <>
+                  <DuncitIconButton size="small" aria-label={t('venueRentals.table.open', { vars: { name: row.name } })} onClick={() => open(row)}>
+                    <VisibilityOutlinedIcon fontSize="small" />
+                  </DuncitIconButton>
+                  {own}
+                </>
+              )}
+            </Stack>
+          );
+        },
       }),
-    [t, open, renderActions]
+    [t, open, renderActions, wordedOpen]
   );
 
   return (

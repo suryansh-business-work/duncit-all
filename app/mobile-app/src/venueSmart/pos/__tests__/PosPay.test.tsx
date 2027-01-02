@@ -196,11 +196,11 @@ describe('Splitting by item', () => {
     fireEvent.press(screen.getByText('By item'));
     expect(screen.getByTestId('pos-pay-items-none')).toHaveTextContent('Pick at least one item.');
     expect(screen.queryByTestId('pos-pay-CARD')).toBeNull();
-    fireEvent.press(screen.getByLabelText('1 × Latte, ₹220'));
+    fireEvent(screen.getByLabelText('1 × Latte, ₹220'), 'valueChange', true);
     expect(screen.getByText('Take ₹231 by')).toBeTruthy();
-    fireEvent.press(screen.getByTestId('pos-pay-item-l2'));
-    expect(screen.getByTestId('pos-pay-item-l2').props['aria-checked']).toBe(false);
-    fireEvent.press(screen.getByTestId('pos-pay-item-l1'));
+    fireEvent(screen.getByTestId('pos-pay-item-l2-switch'), 'valueChange', false);
+    expect(screen.getByTestId('pos-pay-item-l2-switch').props.value).toBe(false);
+    fireEvent(screen.getByTestId('pos-pay-item-l1-switch'), 'valueChange', true);
     expect(screen.getByText('Take ₹126 by')).toBeTruthy();
     fireEvent.press(screen.getByTestId('pos-pay-CARD'));
     fireEvent.changeText(screen.getByTestId('field-reference'), 'AUTH42');
@@ -211,10 +211,10 @@ describe('Splitting by item', () => {
 
     fireEvent.press(screen.getByTestId('pos-pay-share-items'));
     const taken = screen.getByLabelText('2 × Masala chai, In another payment');
-    expect(taken.props['aria-disabled']).toBe(true);
-    fireEvent.press(taken);
+    expect(taken.props.disabled).toBe(true);
+    expect(taken.props.value).toBe(false);
     expect(screen.getByTestId('pos-pay-items-none')).toBeTruthy();
-    fireEvent.press(screen.getByTestId('pos-pay-item-l2'));
+    fireEvent(screen.getByTestId('pos-pay-item-l2-switch'), 'valueChange', true);
     expect(screen.getByText('Take ₹231 by')).toBeTruthy();
   });
 
@@ -223,7 +223,7 @@ describe('Splitting by item', () => {
     answers.set(VsPosStartUpiDocument, result('startVenuePosUpiPayment', BILL, CHAI_PAID));
     await open();
     fireEvent.press(screen.getByTestId('pos-pay-share-items'));
-    fireEvent.press(screen.getByTestId('pos-pay-item-l1'));
+    fireEvent(screen.getByTestId('pos-pay-item-l1-switch'), 'valueChange', true);
     fireEvent.press(screen.getByTestId('pos-pay-UPI'));
     await screen.findByTestId('pos-upi-qr');
     expect(sent(VsPosStartUpiDocument)[0]).toMatchObject({
@@ -241,7 +241,7 @@ describe('Splitting by item', () => {
     expect(screen.getByTestId('pos-pay-waiting-p1')).toBeTruthy();
     expect(screen.getByText('Take ₹231 by')).toBeTruthy();
     fireEvent.press(screen.getByTestId('pos-pay-share-items'));
-    expect(screen.getByTestId('pos-pay-item-l1').props['aria-disabled']).toBe(true);
+    expect(screen.getByTestId('pos-pay-item-l1-switch').props.disabled).toBe(true);
   });
 
   it('is offered only while there are items to share out', async () => {

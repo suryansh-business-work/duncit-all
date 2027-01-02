@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+import { comparePods } from '@duncit/utils';
 import PodListPage from './pod-list';
 import { usePodListFilters } from './pod-list/usePodListFilters';
 import FilterMenu from './home-page/FilterMenu';
@@ -14,10 +16,11 @@ interface Props {
  * selected city/super-category — reached from the Home "Previous Pods" section. */
 export default function PreviousPodsPage({ superCategorySlug, locationId, zoneName }: Readonly<Props>) {
   const { t } = useTranslation();
-  const f = usePodListFilters();
+  // Newest first is how Home's rail reads, so the "See all" jump lands right.
+  const f = usePodListFilters('DATE_DESC');
   // useHomeData already applies category/price/date, so this page narrows
-  // through the same rules Home uses — no second implementation. Its order is
-  // fixed (newest first), which is why the sort control is hidden below.
+  // through the same rules Home uses — no second implementation. It hands the
+  // past pods over newest first; the chosen order is applied here.
   const { previousPods, loading, error, categoryChips } = useHomeData({
     superCategorySlug,
     locationId,
@@ -27,12 +30,16 @@ export default function PreviousPodsPage({ superCategorySlug, locationId, zoneNa
     dateFilter: f.dateFilter,
     sortBy: f.sortBy,
   });
+  const sortedPods = useMemo(
+    () => [...previousPods].sort((a, b) => comparePods(a, b, f.sortBy)),
+    [previousPods, f.sortBy]
+  );
 
   return (
     <PodListPage
       list="previous"
       title={t('mweb.home.previousPodsTitle')}
-      pods={previousPods}
+      pods={sortedPods}
       loading={loading}
       error={error}
       emptyText={t('mweb.home.previousPodsEmpty')}
@@ -50,7 +57,7 @@ export default function PreviousPodsPage({ superCategorySlug, locationId, zoneNa
           sortBy={f.sortBy}
           setSortBy={f.setSortBy}
           locationId={locationId}
-          showSort={false}
+          defaultSort="DATE_DESC"
         />
       }
     />

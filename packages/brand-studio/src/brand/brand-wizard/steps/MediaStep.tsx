@@ -20,6 +20,8 @@ interface MediaSlotProps {
 function MediaSlot({ label, url, disabled, testId, onPick, onClear, appLayout }: Readonly<MediaSlotProps>) {
   const { t } = useTranslation();
   const pickLabel = url ? t('partners.brandWizard.media.change') : t('partners.becomeHostPage.upload');
+  // The member apps change a picture with a soft neutral button under it.
+  const soft = appLayout && url !== '';
   return (
     <Box sx={{ flex: 1 }} data-testid={testId}>
       <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
@@ -38,7 +40,16 @@ function MediaSlot({ label, url, disabled, testId, onPick, onClear, appLayout }:
         spacing={1}
         sx={{ mt: 0.5, ...(appLayout && !url ? { p: 3, border: 1, borderStyle: 'dashed', borderColor: 'primary.main', borderRadius: `${radii.xs}px` } : {}) }}
       >
-        <DuncitButton size={appLayout ? 'medium' : 'small'} fullWidth={appLayout} startIcon={<UploadFileIcon />} variant="outlined" onClick={onPick} disabled={disabled}>
+        <DuncitButton
+          size={appLayout ? 'medium' : 'small'}
+          fullWidth={appLayout}
+          startIcon={<UploadFileIcon />}
+          variant={soft ? 'text' : 'outlined'}
+          color={soft ? 'inherit' : 'primary'}
+          sx={soft ? { bgcolor: 'action.selected' } : undefined}
+          onClick={onPick}
+          disabled={disabled}
+        >
           {pickLabel}
         </DuncitButton>
         {url && !disabled && (

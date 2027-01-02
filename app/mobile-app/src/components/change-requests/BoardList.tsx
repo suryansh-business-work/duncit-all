@@ -18,6 +18,7 @@ export function BoardList({
   onApprove,
   onPass,
   onWithdraw,
+  onOpen,
 }: Readonly<{
   title: string;
   subtitle?: string;
@@ -30,6 +31,8 @@ export function BoardList({
   onApprove?: (row: PodChangeRow) => void;
   onPass?: (row: PodChangeRow) => void;
   onWithdraw?: (row: PodChangeRow) => void;
+  /** Opens a row's pod; a row with no public page gets no link. */
+  onOpen?: (row: PodChangeRow) => void;
 }>) {
   return (
     <YStack testID={testID} gap={12}>
@@ -53,6 +56,7 @@ export function BoardList({
             filedOn={filedOn(row.created_at)}
             slot={row.offer?.slot_start_at ? filedOn(row.offer.slot_start_at) : undefined}
             busy={busy}
+            onOpen={onOpen && row.pod.club_slug && row.pod.pod_slug ? () => onOpen(row) : undefined}
             onApprove={onApprove ? () => onApprove(row) : undefined}
             onPass={onPass ? () => onPass(row) : undefined}
             onWithdraw={onWithdraw ? () => onWithdraw(row) : undefined}

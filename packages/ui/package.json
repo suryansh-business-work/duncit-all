@@ -9,6 +9,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./floating-bar": "./src/floatingBar.ts",
+    "./info-row": "./src/InfoRow.tsx",
     "./pinned-action": "./src/pinnedAction.tsx"
   },
   "dependencies": {

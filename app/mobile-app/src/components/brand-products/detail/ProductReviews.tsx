@@ -18,7 +18,10 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 import { ReviewReplyRow } from './ReviewReplyRow';
 
 /** A listing's rating and reviews, each with the brand's reply box. Web twin: ProductReviewsPanel. */
-export function ProductReviews({ productId }: Readonly<{ productId: string }>) {
+export function ProductReviews({
+  productId,
+  inSheet,
+}: Readonly<{ productId: string; inSheet?: boolean }>) {
   const { t } = useTranslation();
   const [data, setData] = useState<ResultOf<typeof BrandProductReviewsDocument> | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -47,9 +50,11 @@ export function ProductReviews({ productId }: Readonly<{ productId: string }>) {
   const summary = data?.productReviewSummary;
   return (
     <SurfaceCard gap={12} testID="product-reviews">
-      <Text role="heading" fontSize={18} fontWeight="700" color="$color">
-        {t('partners.listProductsPage.ratingsAndReviews')}
-      </Text>
+      {inSheet ? null : (
+        <Text role="heading" fontSize={18} fontWeight="700" color="$color">
+          {t('partners.listProductsPage.ratingsAndReviews')}
+        </Text>
+      )}
       {summary && summary.total > 0 ? (
         <XStack alignItems="center" gap={8}>
           <Stars value={Math.round(summary.average_rating)} size={18} />

@@ -8,10 +8,16 @@ import { spacing } from '@duncit/auth-tokens';
 import { StackScreen } from '@/components/StackScreen';
 import { SearchPill } from '@/components/pod-list/SearchPill';
 import { CategoryActions } from '@/components/search/CategoryActions';
+import { SearchBrowse } from '@/components/search/SearchBrowse';
 import { SearchResults } from '@/components/search/SearchResults';
 import { SearchSuggestions } from '@/components/search/SearchSuggestions';
 import { useDetailNav } from '@/hooks/useDetailNav';
-import { useSearchCategories, useSearchDiscovery, useSearchSuggestions } from '@/hooks/useSearch';
+import {
+  useSearchCategories,
+  useSearchDiscovery,
+  useSearchSuggestions,
+  type SearchClubResult,
+} from '@/hooks/useSearch';
 import type { RootStackParamList } from '@/navigation/types';
 import type { SearchSort } from '@/utils/search-sort';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -32,7 +38,7 @@ export function SearchScreen() {
 
   const { happening, moreClubs, loading, active } = useSearchDiscovery(query, categoryId);
   const suggestions = useSearchSuggestions(query);
-  const { categories, groups, nameOf } = useSearchCategories();
+  const { tree, groups, nameOf } = useSearchCategories();
 
   useEffect(() => {
     const timer = setTimeout(
@@ -52,6 +58,9 @@ export function SearchScreen() {
     setQuery(text);
     setShowSuggest(false);
   };
+
+  const openResultPod = (pod: SearchClubResult['upcoming_pods'][number]) =>
+    openPod(pod.club_slug, pod.pod_id, pod.id);
 
   const pickCategory = (id: string) => {
     setCategoryId(id);
@@ -92,17 +101,26 @@ export function SearchScreen() {
               keyword={query.trim()}
               sort={sort}
               onSortChange={setSort}
-              categories={categories}
+              categories={tree}
               categoryId={categoryId}
               onCategoryChange={setCategoryId}
               categoryNameOf={nameOf}
               onOpenClub={openClub}
-              onOpenPod={(pod) => openPod(pod.club_slug, pod.pod_id, pod.id)}
+              onOpenPod={openResultPod}
               onShareIdea={() => navigation.navigate('PodIdeas')}
               onEarn={() => navigation.navigate('Earn')}
             />
           ) : (
-            <CategoryActions groups={groups} onSelect={pickCategory} />
+            <>
+              <SearchBrowse
+                happening={happening}
+                moreClubs={moreClubs}
+                categoryNameOf={nameOf}
+                onOpenClub={openClub}
+                onOpenPod={openResultPod}
+              />
+              <CategoryActions groups={groups} onSelect={pickCategory} />
+            </>
           )}
         </YStack>
       </RefreshScrollView>

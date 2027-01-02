@@ -26,4 +26,6 @@ export interface ClubAdminPodRow extends PodStatusFields {
    * `recorded` false means nobody scanned, which is not the same as nobody
    * came, so the row says so rather than showing a confident 0. */
   attendance: { attended_seats: number; booked_seats: number; recorded: boolean };
+  /** The row's cover is the first of these that is not a video. */
+  pod_images_and_videos?: readonly { url: string; type: string }[] | null;
 }

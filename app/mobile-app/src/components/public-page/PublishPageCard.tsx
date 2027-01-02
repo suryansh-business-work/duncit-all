@@ -23,7 +23,7 @@ interface Props {
 
 function CardHeader({ kind, published }: Readonly<{ kind: PublicPageKind; published: boolean }>) {
   const { t } = useTranslation();
-  const { accent, success } = useThemeColors();
+  const { accent, onSuccess } = useThemeColors();
   const venue = kind === 'VENUE';
   return (
     <XStack gap={12} alignItems="flex-start">
@@ -38,20 +38,29 @@ function CardHeader({ kind, published }: Readonly<{ kind: PublicPageKind; publis
         <MaterialIcons name="public" size={22} color={accent} />
       </YStack>
       <YStack flex={1} gap={4}>
-        <XStack alignItems="center" gap={8} flexWrap="wrap">
+        <XStack alignItems="flex-start" justifyContent="space-between" gap={8}>
           <Text
             testID="public-page-title"
             role="heading"
-            fontSize={16}
-            fontWeight="600"
+            flexShrink={1}
+            fontSize={18}
+            fontWeight="700"
             color="$color"
           >
             {venue ? t('publicPage.card.venueTitle') : t('publicPage.card.hostTitle')}
           </Text>
           {published ? (
-            <XStack testID="public-page-published" alignItems="center" gap={4}>
-              <MaterialIcons name="check-circle" size={14} color={success} />
-              <Text fontSize={12} fontWeight="600" color="$success">
+            <XStack
+              testID="public-page-published"
+              alignItems="center"
+              gap={4}
+              paddingHorizontal={8}
+              paddingVertical={4}
+              borderRadius={999}
+              backgroundColor="$success"
+            >
+              <MaterialIcons name="check-circle" size={14} color={onSuccess} />
+              <Text fontSize={12} fontWeight="600" color="$onSuccess">
                 {t('publicPage.card.published')}
               </Text>
             </XStack>
@@ -65,12 +74,8 @@ function CardHeader({ kind, published }: Readonly<{ kind: PublicPageKind; publis
   );
 }
 
-function CardBody({
-  page,
-  kind,
-  refId,
-  title,
-}: Readonly<{ page: PublicPageState; kind: PublicPageKind; refId: string | null; title: string }>) {
+/** Everything before there is a link to show: loading, a failed read, Publish. */
+function CardBody({ page }: Readonly<{ page: PublicPageState }>) {
   const { t } = useTranslation();
   const { insights, isLoading, errorKey } = page;
 
@@ -100,40 +105,19 @@ function CardBody({
       </YStack>
     );
   }
-  if (!insights.published || !insights.link) {
-    return (
-      <YStack gap={8}>
-        <PrimaryButton
-          testID="public-page-publish"
-          label={page.publishing ? t('publicPage.card.publishing') : t('publicPage.card.publish')}
-          loading={page.publishing}
-          onPress={() => fireAndForget(page.publish())}
-        />
-        {page.publishErrorKey ? (
-          <Text testID="public-page-publish-error" role="alert" fontSize={13} color="$danger">
-            {t(page.publishErrorKey)}
-          </Text>
-        ) : null}
-      </YStack>
-    );
-  }
   return (
-    <YStack gap={20}>
-      <PublicPageLinkPanel
-        kind={kind}
-        refId={refId}
-        title={title}
-        link={insights.link}
-        offersFood={insights.offers_food === true}
-        tracking={
-          <PageTrackingRow
-            insights={insights}
-            days={page.days}
-            onDaysChange={page.setDays}
-            refreshing={isLoading}
-          />
-        }
+    <YStack gap={8}>
+      <PrimaryButton
+        testID="public-page-publish"
+        label={page.publishing ? t('publicPage.card.publishing') : t('publicPage.card.publish')}
+        loading={page.publishing}
+        onPress={() => fireAndForget(page.publish())}
       />
+      {page.publishErrorKey ? (
+        <Text testID="public-page-publish-error" role="alert" fontSize={13} color="$danger">
+          {t(page.publishErrorKey)}
+        </Text>
+      ) : null}
     </YStack>
   );
 }
@@ -146,10 +130,33 @@ function CardBody({
  */
 export function PublishPageCard({ kind, refId = null, title }: Readonly<Props>) {
   const page = usePublicPage(kind, refId);
+  const { insights, errorKey, isLoading } = page;
+  const header = <CardHeader kind={kind} published={insights?.published === true} />;
+
+  if (insights?.published && insights.link && !errorKey) {
+    return (
+      <PublicPageLinkPanel
+        kind={kind}
+        refId={refId}
+        title={title}
+        link={insights.link}
+        offersFood={insights.offers_food === true}
+        header={header}
+        tracking={
+          <PageTrackingRow
+            insights={insights}
+            days={page.days}
+            onDaysChange={page.setDays}
+            refreshing={isLoading}
+          />
+        }
+      />
+    );
+  }
   return (
     <SurfaceCard testID="public-page-card" gap={16}>
-      <CardHeader kind={kind} published={page.insights?.published === true} />
-      <CardBody page={page} kind={kind} refId={refId} title={title} />
+      {header}
+      <CardBody page={page} />
     </SurfaceCard>
   );
 }

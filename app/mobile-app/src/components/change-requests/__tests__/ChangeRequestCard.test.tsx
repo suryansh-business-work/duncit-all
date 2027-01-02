@@ -61,4 +61,31 @@ describe('ChangeRequestCard answers', () => {
 
     expect(screen.queryByTestId('card-withdraw')).toBeNull();
   });
+
+  it('says who holds the offer on the requester’s own card only', () => {
+    card({
+      row: row({ offer: { display_name: 'Priya Verma' } as PodChangeRow['offer'] }),
+      onWithdraw: jest.fn(),
+    });
+    expect(screen.getByText('Priya Verma')).toBeOnTheScreen();
+    screen.unmount();
+
+    card({ onWithdraw: jest.fn() });
+    expect(screen.getByText('Nobody yet')).toBeOnTheScreen();
+    screen.unmount();
+
+    card({ onApprove: jest.fn() });
+    expect(screen.queryByText('Offered to')).toBeNull();
+  });
+
+  it('opens the pod from the link, and has none without a handler', () => {
+    const onOpen = jest.fn();
+    card({ onOpen });
+    fireEvent.press(screen.getByTestId('card-open'));
+    expect(onOpen).toHaveBeenCalledTimes(1);
+    screen.unmount();
+
+    card();
+    expect(screen.queryByTestId('card-open')).toBeNull();
+  });
 });

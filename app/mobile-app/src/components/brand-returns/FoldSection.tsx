@@ -9,14 +9,14 @@ interface Props {
   title: string;
   /** Where it stands, read without opening it. */
   summary: string;
-  icon: 'local-shipping' | 'payments' | 'history';
+  icon: 'local-shipping' | 'payments' | 'history' | 'receipt-long' | 'inventory-2';
   /** Open from the start, e.g. when something in it needs attention. */
   defaultOpen?: boolean;
   testID: string;
   children: ReactNode;
 }
 
-/** A return detail's folded block: title and standing, opened on a press. mWeb twin: FoldSection. */
+/** A folded block: title and standing, opened on a press. mWeb twin: FoldSection. */
 export function FoldSection({
   title,
   summary,

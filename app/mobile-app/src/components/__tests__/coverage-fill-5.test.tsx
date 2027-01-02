@@ -65,6 +65,7 @@ describe('PublicProfileBadges', () => {
         ]}
       />,
     );
+    fireEvent.press(screen.getByTestId('public-profile-badges-toggle'));
     fireEvent.press(screen.getByTestId('badge-b1'));
     fireEvent(screen.UNSAFE_getByType(Modal), 'requestClose');
     expect(screen.getByTestId('public-profile-badges')).toBeOnTheScreen();

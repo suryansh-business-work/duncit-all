@@ -12,10 +12,19 @@ interface Props {
   onPress: () => void;
   testID: string;
   danger?: boolean;
+  /** A hairline above the row, for every row of a list after its first. */
+  divided?: boolean;
 }
 
 /** One big row in a list of actions. */
-export function ActionRow({ icon, label, onPress, testID, danger = false }: Readonly<Props>) {
+export function ActionRow({
+  icon,
+  label,
+  onPress,
+  testID,
+  danger = false,
+  divided = false,
+}: Readonly<Props>) {
   const { muted } = useThemeColors();
   return (
     <XStack
@@ -29,6 +38,8 @@ export function ActionRow({ icon, label, onPress, testID, danger = false }: Read
       alignItems="center"
       gap={12}
       paddingHorizontal={4}
+      borderTopWidth={divided ? 1 : 0}
+      borderTopColor="$cardBorder"
     >
       <IconDisc name={icon} />
       <Text flex={1} fontSize={16} fontWeight="600" color={danger ? '$danger' : '$color'}>

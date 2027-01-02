@@ -5,6 +5,7 @@ import AuthLogo from '../../components/AuthLogo';
 import { notifyError } from '../../components/notify';
 import { RISE_IN_SX } from '../../components/motion/riseChildren';
 import { useTranslation } from '../../i18n/useTranslation';
+import PinnedActionPage from '../../components/PinnedActionPage';
 import { scrollPageTo } from '../../app/pageScroll';
 
 /** Each step (and survey section) opens at the top, like a new page. */
@@ -23,13 +24,16 @@ export default function HostApplyPage() {
   // The shared flow pads itself; the page already sits in the screen gutter.
   return (
     <Box sx={{ mx: { xs: -1.5, sm: -2 }, mt: { xs: -1.5, sm: -2 }, ...RISE_IN_SX }}>
-      <HostApplyFlow
-        t={t}
-        logo={<AuthLogo />}
-        onExit={() => navigate('/host/pods')}
-        onError={notifyError}
-        onStepChange={scrollToTop}
-      />
+      {/* The step's main action floats above the bottom nav; the flow draws its levels as pills. */}
+      <PinnedActionPage>
+        <HostApplyFlow
+          t={t}
+          logo={<AuthLogo />}
+          onExit={() => navigate('/host/pods')}
+          onError={notifyError}
+          onStepChange={scrollToTop}
+        />
+      </PinnedActionPage>
     </Box>
   );
 }

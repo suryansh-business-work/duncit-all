@@ -32,6 +32,10 @@ const MY_CHAT_ROOMS = gql`
       club_id
       super_category_id
       unread_count
+      last_message_at
+      last_message_preview
+      last_message_type
+      last_message_sender
     }
     superCategories: categories(filter: { level: SUPER }) {
       id

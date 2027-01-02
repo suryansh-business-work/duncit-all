@@ -105,3 +105,44 @@ describe('useSavedPods', () => {
     expect(hook.current.pods).toEqual([]);
   });
 });
+
+describe('useSavedPods unsave', () => {
+  const loaded = async () => {
+    mockRequest.mockReset().mockResolvedValueOnce(result([savedPod('1'), savedPod('2')]));
+    const { result: hook } = renderHook(() => useSavedPods(args()));
+    await waitFor(() => expect(hook.current.pods).toHaveLength(2));
+    return hook;
+  };
+  const answer = (saved: boolean) => ({ toggleSavedPod: { saved } });
+
+  it('toggles the pod off and drops its row', async () => {
+    const hook = await loaded();
+    mockRequest.mockResolvedValue(answer(false));
+    await act(() => hook.current.unsave('1'));
+    expect(mockRequest).toHaveBeenLastCalledWith(
+      expect.anything(),
+      { podDocId: '1' },
+      { auth: true },
+    );
+    expect(mockRequest).toHaveBeenCalledTimes(2);
+    expect(hook.current.pods.map((p) => p.id)).toEqual(['2']);
+    expect(hook.current.busyId).toBeNull();
+    expect(hook.current.unsaveFailed).toBe(false);
+  });
+
+  it('toggles again when the pod had already been removed elsewhere', async () => {
+    const hook = await loaded();
+    mockRequest.mockResolvedValueOnce(answer(true)).mockResolvedValueOnce(answer(false));
+    await act(() => hook.current.unsave('1'));
+    expect(mockRequest).toHaveBeenCalledTimes(3);
+    expect(hook.current.pods.map((p) => p.id)).toEqual(['2']);
+  });
+
+  it('keeps the row and reports a failed removal', async () => {
+    const hook = await loaded();
+    mockRequest.mockRejectedValue(new Error('offline'));
+    await act(() => hook.current.unsave('1'));
+    expect(hook.current.unsaveFailed).toBe(true);
+    expect(hook.current.pods).toHaveLength(2);
+  });
+});

@@ -6,6 +6,7 @@ import { Alert, Box, Stack } from '@mui/material';
 import SaveIcon from '@mui/icons-material/Save';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { parseApiError } from '@duncit/utils';
 import type { GroupChoice } from '../queries';
 import HubSettingsRows from '../hub/HubSettingsRows';
@@ -75,11 +76,13 @@ export default function WhatsappSettingsForm({ initial, choices, busy, onSave, n
           </>
         )}
         {error && <Alert severity="error">{error}</Alert>}
-        <Box>
-          <DuncitButton type="submit" variant="contained" fullWidth={hub} startIcon={<SaveIcon />} disabled={busy} data-testid="club-wa-settings-save">
-            {t('shell.common.save')}
-          </DuncitButton>
-        </Box>
+        <PinnedAction testId="club-wa-settings-bar">
+          <Box>
+            <DuncitButton type="submit" variant="contained" fullWidth={hub} startIcon={<SaveIcon />} disabled={busy} data-testid="club-wa-settings-save">
+              {t('shell.common.save')}
+            </DuncitButton>
+          </Box>
+        </PinnedAction>
       </Stack>
     </Box>
   );

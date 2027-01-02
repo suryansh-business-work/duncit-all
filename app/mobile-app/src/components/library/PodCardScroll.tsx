@@ -1,11 +1,12 @@
-import { useWindowDimensions } from 'react-native';
+import { Text } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
 import { RiseItem } from '@/animations/RiseItem';
 import { EmptyState } from '@/components/EmptyState';
-import { PodCard } from '@/components/home/PodCard';
+import { SavedPodRow } from '@/components/library/SavedPodRow';
 import { ListSkeleton } from '@/components/Skeleton';
 import type { SavedPod } from '@/hooks/useSavedPods';
+import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 
 interface PodCardScrollProps {
@@ -14,19 +15,24 @@ interface PodCardScrollProps {
   emptyText: string;
   testID: string;
   onOpen: (pod: SavedPod) => void;
+  onUnsave: (pod: SavedPod) => void;
+  /** The pod whose bookmark is being removed. */
+  busyId?: string | null;
+  unsaveFailed?: boolean;
 }
 
-/** A simple vertical scroll of pod cards with skeleton/empty states — shared by
- * Saved Items and Pod History. */
+/** Saved Items' compact rows, with skeleton and empty states. */
 export function PodCardScroll({
   pods,
   isLoading,
   emptyText,
   testID,
   onOpen,
+  onUnsave,
+  busyId,
+  unsaveFailed = false,
 }: Readonly<PodCardScrollProps>) {
-  const { width } = useWindowDimensions();
-  const cardWidth = Math.min(width - 32, 520);
+  const { t } = useTranslation();
 
   if (isLoading && pods.length === 0) {
     return <ListSkeleton testID={`${testID}-loading`} />;
@@ -43,12 +49,17 @@ export function PodCardScroll({
         paddingBottom: 24,
       }}
     >
+      {unsaveFailed ? (
+        <Text role="alert" testID="saved-unsave-error" color="$danger">
+          {t('mweb.saved.unsaveFailed')}
+        </Text>
+      ) : null}
       {pods.length === 0 ? (
         <EmptyState icon="bookmark-border" title={emptyText} testID={`${testID}-empty`} />
       ) : (
         pods.map((pod, index) => (
           <RiseItem key={pod.id} index={index}>
-            <PodCard pod={pod} width={cardWidth} onPress={() => onOpen(pod)} />
+            <SavedPodRow pod={pod} onOpen={onOpen} onUnsave={onUnsave} busy={busyId === pod.id} />
           </RiseItem>
         ))
       )}

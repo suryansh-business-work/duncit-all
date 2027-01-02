@@ -14,6 +14,7 @@
     "@duncit/buttons": "workspace:*",
     "@duncit/onboarding": "workspace:*",
     "@duncit/slots": "workspace:*",
+    "@duncit/ui": "workspace:*",
     "@duncit/utils": "workspace:*"
   },
   "peerDependencies": {

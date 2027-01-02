@@ -1148,6 +1148,9 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
       brandWaitsForProducts:
         'Deleting a brand deletes all of its products too. The brand itself is deleted only after every one of its products has been deleted.',
       ordersHeading: 'Running orders',
+      ordersHeadingCount: 'Running orders ({count})',
+      ordersTapHint: 'Tap to see each buyer and amount',
+      productsTapHint: 'Tap to see the list',
       orderLine: '{buyer} · {amount} · placed {date} · {units} unit(s) of this item',
       ordersRefundHint:
         'If you choose to cancel running orders, each buyer below is refunded the order amount shown, in full.',

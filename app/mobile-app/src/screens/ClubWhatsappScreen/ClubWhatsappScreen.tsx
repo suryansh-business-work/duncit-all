@@ -5,6 +5,7 @@ import { spacing } from '@duncit/auth-tokens';
 import { CLUB_WA_VIEW_TITLE_KEY, type ClubWaView } from '@duncit/forms/schemas';
 
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { StackScreen } from '@/components/StackScreen';
 import { WhatsappFollowerMessageCard } from '@/components/club-admin/whatsapp/WhatsappFollowerMessageCard';
 import { WhatsappHubLinks } from '@/components/club-admin/whatsapp/WhatsappHubLinks';
@@ -38,34 +39,37 @@ export function ClubWhatsappScreen() {
       testID="club-whatsapp-screen"
       onBack={view ? toHub : undefined}
     >
-      <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={12} paddingTop={8} paddingHorizontal={spacing.screen} paddingBottom={48}>
-          <WhatsappSettingsCard
-            state={settings}
-            view={view}
-            onView={setView}
-            extra={
-              <WhatsappHubLinks clubId={clubId} canWrite={current !== null} onView={setView} />
-            }
-          />
-          {/* A save re-reads the preview, as the MUI panel refetches it. */}
-          {view === 'preview' ? (
-            <WhatsappPreviewCard
-              key={`preview-${settings.version}`}
-              clubId={clubId}
-              canTest={(current?.destinations.length ?? 0) > 0}
+      {/* Each page's Save or send stays pinned under the scroll. */}
+      <ScreenFooterProvider>
+        <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+          <YStack gap={12} paddingTop={8} paddingHorizontal={spacing.screen} paddingBottom={48}>
+            <WhatsappSettingsCard
+              state={settings}
+              view={view}
+              onView={setView}
+              extra={
+                <WhatsappHubLinks clubId={clubId} canWrite={current !== null} onView={setView} />
+              }
             />
-          ) : null}
-          {view === 'status' ? <WhatsappStatusCard clubId={clubId} /> : null}
-          {view === 'write' && current ? (
-            <WhatsappFollowerMessageCard
-              clubId={clubId}
-              lastSentAt={current.last_follower_message_at}
-            />
-          ) : null}
-          {view === 'log' ? <WhatsappLogCard clubId={clubId} /> : null}
-        </YStack>
-      </RefreshScrollView>
+            {/* A save re-reads the preview, as the MUI panel refetches it. */}
+            {view === 'preview' ? (
+              <WhatsappPreviewCard
+                key={`preview-${settings.version}`}
+                clubId={clubId}
+                canTest={(current?.destinations.length ?? 0) > 0}
+              />
+            ) : null}
+            {view === 'status' ? <WhatsappStatusCard clubId={clubId} /> : null}
+            {view === 'write' && current ? (
+              <WhatsappFollowerMessageCard
+                clubId={clubId}
+                lastSentAt={current.last_follower_message_at}
+              />
+            ) : null}
+            {view === 'log' ? <WhatsappLogCard clubId={clubId} /> : null}
+          </YStack>
+        </RefreshScrollView>
+      </ScreenFooterProvider>
     </StackScreen>
   );
 }

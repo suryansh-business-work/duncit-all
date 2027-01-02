@@ -4,6 +4,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { ALL_VERIFICATION_TYPES } from '@duncit/verification';
 import { MY_VERIFICATIONS, VERIFICATION_OPTIONS } from '@duncit/verification/mui';
 
@@ -27,6 +28,9 @@ vi.mock('@duncit/verification/mui', async (importOriginal) => ({
     <section data-testid="cards">
       <output data-testid="items">{items.map((item) => `${item.type}:${item.status}`).join(',')}</output>
       <output data-testid="options">{options ? `otp:${options.aadhaar_otp},pan:${options.pan_auto_check}` : 'manual'}</output>
+      <PinnedAction testId="stub-action-bar">
+        <button type="submit">send check</button>
+      </PinnedAction>
       <button type="button" onClick={onChanged}>
         card changed
       </button>
@@ -108,6 +112,22 @@ describe('mWeb VerificationPage', () => {
     fireEvent.click(await screen.findByTestId('verification-row-ADDRESS'));
     expect(screen.getByTestId('items').textContent).toBe('ADDRESS:PENDING');
     expect(screen.queryByTestId('verification-rows')).not.toBeInTheDocument();
+  });
+
+  it('brings a card failure into view, as its button may be pinned far from it', async () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    mount([rowsMock([{ type: 'PAN', status: 'NOT_SUBMITTED' }]), optionsMock(false, false)]);
+    fireEvent.click(await screen.findByRole('button', { name: 'card failed' }));
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'center' });
+    Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+  });
+
+  it.each(['ADDRESS', 'BANK_ACCOUNT', 'PAN'])('lets the %s card pin its main action on the page bar', async (type) => {
+    mount([rowsMock([{ type, status: 'NOT_SUBMITTED' }]), optionsMock(false, false)], `/verification?check=${type}`);
+    // Only a host with a bar wraps the button in one; a console draws it in place.
+    const bar = await screen.findByTestId('stub-action-bar');
+    expect(bar).toContainElement(screen.getByRole('button', { name: 'send check' }));
   });
 
   it('shows the server message when the rows cannot be read', async () => {

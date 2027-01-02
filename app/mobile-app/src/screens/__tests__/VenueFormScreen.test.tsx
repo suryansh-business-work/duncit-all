@@ -274,6 +274,9 @@ describe('VenueFormScreen — opening', () => {
     expect(screen.queryByTestId('venue-form-loading')).toBeNull();
     expect(calls(VenueRegistrationDocument)).toEqual([{ venue_id: null }]);
     expect(screen.getByTestId('venue-form-screen-title')).toHaveTextContent('Register your venue');
+    expect(screen.getByTestId('register-venue-intro')).toHaveTextContent(
+      'Complete each section, then submit your space for review.',
+    );
     expect(screen.queryByTestId('venue-form-status')).toBeNull();
     expect(screen.queryByTestId('map')).toBeNull();
     section('owner');

@@ -42,6 +42,18 @@ describe('useConfirm', () => {
     await expect(promise!).resolves.toBe(true);
   });
 
+  it('passes outlined through to the dialog', async () => {
+    const { result } = renderHook(() => useConfirm(), { wrapper });
+    let promise: Promise<boolean> = Promise.resolve(false);
+    act(() => {
+      promise = result.current({ title: 'Proceed?', destructive: true, outlined: true });
+    });
+    const confirmButton = screen.getByRole('button', { name: 'Confirm' });
+    expect(confirmButton).toHaveClass('MuiButton-outlined');
+    fireEvent.click(confirmButton);
+    await expect(promise).resolves.toBe(true);
+  });
+
   it('renders children passed to the provider', () => {
     render(
       <ConfirmProvider>

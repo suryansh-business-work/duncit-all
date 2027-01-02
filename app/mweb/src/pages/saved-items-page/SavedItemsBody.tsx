@@ -12,11 +12,24 @@ interface Props {
   error?: string;
   pods: SavedPod[];
   onOpen: (pod: SavedPod) => void;
+  onUnsave: (pod: SavedPod) => void;
+  /** The pod whose bookmark is being removed. */
+  busyId?: string | null;
+  unsaveFailed?: boolean;
 }
 
 /** Loading / error / empty / list body for Saved Items — kept below the toolbar
  * so filters stay reachable in every state. */
-export default function SavedItemsBody({ loading, hasData, error, pods, onOpen }: Readonly<Props>) {
+export default function SavedItemsBody({
+  loading,
+  hasData,
+  error,
+  pods,
+  onOpen,
+  onUnsave,
+  busyId,
+  unsaveFailed = false,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   if (loading && !hasData) {
     return (
@@ -42,8 +55,13 @@ export default function SavedItemsBody({ loading, hasData, error, pods, onOpen }
   }
   return (
     <Stack data-testid="saved-items-body-list" spacing={1.5} sx={RISE_CHILDREN_SX}>
+      {unsaveFailed && (
+        <Alert data-testid="saved-items-body-unsave-error" severity="error">
+          {t('mweb.saved.unsaveFailed')}
+        </Alert>
+      )}
       {pods.map((pod) => (
-        <SavedItemCard key={pod.id} pod={pod} onOpen={onOpen} />
+        <SavedItemCard key={pod.id} pod={pod} onOpen={onOpen} onUnsave={onUnsave} busy={busyId === pod.id} />
       ))}
     </Stack>
   );

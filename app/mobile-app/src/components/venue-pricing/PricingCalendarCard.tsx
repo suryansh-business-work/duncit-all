@@ -37,7 +37,13 @@ interface Props {
   onPickDay: (dayKey: string) => void;
   isLoading: boolean;
   error: string | null;
+  /** Draws the month on the page itself, with no card around it (Venue Options › Calendar). */
+  flat?: boolean;
 }
+
+/** What turns the card into plain page content. */
+const FLAT = { padding: 0, borderWidth: 0, backgroundColor: 'transparent' } as const;
+const CARD = { padding: 12 } as const;
 
 /**
  * The Venue Pricing Module's month: each day's price under the selected model
@@ -69,7 +75,7 @@ export function PricingCalendarCard(props: Readonly<Props>) {
   };
 
   return (
-    <SurfaceCard testID="pricing-calendar" gap={12} padding={12}>
+    <SurfaceCard testID="pricing-calendar" gap={12} {...(props.flat ? FLAT : CARD)}>
       <SectionHeader title={props.title ?? t('availability.pricingModule.calendar.title')} />
       {props.hint ? (
         <Text testID="pricing-calendar-hint" fontSize={12} color="$muted">

@@ -1,7 +1,8 @@
 import { Card, Chip, Stack, Typography } from '@mui/material';
 import EventRoundedIcon from '@mui/icons-material/EventRounded';
-import { POD_ROW_STATUS_COLORS, podRowStatus, podRowStatusLabel } from '@duncit/utils';
+import { coverImageUrl, POD_ROW_STATUS_COLORS, podRowStatus, podRowStatusLabel } from '@duncit/utils';
 import StatStrip from '../../components/club-admin/StatStrip';
+import PodThumb from '../../components/PodThumb';
 import { podPriceLabel } from '../../components/studio-pods/summary';
 import { usePricing } from '../../hooks/usePricing';
 import { useDateFormat } from '../../utils/dateFormat';
@@ -46,6 +47,7 @@ export default function ClubPodRow({
     <Card data-testid={`club-pod-row-${pod.id}`} sx={{ px: 2, py: 1.5 }}>
       <Stack spacing={1}>
         <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
+        <PodThumb url={coverImageUrl(pod.pod_images_and_videos)} testId={`club-pod-row-${pod.id}-thumb`} />
         <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0, alignItems: 'flex-start' }}>
           <Typography noWrap sx={{ maxWidth: '100%', fontSize: '1rem', fontWeight: 600 }}>
             {pod.pod_title}

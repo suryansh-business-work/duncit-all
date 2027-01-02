@@ -96,11 +96,16 @@ const hook = (overrides: Record<string, unknown> = {}) => ({
 });
 const liveHook = () => hook({ finance: { ...finance, dummy_mode: false, razorpay_enabled: true } });
 
+/** Types the billing address into its sheet; a printed order's delivery fields
+ * sit on the page under the same ids, so the sheet's are the last ones. */
 function fill() {
-  fireEvent.changeText(screen.getByTestId('field-line1'), '12 Main Street');
-  fireEvent.changeText(screen.getByTestId('field-city'), 'Pune');
-  fireEvent.changeText(screen.getByTestId('field-state'), 'Maharashtra');
-  fireEvent.changeText(screen.getByTestId('field-pincode'), '411001');
+  fireEvent.press(screen.getByTestId('checkout-row-billing'));
+  const last = (id: string) => screen.getAllByTestId(id).at(-1)!;
+  fireEvent.changeText(last('field-line1'), '12 Main Street');
+  fireEvent.changeText(last('field-city'), 'Pune');
+  fireEvent.changeText(last('field-state'), 'Maharashtra');
+  fireEvent.changeText(last('field-pincode'), '411001');
+  fireEvent.press(screen.getByTestId('checkout-sheet-billing-close'));
 }
 
 function submit() {
@@ -187,17 +192,29 @@ describe('GiftCardCheckoutScreen — summary', () => {
       gift: false,
     });
     renderWithProviders(<GiftCardCheckoutScreen />);
-    // Two address forms on a printed order: delivery first, billing last. Only
-    // the billing one is filled, so the delivery address is still missing.
-    const last = (id: string) => screen.getAllByTestId(id).at(-1)!;
-    fireEvent.changeText(last('field-line1'), '12 Main Street');
-    fireEvent.changeText(last('field-city'), 'Pune');
-    fireEvent.changeText(last('field-state'), 'Maharashtra');
-    fireEvent.changeText(last('field-pincode'), '411001');
+    // Only the billing address is filled, so the delivery one is still missing.
+    fill();
     fireEvent.press(screen.getByTestId('checkout-submit'));
     expect(
       await screen.findAllByText(fallbackT('mweb.giftCards.deliveryAddressHint')),
     ).not.toHaveLength(0);
+    expect(pay).not.toHaveBeenCalled();
+  });
+
+  it('keeps the buyer details behind rows that open sheets, and pins Pay', () => {
+    renderWithProviders(<GiftCardCheckoutScreen />);
+    expect(screen.getByTestId('checkout-row-contact-subtitle')).toHaveTextContent(/Riya Sharma/);
+    expect(screen.getByTestId('checkout-row-billing')).toBeOnTheScreen();
+    expect(screen.getByTestId('checkout-row-gst')).toBeOnTheScreen();
+    expect(screen.queryByTestId('field-line1')).toBeNull();
+    fireEvent.press(screen.getByTestId('checkout-row-billing'));
+    expect(screen.getByTestId('field-line1')).toBeOnTheScreen();
+  });
+
+  it('opens the billing sheet on Pay when the address is missing, charging nothing', async () => {
+    renderWithProviders(<GiftCardCheckoutScreen />);
+    fireEvent.press(screen.getByTestId('checkout-submit'));
+    await waitFor(() => expect(screen.getByTestId('line1-error')).toBeOnTheScreen());
     expect(pay).not.toHaveBeenCalled();
   });
 

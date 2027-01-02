@@ -12,6 +12,7 @@ import {
 import { Text, XStack, YStack } from 'tamagui';
 
 import { spacing } from '@duncit/auth-tokens';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -29,6 +30,19 @@ const TONE_TOKEN: Record<VerificationTone, string> = {
 
 /** True on a check's own page: its card starts open, even once verified. */
 export const CardOpenContext = createContext(false);
+
+/** Whether the card around a form is expanded. */
+const CardExpandedContext = createContext(true);
+
+/** A card's main action: pinned under the screen while the card is open; a closed
+ * card keeps it with its hidden body, as MUI's Accordion does on mWeb. */
+export function CardAction({
+  children,
+  testID,
+}: Readonly<{ children: ReactNode; testID: string }>) {
+  if (!useContext(CardExpandedContext)) return <>{children}</>;
+  return <PinnedActions testID={testID}>{children}</PinnedActions>;
+}
 
 /** One verification type as its own accordion on a plain card: the name, the
  * status at the top right and a chevron. A done one starts closed (nothing to
@@ -113,7 +127,7 @@ export function VerificationCard({
             {t('verification.recordName')}: {recordName}
           </Text>
         ) : null}
-        {children}
+        <CardExpandedContext.Provider value={open}>{children}</CardExpandedContext.Provider>
       </YStack>
     </SurfaceCard>
   );

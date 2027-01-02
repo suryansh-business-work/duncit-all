@@ -5,6 +5,7 @@ import {
   PACKAGING_PRESETS,
   VOLUMETRIC_DIVISOR,
   chargeableWeightKg,
+  matchingPreset,
   packagingGaps,
   parcelWeights,
   volumetricWeightKg,
@@ -82,5 +83,19 @@ describe('PACKAGING_PRESETS', () => {
     const byId = Object.fromEntries(PACKAGING_PRESETS.map((p) => [p.id, p]));
     expect(byId['food-bag-10']).toMatchObject({ length_cm: 60, breadth_cm: 40, height_cm: 15, weight_kg: 10.4 });
     expect(byId['small-pouch']).toMatchObject({ length_cm: 20, breadth_cm: 15, height_cm: 5, weight_kg: 0.3 });
+  });
+});
+
+describe('matchingPreset', () => {
+  const toyBox = { weight_kg: 0.6, length_cm: 30, breadth_cm: 20, height_cm: 15 };
+
+  it('names the preset whose four measurements are all held', () => {
+    expect(matchingPreset(toyBox)?.id).toBe('toy-box');
+  });
+
+  it('names none once any one measurement differs', () => {
+    for (const key of ['weight_kg', 'length_cm', 'breadth_cm', 'height_cm'] as const) {
+      expect(matchingPreset({ ...toyBox, [key]: toyBox[key] + 1 }), key).toBeUndefined();
+    }
   });
 });

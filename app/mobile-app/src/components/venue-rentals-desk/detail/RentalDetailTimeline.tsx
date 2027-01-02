@@ -1,6 +1,7 @@
 import { Text, XStack, YStack } from 'tamagui';
 import { rentalActorKey, rentalEventKey, rentalMoney } from '@duncit/utils';
 
+import { TimelineDot } from '@/components/TimelineDot';
 import type { RentalDetail } from '@/hooks/useRentalBookingDetail';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formatDateTime } from '@/utils/date-format';
@@ -21,31 +22,34 @@ export function RentalDetailTimeline({ detail }: Readonly<{ detail: RentalDetail
       ) : (
         <YStack gap={8} role="list" aria-label={t('venueRentals.detail.timeline')}>
           {events.map(({ row: event, key }) => (
-            <YStack key={key} role="listitem" gap={2} testID={`rental-detail-event-${key}`}>
-              <XStack justifyContent="space-between" gap={8}>
-                <Text flex={1} fontSize={13} fontWeight="600" color="$color">
-                  {t(rentalEventKey(event.type))}
-                </Text>
-                {typeof event.amount === 'number' ? (
-                  <Text fontSize={13} fontWeight="600" color="$color">
-                    {money(event.amount)}
+            <XStack key={key} role="listitem" gap={12} testID={`rental-detail-event-${key}`}>
+              <TimelineDot testID={`rental-detail-event-dot-${key}`} />
+              <YStack flex={1} gap={2}>
+                <XStack justifyContent="space-between" gap={8}>
+                  <Text flex={1} fontSize={13} fontWeight="600" color="$color">
+                    {t(rentalEventKey(event.type))}
+                  </Text>
+                  {typeof event.amount === 'number' ? (
+                    <Text fontSize={13} fontWeight="600" color="$color">
+                      {money(event.amount)}
+                    </Text>
+                  ) : null}
+                </XStack>
+                {event.detail ? (
+                  <Text fontSize={12.5} color="$color">
+                    {event.detail}
                   </Text>
                 ) : null}
-              </XStack>
-              {event.detail ? (
-                <Text fontSize={12.5} color="$color">
-                  {event.detail}
+                <Text fontSize={12} color="$muted">
+                  {t('venueRentals.detail.eventBy', {
+                    vars: {
+                      actor: event.actor_name || t(rentalActorKey(event.actor_role)),
+                      at: formatDateTime(event.at),
+                    },
+                  })}
                 </Text>
-              ) : null}
-              <Text fontSize={12} color="$muted">
-                {t('venueRentals.detail.eventBy', {
-                  vars: {
-                    actor: event.actor_name || t(rentalActorKey(event.actor_role)),
-                    at: formatDateTime(event.at),
-                  },
-                })}
-              </Text>
-            </YStack>
+              </YStack>
+            </XStack>
           ))}
         </YStack>
       )}

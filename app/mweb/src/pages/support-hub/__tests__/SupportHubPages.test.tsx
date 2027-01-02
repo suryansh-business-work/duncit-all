@@ -460,6 +460,16 @@ describe('FaqsPage', () => {
     expect(screen.queryByTestId('faqs-no-match')).not.toBeInTheDocument();
   });
 
+  it('leads with the search, then How to book, then the labelled topic chips', () => {
+    page({ data: { publicFaqGroups: groups }, loading: false, error: undefined });
+    const search = screen.getByTestId('faqs-search');
+    const book = screen.getByTestId('how-to-book-link');
+    const topics = screen.getByTestId('faqs-topics-header');
+    expect(search.compareDocumentPosition(book)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(book.compareDocumentPosition(topics)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(topics).toHaveTextContent(fallbackT('mweb.supportHub.topics'));
+  });
+
   it('shows a load error and the no-match note', () => {
     page({ data: undefined, loading: false, error: { message: 'FAQs down' } });
     expect(screen.getByTestId('faqs-error')).toHaveTextContent('FAQs down');

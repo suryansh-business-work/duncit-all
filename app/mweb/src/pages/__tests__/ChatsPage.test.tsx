@@ -34,6 +34,10 @@ const MY_CHAT_ROOMS = gql`
       club_id
       super_category_id
       unread_count
+      last_message_at
+      last_message_preview
+      last_message_type
+      last_message_sender
     }
     superCategories: categories(filter: { level: SUPER }) {
       id
@@ -56,6 +60,10 @@ const room = (id: string, over: Record<string, unknown> = {}) => ({
   club_id: 'c1',
   super_category_id: 's1',
   unread_count: 0,
+  last_message_at: null,
+  last_message_preview: null,
+  last_message_type: null,
+  last_message_sender: null,
   ...over,
 });
 
@@ -106,6 +114,84 @@ describe('ChatsPage', () => {
     // live chip + members count
     expect(screen.getAllByText('Live').length).toBeGreaterThan(0);
     expect(screen.getAllByText('2/5 members').length).toBe(2);
+  });
+
+  it('previews each room’s last line, naming a photo, and invites the first one', async () => {
+    const at = new Date(now).toISOString();
+    setup(
+      [
+        chatMock([
+          room('1', {
+            last_message_at: at,
+            last_message_preview: 'See you at 5!',
+            last_message_type: 'TEXT',
+            last_message_sender: 'Neha Verma',
+          }),
+          room('2', { last_message_at: at, last_message_type: 'IMAGE', last_message_sender: 'Rohan' }),
+          room('3'),
+        ]),
+      ],
+      <ChatsPage />,
+    );
+    expect(await screen.findByTestId('chat-room-last-1')).toHaveTextContent('Neha: See you at 5!');
+    expect(screen.getByTestId('chat-room-last-2')).toHaveTextContent('Rohan: Photo');
+    expect(screen.getByTestId('chat-room-last-3')).toHaveTextContent('No messages yet. Say hello!');
+  });
+
+  it('previews a club room’s last line with who wrote it', async () => {
+    const clubRooms = {
+      request: {
+        query: gql`
+          query MyClubChatRooms {
+            myClubChatRooms {
+              id
+              club_name
+              cover_url
+              super_category_id
+              last_message_at
+              last_message_preview
+              last_message_type
+              last_message_sender
+              unread_count
+            }
+            superCategories: categories(filter: { level: SUPER }) {
+              id
+              slug
+            }
+          }
+        `,
+      },
+      result: {
+        data: {
+          myClubChatRooms: [
+            {
+              id: 'c1',
+              club_name: 'Clay & Co',
+              cover_url: null,
+              super_category_id: 's1',
+              last_message_at: new Date(now).toISOString(),
+              last_message_preview: 'New batch open',
+              last_message_type: 'TEXT',
+              last_message_sender: 'Neha',
+              unread_count: 0,
+            },
+          ],
+          superCategories: [],
+        },
+      },
+    };
+    render(
+      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[clubRooms] as never}>
+        <MemoryRouter initialEntries={['/chats?selectedtab_chats=CLUBS']}>
+          <DuncitLocalizationProvider>
+            <ChatsPage />
+          </DuncitLocalizationProvider>
+        </MemoryRouter>
+      </MockedProvider>,
+    );
+    expect(await screen.findByText('Club chat · Neha: New batch open')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('club-chat-room-c1'));
+    expect(navigate).toHaveBeenCalledWith('/chats/club/c1');
   });
 
   it('shows an unread count on a room with unread lines and none on a read room', async () => {
@@ -181,6 +267,7 @@ describe('ChatsPage', () => {
               last_message_at
               last_message_preview
               last_message_type
+              last_message_sender
               unread_count
             }
             superCategories: categories(filter: { level: SUPER }) {

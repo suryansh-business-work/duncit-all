@@ -8247,6 +8247,13 @@ export type ChatRoom = {
   id: Scalars['ID']['output'];
   /** Whether the viewer muted this room's notifications. */
   is_muted: Scalars['Boolean']['output'];
+  /** When the newest line the viewer may see was sent; null for an empty room. */
+  last_message_at?: Maybe<Scalars['String']['output']>;
+  /** That line's text; null for a photo or an empty room. */
+  last_message_preview?: Maybe<Scalars['String']['output']>;
+  /** Who wrote it, named now; null for a system line. */
+  last_message_sender?: Maybe<Scalars['String']['output']>;
+  last_message_type?: Maybe<PodMessageType>;
   muted_until?: Maybe<Scalars['String']['output']>;
   no_of_spots?: Maybe<Scalars['Int']['output']>;
   pod_attendees: Array<Scalars['ID']['output']>;
@@ -10243,6 +10250,8 @@ export type ClubChatRoom = {
   is_muted: Scalars['Boolean']['output'];
   last_message_at?: Maybe<Scalars['String']['output']>;
   last_message_preview?: Maybe<Scalars['String']['output']>;
+  /** Who wrote the last line, named now; null for a system line. */
+  last_message_sender?: Maybe<Scalars['String']['output']>;
   last_message_type?: Maybe<PodMessageType>;
   muted_until?: Maybe<Scalars['String']['output']>;
   /** Messages older than this many days are permanently deleted (Clubs > Club Settings). */
@@ -10382,9 +10391,10 @@ export type ClubMediaInput = {
 /**
  * One pod under a club the caller administers — the Club Studio "Your Pods" row.
  *
- * Field-for-field identical to VenuePod, with club_id/club_name where that type
- * carries venue_id/venue_name, so Club Studio and Venue Studio render the same
- * row through ONE component in mWeb and native (rules 27 + 34).
+ * Every VenuePod field, with club_id/club_name where that type carries
+ * venue_id/venue_name, so Club Studio and Venue Studio render the same row
+ * through ONE component in mWeb and native (rules 27 + 34). A club's row also
+ * draws the pod's photo and door count, the two fields at the end.
  *
  * It reuses VenuePodBucket rather than declaring a club-named twin of the same
  * four values: the bucket describes the POD's lifecycle, not who is looking at
@@ -10392,6 +10402,8 @@ export type ClubMediaInput = {
  */
 export type ClubPod = {
   __typename?: 'ClubPod';
+  /** Booked seats against seats scanned in at the door. */
+  attendance: PodAttendanceSummary;
   /** Seats taken — attendees plus the extra seats they bought. */
   attendee_count: Scalars['Int']['output'];
   bucket: VenuePodBucket;
@@ -10412,6 +10424,8 @@ export type ClubPod = {
   pod_attendees: Array<Scalars['ID']['output']>;
   pod_date_time: Scalars['String']['output'];
   pod_end_date_time?: Maybe<Scalars['String']['output']>;
+  /** The pod's first photo, for the row thumbnail. Null when it has none. */
+  pod_image_url?: Maybe<Scalars['String']['output']>;
   pod_slug: Scalars['String']['output'];
   pod_title: Scalars['String']['output'];
   pod_type: PodType;
@@ -56839,6 +56853,8 @@ export type PublicProfile = {
   /** PRIVATE when this profile hides its posts/stories from non-followers. */
   is_private: Scalars['Boolean']['output'];
   last_name?: Maybe<Scalars['String']['output']>;
+  /** How many permanent posts this account has (stories excluded). Filled by publicUserProfile only; null elsewhere. */
+  posts_count?: Maybe<Scalars['Int']['output']>;
   profile_photo?: Maybe<Scalars['String']['output']>;
   user_id: Scalars['ID']['output'];
   /**
@@ -72225,6 +72241,8 @@ export type SearchClubResult = {
 };
 
 export type SearchDiscoveryInput = {
+  /** With no query and no category, return what is on (clubs with pods this week, then recently updated clubs) instead of nothing. */
+  browse?: InputMaybe<Scalars['Boolean']['input']>;
   category_id?: InputMaybe<Scalars['ID']['input']>;
   query?: InputMaybe<Scalars['String']['input']>;
 };

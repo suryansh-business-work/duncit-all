@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
+import { MaterialIcons } from '@expo/vector-icons';
 import {
   BANK_METHOD_LABEL_KEYS,
   BANK_METHODS,
@@ -11,12 +12,14 @@ import {
 } from '@duncit/verification';
 import { Text, XStack, YStack } from 'tamagui';
 
-import { spacing } from '@duncit/auth-tokens';
+import { radii, spacing } from '@duncit/auth-tokens';
 import { FormTextField } from '@/components/FormTextField';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formResolver } from '../../utils/form-resolver';
 
 import { KycPill } from './KycPill';
+import { CardAction } from './VerificationCard';
 
 interface Props {
   defaultValues: BankValues;
@@ -38,6 +41,7 @@ export function BankAccountForm({
   onCancel,
 }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { primary } = useThemeColors();
   const schema = useMemo(() => makeBankSchema(t), [t]);
   const { control, handleSubmit } = useForm<BankValues, any, BankValues>({
     resolver: formResolver<BankValues>(schema),
@@ -57,9 +61,6 @@ export function BankAccountForm({
 
   return (
     <YStack gap={12}>
-      <Text fontSize={12} color="$muted">
-        {t('verification.bankNote')}
-      </Text>
       <Text fontSize={13} fontWeight="600" color="$color">
         {t('verification.payoutMethod')}
       </Text>
@@ -124,34 +125,48 @@ export function BankAccountForm({
           />
         </>
       )}
-      {exhausted ? (
-        <Text role="alert" testID="verification-bank-exhausted" fontSize={12} color="$danger">
-          {t('verification.bankNoAttempts')}
+      <XStack
+        testID="verification-bank-info"
+        gap={spacing.sm}
+        padding={spacing.md}
+        borderRadius={radii.lg}
+        backgroundColor="$soft"
+      >
+        <MaterialIcons name="info-outline" size={18} color={primary} />
+        <Text flex={1} fontSize={12} color="$muted">
+          {t('verification.bankNote')}
         </Text>
-      ) : null}
-      {error ? (
-        <Text role="alert" testID="verification-bank-error" fontSize={12} color="$danger">
-          {error}
-        </Text>
-      ) : null}
-      <XStack gap={spacing.sm} flexWrap="wrap">
-        <KycPill
-          testID="verification-bank-submit"
-          cta
-          label={busy ? t('verification.verifyingBank') : t('verification.verifyBank')}
-          busy={busy}
-          disabled={exhausted}
-          onPress={submit}
-        />
-        {onCancel ? (
-          <KycPill
-            testID="verification-bank-cancel"
-            label={t('verification.cancel')}
-            disabled={busy}
-            onPress={onCancel}
-          />
-        ) : null}
       </XStack>
+      <CardAction testID="verification-bank-bar">
+        {exhausted ? (
+          <Text role="alert" testID="verification-bank-exhausted" fontSize={12} color="$danger">
+            {t('verification.bankNoAttempts')}
+          </Text>
+        ) : null}
+        {error ? (
+          <Text role="alert" testID="verification-bank-error" fontSize={12} color="$danger">
+            {error}
+          </Text>
+        ) : null}
+        <XStack gap={spacing.sm} flexWrap="wrap">
+          <KycPill
+            testID="verification-bank-submit"
+            cta
+            label={busy ? t('verification.verifyingBank') : t('verification.verifyBank')}
+            busy={busy}
+            disabled={exhausted}
+            onPress={submit}
+          />
+          {onCancel ? (
+            <KycPill
+              testID="verification-bank-cancel"
+              label={t('verification.cancel')}
+              disabled={busy}
+              onPress={onCancel}
+            />
+          ) : null}
+        </XStack>
+      </CardAction>
     </YStack>
   );
 }

@@ -16,6 +16,7 @@ import {
 } from '@duncit/forms/schemas';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -89,17 +90,19 @@ export function WhatsappSettingsForm({
           <NoticeCard tone="danger" title={error} testID="club-wa-settings-error" />
         </YStack>
       ) : null}
-      <DuncitButton
-        label={t('shell.common.save')}
-        icon={<MaterialIcons name="save" size={18} color={onPrimary} />}
-        loading={busy}
-        disabled={busy}
-        fullWidth
-        onPress={() => {
-          submit().catch(() => undefined);
-        }}
-        testID="club-wa-settings-save"
-      />
+      <PinnedActions testID="club-wa-settings-bar">
+        <DuncitButton
+          label={t('shell.common.save')}
+          icon={<MaterialIcons name="save" size={18} color={onPrimary} />}
+          loading={busy}
+          disabled={busy}
+          fullWidth
+          onPress={() => {
+            submit().catch(() => undefined);
+          }}
+          testID="club-wa-settings-save"
+        />
+      </PinnedActions>
     </YStack>
   );
 }

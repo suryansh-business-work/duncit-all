@@ -1,6 +1,7 @@
 import { idText } from '@modules/commerce/store/store.shared';
 import type { UserDisplay } from '@modules/access/user/user.display';
 import { podChatDeletesAt } from './chat.retention';
+import type { LastLine } from './chat.last';
 
 /** A stored chat line, as `lean()` or `toObject()` hands it back. */
 export interface StoredMessage {
@@ -117,6 +118,18 @@ export function shapeMessage(doc: StoredMessage, display: UserDisplay, extras: M
   };
 }
 
+/** The chat list's preview of a room's newest line. Text lines preview as
+ * themselves; a photo or sticker is named by its type, which the client words
+ * in the reader's language. */
+export function lastLineFields(last: LastLine | null) {
+  return {
+    last_message_at: last ? new Date(last.at).toISOString() : null,
+    last_message_preview: last && last.type !== 'IMAGE' ? last.text || null : null,
+    last_message_type: last?.type ?? null,
+    last_message_sender: last?.sender ?? null,
+  };
+}
+
 /** One pod room for `myChatRooms`. `club_id` is populated to
  * { _id, club_id (slug), super_category_id }. */
 export function shapePodRoom(p: PodRoomDoc, retentionHours: number, now = Date.now()) {
@@ -156,10 +169,9 @@ export function shapeClubRoom(
   opts: {
     retentionDays: number;
     canModerate: boolean;
-    last?: { at: Date; text: string; type: string } | null;
+    last?: LastLine | null;
   }
 ) {
-  const last = opts.last ?? null;
   return {
     id: String(club._id),
     club_id: String(club._id),
@@ -169,10 +181,6 @@ export function shapeClubRoom(
     super_category_id: idText(club.super_category_id) || null,
     retention_days: opts.retentionDays,
     can_moderate: opts.canModerate,
-    last_message_at: last ? new Date(last.at).toISOString() : null,
-    // Text lines preview as themselves; a photo or sticker is named by its
-    // type, which the client words in the reader's language.
-    last_message_preview: last && last.type !== 'IMAGE' ? last.text || null : null,
-    last_message_type: last?.type ?? null,
+    ...lastLineFields(opts.last ?? null),
   };
 }

@@ -398,6 +398,9 @@ describe('POS tab: an open till', () => {
     fireEvent.press(screen.getByLabelText('One more guest'));
     fireEvent.press(screen.getByLabelText('One more guest'));
     expect(within(screen.getByTestId('pos-new-bill-guests')).getByText('3')).toBeTruthy();
+    expect(screen.getByTestId('pos-new-bill-guests')).toHaveStyle({
+      justifyContent: 'space-between',
+    });
     fireEvent.press(screen.getByTestId('pos-new-bill-start'));
     expect(mockNav.navigate).toHaveBeenLastCalledWith('VenueSmartPosOrder', {
       registerId: 'reg1',

@@ -388,6 +388,9 @@ the caller — so mWeb and the Partners console draw the same row from their own
 | `boldColor` | `string` | no | — | `split` + `bold`: accent colour for the value. |
 | `sx` / `labelSx` / `valueSx` | `SxProps<Theme>` | no | — | Style overrides. |
 
+`InfoRow` is also a subpath of its own, `@duncit/ui/info-row`, for a package that wants the row
+without the barrel (`@duncit/verification`'s bank card).
+
 ### `ImagePreview`
 
 A remote document/photo as a square thumbnail that opens full-screen on click. Use it
@@ -1444,7 +1447,7 @@ if (shouldPing(message.id)) playMessagePing();
 
 One row per pod at a venue, newest activity first, as `myVenueChatThreads` / `adminVenueChatThreads` return it (`@duncit/utils` `MY_VENUE_CHAT_THREADS_SDL`, `ADMIN_VENUE_CHAT_THREADS_SDL`). The Partners console, mWeb and the Venues console draw the same list; the native app draws its own Tamagui twin from the same rows.
 
-It draws no copy and formats no dates itself: the surface passes its `labels` (empty, photo, no messages yet, unread count) and `formatWhen` from its own date formatter. `showVenue` adds the venue name to each row when the list spans several venues. A row calls `onOpen(podId)`; the surface decides where the thread opens.
+It draws no copy and formats no dates itself: the surface passes its `labels` (empty, photo, no messages yet, unread count) and `formatWhen` from its own date formatter. `showVenue` adds the venue name to each row when the list spans several venues. `titleBy="host"` titles a row with the host's name and puts the pod under it (the default, `'pod'`, is the other way round; a row with no host name keeps the pod as its title). A row calls `onOpen(podId)`; the surface decides where the thread opens.
 
 ```tsx
 <VenueChatThreadList

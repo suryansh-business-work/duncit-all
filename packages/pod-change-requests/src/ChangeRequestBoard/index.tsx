@@ -30,15 +30,16 @@ interface Props {
   testId?: string;
   /** `member` draws the mWeb list headings; the console's are the default. */
   appearance?: 'console' | 'member';
+  /** Opens a waiting request's pod; left out, no "Open" link (no router here). */
+  onOpenPod?: (row: PodChangeRow) => void;
 }
 
 /**
  * The Change Requests section every partner studio renders (rule 40).
  *
  * Two lists over ONE query: what Duncit is asking of you, and what you asked of
- * Duncit. They come back together because they are one screen and because a
- * second query would be a second place to decide whose request is whose — the
- * server already answers that, per role, off the signed-in account.
+ * Duncit. A second query would be a second place to decide whose request is
+ * whose — the server already answers that, per role, off the signed-in account.
  */
 export default function ChangeRequestBoard({
   role,
@@ -46,6 +47,7 @@ export default function ChangeRequestBoard({
   onChanged,
   testId = 'change-requests',
   appearance = 'console',
+  onOpenPod,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const confirm = useConfirm();
@@ -120,6 +122,7 @@ export default function ChangeRequestBoard({
       message: t('changeRequest.withdrawBody'),
       confirmLabel: t('changeRequest.withdraw'),
       destructive: true,
+      outlined: true,
     })
       .then((ok) => {
         if (ok) {
@@ -180,6 +183,7 @@ export default function ChangeRequestBoard({
         member={member}
         onApprove={approve}
         onPass={pass}
+        onOpen={onOpenPod}
       />
       <BoardList
         testId={`${testId}-mine`}

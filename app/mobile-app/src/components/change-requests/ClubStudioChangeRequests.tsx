@@ -37,6 +37,7 @@ export function ClubStudioChangeRequests({ state }: Readonly<{ state: StudioPods
       ) : null}
       <StudioPodsSection
         variant="CLUB"
+        carded
         state={state}
         testID="club-studio-pods"
         onRequestChange={setChangePod}

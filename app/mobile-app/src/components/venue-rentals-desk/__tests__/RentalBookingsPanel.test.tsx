@@ -176,6 +176,17 @@ describe('RentalBookingsPanel', () => {
     expect(screen.getByTestId('mark-rental-sheet')).toBeOnTheScreen();
   });
 
+  it('gives each rental an Open button, named in full when Mark is not beside it', () => {
+    serve({ bookings: [row('b1'), row('b4', { status: 'RETURNED' })] });
+    renderWithProviders(<RentalBookingsPanel venueId="v1" withStats={false} />);
+    expect(screen.getByTestId('venue-rental-b1-page')).toHaveTextContent('Open');
+    expect(screen.getByTestId('venue-rental-b1-mark')).toBeOnTheScreen();
+    expect(screen.getByTestId('venue-rental-b4-page')).toHaveTextContent('Open rental');
+    expect(screen.queryByTestId('venue-rental-b4-mark')).toBeNull();
+    fireEvent.press(screen.getByTestId('venue-rental-b4-page'));
+    expect(mockNavigate).toHaveBeenCalledWith('VenueRentalBookingDetail', { id: 'b4' });
+  });
+
   it('says there are no rentals yet', () => {
     serve({ bookings: [] });
     renderWithProviders(<RentalBookingsPanel venueId="v1" withStats />);

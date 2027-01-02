@@ -81,7 +81,7 @@ function MediaSlot({ slot, form, locked }: Readonly<SlotProps>) {
             testID={`${testID}-pick`}
             label={pickLabel}
             accessibilityLabel={`${pickLabel}, ${label}`}
-            variant="outline"
+            variant={url ? 'soft' : 'outline'}
             tone="neutral"
             fullWidth
             loading={upload.uploading}

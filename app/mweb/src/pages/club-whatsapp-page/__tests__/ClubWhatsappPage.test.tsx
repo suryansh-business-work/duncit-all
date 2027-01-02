@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import ClubWhatsappPage from '../index';
+import { PINNED_BAR_ROOM } from '../../../components/PinnedBottomBar';
 import { fallbackT } from '../../../i18n/fallback';
 
 // The panel has its own suite in @duncit/whatsapp-groups; here it only has to get the club.
@@ -37,6 +38,11 @@ describe('ClubWhatsappPage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(fallbackT('directory.clubs.tabWhatsapp'));
     expect(fallbackT('directory.clubs.tabWhatsapp')).toBe('WhatsApp');
     expect(screen.getByTestId('club-wa-panel')).toHaveTextContent('c1');
+  });
+
+  it('keeps room under the page for the panel’s pinned action', () => {
+    renderPage();
+    expect(screen.getByTestId('club-whatsapp-page').parentElement).toHaveStyle({ paddingBottom: PINNED_BAR_ROOM });
   });
 
   it('goes back to the club’s pods', () => {

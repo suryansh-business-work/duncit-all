@@ -3,6 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { DuncitDialog } from '@/components/DuncitDialog';
 import { ReportContentSheet } from '@/components/content-report/ReportContentSheet';
 import { useProfileBlock } from '@/hooks/useProfileBlock';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -104,21 +105,20 @@ function MenuRow({ testID, label, icon, danger = false, onPress }: Readonly<Item
   return (
     <XStack
       testID={testID}
-      role="menuitem"
+      role="button"
       tabIndex={0}
       aria-label={label}
       onPress={onPress}
       alignItems="center"
-      gap={8}
-      minHeight={44}
-      paddingHorizontal={16}
-      paddingVertical={12}
+      gap={12}
+      minHeight={56}
       pressStyle={PRESS_STYLE.row}
     >
-      <MaterialIcons name={icon} size={18} color={danger ? colors.danger : colors.color} />
-      <Text fontSize={14} fontWeight="600" color={danger ? '$danger' : '$color'}>
+      <MaterialIcons name={icon} size={20} color={danger ? colors.danger : colors.accent} />
+      <Text flex={1} fontSize={15} fontWeight="600" color={danger ? '$danger' : '$color'}>
         {label}
       </Text>
+      <MaterialIcons name="chevron-right" size={22} color={colors.muted} />
     </XStack>
   );
 }
@@ -131,11 +131,9 @@ interface MenuProps {
 }
 
 /**
- * Block (or Unblock) and Report for somebody else's profile, the confirm in
- * front of a block, and the report sheet. mWeb twin: ProfileActionsMenu
- * (rule 27). Rendered at the top of the screen's body, under the header bar
- * whose trigger opens it — a menu hung off the header row itself would not
- * receive taps on Android.
+ * The "Profile options" sheet — Block (or Unblock) and Report — for somebody
+ * else's profile, the confirm in front of a block, and the report sheet. mWeb
+ * twin: ProfileActionsMenu (rule 27). Opened by the header bar's trigger.
  */
 export function ProfileActionsMenu({ block, userId, open, onClose }: Readonly<MenuProps>) {
   const { t } = useTranslation();
@@ -144,41 +142,34 @@ export function ProfileActionsMenu({ block, userId, open, onClose }: Readonly<Me
 
   return (
     <>
-      {open ? (
-        <YStack
-          testID={ID}
-          role="menu"
-          position="absolute"
-          top={4}
-          right={16}
-          zIndex={20}
-          backgroundColor="$surface"
-          borderRadius={14}
-          borderWidth={1}
-          borderColor="$borderColor"
-          overflow="hidden"
-        >
-          <MenuRow
-            testID={`${ID}-block`}
-            label={t(block.copy.menu)}
-            icon={isBlock ? 'block' : 'check-circle-outline'}
-            danger={isBlock}
-            onPress={() => {
-              onClose();
-              block.ask();
-            }}
-          />
-          <MenuRow
-            testID={`${ID}-report`}
-            label={t('contentReport.reportProfile')}
-            icon="flag"
-            onPress={() => {
-              onClose();
-              setReporting(userId);
-            }}
-          />
-        </YStack>
-      ) : null}
+      <DuncitDialog
+        open={open}
+        onClose={onClose}
+        testID={ID}
+        title={t('contentReport.profileMenuLabel')}
+        closeLabel={t('mweb.common.close')}
+      >
+        <MenuRow
+          testID={`${ID}-block`}
+          label={t(block.copy.menu)}
+          icon={isBlock ? 'block' : 'check-circle-outline'}
+          danger={isBlock}
+          onPress={() => {
+            onClose();
+            block.ask();
+          }}
+        />
+        <YStack height={1} backgroundColor="$cardBorder" />
+        <MenuRow
+          testID={`${ID}-report`}
+          label={t('contentReport.reportProfile')}
+          icon="flag"
+          onPress={() => {
+            onClose();
+            setReporting(userId);
+          }}
+        />
+      </DuncitDialog>
       <ConfirmDialog
         open={block.confirming}
         testID={`${ID}-confirm`}

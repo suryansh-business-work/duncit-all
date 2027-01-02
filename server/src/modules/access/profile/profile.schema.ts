@@ -78,6 +78,8 @@ export const profileTypeDefs = gql`
     zone: String
     followers_count: Int!
     following_count: Int!
+    "How many permanent posts this account has (stories excluded). Filled by publicUserProfile only; null elsewhere."
+    posts_count: Int
     "PRIVATE when this profile hides its posts/stories from non-followers."
     is_private: Boolean!
     "Whether the signed-in viewer follows this user."

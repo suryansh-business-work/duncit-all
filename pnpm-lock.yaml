@@ -2371,6 +2371,9 @@ importers:
       '@duncit/slots':
         specifier: workspace:*
         version: link:../slots
+      '@duncit/ui':
+        specifier: workspace:*
+        version: link:../ui
       '@duncit/utils':
         specifier: workspace:*
         version: link:../utils
@@ -5080,6 +5083,9 @@ importers:
       '@duncit/table':
         specifier: workspace:*
         version: link:../table
+      '@duncit/ui':
+        specifier: workspace:*
+        version: link:../ui
       '@hookform/resolvers':
         specifier: ^7.0.10
         version: 7.0.10(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.3.1))(yup@1.7.1)(zod@4.6.7)

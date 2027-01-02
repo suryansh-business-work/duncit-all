@@ -7,6 +7,7 @@ import { spacing } from '@duncit/auth-tokens';
 
 import { AppBackground } from '@/components/AppBackground';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { CategoryPhase } from '@/components/survey-onboarding/CategoryPhase';
 import { SurveyPhase } from '@/components/survey-onboarding/SurveyPhase';
 import { HostRequestSuccess } from '@/components/survey-onboarding/HostRequestSuccess';
@@ -81,23 +82,26 @@ export function HostApplyScreen() {
         </XStack>
 
         <KeyboardScreen flush rise>
-          {flow.phase === 'category' && (
-            <CategoryPhase
-              busy={flow.busy}
-              error={flow.error}
-              onContinue={flow.chooseCategory}
-              disabledIds={flow.takenIds}
-            />
-          )}
-          {flow.phase === 'survey' && flow.survey && (
-            <SurveyPhase
-              survey={flow.survey}
-              answer={flow.answer}
-              busy={flow.busy}
-              error={flow.error}
-              onSubmit={flow.submitSurvey}
-            />
-          )}
+          {/* Each step pins its actions under its own scroll. */}
+          <ScreenFooterProvider>
+            {flow.phase === 'category' && (
+              <CategoryPhase
+                busy={flow.busy}
+                error={flow.error}
+                onContinue={flow.chooseCategory}
+                disabledIds={flow.takenIds}
+              />
+            )}
+            {flow.phase === 'survey' && flow.survey && (
+              <SurveyPhase
+                survey={flow.survey}
+                answer={flow.answer}
+                busy={flow.busy}
+                error={flow.error}
+                onSubmit={flow.submitSurvey}
+              />
+            )}
+          </ScreenFooterProvider>
         </KeyboardScreen>
       </SafeAreaView>
     </YStack>

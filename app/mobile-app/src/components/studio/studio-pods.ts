@@ -39,6 +39,10 @@ export interface StudioPod {
   is_test: boolean;
   /** Set when the pod was cancelled — the fact, where `bucket` is the clock. */
   cancelled_at?: string | null;
+  /** Club Studio only: the pod's first photo. */
+  pod_image_url?: string | null;
+  /** Club Studio only: the door count against the seats sold. */
+  attendance?: { attended_seats: number; booked_seats: number; recorded: boolean };
 }
 
 /**

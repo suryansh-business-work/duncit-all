@@ -25,9 +25,20 @@ const config = (over: object = {}) => ({
 
 beforeEach(() => vi.clearAllMocks());
 
+const openEarnSheet = (over: object = {}) => {
+  render(<HowToEarnCard config={config(over) as never} />);
+  fireEvent.click(screen.getByTestId('leaderboard-how-to-earn'));
+};
+
 describe('HowToEarnCard', () => {
-  it('lists only the boards whose action earns points, priced from the config', () => {
+  it('shows the first earning action on the row and keeps the list in its sheet', () => {
     render(<HowToEarnCard config={config() as never} />);
+    expect(screen.getByTestId('leaderboard-how-to-earn')).toHaveTextContent(fallbackT('mweb.leaderboard.earnPoints', { vars: { points: 10 } }));
+    expect(screen.queryByTestId('leaderboard-how-to-earn-row-USER')).not.toBeInTheDocument();
+  });
+
+  it('lists only the boards whose action earns points, priced from the config', () => {
+    openEarnSheet();
     expect(screen.getByTestId('leaderboard-how-to-earn-points-USER')).toHaveTextContent(fallbackT('mweb.leaderboard.earnPoints', { vars: { points: 10 } }));
     expect(screen.getByTestId('leaderboard-how-to-earn-points-HOST')).toHaveTextContent(fallbackT('mweb.leaderboard.earnPoints', { vars: { points: 20 } }));
     expect(screen.getByTestId('leaderboard-how-to-earn-points-VENUE')).toBeInTheDocument();
@@ -46,7 +57,7 @@ describe('HowToEarnCard', () => {
   });
 
   it('shows every board when all of them earn', () => {
-    render(<HowToEarnCard config={config({ points_per_club_pod: 3, points_per_product_sale: 4 }) as never} />);
+    openEarnSheet({ points_per_club_pod: 3, points_per_product_sale: 4 });
     expect(screen.getAllByTestId(/leaderboard-how-to-earn-row-/)).toHaveLength(5);
   });
 });

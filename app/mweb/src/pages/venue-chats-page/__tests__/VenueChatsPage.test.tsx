@@ -61,7 +61,9 @@ describe('VenueChatsPage', () => {
         </MemoryRouter>
       </MockedProvider>,
     );
-    const title = await screen.findByText('Morning Run');
+    // The host names the row; the pod leads the line under it.
+    const title = await screen.findByText('Meera');
+    expect(screen.getByText('Morning Run · See you at six')).toBeInTheDocument();
     const list = title.closest('ul') as HTMLElement;
     expect(screen.getByTestId('venue-chats')).toContainElement(list);
     expect(isAnimated(list.firstElementChild as Element)).toBe(true);

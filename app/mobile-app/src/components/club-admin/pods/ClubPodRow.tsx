@@ -1,8 +1,15 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
-import { formatMoney, POD_ROW_STATUS_COLORS, podRowStatus, podRowStatusLabel } from '@duncit/utils';
+import {
+  coverImageUrl,
+  formatMoney,
+  POD_ROW_STATUS_COLORS,
+  podRowStatus,
+  podRowStatusLabel,
+} from '@duncit/utils';
 
+import { PodThumb } from '@/components/PodThumb';
 import type { ClubAdminPodRow } from '@/hooks/useClubAdminPods';
 import { usePublicFinance } from '@/hooks/usePublicFinance';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -50,6 +57,9 @@ export function ClubPodRow({ pod, when, testID, onOpen, onActions }: Readonly<Pr
   return (
     <YStack testID={testID} gap={8} paddingHorizontal={16} paddingVertical={12}>
       <XStack alignItems="flex-start" gap={8}>
+        {pod.pod_images_and_videos ? (
+          <PodThumb testID={`${testID}-thumb`} url={coverImageUrl(pod.pod_images_and_videos)} />
+        ) : null}
         <YStack
           testID={`${testID}-open`}
           tabIndex={0}

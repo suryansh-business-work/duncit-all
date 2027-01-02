@@ -9,6 +9,7 @@ import { SAVED_CATEGORIES, SAVED_ITEMS, type SavedPod } from './saved-items-page
 import { DEFAULT_SAVED_FILTERS, effectiveCategoryId, type SavedFilters } from './saved-items-page/savedItemsFilter';
 import SavedItemsToolbar from './saved-items-page/SavedItemsToolbar';
 import SavedItemsBody from './saved-items-page/SavedItemsBody';
+import { useUnsavePod } from './saved-items-page/useUnsavePod';
 
 export default function SavedItemsPage() {
   const { t } = useTranslation();
@@ -20,7 +21,7 @@ export default function SavedItemsPage() {
   const { data: catData } = useQuery<any>(SAVED_CATEGORIES, { fetchPolicy: 'cache-first' });
   const categories = catData?.categories ?? [];
 
-  const { data, loading, error } = useQuery<any>(SAVED_ITEMS, {
+  const { data, loading, error, refetch } = useQuery<any>(SAVED_ITEMS, {
     variables: {
       search: debouncedSearch || null,
       categoryId: effectiveCategoryId(filters),
@@ -29,6 +30,7 @@ export default function SavedItemsPage() {
     fetchPolicy: 'cache-and-network',
   });
   const pods: SavedPod[] = data?.mySavedPods ?? [];
+  const { unsave, busyId, failed } = useUnsavePod(refetch);
 
   const openPod = (pod: SavedPod) => {
     if (pod.club_slug && pod.pod_id) navigate(`/club/${pod.club_slug}/pod/${pod.pod_id}`);
@@ -52,6 +54,9 @@ export default function SavedItemsPage() {
         error={error?.message}
         pods={pods}
         onOpen={openPod}
+        onUnsave={(pod) => unsave(pod.id)}
+        busyId={busyId}
+        unsaveFailed={failed}
       />
     </Stack>
   );

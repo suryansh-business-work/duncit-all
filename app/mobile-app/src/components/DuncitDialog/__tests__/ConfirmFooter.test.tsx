@@ -4,7 +4,9 @@ import { StyleSheet } from 'react-native';
 import { ConfirmFooter } from '@/components/DuncitDialog/ConfirmFooter';
 import { renderWithProviders } from '@/utils/test-utils';
 
-const mount = (over: { busy?: boolean; disabled?: boolean } = {}) => {
+const mount = (
+  over: { busy?: boolean; disabled?: boolean; destructive?: boolean; outline?: boolean } = {},
+) => {
   const onCancel = jest.fn();
   const onConfirm = jest.fn();
   renderWithProviders(
@@ -13,7 +15,8 @@ const mount = (over: { busy?: boolean; disabled?: boolean } = {}) => {
       confirmLabel="Accept"
       busy={over.busy ?? false}
       disabled={over.disabled}
-      destructive={false}
+      destructive={over.destructive ?? false}
+      outline={over.outline}
       cancelTestID="footer-cancel"
       confirmTestID="footer-confirm"
       onCancel={onCancel}
@@ -49,6 +52,20 @@ describe('ConfirmFooter', () => {
     fireEvent.press(screen.getByTestId('footer-cancel'));
     expect(onConfirm).not.toHaveBeenCalled();
     expect(onCancel).not.toHaveBeenCalled();
+  });
+
+  it('outlines a destructive confirm only when the screen asks for it', () => {
+    const drawn = () => StyleSheet.flatten(screen.getByTestId('footer-confirm').props.style);
+    mount({ destructive: true });
+    expect(drawn().borderTopWidth).toBe(0);
+    expect(drawn().backgroundColor).not.toBe('transparent');
+    screen.unmount();
+
+    const { onConfirm } = mount({ destructive: true, outline: true });
+    expect(drawn().borderTopWidth).toBe(1);
+    expect(drawn().backgroundColor).toBe('transparent');
+    fireEvent.press(screen.getByTestId('footer-confirm'));
+    expect(onConfirm).toHaveBeenCalledTimes(1);
   });
 
   it('sizes both pills as a floor, so a large font grows them', () => {

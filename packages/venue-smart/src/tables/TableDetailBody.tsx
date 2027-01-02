@@ -1,23 +1,22 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { Alert, Card, CardContent, Chip, Stack, Typography } from '@mui/material';
+import { Alert, Stack } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import { useConfirm } from '@duncit/dialogs';
-import { VENUE_SMART_FLAGS, venueTableStatusKey } from '@duncit/utils';
+import { VENUE_SMART_FLAGS } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
 import type { SmartFlags } from '../common/flags';
 import LoadState from '../common/LoadState';
 import { useReread, useSmartHost } from '../common/host';
 import { useSmartAction } from '../common/useSmartAction';
 import StatusSwitcher from './StatusSwitcher';
-import { STATUS_TONE } from './statusTone';
 import TableAutomations from './TableAutomations';
 import TableFormDialog from './TableFormDialog';
 import TableHistory from './TableHistory';
 import TableOpenOrder from './TableOpenOrder';
 import TableQrSection from './TableQrSection';
+import TableSummary from './TableSummary';
 import { WEB_DELETE_TABLE, WEB_FLOOR_TABLE } from './tables.documents';
 
 interface Props {
@@ -55,24 +54,7 @@ export default function TableDetailBody({ tableId, isOn }: Readonly<Props>) {
     <LoadState loading={!table} error={table ? null : error} failedKey="venueSmartFloor.detail.loadFailed" onRetry={reread(refetch, 'table')} testId="table">
       {table ? (
         <Stack spacing={2.5}>
-          <Card variant="outlined" data-testid="table-summary">
-            <CardContent>
-              <Stack direction="row" spacing={2} sx={{ alignItems: 'flex-start', justifyContent: 'space-between' }}>
-                <Stack spacing={0.5}>
-                  <Typography variant="h5" component="h2">
-                    {table.label}
-                  </Typography>
-                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                    {[t('venueSmartFloor.tables.seats', { vars: { count: table.seats } }), table.area, table.floor].filter(Boolean).join(' · ')}
-                  </Typography>
-                  <Chip size="small" color={STATUS_TONE[table.status]} label={t(venueTableStatusKey(table.status))} sx={{ alignSelf: 'flex-start' }} />
-                </Stack>
-                <DuncitButton startIcon={<EditOutlinedIcon />} onClick={() => setEditing(true)} data-testid="table-edit">
-                  {t('venueSmartFloor.detail.edit')}
-                </DuncitButton>
-              </Stack>
-            </CardContent>
-          </Card>
+          <TableSummary table={table} monitoringOn={isOn(VENUE_SMART_FLAGS.TABLE_MONITORING)} onEdit={() => setEditing(true)} />
           <StatusSwitcher tableId={table.id} status={table.status} onChanged={reload} />
           {isOn(VENUE_SMART_FLAGS.POS) ? <TableOpenOrder table={table} /> : null}
           {isOn(VENUE_SMART_FLAGS.TABLE_QR) ? (

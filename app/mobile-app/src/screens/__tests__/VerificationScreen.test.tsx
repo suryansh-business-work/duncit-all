@@ -392,6 +392,18 @@ describe('VerificationScreen', () => {
     );
   });
 
+  it('pins Submit address under the scroll, outside its card', () => {
+    mockCheck = 'ADDRESS';
+    renderWithProviders(<VerificationScreen />);
+    const bar = screen.getByTestId('verification-address-bar');
+    expect(within(bar).getByTestId('verification-submit-address')).toBeOnTheScreen();
+    expect(
+      within(screen.getByTestId('verification-ADDRESS')).queryByTestId(
+        'verification-submit-address',
+      ),
+    ).toBeNull();
+  });
+
   it('prefills the address form and hides it once approved', () => {
     mockCheck = 'ADDRESS';
     setup({

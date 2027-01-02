@@ -98,6 +98,9 @@ export function VenueRegistrationForm({ record, mode, onSubmitted }: Readonly<Pr
         sectionState={state.sectionState}
         onSelect={state.open}
       />
+      <Text fontSize={13} color="$muted" testID="register-venue-intro">
+        {t('partners.registerVenuePage.completeEachSection')}
+      </Text>
       {/* The open section sits on the page itself; only the review is a card. */}
       <YStack gap={spacing.lg} testID={`register-venue-panel-${active}`}>
         {/* Each section arrives as its own entry. */}

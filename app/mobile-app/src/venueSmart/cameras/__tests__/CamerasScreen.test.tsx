@@ -144,6 +144,9 @@ describe('Cameras', () => {
       within(screen.getByTestId('venue-smart-camera-c4-status')).getByText('Paused'),
     ).toBeTruthy();
     expect(screen.getByLabelText('Back door, Door · IP camera, Connection lost')).toBeTruthy();
+    // A hairline between the rows, none above the first.
+    expect(screen.getByTestId('venue-smart-camera-c1')).toHaveStyle({ borderTopWidth: 0 });
+    expect(screen.getByTestId('venue-smart-camera-c2')).toHaveStyle({ borderTopWidth: 1 });
     expect(mockRequest).toHaveBeenCalledWith(
       VenueSmartCamerasDocument,
       { venue_id: 'v1' },

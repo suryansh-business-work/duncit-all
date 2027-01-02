@@ -42,7 +42,7 @@ export default function CamerasBoard({ venueId, isOn }: Readonly<Props>) {
       </PinnedAction>
       <LoadState loading={!sources} error={sources ? null : error} failedKey="venueSmartCameras.common.loadFailed" onRetry={reread(refetch, 'cameras')} testId="cameras">
         {sources && sources.length > 0 ? (
-          <List disablePadding sx={groupedListSx} data-testid="cameras-list">
+          <List disablePadding sx={[groupedListSx, { '& > * + *': { borderTop: 1, borderColor: 'divider' } }]} data-testid="cameras-list">
             {sources.map((camera) => (
               <ListItemButton key={camera.id} onClick={() => onNavigate({ to: 'camera', id: camera.id })} data-testid={`camera-${camera.id}`}>
                 {isPhone ? (

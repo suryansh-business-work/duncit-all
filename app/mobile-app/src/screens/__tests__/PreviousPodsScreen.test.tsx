@@ -59,6 +59,32 @@ describe('PreviousPodsScreen', () => {
     expect(mockOpenPod).toHaveBeenCalledWith('s', 'pod-old', 'old');
   });
 
+  it('reads newest first and re-orders the list from the Sort by row', () => {
+    const newer = {
+      ...pod,
+      id: 'new',
+      pod_id: 'pod-new',
+      pod_title: 'New Jam',
+      pod_date_time: '2021-01-01T00:00:00.000Z',
+      pod_amount: 100,
+    };
+    mockedFeed.mockReturnValue(feed([newer, pod]));
+    renderWithProviders(<PreviousPodsScreen />);
+    const order = () =>
+      screen.getAllByTestId(/^pod-card-pod-(old|new)$/).map((card) => card.props.testID);
+    expect(order()).toEqual(['pod-card-pod-new', 'pod-card-pod-old']);
+
+    fireEvent.press(screen.getByTestId('home-filter-button'));
+    fireEvent.press(screen.getByTestId('filter-sort-DATE_ASC'));
+    expect(order()).toEqual(['pod-card-pod-old', 'pod-card-pod-new']);
+
+    fireEvent.press(screen.getByTestId('filter-sort-PRICE_DESC'));
+    expect(order()).toEqual(['pod-card-pod-new', 'pod-card-pod-old']);
+
+    fireEvent.press(screen.getByTestId('home-filter-reset'));
+    expect(order()).toEqual(['pod-card-pod-new', 'pod-card-pod-old']);
+  });
+
   it('still lists the pods when opened at a row index past the end of the list', () => {
     mockRouteParams = { initialIndex: 5 };
     mockedFeed.mockReturnValue(feed([pod]));

@@ -1,6 +1,12 @@
 export { BrandStudioHost, type BrandStudioHostValue } from './host';
 export { BrandWizardRoute } from './brand/brand-wizard';
 export { default as BrandSettingsPage } from './brand/brand-settings/BrandSettingsPage';
+export { usePickupActions, type PickupNotice } from './brand/brand-settings/BrandSettingsPage/usePickupActions';
+export { default as DeleteWarehouseDialog } from './brand/brand-settings/BrandSettingsPage/DeleteWarehouseDialog';
+export { useWarehouseEditor } from './brand/brand-settings/useWarehouseEditor';
+export type { WarehouseCardProps } from './brand/brand-settings/WarehouseCard';
+export { WarehouseForm } from './brand/brand-settings/warehouse-form';
+export { MY_BRAND_WAREHOUSES, SYNC_MY_WAREHOUSES, type BrandWarehouse, type WarehouseSyncResult } from './brand/brand-settings/warehouse.queries';
 export { default as BrandDeleteButton } from './brand/BrandDeleteButton';
 export { default as BrandPauseDialog } from './brand/BrandPauseDialog';
 export * from './brand/deletion-request';

@@ -55,6 +55,9 @@ export const VENUE_RENTALS_BUNDLE: NestedCatalogue = {
       refundOutstanding: 'Refund outstanding',
       refundState: 'Refund status',
       open: 'Open the rental of {name}',
+      // The row's own button to the rental: short beside Mark, in full when it is alone.
+      openShort: 'Open',
+      openRental: 'Open rental',
     },
     refundState: {
       NOT_ELIGIBLE: 'No refund',

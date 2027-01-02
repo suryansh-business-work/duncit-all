@@ -1,4 +1,4 @@
-import { Checkbox, FormControl, FormControlLabel, FormGroup, FormHelperText, FormLabel, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { Divider, FormControl, FormControlLabel, FormHelperText, FormLabel, Stack, Switch, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { posFirstShare } from '@duncit/venue-food/pos';
 import { useVenueSmartCopy } from '../shared/copy';
 import { showPaise } from '../shared/money';
@@ -10,25 +10,41 @@ interface Props {
   symbol: string;
 }
 
-/** This guest's items, each with a checkbox; one another payment covers says so and stays unpicked. */
+/** This guest's items, each with a switch; one another payment covers says so and stays off. */
 function ItemPicker({ split, symbol }: Readonly<Omit<Props, 'duePaise'>>) {
   const { t } = useVenueSmartCopy();
   return (
     <FormControl component="fieldset" variant="standard" data-testid="pay-items">
       <FormLabel component="legend">{t('venueSmartPos.pay.items')}</FormLabel>
-      <FormGroup>
+      <Stack divider={<Divider />} spacing={1}>
         {split.items.map(({ line, taken }) => {
+          const name = `${line.qty} × ${line.name}`;
           const side = taken ? t('venueSmartPos.pay.itemTaken') : showPaise(line.line_paise, symbol);
           return (
             <FormControlLabel
               key={line.id}
               disabled={taken}
-              control={<Checkbox checked={split.picked.includes(line.id)} onChange={() => split.toggle(line.id)} />}
-              label={`${line.qty} × ${line.name} · ${side}`}
+              labelPlacement="start"
+              sx={{ m: 0, gap: 1.5, justifyContent: 'space-between' }}
+              control={
+                <Switch
+                  checked={split.picked.includes(line.id)}
+                  onChange={() => split.toggle(line.id)}
+                  slotProps={{ input: { 'aria-label': `${name} · ${side}` } }}
+                />
+              }
+              label={
+                <Stack>
+                  <Typography>{name}</Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                    {side}
+                  </Typography>
+                </Stack>
+              }
             />
           );
         })}
-      </FormGroup>
+      </Stack>
       {split.picked.length === 0 ? <FormHelperText>{t('venueSmartPos.pay.pickItem')}</FormHelperText> : null}
     </FormControl>
   );

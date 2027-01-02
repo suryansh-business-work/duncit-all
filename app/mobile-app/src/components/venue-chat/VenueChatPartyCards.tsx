@@ -5,39 +5,12 @@ import type { VenueChatHostCard, VenueChatVenueCard } from '@duncit/utils';
 
 import { AttendeeAvatar } from '@/components/attendance/AttendeeAvatar';
 import { ChatRoomAvatar } from '@/components/chat/ChatRoomAvatar';
-import { VenueChatContactLink } from '@/components/chat/VenueChatContactLink';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
-/** A party's phone and email as tappable links, or that neither is on record. */
-function ContactLinks({
-  phone,
-  email,
-  testIDPrefix,
-}: Readonly<{ phone: string; email: string; testIDPrefix: string }>) {
-  const { t } = useTranslation();
-  const tel = phone.trim();
-  const mail = email.trim();
-  if (!tel && !mail) {
-    return (
-      <Text testID={`${testIDPrefix}-no-contact`} fontSize={13} color="$muted">
-        {t('availability.offers.chat.noContact')}
-      </Text>
-    );
-  }
-  return (
-    <YStack gap={2}>
-      {tel ? (
-        <VenueChatContactLink kind="phone" value={tel} testID={`${testIDPrefix}-phone`} />
-      ) : null}
-      {mail ? (
-        <VenueChatContactLink kind="email" value={mail} testID={`${testIDPrefix}-email`} />
-      ) : null}
-    </YStack>
-  );
-}
+import { VenueChatContactLinks } from './VenueChatContactLinks';
 
 /** One party's card: whose it is, their face and facts, how to reach them and their page. */
 function PartyCard({
@@ -105,7 +78,12 @@ export function HostContactCard({
           {host.bio}
         </Text>
       ) : null}
-      <ContactLinks phone={host.phone} email={host.email} testIDPrefix="venue-chat-host" />
+      <VenueChatContactLinks
+        phone={host.phone}
+        email={host.email}
+        name={host.name}
+        testIDPrefix="venue-chat-host"
+      />
     </PartyCard>
   );
 }
@@ -157,7 +135,12 @@ export function VenueContactCard({
           {t('availability.offers.chat.contactPerson', { vars: { name: venue.name } })}
         </Text>
       ) : null}
-      <ContactLinks phone={venue.phone} email={venue.email} testIDPrefix="venue-chat-venue" />
+      <VenueChatContactLinks
+        phone={venue.phone}
+        email={venue.email}
+        name={venue.venue_name}
+        testIDPrefix="venue-chat-venue"
+      />
     </PartyCard>
   );
 }

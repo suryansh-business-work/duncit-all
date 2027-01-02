@@ -16,6 +16,15 @@ consumers:
   - 'packages/media-picker'
   - 'packages/ad-request-form'
 exports:
+  - 'cascadeRows'
+  - 'categoriesUnder'
+  - 'categoryPath'
+  - 'subsUnder'
+  - 'superCategories'
+  - 'comparePods'
+  - 'chatLastLine'
+  - 'clubChatLine'
+  - 'podChatLine'
   - 'hostRequestRows'
   - 'hostRequestTone'
   - 'hostRequestPrefill'
@@ -185,6 +194,7 @@ exports:
   - 'PACKAGING_PRESETS'
   - 'VOLUMETRIC_DIVISOR'
   - 'chargeableWeightKg'
+  - 'matchingPreset'
   - 'packagingGaps'
   - 'parcelWeights'
   - 'volumetricWeightKg'
@@ -3958,6 +3968,7 @@ same numbers.
 | `chargeableWeightKg(dims)` | The weight the courier bills |
 | `parcelWeights(dims)` | `{ volumetric, chargeable, boxHeavier }` — `boxHeavier` drives the "box is too big" hint |
 | `packagingGaps(dims)` | The dimension fields still missing or under the minimum |
+| `matchingPreset(dims)` | The preset whose four measurements the parcel holds, or `undefined` |
 | `PACKAGING_PRESETS` | Six one-click packs (small pouch … bed/large), each with a `labelKey` |
 | `PACKAGING_LIMITS` | The bounds the server enforces (0.05–50 kg, sides ≥ 0.5 cm) |
 
@@ -6925,4 +6936,18 @@ import { checkoutDetailLines, handOverPickedAddress, priceDetailLines } from '@d
 checkoutDetailLines(contact, formValues, { contactLoading, deliveryPhone }, t); // { contact, billing, gst }
 priceDetailLines(bill.discounts, breakup.gstPct, roundOff, t); // null when there is nothing to open
 handOverPickedAddress(selected, handedRef, onPick); // calls onPick only when the id changes
+```
+
+## Category cascade, pod order and chat previews
+
+The rows of a Super Category → Category → Sub Category filter (from the one id it holds), the
+comparator a pod list sorts by, and the last-message line of a chat list, shared by mWeb and native.
+
+```ts
+import { cascadeRows, clubChatLine, comparePods, podChatLine } from '@duncit/utils';
+
+cascadeRows(categories, categoryId); // [{ level, value, options, selectedName, allId }]
+pods.sort((a, b) => comparePods(a, b, 'DATE_DESC'));
+podChatLine(room, t); // "Neha: See you at 5!" or "No messages yet. Say hello!"
+clubChatLine(room, t); // "Club chat · Neha: New batch open"
 ```

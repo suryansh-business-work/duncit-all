@@ -30,7 +30,7 @@ export function SavedScreen() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [sortOpen, setSortOpen] = useState(false);
 
-  const { pods, isLoading, error } = useSavedPods({
+  const { pods, isLoading, error, unsave, busyId, unsaveFailed } = useSavedPods({
     search: searchText,
     categoryId: effectiveCategoryId(filters),
     sort: filters.sort,
@@ -74,6 +74,9 @@ export function SavedScreen() {
             isLoading={isLoading}
             emptyText={t('mweb.saved.noSavedPodsYetTapThe')}
             onOpen={(pod) => openPod(pod.club_slug, pod.pod_id, pod.id)}
+            onUnsave={(pod) => unsave(pod.id)}
+            busyId={busyId}
+            unsaveFailed={unsaveFailed}
           />
         )}
       </YStack>

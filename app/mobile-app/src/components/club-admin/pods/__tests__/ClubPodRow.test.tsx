@@ -113,4 +113,20 @@ describe('ClubPodRow', () => {
     fireEvent.press(screen.getByTestId('row-open'));
     expect(onOpen).toHaveBeenCalledTimes(1);
   });
+
+  it('draws a cover for a row that carries media, and none for one that does not', () => {
+    mount(
+      podOf({
+        pod_images_and_videos: [
+          { url: 'https://cdn/run.mp4', type: 'VIDEO' },
+          { url: 'https://cdn/run.jpg', type: 'IMAGE' },
+        ],
+      }),
+    );
+    expect(screen.getByTestId('row-thumb')).toBeOnTheScreen();
+    screen.unmount();
+
+    mount(podOf());
+    expect(screen.queryByTestId('row-thumb')).toBeNull();
+  });
 });

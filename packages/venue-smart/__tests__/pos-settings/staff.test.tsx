@@ -125,6 +125,7 @@ describe('POS settings · staff', () => {
     expect(sentAs(sent, 'WebPosRemoveStaff')).toHaveLength(0);
     fireEvent.click(screen.getByLabelText('Switch off Ravi Kumar?'));
     ask = await screen.findByRole('dialog', { name: 'Switch off Ravi Kumar?' });
+    expect(within(ask).getByRole('button', { name: 'Switch off' }).className).toContain('MuiButton-outlinedError');
     fireEvent.click(within(ask).getByRole('button', { name: 'Switch off' }));
     expect(await screen.findByText('Ravi Kumar switched off')).toBeTruthy();
     expect(sentAs(sent, 'WebPosRemoveStaff')).toEqual([{ venue_id: 'venue-1', staff_id: 's-1' }]);

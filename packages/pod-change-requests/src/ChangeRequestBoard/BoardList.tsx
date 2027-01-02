@@ -22,6 +22,7 @@ export default function BoardList({
   onApprove,
   onPass,
   onWithdraw,
+  onOpen,
 }: Readonly<{
   testId: string;
   title: string;
@@ -34,6 +35,8 @@ export default function BoardList({
   onApprove?: (row: PodChangeRow) => void;
   onPass?: (row: PodChangeRow) => void;
   onWithdraw?: (row: PodChangeRow) => void;
+  /** Opens a row's pod; a row with no public page gets no link. */
+  onOpen?: (row: PodChangeRow) => void;
 }>) {
   return (
     <Stack data-testid={testId} spacing={1}>
@@ -61,6 +64,8 @@ export default function BoardList({
             testId={`${testId}-${row.id}`}
             row={row}
             busy={busy}
+            member={member}
+            onOpen={onOpen && row.pod.club_slug && row.pod.pod_slug ? () => onOpen(row) : undefined}
             onApprove={onApprove ? () => onApprove(row) : undefined}
             onPass={onPass ? () => onPass(row) : undefined}
             onWithdraw={onWithdraw ? () => onWithdraw(row) : undefined}

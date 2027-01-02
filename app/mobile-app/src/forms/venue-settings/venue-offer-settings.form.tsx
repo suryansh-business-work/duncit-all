@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { Text } from 'tamagui';
+import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   makeBookingOffersSchema,
   toBookingOffersValues,
@@ -39,6 +40,8 @@ export interface BookingOffersFormProps {
  * a host offer it Free: ₹0, no commission or earnings, and a free pod), and
  * the highlighted Auto-accept switch (an offer that meets the minimums is booked
  * at once; a warning comes first).
+ * It is drawn as two cards — what a booking must meet, then the two switches —
+ * with Save under them.
  * 0 leaves a number to Duncit's default; each hint says what is in effect now. The
  * Tamagui twin of mWeb's and the Partners console's Booking offers card — the
  * same rules and the same `venueSettings.offers.*` copy (rule 27).
@@ -60,68 +63,72 @@ export function BookingOffersForm({
   const submit = handleSubmit((values) => onSubmit(values));
 
   return (
-    <SurfaceCard gap={16} testID="venue-offer-settings-form">
-      <SectionHeader title={t('venueSettings.offers.title')} />
-      <Text fontSize={13} color="$muted">
-        {t('venueSettings.offers.intro')}
-      </Text>
-      <FormTextField
-        control={control}
-        name="min_guests"
-        label={t('venueSettings.offers.minGuests')}
-        hint={t('venueSettings.offers.minGuestsHint', {
-          vars: { count: effective.min_guests },
-        })}
-        keyboardType="number-pad"
-        digitsOnly
-      />
-      <FormTextField
-        control={control}
-        name="response_hours"
-        label={t('venueSettings.offers.responseHours')}
-        hint={t('venueSettings.offers.responseHoursHint', {
-          vars: { count: effective.response_hours },
-        })}
-        keyboardType="number-pad"
-        digitsOnly
-      />
-      <MinBusinessRows control={control} />
-      <FormTextField
-        control={control}
-        name="min_spend"
-        label={t('venueSettings.offers.minSpend')}
-        hint={t('venueSettings.offers.minSpendHint')}
-        labelAction={
-          <InfoTip
-            testID="venue-offer-settings-min-spend-info"
-            title={t('venueSettings.offers.minSpend')}
-            text={t('venueSettings.offers.minSpendInfo')}
-          />
-        }
-        keyboardType="decimal-pad"
-      />
-      <Controller
-        control={control}
-        name="free_booking"
-        render={({ field }) => (
-          <ToggleRow
-            testID="venue-offer-settings-free-booking"
-            label={t('venueSettings.offers.freeBooking')}
-            hint={t('venueSettings.offers.freeBookingHint')}
-            labelAction={
-              <InfoTip
-                testID="venue-offer-settings-free-booking-info"
-                title={t('venueSettings.offers.freeBooking')}
-                text={t('venueSettings.offers.freeBookingInfo')}
-              />
-            }
-            value={field.value}
-            onChange={field.onChange}
-            disabled={saving}
-          />
-        )}
-      />
-      <AutoAcceptToggle control={control} disabled={saving} />
+    <YStack gap={spacing.cardGap} testID="venue-offer-settings-form">
+      <SurfaceCard gap={16} testID="venue-offer-settings-minimums">
+        <SectionHeader title={t('venueSettings.offers.title')} />
+        <Text fontSize={13} color="$muted">
+          {t('venueSettings.offers.intro')}
+        </Text>
+        <FormTextField
+          control={control}
+          name="min_guests"
+          label={t('venueSettings.offers.minGuests')}
+          hint={t('venueSettings.offers.minGuestsHint', {
+            vars: { count: effective.min_guests },
+          })}
+          keyboardType="number-pad"
+          digitsOnly
+        />
+        <FormTextField
+          control={control}
+          name="response_hours"
+          label={t('venueSettings.offers.responseHours')}
+          hint={t('venueSettings.offers.responseHoursHint', {
+            vars: { count: effective.response_hours },
+          })}
+          keyboardType="number-pad"
+          digitsOnly
+        />
+        <MinBusinessRows control={control} />
+        <FormTextField
+          control={control}
+          name="min_spend"
+          label={t('venueSettings.offers.minSpend')}
+          hint={t('venueSettings.offers.minSpendHint')}
+          labelAction={
+            <InfoTip
+              testID="venue-offer-settings-min-spend-info"
+              title={t('venueSettings.offers.minSpend')}
+              text={t('venueSettings.offers.minSpendInfo')}
+            />
+          }
+          keyboardType="decimal-pad"
+        />
+      </SurfaceCard>
+      <SurfaceCard gap={16} testID="venue-offer-settings-switches">
+        <Controller
+          control={control}
+          name="free_booking"
+          render={({ field }) => (
+            <ToggleRow
+              testID="venue-offer-settings-free-booking"
+              label={t('venueSettings.offers.freeBooking')}
+              hint={t('venueSettings.offers.freeBookingHint')}
+              labelAction={
+                <InfoTip
+                  testID="venue-offer-settings-free-booking-info"
+                  title={t('venueSettings.offers.freeBooking')}
+                  text={t('venueSettings.offers.freeBookingInfo')}
+                />
+              }
+              value={field.value}
+              onChange={field.onChange}
+              disabled={saving}
+            />
+          )}
+        />
+        <AutoAcceptToggle control={control} disabled={saving} />
+      </SurfaceCard>
       {error ? (
         <Text testID="venue-offer-settings-error" role="alert" fontSize={13} color="$danger">
           {error}
@@ -141,6 +148,6 @@ export function BookingOffersForm({
         disabled={saving}
         loading={saving}
       />
-    </SurfaceCard>
+    </YStack>
   );
 }

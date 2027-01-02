@@ -56,8 +56,19 @@ vi.mock('../SurveyStepper', () => ({
 vi.mock('../SubmittedSummary', () => ({ default: () => <div data-testid="submitted-summary" /> }));
 
 vi.mock('../MeetingForm', () => ({
-  default: ({ onSubmit, error }: { onSubmit: (i: unknown) => void; error?: string | null }) => (
+  default: ({
+    onSubmit,
+    onBack,
+    error,
+  }: {
+    onSubmit: (i: unknown) => void;
+    onBack: () => void;
+    error?: string | null;
+  }) => (
     <div>
+      <button type="button" data-testid="meeting-back" onClick={onBack}>
+        meeting-back
+      </button>
       {error && <div data-testid="meeting-error">{error}</div>}
       <button
         type="button"
@@ -193,6 +204,14 @@ describe('SurveyGatePage', () => {
     // category → navigate(-1)
     back();
     expect(mockNavigate).toHaveBeenCalledWith(-1);
+  });
+
+  it("the meeting bar's Back returns to the survey", async () => {
+    renderGate([surveyMock(SURVEY), submitMock]);
+    fireEvent.click(await screen.findByTestId('category-continue'));
+    fireEvent.click(await screen.findByTestId('survey-submit'));
+    fireEvent.click(await screen.findByTestId('meeting-back'));
+    expect(await screen.findByTestId('survey-submit')).toBeInTheDocument();
   });
 
   it('the summary banner "change" returns to the category step from survey', async () => {

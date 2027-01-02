@@ -6,6 +6,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { parseApiError } from '@duncit/utils';
 import { PanelBlock, PanelFrame } from './hub/PanelFrame';
 import { CLUB_WHATSAPP_PREVIEW, SEND_CLUB_WHATSAPP_TEST } from './queries';
@@ -74,11 +75,13 @@ export default function PreviewCard({ clubId, canTest, bare = false }: Readonly<
         {preview?.announcement && <Message bare={bare} text={preview.announcement} kind={t('directory.clubs.whatsapp.announcementTemplate')} testId="club-wa-preview-announcement" />}
         {preview && <Message bare={bare} text={preview.welcome} kind={t('directory.clubs.whatsapp.welcomeTemplate')} testId="club-wa-preview-welcome" />}
         {result && <Alert severity={result.ok ? 'success' : 'error'}>{result.text}</Alert>}
-        <Box>
-          <DuncitButton variant={bare ? 'contained' : 'outlined'} fullWidth={bare} startIcon={<SendIcon />} disabled={!canTest || sending} onClick={test} data-testid="club-wa-send-test">
-            {t('directory.clubs.whatsapp.sendTest')}
-          </DuncitButton>
-        </Box>
+        <PinnedAction testId="club-wa-test-bar">
+          <Box>
+            <DuncitButton variant={bare ? 'contained' : 'outlined'} fullWidth={bare} startIcon={<SendIcon />} disabled={!canTest || sending} onClick={test} data-testid="club-wa-send-test">
+              {t('directory.clubs.whatsapp.sendTest')}
+            </DuncitButton>
+          </Box>
+        </PinnedAction>
       </Stack>
     </PanelFrame>
   );

@@ -37,6 +37,18 @@ describe('ConfirmDialog', () => {
     expect(screen.getByRole('button', { name: 'No' })).toBeInTheDocument();
   });
 
+  it('fills the destructive confirm, or outlines it when the screen asks', () => {
+    const { rerender } = render(
+      <ConfirmDialog open destructive title="X" onConfirm={vi.fn()} onClose={vi.fn()} />
+    );
+    const confirm = () => screen.getByRole('button', { name: 'Confirm' });
+    expect(confirm()).toHaveClass('MuiButton-contained', 'MuiButton-colorError');
+
+    rerender(<ConfirmDialog open destructive outlined title="X" onConfirm={vi.fn()} onClose={vi.fn()} />);
+    expect(confirm()).toHaveClass('MuiButton-outlined', 'MuiButton-colorError');
+    expect(confirm()).not.toHaveClass('MuiButton-contained');
+  });
+
   it('disables actions and shows a spinner while busy', () => {
     render(<ConfirmDialog open title="X" busy onConfirm={vi.fn()} onClose={vi.fn()} />);
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled();

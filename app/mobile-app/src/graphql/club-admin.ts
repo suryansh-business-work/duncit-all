@@ -119,6 +119,11 @@ export const ClubAdminPodsTableDocument = gql(`
           booked_seats
           recorded
         }
+        # The row's cover thumbnail.
+        pod_images_and_videos {
+          url
+          type
+        }
       }
     }
   }

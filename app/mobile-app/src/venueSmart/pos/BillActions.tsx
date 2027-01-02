@@ -72,7 +72,7 @@ export function BillActions({ venueId, bill, write, dialog, setDialog, onBill }:
         title={t('venueSmartPos.bill.more')}
         closeLabel={t('venueSmartPos.common.close')}
       >
-        <YStack gap={4}>
+        <YStack>
           <ActionRow
             testID="pos-action-add"
             icon="add"
@@ -82,6 +82,7 @@ export function BillActions({ venueId, bill, write, dialog, setDialog, onBill }:
           {isOn(VENUE_SMART_FLAGS.POS_DISCOUNTS) ? (
             <ActionRow
               testID="pos-action-discount"
+              divided
               icon="percent"
               label={t('venueSmartPos.actions.discount')}
               onPress={() => setDialog('discount')}
@@ -89,6 +90,7 @@ export function BillActions({ venueId, bill, write, dialog, setDialog, onBill }:
           ) : null}
           <ActionRow
             testID="pos-action-hold"
+            divided
             icon="pause"
             label={t('venueSmartPos.actions.hold')}
             onPress={hold}
@@ -96,6 +98,7 @@ export function BillActions({ venueId, bill, write, dialog, setDialog, onBill }:
           {isOn(VENUE_SMART_FLAGS.TABLES) ? (
             <ActionRow
               testID="pos-action-move"
+              divided
               icon="swap-horiz"
               label={t('venueSmartPos.actions.move')}
               onPress={() => setDialog('move')}
@@ -103,6 +106,7 @@ export function BillActions({ venueId, bill, write, dialog, setDialog, onBill }:
           ) : null}
           <ActionRow
             testID="pos-action-merge"
+            divided
             icon="call-merge"
             label={t('venueSmartPos.actions.merge')}
             onPress={() => setDialog('merge')}
@@ -110,6 +114,7 @@ export function BillActions({ venueId, bill, write, dialog, setDialog, onBill }:
           {billTickets(bill).length > 0 ? (
             <ActionRow
               testID="pos-action-kot"
+              divided
               icon="print"
               label={t('venueSmartPos.actions.reprintKot')}
               onPress={() => setDialog('kot')}
@@ -118,6 +123,7 @@ export function BillActions({ venueId, bill, write, dialog, setDialog, onBill }:
           {canVoid ? (
             <ActionRow
               testID="pos-action-void"
+              divided
               icon="delete-outline"
               label={t('venueSmartPos.actions.void')}
               danger

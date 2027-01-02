@@ -20,6 +20,7 @@ import YourPointsCard from './YourPointsCard';
 import LeaderboardList from './LeaderboardList';
 import HowToEarnCard from './HowToEarnCard';
 import RewardsCard from './RewardsCard';
+import SettingsGroup from '../account-page/SettingsGroup';
 import {
   LEADERBOARD_BOARD,
   LEADERBOARD_CONFIG,
@@ -91,10 +92,10 @@ export default function LeaderboardPage() {
     configSection = spinner('leaderboard-config-loading');
   } else if (config) {
     configSection = (
-      <>
+      <SettingsGroup testId="leaderboard-info">
         <HowToEarnCard config={config} />
         <RewardsCard config={config} category={category} />
-      </>
+      </SettingsGroup>
     );
   }
 

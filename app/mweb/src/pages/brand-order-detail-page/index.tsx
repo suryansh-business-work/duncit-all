@@ -68,12 +68,12 @@ export default function BrandOrderDetailPage() {
           )}
         </Stack>
         <Stack spacing={1} sx={SECTION_SX}>
-          <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.brandOrders.shipment')}</Typography>
+          <Typography variant="h6" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.brandOrders.shipment')}</Typography>
           <BrandOrderShipment order={order} />
           <BrandOrderActions order={order} />
         </Stack>
         <Stack spacing={1} sx={SECTION_SX}>
-          <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.brandOrders.progress')}</Typography>
+          <Typography variant="h6" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.brandOrders.progress')}</Typography>
           <OrderTrackingTimeline steps={buildOrderTimeline(order, t)} testId="brand-order-timeline" />
         </Stack>
         <Stack sx={SECTION_SX}>

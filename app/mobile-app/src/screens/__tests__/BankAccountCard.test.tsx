@@ -45,9 +45,8 @@ async function press(testID: string) {
 describe('BankAccountCard — the form', () => {
   it('starts on UPI and sends the UPI ID with the holder name', async () => {
     const { onSubmit } = setup(row({ bank_attempts_left: 3 }));
-    expect(screen.getByTestId('verification-bank-attempts')).toHaveTextContent(
-      'Checks left today: 3',
-    );
+    expect(screen.getByText('Checks left today')).toBeOnTheScreen();
+    expect(screen.getByTestId('verification-bank-attempts')).toHaveTextContent('3');
     expect(screen.getByTestId('verification-bank-method-UPI').props['aria-checked']).toBe(true);
     expect(screen.queryByTestId('field-account_number')).toBeNull();
     fireEvent.changeText(screen.getByTestId('field-account_holder_name'), 'Asha Rao');
@@ -135,8 +134,9 @@ describe('BankAccountCard — the check', () => {
     const { onRefresh } = setup(
       row({ status: 'PENDING', bank: imps, bank_check: { state: 'IN_PROGRESS' } }),
     );
+    expect(screen.getByText('Account on file')).toBeOnTheScreen();
     expect(screen.getByTestId('verification-bank-summary')).toHaveTextContent(
-      'Account on file: IMPS · ••••9012 · HDFC0001234',
+      'IMPS · ••••9012 · HDFC0001234',
     );
     expect(screen.getByTestId('verification-bank-note')).toHaveTextContent(
       /Your bank is confirming this account/,
@@ -167,9 +167,8 @@ describe('BankAccountCard — the check', () => {
         bank_check: { state: 'MISMATCH', registered_name: 'A RAO' },
       }),
     );
-    expect(screen.getByTestId('verification-bank-registered-name')).toHaveTextContent(
-      'Name at the bank: A RAO',
-    );
+    expect(screen.getByText('Name at the bank')).toBeOnTheScreen();
+    expect(screen.getByTestId('verification-bank-registered-name')).toHaveTextContent('A RAO');
     expect(screen.getByTestId('verification-bank-note')).toHaveTextContent(/different name/);
     expect(screen.queryByTestId('verification-bank-check-status')).toBeNull();
     expect(screen.queryByTestId('verification-bank-submit')).toBeNull();
@@ -189,7 +188,8 @@ describe('BankAccountCard — the check', () => {
     expect(screen.getByTestId('verification-bank-note')).toHaveTextContent(
       'Confirmed by your bank.',
     );
-    expect(screen.queryByTestId('verification-bank-attempts')).toBeNull();
+    // The status card keeps the day's remaining checks in view.
+    expect(screen.getByTestId('verification-bank-attempts')).toHaveTextContent('2');
     await press('verification-bank-change');
 
     // The masked number is never seeded back into the form.
@@ -231,5 +231,18 @@ describe('BankAccountCard — the check', () => {
     expect(screen.getByText('Account is closed')).toBeOnTheScreen();
     expect(screen.getByTestId('verification-bank-submit')).toBeOnTheScreen();
     expect(screen.queryByTestId('verification-bank-note')).toBeNull();
+  });
+});
+
+describe('BankAccountCard — the page layout', () => {
+  it('draws no fact rows before anything is on file', () => {
+    setup(row());
+    expect(screen.queryByTestId('verification-bank-summary')).toBeNull();
+    expect(screen.queryByTestId('verification-bank-attempts')).toBeNull();
+  });
+
+  it('boxes the ₹1 note with the form', () => {
+    setup(row());
+    expect(screen.getByTestId('verification-bank-info')).toHaveTextContent(/₹1 to this account/);
   });
 });

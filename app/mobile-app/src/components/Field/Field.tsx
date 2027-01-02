@@ -15,6 +15,8 @@ export interface FieldProps {
   children: ReactNode;
   /** Muted helper shown below when there is no error (mirrors MUI helperText). */
   hint?: string;
+  /** Puts the hint between the label and the control, where it is read first. */
+  hintAbove?: boolean;
   /** Validation error shown below; takes precedence over `hint`. */
   error?: string;
   /** Base id for the label/helper test ids (`${testID}-label` / `-error` / `-hint`). */
@@ -37,6 +39,7 @@ export function Field({
   required,
   children,
   hint,
+  hintAbove = false,
   error,
   testID,
   gap = 8,
@@ -49,18 +52,17 @@ export function Field({
     if (error) AccessibilityInfo.announceForAccessibility(error);
   }, [error]);
 
-  let helper: ReactNode = null;
+  const hintText = hint ? (
+    <Text fontSize={12} color="$muted" testID={testID ? `${testID}-hint` : undefined}>
+      {hint}
+    </Text>
+  ) : null;
+  let helper: ReactNode = hintAbove ? null : hintText;
   if (error) {
     helper = (
       <Reveal>
         <FieldErrorText testID={testID ? `${testID}-error` : undefined}>{error}</FieldErrorText>
       </Reveal>
-    );
-  } else if (hint) {
-    helper = (
-      <Text fontSize={12} color="$muted" testID={testID ? `${testID}-hint` : undefined}>
-        {hint}
-      </Text>
     );
   }
 
@@ -76,6 +78,7 @@ export function Field({
       ) : (
         fieldLabel
       )}
+      {hintAbove ? hintText : null}
       {children}
       {helper}
     </YStack>

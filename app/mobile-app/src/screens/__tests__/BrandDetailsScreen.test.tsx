@@ -58,15 +58,16 @@ describe('BrandDetailsScreen', () => {
     expect(screen.getByTestId('brand-details-products')).toBeTruthy();
   });
 
-  it('lists the doors as products, pickup addresses, then setup', async () => {
+  it('lists the doors as products, pickup addresses, setup, then brand settings', async () => {
     mockRequest.mockResolvedValue({ myEcommBrand: BRAND });
     renderWithProviders(<BrandDetailsScreen />);
     await screen.findByTestId('brand-details-setup');
-    const doors = screen.getAllByTestId(/^brand-details-(products|warehouses|setup)$/);
+    const doors = screen.getAllByTestId(/^brand-details-(products|warehouses|setup|settings)$/);
     expect(doors.map((door) => door.props.testID)).toEqual([
       'brand-details-products',
       'brand-details-warehouses',
       'brand-details-setup',
+      'brand-details-settings',
     ]);
   });
 
@@ -81,6 +82,9 @@ describe('BrandDetailsScreen', () => {
     expect(mockNavigate).toHaveBeenLastCalledWith('BrandWizard', { id: 'b1', step: 'integration' });
     fireEvent.press(screen.getByTestId('brand-details-warehouses'));
     expect(mockNavigate).toHaveBeenLastCalledWith('BrandWarehouses', { brandId: 'b1' });
+    mockNavigate.mockClear();
+    fireEvent.press(screen.getByTestId('brand-details-settings'));
+    expect(mockNavigate).toHaveBeenCalledWith('BrandWarehouses', { brandId: 'b1' });
   });
 
   it('hides products and the connect step on a ready brand still in setup', async () => {

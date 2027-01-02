@@ -49,8 +49,13 @@ export default function VenueCalendar({ venueId, holidays, onVenueChanged }: Rea
   };
 
   return (
-    <Card variant="outlined" data-testid="venue-calendar">
-      <CardContent>
+    // On a phone the month sits on the page itself; wider screens keep the panel.
+    <Card
+      variant="outlined"
+      sx={(theme) => ({ [theme.breakpoints.down('md')]: { border: 0, backgroundColor: 'transparent', boxShadow: 'none' } })}
+      data-testid="venue-calendar"
+    >
+      <CardContent sx={{ p: { xs: 0, md: 2 }, '&:last-child': { pb: { xs: 0, md: 3 } } }}>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
           spacing={1.5}

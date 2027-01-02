@@ -17,6 +17,12 @@ describe('home-filters', () => {
   });
 
   describe('activeFilterCount', () => {
+    it('does not count the order a screen opens in', () => {
+      const latest = { ...DEFAULT_HOME_FILTERS, sort: 'DATE_DESC' as const };
+      expect(activeFilterCount(latest, '', 'DATE_DESC')).toBe(0);
+      expect(activeFilterCount(DEFAULT_HOME_FILTERS, '', 'DATE_DESC')).toBe(1);
+    });
+
     it('is zero for the defaults and no category', () => {
       expect(activeFilterCount(DEFAULT_HOME_FILTERS, '')).toBe(0);
     });

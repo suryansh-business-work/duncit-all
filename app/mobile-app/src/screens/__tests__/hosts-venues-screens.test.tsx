@@ -178,6 +178,30 @@ describe('PublicProfileScreen', () => {
     expect(screen.getByTestId('public-profile-follow')).toHaveProp('aria-disabled', true);
   });
 
+  it('puts an open follow request on its own card and answers it', () => {
+    const answerRequest = jest.fn().mockResolvedValue(undefined);
+    mockedProfile.mockReturnValue({
+      user: { user_id: 'h1', full_name: 'Riya' },
+      isOwner: false,
+      badges: [],
+      posts: [],
+      stories: [],
+      canView: true,
+      followStatus: 'NONE',
+      followsViewer: false,
+      followBusy: false,
+      inboundRequestId: 'req-1',
+      answerBusy: false,
+      toggleFollow: jest.fn().mockResolvedValue(undefined),
+      answerRequest,
+      isLoading: false,
+    });
+    renderWithProviders(<PublicProfileScreen />);
+    expect(screen.getByTestId('public-profile-inbound-request')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('follow-request-accept'));
+    expect(answerRequest).toHaveBeenCalledWith(true);
+  });
+
   it('renders a non-owner profile without the edit action (and no route params)', () => {
     mockRouteParams = undefined;
     mockedProfile.mockReturnValue({

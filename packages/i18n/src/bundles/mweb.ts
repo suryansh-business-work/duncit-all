@@ -4825,6 +4825,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       progressLabel: 'Progress',
       progressValue: '{current} / {target}',
       summary: '{unlocked} of {total} unlocked',
+      unlockedCount: '{unlocked} unlocked',
       empty: 'No badges have been published yet. Check back soon.',
       loadError: 'Your badges could not be loaded. Please try again.',
       profileEmpty:
@@ -4893,6 +4894,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       lastPhoto: 'Photo',
       lastSticker: 'Sticker',
       clubChat: 'Club chat',
+      // The chat list's preview of the newest line, by its sender's first name.
+      lastLineBy: '{name}: {line}',
       openChat: 'Open chat',
       podChat: 'Pod chat',
       podChatLocked: 'Book a spot to join the pod chat.',
@@ -5992,6 +5995,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       noSavedPodsYetTapThe: 'No saved pods yet. Tap the bookmark on a pod to save it.',
       savedItems: 'Saved Items',
       searchSavedPods: 'Search saved pods',
+      removeFromSaved: 'Remove {title} from saved',
+      unsaveFailed: "Couldn't remove this pod. Please try again.",
       subCategory: 'Sub Category',
       superCategory: 'Super Category',
     },
@@ -6004,6 +6009,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       browseTheFullSetOfCategories: 'Browse the full set of categories and discover communities that match what you love.',
       closeFilter: 'Close filter',
       closeSort: 'Close sort',
+      chooseSuperFirst: 'Select a super category first',
+      chooseCategoryFirst: 'Select a category first',
       exploreExperiencesHappeningSoon: '🔥 Explore Experiences Happening Soon',
       exploreOtherInterests: 'Explore Other Interests',
       filterByCategory: 'Filter by Category',
@@ -6144,6 +6151,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       noSlotsAreOpenRightNow: 'No slots are open right now — please check back soon.',
       pickASlotThatWorksFor: 'Pick a slot that works for you.',
       weLookForwardToMeetingYou: 'We look forward to meeting you.',
+      yourAnswers: 'Your answers',
       youReBooked: 'You’re booked!',
     },
     surveyOnboarding: {

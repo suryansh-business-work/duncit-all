@@ -89,6 +89,7 @@ export function DeliveryStep({ form, desk, onOpenPickups }: Readonly<Props>) {
               disabled: reason !== null,
             };
           })}
+          hint={t('partners.listProductsPage.pickupHint')}
           error={formState.errors.pickup_location_id?.message}
           onPick={(id) =>
             setValue('pickup_location_id', id, { shouldDirty: true, shouldValidate: true })
@@ -96,16 +97,12 @@ export function DeliveryStep({ form, desk, onOpenPickups }: Readonly<Props>) {
           testID="listing-pickup"
         />
       </YStack>
-      <WizardNote
-        tone="info"
-        text={t('partners.listProductsPage.pickupHint')}
-        testID="listing-pickup-hint"
-      />
       <FormTextField
         control={control}
         name="free_delivery_above"
         label={t('partners.listProductsPage.freeDeliveryAbove')}
         hint={t('partners.listProductsPage.freeDeliveryHint')}
+        hintAbove
         keyboardType="number-pad"
         digitsOnly
       />

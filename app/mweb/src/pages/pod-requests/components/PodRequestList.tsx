@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
+import { spacing } from '@duncit/auth-tokens';
+import { RISE_CHILDREN_SX } from '../../../components/motion/riseChildren';
 import RowGroup from '../../host-manage-page/RowGroup';
 import type { PodRequestRowData } from '../queries';
 import PodRequestRow from './PodRequestRow';
@@ -13,7 +15,7 @@ interface Props {
   renderActions?: (request: PodRequestRowData) => ReactNode;
 }
 
-/** A card of Pod Request rows, or its one empty line. */
+/** One card per Pod Request, or the list's one empty line. */
 export default function PodRequestList({ requests, emptyText, testId, renderActions }: Readonly<Props>) {
   if (requests.length === 0) {
     return (
@@ -23,10 +25,12 @@ export default function PodRequestList({ requests, emptyText, testId, renderActi
     );
   }
   return (
-    <RowGroup testId={testId}>
+    <Stack data-testid={testId} sx={{ gap: `${spacing.cardGap}px`, ...RISE_CHILDREN_SX }}>
       {requests.map((request) => (
-        <PodRequestRow key={request.id} request={request} actions={renderActions?.(request)} />
+        <RowGroup key={request.id} rise={false}>
+          <PodRequestRow request={request} actions={renderActions?.(request)} />
+        </RowGroup>
       ))}
-    </RowGroup>
+    </Stack>
   );
 }

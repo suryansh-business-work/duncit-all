@@ -72,7 +72,7 @@ export default function RefundSection({ venueId, order, symbol, onStale }: Reado
         <RefundForm maxPaise={max} methods={refundMethods(order)} symbol={symbol} onSubmit={ask} onCancel={() => setAsking(false)} />
       </PosDialog>
       <PosDialog open={rejecting !== null} title={t('venueSmartWebPos.refund.rejectTitle')} onClose={() => setRejecting(null)} testId="refund-reject-dialog">
-        <ReasonForm body={t('venueSmartWebPos.refund.rejectTitle')} submitLabel={t('venueSmartWebPos.refund.reject')} testId="refund-reject" onSubmit={turnDown} onCancel={() => setRejecting(null)} />
+        <ReasonForm body={t('venueSmartWebPos.refund.rejectTitle')} submitLabel={t('venueSmartWebPos.refund.reject')} testId="refund-reject" danger onSubmit={turnDown} onCancel={() => setRejecting(null)} />
       </PosDialog>
       <ApprovalDialog venueId={venueId} approval={refunds.approval} />
     </Stack>

@@ -9,10 +9,12 @@ interface Props {
   busy: boolean;
   onCancel?: () => void;
   testId: string;
+  /** The main action takes something away: a red outline rather than a fill. */
+  danger?: boolean;
 }
 
 /** A counter form's last row: Cancel, then the one main action. */
-export default function FormButtons({ submitLabel, busy, onCancel, testId }: Readonly<Props>) {
+export default function FormButtons({ submitLabel, busy, onCancel, testId, danger = false }: Readonly<Props>) {
   const { t } = useVenueSmartCopy();
   return (
     <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
@@ -21,7 +23,7 @@ export default function FormButtons({ submitLabel, busy, onCancel, testId }: Rea
           {t('venueSmartWebPos.common.cancel')}
         </DuncitButton>
       ) : null}
-      <DuncitButton type="submit" variant="contained" disabled={busy} sx={onPhone({ flex: 1, minHeight: 56 })} data-testid={`${testId}-submit`}>
+      <DuncitButton type="submit" variant={danger ? 'outlined' : 'contained'} color={danger ? 'error' : 'primary'} disabled={busy} sx={onPhone({ flex: 1, minHeight: 56 })} data-testid={`${testId}-submit`}>
         {busy ? t('venueSmartWebPos.common.saving') : submitLabel}
       </DuncitButton>
     </Stack>

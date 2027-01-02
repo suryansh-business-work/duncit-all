@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { SwipeToDelete } from '@/animations/SwipeToDelete';
 import { AppImage } from '@/components/AppImage';
 import { CartLineStepper } from '@/components/cart/CartLineStepper';
 import { FreeDeliveryBadge } from '@/components/cart/FreeDeliveryBadge';
@@ -40,6 +41,7 @@ function MoveToWishlist({ line, onPress }: Readonly<{ line: CartLine; onPress: (
       tabIndex={0}
       aria-label={t('mweb.cart.moveToWishlistItem', { vars: { name: line.product_name } })}
       onPress={onPress}
+      hitSlop={6}
       gap={4}
       alignItems="center"
       paddingVertical={8}
@@ -137,14 +139,19 @@ export function CartPodGroup({
         {podTitle}
       </Text>
       {lines.map((line, lineIndex) => (
-        <CartLineRow
+        <SwipeToDelete
           key={cartLineKey(line)}
-          line={line}
-          divided={lineIndex > 0}
-          onSetQuantity={onSetQuantity}
-          onRemove={onRemove}
-          onMoveToWishlist={onMoveToWishlist}
-        />
+          testID={`cart-swipe-${cartLineKey(line)}`}
+          onDelete={() => onRemove(line)}
+        >
+          <CartLineRow
+            line={line}
+            divided={lineIndex > 0}
+            onSetQuantity={onSetQuantity}
+            onRemove={onRemove}
+            onMoveToWishlist={onMoveToWishlist}
+          />
+        </SwipeToDelete>
       ))}
       <XStack
         justifyContent="space-between"

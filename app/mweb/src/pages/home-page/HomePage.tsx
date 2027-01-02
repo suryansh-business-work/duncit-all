@@ -17,7 +17,9 @@ import OngoingPodsRail from './OngoingPodsRail';
 import ClubRecommendationRow from './ClubRecommendationRow';
 import PreviousPodsRail from './PreviousPodsRail';
 import SomethingForYouRail from './SomethingForYouRail';
+import HomeRandomPods from './HomeRandomPods';
 import AdSlot from '../../components/ads/AdSlot';
+import { LIVE_DOCK_HEIGHT_VAR, LIVE_DOCK_SHIFT } from '../../components/live-roles/dockOffsets';
 import { useHomeData } from './useHomeData';
 import { AIRY } from '../../components/ui-standard';
 import { useCategoryDarkIcons } from '../../hooks/useCategoryDarkIcons';
@@ -59,6 +61,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
     followedUsers,
     totalPods,
     previousPods,
+    activePods,
     categoryLabelOf,
     categoryOf,
   } = useHomeData({
@@ -155,6 +158,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
       <HomePromoCards isHost={isHost} />
       <PreviousPodsRail pods={previousPods} filtered={railsFiltered} />
       <SomethingForYouRail />
+      <HomeRandomPods pods={activePods} categoryLabelOf={categoryLabelOf} categoryIconOf={categoryIconOf} />
       <AdSlot position="HOME_BOTTOM" variant="banner" />
       {isHost && (
         <Fab
@@ -164,11 +168,12 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
           onClick={() => navigate('/create-pod')}
           sx={{
             position: 'fixed',
-            bottom: 'calc(var(--duncit-bottom-nav-overlay-offset, 88px) + 16px)',
+            // Above the live bar (and the app-install bar) while they are there.
+            bottom: `calc(var(--duncit-bottom-nav-overlay-offset, 88px) + var(--duncit-app-banner-offset, 0px) + var(${LIVE_DOCK_HEIGHT_VAR}, 0px) + 16px)`,
             right: 16,
             zIndex: 5,
             // Slides with the bottom menu as the page is scrolled.
-            transform: 'translateY(var(--duncit-bottom-nav-shift, 0px))',
+            transform: LIVE_DOCK_SHIFT,
             transition: (theme) => theme.transitions.create('transform', { duration: theme.transitions.duration.short }),
           }}
         >

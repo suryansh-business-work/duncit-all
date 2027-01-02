@@ -9,6 +9,7 @@ import {
   type CartLine,
 } from '../../components/cart/CartContext';
 import FreeDeliveryChip from '../../components/cart/FreeDeliveryChip';
+import SwipeToDelete from '../../components/motion/SwipeToDelete';
 import { useCartControlLabels } from '../../components/cart/useCartControlLabels';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -23,6 +24,8 @@ interface Props {
 }
 
 type LineProps = Omit<Props, 'podId' | 'podTitle' | 'lines'> & { line: CartLine };
+
+const ROW_DIVIDER_SX = { '&:not(:first-of-type)': { borderTop: 1, borderColor: 'divider' } } as const;
 
 const NAME_SX = {
   fontSize: '0.875rem',
@@ -47,7 +50,7 @@ function CartLineRow({
   const { t } = useTranslation();
   const cartLabels = useCartControlLabels();
   return (
-    <Stack direction="row" spacing={1.5} sx={{ py: 1.5, alignItems: 'flex-start', '& + &': { borderTop: 1, borderColor: 'divider' } }}>
+    <Stack direction="row" spacing={1.5} sx={{ py: 1.5, alignItems: 'flex-start' }}>
       <Box sx={{ width: 64, height: 64, borderRadius: '12px', overflow: 'hidden', flex: '0 0 auto', bgcolor: 'action.hover' }}>
         {line.image_url && (
           <Box
@@ -124,14 +127,20 @@ export default function CartPodGroup({
       </Typography>
       <Box>
         {lines.map((line) => (
-          <CartLineRow
+          <SwipeToDelete
             key={cartLineKey(line)}
-            line={line}
-            priceFormat={priceFormat}
-            onSetQuantity={onSetQuantity}
-            onRemove={onRemove}
-            onMoveToWishlist={onMoveToWishlist}
-          />
+            testId={`cart-swipe-${cartLineKey(line)}`}
+            onDelete={() => onRemove(line)}
+            sx={ROW_DIVIDER_SX}
+          >
+            <CartLineRow
+              line={line}
+              priceFormat={priceFormat}
+              onSetQuantity={onSetQuantity}
+              onRemove={onRemove}
+              onMoveToWishlist={onMoveToWishlist}
+            />
+          </SwipeToDelete>
         ))}
       </Box>
       <Stack

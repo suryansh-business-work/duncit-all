@@ -13,6 +13,13 @@ describe('BookingPriceLabel', () => {
     expect(price({ pod: { pod_amount: 300, mandatory_charges_total: 100 }, seats: 2 })).toBe('₹600 + ₹200 at venue');
   });
 
+  it('drops the venue share to its own line under the ticket price', () => {
+    render(
+      <BookingPriceLabel pod={{ pod_amount: 300, mandatory_charges_total: 100 }} isFree={false} seats={1} priceFormat={(n) => `₹${n}`} />,
+    );
+    expect(screen.getByText('+ ₹100 at venue', { normalizer: (text) => text.trim() })).toHaveStyle({ display: 'block' });
+  });
+
   it('never reads plain Free when every guest pays at the venue', () => {
     expect(price({ pod: { pod_amount: 0, mandatory_charges_total: 100 }, isFree: true })).toBe('₹100 at venue');
   });

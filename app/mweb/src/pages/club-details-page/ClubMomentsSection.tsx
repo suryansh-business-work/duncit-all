@@ -22,7 +22,7 @@ export default function ClubMomentsSection({ moments }: Readonly<Props>) {
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
           gap: 1,
-          mt: 1.25,
+          mt: 1,
         }}
       >
         {moments.map((moment, index) => (

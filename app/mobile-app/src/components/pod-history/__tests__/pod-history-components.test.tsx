@@ -116,6 +116,60 @@ describe('PodHistoryCard', () => {
   });
 });
 
+describe('PodHistoryCard, image first', () => {
+  it('leads with the photo, its status and day, under one spoken name', () => {
+    renderWithProviders(
+      <PodHistoryCard
+        item={membership({
+          pod: { ...futurePod, pod_images_and_videos: [{ url: 'http://i/clay', type: 'IMAGE' }] },
+        })}
+        onPress={jest.fn()}
+      />,
+    );
+    const card = screen.getByTestId('pod-history-card-m1');
+    expect(card.props['aria-label']).toMatch(/^Sunset Pod, Joined, .+, Joined .+/);
+    expect(screen.getByText('Joined')).toBeOnTheScreen();
+    // The day block is decoration to a screen reader; the card's name has the date.
+    expect(screen.getByText('01', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByText('Jan', { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it('names a booking without its pod, with no day to show', () => {
+    renderWithProviders(<PodHistoryCard item={membership({ pod: null })} onPress={jest.fn()} />);
+    expect(screen.getByTestId('pod-history-card-m1').props['aria-label']).toMatch(
+      /^Pod, Joined, Joined /,
+    );
+  });
+});
+
+describe('PodHistoryDetails, photo first', () => {
+  const show = (over: Record<string, unknown>) =>
+    renderWithProviders(
+      <PodHistoryDetails
+        item={membership(over)}
+        backingOut={false}
+        rejoining={false}
+        invoiceBusy={false}
+        ticketBusy={false}
+        notice={null}
+        deductionPct={10}
+        onCancelSpot={jest.fn()}
+        {...handlers()}
+      />,
+    );
+
+  it('shows the cover with the status on it, then how many seats were booked', () => {
+    show({ seats: 3 });
+    expect(screen.getByTestId('ph-cover')).toHaveTextContent(/Joined/);
+    expect(screen.getByText('3 seats')).toBeOnTheScreen();
+  });
+
+  it('adds no chip row for one seat with nothing to report', () => {
+    show({ seats: 1 });
+    expect(screen.queryByText('1 seats')).toBeNull();
+  });
+});
+
 describe('PodHistoryTimeline', () => {
   const future = '2999-01-01T10:00:00Z';
   const past = '2020-01-01T10:00:00Z';

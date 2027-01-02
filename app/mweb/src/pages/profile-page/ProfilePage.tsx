@@ -95,11 +95,13 @@ export default function ProfilePage() {
         <ProfileTabs tabs={tabs} />
       </Box>
       {tabs.value === 'posts' && (
-        <ProfilePostsGrid posts={posts} onOpenPost={setOpenPostId} onNewPost={() => setUploadOpen(true)} />
+        <Box data-testid="profile-posts-panel">
+          <ProfilePostsGrid posts={posts} onOpenPost={setOpenPostId} onNewPost={() => setUploadOpen(true)} />
+          <AddPostFab onClick={() => setUploadOpen(true)} />
+        </Box>
       )}
       {tabs.value === 'joined' && <ProfilePodsPanel userId={me.user_id} kind="joined" />}
       {tabs.value === 'hosted' && isHost && <ProfilePodsPanel userId={me.user_id} kind="hosted" />}
-      {tabs.value === 'posts' && <AddPostFab onClick={() => setUploadOpen(true)} />}
 
       <PostDialog
         postId={openPostId}

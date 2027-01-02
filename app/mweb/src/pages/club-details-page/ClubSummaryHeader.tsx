@@ -23,7 +23,7 @@ export default function ClubSummaryHeader({ club, categoryCrumbs }: Readonly<Pro
   const { t } = useTranslation();
   const ratings = club.ratings_count ?? 0;
   return (
-    <Stack data-testid="club-summary-header" data-tour="club-header" spacing={1.25}>
+    <Stack data-testid="club-summary-header" data-tour="club-header" spacing={1}>
       {ratings > 0 && (
         <Chip
           data-testid="club-summary-rating"

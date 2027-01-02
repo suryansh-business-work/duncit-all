@@ -5,6 +5,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { GraphQLError } from 'graphql';
 import { MemoryRouter } from 'react-router';
 import HostDraftsCard from '../HostDraftsCard';
+import { swipeAndDelete } from '../../components/motion/__tests__/swipe';
 import { PUBLIC_APP_SETTINGS } from '../../utils/dateFormat';
 
 const MY_POD_DRAFTS = gql`
@@ -134,6 +135,17 @@ describe('HostDraftsCard', () => {
       expect(screen.queryByText('Sunday Football')).not.toBeInTheDocument(),
     );
     expect(screen.getByText('Untitled pod')).toBeInTheDocument();
+  });
+
+  it('asks before deleting a swiped draft', async () => {
+    renderCard([draftsMock(sampleDrafts), settingsMock]);
+
+    await screen.findByText('Sunday Football');
+    swipeAndDelete('draft-swipe-d1');
+
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByText('Delete draft?')).toBeInTheDocument();
+    expect(screen.getByText('Sunday Football')).toBeInTheDocument();
   });
 
   it('closes the confirm dialog on cancel without deleting', async () => {

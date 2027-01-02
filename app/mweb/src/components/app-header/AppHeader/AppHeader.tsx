@@ -8,6 +8,7 @@ import HeaderLeading from '../HeaderLeading';
 import HeaderQuickActions from '../HeaderQuickActions';
 import HeaderToast from '../HeaderToast';
 import HeaderVerifyEmail from '../HeaderVerifyEmail';
+import LocationAsk from '../LocationAsk';
 import LocationDialog from '../LocationDialog';
 import SuperCategoryTabs from '../SuperCategoryTabs';
 import { useComingSoonPage } from '../../city-launch/useComingSoonPage';
@@ -117,7 +118,10 @@ export default function AppHeader({
       sx={{ bgcolor: 'background.default', backgroundImage: 'none', border: 0 }}
     >
       {!minimal && (
-        <LocationDialog {...loc.dialog} locations={locations} activeLocationIds={staticData?.activePodLocationIds ?? []} />
+        <>
+          <LocationDialog {...loc.dialog} locations={locations} activeLocationIds={staticData?.activePodLocationIds ?? []} />
+          <LocationAsk {...loc.ask} />
+        </>
       )}
       {homeHero ? (
         <HeaderHomeHero

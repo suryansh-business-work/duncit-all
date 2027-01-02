@@ -43,7 +43,7 @@ export default function HostPodRow({
   const free = pod.pod_type === 'FREE';
   const podPath = pod.club_slug && pod.pod_id ? `/club/${pod.club_slug}/pod/${pod.pod_id}` : '#';
   return (
-    <Stack data-testid={`host-pod-row-${pod.id}`} spacing={1} sx={{ px: 2, py: 1.75 }}>
+    <Stack data-testid={`host-pod-row-${pod.id}`} spacing={1} sx={{ px: 2, py: 1.5 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
         <Box
           component={RouterLink}
@@ -66,7 +66,6 @@ export default function HostPodRow({
             </Typography>
             <Typography
               variant="caption"
-              noWrap
               sx={{ color: 'text.secondary', display: 'block' }}
             >
               {formatDate(pod.pod_date_time)}

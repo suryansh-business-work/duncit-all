@@ -6,6 +6,7 @@ import AddressBookSection, {
   SAVE_MY_ADDRESS,
   DELETE_MY_ADDRESS,
 } from '../AddressBookSection';
+import { swipeAndDelete } from '../../../components/motion/__tests__/swipe';
 
 const addr = {
   __typename: 'UserAddress',
@@ -131,6 +132,22 @@ describe('AddressBookSection', () => {
     renderSection([listMock([addr]), deleteMock, listMock([])]);
 
     fireEvent.click(await screen.findByRole('button', { name: 'Delete Home' }));
+    await waitFor(() => expect(deleted).toBe(true));
+  });
+
+  it('deletes a swiped address with the same mutation as its button', async () => {
+    let deleted = false;
+    const deleteMock = {
+      request: { query: DELETE_MY_ADDRESS, variables: { id: 'addr-1' } },
+      result: () => {
+        deleted = true;
+        return { data: { deleteMyAddress: true } };
+      },
+    };
+    renderSection([listMock([addr]), deleteMock, listMock([])]);
+
+    await screen.findByText('Home');
+    swipeAndDelete('address-swipe-addr-1');
     await waitFor(() => expect(deleted).toBe(true));
   });
 

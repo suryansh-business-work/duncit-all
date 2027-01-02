@@ -111,7 +111,7 @@ export function ProductOrderSummary({
         <Row label={t('mweb.checkout.roundOff')} value={`+ ${fmt(roundOff)}`} />
       ) : null}
       <YStack height={1} backgroundColor="$borderColor" marginVertical={4} />
-      <Row label={t('mweb.checkout.totalPayable')} value={fmt(payable ?? breakup.total)} bold />
+      <Row label={t('mweb.checkout.totalPayable')} value={fmt(payable ?? breakup.total)} bold rolls />
       <CoinSummaryRows coins={coins} />
     </YStack>
   );

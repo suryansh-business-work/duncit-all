@@ -1,17 +1,20 @@
-import { AppImage } from '@/components/AppImage';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { AppImage } from '@/components/AppImage';
+
 import type { AttendeePerson } from '@/components/details/AttendeesDialog';
+import { FanItem } from './FanItem';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 const MAX_AVATAR_PREVIEW = 8;
+/** A 36px face less the row's 10px overlap. */
+const FACE_STEP = 26;
 
 /** One avatar bubble in the overlapping preview row (hosts get a primary ring). */
-function AttendeeBubble({ person, first }: Readonly<{ person: AttendeePerson; first: boolean }>) {
+function AttendeeBubble({ person }: Readonly<{ person: AttendeePerson }>) {
   return (
     <YStack
-      marginLeft={first ? 0 : -10}
       width={36}
       height={36}
       borderRadius={18}
@@ -21,7 +24,6 @@ function AttendeeBubble({ person, first }: Readonly<{ person: AttendeePerson; fi
       backgroundColor="$soft"
       alignItems="center"
       justifyContent="center"
-      zIndex={person.is_host ? 1 : 0}
     >
       {person.profile_photo ? (
         <AppImage source={{ uri: person.profile_photo }} style={{ width: 36, height: 36 }} />
@@ -57,24 +59,32 @@ export function AttendeeAvatarGroup({
     >
       <XStack alignItems="center">
         {previews.map((person, index) => (
-          <AttendeeBubble key={person.user_id} person={person} first={index === 0} />
+          <FanItem
+            key={person.user_id}
+            from={-index * FACE_STEP}
+            overlap={index === 0 ? 0 : -10}
+            raised={person.is_host}
+          >
+            <AttendeeBubble person={person} />
+          </FanItem>
         ))}
         {extra > 0 ? (
-          <YStack
-            marginLeft={-10}
-            width={36}
-            height={36}
-            borderRadius={18}
-            alignItems="center"
-            justifyContent="center"
-            borderWidth={2}
-            borderColor="$surface"
-            backgroundColor="$soft"
-          >
-            <Text fontSize={11.5} fontWeight="600" color="$muted">
-              +{extra}
-            </Text>
-          </YStack>
+          <FanItem from={-previews.length * FACE_STEP} overlap={-10}>
+            <YStack
+              width={36}
+              height={36}
+              borderRadius={18}
+              alignItems="center"
+              justifyContent="center"
+              borderWidth={2}
+              borderColor="$surface"
+              backgroundColor="$soft"
+            >
+              <Text fontSize={11.5} fontWeight="600" color="$muted">
+                +{extra}
+              </Text>
+            </YStack>
+          </FanItem>
         ) : null}
       </XStack>
       <Text fontSize={12.5} fontWeight="600" color="$accent">

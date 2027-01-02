@@ -1119,6 +1119,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       clubMorePodsMany: '{count} more pods',
       clubYouMayLike: 'A club you may like',
       doMore: 'Do more on Duncit',
+      randomPodsTitle: 'More pods to try',
       previousPodsTitle: 'Previous Pods',
       previousPodsSubtitle: 'Pods that have already taken place',
       previousPodsEmpty: 'No previous pods to show yet.',
@@ -1557,6 +1558,12 @@ export const MWEB_BUNDLE: NestedCatalogue = {
     // city is not the one the viewer is browsing. Both surfaces render the same
     // sentences (rule 27); {current} and {target} are the two places as their
     // header names them ('Mumbai · Bandra'), the buttons carry the city alone.
+    locationAsk: {
+      title: 'See what’s happening near you',
+      body: 'Your location shows pods, clubs and venues around you. You can change it any time.',
+      allow: 'Allow location access',
+      manual: 'Choose my city myself',
+    },
     locationMismatch: {
       title: 'This link is for a different location',
       introPod:
@@ -1933,6 +1940,38 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       tipRatePods: 'Rating a pod after it ends helps hosts make the next one even better.',
       tipSharePods: 'Share a pod with friends so you can join it together.',
       tipChangeCity: 'Tap the location in the header to explore pods in another area.',
+    },
+    // The live bar at the foot of Home and what each card opens: one card per
+    // part the member plays in something that is on now. Used by BOTH surfaces.
+    liveRoles: {
+      hostLabel: 'You are hosting now',
+      venueLabel: 'Live at your venue',
+      clubAdminLabel: 'Live in your club',
+      ticketLabel: 'Your ticket',
+      barLabel: 'Live now',
+      eventCount: '{count} events',
+      presentShort: '{present}/{total}',
+      presentCount: '{present} of {total} present',
+      arrived: 'Arrived',
+      guests: 'Guests',
+      guestList: 'Guest list',
+      noGuests: 'No one has booked yet.',
+      host: 'Host',
+      venue: 'Venue',
+      clubAdmin: 'Club admin',
+      call: 'Call',
+      raiseTicket: 'Raise support ticket',
+      allEvents: 'All events',
+      directions: 'Directions',
+      needHelp: 'Need help?',
+      viewInHistory: 'View in Pod History',
+      nameNote: 'The host and venue can see your name for this pod.',
+      checkedIn: 'You are checked in',
+      showAtDoor: 'Show this QR at the door.',
+      qrLabel: 'Ticket QR code {code}',
+      ticketFailed: 'Your ticket could not be loaded.',
+      noTicket: 'There is no ticket for this pod on your account.',
+      retry: 'Try again',
     },
     // Pod History — the pods the viewer has joined, and everything one booking
     // can still be told or asked. mWeb and the native app render the SAME
@@ -4092,6 +4131,16 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       flipCard: 'Flip card',
       cardFront: 'Front of the gift card',
       cardBack: 'Back of the gift card',
+      wordmark: 'duncit',
+      podQuestion: 'What is a pod?',
+      podDefinition: 'A small or mid-size event where people gather: workshops, games, music and more.',
+      scratchHere: 'Scratch here for your code',
+      scratchAfterBuy: 'Buy it, then scratch here',
+      sealedOrdered: 'Your code stays hidden until the card reaches you',
+      revealCode: 'Reveal code',
+      seeBack: 'Tap the card to see the back',
+      seeFront: 'Tap to see the front',
+      coinsNote: 'Turns into Duncit Coins.',
       shareCard: 'Share',
       shareMessage: '{sender} sent you a Duncit gift card of {amount}! Redeem it here:',
       // Checkout

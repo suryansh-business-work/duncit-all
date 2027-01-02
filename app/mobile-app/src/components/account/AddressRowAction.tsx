@@ -21,6 +21,7 @@ export function AddressRowAction({ testID, label, icon, onPress }: Readonly<Prop
       aria-label={label}
       tabIndex={0}
       onPress={onPress}
+      hitSlop={4}
       width={36}
       height={36}
       alignItems="center"

@@ -1134,6 +1134,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       dataClone: 'Data Clone',
       defaultDeductions: 'Default Deductions',
       foodMenuDefaults: 'Food Menu Defaults',
+      gstTax: 'GST & tax',
       domain: 'Domain',
       dnsRecords: 'DNS Records',
       dnsStagingSync: 'Staging Sync',

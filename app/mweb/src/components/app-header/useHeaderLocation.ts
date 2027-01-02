@@ -20,9 +20,9 @@ interface Options {
 }
 
 /**
- * The header's location half: the city the device is in right after a sign-in,
- * the default city once `me` has answered, the
- * picker's draft, persisting a real pick, and the two window events other
+ * The header's location half: the city the device is in right after a sign-in
+ * (asked for on a full screen when none is saved), the default city once `me`
+ * has answered, the picker's draft, persisting a real pick, and the two window events other
  * screens use to open the picker or apply a city outright. Moved out of
  * AppHeader (over the line cap) unchanged — call it before the header's own
  * super-category default so both defaults still land in one commit.
@@ -71,19 +71,25 @@ export function useHeaderLocation({
     [onLocationChange, onZoneChange, persistLocation]
   );
 
-  // No place from the device and no city of their own: they pick one, starting blank.
-  const askForCity = useCallback(() => {
-    if (ownLocationId) return;
+  const openBlankPicker = useCallback(() => {
     setDraftLocationId('');
     setDraftZone('');
     setDialogOpen(true);
-  }, [ownLocationId]);
+  }, []);
 
-  const { asking, pickedByHand } = useSignInLocation({
+  // No place from the device and no city of their own: they pick one, starting blank.
+  const askForCity = useCallback(() => {
+    if (!ownLocationId) openBlankPicker();
+  }, [ownLocationId, openBlankPicker]);
+
+  const { asking, pickedByHand, prompt } = useSignInLocation({
     ready: meSettled && locations.length > 0,
+    // Only an account that answered and holds no city: an unread one is not asked.
+    askFirst: !!me && !me.selected_location_id,
     locations,
     onFound: commitLocation,
     onMissing: askForCity,
+    onManual: openBlankPicker,
   });
 
   // Both defaults wait for `me`, so they land in ONE commit: each re-keys the
@@ -148,5 +154,5 @@ export function useHeaderLocation({
     },
   };
 
-  return { selectedLocation, openLocationPicker, dialog };
+  return { selectedLocation, openLocationPicker, dialog, ask: prompt };
 }

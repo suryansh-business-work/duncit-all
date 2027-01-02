@@ -186,6 +186,25 @@ describe('PodHistoryDetails', () => {
     expect(supportLink?.getAttribute('href')).toContain('podId=pod-doc-1');
   });
 
+  it('leads with the cover and its status, then how many seats were booked', () => {
+    renderIt(baseItem({ seats: 3 }));
+    const cover = screen.getByTestId('ph-cover');
+    expect(cover.querySelector('img[src*="x.jpg"]')).not.toBeNull();
+    expect(cover).toHaveTextContent('Joined');
+    expect(screen.getByTestId('ph-seats-chip')).toHaveTextContent('3 seats');
+  });
+
+  it('says how many coins came back on a backout that spent them', () => {
+    renderIt(baseItem({ participation: participationWith({ coins_refunded: 40, status: 'SPOT_FILLED' }) } as never));
+    expect(screen.getByTestId('ph-coins-chip')).toHaveTextContent('40');
+  });
+
+  it('adds no chip row for one seat with nothing to report', () => {
+    renderIt(baseItem({ seats: 1 }));
+    expect(screen.queryByTestId('ph-seats-chip')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ph-refund-chip')).not.toBeInTheDocument();
+  });
+
   it('shows the free-pod label and event icon fallback when no image', () => {
     renderIt(baseItem({ pod: basePod({ pod_type: 'FREE', pod_images_and_videos: [] }) }));
     expect(screen.getByText('Free pod')).toBeInTheDocument();

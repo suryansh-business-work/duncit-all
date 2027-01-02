@@ -150,7 +150,7 @@ function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<
 export default function HostPodsTabPage({ page, titleKey, testId, renderRow, before, createAtEnd = false }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%', py: 2 }} data-testid={testId}>
+    <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%', py: 2 }} data-testid={testId}>
       <StudioPageHeader title={t(titleKey)} back />
       {createAtEnd ? null : <CreatePodButton testId={testId} variant="contained" />}
       <HostPodActionsBridge>

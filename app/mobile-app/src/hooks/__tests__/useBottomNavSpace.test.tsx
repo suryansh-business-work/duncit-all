@@ -1,6 +1,7 @@
-import { renderHook } from '@testing-library/react-native';
+import { act, renderHook } from '@testing-library/react-native';
 
 import { BOTTOM_NAV_BASE_HEIGHT, useBottomNavSpace } from '@/hooks/useBottomNavSpace';
+import { useLiveBarStore } from '@/stores/live-bar.store';
 
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, left: 0, right: 0, bottom: 20 }),
@@ -13,5 +14,13 @@ describe('useBottomNavSpace (bug 7)', () => {
 
   it('honours a custom extra gap', () => {
     expect(renderHook(() => useBottomNavSpace(0)).result.current).toBe(BOTTOM_NAV_BASE_HEIGHT + 20);
+  });
+
+  it('also clears the live bar while Home is showing one', () => {
+    const { result } = renderHook(() => useBottomNavSpace(0));
+    act(() => useLiveBarStore.getState().setHeight(80));
+    expect(result.current).toBe(BOTTOM_NAV_BASE_HEIGHT + 100);
+    act(() => useLiveBarStore.getState().setHeight(0));
+    expect(result.current).toBe(BOTTOM_NAV_BASE_HEIGHT + 20);
   });
 });

@@ -20,7 +20,12 @@ export {
   type CreatePodClub,
   type HostCategoryKeySource,
 } from './club-venues';
-export { canFlipGiftCard, giftCardArtwork, type GiftCardArtwork } from './gift-card-artwork';
+export {
+  canFlipGiftCard,
+  GIFT_CARD_RATIO,
+  giftCardArtwork,
+  type GiftCardArtwork,
+} from './gift-card-artwork';
 export {
   GIFT_CARD_ORDER_PAYMENT_KEYS,
   GIFT_CARD_ORDER_POLL_MS,
@@ -340,6 +345,7 @@ export {
   placeChargesTicketDraft,
   placeChargesTotal,
   podPriceText,
+  priceLineParts,
   type PlaceChargesTicketContext,
   type PodPlaceCharge,
   type PodPriceText,
@@ -4307,3 +4313,20 @@ export {
 
 export { isLineIcon } from './line-icon';
 export { mapDirectionsUrl } from './map-links';
+export {
+  isScratchDone,
+  scratchCellAt,
+  SCRATCH_CELLS,
+  SCRATCH_COLUMNS,
+  SCRATCH_ROWS,
+} from './gift-card-scratch';
+export { pickRandomPods, RANDOM_PODS_LIMIT } from './random-pods';
+export { podHistoryStatusKey, type PodHistoryBooking, type PodHistoryStatus } from './pod-history-status';
+
+export {
+  rollingColumns,
+  rowSwipeOffset,
+  rowSwipeSettle,
+  ROW_SWIPE_ACTION_WIDTH,
+  type RollingColumn,
+} from './ui-motion';

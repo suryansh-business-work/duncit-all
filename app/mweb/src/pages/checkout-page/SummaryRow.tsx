@@ -1,4 +1,5 @@
 import { Stack, Typography } from '@mui/material';
+import RollingNumber from '../../components/motion/RollingNumber';
 
 interface Props {
   label: string;
@@ -6,10 +7,12 @@ interface Props {
   bold?: boolean;
   tone?: string;
   testId?: string;
+  /** The total: its digits roll when it changes. */
+  rolls?: boolean;
 }
 
 /** One label / amount line of the checkout bill. */
-export default function SummaryRow({ label, value, bold, tone, testId }: Readonly<Props>) {
+export default function SummaryRow({ label, value, bold, tone, testId, rolls }: Readonly<Props>) {
   return (
     <Stack
       data-testid={testId}
@@ -29,8 +32,9 @@ export default function SummaryRow({ label, value, bold, tone, testId }: Readonl
         variant={bold ? 'subtitle1' : 'body2'}
         sx={{
           fontWeight: bold ? 700 : 600,
-          color: tone
-        }}>{value}</Typography>
+          color: tone,
+          whiteSpace: 'nowrap'
+        }}>{rolls ? <RollingNumber value={value} /> : value}</Typography>
     </Stack>
   );
 }

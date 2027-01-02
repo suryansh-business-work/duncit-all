@@ -28,6 +28,7 @@ const item = (id: string, superId: string, categoryId: string) =>
   ({
     id,
     pod_id: `p-${id}`,
+    status: 'JOINED',
     joined_at: '2026-06-01T10:00:00Z',
     pod: {
       pod_title: `Pod ${id}`,

@@ -156,7 +156,7 @@ export default function PodActionPanel({
   const busy = isFree && joining;
 
   return (
-    <Stack direction="row" spacing={1.5} data-testid="pod-action-panel" sx={{ alignItems: 'center' }}>
+    <Stack direction="row" spacing={1} data-testid="pod-action-panel" sx={{ alignItems: 'center' }}>
       <BookingPriceLabel pod={pod} isFree={isFree} seats={seats} priceFormat={priceFormat} offer={smartIncentive} />
       <SeatPicker
         value={seats}

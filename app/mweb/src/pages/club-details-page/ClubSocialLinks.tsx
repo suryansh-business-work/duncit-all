@@ -22,7 +22,7 @@ export default function ClubSocialLinks({ club }: Readonly<Props>) {
   return (
     <Box data-testid="club-social-links">
       <SectionHeader testId="club-social-header" title={t('mweb.clubDetails.connect')} />
-      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 1.25 }}>
+      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 1 }}>
         {social.map((item) => (
           <DuncitButton
             key={item.key}

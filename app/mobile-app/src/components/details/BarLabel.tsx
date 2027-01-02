@@ -13,6 +13,8 @@ interface LabelProps {
   /** The muted line above the value — "Price", "You're hosting". */
   caption?: string;
   value: string;
+  /** The rest of the value, on its own smaller line — the venue part of a price. */
+  detail?: string;
   /** `price` is the 18/700 figure; `title` a 16/600 state name. */
   emphasis?: 'price' | 'title';
   /** A muted footnote under the value. */
@@ -30,6 +32,7 @@ export function BarLabel({
   iconColor,
   caption,
   value,
+  detail,
   emphasis = 'title',
   note,
   valueTestID,
@@ -52,9 +55,15 @@ export function BarLabel({
           fontWeight={price ? '700' : '600'}
           color="$color"
           // The venue's own charges ride on the price: a second line, never cut off.
-          numberOfLines={price ? 2 : 1}
+          numberOfLines={price ? 3 : 1}
         >
           {value}
+          {detail ? (
+            <Text fontSize={12} lineHeight={16} fontWeight="600" color="$color">
+              {'\n'}
+              {detail.trimStart()}
+            </Text>
+          ) : null}
         </Text>
         {note ? (
           <Text testID={noteTestID} fontSize={11} color="$muted">
@@ -98,7 +107,7 @@ export function BarCta({
       onPress={disabled ? undefined : onPress}
       alignItems="center"
       justifyContent="center"
-      paddingHorizontal={danger ? 20 : 24}
+      paddingHorizontal={16}
       height={48}
       borderRadius={999}
       borderWidth={danger ? 1 : 0}

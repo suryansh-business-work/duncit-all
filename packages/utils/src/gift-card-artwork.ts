@@ -29,3 +29,6 @@ export function giftCardArtwork(
 export function canFlipGiftCard(artwork: GiftCardArtwork): boolean {
   return !!artwork.front || !!artwork.back;
 }
+
+/** Width over height of a card face: what uploaded artwork is drawn for. */
+export const GIFT_CARD_RATIO = 1.6;

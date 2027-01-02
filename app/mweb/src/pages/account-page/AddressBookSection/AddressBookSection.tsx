@@ -9,6 +9,7 @@ import { DuncitButton, DuncitRoundButton } from '@duncit/buttons';
 import { AddressForm, type AddressFormValues, type UserAddress } from '../address-book-form';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { DELETE_MY_ADDRESS, MY_ADDRESSES, SAVE_MY_ADDRESS } from './queries';
+import SwipeToDelete from '../../../components/motion/SwipeToDelete';
 
 const oneLine = (a: UserAddress) =>
   [a.line1, a.line2, a.landmark, a.city, a.state, a.pincode].filter(Boolean).join(', ');
@@ -97,55 +98,60 @@ export default function AddressBookSection() {
       )}
       <Box>
         {addresses.map((address) => (
-          <Stack
+          <SwipeToDelete
             key={address.id}
-            data-testid={`address-book-row-${address.id}`}
-            direction="row"
-            spacing={1}
-            sx={{
-              alignItems: "center",
-              py: 1.5,
-              '& + &': { borderTop: 1, borderColor: 'divider' }
-            }}>
-            <Box sx={{ minWidth: 0, flex: 1 }}>
-              <Stack direction="row" spacing={0.75} sx={{
-                alignItems: "center"
+            testId={`address-swipe-${address.id}`}
+            onDelete={() => remove(address)}
+            sx={{ '&:not(:first-of-type)': { borderTop: 1, borderColor: 'divider' } }}
+          >
+            <Stack
+              data-testid={`address-book-row-${address.id}`}
+              direction="row"
+              spacing={1}
+              sx={{
+                alignItems: "center",
+                py: 1.5
               }}>
-                <Typography sx={{ fontSize: '0.95rem', fontWeight: 600 }} noWrap>
-                  {address.label}
-                </Typography>
-                {address.is_default && <Chip size="small" label={t('mweb.account.default')} sx={DEFAULT_CHIP_SX} />}
-              </Stack>
-              <Typography
-                variant="body2"
-                noWrap
-                sx={{
-                  color: "text.secondary",
-                  display: 'block',
-                  mt: 0.25
+              <Box sx={{ minWidth: 0, flex: 1 }}>
+                <Stack direction="row" spacing={0.75} sx={{
+                  alignItems: "center"
                 }}>
-                {oneLine(address)}
-              </Typography>
-            </Box>
-            <DuncitRoundButton
-              data-testid={`address-edit-${address.id}`}
-              tone="surface"
-              aria-label={`Edit ${address.label}`}
-              onClick={() => openEdit(address)}
-              sx={ROW_ACTION_SX}
-            >
-              <EditOutlinedIcon />
-            </DuncitRoundButton>
-            <DuncitRoundButton
-              data-testid={`address-delete-${address.id}`}
-              tone="surface"
-              aria-label={`Delete ${address.label}`}
-              onClick={() => remove(address)}
-              sx={ROW_ACTION_SX}
-            >
-              <DeleteOutlineIcon />
-            </DuncitRoundButton>
-          </Stack>
+                  <Typography sx={{ fontSize: '0.95rem', fontWeight: 600 }} noWrap>
+                    {address.label}
+                  </Typography>
+                  {address.is_default && <Chip size="small" label={t('mweb.account.default')} sx={DEFAULT_CHIP_SX} />}
+                </Stack>
+                <Typography
+                  variant="body2"
+                  noWrap
+                  sx={{
+                    color: "text.secondary",
+                    display: 'block',
+                    mt: 0.25
+                  }}>
+                  {oneLine(address)}
+                </Typography>
+              </Box>
+              <DuncitRoundButton
+                data-testid={`address-edit-${address.id}`}
+                tone="surface"
+                aria-label={`Edit ${address.label}`}
+                onClick={() => openEdit(address)}
+                sx={ROW_ACTION_SX}
+              >
+                <EditOutlinedIcon />
+              </DuncitRoundButton>
+              <DuncitRoundButton
+                data-testid={`address-delete-${address.id}`}
+                tone="surface"
+                aria-label={`Delete ${address.label}`}
+                onClick={() => remove(address)}
+                sx={ROW_ACTION_SX}
+              >
+                <DeleteOutlineIcon />
+              </DuncitRoundButton>
+            </Stack>
+          </SwipeToDelete>
         ))}
       </Box>
       <AddressForm

@@ -34,11 +34,12 @@ export function PodRequestRow({ request, actions }: Readonly<Props>) {
       >
         <PartnerAvatar kind={who.kind} imageUrl={who.imageUrl} size={48} />
         <YStack flex={1} gap={2}>
-          <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
+          {/* A venue's name wraps to a second line rather than being cut. */}
+          <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={2}>
             {who.name}
           </Text>
           {who.subtitle ? (
-            <Text fontSize={12} color="$muted" numberOfLines={1}>
+            <Text fontSize={12} color="$muted" numberOfLines={2}>
               {who.subtitle}
             </Text>
           ) : null}

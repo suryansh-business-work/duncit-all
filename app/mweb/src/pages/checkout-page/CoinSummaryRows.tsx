@@ -36,7 +36,7 @@ export default function CoinSummaryRows({
     >
       <Stack
         direction="row"
-        spacing={0.75}
+        spacing={1}
         sx={{
           alignItems: "center",
           mb: 0.5

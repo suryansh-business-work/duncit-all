@@ -1,7 +1,7 @@
 import { logs } from '@duncit/logs';
 import { graphqlRequest } from '@/services/graphql.client';
 import { endSession } from '@/services/session-guard';
-import { setLocationAfterSignIn } from '@/services/sign-in-location';
+import { hasNoSavedLocation, setLocationAfterSignIn } from '@/services/sign-in-location';
 import { useAuthStore } from '@/stores/auth.store';
 import { useLocationStore } from '@/stores/location.store';
 import { useMeStore } from '@/stores/me.store';
@@ -104,6 +104,27 @@ describe('setLocationAfterSignIn', () => {
     request.mockRejectedValue(new Error('offline'));
     await expect(setLocationAfterSignIn('jwt')).resolves.toBe(false);
     expect(detect).not.toHaveBeenCalled();
+  });
+});
+
+it('leaves the place alone once they turn to choosing by hand', async () => {
+  detect.mockResolvedValue(found as never);
+  await expect(setLocationAfterSignIn('jwt', () => true)).resolves.toBe(false);
+  expect(city()).toBe('');
+  expect(request).not.toHaveBeenCalled();
+});
+
+describe('hasNoSavedLocation', () => {
+  it('is true for an account without a saved city, false with one', async () => {
+    await expect(hasNoSavedLocation()).resolves.toBe(true);
+    savedCity('bom');
+    await expect(hasNoSavedLocation()).resolves.toBe(false);
+  });
+
+  it('is false when the account cannot be read', async () => {
+    useMeStore.setState({ data: undefined });
+    request.mockRejectedValue(new Error('offline'));
+    await expect(hasNoSavedLocation()).resolves.toBe(false);
   });
 });
 

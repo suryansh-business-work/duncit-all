@@ -80,6 +80,7 @@ export default function GiftCardOrderPage() {
               artworkBackUrl={order.design_back_url}
               amount={order.amount}
               currencySymbol={order.currency_symbol}
+              sealedLabel={t('mweb.giftCards.sealedOrdered')}
             />
             <OrderProgress order={order} />
             {live && (

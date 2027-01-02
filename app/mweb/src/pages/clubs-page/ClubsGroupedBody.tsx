@@ -77,7 +77,7 @@ export default function ClubsGroupedBody({
         </Box>
       )}
       {localities.map(({ locality, clubs: grouped }) => (
-        <Stack key={locality || 'other-areas'} spacing={1.25}>
+        <Stack key={locality || 'other-areas'} spacing={1.5}>
           <SectionHeader testId="clubs-locality-heading" title={locality || t('mweb.clubsPage.otherAreas')} />
           <ClubsGrid clubs={grouped} facts={facts} onOpen={onOpenClub} onOpenPod={onOpenPod} />
         </Stack>

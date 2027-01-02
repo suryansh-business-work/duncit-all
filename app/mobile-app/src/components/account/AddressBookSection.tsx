@@ -3,6 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 
+import { SwipeToDelete } from '@/animations/SwipeToDelete';
 import {
   AddressFormSheet,
   blankAddressValues,
@@ -112,53 +113,64 @@ export function AddressBookSection() {
         </Text>
       ) : null}
       {addresses.map((address, addressIndex) => (
-        <XStack
+        <SwipeToDelete
           key={address.id}
-          gap={8}
-          alignItems="center"
-          paddingVertical={12}
-          borderTopWidth={addressIndex === 0 ? 0 : 1}
-          borderColor="$borderColor"
+          testID={`address-swipe-${address.id}`}
+          onDelete={() => remove(address)}
         >
-          <YStack flex={1} minWidth={0} gap={2}>
-            <XStack gap={6} alignItems="center">
-              <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={1} flexShrink={1}>
-                {address.label}
-              </Text>
-              {address.is_default ? (
-                <XStack
-                  height={22}
-                  paddingHorizontal={8}
-                  alignItems="center"
-                  borderRadius={999}
-                  backgroundColor="$primarySoft"
+          <XStack
+            gap={8}
+            alignItems="center"
+            paddingVertical={12}
+            borderTopWidth={addressIndex === 0 ? 0 : 1}
+            borderColor="$borderColor"
+          >
+            <YStack flex={1} minWidth={0} gap={2}>
+              <XStack gap={6} alignItems="center">
+                <Text
+                  fontSize={15}
+                  fontWeight="600"
+                  color="$color"
+                  numberOfLines={1}
+                  flexShrink={1}
                 >
-                  <Text fontSize={11} fontWeight="600" color="$accent">
-                    {t('mweb.account.default')}
-                  </Text>
-                </XStack>
-              ) : null}
-            </XStack>
-            <Text fontSize={13} color="$muted" numberOfLines={1}>
-              {oneLine(address)}
-            </Text>
-          </YStack>
-          <AddressRowAction
-            testID={`address-edit-${address.id}`}
-            label={`Edit ${address.label}`}
-            icon="edit"
-            onPress={() => {
-              setEditing(address);
-              setFormOpen(true);
-            }}
-          />
-          <AddressRowAction
-            testID={`address-delete-${address.id}`}
-            label={`Delete ${address.label}`}
-            icon="delete-outline"
-            onPress={() => remove(address)}
-          />
-        </XStack>
+                  {address.label}
+                </Text>
+                {address.is_default ? (
+                  <XStack
+                    height={22}
+                    paddingHorizontal={8}
+                    alignItems="center"
+                    borderRadius={999}
+                    backgroundColor="$primarySoft"
+                  >
+                    <Text fontSize={11} fontWeight="600" color="$accent">
+                      {t('mweb.account.default')}
+                    </Text>
+                  </XStack>
+                ) : null}
+              </XStack>
+              <Text fontSize={13} color="$muted" numberOfLines={1}>
+                {oneLine(address)}
+              </Text>
+            </YStack>
+            <AddressRowAction
+              testID={`address-edit-${address.id}`}
+              label={`Edit ${address.label}`}
+              icon="edit"
+              onPress={() => {
+                setEditing(address);
+                setFormOpen(true);
+              }}
+            />
+            <AddressRowAction
+              testID={`address-delete-${address.id}`}
+              label={`Delete ${address.label}`}
+              icon="delete-outline"
+              onPress={() => remove(address)}
+            />
+          </XStack>
+        </SwipeToDelete>
       ))}
       <AddressFormSheet
         open={formOpen}

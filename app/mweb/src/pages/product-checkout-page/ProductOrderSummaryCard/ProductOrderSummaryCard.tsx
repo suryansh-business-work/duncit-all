@@ -73,7 +73,7 @@ export default function ProductOrderSummaryCard({ lines, breakup, subtotal, quot
           <Row testId="product-order-summary-card-round-off" label={t('mweb.checkout.roundOff')} value={`+ ${fmt(roundOff)}`} />
         )}
         <Divider sx={{ my: 1 }} />
-        <Row testId="product-order-summary-card-total" label={t('mweb.checkout.totalPayable')} value={fmt(payable ?? breakup.total)} bold />
+        <Row testId="product-order-summary-card-total" label={t('mweb.checkout.totalPayable')} value={fmt(payable ?? breakup.total)} bold rolls />
         <CoinSummaryRows coins={coins} />
       </Stack>
     </Card>

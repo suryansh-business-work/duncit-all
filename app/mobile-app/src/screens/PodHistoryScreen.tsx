@@ -3,6 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Input, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import {
   PodHistoryCard,
@@ -11,7 +12,6 @@ import {
   PodHistoryToolbar,
 } from '@/components/pod-history';
 import { StackScreen } from '@/components/StackScreen';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { usePodHistory, usePodHistoryCategories } from '@/hooks/usePodHistory';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -141,21 +141,15 @@ export function PodHistoryScreen() {
         {visible.length === 0 ? (
           <EmptyLine testID="pod-history-no-match" text={t('mweb.podHistory.noPodsFound')} />
         ) : (
-          <SurfaceCard padding={0} overflow="hidden">
-            {visible.map((item, index) => (
-              <YStack key={item.id}>
-                {index > 0 ? (
-                  <YStack height={1} marginHorizontal={16} backgroundColor="$borderColor" />
-                ) : null}
-                <PodHistoryCard
-                  item={item}
-                  onPress={() =>
-                    navigation.navigate('PodHistoryDetails', { membershipId: item.id })
-                  }
-                />
-              </YStack>
+          <YStack testID="pod-history-list" gap={spacing.cardGap}>
+            {visible.map((item) => (
+              <PodHistoryCard
+                key={item.id}
+                item={item}
+                onPress={() => navigation.navigate('PodHistoryDetails', { membershipId: item.id })}
+              />
             ))}
-          </SurfaceCard>
+          </YStack>
         )}
       </RefreshScrollView>
     );

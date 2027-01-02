@@ -13,7 +13,8 @@ interface Props {
   onJump: (target: number) => void;
 }
 
-const CELL_SX = { width: '100%', minWidth: 0, minHeight: 44, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start' } as const;
+// Top-aligned, so the bars stay level when one name takes a second line.
+const CELL_SX = { width: '100%', minWidth: 0, minHeight: 44, display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', pt: 1 } as const;
 
 /** One step's segment: the bar (filled with the accent once reached) and its name. */
 function Segment({ index, name, done, current }: Readonly<{ index: number; name: string; done: boolean; current: boolean }>) {
@@ -32,14 +33,14 @@ function Segment({ index, name, done, current }: Readonly<{ index: number; name:
           })}
         />
       </Box>
-      <Stack direction="row" spacing={0.25} sx={{ alignItems: 'center', minWidth: 0, maxWidth: '100%', mt: 0.75 }}>
+      <Stack direction="row" spacing={0.25} sx={{ alignItems: 'flex-start', minWidth: 0, maxWidth: '100%', mt: 0.5 }}>
         {done && (
           <CheckRoundedIcon
             aria-hidden
             sx={(theme) => ({ fontSize: 14, color: 'primary.main', animation: `${popIn} ${theme.transitions.duration.complex}ms ease-out` })}
           />
         )}
-        <Typography noWrap variant="caption" sx={{ fontWeight: current ? 700 : 600, color: done || current ? 'text.primary' : 'text.secondary' }}>
+        <Typography variant="caption" sx={{ minWidth: 0, lineHeight: 1.25, overflowWrap: 'anywhere', fontWeight: current ? 700 : 600, color: done || current ? 'text.primary' : 'text.secondary' }}>
           {name}
         </Typography>
       </Stack>

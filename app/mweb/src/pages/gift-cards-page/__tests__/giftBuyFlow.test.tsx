@@ -65,7 +65,7 @@ describe('AmountPicker', () => {
 describe('GiftCardFace and GiftCardVisual', () => {
   const face = (props: object = {}) =>
     render(
-      <GiftCardFace side="FRONT" scopeType="CATEGORY" scopeCategoryId="c1" scopeName="Fitness" scopeImageUrl="" artworkUrl="" amount={500} currencySymbol="₹" testId="face" {...props} />
+      <GiftCardFace scopeType="CATEGORY" scopeCategoryId="c1" scopeName="Fitness" scopeImageUrl="" artworkUrl="" amount={500} currencySymbol="₹" testId="face" {...props} />
     );
 
   it('draws the gradient front with the name, amount and no artwork', () => {
@@ -75,9 +75,8 @@ describe('GiftCardFace and GiftCardVisual', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
-  it('prints the code on an owned card, and uses the localized title for a shop card', () => {
-    face({ code: 'ABCD-1234', scopeType: 'SHOP', scopeCategoryId: null, scopeName: '' });
-    expect(screen.getByTestId('face')).toHaveTextContent('ABCD-1234');
+  it('uses the localized title for a shop card', () => {
+    face({ scopeType: 'SHOP', scopeCategoryId: null, scopeName: '' });
     expect(screen.getByTestId('face')).toHaveTextContent(fallbackT('mweb.giftCards.shopTheme'));
   });
 
@@ -98,30 +97,16 @@ describe('GiftCardFace and GiftCardVisual', () => {
     expect(document.querySelector('img[src="https://img/i.png"]')).not.toBeNull();
   });
 
-  it('drops a scope icon that fails to load, and names the back of the card', () => {
+  it('drops a scope icon that fails to load', () => {
     face({ scopeImageUrl: 'https://img/i.png' });
     const icon = document.querySelector('img[src="https://img/i.png"]') as HTMLImageElement;
     fireEvent.error(icon);
     expect(document.querySelector('img[src="https://img/i.png"]')).toBeNull();
-    face({ side: 'BACK', artworkUrl: 'https://img/back.png', testId: 'back' });
-    expect(screen.getByRole('img', { name: fallbackT('mweb.giftCards.cardBack') })).toBeInTheDocument();
-    expect(screen.getByTestId('back')).not.toHaveTextContent('₹500');
   });
 
   it('uses the denser layout when compact', () => {
     face({ compact: true, scopeImageUrl: 'https://img/i.png' });
     expect(screen.getByTestId('face')).toBeInTheDocument();
-  });
-
-  it('stays flat for a gradient card and flips once either face has artwork', () => {
-    const { unmount } = render(<GiftCardVisual scopeType="CATEGORY" scopeCategoryId="c1" scopeName="Fitness" scopeImageUrl="" amount={500} currencySymbol="₹" />);
-    expect(screen.queryByTestId('gift-card-flip')).not.toBeInTheDocument();
-    unmount();
-    render(<GiftCardVisual scopeType="CATEGORY" scopeCategoryId="c1" scopeName="Fitness" scopeImageUrl="" artworkFrontUrl="https://img/f.png" artworkBackUrl="https://img/b.png" amount={500} currencySymbol="₹" code="ABCD" />);
-    fireEvent.click(screen.getByTestId('gift-card-flip'));
-    fireEvent.click(screen.getByTestId('gift-card-flip'));
-    expect(screen.getByTestId('gift-card-flip')).toHaveAccessibleName(fallbackT('mweb.giftCards.flipCard'));
-    expect(screen.getAllByRole('img')).toHaveLength(2);
   });
 
   it('never flips the compact picker tiles', () => {

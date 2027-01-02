@@ -1,20 +1,16 @@
-import { Fragment, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import { coverImageUrl } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 import {
   Alert,
-  Avatar,
   Box,
-  Divider,
   InputAdornment,
   Link,
-  ListItemButton,
   Stack,
   TextField,
   Typography,
 } from '@mui/material';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import HistoryIcon from '@mui/icons-material/History';
 import SearchIcon from '@mui/icons-material/Search';
 import {
@@ -27,9 +23,8 @@ import { applyPodHistory, DEFAULT_POD_HISTORY_FILTERS, type PodHistoryFilters } 
 import PodHistoryToolbar from './PodHistoryToolbar';
 import { VENUE_FEEDBACK_HISTORY_PATH } from '../venue-feedback/paths';
 import TipsLoader from '../../components/TipsLoader';
-import { SURFACE_SX } from '../../theme';
 import { parseApiError } from '../../utils/parseApiError';
-import { useDateFormat } from '../../utils/dateFormat';
+import PodHistoryListCard from './PodHistoryListCard';
 import { useTranslation } from '../../i18n/useTranslation';
 
 /** The pill search field over the list. */
@@ -62,7 +57,6 @@ export default function PodHistoryPage() {
     fetchPolicy: 'cache-first',
   });
   const [filters, setFilters] = useState<PodHistoryFilters>(DEFAULT_POD_HISTORY_FILTERS);
-  const { formatDateTime } = useDateFormat();
   const { t } = useTranslation();
 
   const items = useMemo(() => {
@@ -131,38 +125,11 @@ export default function PodHistoryPage() {
       {visible.length === 0 ? (
         <EmptyLine text={t('mweb.podHistory.noPodsFound')} testId="pod-history-no-match" />
       ) : (
-        <Box data-testid="pod-history-list" sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
-          {visible.map((item, index) => (
-            <Fragment key={item.id}>
-              {index > 0 && <Divider sx={{ mx: 2 }} />}
-              <ListItemButton
-                component={RouterLink}
-                to={`/pod-history/${item.id}`}
-                data-testid={`pod-history-card-${item.id}`}
-                sx={{ px: 2, py: 1.5, gap: 1.5, borderRadius: 0 }}
-              >
-                <Avatar alt=""
-                  variant="rounded"
-                  src={coverImageUrl(item.pod?.pod_images_and_videos)}
-                  sx={{ width: 48, height: 48, borderRadius: '12px', bgcolor: 'action.hover', color: 'text.secondary' }}
-                >
-                  <HistoryIcon />
-                </Avatar>
-                <Box sx={{ flex: 1, minWidth: 0 }}>
-                  <Typography noWrap sx={{ fontSize: 15, fontWeight: 600 }}>
-                    {item.pod?.pod_title ?? t('mweb.podHistory.pod')}
-                  </Typography>
-                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                    {t('mweb.podHistory.joinedOn', {
-                      vars: { date: formatDateTime(item.joined_at) },
-                    })}
-                  </Typography>
-                </Box>
-                <ChevronRightIcon sx={{ color: 'text.secondary' }} />
-              </ListItemButton>
-            </Fragment>
+        <Stack data-testid="pod-history-list" spacing={`${spacing.cardGap}px`}>
+          {visible.map((item) => (
+            <PodHistoryListCard key={item.id} item={item} />
           ))}
-        </Box>
+        </Stack>
       )}
     </Stack>
   );

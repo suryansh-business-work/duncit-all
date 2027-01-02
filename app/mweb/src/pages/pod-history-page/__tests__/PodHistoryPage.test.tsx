@@ -51,6 +51,7 @@ vi.mock('../PodHistoryToolbar', () => ({
 const membership = (id: string, pod: { id: string; pod_title?: string | null; pod_date_time: string } | null, podId?: string) => ({
   id,
   pod_id: podId ?? null,
+  status: 'JOINED',
   joined_at: '2026-01-05T10:00:00.000Z',
   pod: pod && { ...pod, pod_id: `POD-${pod.id}`, club_slug: 'club', pod_amount: 100, pod_images_and_videos: [], club: null },
 });
@@ -113,8 +114,33 @@ describe('PodHistoryPage', () => {
     expect(screen.queryByTestId('pod-history-card-m1b')).not.toBeInTheDocument();
     expect(screen.getByTestId('pod-history-card-m2')).toHaveAttribute('href', '/pod-history/m2');
     expect(screen.getByTestId('pod-history-card-m2')).toHaveTextContent('Book Club');
-    expect(screen.getByTestId('pod-history-card-m2')).toHaveTextContent(/^Book ClubJoined /);
-    expect(screen.getByTestId('pod-history-card-m3')).toHaveTextContent(/^PodJoined /);
+    expect(screen.getByTestId('pod-history-card-m2')).toHaveTextContent(/Book Club.*Joined /);
+    // No pod object: still titled, with its joined date and no day of its own.
+    expect(screen.getByTestId('pod-history-card-m3')).toHaveTextContent(/^JoinedPodJoined /);
+  });
+
+  it('leads each card with the photo and the booking’s status, then the day', () => {
+    answers.memberships = {
+      loading: false,
+      data: {
+        myPodMemberships: [
+          {
+            ...membership('m9', { id: 'p9', pod_title: 'Clay Night', pod_date_time: '2026-04-09T12:00:00.000Z' }),
+            status: 'BACKOUT_IN_PROCESS',
+            pod: {
+              id: 'p9',
+              pod_title: 'Clay Night',
+              pod_date_time: '2026-04-09T12:00:00.000Z',
+              pod_images_and_videos: [{ url: 'https://img/clay.jpg', type: 'IMAGE' }],
+            },
+          },
+        ],
+      },
+    };
+    renderPage();
+    const card = screen.getByTestId('pod-history-card-m9');
+    expect(card.querySelector('img[src*="clay.jpg"]')).not.toBeNull();
+    expect(card).toHaveTextContent(/^Backout in process09AprClay Night/);
   });
 
   it('links to the member’s own venue feedback, outside the pod list', () => {

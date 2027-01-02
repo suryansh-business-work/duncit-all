@@ -8,6 +8,7 @@ import { RentalSuccessCard } from './RentalSuccessCard';
 import { ConfirmationPodCard } from '@/components/checkout/ConfirmationPodCard';
 import { ActionButton } from '@/components/checkout/SuccessParts';
 import { TwoToneHeading } from '@/components/TwoToneHeading';
+import { DrawnTick } from '@/animations/DrawnTick';
 import { refreshCoinBalance } from '@/hooks/useCoins';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -47,7 +48,7 @@ export function CheckoutSuccess({
   rentalDepositRefundable = true,
 }: Readonly<CheckoutSuccessProps>) {
   const { t } = useTranslation();
-  const { primary, muted } = useThemeColors();
+  const { muted } = useThemeColors();
   const profileAction = profileLabel ?? t('mweb.checkout.myBookings');
   const invoiceLabel = t('mweb.checkout.downloadInvoice');
   // Nothing paid, no invoice in the file — the button says so.
@@ -100,7 +101,7 @@ export function CheckoutSuccess({
         alignItems="center"
         justifyContent="center"
       >
-        <MaterialIcons name="check-circle" size={56} color={primary} />
+        <DrawnTick size={64} label={t('mweb.paymentLottie.paymentSuccessful')} />
       </YStack>
       <TwoToneHeading
         lead={payment ? t('mweb.checkout.successTitle') : t('mweb.checkout.freeJoinTitle')}

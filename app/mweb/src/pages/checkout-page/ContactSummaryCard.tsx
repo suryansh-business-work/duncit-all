@@ -92,7 +92,7 @@ export default function ContactSummaryCard({ control, contact, loading }: Readon
   const askEmail = !loading && !!contact && !contact.email;
 
   return (
-    <Stack data-testid="contact-summary-card" spacing={1.25}>
+    <Stack data-testid="contact-summary-card" spacing={1.5}>
       <Typography
         variant="overline"
         sx={{
@@ -101,7 +101,7 @@ export default function ContactSummaryCard({ control, contact, loading }: Readon
         }}>
         {t('mweb.checkout.contactDetails')}
       </Typography>
-      <Stack data-testid="checkout-contact-summary" spacing={0.75} sx={{ px: 1.5, py: 1.25, borderRadius: '16px', border: '1px solid', borderColor: 'divider' }}>
+      <Stack data-testid="checkout-contact-summary" spacing={1} sx={{ px: 1.5, py: 1.5, borderRadius: '16px', border: '1px solid', borderColor: 'divider' }}>
         {loading ? (
           <>
             <ContactRowSkeleton label={nameLabel} testId="contact-summary-card-name" />

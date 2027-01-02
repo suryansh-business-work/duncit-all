@@ -1,4 +1,4 @@
-import { podPriceText, smartIncentiveFor } from '@duncit/utils';
+import { podPriceText, priceLineParts, smartIncentiveFor } from '@duncit/utils';
 
 import { BarCta, BarLabel } from '@/components/details/BarLabel';
 import { SeatPicker } from '@/components/details/SeatPicker';
@@ -42,13 +42,15 @@ export function PodBookBar({
   // The offer comes off the full ticket gross (pod_amount × seats), as checkout takes it.
   const incentive = smartIncentiveFor(podAmount * seats, smartIncentivePct);
   // Every guest pays the mandatory venue charges, so they grow with the seats.
+  const price = isFree ? t('mweb.podDetails.free') : `₹${incentive.net}`;
   const priceValue = podPriceText({
-    price: isFree ? t('mweb.podDetails.free') : `₹${incentive.net}`,
+    price,
     isFree,
     mandatoryCharges: venueCharges * seats,
     money: (amount) => `₹${amount}`,
     t,
   });
+  const [ticket, atVenue] = priceLineParts(priceValue, price);
   const note =
     !isFree && incentive.pct > 0
       ? t('mweb.smartIncentive.unlockedNote', { vars: { pct: incentive.pct } })
@@ -57,7 +59,8 @@ export function PodBookBar({
     <>
       <BarLabel
         caption={priceCaption}
-        value={priceValue}
+        value={ticket}
+        detail={atVenue}
         emphasis="price"
         note={note}
         noteTestID="pod-smart-incentive-applied"

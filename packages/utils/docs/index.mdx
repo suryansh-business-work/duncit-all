@@ -6698,3 +6698,33 @@ The Joined Pods and My Pods tabs of a profile show an Upcoming and a Past list.
 first, and what is over latest first. The Upcoming view previews
 `PROFILE_PAST_PREVIEW` past pods; `seatFill(taken, total)` fills the seat bar.
 
+
+## Gift card scratch panel, random pods, booking status
+
+- `scratchCellAt(x, y, width, height)` / `isScratchDone(count)` with
+  `SCRATCH_COLUMNS` × `SCRATCH_ROWS`: the foil grid over a gift card's code, the
+  same on mWeb and in the app.
+- `GIFT_CARD_RATIO`: width over height of a card face, the shape uploaded
+  artwork is drawn for.
+- `pickRandomPods(pods, seed, limit?)`: a random handful for Home's last section.
+  The same seed keeps the same order across refetches.
+- `podHistoryStatusKey(booking)`: the translation key of the word a booking wears
+  on Pod History (list and details).
+
+## Rolling digits and swipe to delete — `ui-motion`
+
+The numbers behind two shared motions, so mWeb and the app move alike.
+
+| Export | What it answers |
+| --- | --- |
+| `rollingColumns(previous, next)` | One column per character of `next`; each digit knows where it rolls from |
+| `rowSwipeOffset(start, dx)` | Where a row sits under the finger, between home and `-ROW_SWIPE_ACTION_WIDTH` |
+| `rowSwipeSettle(offset)` | Open past halfway, closed before it |
+
+`priceLineParts(line, price)` (from `pod-place-charges`) splits a booking-bar price
+line into the ticket and the venue part, so each takes its own line.
+
+```ts
+rollingColumns('₹99', '₹120').map((c) => c.from); // [null, 0, 9, 9]
+rowSwipeSettle(rowSwipeOffset(0, -60)); // -88
+```

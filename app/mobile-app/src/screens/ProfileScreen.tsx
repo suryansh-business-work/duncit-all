@@ -11,6 +11,7 @@ import { useGoBack } from '@/hooks/useGoBack';
 import { ProfileBadgesStrip } from '@/components/badges';
 import { ProfileHeader } from '@/components/profile/ProfileHeader';
 import { AddPostFab } from '@/components/profile/AddPostFab';
+import { useFabClearance } from '@/components/profile/useFabClearance';
 import { ProfileShortcuts } from '@/components/profile/ProfileShortcuts';
 import { ProfileTopBar } from '@/components/profile/ProfileTopBar';
 import { ProfilePostsGrid } from '@/components/profile/ProfilePostsGrid';
@@ -45,6 +46,7 @@ export function ProfileScreen() {
     scrollRef.current?.scrollTo({ y: Math.max(0, verifyY - 12), animated: true });
   }, [jumpToVerify, verifyY]);
   const { uploading, pickAndPost } = useProfilePostUpload();
+  const fab = useFabClearance();
   const isHost = me?.roles.includes('HOST') ?? false;
   const isVenue = me?.roles.includes('VENUE_OWNER') ?? false;
   const [tab, setTab] = useState<ProfileTab>('posts');
@@ -58,12 +60,13 @@ export function ProfileScreen() {
   const openVenue = () => navigation.navigate(isVenue ? 'VenueManage' : 'RegisterVenue');
 
   const body = me ? (
-    <YStack flex={1}>
+    <YStack flex={1} testID="profile-body" onLayout={fab.onViewport}>
       {/* The tabs are the second child — the one that sticks. */}
       <RefreshScrollView
         ref={scrollRef}
         flex={1}
         stickyHeaderIndices={[1]}
+        onScroll={fab.onScroll}
         contentContainerStyle={{ paddingBottom: 24 }}
       >
         <YStack>
@@ -93,7 +96,7 @@ export function ProfileScreen() {
           <YStack height={24} />
         </YStack>
         <ProfileTabs value={tab} onChange={setTab} isHost={isHost} isOwner />
-        <YStack>
+        <YStack testID="profile-panel" onLayout={fab.onPanel}>
           {tab === 'posts' ? (
             <ProfilePostsGrid
               posts={posts}
@@ -110,7 +113,11 @@ export function ProfileScreen() {
         </YStack>
       </RefreshScrollView>
       {tab === 'posts' ? (
-        <AddPostFab uploading={uploading} onPress={() => fireAndForget(addPost())} />
+        <AddPostFab
+          uploading={uploading}
+          shift={fab.shift}
+          onPress={() => fireAndForget(addPost())}
+        />
       ) : null}
     </YStack>
   ) : (

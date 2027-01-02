@@ -946,6 +946,7 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
         descriptionMin: 'The description needs at least 20 characters.',
         gstin: 'Enter a valid 15-character GSTIN.',
         pan: 'Enter a valid 10-character PAN.',
+        tan: 'Enter a valid 10-character TAN.',
         establishedYear: 'Enter a four-digit year.',
         pincode: 'Enter a valid 6-digit PIN code.',
         addressMin: 'Enter the full address — house or plot number and street, at least 10 characters.',
@@ -977,6 +978,7 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
         intro: 'The registered entity behind the brand. GSTIN or PAN is required.',
         gstinHint: '15-character GSTIN, e.g. 22AAAAA0000A1Z5.',
         panHint: '10-character PAN, e.g. AAAAA0000A.',
+        tanHint: 'Optional. 10-character TAN, if the brand deducts tax at source.',
         establishedYearHint: 'Four-digit year.',
       },
       address: {

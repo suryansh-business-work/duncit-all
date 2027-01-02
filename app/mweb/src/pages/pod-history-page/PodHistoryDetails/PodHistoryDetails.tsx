@@ -3,6 +3,7 @@ import {
   isFreePod,
   isPodPast,
   participationInputFrom,
+  podHistoryStatusKey,
   podParticipationActions,
 } from '@duncit/utils';
 import PodHistoryActions from '../PodHistoryActions';
@@ -18,7 +19,6 @@ import PodHistoryTimeline from '../PodHistoryTimeline';
 import PodProductOrdersCard from '../PodProductOrdersCard';
 import PodChallengesSection from '../../../components/pod-challenge/PodChallengesSection';
 import ReplacementNotice from '../ReplacementNotice';
-import { STATUS_CHIP } from '../statusChip';
 import type { PodHistoryItem } from '../queries';
 import { makeSupportPath, refundLabel } from './supportPath';
 import { usePodHistoryDownloads } from './usePodHistoryDownloads';
@@ -78,14 +78,9 @@ export default function PodHistoryDetails({
   // Rejoin is offered only for a backed-out booking whose pod has not started
   // and is not deleted — the free, no-payment path back in.
   const canRejoin = item.status === 'BACKED_OUT' && !isDeleted && !!pod?.id && !podPast;
-  // "Visited" once they were checked in at a pod that has happened — never on
-  // the clock alone. Resolved once here so the chip stays branch-free.
-  const visited = gate.joinedLabelKind === 'VISITED' && item.status === 'JOINED';
   // A free pod is left by cancelling the spot — never a backout.
   const free = isFreePod(pod?.pod_type);
-  let statusLabel = t(STATUS_CHIP[item.status].label);
-  if (visited) statusLabel = t('mweb.podHistory.statusVisited');
-  else if (free && item.status === 'BACKED_OUT') statusLabel = t('mweb.podHistory.statusSpotCancelled');
+  const statusLabel = t(podHistoryStatusKey(item));
   const refundText = refundLabel(gate.refundStatus, t);
   const priceCaption =
     pod?.pod_type === 'FREE'

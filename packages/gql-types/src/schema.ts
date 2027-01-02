@@ -18458,6 +18458,8 @@ export type EcommBrand = {
   submitted_at?: Maybe<Scalars['String']['output']>;
   tagline: Scalars['String']['output'];
   tags: Array<Scalars['String']['output']>;
+  /** The business's 10-character TAN, or empty. */
+  tan: Scalars['String']['output'];
   updated_at?: Maybe<Scalars['String']['output']>;
   upi_id: Scalars['String']['output'];
   website_url: Scalars['String']['output'];
@@ -18498,6 +18500,8 @@ export type EcommBrandInput = {
   registered_business_name?: InputMaybe<Scalars['String']['input']>;
   state?: InputMaybe<Scalars['String']['input']>;
   tagline?: InputMaybe<Scalars['String']['input']>;
+  /** 10-character TAN. Left out: the stored one is kept. */
+  tan?: InputMaybe<Scalars['String']['input']>;
   upi_id?: InputMaybe<Scalars['String']['input']>;
   website_url?: InputMaybe<Scalars['String']['input']>;
 };
@@ -20028,6 +20032,8 @@ export type EventTicket = {
   pod_mode: Scalars['String']['output'];
   pod_title: Scalars['String']['output'];
   qr_token: Scalars['String']['output'];
+  /** qr_token drawn as a QR picture (PNG data URL), to show at the door from the screen. */
+  qr_token_image: Scalars['String']['output'];
   /** People this ticket admits (its booking's seats). 1 for every legacy ticket. */
   seats: Scalars['Int']['output'];
   status: EventTicketStatus;
@@ -23178,6 +23184,33 @@ export type GrowthTotals = {
   venues: Scalars['Float']['output'];
 };
 
+/** One category's own GST rate. */
+export type GstCategoryRate = {
+  __typename?: 'GstCategoryRate';
+  /** The event category; empty on a shop row, which is matched by HSN. */
+  category_id: Scalars['String']['output'];
+  /** SAC for an event category, HSN for shop goods. */
+  code: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  rate: Scalars['Float']['output'];
+};
+
+export type GstCategoryRateInput = {
+  category_id?: InputMaybe<Scalars['String']['input']>;
+  code?: InputMaybe<Scalars['String']['input']>;
+  label: Scalars['String']['input'];
+  rate: Scalars['Float']['input'];
+};
+
+/** The kinds of payment Finance › GST & tax sets a GST rate for. */
+export type GstPaymentType =
+  | 'DELIVERY_FEE'
+  | 'PLATFORM_COMMISSION'
+  | 'POD_BOOKING'
+  | 'RESTAURANT_ORDER'
+  | 'SHOP_PRODUCT'
+  | 'VENUE_RENT';
+
 /** Whether Duncit is GST-registered. Off: no GST is charged on any bill and invoices are plain invoices. */
 export type GstRegistration = {
   __typename?: 'GstRegistration';
@@ -23199,6 +23232,53 @@ export type GstRegistrationInput = {
   /** Required (15 characters) to turn registration on. Left out: the stored GSTIN is kept. */
   gstin?: InputMaybe<Scalars['String']['input']>;
   registered: Scalars['Boolean']['input'];
+};
+
+/** Duncit's tax identity and GST rates (Finance › GST & tax). */
+export type GstSetup = {
+  __typename?: 'GstSetup';
+  address: Scalars['String']['output'];
+  event_rates: Array<GstCategoryRate>;
+  gstin: Scalars['String']['output'];
+  legal_name: Scalars['String']['output'];
+  /** Duncit is GST-registered: while it is not, no booking or shop order is charged GST. */
+  registered: Scalars['Boolean']['output'];
+  shop_rates: Array<GstCategoryRate>;
+  tan: Scalars['String']['output'];
+  types: Array<GstTypeRate>;
+  updated_at: Scalars['String']['output'];
+  /** The GST slabs a rate is checked against. */
+  valid_slabs: Array<Scalars['Float']['output']>;
+};
+
+/** Only the fields sent change. A list sent replaces the stored list; a type sent replaces that type. */
+export type GstSetupInput = {
+  address?: InputMaybe<Scalars['String']['input']>;
+  event_rates?: InputMaybe<Array<GstCategoryRateInput>>;
+  /** Duncit's 15-character GSTIN, or empty. */
+  gstin?: InputMaybe<Scalars['String']['input']>;
+  legal_name?: InputMaybe<Scalars['String']['input']>;
+  shop_rates?: InputMaybe<Array<GstCategoryRateInput>>;
+  /** Duncit's 10-character TAN, or empty. */
+  tan?: InputMaybe<Scalars['String']['input']>;
+  types?: InputMaybe<Array<GstTypeRateInput>>;
+  valid_slabs?: InputMaybe<Array<Scalars['Float']['input']>>;
+};
+
+/** One kind of payment's GST rate and its switch. Off: that payment is billed as it was before this setup. */
+export type GstTypeRate = {
+  __typename?: 'GstTypeRate';
+  /** False for a type whose rate is only recorded and not yet added to any bill. */
+  applied: Scalars['Boolean']['output'];
+  enabled: Scalars['Boolean']['output'];
+  rate: Scalars['Float']['output'];
+  type: GstPaymentType;
+};
+
+export type GstTypeRateInput = {
+  enabled: Scalars['Boolean']['input'];
+  rate: Scalars['Float']['input'];
+  type: GstPaymentType;
 };
 
 /** One answer a website guest gave, with the question as it read when they answered. */
@@ -26887,6 +26967,16 @@ export type LinkPreviewKind =
   | 'USER'
   | 'VENUE';
 
+/** Someone to reach about a live pod. */
+export type LiveContact = {
+  __typename?: 'LiveContact';
+  name: Scalars['String']['output'];
+  /** Only sent to the pod's host, venue and club admin. Null for a plain attendee. */
+  phone?: Maybe<Scalars['String']['output']>;
+  photo_url?: Maybe<Scalars['String']['output']>;
+  user_id?: Maybe<Scalars['ID']['output']>;
+};
+
 /** A share link to the Real-Time Users dashboard. It only ever opens totals, never a person. */
 export type LiveDashboardLink = {
   __typename?: 'LiveDashboardLink';
@@ -26954,6 +27044,27 @@ export type LiveLinkState =
   | 'ACTIVE'
   | 'EXPIRED'
   | 'REVOKED';
+
+/** One pod that is on now (or, for a ticket holder, about to start). */
+export type LivePodSummary = {
+  __typename?: 'LivePodSummary';
+  /** People marked present (seats). */
+  attended_count: Scalars['Int']['output'];
+  club_admin?: Maybe<LiveContact>;
+  ends_at?: Maybe<Scalars['String']['output']>;
+  /** People booked in (seats). */
+  guest_count: Scalars['Int']['output'];
+  /** Who is booked in. Empty in the attending list. */
+  guest_names: Array<Scalars['String']['output']>;
+  host?: Maybe<LiveContact>;
+  image_url?: Maybe<Scalars['String']['output']>;
+  pod_id: Scalars['ID']['output'];
+  space_name?: Maybe<Scalars['String']['output']>;
+  starts_at: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  venue?: Maybe<LiveContact>;
+  venue_name?: Maybe<Scalars['String']['output']>;
+};
 
 /**
  * People with an app or member-web session in the last window_minutes (only clients with analytics consent report sessions, so it is a floor).
@@ -34451,6 +34562,8 @@ export type Mutation = {
   updateGrowthCalculation: GrowthCalculation;
   /** Finance admins: switch GST registration on (needs a valid GSTIN) or off. Applies to new bills only. */
   updateGstRegistration: GstRegistration;
+  /** Finance admins: change Duncit's tax identity or GST rates. Applies to new bills only. */
+  updateGstSetup: GstSetup;
   /** Save a host's banner kit: the host themself, or a Hosts console editor. */
   updateHostBannerKit: Host;
   updateHostLead: HostLead;
@@ -45190,6 +45303,11 @@ export type MutationUpdateGstRegistrationArgs = {
 };
 
 
+export type MutationUpdateGstSetupArgs = {
+  input: GstSetupInput;
+};
+
+
 export type MutationUpdateHostBannerKitArgs = {
   host_id: Scalars['ID']['input'];
   input: BannerKitInput;
@@ -46608,6 +46726,19 @@ export type MyLeavePreview = {
   available?: Maybe<Scalars['Float']['output']>;
   available_after?: Maybe<Scalars['Float']['output']>;
   days: Scalars['Float']['output'];
+};
+
+/** The signed-in person's live pods, one list per part they play. */
+export type MyLiveRoles = {
+  __typename?: 'MyLiveRoles';
+  /** Pods they hold a ticket for, from 5 hours before the start until the end. */
+  attending: Array<LivePodSummary>;
+  /** Pods running now in clubs they administer. */
+  club_admin: Array<LivePodSummary>;
+  /** Pods running now that they host. */
+  hosting: Array<LivePodSummary>;
+  /** Pods running now at venues they own. */
+  venue: Array<LivePodSummary>;
 };
 
 /** An account Duncit has verified for the signed-in person, its destination masked. */
@@ -57431,6 +57562,8 @@ export type Query = {
   growthCalculationsTable: GrowthCalculationTablePage;
   /** Finance roles: whether Duncit is GST-registered, its GSTIN and the GST rate bills are charged at. */
   gstRegistration: GstRegistration;
+  /** Finance roles: Duncit's tax identity and the GST rate of each kind of payment. */
+  gstSetup: GstSetup;
   /**  Legal-only: every appeal against a health deduction (DUNCIT TABLE CONTRACT v1).  */
   healthAppealsTable: HealthAppealTablePage;
   host?: Maybe<Host>;
@@ -58082,6 +58215,8 @@ export type Query = {
   myLeavePreview?: Maybe<MyLeavePreview>;
   /** Employee console: your own leave requests (DUNCIT TABLE CONTRACT v1). */
   myLeaveRequestsTable: HrLeaveRequestTablePage;
+  /** What is live for the signed-in person right now, as host, venue, club admin and ticket holder. */
+  myLiveRoles: MyLiveRoles;
   /** The signed-in member's own recent sign-ins, newest first (default 50, at most 100). */
   myLoginActivity: LoginActivityHistory;
   /** The signed-in person's own mail preferences. */

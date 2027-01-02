@@ -133,6 +133,7 @@ export function GiftCardOrderScreen() {
           artworkFrontUrl={order.design_front_url}
           artworkBackUrl={order.design_back_url}
           amountLabel={money(order.amount)}
+          sealedLabel={t('mweb.giftCards.sealedOrdered')}
           minHeight={180}
         />
         <XStack testID="gift-card-order-progress" gap={6} flexWrap="wrap">

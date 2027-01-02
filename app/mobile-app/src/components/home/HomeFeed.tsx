@@ -18,11 +18,11 @@ import { useHomeFeed, type HomePod } from '@/hooks/useHomeFeed';
 import { useHomeScrollTop } from '@/hooks/useHomeScrollTop';
 import { TourAnchor } from '@/tours/TourAnchor';
 import { useMe } from '@/hooks/useMe';
-import { AdSlot } from '@/components/ads/AdSlot';
 import { ClubRecommendationRow } from '@/components/home/ClubRecommendationRow';
 import { CreatePodFab } from '@/components/home/CreatePodFab';
 import { HappeningNearbySection } from '@/components/home/HappeningNearbySection';
 import { HomeClubRails } from '@/components/home/HomeClubRails';
+import { HomeFeedEnd } from '@/components/home/HomeFeedEnd';
 import { HomeAccountRows } from '@/components/home/HomeAccountRows';
 import { HomeFilterSheet } from '@/components/home/HomeFilterSheet';
 import { HomePromoCards } from '@/components/home/HomePromoCards';
@@ -33,10 +33,6 @@ import { StickyCategoryBar } from '@/components/home/StickyCategoryBar';
 import { useStickyCategories } from '@/components/home/useStickyCategories';
 import { OngoingPodsRail } from '@/components/home/OngoingPodsRail';
 import { PreviousPodsRail } from '@/components/home/PreviousPodsRail';
-import {
-  SomethingForYouRail,
-  openSomethingForYouTarget,
-} from '@/components/home/SomethingForYouRail';
 import { DEFAULT_HOME_FILTERS, activeFilterCount, type HomeFilters } from '@/utils/home-filters';
 
 /** Scrollable home body (mWeb's HomePage): the search row, stories and category
@@ -59,6 +55,7 @@ export function HomeFeed() {
     featuredPods,
     ongoingPods,
     previousPods,
+    activePods,
     totalPods,
     categoryLabelOf,
     categoryOf,
@@ -156,13 +153,12 @@ export function HomeFeed() {
               onOpenPod={openFeedPod}
             />
           </Reveal>
-          {/* No Reveal: an empty wrapper would still take a section's gap. */}
-          <SomethingForYouRail onOpen={openSomethingForYouTarget} />
-          <Reveal index={7}>
-            <YStack paddingHorizontal={AIRY_SPACE.gutter}>
-              <AdSlot position="HOME_BOTTOM" variant="banner" />
-            </YStack>
-          </Reveal>
+          <HomeFeedEnd
+            pods={activePods}
+            onOpenPod={openFeedPod}
+            categoryLabelOf={categoryLabelOf}
+            categoryIconOf={categoryIconOf}
+          />
         </YStack>
       </RefreshScrollView>
       {sticky.pinned ? (

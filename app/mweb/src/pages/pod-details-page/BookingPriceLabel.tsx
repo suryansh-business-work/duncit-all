@@ -1,4 +1,5 @@
-import { podPriceText, smartIncentiveFor } from '@duncit/utils';
+import { Box } from '@mui/material';
+import { podPriceText, priceLineParts, smartIncentiveFor } from '@duncit/utils';
 import { BarLabel } from './BarLabel';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { SmartIncentiveOffer } from './useSmartIncentiveOffer';
@@ -36,10 +37,21 @@ export default function BookingPriceLabel({ pod, isFree, seats, priceFormat, off
   }
   // The offer comes off the full ticket gross (pod_amount × seats).
   const incentive = smartIncentiveFor((Number(pod.pod_amount) || 0) * seats, offer?.unlocked ? offer.pct : 0);
+  const price = priceFormat(incentive.net);
+  const [ticket, atVenue] = priceLineParts(withVenue(price), price);
   return (
     <BarLabel
       caption={t('mweb.podDetails.price')}
-      value={withVenue(priceFormat(incentive.net))}
+      value={
+        <>
+          {ticket}
+          {atVenue && (
+            <Box component="span" sx={{ display: 'block', fontSize: 12, fontWeight: 600, lineHeight: '16px' }}>
+              {atVenue}
+            </Box>
+          )}
+        </>
+      }
       emphasis="price"
       valueTestId="pod-price"
       note={incentive.pct > 0 ? t('mweb.smartIncentive.unlockedNote', { vars: { pct: incentive.pct } }) : null}

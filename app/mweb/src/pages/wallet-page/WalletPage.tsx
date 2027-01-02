@@ -5,6 +5,7 @@ import DownloadIcon from '@mui/icons-material/Download';
 import { DuncitButton } from '@duncit/buttons';
 import { formatMoney } from '@duncit/utils';
 import PageHeader from '../../components/PageHeader';
+import RollingNumber from '../../components/motion/RollingNumber';
 import { useTranslation } from '../../i18n/useTranslation';
 import { MY_WALLET } from './queries';
 import { StatementForm } from './statement';
@@ -51,7 +52,7 @@ export default function WalletPage() {
   const payoutKey: string | undefined = PAYOUT_LABEL_KEY[wallet?.payout_mode];
 
   return (
-    <Stack data-testid="wallet-page" spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%', py: 0.5 }}>
+    <Stack data-testid="wallet-page" spacing={3} sx={{ maxWidth: 760, mx: 'auto', width: '100%', py: 0.5 }}>
       <PageHeader testId="wallet-page-header" title={t('mweb.studioOptions.withdrawal')} />
 
       {error && <Alert severity="error" data-testid="wallet-page-error">{error.message}</Alert>}
@@ -63,8 +64,7 @@ export default function WalletPage() {
           {t('mweb.wallet.availableBalance')}
         </Typography>
         <Typography sx={{ fontSize: '2rem', fontWeight: 700, lineHeight: 1.2, mt: 0.5 }} data-testid="wallet-balance">
-          {currency}
-          {balance.toFixed(2)}
+          <RollingNumber value={`${currency}${balance.toFixed(2)}`} />
         </Typography>
         <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
           {payoutKey ? t(payoutKey) : ''} · {t('mweb.wallet.nextCycle', { vars: { date: fmtDate(wallet?.next_payout_at) } })}

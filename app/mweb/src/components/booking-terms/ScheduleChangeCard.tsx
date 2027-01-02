@@ -74,7 +74,7 @@ export default function ScheduleChangeCard({ podId, onAnswered }: Readonly<Props
         {copy.title}
       </Typography>
       <Typography variant="body2">{copy.intro}</Typography>
-      <Stack component="dl" spacing={0.75} sx={{ mt: 1.5, mb: 1.5 }}>
+      <Stack component="dl" spacing={1} sx={{ mt: 1.5, mb: 1.5 }}>
         {copy.plans.map((plan) => (
           <Box key={plan.key} data-testid={`schedule-change-${plan.key}`}>
             <Typography component="dt" variant="caption" sx={{ color: 'text.secondary' }}>

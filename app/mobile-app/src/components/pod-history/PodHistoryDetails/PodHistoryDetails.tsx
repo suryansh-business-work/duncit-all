@@ -1,6 +1,5 @@
 import { Text, XStack, YStack } from 'tamagui';
-import { coverImageUrl, isFreePod, isPodPast } from '@duncit/utils';
-import { useThemeColors } from '@/hooks/useThemeColors';
+import { coverImageUrl, isFreePod, isPodPast, podHistoryStatusKey } from '@duncit/utils';
 import { useTranslation } from '@/hooks/useTranslation';
 import { TourAnchor } from '@/tours/TourAnchor';
 import { canRejoin, podHistoryGate } from '@/utils/pod-history';
@@ -11,7 +10,7 @@ import { PodChallengesSection } from '@/components/challenge/PodChallengesSectio
 import { ReplacementNotice } from '../ReplacementNotice';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
-import { Card, STATUS_CHIP } from './detailsParts';
+import { Card } from './detailsParts';
 import { PodHistorySummary } from './PodHistorySummary';
 import type { PodHistoryDetailsProps } from './types';
 
@@ -27,19 +26,13 @@ export function PodHistoryDetails(props: Readonly<PodHistoryDetailsProps>) {
     productOrders,
     ordersLoading,
   } = props;
-  const { muted } = useThemeColors();
   const { t } = useTranslation();
   const pod = item.pod;
   const image = coverImageUrl(pod?.pod_images_and_videos);
   const gate = podHistoryGate(item);
-  // "Visited" once they were checked in at a pod that has happened — never on
-  // the clock alone. A free pod is left by cancelling the spot, never a backout.
-  const visited = gate.joinedLabelKind === 'VISITED' && item.status === 'JOINED';
+  // A free pod is left by cancelling the spot, never a backout.
   const free = isFreePod(pod?.pod_type);
-  let statusLabel = t(STATUS_CHIP[item.status].label);
-  if (visited) statusLabel = t('mweb.podHistory.statusVisited');
-  else if (free && item.status === 'BACKED_OUT')
-    statusLabel = t('mweb.podHistory.statusSpotCancelled');
+  const statusLabel = t(podHistoryStatusKey(item));
   // Neither notice belongs on a pod that has already happened: nobody can fill
   // that seat now, and the refund question is already settled.
   const podPast = isPodPast(pod?.pod_date_time);
@@ -53,13 +46,7 @@ export function PodHistoryDetails(props: Readonly<PodHistoryDetailsProps>) {
           and a tour that resolves on the list would open there, one step long,
           and record itself as shown. */}
       <TourAnchor tour="booking" anchor="booking-summary">
-        <PodHistorySummary
-          item={item}
-          gate={gate}
-          image={image}
-          muted={muted}
-          statusLabel={statusLabel}
-        />
+        <PodHistorySummary item={item} gate={gate} image={image} statusLabel={statusLabel} />
       </TourAnchor>
 
       <Card title={t('mweb.podHistory.actions')}>

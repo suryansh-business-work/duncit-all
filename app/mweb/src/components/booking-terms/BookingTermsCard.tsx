@@ -41,14 +41,14 @@ export default function BookingTermsCard({ podId, productIds, spotPrice, currenc
       <Typography component="h2" sx={{ fontSize: '1rem', fontWeight: 600, mb: 1 }}>
         {copy.title}
       </Typography>
-      <Stack component="ul" spacing={0.75} sx={{ m: 0, pl: 2.5 }}>
+      <Stack component="ul" spacing={1} sx={{ m: 0, pl: 2.5 }}>
         {copy.rules.map((rule) => (
           <Typography key={rule.key} component="li" variant="body2" data-testid={`booking-terms-${rule.key}`}>
             {rule.text}
           </Typography>
         ))}
       </Stack>
-      <Stack component="dl" spacing={0.75} sx={{ mt: 1.5, mb: 1.5 }}>
+      <Stack component="dl" spacing={1} sx={{ mt: 1.5, mb: 1.5 }}>
         {copy.parties.map((party) => (
           <Box key={party.field} data-testid={`booking-terms-${party.field}`}>
             <Typography component="dt" variant="caption" sx={{ color: 'text.secondary' }}>

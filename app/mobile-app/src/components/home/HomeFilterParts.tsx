@@ -30,6 +30,8 @@ export function FilterChip({
       accessibilityState={{ selected }}
       tabIndex={0}
       onPress={onPress}
+      // Drawn at 32-36, pressed at 44.
+      hitSlop={6}
       height={onPage ? 36 : 32}
       paddingHorizontal={14}
       alignItems="center"

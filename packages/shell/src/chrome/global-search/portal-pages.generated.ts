@@ -309,6 +309,7 @@ export const PORTAL_PAGES: readonly ManifestPage[] = [
   {"portal":"finance","path":"/pod-expenses","label":"Pod Expenses","labelKey":"shell.nav.podExpenses","section":"Expenses"},
   {"portal":"finance","path":"/employee-expenses","label":"Employee Expenses","labelKey":"shell.nav.employeeExpenses","section":"Expenses"},
   {"portal":"finance","path":"/default-deductions","label":"Default Deductions","labelKey":"shell.nav.defaultDeductions","section":"Settings"},
+  {"portal":"finance","path":"/gst-tax","label":"GST & tax","labelKey":"shell.nav.gstTax","section":"Settings"},
   {"portal":"finance","path":"/food-menu-defaults","label":"Food Menu Defaults","labelKey":"shell.nav.foodMenuDefaults","section":"Settings"},
   {"portal":"finance","path":"/settings/expenses","label":"Expense Settings","labelKey":"shell.nav.expenseSettings","section":"Settings"},
   {"portal":"finance","path":"/settings/slack-alerts","label":"Slack alerts","labelKey":"shell.nav.slackAlerts","section":"Settings"},

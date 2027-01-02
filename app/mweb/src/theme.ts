@@ -48,6 +48,20 @@ export const RADIUS = {
   pill: radii.pill, // 999 — Button/IconButton/Chip/LinearProgress
   hairline: radii.sm, // 8 — scrollbar thumb
 } as const;
+/** A 44px touch area round a control drawn smaller, without changing how it looks. */
+const HIT_AREA = {
+  '&::after': {
+    content: '""',
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    width: '100%',
+    height: '100%',
+    minWidth: layout.touchTargetIos,
+    minHeight: layout.touchTargetIos,
+    transform: 'translate(-50%, -50%)',
+  },
+} as const;
 const SCROLLBAR_SIZE = 8;
 // Outlined field block padding — medium (~52px, native FIELD_HEIGHT) and small.
 const FIELD_PAD = 15;
@@ -261,6 +275,7 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
         ],
         styleOverrides: {
           root: {
+            ...HIT_AREA,
             borderRadius: RADIUS.pill,
             paddingInline: 20,
             paddingBlock: 10,
@@ -284,6 +299,7 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
       MuiIconButton: {
         styleOverrides: {
           root: {
+            ...HIT_AREA,
             borderRadius: RADIUS.pill,
             '&.Mui-focusVisible': { outline: `2px solid ${ACCENT}` },
           },
@@ -309,6 +325,7 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
             fontSize: '0.8125rem',
           },
           outlined: { borderColor: BORDER, backgroundColor: SURFACE },
+          clickable: HIT_AREA,
         },
       },
       // Medium fields, trimmed to the calm design's ~52px (native FIELD_HEIGHT)

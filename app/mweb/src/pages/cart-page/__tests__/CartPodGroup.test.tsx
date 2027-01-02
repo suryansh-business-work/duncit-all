@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 
 import CartPodGroup from '../CartPodGroup';
+import { swipeAndDelete } from '../../../components/motion/__tests__/swipe';
 import type { CartLine } from '../../../components/cart/CartContext';
 
 const line = (over: Partial<CartLine> = {}): CartLine => ({
@@ -107,6 +108,14 @@ describe('CartPodGroup', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Move to wishlist: Alpha Tee' }));
     expect(onMoveToWishlist).toHaveBeenCalledWith(alpha);
     expect(onRemove).toHaveBeenCalledTimes(1);
+  });
+
+  it('removes the swiped line through the same handler as its own button', () => {
+    const alpha = line();
+    const { onRemove } = renderGroup([alpha]);
+    swipeAndDelete('cart-swipe-a');
+    expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(onRemove).toHaveBeenCalledWith(alpha);
   });
 
   it('totals an empty group as zero', () => {

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
+import { RollingNumber } from '@/animations/RollingNumber';
 import { DuncitButton } from '@/components/DuncitButton';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -62,10 +63,14 @@ export function WalletScreen() {
             <Text fontSize={14} color="$muted">
               {t('mweb.wallet.availableBalance')}
             </Text>
-            <Text fontSize={32} fontWeight="700" color="$color">
-              {symbol}
-              {balance.toFixed(2)}
-            </Text>
+            <RollingNumber
+              testID="wallet-balance"
+              value={`${symbol}${balance.toFixed(2)}`}
+              fontSize={32}
+              lineHeight={40}
+              fontWeight="700"
+              color="$color"
+            />
             {wallet ? (
               <Text fontSize={12} color="$muted">
                 {payoutKey ? t(payoutKey) : ''} ·{' '}

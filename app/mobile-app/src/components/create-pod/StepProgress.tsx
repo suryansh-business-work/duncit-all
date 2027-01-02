@@ -86,11 +86,13 @@ export function StepProgress({ step, names, onJump }: Readonly<Props>) {
             flex={1}
             minWidth={0}
             minHeight={TOUCH_TARGET}
-            justifyContent="center"
-            gap={6}
+            // Top-aligned, so the bars stay level when one name takes a second line.
+            justifyContent="flex-start"
+            paddingTop={8}
+            gap={4}
           >
             <Bar filled={done || current} testID={`create-pod-progress-fill-${index}`} />
-            <XStack alignItems="center" gap={2} minWidth={0}>
+            <XStack alignItems="flex-start" gap={2} minWidth={0}>
               {done ? (
                 <PopIn>
                   <MaterialIcons name="check" size={14} color={primary} />
@@ -98,7 +100,7 @@ export function StepProgress({ step, names, onJump }: Readonly<Props>) {
               ) : null}
               <Text
                 flexShrink={1}
-                numberOfLines={1}
+                numberOfLines={2}
                 fontSize={12}
                 fontWeight={current ? '700' : '600'}
                 color={done || current ? '$color' : '$muted'}

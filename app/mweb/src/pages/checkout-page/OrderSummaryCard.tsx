@@ -111,10 +111,10 @@ export default function OrderSummaryCard({
           size="small"
           icon={<GroupsIcon />}
           label={seatsText}
-          sx={(theme) => ({ mt: 1.25, bgcolor: alpha(theme.palette.primary.main, 0.12), color: 'primary.main', '& .MuiChip-icon': { color: 'primary.main' } })}
+          sx={(theme) => ({ mt: 1, bgcolor: alpha(theme.palette.primary.main, 0.12), color: 'primary.main', '& .MuiChip-icon': { color: 'primary.main' } })}
         />
         <Divider sx={{ my: 1.5 }} />
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           <Row label={ticketLine.label} value={ticketLine.value} />
           {taxed && <Row label={t('mweb.checkout.subtotalExclGst')} value={fmt(bill.subtotal)} />}
           {bill.discounts.map((discount) => (
@@ -135,7 +135,7 @@ export default function OrderSummaryCard({
           )}
           {rentals?.rows}
           <Divider sx={{ my: 1 }} />
-          <Row testId="order-summary-total" label={t('mweb.checkout.totalPayable')} value={fmt(round2(breakup.total + roundOff + (rentals?.total ?? 0)))} bold />
+          <Row testId="order-summary-total" label={t('mweb.checkout.totalPayable')} value={fmt(round2(breakup.total + roundOff + (rentals?.total ?? 0)))} bold rolls />
           <IncludedInTicket breakup={breakup} />
           <CoinSummaryRows coins={coins} />
           <VenueChargesBox charges={venueCharges} currency={breakup.currency} fmt={fmt} />

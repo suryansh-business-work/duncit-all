@@ -32,6 +32,7 @@ import { AppLocaleProvider, DuncitLocalizationProvider } from '@duncit/app-setti
 import { MWEB_FALLBACK_FLAT } from './i18n/fallback';
 import { StudioModeProvider } from './StudioModeContext';
 import ErrorBoundary from './components/ErrorBoundary';
+import SessionFailureDialog from './components/SessionFailureDialog';
 import App from './App';
 import { initPwa } from './pwa';
 import { setRuntimeConfig, getGoogleClientId } from './config/runtimeConfig';
@@ -175,9 +176,10 @@ function mount() {
     <React.StrictMode>
       <ErrorBoundary scope="root">
         <ApolloProvider client={apolloClient}>
-          <UserProvider isAuthed={isAuthed} loadUser={loadUserInfo} storageKey="mweb_user">
+          <UserProvider isAuthed={isAuthed} loadUser={loadUserInfo} storageKey="mweb_user" autoMountFailureDialog={false}>
             <AppLocaleProvider fallback={MWEB_FALLBACK_FLAT}>
             <ColorModeProvider>
+              <SessionFailureDialog />
               <StudioModeProvider>
                 <DuncitLocalizationProvider timeZoneAware>
                   <RuntimeGoogleOAuthProvider>

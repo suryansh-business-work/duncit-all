@@ -87,6 +87,7 @@ const baseReturn = () => ({
   totalPods: 3,
   ongoingPods: [{ id: 'og1' }],
   previousPods: [{ id: 'pp1' }],
+  activePods: [],
   categoryLabelOf: () => 'Art',
   categoryOf: ({ id }: any) => (id === 'p1' ? { id: 'art', icon: 'art.png' } : null),
 });

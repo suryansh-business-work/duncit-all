@@ -4,6 +4,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { wishlistKey } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { SwipeToDelete } from '@/animations/SwipeToDelete';
 import { AppImage } from '@/components/AppImage';
 import { EmptyState } from '@/components/EmptyState';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -52,6 +53,7 @@ function WishlistRow({ item, divided }: Readonly<{ item: CartLineMeta; divided: 
           tabIndex={0}
           aria-label={t('mweb.cart.moveToCartItem', { vars: { name: item.product_name } })}
           onPress={() => moveToCart(item)}
+          hitSlop={6}
           alignSelf="flex-start"
           gap={6}
           alignItems="center"
@@ -96,6 +98,7 @@ export function WishlistTab({ onExploreShop }: Readonly<{ onExploreShop: () => v
   const { t } = useTranslation();
   const items = useWishlistStore((s) => s.items);
   const hydrate = useWishlistStore((s) => s.hydrate);
+  const remove = useWishlistStore((s) => s.remove);
 
   useEffect(() => {
     hydrate().catch(() => undefined);
@@ -118,7 +121,13 @@ export function WishlistTab({ onExploreShop }: Readonly<{ onExploreShop: () => v
     <YStack padding={16}>
       <SurfaceCard testID="wishlist-list" paddingVertical={4}>
         {items.map((item, index) => (
-          <WishlistRow key={wishlistKey(item)} item={item} divided={index > 0} />
+          <SwipeToDelete
+            key={wishlistKey(item)}
+            testID={`wishlist-swipe-${wishlistKey(item)}`}
+            onDelete={() => remove(item)}
+          >
+            <WishlistRow item={item} divided={index > 0} />
+          </SwipeToDelete>
         ))}
       </SurfaceCard>
     </YStack>

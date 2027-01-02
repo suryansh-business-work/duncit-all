@@ -54,7 +54,9 @@ export function GigCategoryStrip({ categories, value, onChange }: Readonly<Props
               fontSize={12}
               fontWeight="600"
               color={value === tile.id ? '$color' : '$muted'}
-              numberOfLines={1}
+              // Two lines, so "All categories" is never cut short.
+              numberOfLines={2}
+              textAlign="center"
               maxWidth="100%"
             >
               {tile.short}

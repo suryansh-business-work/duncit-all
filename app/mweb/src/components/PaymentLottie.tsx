@@ -1,6 +1,7 @@
 import { Box, keyframes } from '@mui/material';
 import { semantic } from '@duncit/auth-tokens';
 import { useTranslation } from '../i18n/useTranslation';
+import { REDUCED_MOTION } from '../theme/motion';
 
 interface Props {
   variant: 'processing' | 'success';
@@ -86,6 +87,7 @@ function SuccessCheck({ size, label }: Readonly<{ size: number; label?: string }
         alignItems: 'center',
         justifyContent: 'center',
         animation: `${popIn} 480ms cubic-bezier(.2,.8,.2,1) both`,
+        [REDUCED_MOTION]: { animation: 'none' },
       }}
     >
       <Box
@@ -108,6 +110,7 @@ function SuccessCheck({ size, label }: Readonly<{ size: number; label?: string }
             transformOrigin: 'center',
             transform: 'rotate(-90deg)',
             animation: `${drawCircle} 600ms ease-out forwards`,
+            [REDUCED_MOTION]: { animation: 'none', strokeDashoffset: 0 },
           }}
         />
         <Box
@@ -122,6 +125,7 @@ function SuccessCheck({ size, label }: Readonly<{ size: number; label?: string }
             strokeDasharray: 48,
             strokeDashoffset: 48,
             animation: `${drawCheck} 360ms 480ms ease-out forwards`,
+            [REDUCED_MOTION]: { animation: 'none', strokeDashoffset: 0 },
           }}
         />
       </Box>

@@ -68,7 +68,7 @@ export default function CheckoutView({
   return (
     <Box sx={{ maxWidth: 720, mx: 'auto' }} data-testid="checkout-screen">
       <Box>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 2.5 }}>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 2 }}>
           <DuncitIconButton
             onClick={() => navigate(-1)}
             aria-label={t('mweb.common.goBack')}

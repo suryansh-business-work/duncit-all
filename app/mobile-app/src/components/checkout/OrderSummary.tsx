@@ -157,6 +157,7 @@ export function OrderSummary({
           label={t('mweb.checkout.totalPayable')}
           value={fmt(round2(breakup.total + roundOff))}
           bold
+          rolls
         />
         <IncludedInTicket breakup={breakup} />
         <CoinSummaryRows coins={coins} />

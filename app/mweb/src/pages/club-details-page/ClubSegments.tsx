@@ -95,7 +95,7 @@ export default function ClubSegments({ club, pods, onOpenPod }: Readonly<Props>)
   const tabs = useTabParam<SegmentKey>({ items, fallback: 'PODS' });
 
   return (
-    <Stack data-testid="club-segments" spacing={2.5}>
+    <Stack data-testid="club-segments" spacing={3}>
       <DuncitTabs
         {...tabs}
         idPrefix="club"

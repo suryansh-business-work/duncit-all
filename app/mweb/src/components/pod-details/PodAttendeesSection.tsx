@@ -4,6 +4,7 @@ import type { Theme } from '@mui/material/styles';
 import PodAttendeesDialog, { type AttendeePerson, type SpotFillRow } from './PodAttendeesDialog';
 import { attendeeSeatCount } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import { avatarFanSx } from '../motion/avatarFan';
 
 export interface Attendee {
   user_id: string;
@@ -55,6 +56,8 @@ interface Props {
 }
 
 const MAX_PREVIEW = 8;
+/** A 36px face less the group's 8px overlap. */
+const FACE_STEP = 28;
 
 /** Hosts wear a coral ring so they stand out in the row of faces. */
 const hostRingSx = (theme: Theme) => ({
@@ -120,7 +123,7 @@ export default function PodAttendeesSection({
         >
           <AvatarGroup
             max={MAX_PREVIEW}
-            sx={{
+            sx={[avatarFanSx(Math.min(people.length, MAX_PREVIEW), FACE_STEP), {
               '& .MuiAvatar-root': {
                 width: 36,
                 height: 36,
@@ -130,7 +133,7 @@ export default function PodAttendeesSection({
                 border: '2px solid',
                 borderColor: 'background.paper',
               },
-            }}
+            }]}
           >
             {people.map((person) => (
               <Avatar

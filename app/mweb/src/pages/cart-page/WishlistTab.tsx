@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router';
 import type { CartLineMeta } from '../../components/cart/CartContext';
 import { useWishlist } from '../../components/cart/WishlistContext';
 import EmptyState from '../../components/EmptyState';
+import SwipeToDelete from '../../components/motion/SwipeToDelete';
 import { usePricing } from '../../hooks/usePricing';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -26,7 +27,7 @@ function WishlistRow({ item, priceFormat, onMoveToCart, onRemove }: Readonly<Row
     <Stack
       direction="row"
       spacing={1.5}
-      sx={{ py: 1.5, alignItems: 'flex-start', '& + &': { borderTop: 1, borderColor: 'divider' } }}
+      sx={{ py: 1.5, alignItems: 'flex-start' }}
       data-testid={`wishlist-item-${key}`}
     >
       <Box sx={{ width: 64, height: 64, borderRadius: '12px', overflow: 'hidden', flex: '0 0 auto', bgcolor: 'action.hover' }}>
@@ -93,13 +94,14 @@ export default function WishlistTab() {
   return (
     <Card sx={{ px: 2, py: 0.5 }} data-testid="wishlist-list">
       {items.map((item) => (
-        <WishlistRow
+        <SwipeToDelete
           key={wishlistKey(item)}
-          item={item}
-          priceFormat={priceFormat}
-          onMoveToCart={moveToCart}
-          onRemove={remove}
-        />
+          testId={`wishlist-swipe-${wishlistKey(item)}`}
+          onDelete={() => remove(item)}
+          sx={{ '&:not(:first-of-type)': { borderTop: 1, borderColor: 'divider' } }}
+        >
+          <WishlistRow item={item} priceFormat={priceFormat} onMoveToCart={moveToCart} onRemove={remove} />
+        </SwipeToDelete>
       ))}
     </Card>
   );

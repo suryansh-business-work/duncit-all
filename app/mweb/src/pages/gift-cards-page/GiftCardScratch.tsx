@@ -36,6 +36,7 @@ export default function GiftCardScratch({ code, label, revealed, onReveal }: Rea
   return (
     <Box
       data-testid="gift-card-scratch"
+      role="presentation"
       aria-live="polite"
       onPointerDown={(event) => {
         event.currentTarget.setPointerCapture?.(event.pointerId);

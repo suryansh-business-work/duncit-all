@@ -4,7 +4,7 @@ import { motion } from '@duncit/auth-tokens';
 import { APP_SHELL_MAX_WIDTH } from '../../app/appLayout';
 import { useBarOnScroll } from '../../hooks/useBarOnScroll';
 import { useTranslation } from '../../i18n/useTranslation';
-import { EASE_STANDARD, REDUCED_MOTION } from '../../theme/motion';
+import { REDUCED_MOTION, transformEase } from '../../theme/motion';
 import ErrorBoundary from '../ErrorBoundary';
 import { LIVE_DOCK_SHIFT, publishDockHeight } from './dockOffsets';
 import LiveCarousel from './LiveCarousel';
@@ -48,7 +48,7 @@ function Dock() {
           // The gaps round the cards belong to the page under them.
           pointerEvents: 'none',
           transform: LIVE_DOCK_SHIFT,
-          transition: `transform ${motion.base}ms ${EASE_STANDARD}`,
+          transition: transformEase(motion.base),
           [REDUCED_MOTION]: { transition: 'none' },
         })}
       >

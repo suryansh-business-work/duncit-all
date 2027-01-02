@@ -4,7 +4,7 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { motion, radii, spacing, typography } from '@duncit/auth-tokens';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
-import { EASE_STANDARD, REDUCED_MOTION } from '../../theme/motion';
+import { REDUCED_MOTION, transformEase } from '../../theme/motion';
 import { livePlace, ROLE_META, type LiveRoleGroup } from './liveRoleGroups';
 
 const DISC = 40;
@@ -60,7 +60,7 @@ export default function LiveRoleCard({ group, compact, onOpen }: Readonly<Props>
         bgcolor: 'background.paper',
         color: 'text.primary',
         boxShadow: `0 6px 16px ${alpha(theme.palette.common.black, theme.palette.mode === 'dark' ? 0.45 : 0.14)}`,
-        transition: `transform ${motion.press}ms ${EASE_STANDARD}`,
+        transition: transformEase(motion.press),
         '&:active': { transform: `scale(${motion.pressScale})` },
         '&.Mui-focusVisible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: -2 },
         [REDUCED_MOTION]: { transition: 'none' },

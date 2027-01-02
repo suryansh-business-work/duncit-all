@@ -6,7 +6,7 @@ import { motion } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { formatMoney, GIFT_CARD_RATIO, giftCardArtwork } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
-import { EASE_STANDARD, REDUCED_MOTION } from '../../theme/motion';
+import { REDUCED_MOTION, transformEase } from '../../theme/motion';
 import GiftCardBack from './GiftCardBack';
 import GiftCardFace from './GiftCardFace';
 import type { GiftCardScopeType } from './queries';
@@ -83,13 +83,13 @@ export default function GiftCardVisual({
   return (
     <Stack spacing={0.5} sx={{ width: '100%', maxWidth: 420, mx: 'auto' }}>
       {/* A tap anywhere on the card turns it; the button below does the same for a keyboard. */}
-      <Box data-testid="gift-card-turner" onClick={flip} sx={{ perspective: '1200px', cursor: 'pointer' }}>
+      <Box data-testid="gift-card-turner" role="presentation" onClick={flip} sx={{ perspective: '1200px', cursor: 'pointer' }}>
         <Box
           sx={{
             display: 'grid',
             gridTemplateColumns: 'minmax(0, 1fr)',
             transformStyle: 'preserve-3d',
-            transition: `transform ${motion.slide}ms ${EASE_STANDARD}`,
+            transition: transformEase(motion.slide),
             transform: flipped ? 'rotateY(180deg)' : 'none',
             [REDUCED_MOTION]: { transition: 'none' },
           }}

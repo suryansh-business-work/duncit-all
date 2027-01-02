@@ -4,14 +4,14 @@ import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import { motion } from '@duncit/auth-tokens';
 import { ROW_SWIPE_ACTION_WIDTH, rowSwipeOffset, rowSwipeSettle } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
-import { EASE_STANDARD, REDUCED_MOTION } from '../../theme/motion';
+import { REDUCED_MOTION, transformEase } from '../../theme/motion';
 
 /** Travel before a touch counts as a drag, so a tap stays a tap. */
 const SLOP = 8;
 
 const slide = (offset: number, dragging: boolean) => ({
   transform: `translateX(${offset}px)`,
-  transition: dragging ? 'none' : `transform ${motion.fast}ms ${EASE_STANDARD}`,
+  transition: dragging ? 'none' : transformEase(motion.fast),
 });
 
 interface Drag {

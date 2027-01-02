@@ -81,6 +81,7 @@ export function SwipeToDelete({ children, onDelete, testID }: Readonly<Props>) {
         >
           <Pressable
             testID={`${testID}-delete`}
+            accessibilityRole="button"
             onPress={() => {
               rest(0);
               onDelete();

@@ -86,14 +86,18 @@ describe('a pod a Duncit venue turned down', () => {
   });
 
   it('names the place label, then the zone, then a dash on Requested Pods', () => {
-    renderWithProviders(<RequestedPodRow pod={booked as unknown as HostPodsPageRow} {...handlers} />);
+    renderWithProviders(
+      <RequestedPodRow pod={booked as unknown as HostPodsPageRow} {...handlers} />,
+    );
     expect(screen.getByText('Hall A')).toBeOnTheScreen();
     expect(screen.getByTestId('venue-request-note-p1')).toHaveTextContent(NOTE);
     expect(screen.queryByText(/Reason:/)).toBeNull();
     screen.unmount();
 
     const zoned = { ...booked, place_label: null, zone_name: 'Gomti Nagar' };
-    renderWithProviders(<RequestedPodRow pod={zoned as unknown as HostPodsPageRow} {...handlers} />);
+    renderWithProviders(
+      <RequestedPodRow pod={zoned as unknown as HostPodsPageRow} {...handlers} />,
+    );
     expect(screen.getByText('Gomti Nagar')).toBeOnTheScreen();
     screen.unmount();
 

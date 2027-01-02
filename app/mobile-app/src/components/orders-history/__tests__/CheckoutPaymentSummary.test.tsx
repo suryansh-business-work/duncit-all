@@ -2,6 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 
 import { CheckoutPaymentSummary } from '@/components/orders-history/CheckoutPaymentSummary';
 import { shareBase64File } from '@/components/public-page/publicPageRequests';
+import { PaymentStatus, PaymentTargetType } from '@/generated/graphql/graphql';
 import { fallbackT } from '@/i18n/fallback';
 import { graphqlRequest } from '@/services/graphql.client';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -18,8 +19,8 @@ const payment = (over: Partial<CheckoutPayment> = {}): CheckoutPayment => ({
   payment_id: 'PAY-100',
   razorpay_payment_id: 'pay_rzp',
   gateway: 'RAZORPAY',
-  status: 'PAID',
-  target_type: 'PRODUCT',
+  status: PaymentStatus.Success,
+  target_type: PaymentTargetType.Product,
   total: 450,
   coins_redeemed: 0,
   coupon_discount: 0,
@@ -75,8 +76,8 @@ describe('CheckoutPaymentSummary', () => {
     renderSummary({
       payment: payment({
         gateway: 'OTHERPAY',
-        status: 'REFUNDED',
-        target_type: 'POD',
+        status: PaymentStatus.Refunded,
+        target_type: PaymentTargetType.Pod,
         coins_redeemed: 20,
         coupon_discount: 30,
         razorpay_payment_id: null,

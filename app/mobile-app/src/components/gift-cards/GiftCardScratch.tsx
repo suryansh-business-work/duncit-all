@@ -1,5 +1,12 @@
 import { useMemo, useRef, useState } from 'react';
-import { PanResponder, StyleSheet, View, type GestureResponderEvent } from 'react-native';
+import {
+  PanResponder,
+  StyleSheet,
+  View,
+  type GestureResponderEvent,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native';
 import { colorThemes, light, radii, spacing } from '@duncit/auth-tokens';
 import { isScratchDone, SCRATCH_COLUMNS, SCRATCH_ROWS, scratchCellAt } from '@duncit/utils';
 import { Text } from 'tamagui';
@@ -7,6 +14,8 @@ import { Text } from 'tamagui';
 const FOIL = [light.soft, light.border, light.soft, colorThemes.violet.accent.light];
 const ROWS = Array.from({ length: SCRATCH_ROWS }, (_, row) => row);
 const COLUMNS = Array.from({ length: SCRATCH_COLUMNS }, (_, column) => column);
+// React Native types `userSelect` on text only; on web the panel needs it too.
+const UNSELECTABLE: ViewStyle & Pick<TextStyle, 'userSelect'> = { userSelect: 'none' };
 
 interface Props {
   /** Absent before purchase: the foil is then only a picture of the back. */
@@ -58,7 +67,7 @@ export function GiftCardScratch({ code, label, revealed, onReveal }: Readonly<Pr
       aria-live="polite"
       // Nothing to select until it is shown: on web a drag would select the code and
       // the next stroke would drag that selection instead of scratching.
-      style={[styles.panel, revealed ? null : styles.unselectable]}
+      style={[styles.panel, revealed ? null : UNSELECTABLE]}
       onLayout={(event) => {
         size.current = event.nativeEvent.layout;
       }}
@@ -125,7 +134,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  unselectable: { userSelect: 'none' },
   row: { flex: 1, flexDirection: 'row' },
   // A hairline of overlap, so no code shows between two tiles.
   cell: {

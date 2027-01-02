@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { useForm, type Resolver } from 'react-hook-form';
+import { useForm, type Resolver, type ResolverResult } from 'react-hook-form';
 import { useEffect, type ReactNode } from 'react';
 
 import VenueOfferPicker from '../create-pod/steps/VenueOfferPicker';
@@ -100,7 +100,7 @@ describe('VenueOfferPicker', () => {
   it('leaves no time error once one tap has picked both ends of the window', async () => {
     h.calendar.endsFor = vi.fn().mockReturnValue(['2030-01-01T11:00:00.000Z']);
     // The schema's rule: a start with no end is not a booked time.
-    const resolver: Resolver<CreatePodFormValues> = (values) =>
+    const resolver: Resolver<CreatePodFormValues> = (values): ResolverResult<CreatePodFormValues> =>
       values.pod_date_time && !values.pod_end_date_time
         ? { values: {}, errors: { pod_date_time: { type: 'custom', message: 'Pick a time' } } }
         : { values, errors: {} };

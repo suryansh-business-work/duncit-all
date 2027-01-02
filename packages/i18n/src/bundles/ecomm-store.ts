@@ -632,6 +632,8 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       clearAll: 'Clear all',
       find: 'Find in {name}',
       noneFound: 'Nothing by that name',
+      showAll: 'Show all {count}',
+      showFewer: 'Show fewer',
       topSearches: 'Top searches',
       popular: 'Popular products',
       show: { one: 'Show {count} result', other: 'Show {count} results' },

@@ -18478,6 +18478,8 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "ecommStore.filters.remove": "Remove filter {name}",
   "ecommStore.filters.show.one": "Show {count} result",
   "ecommStore.filters.show.other": "Show {count} results",
+  "ecommStore.filters.showAll": "Show all {count}",
+  "ecommStore.filters.showFewer": "Show fewer",
   "ecommStore.filters.title": "Filter",
   "ecommStore.filters.topSearches": "Top searches",
   "ecommStore.flash.chooseDiscount": "Discount level",

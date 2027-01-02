@@ -69,13 +69,22 @@ describe('a shelf’s filters', () => {
     expect(at()).toBe('/shop?q=bed');
   });
 
-  it('find one breed in a long list', async () => {
-    const breeds = ['Pug', 'Pomeranian', ...Array.from({ length: 12 }, (_, n) => `Breed ${n}`)].map((label) => ({ label, slug: label.toLowerCase().replaceAll(' ', '-'), count: 2, selected: false, __typename: 'StoreFacetOption' }));
+  it('fold a long list, keeping the ticked one in sight, and find one breed in it', async () => {
+    const breeds = ['Pug', 'Pomeranian', ...Array.from({ length: 12 }, (_, n) => `Breed ${n}`)].map((label) => ({ label, slug: label.toLowerCase().replaceAll(' ', '-'), count: 2, selected: label === 'Breed 11', __typename: 'StoreFacetOption' }));
     const { user, at } = await openShelf('/shop', { facets: [{ id: 'breed', name: 'Breed', slug: 'breed', options: breeds, __typename: 'StoreFacetPanel' } as never] });
     const panel = within(await within(await filters()).findByRole('group', { name: 'Breed' }));
+    // The first six, and the ticked one from further down.
+    expect(panel.getAllByRole('checkbox')).toHaveLength(7);
+    expect(panel.getByRole('checkbox', { name: /Breed 11/ })).toBeTruthy();
+    const more = panel.getByRole('button', { name: 'Show all 14' });
+    expect(more.getAttribute('aria-expanded')).toBe('false');
+    await user.click(more);
     expect(panel.getAllByRole('checkbox')).toHaveLength(14);
+    await user.click(panel.getByRole('button', { name: 'Show fewer' }));
+    expect(panel.getAllByRole('checkbox')).toHaveLength(7);
     await user.type(panel.getByRole('textbox', { name: 'Find in Breed' }), 'zebra');
     expect(panel.getByRole('status').textContent).toBe('Nothing by that name');
+    expect(panel.queryByRole('button', { name: /^Show/ })).toBeNull();
     await user.clear(panel.getByRole('textbox', { name: 'Find in Breed' }));
     await user.type(panel.getByRole('textbox', { name: 'Find in Breed' }), 'PUG');
     await user.click(panel.getByRole('checkbox', { name: /Pug/ }));

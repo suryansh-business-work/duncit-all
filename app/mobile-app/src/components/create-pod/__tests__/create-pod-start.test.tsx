@@ -83,6 +83,12 @@ describe('CreatePodStart', () => {
     });
     expect(within(paid).getByText('Sunday Pottery Jam')).toBeOnTheScreen();
     expect(within(paid).getByText('12 spots · ₹799')).toBeOnTheScreen();
+    // Only the latest pod is listed until the host asks for more.
+    expect(screen.queryByTestId('create-pod-start-repeat-pod-2')).toBeNull();
+    const more = screen.getByTestId('create-pod-start-more');
+    expect(more).toHaveProp('aria-expanded', false);
+    fireEvent.press(more);
+    expect(screen.getByText('Show fewer')).toBeOnTheScreen();
     // A free pod reads Free, and one spot is singular.
     expect(
       within(screen.getByTestId('create-pod-start-repeat-pod-2')).getByText('1 spot · Free'),

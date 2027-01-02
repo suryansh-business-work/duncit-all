@@ -2,6 +2,7 @@ import { Stack } from '@mui/material';
 import type { FreePodVenueNotice, SpotsBounds } from '@duncit/utils';
 import LocationClubStep from './LocationClubStep';
 import PodSpotsField from './PodSpotsField';
+import OnScreen from '../ScreenGate';
 import VenueSlotStep from './VenueSlotStep';
 import type { CreatePodClub, CreatePodForm, CreatePodLocation, CreatePodVenue } from '../create-pod.types';
 
@@ -29,14 +30,22 @@ interface Props {
 export default function WhereWhenStep({ form, clubs, cityClubs, locations, venues, clubVenueIds, venueNotice, spots, offerMinGuests, venueLocked = false }: Readonly<Props>) {
   const physical = form.watch('pod_mode') === 'PHYSICAL';
   const clubId = form.watch('club_id');
-  const guestsWithOffer = physical && !form.watch('partner_request_id');
+  const guestsWithOffer = physical && form.watch('venue_source') !== 'OWN' && !form.watch('partner_request_id');
   return (
     <Stack data-testid="create-pod-where-step" spacing={2}>
-      <LocationClubStep form={form} clubs={clubs} cityClubs={cityClubs} locations={locations} />
+      <OnScreen name="place">
+        <LocationClubStep form={form} clubs={clubs} cityClubs={cityClubs} locations={locations} />
+      </OnScreen>
       {(clubId || !physical) && (
-        <VenueSlotStep form={form} venues={venues} clubVenueIds={clubVenueIds} venueNotice={venueNotice} spots={spots} offerMinGuests={offerMinGuests} venueLocked={venueLocked} />
+        <OnScreen name={['venue', 'time']}>
+          <VenueSlotStep form={form} venues={venues} clubVenueIds={clubVenueIds} venueNotice={venueNotice} spots={spots} offerMinGuests={offerMinGuests} venueLocked={venueLocked} />
+        </OnScreen>
       )}
-      {!guestsWithOffer && <PodSpotsField form={form} spots={spots} />}
+      {!guestsWithOffer && (
+        <OnScreen name="time">
+          <PodSpotsField form={form} spots={spots} />
+        </OnScreen>
+      )}
     </Stack>
   );
 }

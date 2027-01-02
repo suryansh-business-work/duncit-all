@@ -487,6 +487,10 @@ describe('Money venue-price guard', () => {
       isLoading: false,
     });
     renderWithProviders(<PricingHarness initial={{ ...paidPod, pod_amount_text: '900' }} />);
+    // Nothing is wrong, so the split waits folded until the host opens it.
+    expect(screen.queryByTestId('create-pod-price-panel')).toBeNull();
+    fireEvent.press(screen.getByTestId('create-pod-earnings-fold-toggle'));
+    expect(screen.getByTestId('create-pod-price-panel')).toBeOnTheScreen();
     expect(screen.queryByTestId('price-panel-venue-group-invalid')).toBeNull();
   });
 });
@@ -764,11 +768,17 @@ describe('Money products — category empty state', () => {
 });
 
 describe('Create Pod button gating', () => {
-  const setup = (over: Partial<CreatePodFormValues> = {}) =>
+  const page = {
+    pod_title: 'Sunday community hike',
+    pod_description: 'A relaxed group hike around the lake.',
+    media_text: 'https://cdn/img.jpg',
+    what_this_pod_offers: ['Guided trail'],
+  };
+  /** Opens Details on its pod page and moves on to Review, where Money's guard holds Create Pod. */
+  const setup = async (over: Partial<CreatePodFormValues> = {}) => {
     renderWithProviders(
       <CreatePodStepper
-        initialValues={{ ...blankCreatePodForm, ...paidPod, ...over }}
-        // Details, the last step — Money's guard holds Create Pod there.
+        initialValues={{ ...blankCreatePodForm, ...paidPod, ...page, ...over }}
         initialStep={3}
         initialDraftId={null}
         clubs={[]}
@@ -784,6 +794,9 @@ describe('Create Pod button gating', () => {
         onPublish={jest.fn().mockResolvedValue(undefined)}
       />,
     );
+    fireEvent.press(screen.getByTestId('create-pod-submit'));
+    await screen.findByTestId('create-pod-terms');
+  };
 
   // A virtual pod books no venue, so the server's verdict alone decides.
   const virtual = { pod_mode: 'VIRTUAL' as const };
@@ -796,8 +809,7 @@ describe('Create Pod button gating', () => {
       isLoading: false,
       failed: false,
     });
-    setup(virtual);
-    await screen.findByTestId('create-pod-details-step');
+    await setup(virtual);
     expect(screen.getByTestId('create-pod-submit')).toBeDisabled();
   });
 
@@ -807,8 +819,7 @@ describe('Create Pod button gating', () => {
   ])('disables Create Pod while the projection is %s', async (_state, flags) => {
     mockGraphqlRequest.mockResolvedValue({ venueAvailableSlots: [] });
     mockedEarnings.mockReturnValue({ projection: null, waterfall: null, ...flags });
-    setup(virtual);
-    await screen.findByTestId('create-pod-details-step');
+    await setup(virtual);
     expect(screen.getByTestId('create-pod-submit')).toBeDisabled();
   });
 
@@ -820,8 +831,7 @@ describe('Create Pod button gating', () => {
       isLoading: false,
       failed: false,
     });
-    setup(virtual);
-    await screen.findByTestId('create-pod-details-step');
+    await setup(virtual);
     expect(screen.getByTestId('create-pod-submit')).not.toBeDisabled();
   });
 
@@ -833,15 +843,13 @@ describe('Create Pod button gating', () => {
       isLoading: false,
       failed: false,
     });
-    setup();
-    await screen.findByTestId('create-pod-details-step');
+    await setup();
     expect(screen.getByTestId('create-pod-submit')).toBeDisabled();
   });
 
   it('never holds back a free pod', async () => {
     mockGraphqlRequest.mockResolvedValue({ venueAvailableSlots: [] });
-    setup({ ...virtual, pod_type: 'FREE', pod_amount_text: '0' });
-    await screen.findByTestId('create-pod-details-step');
+    await setup({ ...virtual, pod_type: 'FREE', pod_amount_text: '0' });
     expect(screen.getByTestId('create-pod-submit')).not.toBeDisabled();
   });
 });

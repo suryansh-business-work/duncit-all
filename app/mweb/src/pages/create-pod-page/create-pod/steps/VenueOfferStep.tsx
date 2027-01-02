@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { FreeArrangementFields, VenueOfferAskFields } from '@duncit/forms';
 import { VenueMinBusinessNote } from '@duncit/availability-calendar';
 import { VENUE_OFFER_ASK_LIMITS, formatStatementMoney, isFreeVenueOfferModel } from '@duncit/utils';
@@ -14,6 +14,8 @@ import { useOfferQuote } from '../useOfferQuote';
 import OfferMinPaidGuests from './OfferMinPaidGuests';
 import OfferTermsFields from './OfferTermsFields';
 import VenueQuoteCard from './VenueQuoteCard';
+import OnScreen from '../ScreenGate';
+import { SURFACE_SX } from '../../../../theme';
 
 interface Props {
   form: CreatePodForm;
@@ -59,40 +61,51 @@ export default function VenueOfferStep({ form, venues }: Readonly<Props>) {
   }, [ownVenue, typedMin, form]);
 
   return (
-    <Stack spacing={2} data-testid="create-pod-offer-step">
-      <VenueMinBusinessNote
-        rows={venue?.offer_min_business}
-        minSpend={venue?.offer_min_spend}
-        money={(value) => formatStatementMoney(value, currency)}
-        testId="create-pod-venue-min-business"
-      />
-      <Typography variant="subtitle2" component="h3">{t('mweb.createPod.offer.title')}</Typography>
-      <OfferTermsFields form={form} allowFree={allowFree} />
-      {freeVenue && (
-        <FreeArrangementFields control={form.control} names={FREE_JUSTIFICATION_NAMES} t={t} idPrefix="create-pod-venue" />
+    <>
+      <OnScreen name="offer">
+        <Stack spacing={2} sx={{ ...SURFACE_SX, p: 2 }} data-testid="create-pod-offer-step">
+          <VenueMinBusinessNote
+            rows={venue?.offer_min_business}
+            minSpend={venue?.offer_min_spend}
+            money={(value) => formatStatementMoney(value, currency)}
+            testId="create-pod-venue-min-business"
+          />
+          <Typography variant="subtitle2" component="h3">{t('mweb.createPod.offer.title')}</Typography>
+          <OfferTermsFields form={form} allowFree={allowFree} />
+          {freeVenue && (
+            <FreeArrangementFields control={form.control} names={FREE_JUSTIFICATION_NAMES} t={t} idPrefix="create-pod-venue" />
+          )}
+          <VenueOfferAskFields
+            control={form.control}
+            offeringsName="venue_offer_offerings"
+            noteName="venue_offer_note"
+            idPrefix="create-pod"
+            labels={{
+              offerings: requiredLabel(t('availability.offers.ask.offeringsLabel'), true),
+              offeringsHint: t('availability.offers.ask.offeringsHint'),
+              note: t('availability.offers.ask.noteLabel'),
+              noteHint: t('availability.offers.ask.noteHint', { vars: { max: VENUE_OFFER_ASK_LIMITS.note } }),
+            }}
+          />
+          <VenueQuoteCard
+            quote={quote.quote}
+            quoteMin={quote.quoteMin}
+            message={quote.message}
+            loading={quote.loading}
+            error={quote.error}
+            free={freeVenue}
+            podFree={isFreePodType(form.watch('pod_type'))}
+          />
+        </Stack>
+      </OnScreen>
+      {/* The minimum is priced from the ticket, so it is asked under it. */}
+      {asksMin && (
+        <OnScreen name="ticket">
+          <Box sx={{ ...SURFACE_SX, p: 2 }}>
+            <OfferMinPaidGuests form={form} />
+          </Box>
+        </OnScreen>
       )}
-      <VenueOfferAskFields
-        control={form.control}
-        offeringsName="venue_offer_offerings"
-        noteName="venue_offer_note"
-        idPrefix="create-pod"
-        labels={{
-          offerings: requiredLabel(t('availability.offers.ask.offeringsLabel'), true),
-          offeringsHint: t('availability.offers.ask.offeringsHint'),
-          note: t('availability.offers.ask.noteLabel'),
-          noteHint: t('availability.offers.ask.noteHint', { vars: { max: VENUE_OFFER_ASK_LIMITS.note } }),
-        }}
-      />
-      <VenueQuoteCard
-        quote={quote.quote}
-        quoteMin={quote.quoteMin}
-        message={quote.message}
-        loading={quote.loading}
-        error={quote.error}
-        free={freeVenue}
-        podFree={isFreePodType(form.watch('pod_type'))}
-      />
-      {asksMin && <OfferMinPaidGuests form={form} />}
-    </Stack>
+    </>
   );
 }

@@ -1,9 +1,6 @@
 import { formResolver } from '../../../utils/form-resolver';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { clampCreatePodStep } from '@duncit/utils';
-
-import { useScrollTopOnChange } from '@/components/ScreenScroll';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useFeatureFlag } from '@/hooks/useFeatureFlag';
 import { useSmartIncentiveSettings } from '@/hooks/useSmartIncentiveSettings';
@@ -15,6 +12,7 @@ import type { BlockedViolation } from '../ModerationBlockedDialog';
 import type { CreatePodStepperProps } from './types';
 import { makeOfferRules } from './offerRules';
 import { useDraftAutosave } from './useDraftAutosave';
+import { useScreenFlow } from './useScreenFlow';
 
 type CreatePodFormArgs = Pick<
   CreatePodStepperProps,
@@ -72,9 +70,9 @@ export function useCreatePodForm({
   });
   const showProducts = useFeatureFlag('is_product_visible');
 
-  const [step, setStep] = useState(() => clampCreatePodStep(initialStep));
-  // Each step is a page of its own: Next / Back / a jump opens it at the top.
-  useScrollTopOnChange(step);
+  // Drafts keep the stored step number; the screens only split it.
+  const flow = useScreenFlow(form, initialStep);
+  const { step } = flow;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [blocked, setBlocked] = useState<BlockedViolation[]>([]);
@@ -113,20 +111,18 @@ export function useCreatePodForm({
   const autosave = useDraftAutosave({ form, step, enabled: draftsOn, save: saveDraft, onAutosave });
 
   // The step is part of the draft, so the autosave saves the move at once.
-  const goTo = (target: number) => setStep(target);
-  // Next is useStepGate's: it checks the step's fields (the category is on the
-  // FIRST step, so the schema gates it; a free venue or a free pod adds its
-  // justification to the step that shows it) and shows what is in the way.
-  const back = () => goTo(clampCreatePodStep(step - 1));
-
+  // Next is useStepGate's: it checks the screen's fields (the category is on the
+  // FIRST screen, so the schema gates it; a free venue or a free pod adds its
+  // justification to the screen that shows it) and shows what is in the way.
   return {
     t,
     form,
     showProducts,
     smartIncentiveOn: smartIncentive.enabled,
     minAdvance,
+    flow,
     step,
-    setStep,
+    setStep: flow.goToStep,
     busy,
     setBusy,
     error,
@@ -137,8 +133,7 @@ export function useCreatePodForm({
     setHosts,
     persist,
     autosave,
-    goTo,
-    back,
+    goTo: flow.goToStep,
   };
 }
 

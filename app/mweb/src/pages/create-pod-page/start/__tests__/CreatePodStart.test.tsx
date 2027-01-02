@@ -68,6 +68,14 @@ describe('CreatePodStart', () => {
     expect(screen.getByTestId('create-pod-start-loading')).toBeInTheDocument();
     const paid = await screen.findByTestId('create-pod-start-repeat-pod-1');
     expect(paid).toHaveTextContent('Sunday Pottery Jam');
+    // Only the latest shows until the host asks for the others.
+    expect(screen.queryByTestId('create-pod-start-repeat-pod-2')).not.toBeInTheDocument();
+    const more = screen.getByTestId('create-pod-start-more');
+    expect(more).toHaveTextContent('Show more pods');
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(more);
+    expect(more).toHaveTextContent('Show fewer');
+    expect(more).toHaveAttribute('aria-expanded', 'true');
     // Its cover beside it; a pod with none shows the event glyph.
     expect(paid.querySelector('img')).toHaveAttribute('src', 'https://img.example/pottery.jpg');
     expect(screen.getByTestId('create-pod-start-repeat-pod-2').querySelector('img')).toBeNull();
@@ -78,6 +86,14 @@ describe('CreatePodStart', () => {
     expect(screen.queryByTestId('create-pod-start-loading')).not.toBeInTheDocument();
     fireEvent.click(paid);
     expect(handlers.onRepeat).toHaveBeenCalledWith('pod-1');
+  });
+
+  it('offers no "more" for a host with a single past pod, and lists it under the categories', async () => {
+    renderStart([recentMock(ROWS.slice(0, 1))]);
+    const repeat = await screen.findByTestId('create-pod-start-repeat-pod-1');
+    expect(screen.queryByTestId('create-pod-start-more')).not.toBeInTheDocument();
+    const categories = screen.getByRole('region', { name: 'Or start from a category' });
+    expect(categories.compareDocumentPosition(repeat) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('offers at most six of the host’s categories and starts with the one picked', async () => {

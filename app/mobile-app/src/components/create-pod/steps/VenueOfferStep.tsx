@@ -4,11 +4,13 @@ import { isFreePod, isFreeVenueOfferModel } from '@duncit/utils';
 
 import { MinPaidGuestsField } from '@/components/venue-offer/MinPaidGuestsField';
 import { OfferPayoutAnswer } from '@/components/venue-offer/OfferPayoutAnswer';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useMeStore } from '@/stores/me.store';
 import { asksMinPaidGuests } from '../create-pod.form';
 import type { CreatePodForm, CreatePodVenue } from '../create-pod.types';
 import { FREE_JUSTIFICATION_NAMES, FreeArrangementFields } from '../free-arrangement';
+import { OnScreen } from '../ScreenGate';
 import { OfferAskFields } from './VenueSlotStep/OfferAskFields';
 import { OfferTermsFields } from './VenueSlotStep/OfferTermsFields';
 import { VenueMinBusinessNote } from './VenueSlotStep/VenueMinBusinessNote';
@@ -23,7 +25,8 @@ interface Props {
 }
 
 /**
- * Money's offer for the venue, shown only to a pod that sends its venue one.
+ * Money's offer for the venue (its terms on the Offer screen, the minimum paid
+ * guests on Ticket), shown only to a pod that sends its venue one.
  * The venue's minimum business comes first: an offer below the amount on the
  * basis the host pays on does not leave Money (the schema) and is refused
  * by the server. Then how the host pays and how much, why a free venue is free,
@@ -78,41 +81,53 @@ export function VenueOfferStep({ form, venues, quote, currencySymbol }: Readonly
   }, [closedToFree, freeVenue, form]);
 
   return (
-    <YStack gap={16} testID="create-pod-offer-step">
-      <VenueMinBusinessNote rows={venue?.offer_min_business} minSpend={venue?.offer_min_spend} />
-      <Text fontSize={14} fontWeight="700" color="$color">
-        {t('mweb.createPod.offer.title')}
-      </Text>
-      <OfferTermsFields form={form} allowFree={allowFree} />
-      {freeVenue ? (
-        <FreeArrangementFields
-          control={form.control}
-          names={FREE_JUSTIFICATION_NAMES}
-          testIDPrefix="create-pod-venue"
-        />
-      ) : null}
-      <OfferAskFields
-        control={form.control}
-        offeringsName="venue_offer_offerings"
-        noteName="venue_offer_note"
-      />
-      <VenueQuoteCard
-        {...quote}
-        currencySymbol={currencySymbol}
-        free={freeVenue}
-        podFree={isFreePod(form.watch('pod_type'))}
-      />
+    <>
+      <OnScreen name="offer">
+        <SurfaceCard>
+          <YStack gap={16} testID="create-pod-offer-step">
+            <VenueMinBusinessNote
+              rows={venue?.offer_min_business}
+              minSpend={venue?.offer_min_spend}
+            />
+            <Text fontSize={14} fontWeight="700" color="$color">
+              {t('mweb.createPod.offer.title')}
+            </Text>
+            <OfferTermsFields form={form} allowFree={allowFree} />
+            {freeVenue ? (
+              <FreeArrangementFields
+                control={form.control}
+                names={FREE_JUSTIFICATION_NAMES}
+                testIDPrefix="create-pod-venue"
+              />
+            ) : null}
+            <OfferAskFields
+              control={form.control}
+              offeringsName="venue_offer_offerings"
+              noteName="venue_offer_note"
+            />
+            <VenueQuoteCard
+              {...quote}
+              currencySymbol={currencySymbol}
+              free={freeVenue}
+              podFree={isFreePod(form.watch('pod_type'))}
+            />
+          </YStack>
+        </SurfaceCard>
+      </OnScreen>
+      {/* The fewest paid guests is about the ticket, so it sits under the price. */}
       {asksMin ? (
-        <YStack gap={10}>
-          <MinPaidGuestsField
-            control={form.control}
-            name="min_paid_guests_text"
-            spots={Number(form.watch('no_of_spots_text')) || 0}
-            value={form.watch('min_paid_guests_text')}
-          />
-          <OfferPayoutAnswer state={quote.payout} testID="create-pod-payout" />
-        </YStack>
+        <OnScreen name="ticket">
+          <SurfaceCard gap={10}>
+            <MinPaidGuestsField
+              control={form.control}
+              name="min_paid_guests_text"
+              spots={Number(form.watch('no_of_spots_text')) || 0}
+              value={form.watch('min_paid_guests_text')}
+            />
+            <OfferPayoutAnswer state={quote.payout} testID="create-pod-payout" />
+          </SurfaceCard>
+        </OnScreen>
       ) : null}
-    </YStack>
+    </>
   );
 }

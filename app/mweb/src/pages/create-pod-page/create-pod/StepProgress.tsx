@@ -9,6 +9,8 @@ import { popIn } from './motion';
 interface Props {
   /** The step on screen (0-based). */
   step: number;
+  /** How far through the current step the host is, 0–1: its segment's fill. */
+  fill?: number;
   /** Opens an earlier step; later steps open only through Next, which checks this one. */
   onJump: (target: number) => void;
 }
@@ -17,7 +19,8 @@ interface Props {
 const CELL_SX = { width: '100%', minWidth: 0, minHeight: 44, display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', pt: 1 } as const;
 
 /** One step's segment: the bar (filled with the accent once reached) and its name. */
-function Segment({ index, name, done, current }: Readonly<{ index: number; name: string; done: boolean; current: boolean }>) {
+function Segment({ index, name, done, current, fill }: Readonly<{ index: number; name: string; done: boolean; current: boolean; fill: number }>) {
+  const reached = current ? fill : 0;
   return (
     <>
       <Box aria-hidden sx={{ height: 5, width: '100%', borderRadius: 999, bgcolor: 'action.hover', overflow: 'hidden' }}>
@@ -28,7 +31,7 @@ function Segment({ index, name, done, current }: Readonly<{ index: number; name:
             height: '100%',
             bgcolor: 'primary.main',
             transformOrigin: 'left',
-            transform: `scaleX(${done || current ? 1 : 0})`,
+            transform: `scaleX(${done ? 1 : reached})`,
             transition: theme.transitions.create('transform', { duration: theme.transitions.duration.complex }),
           })}
         />
@@ -53,7 +56,7 @@ function Segment({ index, name, done, current }: Readonly<{ index: number; name:
  * the accent as it opens; later ones wait in the muted ink. The row is an
  * ordered list in a nav named "Step n of N" — a progressbar role would hide the
  * back buttons from screen readers. Native twin: StepProgress. */
-export default function StepProgress({ step, onJump }: Readonly<Props>) {
+export default function StepProgress({ step, fill = 1, onJump }: Readonly<Props>) {
   const { t } = useTranslation();
   const total = STEP_TITLE_KEYS.length;
   return (
@@ -63,7 +66,7 @@ export default function StepProgress({ step, onJump }: Readonly<Props>) {
           const done = index < step;
           const current = index === step;
           const name = t(key);
-          const segment = <Segment index={index} name={name} done={done} current={current} />;
+          const segment = <Segment index={index} name={name} done={done} current={current} fill={fill} />;
           let cell: ReactNode;
           if (done) {
             cell = (

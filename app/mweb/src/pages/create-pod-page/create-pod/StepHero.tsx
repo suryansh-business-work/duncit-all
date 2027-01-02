@@ -10,6 +10,8 @@ interface Props {
   title: string;
   /** One line under the title saying what the step asks. */
   subtitle?: string;
+  /** How far through that step the screen is, 0–1. */
+  fill: number;
   /** Opens an earlier step from the track. */
   onJump: (target: number) => void;
 }
@@ -17,11 +19,11 @@ interface Props {
 /** Per-step hero: the step track (StepProgress — named segments, done steps a
  * tap back), then the step title with the "AI monitoring" chip (opens the
  * guidelines dialog) and the line under it. Native twin: StepHeader. */
-export default function StepHero({ step, title, subtitle, onJump }: Readonly<Props>) {
+export default function StepHero({ step, fill, title, subtitle, onJump }: Readonly<Props>) {
   const [guideOpen, setGuideOpen] = useState(false);
   return (
     <Stack data-testid="create-pod-step-hero" spacing={1.5}>
-      <StepProgress step={step} onJump={onJump} />
+      <StepProgress step={step} fill={fill} onJump={onJump} />
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
         <Typography component="h2" sx={{ fontSize: '1.25rem', fontWeight: 600, lineHeight: 1.2, minWidth: 0 }}>
           {title}

@@ -27,7 +27,7 @@ export default function StartCategoryGrid({ categories, categoryIcons, onPick }:
             key={key}
             data-testid={`create-pod-start-category-${key}`}
             onClick={() => onPick(key)}
-            sx={{ ...SURFACE_SX, flexDirection: 'column', gap: 1, px: 1, py: 1.5, minHeight: 104 }}
+            sx={{ ...SURFACE_SX, flexDirection: 'column', gap: 0.5, px: 0.5, py: 1, minHeight: 88 }}
           >
             <Box
               aria-hidden

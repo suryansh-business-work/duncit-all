@@ -24,9 +24,9 @@ interface Props {
 const DIRTY = { shouldDirty: true, shouldValidate: true } as const;
 
 /**
- * The booking the host will offer the venue: the guests from the venue's
- * minimum, and a start and an end inside its opening hours (days it is shut, or
- * times already booked, cannot be picked). The window becomes the pod's window.
+ * The booking the host will offer the venue: a start and an end inside its
+ * opening hours (days it is shut, or times already booked, cannot be picked),
+ * then the guests from the venue's minimum. The window becomes the pod's window.
  * How the host pays for it, and what they ask of the venue, follow on the next
  * step (VenueOfferStep). Native twin: VenueOfferPicker.
  */
@@ -63,10 +63,6 @@ export default function VenueOfferPicker({ form, venueId, spaceLabel, spots, min
 
   return (
     <Stack spacing={2} data-testid="create-pod-venue-offer">
-      <Alert severity="info" data-testid="create-pod-offer-intro">
-        {t('mweb.createPod.offer.intro')}
-      </Alert>
-      <BookingGuestFields form={form} spots={spots} minGuests={minGuests} />
       {calendar.error ? (
         <Alert severity="error" data-testid="create-pod-calendar-error">{t('mweb.createPod.calendarLoadFailed')}</Alert>
       ) : (
@@ -101,6 +97,10 @@ export default function VenueOfferPicker({ form, venueId, spaceLabel, spots, min
           ))}
         </TextField>
       )}
+      <BookingGuestFields form={form} spots={spots} minGuests={minGuests} />
+      <Alert severity="info" data-testid="create-pod-offer-intro">
+        {t('mweb.createPod.offer.intro')}
+      </Alert>
     </Stack>
   );
 }

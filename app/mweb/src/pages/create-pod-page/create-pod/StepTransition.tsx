@@ -3,8 +3,8 @@ import { Box } from '@mui/material';
 import { stepInBack, stepInForward } from './motion';
 
 interface Props {
-  /** The step on screen; a new value replays the slide. */
-  step: number;
+  /** The screen shown; a new value replays the slide. */
+  step: string;
   /** The host moved forward (slides in from the right) or back (from the left). */
   forward: boolean;
   children: ReactNode;

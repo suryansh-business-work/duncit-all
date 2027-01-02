@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Spinner, Text, YStack } from 'tamagui';
+import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
+import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -25,9 +28,9 @@ interface Props {
 }
 
 /**
- * "How do you want to start?" — a new pod's first screen: repeat one of the
- * host's latest pods (Host Again, which opens on the date), start from one of
- * their categories, or start from scratch. Nothing is saved until the host
+ * "How do you want to start?" — a new pod's first screen: start from scratch,
+ * from one of their categories, or repeat one of the host's latest pods (Host
+ * Again, which opens on the date). Nothing is saved until the host
  * picks. Past pods that cannot be read say so and leave the other starts
  * open. mWeb twin: CreatePodStart.
  */
@@ -40,12 +43,19 @@ export function CreatePodStart({
   onScratch,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { onPrimary } = useThemeColors();
+  const { onPrimary, muted } = useThemeColors();
   const recent = useRecentHostPods();
   const categories = hostCategories.slice(0, CATEGORY_LIMIT);
+  // The latest pod is the one usually repeated; the others wait behind a tap.
+  const [allPods, setAllPods] = useState(false);
 
   return (
-    <YStack gap={20} padding={16} testID="create-pod-start">
+    <YStack
+      gap={20}
+      paddingVertical={16}
+      paddingHorizontal={spacing.screen}
+      testID="create-pod-start"
+    >
       <YStack gap={4}>
         <Text role="heading" fontSize={24} fontWeight="700" color="$color">
           {t('mweb.createPod.start.title')}
@@ -62,6 +72,18 @@ export function CreatePodStart({
         icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
         onPress={onScratch}
       />
+      {categories.length > 0 ? (
+        <YStack gap={8} testID="create-pod-start-categories">
+          <Text role="heading" fontSize={17} fontWeight="700" color="$color">
+            {t('mweb.createPod.start.categoriesTitle')}
+          </Text>
+          <StartCategoryGrid
+            categories={categories}
+            categoryIcons={categoryIcons}
+            onPick={onCategory}
+          />
+        </YStack>
+      ) : null}
       {recent.loading ? <Spinner color="$primary" testID="create-pod-start-loading" /> : null}
       {recent.failed ? (
         <Text role="alert" fontSize={13} color="$danger" testID="create-pod-start-error">
@@ -76,19 +98,36 @@ export function CreatePodStart({
           <Text fontSize={12} color="$muted">
             {t('mweb.createPod.start.repeatHint')}
           </Text>
-          <StartRepeatList pods={recent.pods} currencySymbol={currencySymbol} onRepeat={onRepeat} />
-        </YStack>
-      ) : null}
-      {categories.length > 0 ? (
-        <YStack gap={8} testID="create-pod-start-categories">
-          <Text role="heading" fontSize={17} fontWeight="700" color="$color">
-            {t('mweb.createPod.start.categoriesTitle')}
-          </Text>
-          <StartCategoryGrid
-            categories={categories}
-            categoryIcons={categoryIcons}
-            onPick={onCategory}
+          <StartRepeatList
+            pods={allPods ? recent.pods : recent.pods.slice(0, 1)}
+            currencySymbol={currencySymbol}
+            onRepeat={onRepeat}
           />
+          {recent.pods.length > 1 ? (
+            <XStack
+              testID="create-pod-start-more"
+              tabIndex={0}
+              role="button"
+              aria-expanded={allPods}
+              onPress={() => setAllPods((value) => !value)}
+              alignSelf="center"
+              alignItems="center"
+              gap={4}
+              minHeight={44}
+              paddingHorizontal={12}
+              pressStyle={PRESS_STYLE.control}
+            >
+              <Text fontSize={14} fontWeight="600" color="$accent">
+                {t(allPods ? 'mweb.createPod.start.showLess' : 'mweb.createPod.start.showMore')}
+              </Text>
+              <MaterialIcons
+                name={allPods ? 'expand-less' : 'expand-more'}
+                size={18}
+                color={muted}
+                aria-hidden
+              />
+            </XStack>
+          ) : null}
         </YStack>
       ) : null}
     </YStack>

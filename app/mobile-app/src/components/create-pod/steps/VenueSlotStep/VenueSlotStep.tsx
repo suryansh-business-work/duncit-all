@@ -14,6 +14,7 @@ import type { CreatePodForm, CreatePodSlot, CreatePodVenue } from '../../create-
 import { FreeVenueNote } from '../../FreeVenueNote';
 import type { FreePodVenueNotice, SpotsBounds } from '@duncit/utils';
 import { MinAdvanceNote, usePodMinAdvanceRule } from '../../PodMinAdvance';
+import { OnScreen } from '../../ScreenGate';
 
 import { VenueOfferPicker } from './VenueOfferPicker';
 import { VenueContactFold } from './VenueContactFold';
@@ -129,9 +130,10 @@ export function VenueSlotStep({
 
   return (
     <YStack gap={16}>
-      <Controller
-        control={control}
-        name="venue_id"
+      <OnScreen name="venue">
+        <Controller
+          control={control}
+          name="venue_id"
         render={({ field, fieldState }) => (
           <VenuePicker
             venues={clubVenues}
@@ -147,16 +149,19 @@ export function VenueSlotStep({
           />
         )}
       />
-      {selectedVenue ? (
-        <VenueSpaceCard
-          venue={selectedVenue}
-          spaces={spaces}
-          spaceLabel={spaceLabel}
-          spaceError={spaceError}
-          onPick={pickSpace}
-        />
-      ) : null}
-      {selectedVenue && selectedSpace ? <MinAdvanceNote /> : null}
+        {selectedVenue ? (
+          <VenueSpaceCard
+            venue={selectedVenue}
+            spaces={spaces}
+            spaceLabel={spaceLabel}
+            spaceError={spaceError}
+            onPick={pickSpace}
+          />
+        ) : null}
+        {selectedVenue ? <VenueContactFold venue={selectedVenue} /> : null}
+      </OnScreen>
+      <OnScreen name="time">
+        {selectedVenue && selectedSpace ? <MinAdvanceNote /> : null}
       {selectedVenue && selectedSpace && !bookBySlot ? (
         <VenueOfferPicker
           form={form}
@@ -183,13 +188,13 @@ export function VenueSlotStep({
           )}
         />
       ) : null}
-      <FreeVenueNote notice={venueNotice} forClubAdmin={forClubAdmin} />
-      {selectedVenue ? <VenueContactFold venue={selectedVenue} /> : null}
-      {duration ? (
-        <Text testID="pod-duration" fontSize={14} fontWeight="600" color="$muted">
-          {t('mweb.createPod.podWindow', { vars: { duration } })}
-        </Text>
-      ) : null}
+        <FreeVenueNote notice={venueNotice} forClubAdmin={forClubAdmin} />
+        {duration ? (
+          <Text testID="pod-duration" fontSize={14} fontWeight="600" color="$muted">
+            {t('mweb.createPod.podWindow', { vars: { duration } })}
+          </Text>
+        ) : null}
+      </OnScreen>
     </YStack>
   );
 }

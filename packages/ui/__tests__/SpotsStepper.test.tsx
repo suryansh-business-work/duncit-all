@@ -51,6 +51,31 @@ describe('SpotsStepper — plain stepper', () => {
     expect(onChange).toHaveBeenCalledWith(2);
   });
 
+  it('lets a number be typed digit by digit past the floor', async () => {
+    const onChange = vi.fn();
+    render(<SpotsStepper value={4} onChange={onChange} labels={LABELS} min={4} max={80} />);
+    const input = screen.getByRole('spinbutton', { name: 'Total spots' });
+    await userEvent.tripleClick(input);
+    await userEvent.keyboard('1');
+    // "1" is under the floor: shown as typed, not yet sent.
+    expect(input).toHaveValue(1);
+    expect(onChange).not.toHaveBeenCalled();
+    await userEvent.keyboard('0');
+    expect(onChange).toHaveBeenLastCalledWith(10);
+  });
+
+  it('raises a number left under the floor once the box is left', () => {
+    const onChange = vi.fn();
+    render(<SpotsStepper value={5} onChange={onChange} labels={LABELS} min={4} max={8} />);
+    const input = screen.getByRole('spinbutton', { name: 'Total spots' });
+    fireEvent.blur(input);
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { value: '2' } });
+    fireEvent.blur(input);
+    expect(onChange).toHaveBeenCalledWith(4);
+    expect(input).toHaveValue(5);
+  });
+
   it('prefers a boundsHint over the default hint', () => {
     render(
       <SpotsStepper value={5} onChange={vi.fn()} labels={LABELS} boundsHint="Min 4, up to 20" />,

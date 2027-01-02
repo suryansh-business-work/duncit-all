@@ -32,10 +32,10 @@ export function StartCategoryGrid({ categories, categoryIcons, onPick }: Readonl
               aria-label={name}
               onPress={() => onPick(key)}
               alignItems="center"
-              gap={8}
-              minHeight={104}
-              paddingHorizontal={8}
-              paddingVertical={12}
+              gap={4}
+              minHeight={88}
+              paddingHorizontal={4}
+              paddingVertical={8}
               borderRadius={20}
               borderWidth={1}
               borderColor="$cardBorder"

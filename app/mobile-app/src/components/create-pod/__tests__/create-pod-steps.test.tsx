@@ -843,6 +843,9 @@ function PriceHarness({
 describe('PricingStep', () => {
   it('hides the products section when gated off and place charges for virtual pods', () => {
     renderWithProviders(<PricingHarness initial={{ pod_mode: 'VIRTUAL' }} />);
+    // The split waits behind its own row while nothing is wrong with the price.
+    expect(screen.queryByTestId('create-pod-price-panel')).toBeNull();
+    fireEvent.press(screen.getByTestId('create-pod-earnings-fold-toggle'));
     expect(screen.getByTestId('create-pod-price-panel')).toBeOnTheScreen();
     // The extras are folded until opened; open, a paid pod still has its terms.
     fireEvent.press(screen.getByTestId('create-pod-money-more-toggle'));

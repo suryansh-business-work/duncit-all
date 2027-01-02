@@ -3,7 +3,7 @@ import { render, screen, waitFor, act, fireEvent } from '@testing-library/react'
 import { MockedProvider } from '@apollo/client/testing/react';
 import { gql } from '@apollo/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DRAFT_AUTOSAVE_DEBOUNCE_MS } from '@duncit/utils';
+import { DRAFT_AUTOSAVE_DEBOUNCE_MS, createPodScreenCopy, type CreatePodScreen } from '@duncit/utils';
 import CreatePodStepper from '../CreatePodStepper';
 import { STEP_TITLES } from '../create-pod.form';
 import { fallbackT } from '../../../../i18n/fallback';
@@ -65,10 +65,10 @@ vi.mock('../steps/MoneyStep', () => ({
 vi.mock('../steps/DetailsStep', () => ({
   default: ({
     form,
-    onEditWhen,
+    onEdit,
   }: {
     form: { setValue: (n: string, v: unknown, o?: unknown) => void };
-    onEditWhen: () => void;
+    onEdit: (screen: string) => void;
   }) => (
     <div>
       <span>DetailsStep</span>
@@ -78,7 +78,7 @@ vi.mock('../steps/DetailsStep', () => ({
       >
         edit-title
       </button>
-      <button type="button" onClick={onEditWhen}>
+      <button type="button" onClick={() => onEdit('time')}>
         edit-when
       </button>
     </div>
@@ -97,8 +97,18 @@ vi.mock('../steps/VenueSlotStep', async () => ({
   venueSpaces: (await vi.importActual<typeof import('../steps/venueSpaces')>('../steps/venueSpaces')).venueSpaces,
 }));
 
-/** The Next button names the step it leads to ("Next: Money"). */
+/** The Next button names the screen it leads to ("Next: Ticket"). */
 const NEXT = /^Next/;
+
+/** A screen's title, as the hero (stubbed above) shows it. */
+const title = (screen: CreatePodScreen, podMode = 'VIRTUAL') => fallbackT(createPodScreenCopy(screen, podMode).title);
+const nextTo = (screen: CreatePodScreen, podMode = 'VIRTUAL') =>
+  fallbackT('mweb.createPod.nextTo', { vars: { step: fallbackT(createPodScreenCopy(screen, podMode).name) } });
+
+const pressNext = () =>
+  act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: NEXT }));
+  });
 
 const future = new Date(Date.now() + 7 * 24 * 3600 * 1000);
 
@@ -163,30 +173,52 @@ function setup(props: Partial<React.ComponentProps<typeof CreatePodStepper>> = {
   return { ...utils, onSaveDraft, onModerate, onPublish };
 }
 
+/** A saved Details draft opens on the pod page; Next leads to Review, where Create Pod is. */
+async function setupOnReview(props: Partial<React.ComponentProps<typeof CreatePodStepper>> = {}) {
+  const utils = setup({ initialStep: 3, ...props });
+  await pressNext();
+  await screen.findByRole('button', { name: 'Create Pod' });
+  return utils;
+}
+
 beforeEach(() => {
   flagState.value = false;
   vi.clearAllMocks();
 });
 
 describe('CreatePodStepper', () => {
-  it('renders the first step with its title', () => {
+  it('renders the first screen with its title', () => {
     setup();
-    // What comes first; the details come last.
-    expect(screen.getByText(STEP_TITLES[0])).toBeInTheDocument();
+    // What comes first; the review comes last.
+    expect(screen.getByText(title('category'))).toBeInTheDocument();
     expect(screen.getByText('WhatStep')).toBeInTheDocument();
     expect(screen.queryByText('DetailsStep')).not.toBeInTheDocument();
   });
 
-  it('names the step Next leads to', () => {
+  it('names the screen Next leads to', () => {
     setup({ initialValues: validVirtual({ pod_mode: 'PHYSICAL' }) });
-    expect(screen.getByRole('button', { name: 'Next: Where & when' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: nextTo('place', 'PHYSICAL') })).toBeInTheDocument();
+  });
+
+  it('walks a virtual pod one screen at a time to Review, where Next becomes Create Pod', async () => {
+    const { onSaveDraft } = setup();
+    // A virtual pod's venue screen is its meeting, and it sends no venue offer.
+    const walk: CreatePodScreen[] = ['place', 'venue', 'time', 'ticket', 'page', 'review'];
+    for (const target of walk) {
+      expect(screen.getByRole('button', { name: nextTo(target) })).toBeInTheDocument();
+      await pressNext();
+      expect(await screen.findByText(title(target))).toBeInTheDocument();
+    }
+    expect(screen.queryByRole('button', { name: NEXT })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Create Pod' })).toBeInTheDocument();
+    // The draft still stores the four-step number.
+    await waitFor(() => expect(onSaveDraft).toHaveBeenLastCalledWith('draft-1', expect.objectContaining({ step: 3 }), { keepalive: false }));
   });
 
   it('advances to the next step and persists a draft when values are valid', async () => {
     const { onSaveDraft } = setup();
     fireEvent.click(screen.getByRole('button', { name: NEXT }));
-    // A virtual pod's Where & when is its meeting.
-    expect(await screen.findByText(fallbackT('mweb.createPod.step3TitleVirtual'))).toBeInTheDocument();
+    expect(await screen.findByText(title('place'))).toBeInTheDocument();
     expect(screen.getByText('WhereWhenStep')).toBeInTheDocument();
     // The draft is saved against the step the host moved to.
     await waitFor(() => expect(onSaveDraft).toHaveBeenCalledWith('draft-1', expect.objectContaining({ step: 1 }), { keepalive: false }));
@@ -197,7 +229,7 @@ describe('CreatePodStepper', () => {
       hostCategories: [hostCat, { ...hostCat, sub_category_id: 'sub2' }],
       initialValues: validVirtual({ host_category_key: '' }),
     });
-    expect(screen.getByText(STEP_TITLES[0])).toBeInTheDocument();
+    expect(screen.getByText(title('category'))).toBeInTheDocument();
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: NEXT }));
     });
@@ -224,32 +256,36 @@ describe('CreatePodStepper', () => {
     );
   });
 
-  it('goes back to the previous step', async () => {
+  it('goes back to the previous screen', async () => {
     setup({ initialStep: 1 });
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
-    expect(await screen.findByText(STEP_TITLES[0])).toBeInTheDocument();
+    expect(await screen.findByText(title('category'))).toBeInTheDocument();
   });
 
   it('takes a virtual pod from its meeting to Money with only the ticket — it sends no venue offer', async () => {
     const { onSaveDraft } = setup({ initialStep: 1 });
-    expect(screen.getByText(fallbackT('mweb.createPod.step3TitleVirtual'))).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: NEXT }));
-    expect(await screen.findByText(STEP_TITLES[2])).toBeInTheDocument();
+    await pressNext();
+    expect(await screen.findByText(title('venue'))).toBeInTheDocument();
+    await pressNext();
+    expect(await screen.findByText(title('time'))).toBeInTheDocument();
+    await pressNext();
+    expect(await screen.findByText(title('ticket'))).toBeInTheDocument();
     expect(screen.getByText('MoneyStep ticket only')).toBeInTheDocument();
     await waitFor(() => expect(onSaveDraft).toHaveBeenCalledWith('draft-1', expect.objectContaining({ step: 2 }), { keepalive: false }));
   });
 
-  it('holds a physical offer pod on Money until its offer is complete, and Back returns to Where & when', async () => {
+  it('holds a physical offer pod on Offer until its offer is complete, and Back returns to Time', async () => {
     setup({ initialStep: 2, initialValues: validVirtual({ pod_mode: 'PHYSICAL', venue_id: 'venue-1' }) });
+    expect(screen.getByText(title('offer', 'PHYSICAL'))).toBeInTheDocument();
     expect(screen.getByText('MoneyStep with offer')).toBeInTheDocument();
-    // An offer with no terms does not leave the step.
+    // An offer with no terms does not leave the screen.
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: NEXT }));
     });
     expect(screen.getByText('MoneyStep with offer')).toBeInTheDocument();
     expect(screen.queryByText('DetailsStep')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
-    expect(await screen.findByText(STEP_TITLES[1])).toBeInTheDocument();
+    expect(await screen.findByText(title('time', 'PHYSICAL'))).toBeInTheDocument();
     expect(screen.getByText('WhereWhenStep')).toBeInTheDocument();
   });
 
@@ -261,20 +297,21 @@ describe('CreatePodStepper', () => {
     expect(screen.getByText('MoneyStep ticket only')).toBeInTheDocument();
   });
 
-  it('clamps a step past the last onto Details', () => {
+  it('clamps a step past the last onto Details, which opens on the pod page', () => {
     setup({ initialStep: 9 });
-    expect(screen.getByText(STEP_TITLES[3])).toBeInTheDocument();
+    expect(screen.getByText(title('page'))).toBeInTheDocument();
     expect(screen.getByText('DetailsStep')).toBeInTheDocument();
   });
 
-  it("returns to Where & when from the summary's Edit on Details", async () => {
-    setup({ initialStep: 3 });
+  it("returns to Time from the summary's Edit on Review", async () => {
+    await setupOnReview();
     fireEvent.click(screen.getByRole('button', { name: 'edit-when' }));
     expect(await screen.findByText('WhereWhenStep')).toBeInTheDocument();
+    expect(screen.getByText(title('time'))).toBeInTheDocument();
   });
 
-  it('publishes: moderates, persists then calls onPublish on the last step', async () => {
-    const { onModerate, onPublish } = setup({ initialStep: 3 });
+  it('publishes: moderates, persists then calls onPublish on the last screen', async () => {
+    const { onModerate, onPublish } = await setupOnReview();
     fireEvent.click(screen.getByRole('button', { name: 'Create Pod' }));
     await waitFor(() => expect(onModerate).toHaveBeenCalled());
     await waitFor(() => expect(onPublish).toHaveBeenCalled());
@@ -285,14 +322,14 @@ describe('CreatePodStepper', () => {
       allowed: false,
       violations: [{ field: 'pod_description', step: '', type: 'contact', message: 'No contact info allowed' }],
     });
-    const { onPublish } = setup({ initialStep: 3, onModerate });
+    const { onPublish } = await setupOnReview({ onModerate });
     fireEvent.click(screen.getByRole('button', { name: 'Create Pod' }));
     expect(await screen.findByTestId('blocked-dialog')).toBeInTheDocument();
     expect(onPublish).not.toHaveBeenCalled();
     // Jump moves to the field's step (pod_description -> Details) and closes the dialog.
     fireEvent.click(screen.getByRole('button', { name: 'No contact info allowed' }));
     await waitFor(() => expect(screen.queryByTestId('blocked-dialog')).not.toBeInTheDocument());
-    expect(screen.getByText(STEP_TITLES[3])).toBeInTheDocument();
+    expect(screen.getByText(title('page'))).toBeInTheDocument();
     expect(screen.getByText('DetailsStep')).toBeInTheDocument();
   });
 
@@ -301,7 +338,7 @@ describe('CreatePodStepper', () => {
       allowed: false,
       violations: [{ field: 'pod_title', step: '', type: 'x', message: 'Bad title' }],
     });
-    setup({ initialStep: 3, onModerate });
+    await setupOnReview({ onModerate });
     fireEvent.click(screen.getByRole('button', { name: 'Create Pod' }));
     await screen.findByTestId('blocked-dialog');
     fireEvent.click(screen.getByRole('button', { name: 'close-blocked' }));
@@ -310,7 +347,7 @@ describe('CreatePodStepper', () => {
 
   it('shows a generic error alert when publishing fails', async () => {
     const onPublish = vi.fn().mockRejectedValue(new Error('Server exploded'));
-    setup({ initialStep: 3, onPublish });
+    await setupOnReview({ onPublish });
     fireEvent.click(screen.getByRole('button', { name: 'Create Pod' }));
     expect(await screen.findByText('Server exploded')).toBeInTheDocument();
   });
@@ -436,6 +473,8 @@ describe('CreatePodStepper', () => {
     it('publishes the draft it just saved, and saves nothing after the publish', async () => {
       const { onSaveDraft, onPublish } = setup({ initialStep: 3 });
       await editTitle();
+      await pressNext();
+      await vi.waitFor(() => expect(screen.getByRole('button', { name: 'Create Pod' })).toBeInTheDocument());
       await act(async () => {
         fireEvent.click(screen.getByRole('button', { name: 'Create Pod' }));
       });
@@ -451,7 +490,7 @@ describe('CreatePodStepper', () => {
       allowed: false,
       violations: [{ field: 'something_new', step: '', type: 'x', message: 'Unknown field problem' }],
     });
-    setup({ initialStep: 3, onModerate });
+    await setupOnReview({ onModerate });
     fireEvent.click(screen.getByRole('button', { name: 'Create Pod' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Unknown field problem' }));
     await waitFor(() => expect(screen.getByText('DetailsStep')).toBeInTheDocument());
@@ -459,14 +498,13 @@ describe('CreatePodStepper', () => {
 
   it('shows the generic failure wording when publishing fails with something that is not an Error', async () => {
     const onPublish = vi.fn().mockRejectedValue('boom');
-    setup({ initialStep: 3, onPublish });
+    await setupOnReview({ onPublish });
     fireEvent.click(screen.getByRole('button', { name: 'Create Pod' }));
     expect(await screen.findByText(fallbackT('mweb.createPod.createFailed'))).toBeInTheDocument();
   });
 
   it('publishes without stale product rows when the products flag is off', async () => {
-    const { onPublish } = setup({
-      initialStep: 3,
+    const { onPublish } = await setupOnReview({
       initialValues: validVirtual({ products_enabled: true, product_requests: [{ product_id: 'p1', quantity: 2 }] }),
     });
     fireEvent.click(screen.getByRole('button', { name: 'Create Pod' }));
@@ -478,8 +516,7 @@ describe('CreatePodStepper', () => {
 
   it('keeps product rows when the products flag is on', async () => {
     flagState.value = true;
-    const { onPublish } = setup({
-      initialStep: 3,
+    const { onPublish } = await setupOnReview({
       initialValues: validVirtual({ products_enabled: true, product_requests: [{ product_id: 'p1', quantity: 2 }] }),
       products: [{ id: 'p1', name: 'Mat' } as never],
     });
@@ -509,9 +546,8 @@ describe('CreatePodStepper', () => {
       expect(screen.getByTestId('create-pod-step-blocked')).not.toBe(notice);
     });
 
-    it('opens the step that holds the error when the schema refuses Create Pod', async () => {
-      const { onModerate, onPublish } = setup({
-        initialStep: 3,
+    it('opens the screen that holds the error when the schema refuses Create Pod', async () => {
+      const { onModerate, onPublish } = await setupOnReview({
         hostCategories: twoCategories,
         initialValues: validVirtual({ host_category_key: '' }),
       });
@@ -539,8 +575,7 @@ describe('CreatePodStepper', () => {
 
     it('says why a paid Create Pod is held and takes the host back to Money', async () => {
       // No earnings projection has come back, so the price is not yet shown to cover the costs.
-      const { onPublish } = setup({
-        initialStep: 3,
+      const { onPublish } = await setupOnReview({
         initialValues: validVirtual({ pod_type: 'PAID', pod_amount: 500, free_reason: '', free_accepted: false }),
       });
       expect(screen.getByTestId('create-pod-publish-blocked')).toHaveTextContent(fallbackT('mweb.createPod.publishBlocked'));

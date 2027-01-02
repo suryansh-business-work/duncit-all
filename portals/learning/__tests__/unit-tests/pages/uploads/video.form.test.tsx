@@ -81,6 +81,41 @@ describe('submitting the video form', () => {
   });
 });
 
+describe('what a field says when its rule is broken', () => {
+  it('puts the reason on the chapter that starts before the one above it', async () => {
+    const chapters = [
+      { start_sec: 40, title: 'Intro' },
+      { start_sec: 10, title: 'Setup' },
+    ];
+    mount(toVideoValues(videoRow('v1', { chapters })));
+    submit();
+    expect(await screen.findByText('Chapters must start one after another.')).toBeInTheDocument();
+    expect(screen.getAllByRole('spinbutton', { name: 'Starts at (seconds)' })[1]).toHaveAttribute('aria-invalid', 'true');
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('replaces the playlist hint with the reason when the name is too long', async () => {
+    mount(toVideoValues(videoRow('v1', { playlist: 'p'.repeat(121) })));
+    submit();
+    expect(await screen.findByText('The playlist name can be at most 120 characters.')).toBeInTheDocument();
+    expect(screen.queryByText('Pick a playlist, or type a new one.')).not.toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('refuses a thumbnail link that is not https', async () => {
+    mount(toVideoValues(videoRow('v1', { thumbnail_url: 'http://cdn.test/a.jpg' })));
+    submit();
+    expect(await screen.findByText('The thumbnail link must start with https://.')).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("names the captions after the video's own language", () => {
+    mount(toVideoValues(videoRow('v1', { language: 'hi' })));
+    expect(screen.getByText('Hindi captions (SRT or VTT)')).toBeInTheDocument();
+    expect(screen.queryByText('English captions (SRT or VTT)')).not.toBeInTheDocument();
+  });
+});
+
 describe('the video file', () => {
   it('keeps the form without a video when the file is refused', async () => {
     mount();

@@ -39,10 +39,8 @@ export default function AskAiLauncher() {
         sx={{
           position: 'fixed',
           // From tablets up the Agent's tab sits on this edge, so the button stands clear of it.
-          right: {
-            xs: (theme) => `max(${theme.spacing(2)}, env(safe-area-inset-right))`,
-            sm: (theme) => theme.spacing(7),
-          },
+          // MUI calls a theme function for the whole property only, never for one breakpoint.
+          right: (theme) => ({ xs: `max(${theme.spacing(2)}, env(safe-area-inset-right))`, sm: theme.spacing(7) }),
           bottom: (theme) => aboveFooter(theme.spacing(2)),
           zIndex: (theme) => theme.zIndex.fab,
         }}
@@ -54,7 +52,7 @@ export default function AskAiLauncher() {
         anchor="right"
         open={open}
         onClose={() => setOpen(false)}
-        slotProps={{ paper: { sx: { width: { xs: '100%', sm: (theme) => theme.spacing(60) }, maxWidth: '100%' } } }}
+        slotProps={{ paper: { sx: { width: (theme) => ({ xs: '100%', sm: theme.spacing(60) }), maxWidth: '100%' } } }}
       >
         <Stack sx={{ height: '100%', minHeight: 0 }}>
           <Stack direction="row" sx={{ justifyContent: 'flex-end', px: 1, pt: 1 }}>

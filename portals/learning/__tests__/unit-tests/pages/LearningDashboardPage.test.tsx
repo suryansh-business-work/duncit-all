@@ -47,6 +47,15 @@ describe('Learning dashboard', () => {
     expect(within(resume).getByRole('link', { name: /Video c/ }).getAttribute('href')).toBe('/watch/c?p=crm');
   });
 
+  it('opens a finished video inside its playlist, naming the playlist and the length', async () => {
+    mount(dashboardAnswer({ recently_completed: [continueItem('d', { title: 'Call basics', watched_pct: 100 })] }));
+
+    const recent = await screen.findByRole('list', { name: 'Recently completed' });
+    const link = within(recent).getByRole('link', { name: /Call basics/ });
+    expect(link.getAttribute('href')).toBe('/watch/d?list=calling-basics&p=crm');
+    expect(within(link).getByText('Calling basics · 2:05')).toBeTruthy();
+  });
+
   it('says so when nothing is half watched or finished yet', async () => {
     mount(dashboardAnswer({ continue_watching: [], recently_completed: [] }));
 

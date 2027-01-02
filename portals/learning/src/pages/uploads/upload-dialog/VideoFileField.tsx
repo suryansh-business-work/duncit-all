@@ -25,7 +25,7 @@ export default function VideoFileField({ url, durationSec, sizeBytes, hint, stag
   const { t } = useTranslation();
   const busy = stage !== 'idle';
   const problem = error ?? fieldError;
-  let status: string | null = null;
+  let status: string | undefined;
   if (stage === 'reading') status = t('learning.uploads.videoReading');
   else if (stage === 'uploading') status = t('learning.uploads.videoUploading', { vars: { pct } });
   else if (url) status = t('learning.uploads.videoUploaded', { vars: { duration: formatTutorialDuration(durationSec), size: formatBytes(sizeBytes) } });
@@ -45,7 +45,7 @@ export default function VideoFileField({ url, durationSec, sizeBytes, hint, stag
           onFile={onFile}
         />
       </div>
-      {stage === 'uploading' && <LinearProgress variant="determinate" value={pct} aria-label={status ?? undefined} />}
+      {stage === 'uploading' && <LinearProgress variant="determinate" value={pct} aria-label={status} />}
       {status && (
         <Typography variant="caption" role="status" sx={{ color: 'text.secondary' }}>
           {status}

@@ -318,6 +318,16 @@ describe('Watch page: comments and Ask AI', () => {
   });
 });
 
+describe('Watch page: a video filed in no playlist', () => {
+  it('opens another video without carrying a playlist in the address', async () => {
+    mount(staffPage([watchRow('a', { playlist: null })]));
+
+    fireEvent.click(await screen.findByRole('button', { name: 'go-b' }));
+
+    expect(screen.getByTestId('location').textContent).toBe('/watch/b?p=crm');
+  });
+});
+
 describe('Watch page: when there is no video to show', () => {
   it('says so when the video is not among the ones this person may watch', async () => {
     mount(staffPage([watchRow('c')]));

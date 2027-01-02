@@ -3,6 +3,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { ConfirmProvider } from '@duncit/dialogs';
 import AskAiLauncher from '../../../src/components/AskAiLauncher';
 import { LANGUAGE_STORAGE_KEY } from '../../../src/lib/useLearningLanguage';
+import { cssFrom } from '../helpers/css';
 import { renderScreen, sentNamed, type SentOperation } from '../helpers/render';
 
 const NO_CHAT = { learningAiThread: null };
@@ -104,6 +105,31 @@ describe('AskAiLauncher', () => {
 
     await waitFor(() => expect(screen.queryByTestId('learning-ask')).toBeNull());
     expect(screen.getByTestId('location').textContent).toBe('/');
+  });
+
+  it('closes the drawer on Escape', async () => {
+    mount('/');
+    fireEvent.click(openButton());
+    fireEvent.keyDown(await screen.findByTestId('learning-ask'), { key: 'Escape' });
+
+    await waitFor(() => expect(screen.queryByTestId('learning-ask')).toBeNull());
+  });
+
+  it("stands clear of the Agent's tab from tablets up, and of the safe area on a phone", () => {
+    mount('/');
+
+    expect(cssFrom(openButton(), 0)).toContain('right:max(16px,env(safe-area-inset-right))');
+    expect(cssFrom(openButton(), 600)).toContain('right:56px');
+  });
+
+  it('opens a drawer the width of a phone, and a side panel from tablets up', async () => {
+    mount('/');
+    fireEvent.click(openButton());
+    await screen.findByTestId('learning-ask');
+    const paper = document.querySelector('.MuiDrawer-paper') as Element;
+
+    expect(cssFrom(paper, 0)).toContain('width:100%');
+    expect(cssFrom(paper, 600)).toContain('width:480px');
   });
 
   it('is not shown on the watch page, which has Ask AI as a tab and a mini player in the same corner', () => {

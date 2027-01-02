@@ -42,7 +42,7 @@ export default function ChaptersField({ control }: Readonly<Props>) {
                 error={Boolean(fieldState.error)}
                 helperText={fieldState.error?.message ?? ' '}
                 slotProps={{ htmlInput: { min: 0, step: 1 } }}
-                sx={{ width: { sm: (theme) => theme.spacing(20) } }}
+                sx={{ width: (theme) => ({ sm: theme.spacing(20) }) }}
               />
             )}
           />

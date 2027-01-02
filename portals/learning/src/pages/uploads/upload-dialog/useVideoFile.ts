@@ -39,23 +39,24 @@ export function useVideoFile() {
         return null;
       }
       setStage('reading');
+      let uploaded: UploadedVideo | null = null;
       try {
         const durationSec = await readVideoDuration(file);
         if (durationSec === null) {
           setError(t('learning.uploads.videoUnreadable'));
-          return null;
+        } else {
+          setPct(0);
+          setStage('uploading');
+          const url = await directUploadToImagekit(client, file, UPLOAD_FOLDER, setPct, UPLOAD_SURFACE);
+          uploaded = { url, durationSec, sizeBytes: file.size, file };
         }
-        setPct(0);
-        setStage('uploading');
-        const url = await directUploadToImagekit(client, file, UPLOAD_FOLDER, setPct, UPLOAD_SURFACE);
-        return { url, durationSec, sizeBytes: file.size, file };
       } catch (cause) {
         LEARNING_PORTAL_LOGGER.warn(UPLOADS_LOG_PAGE, 'videoUpload', { message: messageOf(cause) });
         setError(t('learning.uploads.uploadFailed'));
-        return null;
       } finally {
         setStage('idle');
       }
+      return uploaded;
     },
     [caps, client, t],
   );

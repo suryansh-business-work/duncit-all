@@ -54,7 +54,7 @@ export default function VenueChatReadOnlyThread({
     return (
       <Stack spacing={1.5} component="ol" sx={{ listStyle: 'none', p: 0, m: 0 }}>
         {lines.map((line) => (
-          <Stack key={line.id} component="li" direction="row" spacing={1.25}>
+          <Stack key={line.id} component="li" direction="row" spacing={1}>
             <Avatar src={line.user_photo ?? undefined} alt={line.user_name ?? ''} sx={{ width: 32, height: 32 }} />
             <Stack spacing={0.25} sx={{ minWidth: 0, flex: 1 }}>
               <Typography variant="caption" sx={{ color: 'text.secondary' }}>

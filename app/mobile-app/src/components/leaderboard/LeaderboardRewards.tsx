@@ -17,7 +17,7 @@ function RewardRow({ reward }: Readonly<{ reward: LeaderboardRewardShape }>) {
   return (
     <XStack gap={12} alignItems="flex-start">
       <XStack
-        paddingHorizontal={10}
+        paddingHorizontal={8}
         height={24}
         alignItems="center"
         borderRadius={999}

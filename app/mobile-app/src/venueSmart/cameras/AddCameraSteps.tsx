@@ -94,7 +94,7 @@ export function DetailsStep({
   const { t } = useTranslation();
   const network = isVenueNetworkCameraKind(kind);
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <FormTextField
         control={control}
         name="name"

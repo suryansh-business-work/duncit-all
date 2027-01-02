@@ -34,8 +34,8 @@ export default function BannerKitPreview({ entity, name, control }: Readonly<Pro
         aria-hidden
         data-testid="banner-kit-preview-slide"
         data-fill={previewBackground(brandColor)}
-        spacing={1.25}
-        sx={{ bgcolor: previewBackground(brandColor), aspectRatio: '4 / 5', p: 1.75, borderRadius: `${radii.xs}px`, overflow: 'hidden', maxWidth: 360 }}
+        spacing={1}
+        sx={{ bgcolor: previewBackground(brandColor), aspectRatio: '4 / 5', p: 1.5, borderRadius: `${radii.xs}px`, overflow: 'hidden', maxWidth: 360 }}
       >
         <Stack direction="row" spacing={1} sx={{ ...PANEL_SX, alignItems: 'center' }}>
           {logoUrl && (

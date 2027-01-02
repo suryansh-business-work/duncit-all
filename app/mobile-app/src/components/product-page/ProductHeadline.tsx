@@ -39,7 +39,7 @@ export function ProductHeadline({ brandName, name, price, mrp }: Readonly<Props>
       >
         {name}
       </Text>
-      <XStack marginTop={6} gap={12} alignItems="baseline">
+      <XStack marginTop={8} gap={12} alignItems="baseline">
         <Text
           testID="product-detail-price"
           fontSize={24}

@@ -75,7 +75,7 @@ export function ProductBody({
       <RefreshScrollView paddingHorizontal={16}>
         <YStack gap={16} paddingBottom={24}>
           {images.length > 0 ? <ProductGallery images={images} onZoom={onZoom} /> : null}
-          <YStack gap={6}>
+          <YStack gap={8}>
             <Text
               role="heading"
               testID="product-detail-name"
@@ -119,7 +119,7 @@ export function ProductBody({
           gap={16}
           marginHorizontal={16}
           marginBottom={8}
-          padding={10}
+          padding={8}
           paddingLeft={16}
           borderRadius={24}
           borderWidth={1}

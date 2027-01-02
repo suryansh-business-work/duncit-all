@@ -53,7 +53,7 @@ function VenueSpaceRow({
   const amount = Number(price) || 0;
   const total = autoPodSpaceEarnings(amount, space.capacity);
   return (
-    <SurfaceCard gap={10}>
+    <SurfaceCard gap={8}>
       <XStack alignItems="center" justifyContent="space-between" gap={8}>
         <Text flex={1} fontSize={15} fontWeight="600" color="$color">
           {space.label || labels.earningsWholeVenue}

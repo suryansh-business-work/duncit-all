@@ -13,7 +13,7 @@ interface Props {
  * the shown price, stock and images. RN twin of mWeb's VariantPills. */
 export function ProductVariantPills({ variants, selectedId, onSelect }: Readonly<Props>) {
   return (
-    <XStack gap={10} flexWrap="wrap">
+    <XStack gap={8} flexWrap="wrap">
       {variants.map((v) => {
         const selected = v.id === selectedId;
         return (

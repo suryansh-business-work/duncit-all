@@ -34,7 +34,7 @@ export function ChallengeResultCard({ challenge, onView }: Readonly<Props>) {
   const podium = result.standings.filter((s) => s.rank > 1 && s.rank <= 3);
 
   return (
-    <SurfaceCard gap={10} testID={`challenge-result-${challenge.id}`}>
+    <SurfaceCard gap={8} testID={`challenge-result-${challenge.id}`}>
       <XStack alignItems="center" gap={8}>
         <MaterialIcons name="emoji-events" size={22} color={colors.warning} />
         <Text flex={1} fontSize={16} fontWeight="800" color="$color" role="heading">

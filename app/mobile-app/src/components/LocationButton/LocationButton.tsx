@@ -31,7 +31,7 @@ export function LocationButton() {
         hitSlop={2}
         onPress={() => setOpen(true)}
         alignItems="center"
-        gap={6}
+        gap={8}
         maxWidth={160}
         height={40}
         paddingHorizontal={12}

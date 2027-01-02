@@ -123,9 +123,9 @@ export function HostPodChallengesScreen() {
                 control={control}
                 name="template_id"
                 render={({ field, fieldState }) => (
-                  <YStack gap={6}>
+                  <YStack gap={8}>
                     <XStack
-                      gap={6}
+                      gap={8}
                       flexWrap="wrap"
                       role="radiogroup"
                       aria-label={t('mweb.challenge.fields.template')}

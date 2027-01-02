@@ -111,7 +111,7 @@ export function SurveyPhase({ survey, answer, busy, error, onSubmit, footer }: R
       {active.questions.map((q) => {
         const a = answer.get(q.qid);
         return (
-          <YStack key={q.qid} gap={6}>
+          <YStack key={q.qid} gap={8}>
             <Text fontSize={14} fontWeight="600" color="$color">
               {q.label}
               {q.required ? ' *' : ''}

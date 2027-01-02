@@ -118,7 +118,7 @@ export function VenueOfferStep({ form, venues, quote, currencySymbol }: Readonly
       {/* The fewest paid guests is about the ticket, so it sits under the price. */}
       {asksMin ? (
         <OnScreen name="ticket">
-          <SurfaceCard gap={10}>
+          <SurfaceCard gap={8}>
             {/* A pod of one spot has no paid seat to ask a minimum of. */}
             {minPaidGuestsBounds(spots).max > 0 ? (
               <MinPaidGuestsField

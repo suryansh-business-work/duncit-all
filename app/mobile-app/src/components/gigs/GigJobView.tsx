@@ -32,7 +32,7 @@ export function GigJobView({ job, viewer, onChanged }: Readonly<Props>) {
           padding: 16,
           paddingHorizontal: spacing.screen,
           paddingBottom: 16 + dockRoom.height,
-          gap: 14,
+          gap: 12,
         }}
       >
         <GigJobSummary job={job} />

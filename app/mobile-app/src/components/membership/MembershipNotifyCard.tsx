@@ -76,12 +76,12 @@ export function MembershipNotifyCard({
       </XStack>
 
       {hasEmail ? (
-        <YStack gap={6}>
+        <YStack gap={8}>
           <Text fontSize={12} fontWeight="600" color="$muted">
             {t('mweb.membership.notifyEmailLabel')}
           </Text>
           <YStack
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             height={48}
             justifyContent="center"
             borderRadius={14}

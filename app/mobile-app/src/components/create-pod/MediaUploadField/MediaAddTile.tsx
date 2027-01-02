@@ -33,7 +33,7 @@ export function MediaAddTile({
 
   if (buttonLabel && !full) {
     return (
-      <YStack gap={6}>
+      <YStack gap={8}>
         <DuncitButton
           testID="media-upload-add"
           label={buttonLabel}

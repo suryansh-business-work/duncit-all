@@ -10,7 +10,7 @@ const CHIP_SX = {
   fontWeight: 600,
   color: 'success.main',
   bgcolor: (theme: Theme) => alpha(theme.palette.success.main, 0.12),
-  '& .MuiChip-icon': { color: 'inherit', fontSize: 13, ml: 0.75 },
+  '& .MuiChip-icon': { color: 'inherit', fontSize: 13, ml: 1 },
 } as const;
 
 /** The small tonal "Free delivery" pill shown against a cart/summary line whose

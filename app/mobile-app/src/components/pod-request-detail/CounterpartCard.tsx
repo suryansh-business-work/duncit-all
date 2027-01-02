@@ -28,7 +28,7 @@ export function CounterpartCard({ request }: Readonly<Props>) {
   const distance = request.distance_km;
 
   return (
-    <SurfaceCard testID="pod-request-counterpart" gap={14}>
+    <SurfaceCard testID="pod-request-counterpart" gap={12}>
       <XStack justifyContent="space-between" alignItems="center">
         <Text fontSize={12} fontWeight="600" color="$muted">
           {isVenue ? t('podRequests.venueDetails') : t('podRequests.hostDetails')}

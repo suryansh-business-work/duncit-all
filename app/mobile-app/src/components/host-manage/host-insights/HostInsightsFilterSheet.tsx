@@ -116,7 +116,7 @@ export function HostInsightsFilterSheet({
                   onPress={() => setDraft(DEFAULT_HOST_CHART_RANGE)}
                   flex={1}
                   height={52}
-                  gap={6}
+                  gap={8}
                   alignItems="center"
                   justifyContent="center"
                   borderRadius={999}

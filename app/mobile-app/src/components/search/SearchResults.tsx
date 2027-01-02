@@ -59,7 +59,7 @@ export function SearchResults({
 
   return (
     <YStack gap={20}>
-      <XStack gap={10} alignItems="center">
+      <XStack gap={8} alignItems="center">
         <XStack
           testID="search-sort-button"
           role="button"
@@ -68,7 +68,7 @@ export function SearchResults({
           aria-label={t('mweb.common.sort')}
           onPress={() => setSortOpen(true)}
           alignItems="center"
-          gap={6}
+          gap={8}
           height={40}
           paddingHorizontal={16}
           borderRadius={999}
@@ -90,7 +90,7 @@ export function SearchResults({
           aria-label={t('mweb.common.filter')}
           onPress={() => setFilterOpen(true)}
           alignItems="center"
-          gap={6}
+          gap={8}
           height={40}
           paddingHorizontal={16}
           borderRadius={999}

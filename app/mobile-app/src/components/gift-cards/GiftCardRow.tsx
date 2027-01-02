@@ -109,7 +109,7 @@ export function GiftCardRow({
       <XStack alignItems="center" gap={8} paddingHorizontal={4}>
         <XStack
           height={24}
-          paddingHorizontal={10}
+          paddingHorizontal={8}
           alignItems="center"
           borderRadius={999}
           backgroundColor="$soft"

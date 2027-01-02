@@ -44,8 +44,8 @@ export function CommentRow({
   return (
     <XStack
       testID={`comment-row-${comment.id}`}
-      gap={10}
-      paddingVertical={10}
+      gap={8}
+      paddingVertical={8}
       alignItems="flex-start"
       // Not one accessible element: the avatar, name and like inside stay
       // separately reachable, and the delete rides on the text below.
@@ -124,7 +124,7 @@ export function CommentRow({
         aria-label={t('mweb.podDetails.likeComment')}
         onPress={onToggleLike}
         alignItems="center"
-        gap={3}
+        gap={4}
         paddingHorizontal={4}
         paddingVertical={2}
         pressStyle={PRESS_STYLE.inline}

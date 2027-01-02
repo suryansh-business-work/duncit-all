@@ -44,7 +44,7 @@ export default function ProductGallery({ images, alt, onZoom }: Readonly<Props>)
       {images.length > 1 && (
         <Stack
           direction="row"
-          spacing={0.75}
+          spacing={1}
           data-testid="product-gallery-dots"
           aria-hidden
           sx={{ position: 'absolute', bottom: 34, left: 0, right: 0, justifyContent: 'center' }}

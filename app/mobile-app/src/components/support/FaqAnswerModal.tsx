@@ -78,7 +78,7 @@ export function FaqAnswerModal({ faq, onClose, onStartChat }: Readonly<FaqAnswer
                     padding={16}
                     borderRadius={18}
                     backgroundColor="$soft"
-                    gap={10}
+                    gap={8}
                   >
                     <Text fontSize={12} fontWeight="600" color="$muted">
                       Still need help?

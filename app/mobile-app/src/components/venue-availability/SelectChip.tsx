@@ -38,7 +38,7 @@ export function SelectChip({
       onPress={onPress}
       alignItems="center"
       minHeight={36}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       paddingVertical={8}
       borderRadius={999}
       borderWidth={1}

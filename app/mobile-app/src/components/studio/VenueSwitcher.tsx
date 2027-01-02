@@ -30,8 +30,8 @@ function VenueOption({ venue, label, selected, tick, onPress }: Readonly<VenueOp
       onPress={() => onPress(venue.id)}
       pressStyle={PRESS_STYLE.row}
       alignItems="center"
-      gap={10}
-      paddingHorizontal={14}
+      gap={8}
+      paddingHorizontal={12}
       paddingVertical={12}
       borderRadius={14}
       backgroundColor={selected ? '$soft' : 'transparent'}
@@ -91,7 +91,7 @@ export function VenueSwitcher({ venues, venueId, onSelect }: Readonly<VenueSwitc
         pressStyle={PRESS_STYLE.surface}
         alignItems="center"
         gap={12}
-        padding={14}
+        padding={12}
         borderRadius={24}
         borderWidth={1}
         borderColor="$cardBorder"
@@ -148,7 +148,7 @@ export function VenueSwitcher({ venues, venueId, onSelect }: Readonly<VenueSwitc
               backgroundColor="$surface"
               borderRadius={28}
               padding={16}
-              gap={6}
+              gap={8}
             >
               <ModalSafeArea edges={[]}>
                 <Text

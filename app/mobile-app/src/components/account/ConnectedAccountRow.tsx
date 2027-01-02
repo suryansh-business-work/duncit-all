@@ -35,7 +35,7 @@ export function ConnectedAccountRow({
   const { muted, success } = useThemeColors();
 
   return (
-    <YStack testID={testID} gap={6}>
+    <YStack testID={testID} gap={8}>
       <XStack alignItems="center" gap={12}>
         <MaterialIcons
           name={connected ? 'check-circle' : 'radio-button-unchecked'}
@@ -66,7 +66,7 @@ export function ConnectedAccountRow({
             onPress={busy ? undefined : onAction}
             height={36}
             alignItems="center"
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             borderRadius={999}
             backgroundColor="$dangerSoft"
             opacity={busy ? 0.5 : 1}

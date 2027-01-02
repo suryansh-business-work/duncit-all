@@ -32,7 +32,7 @@ export default function StepActions({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const controls = (
-    <Stack spacing={1.25}>
+    <Stack spacing={1}>
       {isLast && <AiCheckingIndicator visible={moderating} />}
       <Stack
         direction="row"

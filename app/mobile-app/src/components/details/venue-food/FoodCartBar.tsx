@@ -51,9 +51,9 @@ export function FoodCartBar({ price, currency, onOpen }: Readonly<Props>) {
         }
         onPress={onOpen}
         alignItems="center"
-        gap={10}
+        gap={8}
         minHeight={HEIGHT}
-        paddingHorizontal={18}
+        paddingHorizontal={16}
         borderRadius={999}
         backgroundColor="$primary"
         shadowColor="$shadowColor"

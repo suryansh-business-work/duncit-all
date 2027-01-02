@@ -34,7 +34,7 @@ export function VirtualMeetingFields({
   return (
     <YStack gap={16}>
       <OnScreen name="venue">
-        <SurfaceCard gap={14}>
+        <SurfaceCard gap={12}>
           {/* Picked, not typed: the pod page decodes codes, so hand-typed text came
             back as "Google meet". mWeb renders the same list as a MUI select. */}
           <Controller

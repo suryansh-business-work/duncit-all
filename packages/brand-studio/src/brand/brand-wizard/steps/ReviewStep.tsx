@@ -31,7 +31,7 @@ function ReviewSectionCard({ section, title, locked, notProvided, editLabel, onE
   return (
     <SectionCard title={title} action={action}>
       {appLayout ? (
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           {section.rows.map((row) => (
             <Box key={row.label} sx={{ display: 'flex', justifyContent: 'space-between', gap: 2 }}>
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>

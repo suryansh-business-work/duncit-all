@@ -23,7 +23,7 @@ export function CategorySelect({ value, onChange }: Readonly<Props>) {
   const { color: ink, muted } = useThemeColors();
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <XStack
         pressStyle={PRESS_STYLE.surface}
         testID="ticket-category"
@@ -71,7 +71,7 @@ export function CategorySelect({ value, onChange }: Readonly<Props>) {
                   setOpen(false);
                 }}
                 paddingHorizontal={12}
-                paddingVertical={11}
+                paddingVertical={12}
                 minHeight={TOUCH_TARGET}
                 alignItems="center"
                 backgroundColor={selected ? '$primary' : 'transparent'}

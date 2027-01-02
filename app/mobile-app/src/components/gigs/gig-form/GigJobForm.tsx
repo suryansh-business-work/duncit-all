@@ -68,7 +68,7 @@ export function GigJobForm({
           paddingBottom: 24 + dockRoom.height,
         }}
       >
-        <YStack gap={18} testID="gig-job-form">
+        <YStack gap={16} testID="gig-job-form">
           <GigFormProgress step={step} />
           {errorMessage ? (
             <Text role="alert" fontSize={13} color="$danger" testID="gig-form-error">

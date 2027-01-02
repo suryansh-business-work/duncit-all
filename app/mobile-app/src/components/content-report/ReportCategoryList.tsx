@@ -82,9 +82,9 @@ export function ReportCategoryList({
             aria-label={option.label}
             onPress={() => onChange(option.key)}
             alignItems="flex-start"
-            gap={10}
+            gap={8}
             minHeight={44}
-            paddingVertical={10}
+            paddingVertical={8}
             pressStyle={PRESS_STYLE.row}
           >
             <MaterialIcons

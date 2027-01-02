@@ -98,7 +98,7 @@ export default function OrderDetailPage() {
           </Typography>
           <OrderStatusNotes order={order} />
         </Stack>
-        <Stack spacing={1.25} sx={SECTION_SX}>
+        <Stack spacing={1} sx={SECTION_SX}>
           <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.orderDetail.tracking')}</Typography>
           <OrderDetailTimeline steps={buildDetailedOrderTimeline(order, t)} testId="order-timeline" />
         </Stack>

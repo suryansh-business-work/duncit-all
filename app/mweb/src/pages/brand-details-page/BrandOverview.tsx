@@ -42,7 +42,7 @@ export default function BrandOverview({ brand, onConnect }: Readonly<{ brand: Br
   const percent = brand.completion?.percent ?? 0;
   return (
     <Stack spacing={2}>
-      <Stack spacing={1.25} sx={CARD_SX} data-testid="brand-go-live">
+      <Stack spacing={1} sx={CARD_SX} data-testid="brand-go-live">
         <Typography component="h2" variant="subtitle1" sx={{ fontWeight: 700 }}>{t('partners.brandDetails.goLiveTitle')}</Typography>
         <Typography variant="body2" sx={{ color: brand.live ? 'success.main' : 'text.primary' }} data-testid="brand-go-live-status">
           {t(goLiveKey(brand, ready))}

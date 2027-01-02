@@ -28,7 +28,7 @@ export default function CoinSummaryRows({
       data-testid="coin-summary"
       sx={{
         mt: 1,
-        p: 1.25,
+        p: 1,
         borderRadius: '16px',
         border: '1px solid',
         borderColor: gold,

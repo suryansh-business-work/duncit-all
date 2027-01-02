@@ -26,7 +26,7 @@ export default function ClaimContactFooter({ contact }: Readonly<{ contact: Paym
       <Typography variant="caption" sx={{ display: 'block', mb: 1, color: 'text.secondary' }}>
         {t('mweb.payment.claim.contactNotice')}
       </Typography>
-      <Stack spacing={0.75}>
+      <Stack spacing={1}>
         <ContactRow
           icon={<PhoneOutlinedIcon fontSize="small" />}
           label={t('mweb.payment.claim.phoneLabel')}

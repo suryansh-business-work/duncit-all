@@ -38,7 +38,7 @@ export function ItemIssueTypeList({ value, onChange, error }: Readonly<Props>) {
             tabIndex={0}
             onPress={() => onChange(type)}
             alignItems="center"
-            gap={10}
+            gap={8}
             minHeight={TOUCH_TARGET}
             pressStyle={PRESS_STYLE.row}
           >

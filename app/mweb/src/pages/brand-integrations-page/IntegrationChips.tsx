@@ -13,7 +13,7 @@ export function IntegrationChips({ status }: Readonly<{ status: IntegrationStatu
   }
   return (
     <Stack spacing={0.5}>
-      <Stack direction="row" sx={{ gap: 0.75, flexWrap: 'wrap' }}>
+      <Stack direction="row" sx={{ gap: 1, flexWrap: 'wrap' }}>
         <ToneChip
           label={t(status.connected ? 'partners.brandWizard.integration.connected' : 'partners.brandWizard.integration.notConnected')}
           tone={status.connected ? 'done' : 'failed'}

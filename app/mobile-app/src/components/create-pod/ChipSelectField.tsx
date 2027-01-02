@@ -98,7 +98,7 @@ export function ChipSelectField<Value extends string = string>({
   const { t } = useTranslation();
   const { muted, onPrimary } = useThemeColors();
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <FieldLabel label={label} required={required} testID={testID} />
       {hint ? (
         <Text testID={`${testID}-hint`} fontSize={12} color="$muted">
@@ -133,8 +133,8 @@ export function ChipSelectField<Value extends string = string>({
                 // field: name and place truncate, the slot note keeps its width.
                 maxWidth="100%"
                 alignItems="center"
-                gap={6}
-                paddingHorizontal={14}
+                gap={8}
+                paddingHorizontal={12}
                 borderRadius={999}
                 backgroundColor={selected ? '$primary' : '$soft'}
                 pressStyle={PRESS_STYLE.control}

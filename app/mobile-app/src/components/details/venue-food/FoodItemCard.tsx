@@ -111,7 +111,7 @@ export function FoodItemCard({
       pressStyle={openDetails ? PRESS_STYLE.surface : undefined}
     >
       <YStack flex={1} gap={4}>
-        <XStack alignItems="center" gap={6} opacity={dim}>
+        <XStack alignItems="center" gap={8} opacity={dim}>
           <DietMark diet={item.diet} />
           <SpiceMark level={item.spice_level} />
         </XStack>
@@ -138,7 +138,7 @@ export function FoodItemCard({
             testID={`food-item-unavailable-${item.id}`}
             alignSelf="flex-start"
             borderRadius={999}
-            paddingHorizontal={10}
+            paddingHorizontal={8}
             paddingVertical={4}
             backgroundColor="$soft"
           >

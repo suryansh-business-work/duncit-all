@@ -30,7 +30,7 @@ export default function PodRatingsCard({ aspects, total, days }: Readonly<Props>
             ? `${total} ratings in the last ${days} days`
             : `No ratings in the last ${days} days`}
         </Typography>
-        <Stack spacing={1.25} sx={{ mt: 2 }}>
+        <Stack spacing={1} sx={{ mt: 2 }}>
           {aspects.map((row) => (
             <Stack
               key={row.aspect}

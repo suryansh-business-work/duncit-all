@@ -91,7 +91,7 @@ export function PodTypeCards({ form }: Readonly<{ form: CreatePodForm }>) {
   };
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <XStack gap={12} role="radiogroup">
         <TypeCard
           testID="create-pod-free"

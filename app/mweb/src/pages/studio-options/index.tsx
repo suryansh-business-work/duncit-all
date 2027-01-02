@@ -42,7 +42,7 @@ function VenueOptionsPicker({ venues, venueId, selectVenue }: Readonly<{ venues:
   const { t } = useTranslation();
   if (!canSwitchVenues(venues)) return null;
   return (
-    <Stack spacing={0.75} data-testid="studio-options-venue">
+    <Stack spacing={1} data-testid="studio-options-venue">
       <VenueSwitcher venues={venues} venueId={venueId} onChange={selectVenue} />
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {t('mweb.studioOptions.selectVenueHint')}

@@ -28,7 +28,7 @@ export default function OrderTrackingCard({ order }: Readonly<{ order: GiftCardO
 
   return (
     <Card data-testid="gift-card-order-tracking" sx={{ p: 2 }}>
-      <Stack spacing={1.25}>
+      <Stack spacing={1}>
         <Typography sx={{ fontWeight: 700 }}>{t('mweb.giftCards.trackingTitle')}</Typography>
         {a && <Fact testId="gift-card-order-ship-to" label={t('mweb.giftCards.deliverTo')} value={`${a.name} · ${address}`} />}
         {s ? (

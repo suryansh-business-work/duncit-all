@@ -55,9 +55,9 @@ export function VibeSubChip({
       tabIndex={0}
       onPress={onPress}
       height={32}
-      gap={6}
+      gap={8}
       paddingLeft={hasMark ? 6 : 14}
-      paddingRight={14}
+      paddingRight={12}
       alignItems="center"
       borderRadius={999}
       borderWidth={1}

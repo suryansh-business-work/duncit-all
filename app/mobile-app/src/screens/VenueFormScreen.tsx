@@ -46,7 +46,7 @@ function StatusNote({ venue }: Readonly<{ venue: RegistrationVenue }>) {
   if (!text[venue.status]) return null;
   const rejected = venue.status === 'REJECTED';
   return (
-    <XStack padding={spacing.card} gap={10} borderRadius={radii.md} backgroundColor="$soft">
+    <XStack padding={spacing.card} gap={8} borderRadius={radii.md} backgroundColor="$soft">
       <MaterialIcons
         name={STATUS_ICONS[venue.status]}
         size={20}

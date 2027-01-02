@@ -57,7 +57,7 @@ export function PlanFeatures({ plan, live }: Readonly<Props>) {
   return (
     <>
       {VENUE_PLAN_GROUPS.map((group) => (
-        <SurfaceCard key={group.key} testID={`venue-plan-group-${group.key}`} gap={14}>
+        <SurfaceCard key={group.key} testID={`venue-plan-group-${group.key}`} gap={12}>
           <Text role="heading" fontSize={16} fontWeight="700" color="$color">
             {t(`venuePlans.groups.${group.key}`)}
           </Text>

@@ -23,7 +23,7 @@ export function ClubContentFields({ control }: Readonly<Props>) {
   ];
 
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       {bullets.map((bullet) => (
         <Controller
           key={bullet.name}

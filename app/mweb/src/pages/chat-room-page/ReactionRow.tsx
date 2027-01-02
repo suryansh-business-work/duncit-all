@@ -29,7 +29,7 @@ export default function ReactionRow({ messageId, reactions }: Readonly<Props>) {
             border: '1px solid var(--duncit-card-border)',
             // A reaction count is a pill like a Chip, so it keeps its round ends.
             borderRadius: '999px',
-            px: 0.75,
+            px: 1,
             py: 0.125,
             ...(opening.has(group.emoji) ? {} : POP_SX),
           }}

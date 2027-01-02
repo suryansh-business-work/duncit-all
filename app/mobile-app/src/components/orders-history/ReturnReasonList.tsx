@@ -38,7 +38,7 @@ export function ReturnReasonList({ value, onChange, error }: Readonly<Props>) {
             tabIndex={0}
             onPress={() => onChange(reason.id)}
             alignItems="center"
-            gap={10}
+            gap={8}
             minHeight={TOUCH_TARGET}
             paddingVertical={8}
             pressStyle={PRESS_STYLE.row}

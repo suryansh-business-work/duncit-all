@@ -27,7 +27,7 @@ export function ProposeWindowBlock({ requestId, venueId, actions }: Readonly<Pro
   };
 
   return (
-    <YStack gap={14} testID="pod-request-propose">
+    <YStack gap={12} testID="pod-request-propose">
       <Text role="heading" fontSize={16} fontWeight="700" color="$color">
         {t('windowOffer.proposeTitle')}
       </Text>

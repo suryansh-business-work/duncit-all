@@ -68,7 +68,7 @@ function FaqResults({ results, isLoading, query, onOpen }: Readonly<FaqResultsPr
           aria-label={faq.question}
           onPress={() => onOpen(faq)}
           paddingHorizontal={16}
-          paddingVertical={14}
+          paddingVertical={12}
           borderTopWidth={index === 0 ? 0 : 1}
           borderTopColor="$borderColor"
           pressStyle={PRESS_STYLE.row}

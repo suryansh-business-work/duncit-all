@@ -95,7 +95,7 @@ export function KeepSpotDialog({
       showCloseButton={!busy}
       footer={footer}
     >
-      <YStack gap={10}>
+      <YStack gap={8}>
         <Text fontSize={14} lineHeight={22} color="$color">
           {t('mweb.podDetails.keepSpotBody', { vars: { count: attemptsLeft } })}
         </Text>

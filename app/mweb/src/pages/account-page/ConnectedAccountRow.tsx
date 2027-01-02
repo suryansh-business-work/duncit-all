@@ -50,7 +50,7 @@ export default function ConnectedAccountRow({
         }}>
         <Stack
           direction="row"
-          spacing={1.25}
+          spacing={1}
           sx={{
             alignItems: "center",
             flex: '1 1 12rem',

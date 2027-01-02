@@ -41,7 +41,7 @@ export default function ClubPodRow({
   const price = podPriceLabel(pod, currency, t('mweb.podDetails.free'));
 
   return (
-    <Card data-testid={`club-pod-row-${pod.id}`} sx={{ px: 2, py: 1.75 }}>
+    <Card data-testid={`club-pod-row-${pod.id}`} sx={{ px: 2, py: 1.5 }}>
       <Stack spacing={1}>
         <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
         <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0, alignItems: 'flex-start' }}>

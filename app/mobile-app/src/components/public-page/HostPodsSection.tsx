@@ -47,7 +47,7 @@ export function HostPodsSection({ hostUserId, name, ownPage }: Readonly<Props>) 
   }, [hostUserId]);
 
   return (
-    <YStack gap={10} testID="host-page-pods">
+    <YStack gap={8} testID="host-page-pods">
       <SectionHeader title={t('publicPage.hostPage.podsTitle', { vars: { name } })} />
       {isLoading ? (
         <Spinner {...loadingRegion} testID="host-page-pods-loading" color="$primary" />

@@ -42,7 +42,7 @@ export default function ClubAdminContactRow({ admin }: Readonly<{ admin: CreateP
   }
 
   return (
-    <Stack data-testid="club-preview-admin" direction="row" spacing={1.25} sx={{ alignItems: 'flex-start' }}>
+    <Stack data-testid="club-preview-admin" direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
       <Avatar alt="" src={admin.avatar_url ?? undefined} sx={{ width: 36, height: 36 }}>
         {(admin.name?.[0] ?? '?').toUpperCase()}
       </Avatar>
@@ -50,7 +50,7 @@ export default function ClubAdminContactRow({ admin }: Readonly<{ admin: CreateP
         <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>
           {admin.name}
         </Typography>
-        <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: 'wrap' }}>
+        <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }}>
           {chips.map((chip) => (
             <Chip
               key={chip.key}

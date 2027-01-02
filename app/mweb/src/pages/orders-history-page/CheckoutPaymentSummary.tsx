@@ -38,7 +38,7 @@ export default function CheckoutPaymentSummary({ orders, returns, payment, loadi
   const refunds = checkoutRefunds(orders, returns);
 
   return (
-    <Stack spacing={0.75} data-testid="checkout-payment">
+    <Stack spacing={1} data-testid="checkout-payment">
       <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>
         {t('mweb.podShopOrders.checkoutTitle')}
       </Typography>

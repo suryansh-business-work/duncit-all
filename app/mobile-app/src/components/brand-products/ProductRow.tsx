@@ -40,12 +40,12 @@ export function ProductRow({
   const image = product.image_url || product.images[0];
   return (
     <YStack
-      gap={10}
+      gap={8}
       paddingHorizontal={16}
-      paddingVertical={14}
+      paddingVertical={12}
       testID={`product-row-${product.id}`}
     >
-      <XStack alignItems="center" gap={10}>
+      <XStack alignItems="center" gap={8}>
         <XStack
           flex={1}
           minWidth={0}
@@ -91,7 +91,7 @@ export function ProductRow({
           role="button"
           aria-label={`${t('partners.listProductsPage.productActions')}, ${name}`}
           tabIndex={0}
-          padding={11}
+          padding={12}
           onPress={onMenu}
           pressStyle={PRESS_STYLE.row}
           testID={`product-menu-${product.id}`}

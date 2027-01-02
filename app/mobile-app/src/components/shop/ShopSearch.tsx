@@ -20,11 +20,11 @@ export function ShopSearch({ query, onChange }: Readonly<Props>) {
     <XStack
       testID="shop-search"
       alignItems="center"
-      gap={10}
+      gap={8}
       height={48}
       marginHorizontal={spacing.screen}
       marginVertical={4}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={14}
       backgroundColor="$soft"
     >

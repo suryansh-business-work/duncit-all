@@ -36,7 +36,7 @@ export function SupportAlert({ variant, message, onClose, testID }: Readonly<Pro
       testID={testID}
       alignItems="center"
       gap={8}
-      padding={10}
+      padding={8}
       borderRadius={12}
       borderWidth={1}
       borderColor={tone}

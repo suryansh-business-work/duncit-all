@@ -34,7 +34,7 @@ function ReportLine({
     ? t('mweb.podDetails.placeChargesReporting')
     : t('mweb.podDetails.placeChargesReport');
   return (
-    <YStack gap={6} aria-live="polite">
+    <YStack gap={8} aria-live="polite">
       {report.status === 'failed' ? (
         <Text testID="place-charges-report-failed" fontSize={12} color="$danger">
           {t('mweb.podDetails.placeChargesReportFailed')}
@@ -55,7 +55,7 @@ function ReportLine({
         pressStyle={PRESS_STYLE.surface}
         alignSelf="flex-start"
         alignItems="center"
-        gap={6}
+        gap={8}
         paddingVertical={8}
       >
         {pending ? (

@@ -41,7 +41,7 @@ export default function BrandLogs({ brandId }: Readonly<{ brandId: string }>) {
         {desk.rows.map((row) => {
           const card = brandLogCard(t, row);
           return (
-            <Stack key={row.id} spacing={0.75} sx={{ ...SURFACE_SX, p: 2, overflowWrap: 'anywhere' }} data-testid={`brand-log-${row.id}`}>
+            <Stack key={row.id} spacing={1} sx={{ ...SURFACE_SX, p: 2, overflowWrap: 'anywhere' }} data-testid={`brand-log-${row.id}`}>
               <Stack direction="row" sx={{ gap: 1, alignItems: 'center', justifyContent: 'space-between' }}>
                 <Typography component="h3" variant="subtitle2" sx={{ fontWeight: 700 }}>{card.title}</Typography>
                 <ToneChip label={card.action} tone={card.tone} />

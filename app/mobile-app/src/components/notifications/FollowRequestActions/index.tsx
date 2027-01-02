@@ -137,7 +137,7 @@ export function FollowRequestActions({
   const askPending = !canFollowBack(followBackStatus);
 
   return (
-    <XStack gap={8} paddingTop={10} alignItems="center" flexWrap="wrap">
+    <XStack gap={8} paddingTop={8} alignItems="center" flexWrap="wrap">
       {open ? (
         <AnswerActions
           acceptLabel={t('mweb.follow.accept')}

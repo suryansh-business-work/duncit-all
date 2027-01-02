@@ -42,7 +42,7 @@ function PanelTitle({ title, intro }: Readonly<{ title: string; intro?: string }
 export function FinancePanel({ risk }: Readonly<{ risk: PodCancellationRiskView }>) {
   const { t } = usePodDetailsTranslation();
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1}>
       <PanelTitle title={t('admin.podRisk.financeTitle')} intro={t('admin.podRisk.financeIntro')} />
       <EarningsSplitView waterfall={risk.waterfall} symbol={risk.currency_symbol} viewer="staff" />
       <Divider />
@@ -65,7 +65,7 @@ export function AttendeesPanel({ risk }: Readonly<{ risk: PodCancellationRiskVie
   const { attendees } = risk;
   const capacity = attendees.total_spots > 0 ? String(attendees.total_spots) : t('admin.podRisk.unlimitedSpots');
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1}>
       <PanelTitle title={t('admin.podRisk.attendeesTitle')} />
       <Line label={t('admin.podRisk.bookedSeats')} value={`${attendees.booked_seats} / ${capacity}`} />
       {attendees.total_spots > 0 && (

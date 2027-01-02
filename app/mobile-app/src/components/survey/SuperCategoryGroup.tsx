@@ -29,7 +29,7 @@ export function SuperCategoryGroup({
     <SurfaceCard testID={`group-${superCategory.id}`} gap={12}>
       <XStack
         alignItems="center"
-        gap={6}
+        gap={8}
         alignSelf="flex-start"
         borderRadius={999}
         paddingHorizontal={12}

@@ -13,7 +13,7 @@ const LISTING_STATE_COLORS: StatusColorMap = { APPROVED: 'success', DENIED: 'err
 export function ListingProduct({ product }: Readonly<{ product: ProductListingRow }>) {
   const { t } = useTranslation();
   return (
-  <Stack direction="row" spacing={1.25} sx={{
+  <Stack direction="row" spacing={1} sx={{
     alignItems: "center"
   }}>
     <Box

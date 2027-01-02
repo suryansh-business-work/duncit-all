@@ -72,7 +72,7 @@ export function AccountProfileHeader({
         tabIndex={0}
         onPress={onEdit}
         height={40}
-        paddingHorizontal={18}
+        paddingHorizontal={16}
         borderRadius={20}
         alignItems="center"
         backgroundColor="$surface"

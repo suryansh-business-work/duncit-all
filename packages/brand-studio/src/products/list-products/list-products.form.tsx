@@ -114,7 +114,7 @@ export default function ListProductsForm({ brandId, product = null, onSaved, Act
 
   const phone = Boolean(ActionsFrame);
   const stepContent = (index: number) => (
-    <Stack spacing={2.25}>
+    <Stack spacing={2}>
       <StepBody
         step={index}
         brandId={brandId}
@@ -153,7 +153,7 @@ export default function ListProductsForm({ brandId, product = null, onSaved, Act
     </Stepper>
   );
   const formBody = (
-    <Stack spacing={2.25} component="form" onSubmit={onSubmit}>
+    <Stack spacing={2} component="form" onSubmit={onSubmit}>
       {submitted && (
         <Alert severity="success">
           {editing ? t('partners.listProductsPage.updatedNotice') : t('partners.listProductsPage.submittedNotice')}

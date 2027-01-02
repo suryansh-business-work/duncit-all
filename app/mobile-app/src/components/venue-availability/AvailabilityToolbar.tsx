@@ -82,7 +82,7 @@ export function AvailabilityToolbar({
   return (
     <YStack gap={12} testID="availability-toolbar">
       <XStack alignItems="center" justifyContent="space-between" gap={8} flexWrap="wrap">
-        <XStack gap={6} role="radiogroup" aria-label={t('availability.toolbar.calendarView')}>
+        <XStack gap={8} role="radiogroup" aria-label={t('availability.toolbar.calendarView')}>
           {VIEWS.map((option) => (
             <SelectChip
               key={option}

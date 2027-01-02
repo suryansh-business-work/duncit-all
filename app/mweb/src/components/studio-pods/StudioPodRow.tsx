@@ -101,11 +101,11 @@ export default function StudioPodRow({
       data-testid={testId}
       direction="row"
       spacing={0.5}
-      sx={{ alignItems: 'flex-start', py: 1.75 }}
+      sx={{ alignItems: 'flex-start', py: 1.5 }}
     >
       <RowSurface onOpen={open}>
-        <Stack spacing={0.75}>
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+        <Stack spacing={1}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <Typography sx={{ flex: 1, fontSize: '0.9375rem', fontWeight: 600 }} noWrap>
               {pod.pod_title}
             </Typography>
@@ -144,7 +144,7 @@ export default function StudioPodRow({
             />
           </Box>
 
-          <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25 }}>
+          <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
             <PodFact
               label={t('mweb.studioPods.spots')}
               value={`${pod.attendee_count}/${pod.no_of_spots}`}

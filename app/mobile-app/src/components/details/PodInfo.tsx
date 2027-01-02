@@ -44,7 +44,7 @@ function Chip({
     <XStack
       testID={testID}
       alignItems="center"
-      gap={6}
+      gap={8}
       height={32}
       borderRadius={999}
       paddingHorizontal={12}

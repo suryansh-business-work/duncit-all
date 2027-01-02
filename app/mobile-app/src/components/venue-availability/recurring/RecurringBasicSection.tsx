@@ -30,7 +30,7 @@ export function RecurringBasicSection({ form, patch, settings }: Readonly<Props>
   const lastDay = addDays(now, maxDays);
 
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <DateTimePickerField
         testID="recurring-start-date"
         label={t('availability.startDate')}

@@ -35,7 +35,7 @@ export function ChannelLinkCard({ channel, icon, name, summary, onPress }: Reado
       tabIndex={0}
       onPress={onPress}
       paddingHorizontal={16}
-      paddingVertical={14}
+      paddingVertical={12}
       alignItems="center"
       gap={16}
       pressStyle={PRESS_STYLE.row}

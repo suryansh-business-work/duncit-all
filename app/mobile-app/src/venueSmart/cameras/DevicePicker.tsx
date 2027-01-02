@@ -45,7 +45,7 @@ export function DevicePicker({ venueId, labelKey, value, onChange, error }: Read
   return (
     <LoadStates state={devices} testID="venue-smart-camera-devices">
       {options.length === 0 ? (
-        <YStack gap={10} testID="venue-smart-camera-no-devices">
+        <YStack gap={8} testID="venue-smart-camera-no-devices">
           <Text fontSize={14} color="$color">
             {t('venueSmartCameras.cameras.form.noDevices')}
           </Text>

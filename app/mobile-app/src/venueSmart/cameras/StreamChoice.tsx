@@ -73,7 +73,7 @@ export function StreamChoice({
         onChange={pickBrand}
       />
       {known ? (
-        <YStack gap={6}>
+        <YStack gap={8}>
           <StatementChoice<VenueStreamQuality>
             testID="venue-smart-camera-stream"
             label={t('venueSmartCameras.cameras.form.stream')}

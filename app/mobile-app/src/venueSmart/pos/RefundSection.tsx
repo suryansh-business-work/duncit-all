@@ -52,8 +52,8 @@ export function RefundSection({ venueId, bill, onBill }: Readonly<Props>) {
     <YStack gap={12} testID="pos-refunds">
       <SectionTitle>{t('venueSmartPos.refund.heading')}</SectionTitle>
       {bill.refunds.map((refund) => (
-        <SurfaceCard key={refund.id} testID={`pos-refund-${refund.id}`} gap={10} padding={14}>
-          <XStack justifyContent="space-between" gap={10}>
+        <SurfaceCard key={refund.id} testID={`pos-refund-${refund.id}`} gap={8} padding={12}>
+          <XStack justifyContent="space-between" gap={8}>
             <YStack flex={1} gap={2}>
               <Text fontSize={16} fontWeight="700" color="$color">
                 {money(refund.amount_paise)} · {t(`venueSmartPos.refundMethod.${refund.method}`)}

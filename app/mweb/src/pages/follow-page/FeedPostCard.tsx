@@ -51,7 +51,7 @@ export default function FeedPostCard({
         <Stack
           data-testid={`feed-author-${post.id}`}
           direction="row"
-          spacing={1.25}
+          spacing={1}
           component={RouterLink}
           to={header.to}
           sx={{

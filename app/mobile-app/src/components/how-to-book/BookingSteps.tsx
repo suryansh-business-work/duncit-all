@@ -36,7 +36,7 @@ export function BookingSteps({ steps }: Readonly<{ steps: BookingStep[] }>) {
                 <YStack flex={1} width={2} backgroundColor="$cardBorder" />
               ) : null}
             </YStack>
-            <YStack flex={1} paddingBottom={22} gap={2}>
+            <YStack flex={1} paddingBottom={24} gap={2}>
               <Text role="heading" fontSize={16} fontWeight="700" color="$color">
                 {step.title}
               </Text>

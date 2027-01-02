@@ -30,7 +30,7 @@ export default function BannerKitPhotoRow({ control, list, index, url, count, on
   ];
 
   return (
-    <Box component="li" data-testid={`banner-kit-${list}-row-${index}`} sx={{ display: 'flex', gap: 1.25, alignItems: 'flex-start' }}>
+    <Box component="li" data-testid={`banner-kit-${list}-row-${index}`} sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}>
       <Box
         component="img"
         src={url}

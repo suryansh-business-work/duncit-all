@@ -69,9 +69,9 @@ export function TicketAttachments({
           aria-disabled={disabled}
           onPress={disabled ? undefined : () => fireAndForget(add())}
           alignItems="center"
-          gap={6}
-          paddingHorizontal={10}
-          paddingVertical={6}
+          gap={8}
+          paddingHorizontal={8}
+          paddingVertical={8}
           borderRadius={999}
           borderWidth={1}
           borderColor="$borderColor"

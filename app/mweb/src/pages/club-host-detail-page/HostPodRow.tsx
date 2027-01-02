@@ -36,7 +36,7 @@ export default function HostPodRow({ pod, to }: Readonly<{ pod: ClubHostPodRow; 
             {formatDateTime(pod.pod_date_time)}
           </Typography>
         </Stack>
-        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25 }}>
+        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
           <FactLine value={String(pod.pod_attendees?.length ?? 0)} label={t('mweb.studioPods.attendees')} />
           <FactLine value={String(pod.no_of_spots ?? 0)} label={t('mweb.studioPods.spots')} />
         </Stack>

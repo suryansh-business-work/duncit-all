@@ -74,7 +74,7 @@ export function FoodMenuTables({
   };
 
   return (
-    <YStack gap={10} testID="food-menu-tables">
+    <YStack gap={8} testID="food-menu-tables">
       {titled ? (
         <Text role="heading" fontSize={15} fontWeight="700" color="$color">
           {t('venueFoodOwner.tables.title')}

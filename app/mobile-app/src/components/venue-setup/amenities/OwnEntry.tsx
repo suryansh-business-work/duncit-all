@@ -49,7 +49,7 @@ function OwnEntryForm({
       tabIndex={0}
       hitSlop={8}
       marginTop={28}
-      padding={6}
+      padding={8}
       pressStyle={PRESS_STYLE.inline}
       onPress={onPress}
     >

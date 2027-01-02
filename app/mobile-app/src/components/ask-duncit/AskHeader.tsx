@@ -32,10 +32,10 @@ export function AskHeader({
   const { t } = useTranslation();
   const goBack = useGoBack();
   return (
-    <XStack alignItems="center" gap={6} paddingHorizontal={spacing.screen} paddingVertical={8}>
+    <XStack alignItems="center" gap={8} paddingHorizontal={spacing.screen} paddingVertical={8}>
       <AskBackButton onPress={goBack} />
       <YStack flex={1} minWidth={0} paddingLeft={2}>
-        <XStack alignItems="center" gap={6} minWidth={0}>
+        <XStack alignItems="center" gap={8} minWidth={0}>
           <Text
             fontSize={16}
             fontWeight="700"

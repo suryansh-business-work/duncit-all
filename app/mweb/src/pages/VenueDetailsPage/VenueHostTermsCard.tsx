@@ -91,7 +91,7 @@ function HostTermsDetail({ venueId, suitsHost, lines }: Readonly<{ venueId: stri
         {t('availability.hostTerms.hint')}
       </Typography>
       {lines.length > 0 ? (
-        <Stack component="ul" spacing={0.75} sx={{ m: 0, p: 0, listStyle: 'none' }}>
+        <Stack component="ul" spacing={1} sx={{ m: 0, p: 0, listStyle: 'none' }}>
           {lines.map((line) => (
             <Stack component="li" key={line.id} direction="row" spacing={1} sx={{ alignItems: 'flex-start' }} data-testid={`venue-host-terms-${line.id}`}>
               <CheckCircleOutlineIcon aria-hidden sx={{ fontSize: 18, color: 'brand.main', mt: '1px' }} />

@@ -20,7 +20,7 @@ function Legend({ tables }: Readonly<{ tables: readonly FloorTable[] }>) {
   return (
     <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 2, alignItems: 'center' }} data-testid="occupancy-legend">
       {venueTableStatusCounts(tables).map(({ status, count }) => (
-        <Stack key={status} direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+        <Stack key={status} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <Box aria-hidden sx={{ width: 14, height: 14, borderRadius: 0.5, border: 2, borderColor: `${STATUS_TONE[status]}.main` }} />
           <Typography variant="body2" data-testid={`occupancy-count-${status}`}>
             {t('venueSmartWebFloor.liveDesk.occupancy.legend', { vars: { status: t(venueTableStatusKey(status)), count } })}

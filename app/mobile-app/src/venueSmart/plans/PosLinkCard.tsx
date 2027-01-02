@@ -31,7 +31,7 @@ export function PosLinkCard({ venueId, features }: Readonly<Props>) {
     });
   const share = () => action.run(() => Share.share({ message: link }));
   return (
-    <SurfaceCard testID="venue-plan-pos-link" gap={10}>
+    <SurfaceCard testID="venue-plan-pos-link" gap={8}>
       <Text role="heading" fontSize={16} fontWeight="700" color="$color">
         {t('venuePlans.posLink.heading')}
       </Text>
@@ -41,7 +41,7 @@ export function PosLinkCard({ venueId, features }: Readonly<Props>) {
       <Text selectable fontSize={14} color="$color">
         {link}
       </Text>
-      <XStack gap={10} flexWrap="wrap">
+      <XStack gap={8} flexWrap="wrap">
         <DuncitButton
           testID="venue-plan-pos-copy"
           label={t('venuePlans.posLink.copy')}

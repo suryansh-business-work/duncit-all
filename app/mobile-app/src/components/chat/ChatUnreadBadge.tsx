@@ -17,7 +17,7 @@ export function ChatUnreadBadge({
       aria-label={t('mweb.chats.unread', { count: count ?? 0, vars: { count: count ?? 0 } })}
       minWidth={22}
       height={22}
-      paddingHorizontal={6}
+      paddingHorizontal={8}
       borderRadius={11}
       backgroundColor="$primary"
       alignItems="center"

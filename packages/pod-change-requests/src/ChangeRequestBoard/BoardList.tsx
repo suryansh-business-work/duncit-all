@@ -36,7 +36,7 @@ export default function BoardList({
   onWithdraw?: (row: PodChangeRow) => void;
 }>) {
   return (
-    <Stack data-testid={testId} spacing={1.25}>
+    <Stack data-testid={testId} spacing={1}>
       <Stack>
         <Typography
           data-testid={`${testId}-title`}

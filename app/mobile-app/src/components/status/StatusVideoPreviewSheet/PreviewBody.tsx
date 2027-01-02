@@ -99,7 +99,7 @@ export function PreviewBody({
               Videos can be up to {MAX_STORY_VIDEO_SECONDS} seconds long. Pick the{' '}
               {MAX_STORY_VIDEO_SECONDS}s you want to post.
             </Text>
-            <XStack alignItems="center" justifyContent="center" gap={14}>
+            <XStack alignItems="center" justifyContent="center" gap={12}>
               <StepButton
                 testID="story-trim-earlier"
                 icon="chevron-left"

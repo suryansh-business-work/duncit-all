@@ -63,7 +63,7 @@ export function BrandLogs({ brandId }: Readonly<{ brandId: string }>) {
         {desk.rows.map((row) => {
           const card = brandLogCard(t, row);
           return (
-            <SurfaceCard key={row.id} gap={6} testID={`brand-log-${row.id}`}>
+            <SurfaceCard key={row.id} gap={8} testID={`brand-log-${row.id}`}>
               <XStack gap={8} alignItems="center" justifyContent="space-between">
                 <Text flex={1} fontSize={14} fontWeight="700" color="$color">
                   {card.title}

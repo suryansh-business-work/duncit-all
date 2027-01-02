@@ -22,7 +22,7 @@ export function OfflineCounter({ venueId, registerId }: Readonly<CounterProps>) 
   const { warning } = useThemeColors();
   const [starting, setStarting] = useState(false);
   return (
-    <SurfaceCard testID="pos-offline" gap={14}>
+    <SurfaceCard testID="pos-offline" gap={12}>
       <XStack alignItems="center" gap={8}>
         <MaterialIcons name="cloud-off" size={20} color={warning} />
         <Text flex={1} fontSize={16} fontWeight="700" color="$color" role="heading">

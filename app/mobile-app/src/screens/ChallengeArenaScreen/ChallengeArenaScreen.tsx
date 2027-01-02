@@ -45,7 +45,7 @@ function LiveBody({
 
   return (
     <YStack gap={16}>
-      <XStack gap={10} alignItems="center" flexWrap="wrap">
+      <XStack gap={8} alignItems="center" flexWrap="wrap">
         <Text
           fontSize={13}
           fontWeight="700"
@@ -66,7 +66,7 @@ function LiveBody({
         .map((tool) => (
           <ChallengeClock key={tool.instance_id} tool={tool} receivedAt={receivedAt} large />
         ))}
-      <YStack gap={6}>
+      <YStack gap={8}>
         <Text fontSize={17} fontWeight="800" color="$color" role="heading">
           {t('mweb.challenge.leaderboard')}
         </Text>

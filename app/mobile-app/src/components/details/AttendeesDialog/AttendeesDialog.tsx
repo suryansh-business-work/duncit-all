@@ -93,7 +93,7 @@ export function AttendeesDialog({
               </XStack>
               <ScrollView showsVerticalScrollIndicator={false}>
                 {people.length === 0 ? (
-                  <Text testID="attendees-dialog-empty" fontSize={13} color="$muted" padding={10}>
+                  <Text testID="attendees-dialog-empty" fontSize={13} color="$muted" padding={8}>
                     {t('mweb.podDetails.noAttendeesYet')}
                   </Text>
                 ) : (
@@ -107,8 +107,8 @@ export function AttendeesDialog({
                   ))
                 )}
                 {spotFills.length > 0 ? (
-                  <YStack paddingTop={6} gap={2}>
-                    <Text fontSize={11.5} fontWeight="600" color="$muted" paddingHorizontal={10}>
+                  <YStack paddingTop={8} gap={2}>
+                    <Text fontSize={11.5} fontWeight="600" color="$muted" paddingHorizontal={8}>
                       {spotFilledTitle}
                     </Text>
                     {spotFills.map((fill) => (

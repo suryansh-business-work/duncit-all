@@ -53,7 +53,7 @@ export function OwnVenueReviewCard({ podId, venue, onSent }: Readonly<Props>) {
 
   return (
     <YStack gap={8}>
-      <SurfaceCard testID="own-venue-review" gap={10}>
+      <SurfaceCard testID="own-venue-review" gap={8}>
         <XStack gap={12} alignItems="flex-start">
           <MaterialIcons name={state.icon} size={24} color={colors[state.tone]} />
           <YStack flex={1} gap={4}>

@@ -35,7 +35,7 @@ function AttendeeLine({ row, statusLabel, statusColor, joined, divided, t }: Rea
     <XStack
       alignItems="flex-start"
       gap={12}
-      paddingVertical={10}
+      paddingVertical={8}
       borderTopWidth={divided ? 1 : 0}
       borderTopColor="$borderColor"
       testID={testID}

@@ -31,7 +31,7 @@ export function CouponCard({ coupon, onCopy }: Readonly<Props>) {
         <YStack
           backgroundColor="$primary"
           borderRadius={999}
-          paddingHorizontal={10}
+          paddingHorizontal={8}
           paddingVertical={4}
         >
           <Text fontSize={12} fontWeight="600" color={onPrimary}>

@@ -61,9 +61,9 @@ export function ChatNewBanner() {
       right={12}
       zIndex={1000}
       alignItems="center"
-      gap={10}
-      paddingHorizontal={14}
-      paddingVertical={10}
+      gap={8}
+      paddingHorizontal={12}
+      paddingVertical={8}
       borderRadius={16}
       borderWidth={1}
       borderColor="$cardBorder"

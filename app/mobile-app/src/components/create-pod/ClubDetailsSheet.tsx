@@ -26,7 +26,7 @@ function ClubExtras({ details }: Readonly<{ details: CreatePodClubDetails }>) {
   const { t } = useTranslation();
   const { warning } = useThemeColors();
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <XStack testID="club-preview-rating" alignItems="center" gap={4}>
         <MaterialIcons name="star" size={16} color={warning} />
         {details.ratings_count > 0 ? (
@@ -42,7 +42,7 @@ function ClubExtras({ details }: Readonly<{ details: CreatePodClubDetails }>) {
         )}
       </XStack>
       <ClubSocialLinks club={details} />
-      <YStack gap={10}>
+      <YStack gap={8}>
         <Text fontSize={14} fontWeight="600" color="$color" role="heading">
           {t('mweb.createPod.clubAdmins')}
         </Text>
@@ -146,7 +146,7 @@ export function ClubDetailsSheet({ club, open, onClose }: Readonly<Props>) {
                 </XStack>
               </XStack>
               <ScrollView showsVerticalScrollIndicator={false}>
-                <YStack gap={14}>
+                <YStack gap={12}>
                   {images.length > 0 ? (
                     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                       <XStack gap={8}>

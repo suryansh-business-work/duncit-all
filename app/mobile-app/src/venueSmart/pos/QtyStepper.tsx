@@ -65,7 +65,7 @@ export function QtyStepper({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <XStack alignItems="center" gap={10} testID={testID}>
+    <XStack alignItems="center" gap={8} testID={testID}>
       <StepButton
         icon="remove"
         testID={`${testID}-less`}

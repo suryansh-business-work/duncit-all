@@ -32,8 +32,8 @@ function Numbers({ data }: Readonly<{ data: Analytics }>) {
   const { t } = useTranslation();
   const money = (amount: number) => formatMoney(amount, { symbol: data.currency_symbol });
   return (
-    <YStack gap={14}>
-      <XStack gap={10} flexWrap="wrap">
+    <YStack gap={12}>
+      <XStack gap={8} flexWrap="wrap">
         <Metric label={t('partners.listProductsPage.productViews')} value={data.total_views} />
         <Metric label={t('partners.listProductsPage.totalClicks')} value={data.total_clicks} />
         <Metric label={t('shell.nav.orders')} value={data.orders} />

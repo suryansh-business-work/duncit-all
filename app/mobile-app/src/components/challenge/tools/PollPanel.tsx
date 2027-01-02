@@ -22,7 +22,7 @@ export function PollPanel({ challenge, tool, actions }: Readonly<PanelProps>) {
   return (
     <ToolCard icon="poll" title={tool.label} testID={`challenge-poll-${tool.instance_id}`}>
       {pollResults(tool).map((option) => (
-        <YStack key={option.key} gap={6}>
+        <YStack key={option.key} gap={8}>
           <XStack alignItems="center" gap={8}>
             <YStack flex={1}>
               {canVote ? (

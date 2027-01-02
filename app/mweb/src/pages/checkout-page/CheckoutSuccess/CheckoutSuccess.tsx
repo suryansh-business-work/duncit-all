@@ -128,7 +128,7 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
           />
         )}
         {invoiceError && <Alert severity="error" data-testid="invoice-error">{invoiceError}</Alert>}
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           {pod?.id && (
             <DuncitButton
               fullWidth

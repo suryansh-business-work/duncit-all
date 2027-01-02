@@ -37,7 +37,7 @@ function HostReach({
   const { accent } = useThemeColors();
   const id = request.slot_id;
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <Text fontSize={12} color="$muted">
         {t('mweb.venueSlotRequests.contact')}
       </Text>
@@ -105,7 +105,7 @@ export function SlotRequestCard({ request, answers, onChat }: Readonly<Props>) {
   );
 
   return (
-    <SurfaceCard gap={14} testID={`slot-request-${request.slot_id}`}>
+    <SurfaceCard gap={12} testID={`slot-request-${request.slot_id}`}>
       <XStack alignItems="flex-start" gap={8}>
         <YStack flex={1} gap={2}>
           <Text fontSize={16} fontWeight="600" color="$color" numberOfLines={1}>
@@ -118,7 +118,7 @@ export function SlotRequestCard({ request, answers, onChat }: Readonly<Props>) {
         {/* An offer names where it stands itself (OfferSummary); an old request only waits. */}
         {offer ? null : (
           <XStack
-            paddingHorizontal={10}
+            paddingHorizontal={8}
             paddingVertical={4}
             borderRadius={999}
             backgroundColor="$warning"
@@ -144,7 +144,7 @@ export function SlotRequestCard({ request, answers, onChat }: Readonly<Props>) {
         </YStack>
       ) : null}
 
-      <YStack gap={10}>
+      <YStack gap={8}>
         <Detail label={t('mweb.common.venue')} value={request.venue_name} />
         <Detail label={t('mweb.venueSlotRequests.slot')} value={slotWindow} />
         {request.pod_is_free || offer ? null : (

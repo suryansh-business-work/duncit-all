@@ -76,7 +76,7 @@ export function VenuePendingCard({
           alignItems="center"
           gap={4}
           height={28}
-          paddingHorizontal={10}
+          paddingHorizontal={8}
           borderRadius={999}
           borderWidth={1}
           borderColor="$borderColor"

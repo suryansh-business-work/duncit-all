@@ -30,12 +30,12 @@ function AppliedCoupon({ cart, currency, disabled, onRemove }: Readonly<Omit<Pro
   // In paise, as the cart is priced, so the shortfall never shows a float's tail.
   const short = (Math.round(coupon.min_order_amount * 100) - price.subtotalPaise) / 100;
   return (
-    <YStack gap={6} testID="food-coupon">
+    <YStack gap={8} testID="food-coupon">
       <XStack
         testID="food-coupon-applied"
         alignItems="center"
         gap={8}
-        paddingLeft={14}
+        paddingLeft={12}
         borderRadius={FIELD_RADIUS}
         borderWidth={1}
         borderColor="$borderColor"
@@ -96,7 +96,7 @@ export function FoodCouponField({ box, cart, currency, disabled, onRemove }: Rea
   const message = box.error ?? (box.removed ? t('mweb.venueFood.coupon.removed') : null);
   const apply = () => fireAndForget(box.apply());
   return (
-    <YStack gap={6} testID="food-coupon">
+    <YStack gap={8} testID="food-coupon">
       <Field label={label} testID="food-coupon-field">
         <XStack gap={8} alignItems="center">
           <Input

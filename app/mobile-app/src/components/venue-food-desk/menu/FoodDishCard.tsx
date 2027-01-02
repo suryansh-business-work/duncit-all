@@ -50,7 +50,7 @@ export function FoodDishCard({
     dishError?.category?.message;
 
   return (
-    <SurfaceCard testID={`food-dish-${index}`} gap={10}>
+    <SurfaceCard testID={`food-dish-${index}`} gap={8}>
       <XStack justifyContent="space-between" alignItems="center" gap={8}>
         <YStack flex={1} gap={2}>
           <Text fontSize={15} fontWeight="700" color="$color" numberOfLines={2}>

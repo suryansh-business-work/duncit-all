@@ -45,7 +45,7 @@ export default function AskDuncitHandoverForm({ formId, onSubmit }: Readonly<Pro
         control={control}
         name="team"
         render={({ field, fieldState }) => (
-          <Stack spacing={0.75}>
+          <Stack spacing={1}>
             <Typography id="ask-duncit-team-label" variant="subtitle2" sx={{ color: 'text.secondary' }}>
               {t('askDuncit.handover.teamLabel')}
             </Typography>

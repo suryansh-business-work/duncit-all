@@ -39,7 +39,7 @@ export function WeekdayChips({ value, onChange, weeklyOff = [], testID }: Readon
   };
 
   return (
-    <YStack gap={6} testID={testID}>
+    <YStack gap={8} testID={testID}>
       <XStack alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={4}>
         <FieldLabel label={t('availability.recurring.repeatOn')} />
         <XStack gap={2}>
@@ -56,7 +56,7 @@ export function WeekdayChips({ value, onChange, weeklyOff = [], testID }: Readon
         </XStack>
       </XStack>
       <XStack
-        gap={6}
+        gap={8}
         flexWrap="wrap"
         role="group"
         aria-label={t('availability.recurring.repeatOnDays')}

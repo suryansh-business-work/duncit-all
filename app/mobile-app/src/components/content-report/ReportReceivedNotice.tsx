@@ -25,7 +25,7 @@ export function ReportReceivedNotice({ reportNo }: Readonly<Props>) {
       testID="report-content-received"
       role="alert"
       alignItems="center"
-      gap={10}
+      gap={8}
       paddingVertical={12}
     >
       <MaterialIcons name="check-circle-outline" size={40} color={primary} />

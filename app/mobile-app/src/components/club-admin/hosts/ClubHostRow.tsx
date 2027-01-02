@@ -32,7 +32,7 @@ export function ClubHostRow({ host, lastPod, testID, onOpen }: Readonly<Props>) 
   const { muted, warning } = useThemeColors();
 
   return (
-    <YStack testID={testID} gap={10} paddingHorizontal={16} paddingVertical={14}>
+    <YStack testID={testID} gap={8} paddingHorizontal={16} paddingVertical={12}>
       <XStack
         testID={`${testID}-open`}
         tabIndex={0}

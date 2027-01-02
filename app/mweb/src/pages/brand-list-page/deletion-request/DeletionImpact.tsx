@@ -34,7 +34,7 @@ export default function DeletionImpact({ preview }: Readonly<{ preview: Deletion
       <Typography variant="body2">{t('partners.deletionRequest.howItWorks')}</Typography>
       <Typography variant="body2">{t('partners.deletionRequest.brandWaitsForProducts')}</Typography>
       {orders.length > 0 && (
-        <Stack spacing={0.75} data-testid="deletion-orders">
+        <Stack spacing={1} data-testid="deletion-orders">
           <Typography component="h3" variant="subtitle2" sx={{ fontWeight: 700 }}>{t('partners.deletionRequest.ordersHeading')}</Typography>
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>{t('partners.deletionRequest.ordersRefundHint')}</Typography>
           {orders.map((order) => (
@@ -63,7 +63,7 @@ export default function DeletionImpact({ preview }: Readonly<{ preview: Deletion
         </Stack>
       )}
       {products.length > 0 && (
-        <Stack spacing={0.75} data-testid="deletion-products">
+        <Stack spacing={1} data-testid="deletion-products">
           <Typography component="h3" variant="subtitle2" sx={{ fontWeight: 700 }}>
             {t('partners.deletionRequest.productsHeading', { vars: { count: products.length } })}
           </Typography>

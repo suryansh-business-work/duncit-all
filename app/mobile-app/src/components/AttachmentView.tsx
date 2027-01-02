@@ -22,7 +22,7 @@ function FileCard({ info }: Readonly<{ info: AttachmentInfo }>) {
       onPress={() => Linking.openURL(info.url)}
       alignItems="center"
       gap={8}
-      padding={10}
+      padding={8}
       maxWidth={240}
       borderRadius={14}
       backgroundColor="$soft"

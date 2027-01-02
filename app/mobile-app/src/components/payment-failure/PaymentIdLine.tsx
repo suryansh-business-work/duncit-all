@@ -29,7 +29,7 @@ export function PaymentIdLine({ paymentId }: Readonly<{ paymentId: string }>) {
 
   return (
     <YStack alignItems="center" gap={2} testID="payment-transaction-id">
-      <XStack alignItems="center" gap={6} maxWidth="100%">
+      <XStack alignItems="center" gap={8} maxWidth="100%">
         <Text
           selectable
           flexShrink={1}

@@ -52,7 +52,7 @@ export function KotReprintDialog({ open, bill, onClose }: Readonly<Props>) {
       subtitle={t('venueSmartPos.kot.body')}
       closeLabel={t('venueSmartPos.common.close')}
     >
-      <YStack gap={10}>
+      <YStack gap={8}>
         {billTickets(bill).map((ticket, index) => (
           <SurfaceCard key={ticket.kotId} gap={8} testID={`pos-kot-${ticket.kotId}`}>
             <Text fontSize={15} fontWeight="700" color="$color">

@@ -114,7 +114,7 @@ export default function BadgeDetailsSheet({
               variant="determinate"
               value={pct ?? 100}
               aria-label={t('mweb.badges.progressLabel')}
-              sx={{ mt: 0.75 }}
+              sx={{ mt: 1 }}
             />
           </Box>
         )}

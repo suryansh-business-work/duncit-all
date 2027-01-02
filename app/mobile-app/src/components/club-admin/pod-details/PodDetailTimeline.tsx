@@ -19,7 +19,7 @@ import { PodDetailSection } from './PodDetailSection';
  * has ONE look on the phone (rule 34). */
 function ActivityEntry({ log, when }: Readonly<{ log: PodAuditLog; when: string }>) {
   return (
-    <YStack paddingBottom={10} borderTopWidth={1} borderTopColor="$borderColor">
+    <YStack paddingBottom={8} borderTopWidth={1} borderTopColor="$borderColor">
       <AuditLogRow log={log} when={when} testID={`club-pod-detail-activity-${log.id}`} />
       <YStack paddingHorizontal={16}>
         <AuditLogChanges log={log} testID={`club-pod-detail-activity-${log.id}-changes`} />

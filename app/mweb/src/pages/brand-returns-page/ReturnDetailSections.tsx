@@ -12,7 +12,7 @@ import type { BrandReturn } from './queries';
 
 function DetailSection({ title, children }: Readonly<{ title: string; children: ReactNode }>) {
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography component="h3" variant="subtitle2" sx={{ fontWeight: 700 }}>{title}</Typography>
       {children}
     </Stack>

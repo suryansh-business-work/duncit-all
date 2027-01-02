@@ -91,7 +91,7 @@ export function FeedbackForm({ submitting, errorMessage, onSubmit }: Readonly<Pr
       }
     >
       <SurfaceCard testID="feedback-form" gap={16}>
-        <YStack gap={6}>
+        <YStack gap={8}>
           <FieldLabel>{t('mweb.common.category')}</FieldLabel>
           {loading && config.categories.length === 0 ? (
             <Spinner
@@ -117,7 +117,7 @@ export function FeedbackForm({ submitting, errorMessage, onSubmit }: Readonly<Pr
                     onPress={() => setCategory(option.label)}
                     height={36}
                     alignItems="center"
-                    paddingHorizontal={14}
+                    paddingHorizontal={12}
                     borderRadius={999}
                     backgroundColor={selected ? '$primary' : '$soft'}
                     pressStyle={PRESS_STYLE.control}

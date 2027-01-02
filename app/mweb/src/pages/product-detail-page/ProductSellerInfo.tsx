@@ -34,7 +34,7 @@ export default function ProductSellerInfo({ terms, withDelivery = false }: Reado
               data-testid={`product-seller-${row.key}`}
               direction="row"
               spacing={2}
-              sx={{ justifyContent: 'space-between', py: 1.25, borderTop: 1, borderColor: 'divider' }}
+              sx={{ justifyContent: 'space-between', py: 1, borderTop: 1, borderColor: 'divider' }}
             >
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 {row.label}

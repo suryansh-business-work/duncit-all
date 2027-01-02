@@ -60,7 +60,7 @@ export default function StepFooterBar({
         ]}
       >
         {notice}
-        <Stack direction="row" spacing={1.25}>
+        <Stack direction="row" spacing={1}>
           {/* Step 1 has nowhere to go back to, so it shows no Back at all. */}
           {isFirst ? null : (
             <DuncitButton

@@ -93,7 +93,7 @@ export function SimpleBarChart({
       testID={testID}
       role="img"
       aria-label={summary}
-      gap={10}
+      gap={8}
       alignItems="flex-end"
       height={height}
       paddingTop={8}

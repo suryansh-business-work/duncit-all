@@ -49,12 +49,12 @@ export function CheckoutPaymentSummary({
   const firstOrder = orders[0];
 
   return (
-    <YStack gap={6} testID="checkout-payment">
+    <YStack gap={8} testID="checkout-payment">
       <Text role="heading" fontSize={14} fontWeight="700" color="$color">
         {t('mweb.podShopOrders.checkoutTitle')}
       </Text>
       {failed && !payment ? (
-        <YStack gap={6} alignItems="flex-start" testID="checkout-payment-error">
+        <YStack gap={8} alignItems="flex-start" testID="checkout-payment-error">
           <Text role="alert" fontSize={13} color="$danger">
             {t('mweb.podShopOrders.paymentLoadFailed')}
           </Text>

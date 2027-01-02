@@ -25,7 +25,7 @@ function TableBox({ table }: Readonly<{ table: FloorTable }>) {
       aria-label={`${table.label}, ${t(venueTableStatusKey(table.status))}`}
       minWidth={64}
       paddingHorizontal={12}
-      paddingVertical={10}
+      paddingVertical={8}
       alignItems="center"
       borderRadius={12}
       borderWidth={2}

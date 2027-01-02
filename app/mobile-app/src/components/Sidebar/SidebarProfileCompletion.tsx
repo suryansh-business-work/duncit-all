@@ -14,7 +14,7 @@ export function SidebarProfileCompletion({
   const { t } = useTranslation();
   const label = t('mweb.sidebar.profileProgress', { vars: { pct: percent } });
   return (
-    <XStack testID="profile-completion" alignItems="center" gap={12} paddingTop={14}>
+    <XStack testID="profile-completion" alignItems="center" gap={12} paddingTop={12}>
       <YStack flex={1} minWidth={0} gap={8}>
         <Text numberOfLines={1} fontSize={13} fontWeight="600" color="$color">
           {label}
@@ -46,7 +46,7 @@ export function SidebarProfileCompletion({
         alignItems="center"
         borderRadius={999}
         backgroundColor="$primary"
-        paddingHorizontal={14}
+        paddingHorizontal={12}
         pressStyle={PRESS_STYLE.solid}
       >
         <Text fontSize={13} fontWeight="600" color="$onPrimary">

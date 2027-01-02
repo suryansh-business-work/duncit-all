@@ -104,7 +104,7 @@ export function SearchClubCard({ result, categoryName, onOpenClub, onOpenPod }: 
                     {categoryName}
                   </Text>
                 ) : null}
-                <XStack alignItems="center" gap={3}>
+                <XStack alignItems="center" gap={4}>
                   <MaterialIcons name="people" size={14} color={muted} />
                   <Text fontSize={12} fontWeight="500" color="$muted" numberOfLines={1}>
                     {followersText(followers)}

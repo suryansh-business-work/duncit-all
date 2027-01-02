@@ -15,7 +15,7 @@ function PlanCard({ plan, ctaHint }: Readonly<{ plan: MembershipPlanData; ctaHin
   return (
     <Card
       data-testid={`membership-plan-${plan.key}`}
-      sx={{ display: 'flex', flexDirection: 'column', gap: 0.75, p: 2 }}
+      sx={{ display: 'flex', flexDirection: 'column', gap: 1, p: 2 }}
     >
       <Stack
         direction="row"
@@ -58,7 +58,7 @@ function PlanCard({ plan, ctaHint }: Readonly<{ plan: MembershipPlanData; ctaHin
       {/* Disabled while membership is coming soon. A disabled MUI button
           swallows pointer events, so the tooltip needs a wrapper to hang on. */}
       <Tooltip title={ctaHint}>
-        <Box sx={{ mt: 1.25 }}>
+        <Box sx={{ mt: 1 }}>
           <DuncitButton
             fullWidth
             variant="outlined"

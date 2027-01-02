@@ -85,7 +85,7 @@ export default function CoinHistoryList({ transactions }: Readonly<Props>) {
   const gold = coinGold(theme.palette.mode);
 
   return (
-    <Stack data-testid="coin-history-list" spacing={1.25}>
+    <Stack data-testid="coin-history-list" spacing={1}>
       <GroupLabel testId="coin-history-list-header" title={t('mweb.coin.historyTitle')} />
       <Card sx={{ px: 2, py: 0.5 }}>
         {transactions.length === 0 ? (

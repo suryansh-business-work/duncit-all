@@ -31,7 +31,7 @@ export default function PodProductOrderItem({ order }: Readonly<{ order: Product
     <Box data-testid={`po-item-${order.id}`} sx={{ bgcolor: 'action.hover', borderRadius: '16px', p: 1.5 }}>
       <Stack
         direction="row"
-        spacing={0.75}
+        spacing={1}
         sx={{
           alignItems: "center",
           flexWrap: "wrap",

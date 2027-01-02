@@ -11,7 +11,7 @@ export function GigContactCard({ contact }: Readonly<{ contact: GigContact }>) {
   const { t } = useTranslation();
 
   return (
-    <SurfaceCard gap={10} testID="gig-contact">
+    <SurfaceCard gap={8} testID="gig-contact">
       <Text fontSize={13} fontWeight="700" color="$color">
         {t('gigJobs.contact.title')}
       </Text>

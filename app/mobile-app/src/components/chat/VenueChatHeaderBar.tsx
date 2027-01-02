@@ -89,7 +89,7 @@ export function VenueChatHeaderBar({ counterpart, venueSide, onBack, onContact }
           aria-label={t('availability.offers.chat.contact')}
           onPress={onContact}
           alignItems="center"
-          gap={6}
+          gap={8}
           minHeight={40}
           paddingHorizontal={12}
           borderRadius={radii.pill}

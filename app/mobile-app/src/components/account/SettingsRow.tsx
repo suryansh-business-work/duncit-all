@@ -51,7 +51,7 @@ export function SettingsRow({
       gap={16}
       minHeight={64}
       paddingHorizontal={16}
-      paddingVertical={10}
+      paddingVertical={8}
       {...press}
     >
       <MaterialIcons name={icon} size={24} color={tone === 'danger' ? danger : accent} />

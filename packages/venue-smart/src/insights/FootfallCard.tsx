@@ -16,7 +16,7 @@ function FootfallFigures({ footfall }: Readonly<{ footfall: Footfall }>) {
   const bars = venueFootfallHourlyBars(footfall.hourly);
   return (
     <Stack spacing={2}>
-      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25 }}>
+      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
         <Figure testId="footfall-in" label={t('venueSmartCameras.insights.footfall.in')} value={footfall.total_in} />
         <Figure testId="footfall-out" label={t('venueSmartCameras.insights.footfall.out')} value={footfall.total_out} />
         <Figure testId="footfall-inside" label={t('venueSmartCameras.insights.footfall.insideNow')} value={footfall.inside_now} strong />

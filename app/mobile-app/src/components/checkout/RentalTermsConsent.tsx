@@ -70,7 +70,7 @@ export function RentalTermsConsent({ rentals }: Readonly<{ rentals: CheckoutRent
         title={t('venueRentals.guest.termsTitle')}
         closeLabel={t('mweb.common.close')}
       >
-        <YStack gap={14}>
+        <YStack gap={12}>
           {terms ? (
             <YStack gap={4}>
               <Text fontSize={13.5} fontWeight="700" color="$color">

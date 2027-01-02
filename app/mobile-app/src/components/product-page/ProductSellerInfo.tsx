@@ -38,7 +38,7 @@ export function ProductSellerInfo({ terms, withDelivery = false }: Readonly<Prop
               testID={`product-seller-${row.key}`}
               justifyContent="space-between"
               gap={16}
-              paddingVertical={10}
+              paddingVertical={8}
               borderTopWidth={1}
               borderColor="$borderColor"
             >

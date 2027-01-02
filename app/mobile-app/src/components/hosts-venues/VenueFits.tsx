@@ -58,9 +58,9 @@ export function VenueFitsToggle({
       onPress={onPress}
       alignSelf="flex-start"
       alignItems="center"
-      gap={6}
+      gap={8}
       height={36}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={999}
       borderWidth={1}
       borderColor="$success"

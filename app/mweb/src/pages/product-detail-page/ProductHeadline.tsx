@@ -30,7 +30,7 @@ export default function ProductHeadline({ brandName, name, price, mrp }: Readonl
       >
         {name}
       </Typography>
-      <Stack direction="row" spacing={1.5} sx={{ mt: 0.75, alignItems: 'baseline' }}>
+      <Stack direction="row" spacing={1.5} sx={{ mt: 1, alignItems: 'baseline' }}>
         <Typography data-testid="product-detail-price" sx={{ fontSize: 24, fontWeight: 700, lineHeight: '30px' }}>
           {formatRupees(price)}
         </Typography>

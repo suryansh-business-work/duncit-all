@@ -72,7 +72,7 @@ function CancelPodDialog({ pod, onClose, onCancelled }: Readonly<Props>) {
 
   const dismiss = busy ? undefined : onClose;
   const footer = (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <DuncitButton
           testID="venue-cancel-pod-keep"

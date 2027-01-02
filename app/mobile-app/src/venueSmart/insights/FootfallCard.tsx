@@ -22,7 +22,7 @@ function GapWarnings({ gaps }: Readonly<{ gaps: Footfall['gaps'] }>) {
     <YStack
       testID="venue-smart-footfall-gaps"
       role="alert"
-      gap={6}
+      gap={8}
       padding={12}
       borderRadius={16}
       backgroundColor="$soft"
@@ -46,8 +46,8 @@ function FootfallFigures({ footfall }: Readonly<{ footfall: Footfall }>) {
   const { formatDateTime } = useDateFormat();
   const bars = venueFootfallHourlyBars(footfall.hourly);
   return (
-    <YStack gap={14}>
-      <XStack gap={10} flexWrap="wrap">
+    <YStack gap={12}>
+      <XStack gap={8} flexWrap="wrap">
         <Figure
           testID="venue-smart-footfall-in"
           label={t('venueSmartCameras.insights.footfall.in')}
@@ -73,7 +73,7 @@ function FootfallFigures({ footfall }: Readonly<{ footfall: Footfall }>) {
           : t('venueSmartCameras.insights.footfall.noVisitors')}
       </Text>
       {bars.length > 0 ? (
-        <YStack gap={6}>
+        <YStack gap={8}>
           <Text fontSize={13} color="$muted">
             {t('venueSmartCameras.insights.footfall.byHour')}
           </Text>

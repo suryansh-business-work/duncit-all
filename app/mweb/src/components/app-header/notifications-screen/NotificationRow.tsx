@@ -80,7 +80,7 @@ export default function NotificationRow({
         aria-busy={busy}
         sx={{
           px: 2,
-          py: 1.75,
+          py: 1.5,
           cursor: busy ? 'progress' : 'pointer',
           '&:focus-visible': { outline: '2px solid', outlineColor: 'accent.main', outlineOffset: -2 },
         }}
@@ -96,7 +96,7 @@ export default function NotificationRow({
             <RowIcon fontSize="small" />
           </Avatar>
           <Box sx={{ minWidth: 0, flex: 1 }}>
-            <Stack direction="row" spacing={0.75} sx={{
+            <Stack direction="row" spacing={1} sx={{
               alignItems: "center"
             }}>
               <Typography
@@ -133,7 +133,7 @@ export default function NotificationRow({
         </Stack>
       </Box>
       {hasActions && (
-        <Box sx={{ pl: 8.5, pr: 2, mt: -1.75, pb: 1.75 }}>
+        <Box sx={{ pl: 8.5, pr: 2, mt: -1.75, pb: 1.5 }}>
           <FollowRequestActions
             actionType={notification?.action_type}
             requestId={notification?.action_ref_id}

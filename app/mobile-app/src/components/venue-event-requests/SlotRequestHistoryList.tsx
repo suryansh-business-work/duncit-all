@@ -37,7 +37,7 @@ export function SlotRequestHistoryList({ rows, isLoading, error }: Readonly<Prop
         const approved = row.decision === 'APPROVED';
         return (
           <RiseItem key={row.slot_id} index={index}>
-            <SurfaceCard gap={6} testID={`slot-request-history-${row.slot_id}`}>
+            <SurfaceCard gap={8} testID={`slot-request-history-${row.slot_id}`}>
               <XStack justifyContent="space-between" alignItems="center" gap={8}>
                 <Text flex={1} fontSize={15} fontWeight="600" color="$color" numberOfLines={2}>
                   {row.pod_title}

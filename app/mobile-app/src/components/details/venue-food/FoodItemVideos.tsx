@@ -43,7 +43,7 @@ export function FoodItemVideos({ item }: Readonly<Props>) {
         borderRadius={999}
         borderWidth={1}
         borderColor="$borderColor"
-        paddingHorizontal={10}
+        paddingHorizontal={8}
         paddingVertical={4}
       >
         <MaterialIcons name="play-circle-outline" size={16} color={color} />

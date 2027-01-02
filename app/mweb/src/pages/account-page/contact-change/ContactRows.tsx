@@ -57,7 +57,7 @@ function ContactRow({ channel, labels, value, verified, onChange }: Readonly<Row
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {copy.name}
         </Typography>
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', minWidth: 0 }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0 }}>
           <Typography
             data-testid={`contact-change-${channel}-value`}
             noWrap

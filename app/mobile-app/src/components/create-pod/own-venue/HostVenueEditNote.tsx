@@ -11,7 +11,7 @@ import type { CreatePodForm } from '../create-pod.types';
 export function HostVenueEditNote({ form }: Readonly<{ form: CreatePodForm }>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <WarningBanner
         testID="host-venue-edit-note"
         text={t('mweb.createPod.ownVenue.adminNote', {

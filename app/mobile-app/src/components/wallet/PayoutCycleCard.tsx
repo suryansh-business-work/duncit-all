@@ -63,7 +63,7 @@ export function PayoutCycleCard({ choice, fallback, onSaved }: Readonly<Props>) 
   };
 
   return (
-    <SurfaceCard gap={10} padding={20} testID="wallet-payout-cycle">
+    <SurfaceCard gap={8} padding={20} testID="wallet-payout-cycle">
       <Text role="heading" fontSize={15} fontWeight="600" color="$color">
         {t('withdraw.cycle.title')}
       </Text>
@@ -83,7 +83,7 @@ export function PayoutCycleCard({ choice, fallback, onSaved }: Readonly<Props>) 
             onPress={busy || current === c ? undefined : () => fireAndForget(pick(c))}
             minHeight={44}
             alignItems="center"
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             borderRadius={14}
             borderWidth={1}
             borderColor={current === c ? '$primary' : '$borderColor'}

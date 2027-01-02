@@ -47,7 +47,7 @@ export function HealthRemarkRow({ adjustment, onAppeal }: Readonly<Props>) {
       gap={12}
       alignItems="center"
       paddingHorizontal={16}
-      paddingVertical={14}
+      paddingVertical={12}
     >
       <XStack
         flex={1}
@@ -60,7 +60,7 @@ export function HealthRemarkRow({ adjustment, onAppeal }: Readonly<Props>) {
           minWidth={44}
           justifyContent="center"
           borderRadius={999}
-          paddingHorizontal={10}
+          paddingHorizontal={8}
           paddingVertical={4}
           backgroundColor={positive ? semantic.success : semantic.error}
         >

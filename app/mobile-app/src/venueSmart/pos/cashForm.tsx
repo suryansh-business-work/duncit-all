@@ -44,7 +44,7 @@ export type CashForm = ReturnType<typeof useCashForm>;
 export function CashFields({ amount, cash }: Readonly<{ amount: number; cash: CashForm }>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <MoneyRow label={t('venueSmartPos.cash.due')} value={money(amount)} strong />
       {amount > 0 ? (
         <>

@@ -53,7 +53,7 @@ export function AmenityGroup({ group, value, onChange, search, limits }: Readonl
       <Text fontSize={12} color="$muted">
         {group.hint}
       </Text>
-      <XStack gap={6} flexWrap="wrap" role="group" aria-label={group.label}>
+      <XStack gap={8} flexWrap="wrap" role="group" aria-label={group.label}>
         {options.map((option) => (
           <SelectChip
             key={option}
@@ -77,7 +77,7 @@ export function AmenityGroup({ group, value, onChange, search, limits }: Readonl
             alignItems="center"
             gap={4}
             minHeight={36}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             borderRadius={999}
             backgroundColor="$primary"
           >

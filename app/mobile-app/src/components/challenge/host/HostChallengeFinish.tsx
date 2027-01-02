@@ -68,7 +68,7 @@ export function HostChallengeFinish({ challenge, actions }: Readonly<Props>) {
         />
       )}
       {finished && !challenge.result && (
-        <YStack gap={10}>
+        <YStack gap={8}>
           <NoticeCard tone="info" title={t('mweb.challenge.reviewBeforePublish')} />
           <ChallengeStandings standings={challenge.standings} />
           <DuncitButton

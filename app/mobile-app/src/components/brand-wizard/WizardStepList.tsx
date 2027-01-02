@@ -56,7 +56,7 @@ export function WizardStepList({ active, states, problems, locked, onOpen }: Rea
             gap={12}
             minHeight={52}
             paddingHorizontal={16}
-            paddingVertical={10}
+            paddingVertical={8}
             borderTopWidth={index === 0 ? 0 : 1}
             borderColor="$borderColor"
             backgroundColor={current ? '$soft' : undefined}

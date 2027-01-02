@@ -27,7 +27,7 @@ export function CategorySummaryBanner({
       testID="category-banner"
       alignItems="center"
       justifyContent="space-between"
-      gap={10}
+      gap={8}
       paddingHorizontal={16}
       paddingVertical={12}
       marginHorizontal={16}
@@ -56,7 +56,7 @@ export function CategorySummaryBanner({
         alignItems="center"
         gap={4}
         paddingVertical={4}
-        paddingHorizontal={6}
+        paddingHorizontal={8}
       >
         <MaterialIcons name="edit" size={14} color={accent} />
         <Text fontSize={12} fontWeight="600" color={accent}>

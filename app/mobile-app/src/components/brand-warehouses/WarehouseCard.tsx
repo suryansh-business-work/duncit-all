@@ -71,7 +71,7 @@ export function WarehouseCard({
   return (
     <YStack opacity={active ? 1 : 0.85} testID={`pickup-card-${w.id}`}>
       <WarehouseRow warehouse={w} />
-      <YStack gap={6} paddingHorizontal={16} paddingBottom={12}>
+      <YStack gap={8} paddingHorizontal={16} paddingBottom={12}>
         {active ? null : (
           <XStack>
             <ToneChip

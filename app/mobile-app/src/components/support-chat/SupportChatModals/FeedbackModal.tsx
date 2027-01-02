@@ -18,7 +18,7 @@ interface ScaleProps {
 /** The tappable 1-5 emoji row (B8). */
 function EmojiScale({ rating, onPick }: Readonly<ScaleProps>) {
   return (
-    <XStack gap={6} justifyContent="center">
+    <XStack gap={8} justifyContent="center">
       {FEEDBACK_SCALE.map((o) => (
         <YStack
           key={o.value}

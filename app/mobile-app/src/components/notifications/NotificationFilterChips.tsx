@@ -40,7 +40,7 @@ export function NotificationFilterChips({ chips, value, onChange }: Readonly<Pro
             onPress={() => onChange(chip.key)}
             alignItems="center"
             height={36}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             borderRadius={999}
             backgroundColor={active ? '$primary' : '$surface'}
             pressStyle={PRESS_STYLE.control}

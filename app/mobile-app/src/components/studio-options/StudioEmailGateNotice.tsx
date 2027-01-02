@@ -20,7 +20,7 @@ export function StudioEmailGateNotice({
     <YStack
       testID={testID}
       role="alert"
-      gap={6}
+      gap={8}
       padding={16}
       borderRadius={24}
       borderWidth={1}
@@ -34,7 +34,7 @@ export function StudioEmailGateNotice({
         {t(STUDIO_EMAIL_GATE_KEYS.body)}
       </Text>
       {onVerify ? (
-        <YStack paddingTop={6}>
+        <YStack paddingTop={8}>
           <PrimaryButton
             testID={`${testID}-action`}
             label={t(STUDIO_EMAIL_GATE_KEYS.action)}

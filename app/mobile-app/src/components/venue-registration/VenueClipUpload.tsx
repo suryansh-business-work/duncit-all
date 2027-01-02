@@ -21,7 +21,7 @@ export function VenueClipUpload({ name, onUploaded }: Readonly<Props>) {
   const settings = useUploadSettings();
   const upload = useMediaUpload(VENUE_VIDEO_FOLDER, onUploaded);
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <DuncitButton
         testID="venue-video-upload"
         label={t('venueFoodOwner.videos.upload')}

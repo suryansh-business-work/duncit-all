@@ -15,7 +15,7 @@ interface BarProps {
  * while its later pages stream in. Twin of mWeb's `ContactsProgress` (rule 27). */
 export function ContactsProgress({ label, percent, testID }: Readonly<BarProps>) {
   return (
-    <YStack gap={6} testID={testID}>
+    <YStack gap={8} testID={testID}>
       <Text fontSize={12.5} color="$muted">
         {label}
       </Text>

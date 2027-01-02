@@ -42,7 +42,7 @@ export function FoodBeforePay({ venueId, gstCharged }: Readonly<Props>) {
       ))}
       {copy.rules.map((rule) => (
         <XStack key={rule.key} gap={8} testID={`food-before-pay-${rule.key}`}>
-          <YStack width={5} height={5} marginTop={7} borderRadius={999} backgroundColor="$muted" />
+          <YStack width={5} height={5} marginTop={8} borderRadius={999} backgroundColor="$muted" />
           <Text flex={1} fontSize={13.5} color="$color">
             {rule.text}
           </Text>

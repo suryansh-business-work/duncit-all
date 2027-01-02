@@ -36,7 +36,7 @@ function OrderRow({ order }: Readonly<{ order: GiftCardOrderRow }>) {
               {formatDateTime(order.created_at)}
             </Typography>
           </Stack>
-          <Stack spacing={0.75} sx={{ alignItems: 'flex-end' }}>
+          <Stack spacing={1} sx={{ alignItems: 'flex-end' }}>
             <Typography sx={{ fontWeight: 700 }}>{formatMoney(order.total, { symbol: order.currency_symbol })}</Typography>
             <OrderStatusChip order={order} />
           </Stack>

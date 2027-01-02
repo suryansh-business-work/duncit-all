@@ -104,7 +104,7 @@ export function PodShopReturnSheet({ order, onClose, onRequested }: Readonly<Pro
       }
     >
       <YStack gap={12} testID="pod-shop-return-form">
-        <YStack gap={6} role="group" aria-label={t('mweb.podShopReturns.itemsLabel')}>
+        <YStack gap={8} role="group" aria-label={t('mweb.podShopReturns.itemsLabel')}>
           <Text fontSize={12} fontWeight="600" color="$muted">
             {t('mweb.podShopReturns.itemsLabel')}
           </Text>

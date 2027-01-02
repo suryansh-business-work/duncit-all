@@ -33,7 +33,7 @@ function Action({ icon, label, url, testID, iconOnly = false }: Readonly<ActionP
       borderRadius={22}
       alignItems="center"
       justifyContent="center"
-      gap={6}
+      gap={8}
       backgroundColor="$soft"
       pressStyle={PRESS_STYLE.control}
     >

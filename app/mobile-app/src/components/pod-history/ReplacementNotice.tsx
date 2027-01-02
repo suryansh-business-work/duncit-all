@@ -22,7 +22,7 @@ export function ReplacementNotice({ deductionPct }: Readonly<Props>) {
 
   return (
     <YStack gap={4} testID="ph-replacement">
-      <XStack alignItems="center" gap={6}>
+      <XStack alignItems="center" gap={8}>
         <Text fontSize={13} fontWeight="600" color="$color">
           {t('mweb.podHistory.findingReplacement')}
         </Text>

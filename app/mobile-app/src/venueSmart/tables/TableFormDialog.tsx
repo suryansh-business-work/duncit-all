@@ -56,13 +56,13 @@ export function TableFormDialog({ open, venueId, table, onClose, onSaved }: Read
   });
 
   const footer = (
-    <YStack gap={10}>
+    <YStack gap={8}>
       {save.error ? (
         <Text role="alert" testID="table-form-error" fontSize={13} color="$danger">
           {save.error}
         </Text>
       ) : null}
-      <XStack gap={10}>
+      <XStack gap={8}>
         <YStack flex={1}>
           <DuncitButton
             testID="table-form-cancel"
@@ -96,7 +96,7 @@ export function TableFormDialog({ open, venueId, table, onClose, onSaved }: Read
       dismissOnBackdrop={save.busy === null}
       footer={footer}
     >
-      <YStack gap={14}>
+      <YStack gap={12}>
         <FormTextField
           control={control}
           name="label"

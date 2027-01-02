@@ -80,7 +80,7 @@ export function TutorialPlayerControls({
   const language = t(TUTORIAL_CAPTION_LABEL_KEYS[captions.choice]);
   const spoken = t(TUTORIAL_LANGUAGE_LABEL_KEYS[audio.language]);
   return (
-    <XStack gap={6} justifyContent="flex-end" alignItems="center" flexWrap="wrap">
+    <XStack gap={8} justifyContent="flex-end" alignItems="center" flexWrap="wrap">
       {audio.available.length > 1 ? (
         <ControlChip
           testID={`tutorial-audio-${id}`}

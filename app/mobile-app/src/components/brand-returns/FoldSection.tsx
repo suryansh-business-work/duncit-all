@@ -56,7 +56,7 @@ export function FoldSection({
         <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={20} color={primary} />
       </XStack>
       {open ? (
-        <YStack gap={6} paddingBottom={12}>
+        <YStack gap={8} paddingBottom={12}>
           {children}
         </YStack>
       ) : null}

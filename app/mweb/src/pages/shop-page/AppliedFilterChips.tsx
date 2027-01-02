@@ -38,7 +38,7 @@ export default function AppliedFilterChips({ filters }: Readonly<{ filters: Shop
   return (
     <Box
       data-testid="shop-applied"
-      sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, px: `${spacing.screen}px`, pb: 1.75 }}
+      sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, px: `${spacing.screen}px`, pb: 1.5 }}
     >
       {applied.map((item) => (
         <Chip

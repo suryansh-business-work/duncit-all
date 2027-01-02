@@ -22,7 +22,7 @@ function DocCard({ info }: Readonly<{ info: AttachmentInfo }>) {
       label={
         <Stack
           direction="row"
-          spacing={0.75}
+          spacing={1}
           sx={{
             alignItems: "center",
             maxWidth: 200
@@ -71,7 +71,7 @@ interface Props {
 export default function AttachmentList({ urls, size = 56 }: Readonly<Props>) {
   if (!urls.length) return null;
   return (
-    <Stack data-testid="attachment-list" direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 0.75, mt: 0.75 }}>
+    <Stack data-testid="attachment-list" direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1, mt: 1 }}>
       {urls.map((url) => {
         const info = describeAttachment(url);
         if (info.kind === 'image') {

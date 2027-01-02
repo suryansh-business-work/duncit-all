@@ -130,7 +130,7 @@ export function TimeChipRows({
         {t('mweb.createPod.timeHeading')}
       </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <XStack gap={6}>
+        <XStack gap={8}>
           {chips.map((chip) => (
             <TimeChip
               key={chip.hour}
@@ -154,7 +154,7 @@ export function TimeChipRows({
             ariaLabel={t('mweb.createPod.minuteAria', { vars: { minute: m } })}
             selected={m === minute}
             blocked={isMinuteBlocked(m)}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             onPress={() => onMinute(m)}
           >
             :{pad2(m)}
@@ -168,7 +168,7 @@ export function TimeChipRows({
                 ariaLabel={meridiemLabel[meridiem]}
                 selected={meridiem === active}
                 blocked={hourChips(true, meridiem).every((chip) => isHourBlocked(chip.hour))}
-                paddingHorizontal={14}
+                paddingHorizontal={12}
                 onPress={() => pickMeridiem(meridiem)}
               >
                 {meridiemLabel[meridiem]}

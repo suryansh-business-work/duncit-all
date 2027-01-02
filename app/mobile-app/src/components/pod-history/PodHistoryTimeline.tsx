@@ -39,7 +39,7 @@ function TimelineNode({ node, depth }: Readonly<{ node: PodTimelineNode; depth: 
 
   return (
     <YStack paddingLeft={depth === 0 ? 0 : 18}>
-      <XStack gap={10} alignItems="flex-start" paddingVertical={5}>
+      <XStack gap={8} alignItems="flex-start" paddingVertical={4}>
         {/* The rail into a nested branch — what makes "this followed from that"
             visible without a second column. */}
         {depth > 0 ? (

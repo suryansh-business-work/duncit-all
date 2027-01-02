@@ -20,7 +20,7 @@ export function ClubMomentsPreview({
   if (moments.length === 0) return null;
 
   return (
-    <YStack gap={10} testID="club-moments-preview">
+    <YStack gap={8} testID="club-moments-preview">
       <SectionHeader
         title={t('mweb.clubDetailsPage.moments')}
         actionLabel={t('mweb.home.seeAll')}

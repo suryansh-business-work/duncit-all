@@ -34,7 +34,7 @@ export default function LiveNow({ venueId, isOn }: Readonly<{ venueId: string; i
   const tables = floor.data?.venueFloorStats;
   return (
     <HomeCard title={t('venueSmartCameras.insights.live.title')} testId="venue-smart-live-card">
-      <Stack direction="row" sx={[{ flexWrap: 'wrap', gap: 1.25 }, liveFiguresSx]}>
+      <Stack direction="row" sx={[{ flexWrap: 'wrap', gap: 1 }, liveFiguresSx]}>
         {footfallOn ? (
           <LoadState loading={!people} error={people ? null : footfall.error} failedKey={FAILED} onRetry={reread(footfall.refetch, 'homeFootfall')} testId="venue-smart-live-footfall">
             {people ? (

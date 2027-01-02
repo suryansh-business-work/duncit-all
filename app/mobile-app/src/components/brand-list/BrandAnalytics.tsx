@@ -60,7 +60,7 @@ function TrendBars({ analytics }: Readonly<{ analytics: Analytics }>) {
 function TopProducts({ analytics }: Readonly<{ analytics: Analytics }>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={10} testID="brand-analytics-top">
+    <YStack gap={8} testID="brand-analytics-top">
       <Heading text={t('shell.brandConsole.topTitle')} />
       {analytics.top_products.length === 0 ? (
         <Text fontSize={13} color="$muted">
@@ -122,7 +122,7 @@ export function BrandAnalytics({ brandId }: Readonly<{ brandId: string }>) {
         testID="brand-analytics"
       >
         {analytics ? (
-          <YStack gap={18}>
+          <YStack gap={16}>
             <Text fontSize={13} color="$muted" testID="brand-analytics-since">
               {t('shell.brandConsole.analyticsSince', {
                 vars: { date: formatDate(analytics.since) },
@@ -133,7 +133,7 @@ export function BrandAnalytics({ brandId }: Readonly<{ brandId: string }>) {
                 {t('shell.brandConsole.analyticsEmpty', { vars: { days: analytics.days } })}
               </Text>
             ) : null}
-            <XStack gap={10} flexWrap="wrap">
+            <XStack gap={8} flexWrap="wrap">
               {brandAnalyticsTiles(t, analytics).map((tile) => (
                 <YStack
                   key={tile.id}

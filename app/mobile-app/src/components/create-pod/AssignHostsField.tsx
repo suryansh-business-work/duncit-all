@@ -89,7 +89,7 @@ export function AssignHostsField({ hosts, onChange, search }: Readonly<Props>) {
   const label = t('mweb.studioPods.hosts');
 
   return (
-    <SurfaceCard gap={10} testID="create-pod-hosts">
+    <SurfaceCard gap={8} testID="create-pod-hosts">
       <FieldLabel label={label} testID="create-pod-hosts" />
       <Text fontSize={12} color="$muted">
         {t('clubAdmin.editor.hostNote')}
@@ -137,7 +137,7 @@ export function AssignHostsField({ hosts, onChange, search }: Readonly<Props>) {
             aria-label={host.full_name}
             onPress={() => add(host)}
             alignItems="center"
-            gap={10}
+            gap={8}
             padding={12}
             borderRadius={16}
             backgroundColor="$soft"

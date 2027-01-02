@@ -30,7 +30,7 @@ export function MarketingAskBanner({ userId, onChoose }: Readonly<Props>) {
       alignItems="center"
       gap={12}
       paddingHorizontal={16}
-      paddingVertical={14}
+      paddingVertical={12}
     >
       <Text flex={1} fontSize={14} fontWeight="600" color="$color">
         {t('privacy.marketing.askTitle')}

@@ -27,7 +27,7 @@ const ROW_SX = {
   width: '100%',
   minHeight: 64,
   px: 2,
-  py: 1.25,
+  py: 1,
   textAlign: 'left',
 } as const;
 

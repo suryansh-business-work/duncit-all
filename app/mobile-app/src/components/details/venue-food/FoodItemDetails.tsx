@@ -112,7 +112,7 @@ export function FoodItemDetails({ venue, item, action }: Readonly<Props>) {
             labels={labels}
             testID={`food-item-details-${item.id}-notice`}
           />
-          <XStack alignItems="center" gap={6}>
+          <XStack alignItems="center" gap={8}>
             <DietMark diet={item.diet} />
             <SpiceMark level={item.spice_level} showNone />
           </XStack>
@@ -126,7 +126,7 @@ export function FoodItemDetails({ venue, item, action }: Readonly<Props>) {
               testID="food-item-details-unavailable"
               alignSelf="flex-start"
               borderRadius={999}
-              paddingHorizontal={10}
+              paddingHorizontal={8}
               paddingVertical={4}
               backgroundColor="$soft"
             >

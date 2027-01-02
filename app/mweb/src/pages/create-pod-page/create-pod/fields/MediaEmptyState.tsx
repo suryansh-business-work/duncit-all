@@ -16,7 +16,7 @@ export default function MediaEmptyState({ buttonLabel, error, onOpen }: Readonly
 
   if (buttonLabel) {
     return (
-      <Stack spacing={0.75}>
+      <Stack spacing={1}>
         <DuncitButton
           data-testid="media-upload-add"
           variant="contained"

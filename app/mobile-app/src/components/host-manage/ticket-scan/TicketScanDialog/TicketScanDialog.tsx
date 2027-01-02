@@ -92,7 +92,7 @@ export function TicketScanDialog({
               maxHeight="88%"
               backgroundColor="$background"
               borderRadius={28}
-              padding={18}
+              padding={16}
             >
               <ModalSafeArea edges={[]} style={SHEET_SAFE_AREA}>
                 <Text
@@ -108,14 +108,14 @@ export function TicketScanDialog({
                   fontSize={12.5}
                   color="$muted"
                   paddingTop={2}
-                  paddingBottom={10}
+                  paddingBottom={8}
                   numberOfLines={1}
                 >
                   {pod?.pod_title}
                 </Text>
 
                 <ScrollView showsVerticalScrollIndicator={false}>
-                  <YStack gap={12} paddingBottom={6}>
+                  <YStack gap={12} paddingBottom={8}>
                     <TicketScanBody
                       pod={pod}
                       scan={scan}

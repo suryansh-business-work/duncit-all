@@ -124,7 +124,7 @@ export default function ProductDetailPage() {
         )}
       </Box>
       <Stack
-        spacing={1.75}
+        spacing={1.5}
         sx={{
           position: 'relative',
           flex: 1,

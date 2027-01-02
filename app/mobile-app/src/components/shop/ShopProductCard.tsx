@@ -99,7 +99,7 @@ export function ShopProductCard({
           >
             {product.product_name}
           </Text>
-          <XStack alignItems="center" justifyContent="space-between" gap={6} marginTop={2}>
+          <XStack alignItems="center" justifyContent="space-between" gap={8} marginTop={2}>
             <Text
               testID={`shop-product-price-${product.id}`}
               fontSize={15}

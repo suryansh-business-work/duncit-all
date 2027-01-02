@@ -35,7 +35,7 @@ function SavedRow({
 }: Readonly<{ testID: string; label: string; amount: number; currency: string }>) {
   if (amount <= 0) return null;
   return (
-    <YStack testID={testID} gap={10}>
+    <YStack testID={testID} gap={8}>
       <Divider />
       <Row label={label} value={`− ${formatMoney(currency, amount)}`} />
     </YStack>
@@ -50,7 +50,7 @@ function SavedRow({
 export function CheckoutReceiptCard({ payment }: Readonly<{ payment: ReceiptPayment }>) {
   const { t } = useTranslation();
   return (
-    <SurfaceCard alignSelf="stretch" gap={10}>
+    <SurfaceCard alignSelf="stretch" gap={8}>
       <Row
         label={t('mweb.checkout.amountPaid')}
         value={formatMoney(payment.currency_symbol, payment.total)}

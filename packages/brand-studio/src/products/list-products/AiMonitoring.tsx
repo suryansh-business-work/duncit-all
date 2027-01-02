@@ -49,12 +49,12 @@ export function AiMonitoringChip() {
           <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1.5 }}>
             {t('partners.listProductsPage.aiCheckIntro')}
           </Typography>
-          <Stack spacing={1.25}>
+          <Stack spacing={1}>
             {scannedItems(t).map((item) => (
               <Stack
                 key={item.key}
                 spacing={0.25}
-                sx={{ p: 1.25, borderRadius: 2, bgcolor: 'action.hover' }}
+                sx={{ p: 1, borderRadius: 2, bgcolor: 'action.hover' }}
               >
                 <Typography variant="body2" sx={{ fontWeight: 700 }}>
                   {item.label}

@@ -38,7 +38,7 @@ function ItemRow({
       alignItems="center"
       gap={12}
       minHeight={52}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={16}
       borderWidth={1}
       borderColor={picked ? '$primary' : '$cardBorder'}

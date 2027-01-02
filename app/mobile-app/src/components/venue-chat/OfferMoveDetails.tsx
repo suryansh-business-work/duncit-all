@@ -59,7 +59,7 @@ export function OfferMoveDetails({ move, side, podIsFree, open, freeNote = '' }:
   };
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <Text testID="offer-move-terms" fontSize={14} fontWeight="700" color="$color">
         {offerTermsText(t, move.model, move.rate)}
       </Text>

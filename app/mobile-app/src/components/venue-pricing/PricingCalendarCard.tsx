@@ -104,7 +104,7 @@ export function PricingCalendarCard(props: Readonly<Props>) {
         </Text>
       ) : null}
       {props.isLoading ? <Spinner testID="pricing-calendar-loading" color="$primary" /> : null}
-      <YStack gap={6} role="radiogroup">
+      <YStack gap={8} role="radiogroup">
         <WeekdayHeader initials={weekdayInitials(fmt)} />
         {viewCells('month', anchor).map((row) => {
           const rowKey = row.find(Boolean) ?? '';

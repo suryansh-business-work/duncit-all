@@ -40,7 +40,7 @@ export default function GigFilters({ categories, cities, value, onChange }: Read
           alignItems: 'center',
           minHeight: 52,
           pl: 2,
-          pr: 0.75,
+          pr: 1,
           borderRadius: 999,
           bgcolor: 'background.paper',
           '&:focus-within': { outline: 2, outlineStyle: 'solid', outlineColor: 'primary.main' },

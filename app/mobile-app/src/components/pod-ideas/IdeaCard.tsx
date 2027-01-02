@@ -41,7 +41,7 @@ function MetaPill({
       alignItems="center"
       gap={4}
       height={24}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       borderRadius={999}
       backgroundColor="$soft"
     >
@@ -74,7 +74,7 @@ export function IdeaCard({
 
   return (
     <SurfaceCard testID={`idea-card-${idea.id}`} gap={12}>
-      <XStack alignItems="center" gap={10}>
+      <XStack alignItems="center" gap={8}>
         <YStack
           width={36}
           height={36}
@@ -100,7 +100,7 @@ export function IdeaCard({
             testID={`idea-card-status-${idea.id}`}
             height={24}
             alignItems="center"
-            paddingHorizontal={10}
+            paddingHorizontal={8}
             borderRadius={999}
             backgroundColor={statusColor(idea.status)}
           >

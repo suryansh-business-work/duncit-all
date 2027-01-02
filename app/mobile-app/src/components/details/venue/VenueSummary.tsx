@@ -19,7 +19,7 @@ type Props = Readonly<{
 export function VenueSummary({ venue, rating }: Props) {
   const { t } = useTranslation();
   return (
-    <YStack testID="venue-summary" gap={10}>
+    <YStack testID="venue-summary" gap={8}>
       <XStack flexWrap="wrap" gap={8}>
         {venue.venue_type ? <VenueChip icon="storefront" label={venue.venue_type} /> : null}
         {rating && rating.count > 0 ? (

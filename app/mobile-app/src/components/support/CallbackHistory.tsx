@@ -40,7 +40,7 @@ export function CallbackHistory({ refreshKey = 0 }: Readonly<{ refreshKey?: numb
               paddingVertical={12}
               borderTopWidth={1}
               borderTopColor="$borderColor"
-              gap={3}
+              gap={4}
             >
               <XStack justifyContent="space-between" alignItems="center">
                 <Text fontSize={12} color="$muted">

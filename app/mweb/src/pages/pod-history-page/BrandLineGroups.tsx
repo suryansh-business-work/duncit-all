@@ -26,7 +26,7 @@ export default function BrandLineGroups<T extends BrandedLine>({ lines, renderLi
                 {seller}
               </Typography>
             )}
-            <Stack component="ul" aria-label={seller} spacing={0.75} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+            <Stack component="ul" aria-label={seller} spacing={1} sx={{ listStyle: 'none', m: 0, p: 0 }}>
               {group.lines.map(renderLine)}
             </Stack>
           </Stack>

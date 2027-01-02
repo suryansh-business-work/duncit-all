@@ -40,7 +40,7 @@ export default function ProfileIdentity({ me, onClick, studios, children }: Read
               width: '100%',
               display: 'flex',
               alignItems: 'center',
-              gap: 1.75,
+              gap: 1.5,
               textAlign: 'left',
               borderRadius: 2,
             }}

@@ -41,7 +41,7 @@ export default function CommentsList({
             key={c.id}
             data-testid={`comment-row-${c.id}`}
             alignItems="flex-start"
-            sx={{ gap: 1.25, '&:hover .ph-del': { opacity: 1 } }}
+            sx={{ gap: 1, '&:hover .ph-del': { opacity: 1 } }}
           >
             <Avatar
               data-testid={`comment-avatar-${c.id}`}

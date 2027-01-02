@@ -76,7 +76,7 @@ export default function FoodCouponForm({ coupon, price, currency, disabled }: Re
   const said = message();
 
   return (
-    <Stack spacing={0.75} data-testid="food-coupon">
+    <Stack spacing={1} data-testid="food-coupon">
       {applied ? (
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }} data-testid="food-coupon-applied">
           <Chip

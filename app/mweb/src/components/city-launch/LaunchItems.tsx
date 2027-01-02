@@ -121,7 +121,7 @@ export function LaunchItemPills({ items, testId, inline = false }: Readonly<Prop
             ...GLASS_SX,
             borderRadius: 999,
             alignItems: 'center',
-            px: 1.75,
+            px: 1.5,
             py: 1,
             '& svg': { fontSize: 20, color: 'accent.main' },
           }}

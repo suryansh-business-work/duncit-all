@@ -30,7 +30,7 @@ export function AnswerNoteForm({ open, kind, busy, onClose, onSend }: Readonly<P
   const reject = kind === 'REJECT';
 
   const footer = (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <DuncitButton
           testID="event-answer-cancel"

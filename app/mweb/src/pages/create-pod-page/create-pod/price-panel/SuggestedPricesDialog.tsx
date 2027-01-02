@@ -103,7 +103,7 @@ export default function SuggestedPricesDialog({
           {body}
           <Box
             data-testid="suggested-prices-note"
-            sx={{ p: 1.75, borderRadius: '16px', bgcolor: alpha(theme.palette.primary.main, 0.12) }}
+            sx={{ p: 1.5, borderRadius: '16px', bgcolor: alpha(theme.palette.primary.main, 0.12) }}
           >
             <Typography variant="body2" sx={{
               fontWeight: 600

@@ -34,7 +34,7 @@ function AutoPodSection({
   ...chrome
 }: Readonly<SectionProps>) {
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <GroupLabel text={heading} />
       {rows.map((row) => (
         <AutoPodCard

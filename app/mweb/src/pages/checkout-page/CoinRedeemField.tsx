@@ -24,7 +24,7 @@ function CoinRow({ gold, caption, children }: Readonly<RowProps>) {
       sx={{
         alignItems: "center",
         justifyContent: "space-between",
-        p: 1.25,
+        p: 1,
         borderRadius: '16px',
         bgcolor: COIN_GOLD_TINT,
         border: '1px solid',

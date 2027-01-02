@@ -90,7 +90,7 @@ export default function RecoveryCodeStep({
         >
           {busy ? labels.verifying : labels.verify}
         </DuncitButton>
-        <Stack direction="row" spacing={0.6} sx={{ justifyContent: 'center' }}>
+        <Stack direction="row" spacing={0.5} sx={{ justifyContent: 'center' }}>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {labels.didntGetIt}
           </Typography>

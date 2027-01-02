@@ -108,7 +108,7 @@ export function MeetingPhase({
         </SurfaceCard>
       )}
 
-      <YStack gap={10}>
+      <YStack gap={8}>
         {slotsLoading ? (
           <Spinner testID="slots-loading" color={primary} {...loadingRegion} />
         ) : null}

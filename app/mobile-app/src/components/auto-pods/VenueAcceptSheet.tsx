@@ -68,7 +68,7 @@ export function VenueAcceptSheet({ row, venue, labels, onClose, onAccepted }: Re
       subtitle={labels.confirmAcceptBody}
       closeLabel={labels.dismiss}
     >
-      <YStack gap={14}>
+      <YStack gap={12}>
         {row ? (
           <Text fontSize={15} fontWeight="600" color="$color">
             {row.pod_title}

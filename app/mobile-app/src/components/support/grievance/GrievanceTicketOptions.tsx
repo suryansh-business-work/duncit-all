@@ -28,7 +28,7 @@ function GrievanceTicketOptionRow({ option, selected, onPick }: Readonly<RowProp
       accessibilityState={{ selected }}
       onPress={() => onPick(option.value)}
       paddingHorizontal={12}
-      paddingVertical={11}
+      paddingVertical={12}
       minHeight={TOUCH_TARGET}
       alignItems="center"
       backgroundColor={background}

@@ -43,7 +43,7 @@ export function CompanionRow({
   const lock = { editable: !settled, readOnly: settled };
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <Text fontSize={12} fontWeight="600" color="$muted">
         {t('mweb.hostScan.companionsHeading', { vars: { index: index + 1 } })}
       </Text>

@@ -49,7 +49,7 @@ export function DeletionRequestSheet({ target, onClose, onDone }: Readonly<Props
   if (request.preview) {
     const { preview } = request;
     body = (
-      <YStack gap={18}>
+      <YStack gap={16}>
         <DeletionImpact preview={preview} />
         <DeletionRequestForm
           earliest={preview.window.earliest}

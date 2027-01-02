@@ -152,7 +152,7 @@ export default function DeletionRequestPanel({ onToast }: Readonly<Props>) {
         sx={{
           justifyContent: 'flex-start',
           px: 0.5,
-          py: 0.75,
+          py: 1,
           fontSize: 15,
           fontWeight: 500,
           borderRadius: '16px',

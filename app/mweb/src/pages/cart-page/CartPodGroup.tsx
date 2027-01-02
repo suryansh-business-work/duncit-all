@@ -67,7 +67,7 @@ function CartLineRow({
           {line.product_name}
           {line.variant_label ? ` — ${line.variant_label}` : ''}
         </Typography>
-        <Stack direction="row" spacing={0.75} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {t('mweb.cart.unitEach', { vars: { price: priceFormat(line.unit_cost) } })}
           </Typography>

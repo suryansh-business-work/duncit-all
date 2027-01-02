@@ -42,7 +42,7 @@ export default function LocationChangeBar({
         bgcolor: 'background.paper',
       }}
     >
-      <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', minWidth: 0 }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0 }}>
         <PlaceIcon sx={{ fontSize: 18, color: 'secondary.main', flex: '0 0 auto' }} />
         <Typography noWrap sx={{ fontSize: 13, fontWeight: 600 }}>
           {label}

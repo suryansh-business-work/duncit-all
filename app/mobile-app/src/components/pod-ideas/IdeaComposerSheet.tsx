@@ -120,7 +120,7 @@ export function IdeaComposerSheet({ open, onClose, onSubmit }: Readonly<Props>) 
                 />
 
                 <ScrollView keyboardShouldPersistTaps="handled">
-                  <YStack gap={10} paddingHorizontal={16} paddingBottom={16}>
+                  <YStack gap={8} paddingHorizontal={16} paddingBottom={16}>
                     <Field label={t('mweb.common.title')} gap={4}>
                       <Input
                         testID="idea-title-input"

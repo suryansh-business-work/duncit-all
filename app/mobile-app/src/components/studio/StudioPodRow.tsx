@@ -77,7 +77,7 @@ export function StudioPodRow({
       onPress={onOpen}
       pressStyle={onOpen ? PRESS_STYLE.row : undefined}
       gap={8}
-      paddingVertical={14}
+      paddingVertical={12}
     >
       <XStack alignItems="center" gap={8}>
         <Text flex={1} fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
@@ -86,7 +86,7 @@ export function StudioPodRow({
         {pod.is_test ? (
           <XStack
             testID={`${testID}-test`}
-            paddingHorizontal={10}
+            paddingHorizontal={8}
             paddingVertical={4}
             borderRadius={999}
             backgroundColor="$soft"
@@ -98,7 +98,7 @@ export function StudioPodRow({
         ) : null}
         <XStack
           testID={`${testID}-state`}
-          paddingHorizontal={10}
+          paddingHorizontal={8}
           paddingVertical={4}
           borderRadius={999}
           backgroundColor={bucketFill(pod.bucket)}
@@ -135,7 +135,7 @@ export function StudioPodRow({
         {t('mweb.studioPods.hosts')}: {hosts || t('mweb.studioPods.hostsNone')}
       </Text>
 
-      <XStack gap={10}>
+      <XStack gap={8}>
         <RowMetric
           testID={`${testID}-spots`}
           label={t('mweb.studioPods.spots')}

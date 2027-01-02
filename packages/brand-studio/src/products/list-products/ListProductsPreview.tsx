@@ -76,11 +76,11 @@ export default function ListProductsPreview({ values, brandId, phone }: Readonly
         </Typography>
         <Stack
           direction="row"
-          spacing={0.75}
+          spacing={1}
           useFlexGap
           sx={{
             flexWrap: "wrap",
-            mt: 0.75
+            mt: 1
           }}>
           {values.categories.map((category) => (
             <Chip

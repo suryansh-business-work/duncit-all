@@ -36,7 +36,7 @@ export function OwnVenueDetails({ form, options, session, onNewSession }: Readon
   };
 
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       {options?.google_search_enabled ? (
         <OwnVenuePlaceSearch
           key={session}

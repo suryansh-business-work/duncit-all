@@ -41,10 +41,10 @@ export function BannerKitPreview({ entity, name, control }: Readonly<Props>) {
         aria-hidden
         backgroundColor={background}
         aspectRatio={4 / 5}
-        padding={14}
+        padding={12}
         borderRadius={radii.xs}
         overflow="hidden"
-        gap={10}
+        gap={8}
       >
         <XStack
           gap={8}

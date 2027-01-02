@@ -36,7 +36,7 @@ function SpaceChip({
       onPress={() => onPick(space)}
       minHeight={36}
       alignItems="center"
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={999}
       backgroundColor={selected ? '$primary' : '$soft'}
       pressStyle={PRESS_STYLE.control}

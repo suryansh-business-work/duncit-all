@@ -14,12 +14,12 @@ function TileSkeleton() {
     <YStack
       width="100%"
       flexGrow={1}
-      gap={10}
+      gap={8}
       borderRadius={16}
       borderWidth={1}
       borderColor="$cardBorder"
       backgroundColor="$surface"
-      padding={14}
+      padding={12}
     >
       <Skeleton width={36} height={36} radius={18} />
       <Skeleton width="70%" height={14} />
@@ -32,7 +32,7 @@ function CardSkeleton() {
     <YStack paddingHorizontal={spacing.screen} paddingBottom={12}>
       <SurfaceCard flexDirection="row" alignItems="center" gap={12}>
         <Skeleton width={44} height={44} radius={22} />
-        <YStack flex={1} gap={6}>
+        <YStack flex={1} gap={8}>
           <Skeleton width="45%" height={14} />
           <Skeleton width="65%" height={11} />
         </YStack>
@@ -68,9 +68,9 @@ export function SidebarSkeleton() {
   return (
     <YStack testID="sidebar-skeleton" {...region}>
       <YStack paddingHorizontal={spacing.screen} paddingBottom={12}>
-        <SurfaceCard flexDirection="row" alignItems="center" gap={14}>
+        <SurfaceCard flexDirection="row" alignItems="center" gap={12}>
           <Skeleton width={52} height={52} radius={26} />
-          <YStack flex={1} gap={6}>
+          <YStack flex={1} gap={8}>
             <Skeleton width="55%" height={16} />
             <Skeleton width="70%" height={12} />
           </YStack>

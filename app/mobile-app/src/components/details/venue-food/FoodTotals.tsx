@@ -70,7 +70,7 @@ export function FoodTotals({
   const { t } = useTranslation();
   const money = (amount: number) => formatFoodMoney(amount, currency);
   return (
-    <YStack gap={6} aria-live="polite" testID={testID}>
+    <YStack gap={8} aria-live="polite" testID={testID}>
       <Row
         label={t('mweb.venueFood.cart.subtotal')}
         value={money(subtotal)}

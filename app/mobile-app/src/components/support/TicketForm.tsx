@@ -107,10 +107,10 @@ export function TicketForm({
           <XStack
             testID="ticket-attached-pod"
             alignItems="center"
-            gap={6}
+            gap={8}
             alignSelf="flex-start"
-            paddingHorizontal={10}
-            paddingVertical={5}
+            paddingHorizontal={8}
+            paddingVertical={4}
             borderRadius={999}
             borderWidth={1}
             borderColor="$primary"

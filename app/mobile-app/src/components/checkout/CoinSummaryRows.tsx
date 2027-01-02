@@ -42,7 +42,7 @@ export function CoinSummaryRows({ coins }: Readonly<{ coins?: CoinCheckoutSummar
       backgroundColor={COIN_GOLD_TINT}
       gap={2}
     >
-      <XStack alignItems="center" gap={6} marginBottom={2}>
+      <XStack alignItems="center" gap={8} marginBottom={2}>
         <MaterialIcons name="monetization-on" size={16} color={gold} />
         <Text fontSize={13} fontWeight="700" color="$color">
           {t('mweb.coin.checkoutTitle')}

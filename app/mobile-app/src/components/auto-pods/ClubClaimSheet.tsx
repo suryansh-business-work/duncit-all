@@ -102,7 +102,7 @@ export function ClubClaimSheet({
   );
 
   const footer = (offerId: string) => (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <DuncitButton
           testID="auto-pod-claim-cancel"
@@ -136,7 +136,7 @@ export function ClubClaimSheet({
       closeLabel={labels.dismiss}
       footer={row ? footer(row.id) : undefined}
     >
-      <YStack gap={14}>
+      <YStack gap={12}>
         {row ? (
           <Text fontSize={15} fontWeight="600" color="$color">
             {row.pod_title}

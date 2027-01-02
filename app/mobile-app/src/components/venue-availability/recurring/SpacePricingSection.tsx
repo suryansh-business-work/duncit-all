@@ -35,7 +35,7 @@ export function SpacePricingSection({ spaces, onChange }: Readonly<Props>) {
         const name = spaceName(space);
         const rowId = space.label || 'whole-venue';
         return (
-          <XStack key={rowId} gap={10} alignItems="center">
+          <XStack key={rowId} gap={8} alignItems="center">
             {showToggle ? (
               <XStack
                 hitSlop={hitSlopFor(22)}

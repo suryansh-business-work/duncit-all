@@ -34,7 +34,7 @@ export function WhatsAppNoNumberNotice({ onAddNumber }: Readonly<{ onAddNumber: 
           alignSelf="flex-start"
           marginTop={8}
           height={44}
-          paddingHorizontal={18}
+          paddingHorizontal={16}
           alignItems="center"
           justifyContent="center"
           borderRadius={999}

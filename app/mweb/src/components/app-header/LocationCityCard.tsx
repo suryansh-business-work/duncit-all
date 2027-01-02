@@ -12,7 +12,7 @@ import { mediaScrimSx } from '../../theme/mediaScrim';
 const COMING_SOON_SX = {
   height: 20,
   maxWidth: '100%',
-  mb: 0.75,
+  mb: 1,
   fontSize: 11,
   fontWeight: 600,
   '& .MuiChip-label': { px: 1 },
@@ -90,7 +90,7 @@ export default function LocationCityCard({ location, active, onSelect }: Readonl
             }}
           />
         )}
-        <Box sx={{ position: 'relative', width: '100%', px: 1.25, pt: photo ? 0 : 1.25, pb: 1.25, ...(photo ? mediaScrimSx('bottom') : null) }}>
+        <Box sx={{ position: 'relative', width: '100%', px: 1, pt: photo ? 0 : 1.25, pb: 1, ...(photo ? mediaScrimSx('bottom') : null) }}>
           {waitlist && (
             <Chip
               data-testid="city-tile-coming-soon"

@@ -127,11 +127,11 @@ export function RosterSheet({ open, challenge, actions, onClose }: Readonly<Prop
         ))}
         {attendeesError ? <NoticeCard tone="warning" title={attendeesError} /> : null}
         {unlinked.length > 0 && (
-          <YStack gap={6}>
+          <YStack gap={8}>
             <Text fontSize={14} fontWeight="600" color="$color">
               {t('mweb.challenge.addFromAttendees')}
             </Text>
-            <XStack gap={6} flexWrap="wrap">
+            <XStack gap={8} flexWrap="wrap">
               {unlinked.map((a) => (
                 <MediumToggle
                   key={a.user_id}

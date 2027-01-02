@@ -62,7 +62,7 @@ function Features() {
           <GroupLabel title={t(`studioMenu.group.${section.key}`)} />
           <RowGroup testID={`venue-features-group-${section.key}`}>
             {section.rows.map((row) => (
-              <YStack key={row.item.key} paddingHorizontal={16} paddingVertical={10}>
+              <YStack key={row.item.key} paddingHorizontal={16} paddingVertical={8}>
                 <FeatureSwitch
                   row={row}
                   disabled={saving}

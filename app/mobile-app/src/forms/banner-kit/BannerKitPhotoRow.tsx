@@ -35,7 +35,7 @@ export function BannerKitPhotoRow({
   const { t } = useTranslation();
   const n = index + 1;
   return (
-    <XStack gap={10} alignItems="flex-start" testID={`banner-kit-${name}-row-${index}`}>
+    <XStack gap={8} alignItems="flex-start" testID={`banner-kit-${name}-row-${index}`}>
       <AppImage
         source={{ uri: url }}
         accessibilityLabel={t('shell.bannerKit.photoAlt', { vars: { n } })}

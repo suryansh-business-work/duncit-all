@@ -56,7 +56,7 @@ export default function StudioPageHeader({ icon, title, action, back = true, inf
   const inRouter = useInRouterContext();
   const showBack = back && inRouter;
   return (
-    <Stack data-testid="studio-page-header" direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+    <Stack data-testid="studio-page-header" direction="row" spacing={1} sx={{ alignItems: 'center' }}>
       {showBack ? <StudioBackButton backTo={backTo} /> : null}
       {!showBack && icon ? (
         <Box

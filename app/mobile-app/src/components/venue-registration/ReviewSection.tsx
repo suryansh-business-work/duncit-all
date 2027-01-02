@@ -85,7 +85,7 @@ export function ReviewSection({ values }: Readonly<{ values: RegisterVenueValues
         {t('partners.registerVenuePage.reviewTitle')}
       </Text>
       {groups.map(({ id, rows }) => (
-        <YStack key={id} gap={10} paddingTop={14} borderTopWidth={1} borderColor="$borderColor">
+        <YStack key={id} gap={8} paddingTop={12} borderTopWidth={1} borderColor="$borderColor">
           {rows.map(([label, value]) => (
             <Line key={label} label={label} value={value} />
           ))}

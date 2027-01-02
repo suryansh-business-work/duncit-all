@@ -38,7 +38,7 @@ export function GigCityPill({ locationId, onChange }: Readonly<Props>) {
         flexShrink={1}
         alignItems="center"
         gap={4}
-        paddingHorizontal={10}
+        paddingHorizontal={8}
         borderRadius={999}
         backgroundColor="$soft"
         pressStyle={PRESS_STYLE.control}

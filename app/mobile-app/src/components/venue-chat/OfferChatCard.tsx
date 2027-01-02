@@ -55,7 +55,7 @@ export function OfferChatCard({
       role="article"
       aria-label={title}
       onLongPress={onLongPress}
-      gap={10}
+      gap={8}
       marginHorizontal={12}
       padding={12}
       maxWidth={440}

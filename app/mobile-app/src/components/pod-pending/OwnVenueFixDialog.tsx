@@ -101,7 +101,7 @@ export function OwnVenueFixDialog({ podId, venue, onClose, onSent }: Readonly<Pr
         />
       }
     >
-      <YStack gap={14}>
+      <YStack gap={12}>
         <SavedVenuePicker picked={picked} onPick={fill} />
         {options?.google_search_enabled ? (
           <OwnVenuePlaceSearch key={session} locationId="" sessionToken={session} onPick={pick} />

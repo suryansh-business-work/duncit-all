@@ -19,7 +19,7 @@ export function WarningBanner({ text, title, testID }: Readonly<Props>) {
     <XStack
       testID={testID}
       role="alert"
-      gap={10}
+      gap={8}
       alignItems="flex-start"
       backgroundColor={withAlpha(warning, 0.12)}
       borderColor={warning}

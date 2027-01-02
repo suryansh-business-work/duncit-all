@@ -15,7 +15,7 @@ function FloorFigures({ stats }: Readonly<{ stats: FloorStats }>) {
       ? t('venueSmartCameras.insights.floor.minutes', { vars: { count: minutes } })
       : t('venueSmartCameras.insights.floor.noStays');
   return (
-    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25 }}>
+    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
       <Figure
         testId="floor-in-use"
         label={t('venueSmartCameras.insights.floor.inUse')}

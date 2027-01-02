@@ -49,7 +49,7 @@ export default function EmojiFeedbackDialog({
       <DialogTitle id="support-feedback-title" sx={{ fontWeight: 600 }}>{t('mweb.supportChat.howDidWeDo')}</DialogTitle>
       <DialogContent>
         {submitted ? (
-          <Stack spacing={1.25} sx={{ pt: 1 }}>
+          <Stack spacing={1} sx={{ pt: 1 }}>
             <Typography data-testid="feedback-readonly" variant="body1" sx={{ fontWeight: 600 }}>
               Your rating: {submitted.emoji} {submitted.label}
             </Typography>

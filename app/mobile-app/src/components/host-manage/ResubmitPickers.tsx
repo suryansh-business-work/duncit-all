@@ -28,7 +28,7 @@ function OptionRow({ testID, label, selected, onPress }: Readonly<OptionRowProps
       aria-label={label}
       aria-checked={selected}
       onPress={onPress}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       paddingVertical={12}
       borderRadius={14}
       borderWidth={1}
@@ -58,11 +58,11 @@ interface PickerShellProps {
 /** Field wrapper: title, options, empty note and the RHF error line. */
 function PickerShell({ title, emptyText, error, children }: Readonly<PickerShellProps>) {
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <Text fontSize={13} fontWeight="600" color="$color">
         {title}
       </Text>
-      <YStack gap={6} role="radiogroup" aria-label={title}>
+      <YStack gap={8} role="radiogroup" aria-label={title}>
         {children}
       </YStack>
       {emptyText ? (

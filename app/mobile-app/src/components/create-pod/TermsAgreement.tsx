@@ -45,7 +45,7 @@ export function TermsAgreement({ form }: Readonly<{ form: CreatePodForm }>) {
               field.onChange(!field.value);
             }}
             onPress={() => field.onChange(!field.value)}
-            gap={10}
+            gap={8}
             alignItems="flex-start"
             pressStyle={PRESS_STYLE.row}
           >

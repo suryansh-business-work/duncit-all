@@ -68,7 +68,7 @@ export function SidebarAppearance() {
                 tabIndex={0}
                 flex={1}
                 minHeight={44}
-                gap={6}
+                gap={8}
                 alignItems="center"
                 justifyContent="center"
                 borderRadius={999}
@@ -139,12 +139,12 @@ export function SidebarAppearance() {
                 tabIndex={0}
                 width="20%"
                 alignItems="center"
-                gap={6}
+                gap={8}
                 onPress={() => setTheme(id)}
                 pressStyle={PRESS_STYLE.control}
               >
                 <YStack
-                  padding={3}
+                  padding={4}
                   borderRadius={999}
                   borderWidth={2}
                   borderColor={on ? '$accent' : 'transparent'}

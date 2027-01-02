@@ -71,7 +71,7 @@ export function GiftCardBack({
       <View style={[StyleSheet.absoluteFill, SCRIM]} />
       <YStack
         testID="gift-card-back-content"
-        paddingTop={14}
+        paddingTop={12}
         paddingHorizontal={20}
         paddingBottom={spacing.md}
         gap={spacing.xs}

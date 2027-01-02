@@ -34,13 +34,13 @@ export default function OrderItemsCard({
   const cod = order.payment_method === 'COD';
 
   return (
-    <Stack spacing={1.25} data-testid="order-items">
+    <Stack spacing={1} data-testid="order-items">
       <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.orderDetail.items')}</Typography>
       <BrandLineGroups
         lines={order.line_items}
         renderLine={(line) => (
           <Stack key={`${line.product_id}-${line.variant_id || 'base'}`} component="li" spacing={0.5} sx={{ alignItems: 'flex-start' }}>
-            <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', alignSelf: 'stretch' }}>
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center', alignSelf: 'stretch' }}>
               <Avatar alt="" src={line.image_url || undefined} variant="rounded" sx={{ width: 48, height: 48, bgcolor: 'action.hover' }} />
               <Stack sx={{ flex: 1, minWidth: 0 }}>
                 <Typography variant="body2" sx={{ fontWeight: 600 }}>
@@ -58,7 +58,7 @@ export default function OrderItemsCard({
         )}
       />
       <Divider />
-      <Stack spacing={0.75} data-testid="order-price">
+      <Stack spacing={1} data-testid="order-price">
         <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.orderDetail.priceDetails')}</Typography>
         <Row label={t('mweb.orderDetail.itemsTotal')} value={money(order.items_total)} testId="order-items-total" />
         {order.fulfilment_method === 'SHIP' && (

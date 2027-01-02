@@ -84,7 +84,7 @@ export default function ProductDetailPage({
   }
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }}>
+    <Stack spacing={2} sx={{ width: '100%' }}>
       <Box
         sx={{
           p: 2.5,
@@ -95,12 +95,12 @@ export default function ProductDetailPage({
       >
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
-          spacing={1.25}
+          spacing={1}
           sx={{
             alignItems: { xs: 'flex-start', sm: 'center' },
             justifyContent: "space-between"
           }}>
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} sx={{
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{
             alignItems: { xs: 'flex-start', sm: 'center' }
           }}>
             <DuncitButton

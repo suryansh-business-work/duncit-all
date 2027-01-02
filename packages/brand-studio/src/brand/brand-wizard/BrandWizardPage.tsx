@@ -167,7 +167,7 @@ export default function BrandWizardPage({ brandId, Frame }: Readonly<Props>) {
   }
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }} data-testid="brand-wizard-page">
+    <Stack spacing={2} sx={{ width: '100%' }} data-testid="brand-wizard-page">
       <BackHeader backTo={BRANDS_PATH} backAriaLabel={t('partners.brandWizard.backToBrands')} title={title} eyebrow={t('partners.common.partnerTools')} />
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         {t('partners.brandWizard.intro')}
@@ -182,7 +182,7 @@ export default function BrandWizardPage({ brandId, Frame }: Readonly<Props>) {
             locked={locked}
             onJump={setActiveStep}
             renderBody={(key, index) => (
-              <Stack spacing={2.25}>
+              <Stack spacing={2}>
                 {stepBody(key)}
                 <BrandStepActions {...stepActions(key, index)} />
               </Stack>

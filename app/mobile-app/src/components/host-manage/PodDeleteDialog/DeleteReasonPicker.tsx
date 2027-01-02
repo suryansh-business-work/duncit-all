@@ -11,7 +11,7 @@ export function DeleteReasonPicker({
 }: Readonly<{ subject: string; onSubject: (subject: string) => void }>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={10} role="radiogroup" aria-label={t('mweb.common.reason')}>
+    <YStack gap={8} role="radiogroup" aria-label={t('mweb.common.reason')}>
       {POD_DELETE_REASON_SUBJECTS.map((item) => {
         const selected = subject === item;
         return (

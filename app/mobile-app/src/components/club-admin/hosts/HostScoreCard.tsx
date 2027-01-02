@@ -21,7 +21,7 @@ export function HostScoreCard({ host }: Readonly<{ host: ClubHostDetail }>) {
     <YStack gap={16}>
       <YStack gap={8}>
         <GroupLabel title={t('clubAdmin.hosts.scoreTitle')} />
-        <SurfaceCard testID="club-host-score" gap={10}>
+        <SurfaceCard testID="club-host-score" gap={8}>
           <ScoreBar score={host.score} testID="club-host-score-bar" large />
           <Text testID="club-host-score-caption" fontSize={14} color="$color">
             {t('clubAdmin.hosts.scoreCaption', {
@@ -43,7 +43,7 @@ export function HostScoreCard({ host }: Readonly<{ host: ClubHostDetail }>) {
       </YStack>
       <YStack gap={8}>
         <GroupLabel title={t('clubAdmin.hosts.historyTitle')} />
-        <SurfaceCard testID="club-host-history" gap={10}>
+        <SurfaceCard testID="club-host-history" gap={8}>
           {host.score_history.length === 0 ? (
             <Text testID="club-host-history-empty" fontSize={13} color="$muted">
               {t('clubAdmin.hosts.historyEmpty')}

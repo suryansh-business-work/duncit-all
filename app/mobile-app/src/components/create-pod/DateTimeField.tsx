@@ -48,7 +48,7 @@ export function DateTimeField({
   const parsed = parseDateTimeText(value);
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <FieldLabel label={label} required={required} testID={testID} />
       <XStack gap={8} alignItems="center">
         <Input

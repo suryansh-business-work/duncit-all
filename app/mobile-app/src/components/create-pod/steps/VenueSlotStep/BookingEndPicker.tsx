@@ -31,7 +31,7 @@ export function BookingEndPicker({ ends, endIso, onPick }: Readonly<Props>) {
             ariaLabel={fmt.formatTime(option)}
             selected={option === endIso}
             blocked={false}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             onPress={() => onPick(option)}
           >
             {fmt.formatTime(option)}

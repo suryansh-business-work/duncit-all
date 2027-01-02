@@ -39,7 +39,7 @@ export default function AppearanceCard() {
           testIdPrefix="appearance-mode"
         />
         {appearance.locked ? (
-          <Typography sx={{ mt: 0.75, fontSize: 12, color: 'text.secondary' }}>
+          <Typography sx={{ mt: 1, fontSize: 12, color: 'text.secondary' }}>
             {t('ui.appearance.lockedByOccasion')}
           </Typography>
         ) : null}
@@ -74,7 +74,7 @@ export default function AppearanceCard() {
             </Typography>
           ) : null}
         </Stack>
-        <Box sx={{ mt: 1.25 }}>
+        <Box sx={{ mt: 1 }}>
           <ColorThemeSwatches
             themes={swatches}
             value={appearance.themeId}

@@ -64,7 +64,7 @@ export function VenueCategoryRows({ form, locked, max }: Readonly<Props>) {
         : fields.map((field, row) => (
             <YStack
               key={field.id}
-              gap={6}
+              gap={8}
               role="group"
               aria-label={t('partners.registerVenuePage.categoryRow', { vars: { n: row + 1 } })}
             >

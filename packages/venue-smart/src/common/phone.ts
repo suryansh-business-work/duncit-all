@@ -48,7 +48,7 @@ export const iconDiscSx = (theme: Theme): SystemStyles => ({
   [phoneQuery(theme)]: {
     width: layout.touchTargetIos,
     height: layout.touchTargetIos,
-    p: 1.25,
+    p: 1,
     borderRadius: '50%',
     bgcolor: softGround(theme),
   },

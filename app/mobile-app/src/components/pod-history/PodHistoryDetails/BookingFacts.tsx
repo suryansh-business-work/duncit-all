@@ -72,7 +72,7 @@ export function BookingFacts({ item, ticket, payment, priceCaption, past }: Read
     <>
       {/* Four across when they fit; a narrow screen or a large font moves the
           last ones down rather than breaking a price over two lines. */}
-      <XStack flexWrap="wrap" gap={spacing.sm} marginTop={14}>
+      <XStack flexWrap="wrap" gap={spacing.sm} marginTop={12}>
         <Fact
           testID="ph-summary-date"
           grow={1.2}

@@ -54,7 +54,7 @@ export function ProductPageGallery({ images, alt, onZoom }: Readonly<Props>) {
           left={0}
           right={0}
           justifyContent="center"
-          gap={6}
+          gap={8}
           pointerEvents="none"
         >
           {images.map((url, dot) => (

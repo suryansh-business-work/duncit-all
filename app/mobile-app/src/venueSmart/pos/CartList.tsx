@@ -21,7 +21,7 @@ export function CartList({ lines, onQty, sentCount }: Readonly<Props>) {
   const { t } = useTranslation();
   if (lines.length === 0 && sentCount === 0) return null;
   return (
-    <YStack gap={10} testID="pos-cart">
+    <YStack gap={8} testID="pos-cart">
       <SectionTitle>{t('venueSmartPos.cart.title')}</SectionTitle>
       {sentCount > 0 ? (
         <Text testID="pos-cart-sent" fontSize={14} color="$muted">
@@ -36,7 +36,7 @@ export function CartList({ lines, onQty, sentCount }: Readonly<Props>) {
         });
         return (
           <SurfaceCard key={line.key} testID={`pos-cart-${line.key}`} padding={12}>
-            <XStack alignItems="center" gap={10}>
+            <XStack alignItems="center" gap={8}>
               <YStack flex={1} gap={2}>
                 <Text fontSize={15} fontWeight="700" color="$color">
                   {line.name}

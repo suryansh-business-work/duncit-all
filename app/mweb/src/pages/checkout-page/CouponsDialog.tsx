@@ -38,7 +38,7 @@ export default function CouponsDialog({ open, coupons, currency, onClose, onPick
         <Stack spacing={3} sx={{ pb: 1 }}>
           {coupons.map((coupon) => (
             <Stack key={coupon.id} data-testid={`coupon-card-${coupon.code}`} spacing={1}>
-              <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                 <LocalOfferIcon fontSize="small" color="primary" />
                 <Typography
                   variant="subtitle2"

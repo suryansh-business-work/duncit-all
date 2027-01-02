@@ -28,11 +28,11 @@ export function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
   const name = brand.brand_name || t('partners.ecommBrandPage.untitledBrand');
   const percent = brand.completion?.percent ?? 0;
   return (
-    <XStack alignItems="flex-start" gap={10} paddingHorizontal={16} paddingVertical={12}>
+    <XStack alignItems="flex-start" gap={8} paddingHorizontal={16} paddingVertical={12}>
       <XStack
         flex={1}
         minWidth={0}
-        gap={10}
+        gap={8}
         role="button"
         aria-label={name}
         tabIndex={0}
@@ -41,7 +41,7 @@ export function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
         testID={`brand-row-${brand.id}`}
       >
         <BrandAvatar name={name} logoUrl={brand.logo_url} />
-        <YStack flex={1} minWidth={0} gap={6}>
+        <YStack flex={1} minWidth={0} gap={8}>
           <YStack gap={2}>
             <Text fontSize={15} fontWeight="700" color="$color" numberOfLines={1}>
               {name}
@@ -79,7 +79,7 @@ export function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
         role="button"
         aria-label={t('partners.ecommBrandPage.rowMenu', { vars: { brand: name } })}
         tabIndex={0}
-        padding={6}
+        padding={8}
         onPress={onMenu}
         pressStyle={PRESS_STYLE.row}
         testID={`brand-menu-${brand.id}`}

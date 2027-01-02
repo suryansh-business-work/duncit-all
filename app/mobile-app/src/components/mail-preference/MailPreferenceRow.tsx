@@ -29,17 +29,17 @@ export function MailPreferenceRow({ item, busy, onChange }: Readonly<Props>) {
       testID={`mail-preference-${item.category}`}
       alignItems="center"
       gap={12}
-      paddingVertical={14}
+      paddingVertical={12}
     >
       <YStack flex={1}>
-        <XStack alignItems="center" gap={6}>
+        <XStack alignItems="center" gap={8}>
           <Text fontSize={15} fontWeight="500" color="$color">
             {copy.label}
           </Text>
           {item.required ? (
             <XStack
               alignItems="center"
-              gap={3}
+              gap={4}
               height={22}
               paddingHorizontal={8}
               borderRadius={999}

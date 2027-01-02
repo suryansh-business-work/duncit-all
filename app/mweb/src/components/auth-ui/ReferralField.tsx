@@ -16,7 +16,7 @@ export function ReferralLink({ onOpen }: Readonly<{ onOpen: () => void }>) {
       onClick={onOpen}
       data-testid="signup-have-referral"
       variant="body2"
-      sx={{ display: 'inline-flex', alignItems: 'center', alignSelf: 'center', gap: 0.75, minHeight: 32 }}
+      sx={{ display: 'inline-flex', alignItems: 'center', alignSelf: 'center', gap: 1, minHeight: 32 }}
     >
       <CardGiftcardRoundedIcon aria-hidden fontSize="small" />
       {t('mweb.quickAuth.haveReferral')}

@@ -24,7 +24,7 @@ export function WhatsappFollowerUpdatesField({ control }: Readonly<Props>) {
     label: t(FOLLOWER_MODE_LABEL[value]),
   }));
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <Text fontSize={13} color="$muted">
         {t('directory.clubs.whatsapp.followers.hint')}
       </Text>

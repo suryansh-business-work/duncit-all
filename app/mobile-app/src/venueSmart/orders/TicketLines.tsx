@@ -17,7 +17,7 @@ function NoteBox({ note, testID }: Readonly<{ note: string; testID?: string }>) 
       testID={testID}
       gap={8}
       alignItems="center"
-      padding={10}
+      padding={8}
       borderRadius={12}
       backgroundColor="$soft"
       aria-label={t('venueSmartOrders.card.note', { vars: { note } })}
@@ -36,7 +36,7 @@ function TicketLine({ line, testID }: Readonly<{ line: BoardLine; testID: string
   const extras = [line.size, ...line.modifiers].filter(Boolean).join(' · ');
   return (
     <YStack testID={testID} gap={4}>
-      <XStack gap={10} alignItems="baseline">
+      <XStack gap={8} alignItems="baseline">
         <Text fontSize={20} fontWeight="800" color="$primary">
           {t('venueSmartOrders.card.qty', { vars: { qty: line.qty } })}
         </Text>

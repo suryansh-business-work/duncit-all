@@ -31,7 +31,7 @@ import { RISE_CHILDREN_SX } from '../components/motion/riseChildren';
 function chipSx(selected: boolean) {
   return {
     height: 36,
-    px: 0.75,
+    px: 1,
     flexShrink: 0,
     ...(selected ? {} : { bgcolor: 'background.paper' }),
   };

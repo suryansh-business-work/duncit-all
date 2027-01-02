@@ -26,7 +26,7 @@ export default function GigCategoryTiles({ categories, value, onChange }: Readon
               minWidth: 0,
               minHeight: 76,
               flexDirection: 'column',
-              gap: 0.75,
+              gap: 1,
               px: 0.5,
               borderRadius: 2,
               bgcolor: selected ? 'primary.main' : 'background.paper',

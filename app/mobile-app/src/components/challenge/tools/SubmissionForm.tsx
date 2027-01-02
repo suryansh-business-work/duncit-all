@@ -64,14 +64,14 @@ export function SubmissionForm({
     : t('mweb.challenge.tools.submit');
 
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       {competitors ? (
-        <YStack gap={6}>
+        <YStack gap={8}>
           <Text fontSize={14} fontWeight="600" color="$color">
             {t('mweb.challenge.judgeCompetitor')}
           </Text>
           <XStack
-            gap={6}
+            gap={8}
             flexWrap="wrap"
             role="radiogroup"
             aria-label={t('mweb.challenge.judgeCompetitor')}

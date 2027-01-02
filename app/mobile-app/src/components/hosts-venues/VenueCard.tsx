@@ -90,7 +90,7 @@ export function VenueCard({ venue, onOpen, terms }: Readonly<VenueCardProps>) {
             paddingTop={8}
           >
             {facts.map((fact) => (
-              <XStack key={fact.key} alignItems="center" gap={6}>
+              <XStack key={fact.key} alignItems="center" gap={8}>
                 <MaterialIcons name={FACT_ICON[fact.key]} size={18} color={accent} aria-hidden />
                 <Text fontSize={13} color="$color">
                   {fact.text}

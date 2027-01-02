@@ -47,7 +47,7 @@ export function RentalDetailProofs({ detail, onAddProof }: Readonly<Props>) {
         </Text>
       ) : null}
       {proofs.map(({ row: proof, key }) => (
-        <YStack key={key} gap={6} testID="rental-detail-proof">
+        <YStack key={key} gap={8} testID="rental-detail-proof">
           {proof.note ? (
             <Text fontSize={13} color="$color">
               {proof.note}

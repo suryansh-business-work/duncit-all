@@ -19,7 +19,7 @@ export default function RentalSuccessCard({ lines, currency, depositRefundable }
   if (items.length === 0) return null;
   return (
     <Box sx={{ ...SURFACE_SX, p: 2, textAlign: 'left' }} data-testid="checkout-success-rentals">
-      <Stack spacing={1.25}>
+      <Stack spacing={1}>
         <Typography variant="subtitle2" component="h2">
           {t('venueRentals.guest.bookedTitle')}
         </Typography>

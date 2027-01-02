@@ -32,7 +32,7 @@ export function ShiftPanel({ venueId, register, shiftId }: Readonly<Props>) {
   if (mode.offline) return <OfflineCounter venueId={venueId} registerId={register.id} />;
   return (
     <YStack gap={16}>
-      <SurfaceCard testID="pos-shift" gap={14}>
+      <SurfaceCard testID="pos-shift" gap={12}>
         <XStack alignItems="center" gap={8}>
           <MaterialIcons name="check-circle" size={20} color={success} />
           <Text flex={1} fontSize={16} fontWeight="700" color="$color">

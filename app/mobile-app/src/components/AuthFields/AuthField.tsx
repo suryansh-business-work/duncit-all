@@ -103,7 +103,7 @@ export function AuthField<T extends FieldValues>({
         minHeight={ROW_HEIGHT}
         alignItems="center"
         gap={12}
-        paddingLeft={18}
+        paddingLeft={16}
         paddingRight={12}
       >
         {focused || error ? (

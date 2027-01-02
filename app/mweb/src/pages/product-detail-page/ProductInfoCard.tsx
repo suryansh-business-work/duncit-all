@@ -22,7 +22,7 @@ export default function ProductInfoCard({ description, specs }: Readonly<Props>)
               data-testid={`product-info-card-spec-${spec.label}`}
               direction="row"
               spacing={2}
-              sx={{ justifyContent: 'space-between', py: 1.25, borderTop: 1, borderColor: 'divider' }}
+              sx={{ justifyContent: 'space-between', py: 1, borderTop: 1, borderColor: 'divider' }}
             >
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 {spec.label}

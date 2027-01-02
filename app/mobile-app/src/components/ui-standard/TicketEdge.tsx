@@ -26,7 +26,7 @@ function Notch({ side }: Readonly<{ side: 'left' | 'right' }>) {
 export function TicketEdge() {
   return (
     <YStack aria-hidden height={NOTCH} justifyContent="center">
-      <XStack marginHorizontal={16} height={2} gap={6} overflow="hidden">
+      <XStack marginHorizontal={16} height={2} gap={8} overflow="hidden">
         {DASHES.map((key) => (
           <YStack key={key} width={8} height={2} borderRadius={1} backgroundColor="$soft" />
         ))}

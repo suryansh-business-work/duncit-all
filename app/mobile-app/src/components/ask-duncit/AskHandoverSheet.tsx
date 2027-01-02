@@ -56,7 +56,7 @@ function HandoverDialog({ open, busy, onClose, onSubmit }: Readonly<Props>) {
       fullWidth
     />
   ) : (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <DuncitButton
           label={t('askDuncit.cancel')}

@@ -62,7 +62,7 @@ export function FoodMenuLicences({
   const { t } = useTranslation();
 
   return (
-    <YStack gap={10} testID="food-menu-licences">
+    <YStack gap={8} testID="food-menu-licences">
       {titled ? (
         <Text role="heading" fontSize={15} fontWeight="700" color="$color">
           {t('venueFoodOwner.licences.title')}

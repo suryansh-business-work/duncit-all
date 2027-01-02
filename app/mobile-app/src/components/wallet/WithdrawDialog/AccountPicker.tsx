@@ -68,7 +68,7 @@ export function AccountPicker({
               onPress={() => onPick(a.id)}
               minHeight={44}
               alignItems="center"
-              paddingHorizontal={14}
+              paddingHorizontal={12}
               borderRadius={14}
               borderWidth={1}
               borderColor={picked === a.id ? '$primary' : '$borderColor'}

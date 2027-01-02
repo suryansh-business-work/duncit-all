@@ -57,7 +57,7 @@ function EnabledStatus({
   );
   if (!cta) return enabledLabel;
   return (
-    <XStack alignItems="center" gap={10} flexWrap="wrap">
+    <XStack alignItems="center" gap={8} flexWrap="wrap">
       {enabledLabel}
       <DuncitButton testID={`${testID}-cta`} label={cta.label} onPress={cta.onPress} size="sm" />
     </XStack>
@@ -97,7 +97,7 @@ export function EarnBox({
       aria-disabled={disabled}
       onPress={handlePress}
       opacity={disabled && !cta ? 0.55 : 1}
-      gap={10}
+      gap={8}
       pressStyle={disabled ? undefined : PRESS_STYLE.surface}
     >
       {showImage ? (

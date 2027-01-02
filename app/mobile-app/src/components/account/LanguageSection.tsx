@@ -73,7 +73,7 @@ export function LanguageSection() {
               onPress={() => pick(option.code)}
               alignItems="center"
               justifyContent="space-between"
-              paddingHorizontal={14}
+              paddingHorizontal={12}
               paddingVertical={12}
               borderRadius={14}
               backgroundColor={selected ? '$primarySoft' : '$soft'}

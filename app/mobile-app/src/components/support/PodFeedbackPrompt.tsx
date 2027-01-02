@@ -149,7 +149,7 @@ export function PodFeedbackPrompt() {
               aria-label={t('mweb.podFeedback.close')}
               onPress={() => setAsking(true)}
               height={42}
-              paddingHorizontal={18}
+              paddingHorizontal={16}
               alignItems="center"
               justifyContent="center"
               borderRadius={999}
@@ -170,7 +170,7 @@ export function PodFeedbackPrompt() {
               aria-disabled={!ready || busy}
               onPress={!ready || busy ? undefined : () => fireAndForget(submit())}
               height={42}
-              paddingHorizontal={18}
+              paddingHorizontal={16}
               alignItems="center"
               justifyContent="center"
               borderRadius={999}

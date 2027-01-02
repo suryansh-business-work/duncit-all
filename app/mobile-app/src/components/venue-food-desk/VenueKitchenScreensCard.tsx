@@ -87,7 +87,7 @@ export function VenueKitchenScreensCard({ venueId }: Readonly<{ venueId: string 
 
   return (
     <YStack gap={12} testID="venue-kitchen-screens">
-      <SurfaceCard gap={6}>
+      <SurfaceCard gap={8}>
         <Text fontSize={17} fontWeight="800" color="$color" role="heading">
           {t('venueFoodOwner.kitchen.title')}
         </Text>

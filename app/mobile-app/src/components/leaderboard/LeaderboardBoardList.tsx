@@ -92,7 +92,7 @@ function BoardRow({ entry }: Readonly<{ entry: LeaderboardEntryShape }>) {
       alignItems="center"
       gap={12}
       paddingHorizontal={16}
-      paddingVertical={10}
+      paddingVertical={8}
       backgroundColor={entry.is_me ? '$primarySoft' : 'transparent'}
     >
       <RankPill rank={entry.rank} />

@@ -78,7 +78,7 @@ function BoardRow({ entry }: Readonly<{ entry: LeaderboardEntry }>) {
       sx={{
         alignItems: 'center',
         px: 2,
-        py: 1.25,
+        py: 1,
         ...(entry.is_me && { bgcolor: (theme) => alpha(theme.palette.primary.main, 0.12) }),
       }}
     >

@@ -65,7 +65,7 @@ export default function FeedbackForm({ loading, errorMessage, onSubmit }: Readon
           control={control}
           name="category"
           render={({ field, fieldState }) => (
-            <Stack spacing={0.75}>
+            <Stack spacing={1}>
               <Typography
                 id="feedback-category-label"
                 variant="caption"
@@ -94,7 +94,7 @@ export default function FeedbackForm({ loading, errorMessage, onSubmit }: Readon
                       color={field.value === option.label ? 'primary' : 'default'}
                       onClick={() => field.onChange(option.label)}
                       aria-pressed={field.value === option.label}
-                      sx={{ height: 36, px: 0.75 }}
+                      sx={{ height: 36, px: 1 }}
                     />
                   ))}
                 </Stack>

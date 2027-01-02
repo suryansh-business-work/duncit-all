@@ -91,7 +91,7 @@ export default function MediaLightbox({ items, index, onNavigate, onClose }: Rea
         <Stack
           sx={{ position: 'absolute', bottom: 8, left: 0, right: 0, alignItems: 'center', zIndex: 2 }}
         >
-          <Typography variant="caption" sx={{ color: 'common.white', bgcolor: 'rgba(0,0,0,0.5)', px: 1.25, py: 0.25, borderRadius: 1 }}>
+          <Typography variant="caption" sx={{ color: 'common.white', bgcolor: 'rgba(0,0,0,0.5)', px: 1, py: 0.25, borderRadius: 1 }}>
             {index + 1} / {items.length}
           </Typography>
         </Stack>

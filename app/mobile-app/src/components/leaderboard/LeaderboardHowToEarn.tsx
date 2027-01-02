@@ -45,7 +45,7 @@ export function LeaderboardHowToEarn({ config }: Readonly<{ config: LeaderboardC
             {t(LEADERBOARD_EARN_KEY[category])}
           </Text>
           <XStack
-            paddingHorizontal={10}
+            paddingHorizontal={8}
             height={24}
             alignItems="center"
             borderRadius={999}

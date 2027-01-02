@@ -26,7 +26,7 @@ export function NotificationsHero({ enabled, onToggle }: Readonly<Props>) {
       gap={12}
       marginHorizontal={spacing.screen}
       marginBottom={12}
-      paddingVertical={10}
+      paddingVertical={8}
     >
       <MaterialIcons name="notifications-none" size={22} color={muted} />
       <Text flex={1} fontSize={14} fontWeight="600" color="$color">

@@ -40,7 +40,7 @@ export function OrderCheckoutSection({ order, returns, onOpen }: Readonly<Props>
         onRetry={retry}
       />
       {desk.shipmentsFailed ? (
-        <YStack gap={6} alignItems="flex-start" testID="order-shipments-error">
+        <YStack gap={8} alignItems="flex-start" testID="order-shipments-error">
           <Text role="alert" fontSize={13} color="$danger">
             {t('mweb.ordersHistory.loadFailed')}
           </Text>
@@ -54,7 +54,7 @@ export function OrderCheckoutSection({ order, returns, onOpen }: Readonly<Props>
         </YStack>
       ) : null}
       {others.length > 0 ? (
-        <YStack gap={10} testID="order-other-shipments">
+        <YStack gap={8} testID="order-other-shipments">
           <Text role="heading" fontSize={14} fontWeight="700" color="$color">
             {t('mweb.podShopOrders.alsoInCheckout')}
           </Text>

@@ -61,7 +61,7 @@ export function RentablePodsList() {
       <EmptyState testID="shop-rent-empty" icon="handshake" title={t('venueRentals.guest.none')} />
     );
   return (
-    <RiseStack gap={10} paddingHorizontal={spacing.screen} testID="shop-rent-list">
+    <RiseStack gap={8} paddingHorizontal={spacing.screen} testID="shop-rent-list">
       {pods.map((pod) => (
         <SurfaceCard
           key={pod.id}

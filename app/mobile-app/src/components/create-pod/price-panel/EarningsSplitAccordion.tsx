@@ -81,7 +81,7 @@ function BucketRow({
         aria-expanded={open}
         onPress={() => setOpen((value) => !value)}
         alignItems="center"
-        gap={10}
+        gap={8}
         paddingHorizontal={12}
         paddingVertical={isHost ? 16 : 12}
         pressStyle={PRESS_STYLE.control}
@@ -112,7 +112,7 @@ function BucketRow({
           fontWeight="600"
           color="$danger"
           paddingHorizontal={12}
-          paddingBottom={10}
+          paddingBottom={8}
         >
           {t('mweb.createPod.venueShortfall')}
         </Text>
@@ -132,7 +132,7 @@ function BucketRow({
             </Text>
           ) : null}
           {bucket.lines.map((line) => (
-            <YStack key={line.key} paddingHorizontal={12} paddingVertical={6} gap={2}>
+            <YStack key={line.key} paddingHorizontal={12} paddingVertical={8} gap={2}>
               <XStack justifyContent="space-between" gap={12}>
                 <Text fontSize={13} color="$color" flexShrink={1}>
                   {line.label}

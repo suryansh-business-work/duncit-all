@@ -15,7 +15,7 @@ interface ControlProps {
 /** A round, labelled crop control (zoom in/out, rotate). */
 function Control({ icon, label, testID, onPress }: Readonly<ControlProps>) {
   return (
-    <YStack alignItems="center" gap={6}>
+    <YStack alignItems="center" gap={8}>
       <XStack
         testID={testID}
         role="button"

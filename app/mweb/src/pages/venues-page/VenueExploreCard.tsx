@@ -67,7 +67,7 @@ export default function VenueExploreCard({
               {facts.map((fact) => {
                 const Icon = FACT_ICON[fact.key];
                 return (
-                  <Stack key={fact.key} direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+                  <Stack key={fact.key} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                     <Icon aria-hidden sx={{ fontSize: 18, color: 'accent.main' }} />
                     <Typography sx={{ fontSize: 13 }}>{fact.text}</Typography>
                   </Stack>

@@ -35,7 +35,7 @@ export function AutoPodLocationRow({ labels }: Readonly<Props>) {
       <XStack
         testID="auto-pods-location-row"
         alignItems="center"
-        gap={6}
+        gap={8}
         paddingLeft={12}
         paddingRight={4}
         height={44}

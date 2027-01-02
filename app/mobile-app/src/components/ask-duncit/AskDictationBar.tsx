@@ -65,7 +65,7 @@ export function AskDictationBar({ levels, reading = false, heard = '', onEnd }: 
             height={WAVE_HEIGHT}
             alignItems="center"
             justifyContent="flex-end"
-            gap={3}
+            gap={4}
             overflow="hidden"
             aria-hidden
             testID="ask-duncit-wave"

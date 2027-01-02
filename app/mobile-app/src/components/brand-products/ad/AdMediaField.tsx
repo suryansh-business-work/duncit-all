@@ -52,7 +52,7 @@ export function AdMediaField({ adType, value, error, onChange }: Readonly<Props>
       error={error ?? upload.error}
       testID="ad-media"
     >
-      <YStack gap={10} alignItems="flex-start">
+      <YStack gap={8} alignItems="flex-start">
         {value && adType === 'IMAGE' ? (
           <AppImage
             source={{ uri: value }}

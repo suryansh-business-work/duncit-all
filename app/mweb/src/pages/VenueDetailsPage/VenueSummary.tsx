@@ -20,7 +20,7 @@ export default function VenueSummary({ venue }: Readonly<{ venue: PublicVenue }>
   const rating = data?.venueDuncitRating;
 
   return (
-    <Stack spacing={1.25} data-testid="venue-summary">
+    <Stack spacing={1} data-testid="venue-summary">
       <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
         {venue.venue_type && <Chip icon={<StorefrontIcon />} label={venue.venue_type} sx={VENUE_CHIP_SX} />}
         {rating && rating.count > 0 && (

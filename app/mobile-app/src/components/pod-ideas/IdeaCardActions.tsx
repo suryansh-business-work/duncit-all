@@ -42,7 +42,7 @@ function CountAction({
       accessibilityState={{ selected: pressed }}
       onPress={onPress}
       alignItems="center"
-      gap={5}
+      gap={4}
       pressStyle={PRESS_STYLE.inline}
     >
       <MaterialIcons name={icon} size={17} color={iconColor} />

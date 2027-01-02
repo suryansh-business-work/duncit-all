@@ -52,7 +52,7 @@ export function VenueImagesGrid({ images, onOpen }: Readonly<Props>) {
   );
 
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <SectionHeader
         title={t('mweb.venues.images')}
         actionLabel={t('mweb.venueDetailsPage.seeAllPhotos', { vars: { count: images.length } })}

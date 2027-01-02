@@ -112,7 +112,7 @@ export default function RegisterVenueForm({
           {(showRegisterBar || showApprovedBar) && (
             <Stack
               direction="row"
-              spacing={1.25}
+              spacing={1}
               sx={[floatingSurfaceSx, { mt: 3, position: 'sticky', bottom: FLOATING_BAR_BOTTOM, zIndex: 2, p: 1, mx: -0.75 }]}>
               <SaveBar
                 mode={mode}

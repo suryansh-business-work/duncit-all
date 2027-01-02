@@ -49,7 +49,7 @@ export function SelectTrigger({
       alignItems="center"
       gap={8}
       height={FIELD_HEIGHT}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={FIELD_RADIUS}
       borderWidth={1}
       borderColor={hasError ? '$danger' : '$inputBorder'}

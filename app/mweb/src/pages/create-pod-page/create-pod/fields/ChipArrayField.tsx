@@ -51,11 +51,11 @@ export default function ChipArrayField({
 
   return (
     <Box data-testid={testId}>
-      <Typography variant="subtitle2" sx={{ mb: 0.75 }}>
+      <Typography variant="subtitle2" sx={{ mb: 1 }}>
         {requiredLabel(label, required)}
       </Typography>
       {value.length > 0 && (
-        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75, mb: 1 }}>
+        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mb: 1 }}>
           {value.map((tag) => (
             <Chip
               key={tag}

@@ -21,8 +21,8 @@ export default function AlreadyBookedDialog({ open, onClose, onHistory }: Readon
       title={t('mweb.checkout.alreadyBookedTitle')}
       onClose={onClose}
     >
-      <Stack spacing={1.25} sx={{ pb: 1 }}>
-        <Typography variant="body2" sx={{ color: 'text.secondary', pb: 0.75 }}>
+      <Stack spacing={1} sx={{ pb: 1 }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary', pb: 1 }}>
           {t('mweb.checkout.alreadyBookedMessage')}
         </Typography>
         <DuncitButton

@@ -29,7 +29,7 @@ export const SHOP_TABS_SX = {
     minHeight: 44,
     px: 0,
     pt: 1.5,
-    pb: 1.25,
+    pb: 1,
     fontSize: 16,
     fontWeight: 700,
     color: 'text.secondary',

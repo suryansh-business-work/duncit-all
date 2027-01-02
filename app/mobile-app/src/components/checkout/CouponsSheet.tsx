@@ -42,7 +42,7 @@ export function CouponsSheet({ open, coupons, currency, onClose, onPick }: Reado
         <YStack gap={24}>
           {coupons.map((coupon) => (
             <YStack key={coupon.id} testID={`coupon-card-${coupon.code}`} gap={8}>
-              <XStack alignItems="center" gap={10}>
+              <XStack alignItems="center" gap={8}>
                 <MaterialIcons name="local-offer" size={18} color={primary} />
                 <Text flex={1} fontSize={14.5} fontWeight="700" color="$color">
                   {coupon.code}
@@ -52,7 +52,7 @@ export function CouponsSheet({ open, coupons, currency, onClose, onPick }: Reado
                   fontWeight="700"
                   color={success}
                   backgroundColor="$soft"
-                  paddingHorizontal={10}
+                  paddingHorizontal={8}
                   paddingVertical={4}
                   borderRadius={999}
                   overflow="hidden"

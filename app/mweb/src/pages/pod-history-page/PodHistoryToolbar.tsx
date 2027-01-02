@@ -150,7 +150,7 @@ export default function PodHistoryToolbar({ filters, categories, onChange, onRes
               variant="caption"
               sx={{
                 color: 'text.secondary',
-                mt: 0.75,
+                mt: 1,
                 display: 'block',
               }}
             >

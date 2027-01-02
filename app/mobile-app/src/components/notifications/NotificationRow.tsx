@@ -67,7 +67,7 @@ export function NotificationRow({
         onPress={busy ? undefined : onPress}
         gap={12}
         paddingHorizontal={16}
-        paddingVertical={14}
+        paddingVertical={12}
         alignItems="flex-start"
         pressStyle={PRESS_STYLE.row}
       >
@@ -91,7 +91,7 @@ export function NotificationRow({
           )}
         </YStack>
         <YStack flex={1} gap={2}>
-          <XStack alignItems="center" gap={6}>
+          <XStack alignItems="center" gap={8}>
             <Text flex={1} fontSize={14} fontWeight="600" color="$color" numberOfLines={2}>
               {notification.title}
             </Text>
@@ -118,7 +118,7 @@ export function NotificationRow({
         </YStack>
       </XStack>
       {hasActions ? (
-        <YStack paddingLeft={68} paddingRight={16} marginTop={-14} paddingBottom={14}>
+        <YStack paddingLeft={68} paddingRight={16} marginTop={-14} paddingBottom={12}>
           <FollowRequestActions
             actionType={notification.action_type}
             requestId={notification.action_ref_id}

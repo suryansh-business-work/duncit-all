@@ -78,7 +78,7 @@ export function ShopResults({ loading, failed, onRetry, products }: Readonly<Pro
           </YStack>
         ) : null}
         {/* 7 + each cell's 5 = 12 at the sides, and 10 between columns. */}
-        <XStack testID="shop-product-grid" flexWrap="wrap" paddingHorizontal={7} rowGap={22}>
+        <XStack testID="shop-product-grid" flexWrap="wrap" paddingHorizontal={8} rowGap={24}>
           {products.map((product, index) => {
             const line = lineOf(product.id);
             return (

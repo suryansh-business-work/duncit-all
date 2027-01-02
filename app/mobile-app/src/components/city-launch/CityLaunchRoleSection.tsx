@@ -77,7 +77,7 @@ export function CityLaunchRoleSection({ role, media, minHeight }: Readonly<Props
       </YStack>
 
       <YStack gap={16}>
-        <YStack position="relative" paddingTop={18}>
+        <YStack position="relative" paddingTop={16}>
           <YStack position="absolute" top={0} left={0} right={0} alignItems="center" zIndex={1}>
             <LaunchBadge
               icon={LAUNCH_BADGE_ICONS[role.section]}

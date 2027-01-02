@@ -54,7 +54,7 @@ export function ConnectionCard({ connection, busy, onEdit, onRecheck, onDelete }
   };
 
   return (
-    <SurfaceCard testID={testID} gap={10}>
+    <SurfaceCard testID={testID} gap={8}>
       <XStack alignItems="flex-start" gap={8}>
         <YStack flex={1} gap={2}>
           <Text fontSize={15} fontWeight="700" color="$color">

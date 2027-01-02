@@ -21,7 +21,7 @@ export function WarehouseRow({ warehouse: w }: Readonly<{ warehouse: BrandWareho
     .filter(Boolean)
     .join(', ');
   return (
-    <YStack gap={6} paddingHorizontal={16} paddingVertical={12} testID={`brand-warehouse-${w.id}`}>
+    <YStack gap={8} paddingHorizontal={16} paddingVertical={12} testID={`brand-warehouse-${w.id}`}>
       <XStack alignItems="center" gap={8} flexWrap="wrap">
         <Text fontSize={15} fontWeight="700" color="$color">
           {w.nickname}

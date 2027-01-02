@@ -34,7 +34,7 @@ export function StepHeader({ screen, podMode, sendsOffer, ownVenue, onJump }: Re
   const step = CREATE_POD_SCREEN_STEP[screen];
   const copy = createPodScreenCopy(screen, podMode, ownVenue);
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <StepProgress
         step={step}
         fill={createPodStepFill(screen, sendsOffer)}

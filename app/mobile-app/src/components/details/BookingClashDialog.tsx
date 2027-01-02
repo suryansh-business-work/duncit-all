@@ -48,14 +48,14 @@ export function BookingClashDialog({ guard, onOpenPod }: Readonly<Props>) {
         />
       }
     >
-      <YStack gap={14}>
+      <YStack gap={12}>
         <Text fontSize={14} color="$color">
           {t('mweb.bookingClash.intro')}
         </Text>
         {pods.map((pod) => (
           <XStack
             key={pod.pod_id}
-            gap={10}
+            gap={8}
             alignItems="flex-start"
             testID={`booking-clash-row-${pod.pod_id}`}
           >

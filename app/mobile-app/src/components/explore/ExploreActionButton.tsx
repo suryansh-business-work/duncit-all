@@ -55,7 +55,7 @@ export function ExploreActionButton({
       } as const)
     : {};
   return (
-    <YStack alignItems="center" gap={3}>
+    <YStack alignItems="center" gap={4}>
       <YStack
         testID={testID}
         role="button"
@@ -89,7 +89,7 @@ export function ExploreActionButton({
           onPress={onLabelPress}
           fontSize={11}
           fontWeight="600"
-          paddingHorizontal={6}
+          paddingHorizontal={8}
           borderRadius={999}
           overflow="hidden"
           backgroundColor={MEDIA_SCRIM.text}

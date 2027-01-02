@@ -78,7 +78,7 @@ export function VenueImages({
       </YStack>
       <YStack gap={spacing.labelField}>
         <FieldLabel label={t('partners.registerVenuePage.otherImages')} testID="venue-gallery" />
-        <XStack gap={10} flexWrap="wrap">
+        <XStack gap={8} flexWrap="wrap">
           {gallery.map((url, index) => (
             <YStack key={url} gap={4} alignItems="center">
               <AppImage

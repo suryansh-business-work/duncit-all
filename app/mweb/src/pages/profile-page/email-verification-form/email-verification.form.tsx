@@ -130,7 +130,7 @@ export default function EmailVerificationForm({ email, verified, onVerified, aut
         </Alert>
       )}
       <form noValidate onSubmit={submit}>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} sx={{
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{
           alignItems: { sm: 'flex-start' }
         }}>
           <DuncitButton

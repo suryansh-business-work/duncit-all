@@ -19,7 +19,7 @@ export function WizardStatus({ brand, busy, onWithdraw }: Readonly<Props>) {
   // Nothing at all for a draft: an empty box would still take the wizard's gap.
   if (!brand || brand.status === EcommBrandStatus.Draft) return null;
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       {brand.status === EcommBrandStatus.Submitted ? (
         <WizardNote
           tone="info"

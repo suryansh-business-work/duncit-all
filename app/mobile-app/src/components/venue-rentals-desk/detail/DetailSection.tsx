@@ -56,7 +56,7 @@ export function PhoneLink({
       aria-label={`${label} ${phone}`}
       tabIndex={0}
       alignItems="center"
-      gap={6}
+      gap={8}
       minHeight={44}
       pressStyle={PRESS_STYLE.row}
       onPress={() => fireAndForget(Linking.openURL(`tel:${phone}`))}

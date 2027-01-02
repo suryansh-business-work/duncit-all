@@ -33,7 +33,7 @@ export function SurveyOption({ testID, label, selected, multi, onPress }: Readon
       onPress={onPress}
       minHeight={44}
       alignItems="center"
-      gap={10}
+      gap={8}
       pressStyle={PRESS_STYLE.row}
     >
       <MaterialIcons

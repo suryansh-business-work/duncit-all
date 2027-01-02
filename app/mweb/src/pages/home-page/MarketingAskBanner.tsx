@@ -36,7 +36,7 @@ export default function MarketingAskBanner({ userId }: Readonly<{ userId?: strin
       data-testid="marketing-ask-banner"
       direction="row"
       spacing={1.5}
-      sx={{ ...SURFACE_SX, alignItems: 'center', px: 2, py: 1.75 }}
+      sx={{ ...SURFACE_SX, alignItems: 'center', px: 2, py: 1.5 }}
     >
       <Typography sx={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 600 }}>{t('privacy.marketing.askTitle')}</Typography>
       <DuncitButton data-testid="marketing-ask-choose" size="small" variant="contained" onClick={() => navigate('/account/marketing-preference')}>

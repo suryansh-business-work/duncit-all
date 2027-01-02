@@ -140,7 +140,7 @@ export default function IntegrationPicker({ provider, status, connections, locke
   );
 
   return appLayout ? (
-    <Stack spacing={1.5} sx={{ border: 1, borderColor: 'divider', borderRadius: 2, p: 1.75 }}>
+    <Stack spacing={1.5} sx={{ border: 1, borderColor: 'divider', borderRadius: 2, p: 1.5 }}>
       <Box>
         <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>
           {title}

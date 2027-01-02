@@ -21,7 +21,7 @@ export default function ToolSteps({ calls }: Readonly<{ calls: Message['tool_cal
   return (
     <Stack component="ul" sx={{ listStyle: 'none', m: 0, mb: 1, p: 0, gap: 0.5 }}>
       {shown.map((call, i) => (
-        <Stack component="li" key={keys[i]} direction="row" sx={{ alignItems: 'center', gap: 0.75, typography: 'caption', color: 'text.secondary', minWidth: 0 }}>
+        <Stack component="li" key={keys[i]} direction="row" sx={{ alignItems: 'center', gap: 1, typography: 'caption', color: 'text.secondary', minWidth: 0 }}>
           <StepIcon status={call.status} />
           <span>{`${call.title} · ${t(toolStatusKey(call.status))}`}</span>
         </Stack>

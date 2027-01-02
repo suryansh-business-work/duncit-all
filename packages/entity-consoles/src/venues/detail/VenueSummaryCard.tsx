@@ -48,7 +48,7 @@ export default function VenueSummaryCard({ venue }: Readonly<{ venue: AdminVenue
               flex: '0 0 auto',
             }}
           />
-          <Stack spacing={1.25} sx={{ flex: 1, minWidth: 0 }}>
+          <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
             <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
               <StatusChip status={venue.status} colorMap={STATUS_COLOR} sx={{ fontWeight: 800 }} />
               <Chip
@@ -61,7 +61,7 @@ export default function VenueSummaryCard({ venue }: Readonly<{ venue: AdminVenue
               {venue.venue_no && <Chip size="small" variant="outlined" label={venue.venue_no} />}
             </Stack>
 
-            <Stack direction="row" spacing={0.75} sx={{ alignItems: 'flex-start', color: 'text.secondary' }}>
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start', color: 'text.secondary' }}>
               <PlaceIcon fontSize="small" sx={{ mt: 0.25 }} />
               <Typography variant="body2">{place || t('admin.venueDetails.locationUnset')}</Typography>
             </Stack>

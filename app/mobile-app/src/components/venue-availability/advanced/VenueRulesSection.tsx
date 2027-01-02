@@ -107,7 +107,7 @@ export function VenueRulesSection({ venueId, rules, onSaved }: Readonly<Props>) 
           keyboardType="numeric"
         />
       ))}
-      <YStack gap={10}>
+      <YStack gap={8}>
         {TOGGLE_FIELDS.map((field) => (
           <ToggleRow
             key={field.key}

@@ -93,7 +93,7 @@ function CartLineRow({
           {line.product_name}
           {line.variant_label ? ` — ${line.variant_label}` : ''}
         </Text>
-        <XStack gap={6} alignItems="center" flexWrap="wrap">
+        <XStack gap={8} alignItems="center" flexWrap="wrap">
           <Text fontSize={12} color="$muted">
             {t('mweb.cart.unitEach', { vars: { price: `₹${line.unit_cost}` } })}
           </Text>

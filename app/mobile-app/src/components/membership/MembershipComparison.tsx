@@ -79,7 +79,7 @@ export function MembershipComparison({
   const noLabel = t('mweb.membership.notIncluded');
 
   return (
-    <YStack gap={10} testID="membership-comparison">
+    <YStack gap={8} testID="membership-comparison">
       <YStack paddingHorizontal={spacing.screen}>
         <SectionHeader title={t('mweb.membership.compareTitle')} />
       </YStack>

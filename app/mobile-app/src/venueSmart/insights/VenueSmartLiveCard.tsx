@@ -27,7 +27,7 @@ function LiveFigures({
   const people = footfall.data;
   const tables = floor.data;
   return (
-    <XStack gap={10} flexWrap="wrap">
+    <XStack gap={8} flexWrap="wrap">
       {footfallOn ? (
         <LoadStates state={footfall} testID="venue-smart-live-footfall">
           <Figure

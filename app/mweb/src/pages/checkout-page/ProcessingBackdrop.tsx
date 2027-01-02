@@ -50,7 +50,7 @@ export default function ProcessingBackdrop({ open, message }: Readonly<Props>) {
         {message ? (
           <Typography data-testid="checkout-confirming" variant="body2" sx={{ mt: 1 }}>{message}</Typography>
         ) : null}
-        <Typography variant="caption" sx={{ mt: 0.75, display: 'block', color: 'text.secondary' }}>{t('mweb.checkout.processingNoteWeb')}</Typography>
+        <Typography variant="caption" sx={{ mt: 1, display: 'block', color: 'text.secondary' }}>{t('mweb.checkout.processingNoteWeb')}</Typography>
       </Box>
     </Backdrop>
   );

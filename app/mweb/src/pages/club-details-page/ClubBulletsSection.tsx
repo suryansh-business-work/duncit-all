@@ -19,7 +19,7 @@ export default function ClubBulletsSection({ title, items }: Readonly<Props>) {
       <List dense disablePadding sx={{ mt: 1 }}>
         {bullets.map((item) => (
           <ListItem key={item} disableGutters sx={{ alignItems: 'flex-start', py: 0.5 }}>
-            <ListItemIcon sx={{ minWidth: 22, mt: 0.9 }}>
+            <ListItemIcon sx={{ minWidth: 22, mt: 1 }}>
               <FiberManualRecordIcon sx={{ fontSize: 8, color: 'secondary.main' }} />
             </ListItemIcon>
             <ListItemText

@@ -40,8 +40,8 @@ export function ExploreJoinBar({
       right={12}
       bottom={bottom}
       alignItems="center"
-      gap={10}
-      padding={6}
+      gap={8}
+      padding={8}
       paddingRight={expired ? 16 : 6}
       borderRadius={999}
       backgroundColor={REEL_SCRIM}

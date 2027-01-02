@@ -38,7 +38,7 @@ type DishesProps = Omit<Props, 'groups' | 'sectioned' | 'collapsed' | 'onToggle'
 
 function Dishes({ items, quantityOf, ...card }: Readonly<DishesProps>) {
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       {items.map((item) => (
         <FoodItemCard key={item.id} item={item} quantity={quantityOf(item.id)} {...card} />
       ))}
@@ -107,7 +107,7 @@ export function FoodMenuList({
         const key = foodSectionKey(group);
         const open = isFoodSectionOpen(key, collapsed);
         return (
-          <YStack key={key || 'uncategorised'} gap={10}>
+          <YStack key={key || 'uncategorised'} gap={8}>
             <SectionToggle
               testID={`food-menu-section-${index}`}
               title={group.category || t(FOOD_OTHER_SECTION_KEY)}

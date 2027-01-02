@@ -56,7 +56,7 @@ export function HostEventRequestCountTiles({
           key={tile.id}
           role="listitem"
           testID={`host-event-requests-tile-${tile.id}`}
-          paddingHorizontal={14}
+          paddingHorizontal={12}
           paddingVertical={8}
           borderRadius={999}
           backgroundColor={tile.id === 'total' ? '$primary' : '$soft'}

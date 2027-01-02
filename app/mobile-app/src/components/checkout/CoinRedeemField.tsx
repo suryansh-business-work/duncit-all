@@ -101,7 +101,7 @@ export function CoinRedeemField({ coins }: Readonly<{ coins: CoinRedemption }>) 
         onPress={canApply ? coins.onApply : undefined}
         alignItems="center"
         justifyContent="center"
-        paddingHorizontal={14}
+        paddingHorizontal={12}
         height={36}
         borderRadius={999}
         borderWidth={1}

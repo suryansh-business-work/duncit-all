@@ -72,10 +72,10 @@ export function MyTicketsList() {
               aria-label={t.subject}
               onPress={() => navigation.navigate('TicketDetails', { ticketId: t.id })}
               paddingHorizontal={16}
-              paddingVertical={14}
+              paddingVertical={12}
               borderTopWidth={index === 0 ? 0 : 1}
               borderTopColor="$borderColor"
-              gap={3}
+              gap={4}
               pressStyle={PRESS_STYLE.row}
             >
               <XStack justifyContent="space-between" alignItems="center" gap={8}>
@@ -112,7 +112,7 @@ export function MyTicketsList() {
               onPress={() => setFilter(f)}
               height={36}
               alignItems="center"
-              paddingHorizontal={14}
+              paddingHorizontal={12}
               borderRadius={999}
               backgroundColor={active ? '$primary' : '$surface'}
               pressStyle={PRESS_STYLE.control}

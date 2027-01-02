@@ -38,7 +38,7 @@ export function VariantImages({ form, index }: Readonly<{ form: ListingFormApi; 
     <YStack gap={8}>
       <FieldLabel label={t('partners.listProductsPage.variantImages')} required testID={testID} />
       {images.length > 0 ? (
-        <XStack gap={10} flexWrap="wrap">
+        <XStack gap={8} flexWrap="wrap">
           {images.map((url, position) => (
             <YStack key={url} gap={4} alignItems="center">
               <AppImage

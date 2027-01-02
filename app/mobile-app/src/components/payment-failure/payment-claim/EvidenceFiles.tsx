@@ -39,7 +39,7 @@ export function EvidenceFiles({ control, type }: Readonly<Props>) {
   );
 
   return (
-    <YStack gap={6} testID={`payment-claim-files-${type}`}>
+    <YStack gap={8} testID={`payment-claim-files-${type}`}>
       <Text fontSize={12} color="$muted">
         {t(PAYMENT_EVIDENCE_HINT_KEYS[type], { vars: { max } })}
       </Text>

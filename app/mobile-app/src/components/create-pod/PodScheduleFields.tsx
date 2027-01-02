@@ -31,7 +31,7 @@ export function PodScheduleFields({
   const minEndDateTime = startDateTime ? addMinutes(startDateTime, MIN_POD_DURATION_MINUTES) : null;
 
   return (
-    <SurfaceCard gap={14}>
+    <SurfaceCard gap={12}>
       <MinAdvanceNote />
       <Controller
         control={control}

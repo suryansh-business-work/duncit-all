@@ -12,7 +12,7 @@ export default function ActivePodsStrip({ rooms }: Readonly<{ rooms: any[] }>) {
       <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, letterSpacing: 0.4 }}>
         ACTIVE PODS · {rooms.length}
       </Typography>
-      <ScrollRail testId="active-pods-strip-scroll" gap={1.25} sx={{ mt: 1.25 }}>
+      <ScrollRail testId="active-pods-strip-scroll" gap={1} sx={{ mt: 1 }}>
         {rooms.slice(0, 10).map((room: any) => (
           <ButtonBase
             key={room.id}

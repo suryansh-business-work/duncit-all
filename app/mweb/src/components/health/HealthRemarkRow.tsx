@@ -30,7 +30,7 @@ export default function HealthRemarkRow({ adjustment, onAppeal }: Readonly<Props
       data-testid={`health-remark-${adjustment.id}`}
       direction="row"
       spacing={1.5}
-      sx={{ alignItems: 'center', px: 2, py: 1.75 }}
+      sx={{ alignItems: 'center', px: 2, py: 1.5 }}
     >
       <Stack
         direction="row"

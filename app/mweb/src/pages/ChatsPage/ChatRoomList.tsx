@@ -26,7 +26,7 @@ function ChatRoomRow({ room, onOpen }: Readonly<RowProps>) {
       <Typography variant="body2" noWrap sx={{ color: 'text.secondary', fontSize: '0.8125rem' }}>
         {room.pod_date_time ? formatDateTime(room.pod_date_time) : 'Pod chat'}
       </Typography>
-      <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', mt: 0.5 }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 0.5 }}>
         <Chip
           size="small"
           data-testid={`chat-room-status-${room.id}`}

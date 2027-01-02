@@ -45,9 +45,9 @@ export function LaunchBadge({
       testID={testID}
       alignSelf="center"
       alignItems="center"
-      gap={6}
-      paddingHorizontal={14}
-      paddingVertical={6}
+      gap={8}
+      paddingHorizontal={12}
+      paddingVertical={8}
       borderRadius={999}
       backgroundColor="rgba(9,9,15,0.85)"
       borderWidth={1}

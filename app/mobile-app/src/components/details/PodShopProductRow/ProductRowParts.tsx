@@ -24,9 +24,9 @@ export function ProductRowShell({
   return (
     <XStack
       testID={testID}
-      gap={10}
+      gap={8}
       alignItems="center"
-      padding={10}
+      padding={8}
       borderRadius={16}
       backgroundColor={selected ? '$primarySoft' : '$soft'}
     >

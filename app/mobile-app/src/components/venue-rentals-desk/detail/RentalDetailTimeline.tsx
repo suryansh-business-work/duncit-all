@@ -19,7 +19,7 @@ export function RentalDetailTimeline({ detail }: Readonly<{ detail: RentalDetail
           {t('venueRentals.detail.noEvents')}
         </Text>
       ) : (
-        <YStack gap={10} role="list" aria-label={t('venueRentals.detail.timeline')}>
+        <YStack gap={8} role="list" aria-label={t('venueRentals.detail.timeline')}>
           {events.map(({ row: event, key }) => (
             <YStack key={key} role="listitem" gap={2} testID={`rental-detail-event-${key}`}>
               <XStack justifyContent="space-between" gap={8}>

@@ -25,7 +25,7 @@ export function VenueListRow({ venue, selected, onOpen, onEdit }: Readonly<Props
   const name = venueLabel(venue, t('mweb.venueManagePage.untitledVenue'));
 
   return (
-    <XStack alignItems="center" gap={8} paddingHorizontal={16} paddingVertical={10}>
+    <XStack alignItems="center" gap={8} paddingHorizontal={16} paddingVertical={8}>
       <XStack
         testID={`venue-list-row-${venue.id}`}
         role="button"
@@ -39,7 +39,7 @@ export function VenueListRow({ venue, selected, onOpen, onEdit }: Readonly<Props
         flex={1}
         minWidth={0}
         alignItems="center"
-        gap={10}
+        gap={8}
         minHeight={48}
       >
         <YStack flex={1} minWidth={0} gap={4}>

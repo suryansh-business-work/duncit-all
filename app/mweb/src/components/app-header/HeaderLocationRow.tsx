@@ -46,7 +46,7 @@ export default function HeaderLocationRow({
       sx={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 0.75,
+        gap: 1,
         flex: '0 1 auto',
         height: 40,
         minHeight: 40,

@@ -143,7 +143,7 @@ export function ConnectedAccountsSection() {
       )}
 
       {error ? (
-        <XStack alignItems="center" gap={6}>
+        <XStack alignItems="center" gap={8}>
           <MaterialIcons name="error-outline" size={16} color={muted} />
           <Text testID="connected-error" role="alert" fontSize={12} color="$danger" flex={1}>
             {error}

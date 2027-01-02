@@ -40,9 +40,9 @@ export function DeviceRow({
       onPress={() => onOpen(device)}
       pressStyle={PRESS_STYLE.row}
       alignItems="center"
-      gap={14}
+      gap={12}
       minHeight={56}
-      paddingVertical={10}
+      paddingVertical={8}
     >
       <MaterialIcons name={role.icon} size={24} color={accent} />
       <YStack flex={1} gap={2}>
@@ -53,7 +53,7 @@ export function DeviceRow({
           {t(role.labelKey)}
         </Text>
       </YStack>
-      <XStack alignItems="center" gap={6}>
+      <XStack alignItems="center" gap={8}>
         <YStack
           testID={`venue-smart-device-${device.id}-dot`}
           width={10}

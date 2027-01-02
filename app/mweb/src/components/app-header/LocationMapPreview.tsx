@@ -55,7 +55,7 @@ export default function LocationMapPreview({ city, zoneName, pincode, country }:
           rel="noreferrer"
           size="small"
           endIcon={<OpenInNewIcon fontSize="small" />}
-          sx={{ minHeight: 32, px: 1.25 }}
+          sx={{ minHeight: 32, px: 1 }}
         >
           Open in Maps
         </DuncitButton>

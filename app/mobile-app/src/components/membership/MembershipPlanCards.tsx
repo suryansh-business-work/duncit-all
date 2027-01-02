@@ -10,8 +10,8 @@ import type { MembershipPlanShape } from './types';
  * tier's own admin-set colour marks its name; the card is the calm surface. */
 function PlanCard({ plan, accent }: Readonly<{ plan: MembershipPlanShape; accent: string }>) {
   return (
-    <SurfaceCard testID={`membership-plan-${plan.key}`} gap={6}>
-      <XStack alignItems="center" justifyContent="space-between" gap={6} flexWrap="wrap">
+    <SurfaceCard testID={`membership-plan-${plan.key}`} gap={8}>
+      <XStack alignItems="center" justifyContent="space-between" gap={8} flexWrap="wrap">
         <Text role="heading" fontSize={14} fontWeight="600" color={accent}>
           {plan.name}
         </Text>

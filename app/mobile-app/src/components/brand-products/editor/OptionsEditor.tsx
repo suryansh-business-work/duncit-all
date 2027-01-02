@@ -38,7 +38,7 @@ function OptionRow({ form, index, onRemove }: Readonly<RowProps>) {
   return (
     <YStack
       gap={12}
-      padding={14}
+      padding={12}
       borderWidth={1}
       borderColor="$borderColor"
       borderRadius={14}
@@ -58,7 +58,7 @@ function OptionRow({ form, index, onRemove }: Readonly<RowProps>) {
               aria-label={`${t('partners.ecommBrandPage.remove')}, ${value}`}
               tabIndex={0}
               alignItems="center"
-              gap={6}
+              gap={8}
               minHeight={36}
               paddingHorizontal={12}
               borderRadius={999}

@@ -36,7 +36,7 @@ function BadgesStripSkeleton() {
       sx={GRID_SX}
     >
       {PLACEHOLDER_IDS.map((id) => (
-        <Stack key={id} spacing={0.75} sx={{ alignItems: 'center' }}>
+        <Stack key={id} spacing={1} sx={{ alignItems: 'center' }}>
           <Skeleton variant="rounded" width={52} height={58} />
           <Skeleton variant="text" width={52} sx={{ fontSize: 13 }} />
         </Stack>

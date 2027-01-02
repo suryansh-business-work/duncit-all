@@ -38,7 +38,7 @@ export function AskActionCard({ action, canRollback, onDecide, onRollback }: Rea
         borderWidth={1}
         borderColor={destructive ? '$danger' : '$borderColor'}
         borderRadius={20}
-        padding={14}
+        padding={12}
         gap={8}
         backgroundColor="$surface"
       >

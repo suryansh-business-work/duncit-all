@@ -18,7 +18,7 @@ export function HostClaimFooter({
   onAssign,
 }: Readonly<HostClaimFooterProps>) {
   return (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <DuncitButton
           testID="auto-pod-assign-cancel"

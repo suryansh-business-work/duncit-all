@@ -41,7 +41,7 @@ export default function PublicProfileBadges({ userId }: Readonly<Props>) {
   return (
     <Card data-testid="public-profile-badges">
       <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'baseline', mb: 1.5 }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'baseline', mb: 1.5 }}>
           <Typography component="h2" sx={{ fontSize: '1.05rem', fontWeight: 600 }}>
             Badges
           </Typography>
@@ -77,7 +77,7 @@ export default function PublicProfileBadges({ userId }: Readonly<Props>) {
                 '&:focus-visible': { outline: '2px solid', outlineColor: 'accent.main', outlineOffset: 2 },
               }}
             >
-              <Box sx={{ mb: 0.75 }}>
+              <Box sx={{ mb: 1 }}>
                 <BadgeArt src={ub.badge?.image_url} width={56} />
               </Box>
               <Typography

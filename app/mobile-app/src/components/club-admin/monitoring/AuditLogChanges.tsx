@@ -15,7 +15,7 @@ export function AuditLogChanges({ log, testID }: Readonly<Props>) {
   const blank = t('clubAdmin.monitoring.emptyValue');
 
   return (
-    <YStack gap={6} testID={testID}>
+    <YStack gap={8} testID={testID}>
       <Text fontSize={13} fontWeight="600" color="$color">
         {t('clubAdmin.monitoring.changesCount', { vars: { total: log.changes.length } })}
       </Text>

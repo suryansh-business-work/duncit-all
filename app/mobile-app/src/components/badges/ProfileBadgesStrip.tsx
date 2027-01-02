@@ -22,7 +22,7 @@ function BadgesStripSkeleton() {
   return (
     <XStack testID="profile-badges-loading" gap={12} flexWrap="wrap" {...region}>
       {PLACEHOLDER_IDS.map((id) => (
-        <YStack key={id} width={72} alignItems="center" gap={6}>
+        <YStack key={id} width={72} alignItems="center" gap={8}>
           <Skeleton width={56} height={56} radius={28} />
           <Skeleton width={52} height={13} radius={4} />
         </YStack>

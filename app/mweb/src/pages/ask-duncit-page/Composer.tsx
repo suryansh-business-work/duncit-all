@@ -125,7 +125,7 @@ export default function Composer(props: Readonly<Props>) {
       {reading && <Typography role="status" variant="caption" color="text.secondary" data-testid="ask-duncit-reading">{t(DICTATION_KEYS.reading)}</Typography>}
       {error && <Chip role="alert" size="small" color="error" label={error} onDelete={() => setError(null)} sx={{ alignSelf: 'flex-start', maxWidth: '100%' }} />}
       {files.length > 0 && (
-        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
           {files.map((file) => (
             <Chip key={file.url} size="small" icon={<AttachFileIcon />} label={file.name} sx={{ maxWidth: '100%' }} onDelete={() => setFiles((prev) => prev.filter((f) => f.url !== file.url))} />
           ))}
@@ -165,7 +165,7 @@ export default function Composer(props: Readonly<Props>) {
             onKeyDown={onKey}
             placeholder={t('askDuncit.composer.placeholder')}
             error={tooLong}
-            sx={{ flex: 1, minWidth: 0, minHeight: 44, px: 1, py: 1.25, '& textarea': text ? undefined : ONE_LINE_SX }}
+            sx={{ flex: 1, minWidth: 0, minHeight: 44, px: 1, py: 1, '& textarea': text ? undefined : ONE_LINE_SX }}
             slotProps={{
               input: {
                 'aria-label': t('askDuncit.composer.label'),

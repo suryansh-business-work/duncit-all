@@ -25,7 +25,7 @@ export function SimulateFailureToggle({
       tabIndex={0}
       onPress={() => field.onChange(!field.value)}
       alignItems="center"
-      gap={10}
+      gap={8}
       pressStyle={PRESS_STYLE.control}
     >
       <MaterialIcons

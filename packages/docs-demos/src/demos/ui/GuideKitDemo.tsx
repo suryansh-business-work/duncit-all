@@ -75,7 +75,7 @@ function GuideKitDemo({ mock }: Readonly<{ mock: GuideKitMock }>) {
         ) : (
           <Stack>
             {venues.map((venue) => (
-              <Typography key={venue} variant="body2" sx={{ px: 2, py: 1.25, borderBottom: 1, borderColor: 'divider' }}>
+              <Typography key={venue} variant="body2" sx={{ px: 2, py: 1, borderBottom: 1, borderColor: 'divider' }}>
                 {venue}
               </Typography>
             ))}

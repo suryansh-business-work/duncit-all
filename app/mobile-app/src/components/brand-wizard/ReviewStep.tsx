@@ -72,7 +72,7 @@ export function ReviewStep({ form, brand, states, locked, onJump }: Readonly<Pro
               />
             )}
           </XStack>
-          <SurfaceCard gap={10}>
+          <SurfaceCard gap={8}>
             {rows.map((row) => (
               <Fact
                 key={row.label}

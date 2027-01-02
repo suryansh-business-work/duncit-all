@@ -4,7 +4,7 @@ import { DuncitButton } from '@duncit/buttons';
 
 /** Shared sx for the row's small pill buttons — a touch shorter than the 44px
  * coarse-pointer floor so a row of them stays calm. */
-const PILL_BUTTON = { minHeight: 32, px: 1.75 } as const;
+const PILL_BUTTON = { minHeight: 32, px: 1.5 } as const;
 /** The quiet (soft) pill behind Deny and Follow Back. */
 const SOFT_PILL = { ...PILL_BUTTON, bgcolor: 'action.hover' } as const;
 

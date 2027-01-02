@@ -36,7 +36,7 @@ export function SuggestionBubbles({ suggestions, disabled, layout, onPick }: Rea
               label={text}
               disabled={disabled}
               onClick={() => onPick(text)}
-              sx={{ height: 'auto', minHeight: 40, maxWidth: '100%', borderRadius: '22px', bgcolor: 'background.paper', fontWeight: 600, '& .MuiChip-label': { whiteSpace: layout === 'wrap' ? 'normal' : 'nowrap', py: 0.75 } }}
+              sx={{ height: 'auto', minHeight: 40, maxWidth: '100%', borderRadius: '22px', bgcolor: 'background.paper', fontWeight: 600, '& .MuiChip-label': { whiteSpace: layout === 'wrap' ? 'normal' : 'nowrap', py: 1 } }}
             />
           </Box>
         );

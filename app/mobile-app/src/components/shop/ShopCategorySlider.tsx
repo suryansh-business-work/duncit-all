@@ -18,7 +18,7 @@ export function ShopCategorySlider({ options, value, onSelect, label }: Readonly
       aria-label={label}
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingTop: 14, paddingHorizontal: spacing.screen, gap: 8 }}
+      contentContainerStyle={{ paddingTop: 12, paddingHorizontal: spacing.screen, gap: 8 }}
     >
       {options.map(([id, name]) => {
         const selected = value === id;

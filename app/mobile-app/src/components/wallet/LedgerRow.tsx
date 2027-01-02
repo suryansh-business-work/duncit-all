@@ -59,7 +59,7 @@ export function LedgerRow({ view, testID, divided, icon, children }: Readonly<Pr
             <XStack
               testID={`${testID}-status`}
               height={24}
-              paddingHorizontal={10}
+              paddingHorizontal={8}
               alignItems="center"
               borderRadius={999}
               backgroundColor={TONE_BG[view.status.tone]}

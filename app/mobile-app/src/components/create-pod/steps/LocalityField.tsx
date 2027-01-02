@@ -103,7 +103,7 @@ export function LocalityField({
   const label = t('mweb.createPod.localityHeading');
 
   return (
-    <YStack gap={6} testID="create-pod-locality">
+    <YStack gap={8} testID="create-pod-locality">
       <XStack alignItems="center" justifyContent="space-between" gap={8}>
         <FieldLabel label={label} required testID="create-pod-locality-label" />
         <EditPodLocation form={form} onMoved={setPicksCleared} />
@@ -135,7 +135,7 @@ export function LocalityField({
         <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={20} color={muted} />
       </XStack>
       {open ? (
-        <YStack gap={6} padding={8} borderWidth={1} borderColor="$borderColor" borderRadius="$4">
+        <YStack gap={8} padding={8} borderWidth={1} borderColor="$borderColor" borderRadius="$4">
           <Input
             testID="create-pod-locality-search"
             size="$4"

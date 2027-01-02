@@ -34,7 +34,7 @@ export function VerifyEmailBanner({ email, verified, onPress }: Readonly<Props>)
       alignItems="center"
       gap={12}
       paddingHorizontal={16}
-      paddingVertical={14}
+      paddingVertical={12}
       pressStyle={PRESS_STYLE.surface}
     >
       <MaterialIcons name="mark-email-unread" size={20} color={accent} />

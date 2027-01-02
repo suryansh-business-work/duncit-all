@@ -49,7 +49,7 @@ export function VenuePodsSection({
   }, [venueId, onLoaded]);
 
   return (
-    <YStack gap={10} testID="venue-pods-section">
+    <YStack gap={8} testID="venue-pods-section">
       <SectionHeader title={title} />
       {isLoading ? (
         <Spinner {...loadingRegion} testID="venue-pods-loading" color="$primary" />

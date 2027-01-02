@@ -25,7 +25,7 @@ export default function ChatRetentionNotice({ deletesAt, retentionDays }: Readon
   return (
     <Stack
       direction="row"
-      spacing={0.75}
+      spacing={1}
       data-testid="chat-retention-notice"
       role="note"
       sx={{ alignItems: 'center', justifyContent: 'center', px: { xs: 1.25, sm: 2 }, pb: 1 }}

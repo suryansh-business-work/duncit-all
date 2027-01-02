@@ -98,7 +98,7 @@ export function AddressFormSheet({
               borderTopRightRadius={22}
               padding={16}
               paddingBottom={16 + bottomInset}
-              gap={10}
+              gap={8}
             >
               <XStack alignItems="center" gap={8}>
                 <Text
@@ -127,7 +127,7 @@ export function AddressFormSheet({
                 </XStack>
               </XStack>
               <ScrollView>
-                <YStack gap={10} paddingBottom={12}>
+                <YStack gap={8} paddingBottom={12}>
                   <Field name="label" label={t('mweb.account.labelHomeOffice')} control={control} />
                   <Field name="name" label={t('mweb.account.receiverName')} control={control} />
                   <Field name="phone" label={t('mweb.common.phone')} control={control} />

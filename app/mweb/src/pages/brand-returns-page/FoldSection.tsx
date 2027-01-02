@@ -37,7 +37,7 @@ export default function FoldSection({ title, summary, icon, defaultOpen = false,
         {open ? <ExpandLessRoundedIcon /> : <ExpandMoreRoundedIcon />}
       </ButtonBase>
       {open && (
-        <Stack spacing={0.75} sx={{ pb: 1.5 }}>
+        <Stack spacing={1} sx={{ pb: 1.5 }}>
           {children}
         </Stack>
       )}

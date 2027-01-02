@@ -17,10 +17,10 @@ export function VenueChip({ label, icon, testID }: Props) {
     <XStack
       testID={testID}
       alignItems="center"
-      gap={6}
+      gap={8}
       borderRadius={999}
       paddingHorizontal={12}
-      paddingVertical={6}
+      paddingVertical={8}
       backgroundColor="$soft"
     >
       {icon ? <MaterialIcons name={icon} size={16} color={accent} aria-hidden /> : null}

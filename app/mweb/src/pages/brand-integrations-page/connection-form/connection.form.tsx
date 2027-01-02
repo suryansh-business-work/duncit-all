@@ -40,7 +40,7 @@ export default function ConnectionForm({ provider, defaultValues, hasSecret, has
   const sandboxOn = useWatch({ control, name: 'sandbox' }) && provider === 'SHIPROCKET';
 
   return (
-    <Stack component="form" noValidate spacing={1.75} onSubmit={handleSubmit(onSave)} data-testid={`connection-form-${key}`}>
+    <Stack component="form" noValidate spacing={1.5} onSubmit={handleSubmit(onSave)} data-testid={`connection-form-${key}`}>
       <IntegrationGuide provider={provider} defaultExpanded={!hasSecret} />
       {apiError && <Alert severity="error" data-testid={`connection-${key}-error`}>{apiError}</Alert>}
       <RhfTextField control={control} name="label" label={t('partners.integrations.label')} hint={t('partners.integrations.labelHint')} required size="small" />

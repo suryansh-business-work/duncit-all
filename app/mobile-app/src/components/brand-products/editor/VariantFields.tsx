@@ -36,7 +36,7 @@ export function VariantFields({ form, index, canRemove, onRemove }: Readonly<Pro
               backgroundColor="$soft"
               borderRadius={999}
               paddingHorizontal={12}
-              paddingVertical={6}
+              paddingVertical={8}
             >
               {name}: {value}
             </Text>

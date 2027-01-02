@@ -19,7 +19,7 @@ interface Props {
 export default function StartCategoryGrid({ categories, categoryIcons, onPick }: Readonly<Props>) {
   const tileIcon = useCategoryTileIcon(categoryIcons);
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1.25 }}>
+    <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1 }}>
       {categories.map((category) => {
         const key = hostCategoryKeyOf(category);
         return (

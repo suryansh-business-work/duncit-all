@@ -20,13 +20,13 @@ export function RentalRefundRules({ rentals, paidSpot }: Readonly<Props>) {
     paidSpot,
   });
   return (
-    <YStack gap={6} testID="rental-refund-rules">
+    <YStack gap={8} testID="rental-refund-rules">
       <Text role="heading" fontSize={13.5} fontWeight="700" color="$color">
         {copy.title}
       </Text>
       {copy.rules.map((rule) => (
         <XStack key={rule.key} gap={8} testID={`rental-refund-${rule.key}`}>
-          <YStack width={5} height={5} marginTop={7} borderRadius={999} backgroundColor="$muted" />
+          <YStack width={5} height={5} marginTop={8} borderRadius={999} backgroundColor="$muted" />
           <Text flex={1} fontSize={13.5} color="$color">
             {rule.text}
           </Text>

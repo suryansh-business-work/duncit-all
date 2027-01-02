@@ -112,8 +112,8 @@ export function LaunchItemPills({
           borderRadius={999}
           alignItems="center"
           gap={8}
-          paddingHorizontal={14}
-          paddingVertical={10}
+          paddingHorizontal={12}
+          paddingVertical={8}
         >
           <MaterialIcons name={LAUNCH_ICONS[item.iconKey]} size={20} color={accent} />
           <Text fontSize={14} lineHeight={18} fontWeight="600" color={LAUNCH_INK}>

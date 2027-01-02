@@ -61,7 +61,7 @@ export function FoodCouponOffers({ venueId, box, cart, currency, disabled }: Rea
           testID={`food-coupon-offer-${offer.code}`}
           alignItems="center"
           gap={8}
-          padding={10}
+          padding={8}
           borderRadius={8}
           borderWidth={1}
           borderColor="$borderColor"

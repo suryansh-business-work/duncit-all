@@ -133,7 +133,7 @@ export default function PodPlansPage() {
               </Stack>
 
               {p.features?.length > 0 && (
-                <Stack spacing={0.75} sx={{ mt: 2 }}>
+                <Stack spacing={1} sx={{ mt: 2 }}>
                   {p.features.map((f, i) => (
                     <Stack
                       key={`${p.id}-${i}`}

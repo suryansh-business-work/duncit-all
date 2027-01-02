@@ -32,7 +32,7 @@ export function VenueTypeField({ control, types, locked }: Readonly<Props>) {
               {field.value}
             </Text>
           ) : (
-            <XStack gap={6} flexWrap="wrap" role="radiogroup" aria-label={label}>
+            <XStack gap={8} flexWrap="wrap" role="radiogroup" aria-label={label}>
               {types.map((type) => (
                 <SelectChip
                   key={type}

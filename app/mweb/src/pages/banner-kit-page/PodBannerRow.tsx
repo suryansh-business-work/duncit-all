@@ -69,7 +69,7 @@ export default function PodBannerRow({ pod }: Readonly<{ pod: BannerPod }>) {
         </Alert>
       )}
       {hasSlides && (
-        <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1.25 }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1 }}>
           {slides.map((slide, index) => (
             <Stack key={slide.url} spacing={0.5} sx={{ alignItems: 'center' }}>
               <Box

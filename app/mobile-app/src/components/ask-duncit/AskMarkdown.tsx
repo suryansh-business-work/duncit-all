@@ -70,7 +70,7 @@ export function AskMarkdown({
         return (
           <YStack key={key} gap={4}>
             {block.items.map((item, i) => (
-              <XStack key={`${key}-${i}`} gap={6}>
+              <XStack key={`${key}-${i}`} gap={8}>
                 <Text fontSize={14} color={color}>
                   {block.type === 'numbered' ? `${block.start + i}.` : '•'}
                 </Text>

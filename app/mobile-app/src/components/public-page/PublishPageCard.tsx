@@ -38,7 +38,7 @@ function CardHeader({ kind, published }: Readonly<{ kind: PublicPageKind; publis
         <MaterialIcons name="public" size={22} color={accent} />
       </YStack>
       <YStack flex={1} gap={4}>
-        <XStack alignItems="center" gap={6} flexWrap="wrap">
+        <XStack alignItems="center" gap={8} flexWrap="wrap">
           <Text
             testID="public-page-title"
             role="heading"
@@ -76,7 +76,7 @@ function CardBody({
 
   if (!insights && isLoading) {
     return (
-      <YStack testID="public-page-loading" gap={10} aria-busy>
+      <YStack testID="public-page-loading" gap={8} aria-busy>
         <Skeleton height={20} width="60%" />
         <Skeleton height={44} />
         <Skeleton height={120} />
@@ -85,7 +85,7 @@ function CardBody({
   }
   if (!insights || errorKey) {
     return (
-      <YStack testID="public-page-error" gap={10}>
+      <YStack testID="public-page-error" gap={8}>
         <Text role="alert" fontSize={14} color="$danger">
           {t(errorKey ?? 'publicPage.card.loadFailed')}
         </Text>
@@ -102,7 +102,7 @@ function CardBody({
   }
   if (!insights.published || !insights.link) {
     return (
-      <YStack gap={10}>
+      <YStack gap={8}>
         <PrimaryButton
           testID="public-page-publish"
           label={page.publishing ? t('publicPage.card.publishing') : t('publicPage.card.publish')}

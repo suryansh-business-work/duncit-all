@@ -17,7 +17,7 @@ export function BoardTabs({ value, counts, onChange }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
     <XStack
-      gap={6}
+      gap={8}
       padding={4}
       borderRadius={999}
       backgroundColor="$soft"
@@ -39,7 +39,7 @@ export function BoardTabs({ value, counts, onChange }: Readonly<Props>) {
             pressStyle={PRESS_STYLE.control}
             flex={1}
             minHeight={48}
-            gap={6}
+            gap={8}
             alignItems="center"
             justifyContent="center"
             borderRadius={999}

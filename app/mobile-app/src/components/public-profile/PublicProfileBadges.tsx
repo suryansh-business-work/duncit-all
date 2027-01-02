@@ -20,7 +20,7 @@ export function PublicProfileBadges({ badges }: Readonly<{ badges: UserBadge[] }
 
   return (
     <SurfaceCard testID="public-profile-badges" gap={12}>
-      <XStack alignItems="baseline" gap={6}>
+      <XStack alignItems="baseline" gap={8}>
         <Text accessibilityRole="header" fontSize={17} fontWeight="600" color="$color">
           Badges
         </Text>
@@ -80,7 +80,7 @@ export function PublicProfileBadges({ badges }: Readonly<{ badges: UserBadge[] }
           </XStack>
         }
       >
-        <YStack gap={10} alignItems="center">
+        <YStack gap={8} alignItems="center">
           <BadgeArt uri={active?.badge?.image_url} width={72} iconColor={accent} />
           {active?.badge?.description ? (
             <Text fontSize={13} color="$muted" textAlign="center">

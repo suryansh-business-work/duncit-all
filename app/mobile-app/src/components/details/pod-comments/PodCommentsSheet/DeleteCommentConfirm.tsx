@@ -25,7 +25,7 @@ export function DeleteCommentConfirm({
       <YStack
         width="100%"
         maxWidth={360}
-        gap={6}
+        gap={8}
         padding={20}
         borderRadius={28}
         backgroundColor="$surface"
@@ -36,7 +36,7 @@ export function DeleteCommentConfirm({
         <Text fontSize={13} color="$muted">
           {t('mweb.podDetails.deleteCommentBody')}
         </Text>
-        <XStack gap={10} marginTop={12} justifyContent="flex-end">
+        <XStack gap={8} marginTop={12} justifyContent="flex-end">
           <XStack
             pressStyle={PRESS_STYLE.surface}
             testID="comment-delete-cancel"
@@ -45,7 +45,7 @@ export function DeleteCommentConfirm({
             aria-label={t('mweb.podDetails.cancel')}
             onPress={onCancel}
             height={44}
-            paddingHorizontal={18}
+            paddingHorizontal={16}
             borderRadius={999}
             alignItems="center"
             justifyContent="center"
@@ -64,7 +64,7 @@ export function DeleteCommentConfirm({
             aria-label={t('mweb.podDetails.delete')}
             onPress={onConfirm}
             height={44}
-            paddingHorizontal={18}
+            paddingHorizontal={16}
             borderRadius={999}
             alignItems="center"
             justifyContent="center"

@@ -49,7 +49,7 @@ export function AppliedFilterChips({ filters }: Readonly<{ filters: ShopFilters 
       alignItems="center"
       gap={8}
       paddingHorizontal={spacing.screen}
-      paddingBottom={14}
+      paddingBottom={12}
     >
       {applied.map((item) => (
         <XStack
@@ -60,7 +60,7 @@ export function AppliedFilterChips({ filters }: Readonly<{ filters: ShopFilters 
           aria-label={t('mweb.shop.removeFilter', { vars: { name: item.label } })}
           onPress={item.clear}
           alignItems="center"
-          gap={6}
+          gap={8}
           height={32}
           hitSlop={6}
           paddingHorizontal={12}

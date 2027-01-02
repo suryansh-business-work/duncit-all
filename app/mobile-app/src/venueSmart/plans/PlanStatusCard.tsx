@@ -33,7 +33,7 @@ export function PlanStatusCard({ status }: Readonly<{ status: VenuePlanStatus }>
               color="$primary"
               backgroundColor="$soft"
               borderRadius={999}
-              paddingHorizontal={10}
+              paddingHorizontal={8}
               paddingVertical={4}
               overflow="hidden"
             >

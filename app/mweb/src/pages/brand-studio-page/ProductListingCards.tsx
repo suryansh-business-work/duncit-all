@@ -54,7 +54,7 @@ export default function ProductListingCards({ brandId, canManageProducts, onEdit
             const request = manager.deletionFor(product);
             return (
               <Box component="li" key={product.id} sx={SURFACE_SX} data-testid={`product-listing-${product.id}`}>
-                <Stack spacing={1.25} sx={{ px: 2, py: 1.5 }}>
+                <Stack spacing={1} sx={{ px: 2, py: 1.5 }}>
                   <Stack direction="row" sx={{ gap: 1, alignItems: 'flex-start' }}>
                     <ButtonBase
                       onClick={() => onView?.(product)}
@@ -64,7 +64,7 @@ export default function ProductListingCards({ brandId, canManageProducts, onEdit
                     </ButtonBase>
                     <ProductRowActions actions={manager.actionsFor(product)} onPick={(key) => manager.run(product, key)} />
                   </Stack>
-                  <Stack direction="row" sx={{ gap: 0.75, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <Stack direction="row" sx={{ gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
                     <ListingStatus product={product} />
                     {request && <DeletionStateChip request={request} />}
                     <Typography variant="body2" sx={{ fontWeight: 700, ml: 'auto' }}>{formatINR(Number(product.unit_cost ?? 0))}</Typography>

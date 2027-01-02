@@ -58,7 +58,7 @@ function PersonChip({ person, isHost, onPress }: Readonly<PersonProps>) {
         <XStack
           alignItems="center"
           gap={2}
-          paddingHorizontal={6}
+          paddingHorizontal={8}
           paddingVertical={1}
           borderRadius={999}
           backgroundColor="$primary"
@@ -95,7 +95,7 @@ export function ChatParticipantsPanel({
   return (
     <YStack
       testID="chat-participants"
-      gap={6}
+      gap={8}
       paddingHorizontal={12}
       paddingVertical={8}
       borderBottomWidth={1}

@@ -18,7 +18,7 @@ interface Props {
 export function SpacePhotoField({ url, busy, error, onPick, onRemove }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <FieldLabel label={t('partners.venueSpaces.photo')} testID="space-photo" />
       <XStack gap={12} alignItems="center">
         <SpaceThumb url={url} table={false} size={64} />

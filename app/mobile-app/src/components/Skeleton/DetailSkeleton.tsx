@@ -20,7 +20,7 @@ export function DetailSkeleton({ testID = 'detail-skeleton' }: Readonly<{ testID
         <Skeleton width="100%" height={14} />
         <Skeleton width="92%" height={14} />
         <Skeleton width="60%" height={14} />
-        <YStack gap={10} paddingTop={8}>
+        <YStack gap={8} paddingTop={8}>
           {Array.from({ length: 3 }, (_, i) => `detail-row-${i}`).map((key) => (
             <Skeleton key={key} width="100%" height={52} radius={16} />
           ))}

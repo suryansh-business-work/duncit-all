@@ -39,7 +39,7 @@ export function CommentComposer({
       gap={8}
       alignItems="center"
       paddingHorizontal={16}
-      paddingVertical={10}
+      paddingVertical={8}
       borderTopWidth={1}
       borderColor="$borderColor"
     >

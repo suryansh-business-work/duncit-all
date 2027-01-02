@@ -47,7 +47,7 @@ export default function CouponField({
         sx={(theme) => ({
           alignItems: "center",
           justifyContent: "space-between",
-          p: 1.25,
+          p: 1,
           borderRadius: '16px',
           bgcolor: alpha(theme.palette.success.main, 0.12),
         })}>

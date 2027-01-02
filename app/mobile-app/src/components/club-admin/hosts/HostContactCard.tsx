@@ -41,7 +41,7 @@ export function HostContactCard({ host }: Readonly<{ host: ClubHostDetail }>) {
       ) : null}
       <YStack gap={8}>
         <GroupLabel title={t('clubAdmin.hosts.contactTitle')} />
-        <SurfaceCard testID="club-host-contact-card" gap={10}>
+        <SurfaceCard testID="club-host-contact-card" gap={8}>
           {hasContact ? (
             <HostContactPills contact={host} testID="club-host-contact" />
           ) : (

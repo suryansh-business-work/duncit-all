@@ -48,9 +48,9 @@ export default function ShopFilterScreen({ open, filters, onClose }: Readonly<Pr
           sx={{
             display: 'flex',
             alignItems: 'center',
-            pt: 2.75,
-            pr: 1.25,
-            pb: 1.25,
+            pt: 2.5,
+            pr: 1,
+            pb: 1,
             pl: `${spacing.screen}px`,
             borderBottom: 1,
             borderColor: 'divider',

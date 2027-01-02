@@ -44,14 +44,14 @@ export function ProfileFollowActions({
   };
 
   return (
-    <YStack alignItems="center" gap={10}>
+    <YStack alignItems="center" gap={8}>
       {inboundRequestId ? (
         <XStack
           testID="public-profile-inbound-request"
           alignItems="center"
           justifyContent="center"
           flexWrap="wrap"
-          gap={14}
+          gap={12}
           opacity={answerBusy ? 0.6 : 1}
         >
           <Text fontSize={14} fontWeight="600" color="$color">

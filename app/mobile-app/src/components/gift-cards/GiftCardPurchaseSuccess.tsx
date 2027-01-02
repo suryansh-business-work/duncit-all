@@ -94,7 +94,7 @@ export function GiftCardPurchaseSuccess({
                 {body}
               </Text>
             </YStack>
-            <SurfaceCard alignSelf="stretch" gap={10}>
+            <SurfaceCard alignSelf="stretch" gap={8}>
               <Row label={t('mweb.checkout.invoiceLabel')} value={payment.invoice_no ?? '—'} />
               <Row
                 label={t('mweb.checkout.amountPaid')}

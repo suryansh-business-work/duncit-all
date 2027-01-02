@@ -72,7 +72,7 @@ export default function MyTicketsList() {
             key={ticket.id}
             data-testid={`my-ticket-${ticket.id}`}
             onClick={() => navigate(`/tickets/${ticket.id}`)}
-            sx={{ px: 2, py: 1.75, borderRadius: 0, borderTop: index === 0 ? 0 : 1, borderColor: 'divider' }}
+            sx={{ px: 2, py: 1.5, borderRadius: 0, borderTop: index === 0 ? 0 : 1, borderColor: 'divider' }}
           >
             <Stack
               direction="row"

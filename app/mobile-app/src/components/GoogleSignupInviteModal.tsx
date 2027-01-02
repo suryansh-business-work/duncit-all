@@ -111,7 +111,7 @@ export function GoogleSignupInviteModal({
               </Text>
             ) : null}
 
-            <XStack gap={10} marginTop={4}>
+            <XStack gap={8} marginTop={4}>
               <XStack
                 testID={ids.dismiss}
                 role="button"

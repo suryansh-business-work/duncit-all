@@ -57,7 +57,7 @@ export function FoodOrdersSection({
     body = <EmptyState testID={`${testID}-empty`} icon={emptyIcon} title={emptyTitle} />;
   } else {
     body = (
-      <YStack gap={10} testID={`${testID}-list`}>
+      <YStack gap={8} testID={`${testID}-list`}>
         {orders.rows.map((order, index) => (
           <RiseItem key={order.id} index={index}>
             <FoodOrderRow

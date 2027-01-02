@@ -92,7 +92,7 @@ export default function FoodItemCard({ item, currency, canOrder, quantity, onQua
     >
       <CartControlNoticeChip notice={notice} labels={labels} testId={`food-item-${item.id}-notice`} />
       <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', ...dim }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', ...dim }}>
           <DietMark diet={item.diet} />
           <SpiceMark level={item.spice_level} />
         </Stack>

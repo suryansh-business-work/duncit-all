@@ -48,7 +48,7 @@ export function FilterChip({
       height={36}
       alignItems="center"
       justifyContent="center"
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={999}
       backgroundColor={selected ? '$primary' : rest}
       pressStyle={PRESS_STYLE.control}

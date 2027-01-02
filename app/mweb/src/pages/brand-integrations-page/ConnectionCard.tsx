@@ -35,7 +35,7 @@ export default function ConnectionCard({ connection, busy, onEdit, onRecheck, on
     delete: () => setConfirmOpen(true),
   };
   return (
-    <Stack spacing={1.25} sx={{ ...SURFACE_SX, p: 2 }} data-testid={testId}>
+    <Stack spacing={1} sx={{ ...SURFACE_SX, p: 2 }} data-testid={testId}>
       <Stack direction="row" sx={{ alignItems: 'flex-start', gap: 1 }}>
         <Stack spacing={0.25} sx={{ flex: 1, minWidth: 0 }}>
           <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>{connection.label}</Typography>

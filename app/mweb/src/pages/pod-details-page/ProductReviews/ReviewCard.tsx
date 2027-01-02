@@ -16,7 +16,7 @@ interface ReviewCardProps {
 export default function ReviewCard({ r, vote }: Readonly<ReviewCardProps>) {
   const { t } = useTranslation();
   return (
-    <Box data-testid={`review-card-${r.id}`} sx={{ borderTop: 1, borderColor: 'divider', pt: 1.25 }}>
+    <Box data-testid={`review-card-${r.id}`} sx={{ borderTop: 1, borderColor: 'divider', pt: 1 }}>
       <Stack direction="row" spacing={1} sx={{
         alignItems: "center"
       }}>
@@ -52,7 +52,7 @@ export default function ReviewCard({ r, vote }: Readonly<ReviewCardProps>) {
         </ScrollRail>
       )}
       {r.seller_reply && (
-        <Box sx={{ mt: 0.75, ml: 2, p: 1, bgcolor: 'action.hover', borderRadius: '16px' }}>
+        <Box sx={{ mt: 1, ml: 2, p: 1, bgcolor: 'action.hover', borderRadius: '16px' }}>
           <Typography
             variant="caption"
             sx={{

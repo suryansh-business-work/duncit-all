@@ -48,7 +48,7 @@ export default function AccountProfileHeader({
         data-testid="account-edit"
         aria-label={t('mweb.account.editProfile')}
         onClick={onEdit}
-        sx={{ minHeight: 40, px: 2.25, borderRadius: 999, bgcolor: 'background.paper', fontWeight: 700 }}
+        sx={{ minHeight: 40, px: 2, borderRadius: 999, bgcolor: 'background.paper', fontWeight: 700 }}
       >
         {t('mweb.account.editShort')}
       </DuncitButton>

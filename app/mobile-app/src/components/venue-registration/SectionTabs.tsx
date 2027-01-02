@@ -55,9 +55,9 @@ export function SectionTabs({ mode, active, sectionState, onSelect }: Readonly<P
             tabIndex={0}
             onPress={() => onSelect(key)}
             alignItems="center"
-            gap={6}
+            gap={8}
             minHeight={44}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             borderRadius={999}
             borderWidth={1}
             borderColor={selected ? '$primary' : '$borderColor'}

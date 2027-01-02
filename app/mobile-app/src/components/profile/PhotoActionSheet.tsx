@@ -26,7 +26,7 @@ function ActionRow({ icon, label, color, testID, onPress }: Readonly<ActionRowPr
       tabIndex={0}
       onPress={onPress}
       alignItems="center"
-      gap={14}
+      gap={12}
       height={52}
       paddingHorizontal={4}
       pressStyle={PRESS_STYLE.inline}

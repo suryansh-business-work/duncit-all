@@ -143,7 +143,7 @@ export function HostChallengeLive({ challenge, receivedAt, actions }: Readonly<P
               {tool.label}
             </Text>
             {challenge.competitors.map((c) => (
-              <YStack key={c.competitor_id} gap={6}>
+              <YStack key={c.competitor_id} gap={8}>
                 <Text fontSize={14} fontWeight="600" color="$color">
                   {c.name} · {String(metrics.get(c.competitor_id)?.[tool.instance_id] ?? '—')}
                 </Text>

@@ -32,7 +32,7 @@ export function MailPreferenceBulkButton({
       aria-disabled={disabled}
       tabIndex={0}
       onPress={disabled ? undefined : onPress}
-      marginTop={14}
+      marginTop={12}
       height={52}
       alignItems="center"
       justifyContent="center"

@@ -27,7 +27,7 @@ export function CompanionsChecklist({ title, people }: Readonly<Props>) {
   const { success } = useThemeColors();
   if (people.length === 0) return null;
   return (
-    <YStack gap={6} testID="scan-checked-in-list">
+    <YStack gap={8} testID="scan-checked-in-list">
       <Text fontSize={15} fontWeight="600" color="$color">
         {title}
       </Text>

@@ -82,7 +82,7 @@ export default function PodShopRow({ item, quantity, readOnly, isExpired = false
           </Typography>
         )}
         {!readOnly && (comingSoon ? quantity > 0 : maxQuantity > 0 || quantity > 0) && (
-          <Box sx={{ mt: 0.75 }}>
+          <Box sx={{ mt: 1 }}>
             <CartQuantityControl
               size="small"
               quantity={quantity}

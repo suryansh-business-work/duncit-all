@@ -21,7 +21,7 @@ function WatchedBadge() {
       aria-label={t('mweb.tutorials.watchedA11y')}
       alignItems="center"
       gap={4}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       paddingVertical={4}
       borderRadius={999}
       backgroundColor="$success"
@@ -36,7 +36,7 @@ function WatchedBadge() {
 
 function TopicChip({ label }: Readonly<{ label: string }>) {
   return (
-    <XStack paddingHorizontal={10} paddingVertical={4} borderRadius={999} backgroundColor="$soft">
+    <XStack paddingHorizontal={8} paddingVertical={4} borderRadius={999} backgroundColor="$soft">
       <Text fontSize={12} fontWeight="600" color="$color">
         {label}
       </Text>

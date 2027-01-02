@@ -35,7 +35,7 @@ function SummaryRow({
           key={item.label}
           flex={1}
           minWidth={0}
-          paddingHorizontal={10}
+          paddingHorizontal={8}
           paddingVertical={8}
           borderRadius={12}
           backgroundColor="$soft"

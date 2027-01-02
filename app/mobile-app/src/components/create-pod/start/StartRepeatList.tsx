@@ -40,7 +40,7 @@ export function StartRepeatList({ pods, currencySymbol, onRepeat }: Readonly<Pro
           onPress={() => onRepeat(pod.id)}
           alignItems="center"
           gap={12}
-          paddingVertical={10}
+          paddingVertical={8}
           borderTopWidth={index === 0 ? 0 : 1}
           borderColor="$borderColor"
           pressStyle={PRESS_STYLE.control}

@@ -65,7 +65,7 @@ export function StarPicker({
 export function ReviewRow({ review }: Readonly<{ review: ClubRating }>) {
   return (
     <YStack gap={4} paddingVertical={8} borderTopWidth={1} borderColor="$borderColor">
-      <XStack alignItems="center" gap={10}>
+      <XStack alignItems="center" gap={8}>
         <Avatar circular size={36}>
           <AvatarImage src={review.user_photo ?? undefined} />
         </Avatar>
@@ -73,7 +73,7 @@ export function ReviewRow({ review }: Readonly<{ review: ClubRating }>) {
           <Text fontSize={14} fontWeight="600" color="$color">
             {review.user_name ?? 'Member'}
           </Text>
-          <XStack alignItems="center" gap={6}>
+          <XStack alignItems="center" gap={8}>
             <StarRow value={review.stars} size={13} />
             <Text fontSize={12} color="$muted">
               {formatDate(review.created_at)}

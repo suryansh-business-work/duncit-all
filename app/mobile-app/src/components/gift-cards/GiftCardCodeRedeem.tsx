@@ -75,7 +75,7 @@ export function GiftCardCodeRedeem() {
               }}
               alignItems="center"
               justifyContent="center"
-              paddingHorizontal={18}
+              paddingHorizontal={16}
               height={44}
               borderRadius={999}
               backgroundColor="$primary"

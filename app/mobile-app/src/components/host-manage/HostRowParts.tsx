@@ -16,7 +16,7 @@ export function TypePill({ label, free }: Readonly<{ label: string; free: boolea
   return (
     <XStack
       height={24}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       alignItems="center"
       borderRadius={999}
       backgroundColor="$soft"
@@ -38,7 +38,7 @@ export function ApprovalPill({
     <XStack
       alignSelf="flex-start"
       height={24}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       alignItems="center"
       borderRadius={999}
       backgroundColor={tone}

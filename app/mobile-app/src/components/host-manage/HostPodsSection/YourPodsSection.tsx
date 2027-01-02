@@ -54,9 +54,9 @@ export function YourPodsSection({ pods, isLoading, notice, onOpen, onActions }: 
           aria-label={t('mweb.hostManage.filterPods')}
           onPress={() => setFilterOpen(true)}
           alignItems="center"
-          gap={6}
+          gap={8}
           height={36}
-          paddingHorizontal={14}
+          paddingHorizontal={12}
           borderRadius={999}
           borderWidth={1}
           borderColor={filterActive ? '$primary' : '$borderColor'}

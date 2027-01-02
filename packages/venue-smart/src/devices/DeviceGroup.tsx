@@ -52,7 +52,7 @@ export default function DeviceGroup({ titleKey, devices, onOpen, testId }: Reado
                 <Icon color="primary" sx={iconDiscSx} />
               </ListItemIcon>
               <ListItemText primary={device.name} secondary={role} />
-              <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                 <Box aria-hidden sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: device.online ? 'success.main' : 'action.disabled' }} />
                 <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                   {line}

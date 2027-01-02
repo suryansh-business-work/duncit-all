@@ -88,15 +88,15 @@ function SlideOverlay({ media, onCta }: Readonly<{ media: SliderMedia; onCta: (u
         </Typography>
       ) : null}
       {media.subheading ? (
-        <Typography sx={{ color: 'common.white', fontSize: 15, mt: 0.75 }}>{media.subheading}</Typography>
+        <Typography sx={{ color: 'common.white', fontSize: 15, mt: 1 }}>{media.subheading}</Typography>
       ) : null}
       {media.cta_label ? (
         <DuncitButton
           onClick={() => onCta(media.cta_url ?? '')}
           sx={{
-            mt: 1.75,
+            mt: 1.5,
             borderRadius: 999,
-            px: 2.75,
+            px: 2.5,
             py: 1.375,
             fontWeight: 700,
             textTransform: 'none',

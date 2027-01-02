@@ -24,7 +24,7 @@ interface Props {
 export function WizardNote({ tone, text, title, testID, children }: Readonly<Props>) {
   const { fill, color } = TONES[tone];
   return (
-    <YStack gap={8} padding={14} borderRadius={14} backgroundColor={fill} testID={testID}>
+    <YStack gap={8} padding={12} borderRadius={14} backgroundColor={fill} testID={testID}>
       {title ? (
         <Text fontSize={14} fontWeight="700" color="$color">
           {title}

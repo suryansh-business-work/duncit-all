@@ -23,7 +23,7 @@ export function InactiveHostsNotice({ summary }: Readonly<{ summary: ClubHostsSu
     );
   }
   return (
-    <SurfaceCard testID="club-hosts-inactive-alert" gap={6} borderWidth={1} borderColor="$warning">
+    <SurfaceCard testID="club-hosts-inactive-alert" gap={8} borderWidth={1} borderColor="$warning">
       <Text role="alert" fontSize={14} fontWeight="700" color="$warning">
         {t('clubAdmin.hosts.inactiveTitle', {
           count: summary.inactive_count,

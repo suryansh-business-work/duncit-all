@@ -89,7 +89,7 @@ export function QuickTile({ tile, badgeCount, onNavigate }: Readonly<TileProps>)
             right: 8,
             minWidth: 20,
             height: 20,
-            px: 0.625,
+            px: 0.5,
             borderRadius: `${RADIUS.pill}px`,
             display: 'grid',
             placeItems: 'center',
@@ -125,7 +125,7 @@ export default function QuickActionGrid({ tiles, badgeCounts, onEdit, onNavigate
   const { t } = useTranslation();
   return (
     <Box component="section" aria-labelledby="sidebar-quick-title" sx={{ px: `${spacing.screen}px`, pb: 2 }}>
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.25 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
         <Typography id="sidebar-quick-title" component="h2" sx={{ fontSize: 16, fontWeight: 700 }}>
           {t('mweb.sidebar.quickAccess')}
         </Typography>
@@ -145,7 +145,7 @@ export default function QuickActionGrid({ tiles, badgeCounts, onEdit, onNavigate
           all six share one row, or three columns would blow each tile up. */}
       <Box
         data-testid="sidebar-quick-grid"
-        sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(3, 1fr)', sm: 'repeat(6, 1fr)' }, gap: 1.25 }}
+        sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(3, 1fr)', sm: 'repeat(6, 1fr)' }, gap: 1 }}
       >
         {tiles.map((tile) => (
           <QuickTile key={tile.key} tile={tile} badgeCount={badgeCounts?.[tile.key]} onNavigate={onNavigate} />

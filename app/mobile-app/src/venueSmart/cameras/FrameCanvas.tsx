@@ -96,7 +96,7 @@ export function FrameCanvas({ testID, camera, label, onDraw, children }: Readonl
           flex={1}
           alignItems="center"
           justifyContent="center"
-          gap={6}
+          gap={8}
           padding={16}
         >
           <MaterialIcons name="videocam" size={32} color={muted} />

@@ -48,7 +48,7 @@ function TrendBars({ analytics }: Readonly<{ analytics: BrandAnalyticsAnswer }>)
 function TopProducts({ analytics }: Readonly<{ analytics: BrandAnalyticsAnswer }>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={1.25} data-testid="brand-analytics-top">
+    <Stack spacing={1} data-testid="brand-analytics-top">
       <Heading text={t('shell.brandConsole.topTitle')} />
       {analytics.top_products.length === 0 && (
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>{t('shell.brandConsole.topEmpty')}</Typography>
@@ -73,7 +73,7 @@ function Report({ analytics }: Readonly<{ analytics: BrandAnalyticsAnswer }>) {
   const { t } = useTranslation();
   const { formatDate } = useDateFormat();
   return (
-    <Stack spacing={2.25}>
+    <Stack spacing={2}>
       <Typography variant="body2" sx={{ color: 'text.secondary' }} data-testid="brand-analytics-since">
         {t('shell.brandConsole.analyticsSince', { vars: { date: formatDate(analytics.since) } })}
       </Typography>
@@ -82,7 +82,7 @@ function Report({ analytics }: Readonly<{ analytics: BrandAnalyticsAnswer }>) {
           {t('shell.brandConsole.analyticsEmpty', { vars: { days: analytics.days } })}
         </Alert>
       )}
-      <Box sx={{ display: 'grid', gap: 1.25, gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(4, 1fr)' } }}>
+      <Box sx={{ display: 'grid', gap: 1, gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(4, 1fr)' } }}>
         {brandAnalyticsTiles(t, analytics).map((tile) => (
           <Box key={tile.id} sx={{ p: 1.5, borderRadius: 2, bgcolor: 'action.hover', minWidth: 0 }} data-testid={`brand-analytics-tile-${tile.id}`}>
             <Typography variant="h6" component="p" sx={{ fontWeight: 800 }}>{tile.value}</Typography>

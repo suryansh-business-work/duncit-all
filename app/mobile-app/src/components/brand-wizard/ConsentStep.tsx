@@ -55,7 +55,7 @@ function SignForm({ brand, say, onChanged }: Readonly<Omit<Props, 'locked'>>) {
     }
   });
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <Controller
         control={control}
         name="accepted"
@@ -68,7 +68,7 @@ function SignForm({ brand, say, onChanged }: Readonly<Omit<Props, 'locked'>>) {
               aria-checked={field.value}
               aria-label={t('partners.brandWizard.consent.acceptLabel')}
               onPress={() => field.onChange(!field.value)}
-              gap={10}
+              gap={8}
               minHeight={44}
               alignItems="center"
               pressStyle={PRESS_STYLE.row}

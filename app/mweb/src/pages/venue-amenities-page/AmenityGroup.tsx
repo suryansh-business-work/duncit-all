@@ -39,7 +39,7 @@ export default function AmenityGroup({ group, value, onChange, search, limits }:
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {group.hint}
       </Typography>
-      <Stack direction="row" role="group" aria-labelledby={labelId} sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+      <Stack direction="row" role="group" aria-labelledby={labelId} sx={{ flexWrap: 'wrap', gap: 1 }}>
         {options.map((option) => {
           const selected = taken.has(optionKey(option));
           return (

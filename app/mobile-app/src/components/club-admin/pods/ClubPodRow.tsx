@@ -48,7 +48,7 @@ export function ClubPodRow({ pod, when, testID, onOpen, onActions }: Readonly<Pr
       : formatMoney(pod.pod_amount, { symbol: currency });
 
   return (
-    <YStack testID={testID} gap={10} paddingHorizontal={16} paddingVertical={14}>
+    <YStack testID={testID} gap={8} paddingHorizontal={16} paddingVertical={12}>
       <XStack alignItems="flex-start" gap={8}>
         <YStack
           testID={`${testID}-open`}
@@ -57,7 +57,7 @@ export function ClubPodRow({ pod, when, testID, onOpen, onActions }: Readonly<Pr
           aria-label={pod.pod_title}
           onPress={onOpen}
           flex={1}
-          gap={6}
+          gap={8}
           pressStyle={PRESS_STYLE.control}
         >
           <Text fontSize={16} fontWeight="600" color="$color" numberOfLines={1}>

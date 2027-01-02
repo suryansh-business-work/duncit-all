@@ -25,9 +25,9 @@ export default function ShopHeader() {
         gap: 1,
         boxSizing: 'border-box',
         height: 78,
-        pt: 2.75,
-        px: 1.25,
-        pb: 0.75,
+        pt: 2.5,
+        px: 1,
+        pb: 1,
       }}
     >
       <DuncitIconButton

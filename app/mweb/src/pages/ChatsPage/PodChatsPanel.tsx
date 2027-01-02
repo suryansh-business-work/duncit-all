@@ -103,7 +103,7 @@ export default function PodChatsPanel({ superCategorySlug }: Readonly<{ superCat
               color={selected ? 'primary' : 'default'}
               onClick={() => setFilter(value)}
               aria-pressed={selected}
-              sx={{ height: 36, px: 0.75, flexShrink: 0, ...(selected ? {} : { bgcolor: 'background.paper' }) }}
+              sx={{ height: 36, px: 1, flexShrink: 0, ...(selected ? {} : { bgcolor: 'background.paper' }) }}
             />
           );
         })}

@@ -27,7 +27,7 @@ export function WithdrawCta({ minAmount, symbol, eligible, disabled, onPress }: 
   const noticeColor = eligible ? '$muted' : '$warning';
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       {minAmount > 0 ? (
         <Text testID="wallet-minimum-notice" fontSize={12} fontWeight="600" color={noticeColor}>
           {notice}

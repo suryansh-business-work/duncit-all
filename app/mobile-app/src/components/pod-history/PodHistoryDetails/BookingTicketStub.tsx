@@ -16,7 +16,7 @@ export function BookingTicketStub({ qr, seats }: Readonly<{ qr: string; seats: n
       : t('mweb.podHistory.ticketForOne');
   return (
     <>
-      <YStack marginHorizontal={-spacing.card} marginVertical={18} aria-hidden>
+      <YStack marginHorizontal={-spacing.card} marginVertical={16} aria-hidden>
         <YStack borderTopWidth={2} borderStyle="dashed" borderColor="$borderColor" />
         {(['left', 'right'] as const).map((side) => (
           <YStack
@@ -31,7 +31,7 @@ export function BookingTicketStub({ qr, seats }: Readonly<{ qr: string; seats: n
           />
         ))}
       </YStack>
-      <XStack testID="ph-ticket-stub" gap={18} alignItems="center">
+      <XStack testID="ph-ticket-stub" gap={16} alignItems="center">
         {/* Dark on light in every theme: a scanner reads nothing else reliably. */}
         <Image
           accessibilityIgnoresInvertColors

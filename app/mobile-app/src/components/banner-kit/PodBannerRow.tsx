@@ -79,7 +79,7 @@ export function PodBannerRow({ pod }: Readonly<{ pod: BannerPod }>) {
         </Text>
       ) : null}
       {hasSlides ? (
-        <XStack gap={10} flexWrap="wrap">
+        <XStack gap={8} flexWrap="wrap">
           {slides.map((slide, index) => (
             <YStack key={slide.url} gap={4} width={SLIDE_WIDTH} alignItems="center">
               <AppImage

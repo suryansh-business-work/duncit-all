@@ -114,7 +114,7 @@ export function BillsList({ venueId }: Readonly<{ venueId: string }>) {
               title={t(search ? 'venueSmartPos.home.noMatch' : 'venueSmartPos.home.noBills')}
             />
           ) : (
-            <YStack gap={10}>
+            <YStack gap={8}>
               <BillRows bills={items} />
               {total > items.length ? (
                 <Text testID="pos-bills-latest" fontSize={13} color="$muted">

@@ -41,7 +41,7 @@ export function SlideOverlay({ media }: Readonly<{ media: SliderMedia }>) {
       justifyContent="flex-end"
       alignItems="flex-start"
       paddingHorizontal={spacing.screen}
-      paddingBottom={30}
+      paddingBottom={32}
     >
       <LinearGradient
         colors={SCRIM_COLORS}
@@ -62,7 +62,7 @@ export function SlideOverlay({ media }: Readonly<{ media: SliderMedia }>) {
         </Text>
       ) : null}
       {media.subheading ? (
-        <Text fontSize={15} color="#ffffff" marginTop={6}>
+        <Text fontSize={15} color="#ffffff" marginTop={8}>
           {media.subheading}
         </Text>
       ) : null}
@@ -73,9 +73,9 @@ export function SlideOverlay({ media }: Readonly<{ media: SliderMedia }>) {
           tabIndex={0}
           aria-label={media.cta_label}
           onPress={() => openSliderCta(media.cta_url)}
-          marginTop={14}
-          paddingHorizontal={22}
-          paddingVertical={11}
+          marginTop={12}
+          paddingHorizontal={24}
+          paddingVertical={12}
           borderRadius={999}
           backgroundColor="#ffffff"
           pressStyle={PRESS_STYLE.control}

@@ -45,7 +45,7 @@ export default function SavedItemCard({ pod, onOpen }: Readonly<Props>) {
               <EventIcon />
             </Box>
           )}
-          <Stack spacing={0.75} sx={{ minWidth: 0, flex: 1 }}>
+          <Stack spacing={1} sx={{ minWidth: 0, flex: 1 }}>
             <Typography noWrap sx={{ fontSize: '1rem', fontWeight: 600 }}>
               {pod.pod_title}
             </Typography>
@@ -54,7 +54,7 @@ export default function SavedItemCard({ pod, onOpen }: Readonly<Props>) {
             }}>
               {pod.pod_description}
             </Typography>
-            <Stack direction="row" spacing={0.75} useFlexGap sx={{
+            <Stack direction="row" spacing={1} useFlexGap sx={{
               flexWrap: "wrap"
             }}>
               <Chip icon={<EventIcon />} label={formatDate(pod.pod_date_time)} size="small" />

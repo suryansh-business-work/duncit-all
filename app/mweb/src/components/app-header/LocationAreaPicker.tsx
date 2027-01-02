@@ -39,7 +39,7 @@ const areaItemSx = (theme: Theme) => ({
   borderRadius: 0,
   minHeight: 56,
   px: 2,
-  py: 1.25,
+  py: 1,
   '&:not(:first-of-type)::before': {
     content: '""',
     position: 'absolute',

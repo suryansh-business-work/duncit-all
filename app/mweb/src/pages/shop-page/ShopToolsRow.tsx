@@ -8,7 +8,7 @@ import type { ShopSort } from './queries';
 const TOOL_SX = {
   display: 'inline-flex',
   alignItems: 'center',
-  gap: 0.75,
+  gap: 1,
   height: 44,
   fontSize: 14,
   fontWeight: 700,
@@ -39,7 +39,7 @@ export default function ShopToolsRow({ count, searching, sort, filterCount, onSo
   return (
     <Box
       data-testid="shop-tools"
-      sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minHeight: 52, px: `${spacing.screen}px`, py: 0.75 }}
+      sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minHeight: 52, px: `${spacing.screen}px`, py: 1 }}
     >
       <Typography data-testid="shop-count" role="status" sx={{ flex: 1, fontSize: 13, color: 'text.secondary' }}>
         {t(countKey, { vars: { count } })}

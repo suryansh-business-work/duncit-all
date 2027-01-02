@@ -22,7 +22,7 @@ interface Props {
 export function PodSpotsField({ limits, value, onChange, error }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <YStack testID="pod-spots-field" gap={6}>
+    <YStack testID="pod-spots-field" gap={8}>
       <SpotsStepper
         value={value}
         onChange={onChange}

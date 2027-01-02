@@ -21,7 +21,7 @@ export default function ShopCategorySlider({ options, value, onSelect, label }: 
         overflowX: 'auto',
         scrollbarWidth: 'none',
         '&::-webkit-scrollbar': { display: 'none' },
-        pt: 1.75,
+        pt: 1.5,
         px: `${spacing.screen}px`,
       }}
     >

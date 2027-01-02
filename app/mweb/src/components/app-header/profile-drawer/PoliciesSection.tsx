@@ -65,7 +65,7 @@ export default function PoliciesSection({
                 width: '100%',
                 display: 'flex',
                 alignItems: 'center',
-                gap: 1.25,
+                gap: 1,
                 minHeight: 48,
                 pl: 8,
                 pr: 2,

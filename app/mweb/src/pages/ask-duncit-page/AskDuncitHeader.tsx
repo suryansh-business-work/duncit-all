@@ -28,10 +28,10 @@ export default function AskDuncitHeader({ roleKey, showHistory, canHandOver, onH
   const { t } = useTranslation();
   const goBack = useGoBack();
   return (
-    <Stack direction="row" sx={{ alignItems: 'center', gap: 0.75, px: AIRY.gutter, py: 1 }}>
+    <Stack direction="row" sx={{ alignItems: 'center', gap: 1, px: AIRY.gutter, py: 1 }}>
       <AskBackButton onClick={goBack} />
       <Stack sx={{ flex: 1, minWidth: 0, pl: 0.25 }}>
-        <Stack direction="row" sx={{ alignItems: 'center', gap: 0.75, minWidth: 0 }}>
+        <Stack direction="row" sx={{ alignItems: 'center', gap: 1, minWidth: 0 }}>
           <Typography variant="subtitle1" component="h1" noWrap sx={{ fontWeight: 700, lineHeight: 1.25 }}>
             {t('askDuncit.title')}
           </Typography>

@@ -57,9 +57,9 @@ export function ProfilePostsGrid({
               tabIndex={0}
               onPress={uploading ? undefined : onAddPost}
               alignItems="center"
-              gap={6}
+              gap={8}
               height={44}
-              paddingHorizontal={18}
+              paddingHorizontal={16}
               borderRadius={999}
               backgroundColor="$primary"
               pressStyle={PRESS_STYLE.solid}

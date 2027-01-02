@@ -34,9 +34,9 @@ export function YearPicker({
       </Text>
       <XStack
         alignItems="center"
-        gap={6}
+        gap={8}
         height={38}
-        paddingHorizontal={10}
+        paddingHorizontal={8}
         borderRadius={10}
         borderWidth={1}
         borderColor="$borderColor"
@@ -58,7 +58,7 @@ export function YearPicker({
         />
       </XStack>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <XStack gap={6}>
+        <XStack gap={8}>
           {visibleYears.map((y) => {
             const selected = y === selectedYear;
             return (
@@ -73,7 +73,7 @@ export function YearPicker({
                 tabIndex={0}
                 onPress={() => onPick(y)}
                 paddingHorizontal={12}
-                paddingVertical={7}
+                paddingVertical={8}
                 borderRadius={999}
                 borderWidth={1}
                 borderColor={selected ? '$primary' : '$borderColor'}

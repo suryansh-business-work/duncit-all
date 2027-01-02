@@ -48,7 +48,7 @@ export default function IntegrationGuide({ provider, defaultExpanded }: Readonly
         {open ? <ExpandLessRoundedIcon fontSize="small" /> : <ExpandMoreRoundedIcon fontSize="small" />}
       </ButtonBase>
       <Collapse in={open} unmountOnExit>
-        <Stack id={`${id}-body`} spacing={1.25} sx={{ pt: 1.25 }} data-testid={`${id}-body`}>
+        <Stack id={`${id}-body`} spacing={1} sx={{ pt: 1 }} data-testid={`${id}-body`}>
           <Box component="ol" sx={{ m: 0, pl: 2.5 }}>
             {guide.steps.map((step) => (
               <Typography key={step} component="li" variant="body2">{step}</Typography>

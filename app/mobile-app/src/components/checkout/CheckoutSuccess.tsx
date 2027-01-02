@@ -115,7 +115,7 @@ export function CheckoutSuccess({
       <RentalSuccessCard payment={payment} depositRefundable={rentalDepositRefundable} />
       {pod ? <ConfirmationPodCard pod={pod} /> : null}
       {payment && venueTotal > 0 ? (
-        <XStack testID="success-venue-note" alignItems="center" gap={6} alignSelf="stretch">
+        <XStack testID="success-venue-note" alignItems="center" gap={8} alignSelf="stretch">
           <MaterialIcons name="storefront" size={16} color={muted} />
           <Text fontSize={12} color="$muted" flex={1}>
             {t('mweb.checkout.venueChargesPaid', {

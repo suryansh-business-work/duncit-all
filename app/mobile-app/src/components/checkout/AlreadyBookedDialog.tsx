@@ -21,7 +21,7 @@ export function AlreadyBookedDialog({ open, onClose, onHistory }: Readonly<Props
       title={t('mweb.checkout.alreadyBookedTitle')}
       closeLabel={t('mweb.common.close')}
       footer={
-        <YStack gap={10}>
+        <YStack gap={8}>
           <DuncitButton
             testID="already-booked-history"
             label={t('mweb.checkout.alreadyBookedHistory')}

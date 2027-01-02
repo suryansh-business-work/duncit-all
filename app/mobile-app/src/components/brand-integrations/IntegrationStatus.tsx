@@ -27,7 +27,7 @@ export function IntegrationChips({ status }: Readonly<{ status: Status }>) {
   }
   return (
     <YStack gap={4}>
-      <XStack gap={6} flexWrap="wrap">
+      <XStack gap={8} flexWrap="wrap">
         <ToneChip
           label={t(
             status.connected
@@ -75,7 +75,7 @@ export function IntegrationResult({
     <YStack
       role="alert"
       gap={2}
-      padding={10}
+      padding={8}
       borderRadius="$3"
       backgroundColor="$dangerSoft"
       testID="integration-result"

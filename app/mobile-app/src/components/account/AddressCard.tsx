@@ -37,7 +37,7 @@ export function AddressCard({ address, onEdit, onDelete }: Readonly<Props>) {
   return (
     <SurfaceCard testID={`address-book-row-${address.id}`} gap={spacing.xs}>
       <XStack gap={spacing.sm} alignItems="center">
-        <XStack flex={1} minWidth={0} gap={6} alignItems="center">
+        <XStack flex={1} minWidth={0} gap={8} alignItems="center">
           <Text
             role="heading"
             fontSize={15}

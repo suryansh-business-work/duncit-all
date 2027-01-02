@@ -31,7 +31,7 @@ type DishesProps = Pick<Props, 'venueId' | 'currency' | 'canOrder' | 'quantityOf
 
 function Dishes({ venueId, items, currency, canOrder, quantityOf, onQuantity }: Readonly<DishesProps>) {
   return (
-    <Stack component="ul" spacing={1.25} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+    <Stack component="ul" spacing={1} sx={{ listStyle: 'none', m: 0, p: 0 }}>
       {items.map((item) => (
         <FoodItemCard
           key={item.id}

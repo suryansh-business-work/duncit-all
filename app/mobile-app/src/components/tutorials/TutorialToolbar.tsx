@@ -36,7 +36,7 @@ function TopicChip({
       onPress={onPress}
       pressStyle={PRESS_STYLE.control}
       height={36}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={999}
       alignItems="center"
       borderWidth={1}

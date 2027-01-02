@@ -70,7 +70,7 @@ export function TourCard({
             onPress={handleStop}
             height={36}
             alignItems="center"
-            paddingHorizontal={10}
+            paddingHorizontal={8}
             pressStyle={PRESS_STYLE.row}
           >
             <Text fontSize={13} fontWeight="600" color="$muted">
@@ -86,7 +86,7 @@ export function TourCard({
               onPress={handlePrev}
               height={36}
               alignItems="center"
-              paddingHorizontal={14}
+              paddingHorizontal={12}
               borderRadius={999}
               borderWidth={1}
               borderColor="$borderColor"

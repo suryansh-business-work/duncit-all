@@ -83,7 +83,7 @@ export function ClubRatingSection({ clubId, rating, ratingsCount }: Readonly<Pro
         >
           <XStack
             height={32}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             alignItems="center"
             borderRadius={999}
             backgroundColor="$soft"
@@ -148,7 +148,7 @@ export function ClubRatingSection({ clubId, rating, ratingsCount }: Readonly<Pro
               </Text>
               <StarPicker value={stars} onChange={setStars} />
             </YStack>
-            <YStack gap={6}>
+            <YStack gap={8}>
               <Text fontSize={14} fontWeight="600" color="$color">
                 {t('mweb.clubDetails.commentOptional')}
               </Text>

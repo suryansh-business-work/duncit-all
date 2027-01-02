@@ -47,7 +47,7 @@ export function DaySlotRow({ slot, busy, onToggleBlock, onDelete }: Readonly<Pro
     <YStack
       testID={`day-slot-${slot.id}`}
       gap={4}
-      padding={14}
+      padding={12}
       borderRadius={16}
       borderWidth={1}
       borderColor="$cardBorder"
@@ -62,8 +62,8 @@ export function DaySlotRow({ slot, busy, onToggleBlock, onDelete }: Readonly<Pro
         </Text>
         <XStack
           testID={`day-slot-${slot.id}-status`}
-          paddingHorizontal={10}
-          paddingVertical={3}
+          paddingHorizontal={8}
+          paddingVertical={4}
           borderRadius={999}
           borderWidth={1}
           borderColor={tone}

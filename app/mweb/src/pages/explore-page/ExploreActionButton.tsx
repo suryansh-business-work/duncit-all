@@ -26,7 +26,7 @@ interface Props {
 const captionSx = (clickable: boolean) => ({
   border: 0,
   py: 0,
-  px: 0.75,
+  px: 1,
   borderRadius: 999,
   bgcolor: MEDIA_SCRIM.text,
   color: 'common.white',

@@ -52,7 +52,7 @@ export default function CityLaunchRoleSection({ role, media, minHeight }: Readon
       </Stack>
 
       <Stack spacing={2}>
-        <Stack sx={{ position: 'relative', pt: 2.25 }}>
+        <Stack sx={{ position: 'relative', pt: 2 }}>
           <Stack sx={{ position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', zIndex: 1 }}>
             <LaunchBadge icon={LAUNCH_BADGE_ICONS[role.section]} label={t(role.eyebrowKey)} testId={`${role.testId}-badge`} />
           </Stack>

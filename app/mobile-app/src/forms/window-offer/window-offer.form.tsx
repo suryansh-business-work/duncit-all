@@ -87,7 +87,7 @@ export function WindowOfferForm({
   });
 
   const footer = (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <DuncitButton
           testID={`${testID}-cancel`}
@@ -123,7 +123,7 @@ export function WindowOfferForm({
       closeLabel={t('mweb.common.close')}
       footer={footer}
     >
-      <YStack gap={14}>
+      <YStack gap={12}>
         <OfferWindowPicker
           venueId={venueId}
           start={start.field.value}

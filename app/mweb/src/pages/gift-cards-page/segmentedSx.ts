@@ -22,7 +22,7 @@ export const SEGMENTED_TABS_SX = {
 
 /** A selectable pill sitting on a card (theme groups, denominations): soft
  * when idle, green when picked. */
-export const CARD_PILL_SX = { height: 36, minHeight: 36, px: 0.75, fontWeight: 600 } as const;
+export const CARD_PILL_SX = { height: 36, minHeight: 36, px: 1, fontWeight: 600 } as const;
 export const CARD_PILL_IDLE_SX = { ...CARD_PILL_SX, bgcolor: 'action.hover' } as const;
 
 export const SEGMENTED_TOGGLE_SX = {

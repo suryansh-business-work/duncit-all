@@ -24,8 +24,8 @@ export function PexelsSearchBar({
       <XStack
         flex={1}
         alignItems="center"
-        gap={6}
-        paddingHorizontal={14}
+        gap={8}
+        paddingHorizontal={12}
         borderRadius={999}
         backgroundColor="$soft"
       >

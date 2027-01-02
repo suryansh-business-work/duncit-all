@@ -66,7 +66,7 @@ export default function ClubListCard({
           {category && <CategoryPill label={category.name} icon={category.icon} />}
         </Box>
         <Stack spacing={0.5} sx={{ p: 2 }}>
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <Typography noWrap sx={{ fontSize: '1.125rem', fontWeight: 700, lineHeight: '26px' }}>
               {club.club_name}
             </Typography>

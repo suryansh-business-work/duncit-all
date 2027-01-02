@@ -100,7 +100,7 @@ export function ClubPodActivitySheet({ pod, onClose }: Readonly<Props>) {
         {logs.map((log, index) => (
           <Fragment key={log.id}>
             {index > 0 ? <RowDivider /> : null}
-            <YStack paddingBottom={14}>
+            <YStack paddingBottom={12}>
               <AuditLogRow
                 log={log}
                 when={formatDateTime(log.created_at)}

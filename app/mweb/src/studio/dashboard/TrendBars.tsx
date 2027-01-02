@@ -27,7 +27,7 @@ export default function TrendBars({ bars, format, testId, height = 150 }: Readon
       role="img"
       aria-label={named.map((bar) => `${bar.name} ${bar.figure}`).join(', ')}
       direction="row"
-      spacing={0.75}
+      spacing={1}
       sx={{ height }}
     >
       {named.map((bar) => (

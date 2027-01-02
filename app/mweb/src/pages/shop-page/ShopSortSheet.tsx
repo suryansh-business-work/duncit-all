@@ -28,7 +28,7 @@ export default function ShopSortSheet({ open, sort, onPick, onClose }: Readonly<
       }}
     >
       <Box data-testid="shop-sort-sheet" sx={{ pb: 'calc(16px + env(safe-area-inset-bottom, 0px))' }}>
-        <Box aria-hidden sx={{ width: 40, height: 4, borderRadius: 999, bgcolor: 'divider', mx: 'auto', mt: 1.25 }} />
+        <Box aria-hidden sx={{ width: 40, height: 4, borderRadius: 999, bgcolor: 'divider', mx: 'auto', mt: 1 }} />
         <Typography component="h2" sx={{ px: `${spacing.screen}px`, pt: 2, pb: 1, fontSize: 18, fontWeight: 700 }}>
           {t('mweb.shop.sortBy')}
         </Typography>

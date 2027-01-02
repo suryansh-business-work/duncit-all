@@ -61,20 +61,20 @@ export function SmartIncentiveField(props: SmartIncentiveFieldProps) {
         disabled={disabled}
       />
       {enabled ? (
-        <YStack gap={6}>
+        <YStack gap={8}>
           <Field
             label={labels.pctLabel}
             error={error}
             hint={labels.maxHint(props.maxPct)}
             testID="smart-incentive-pct"
-            gap={6}
+            gap={8}
           >
             <Input
               testID="smart-incentive-pct"
               size="$4"
               minHeight={FIELD_HEIGHT}
               borderRadius={FIELD_RADIUS}
-              paddingHorizontal={14}
+              paddingHorizontal={12}
               backgroundColor="$surface"
               color="$color"
               borderColor={error ? '$danger' : '$borderColor'}

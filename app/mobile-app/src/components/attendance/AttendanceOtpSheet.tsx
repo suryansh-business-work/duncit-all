@@ -60,7 +60,7 @@ export function AttendanceOtpSheet({ podId, row, labels, onClose, onVerified }: 
   };
 
   const footer = (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <PillButton
           testID="attendance-otp-cancel"
@@ -94,7 +94,7 @@ export function AttendanceOtpSheet({ podId, row, labels, onClose, onVerified }: 
     >
       <YStack gap={12}>
         <FormTextField control={control} name="name" label={labels.otpName} required />
-        <XStack gap={10}>
+        <XStack gap={8}>
           <YStack width={118}>
             <FormTextField
               control={control}
@@ -119,7 +119,7 @@ export function AttendanceOtpSheet({ podId, row, labels, onClose, onVerified }: 
           control={control}
           name="mediums"
           render={({ field, fieldState }) => (
-            <YStack gap={6}>
+            <YStack gap={8}>
               <Text fontSize={13} fontWeight="600" color="$color">
                 {labels.otpMediumLabel}
               </Text>
@@ -165,7 +165,7 @@ export function AttendanceOtpSheet({ podId, row, labels, onClose, onVerified }: 
         ) : null}
 
         {otp.challengeId ? (
-          <YStack gap={10}>
+          <YStack gap={8}>
             {otp.testCode ? (
               <NoticeCard tone="info" title={labels.otpTestCode(otp.testCode)} />
             ) : null}

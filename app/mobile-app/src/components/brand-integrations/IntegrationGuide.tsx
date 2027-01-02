@@ -47,7 +47,7 @@ export function IntegrationGuide({ provider, defaultExpanded }: Readonly<Props>)
   };
 
   return (
-    <YStack gap={10} testID={id}>
+    <YStack gap={8} testID={id}>
       <XStack
         role="button"
         aria-expanded={open}
@@ -72,7 +72,7 @@ export function IntegrationGuide({ provider, defaultExpanded }: Readonly<Props>)
         <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={20} color={primary} />
       </XStack>
       {open ? (
-        <YStack gap={10} testID={`${id}-body`}>
+        <YStack gap={8} testID={`${id}-body`}>
           {guide.steps.map((step, index) => (
             <Text key={step} fontSize={13} color="$color">
               {index + 1}. {step}

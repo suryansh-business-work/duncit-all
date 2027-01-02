@@ -84,9 +84,9 @@ function SeatsPill({ label }: Readonly<{ label: string }>) {
   return (
     <XStack
       alignItems="center"
-      gap={3}
+      gap={4}
       height={20}
-      paddingHorizontal={6}
+      paddingHorizontal={8}
       borderRadius={999}
       backgroundColor="$soft"
     >
@@ -141,7 +141,7 @@ export function AttendanceRow({
       <AttendeeAvatar uri={row.avatar_url} name={row.name} size={40} />
 
       <YStack flex={1} gap={2}>
-        <XStack alignItems="center" gap={6}>
+        <XStack alignItems="center" gap={8}>
           <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={1} flexShrink={1}>
             {row.name}
           </Text>

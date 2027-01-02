@@ -33,12 +33,12 @@ export function LaunchBadge({ icon, label, testId }: Readonly<{ icon: ReactNode;
     <Stack
       data-testid={testId}
       direction="row"
-      spacing={0.75}
+      spacing={1}
       sx={{
         alignSelf: 'center',
         alignItems: 'center',
-        px: 1.75,
-        py: 0.75,
+        px: 1.5,
+        py: 1,
         borderRadius: 999,
         bgcolor: 'rgba(9, 9, 15, 0.85)',
         border: '1px solid rgba(255, 255, 255, 0.28)',

@@ -78,7 +78,7 @@ export function StudioPodsBody({
 
   if (state.hasError) {
     return (
-      <YStack gap={10} alignItems="flex-start">
+      <YStack gap={8} alignItems="flex-start">
         <Text role="alert" testID={`${testID}-error`} fontSize={13} color="$danger">
           {t('mweb.studioPods.error')}
         </Text>
@@ -90,9 +90,9 @@ export function StudioPodsBody({
           aria-label={t('mweb.studioPods.retry')}
           onPress={state.refetch}
           alignItems="center"
-          gap={6}
+          gap={8}
           height={36}
-          paddingHorizontal={14}
+          paddingHorizontal={12}
           borderRadius={999}
           borderWidth={1}
           borderColor="$primary"

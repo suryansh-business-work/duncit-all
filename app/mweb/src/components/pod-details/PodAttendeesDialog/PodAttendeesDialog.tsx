@@ -118,7 +118,7 @@ export default function PodAttendeesDialog({
                           variant="caption"
                           sx={{
                             color: "text.secondary",
-                            ml: 0.75
+                            ml: 1
                           }}>
                           {otherMembersLabel(person.seats ?? 1, t)}
                         </Typography>

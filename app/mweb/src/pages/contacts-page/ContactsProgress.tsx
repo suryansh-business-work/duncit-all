@@ -14,7 +14,7 @@ interface BarProps {
  * while its later pages stream in. Twin of native `ContactsProgress` (rule 27). */
 export function ContactsProgress({ label, percent, testId }: Readonly<BarProps>) {
   return (
-    <Stack spacing={0.75} data-testid={testId}>
+    <Stack spacing={1} data-testid={testId}>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {label}
       </Typography>

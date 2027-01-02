@@ -47,7 +47,7 @@ export default function HostEventRequestCard({ request, busyId, onClose }: Reado
   const id = `host-event-request-${request.id}`;
 
   return (
-    <Stack component="li" spacing={1.25} sx={{ ...SURFACE_SX, p: 2 }} data-testid={id}>
+    <Stack component="li" spacing={1} sx={{ ...SURFACE_SX, p: 2 }} data-testid={id}>
       <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <Box sx={{ minWidth: 0 }}>
           <Typography variant="subtitle2" component="h3">

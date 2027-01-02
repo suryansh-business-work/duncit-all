@@ -36,7 +36,7 @@ const feedbackSx = {
   alignSelf: 'flex-start',
   height: 36,
   minHeight: 36,
-  px: 1.75,
+  px: 1.5,
   borderRadius: 999,
   fontSize: 13,
   fontWeight: 600,

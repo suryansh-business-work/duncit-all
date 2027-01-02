@@ -88,7 +88,7 @@ export function DobDateField<T extends FieldValues>({
   const fieldLabel = label ?? t('mweb.auth.dateOfBirth');
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <FieldLabel label={fieldLabel} required={required} />
       <XStack gap={8} alignItems="center">
         <Input

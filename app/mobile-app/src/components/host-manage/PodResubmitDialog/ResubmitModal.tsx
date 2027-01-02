@@ -50,7 +50,7 @@ export function ResubmitModal({ visible, dismiss, footer, children }: Readonly<P
               maxHeight="88%"
               backgroundColor="$background"
               borderRadius={28}
-              padding={18}
+              padding={16}
             >
               <ModalSafeArea edges={[]} style={SHEET_SAFE_AREA}>
                 <Text
@@ -59,11 +59,11 @@ export function ResubmitModal({ visible, dismiss, footer, children }: Readonly<P
                   fontSize={17}
                   fontWeight="600"
                   color="$color"
-                  paddingBottom={6}
+                  paddingBottom={8}
                 >
                   {t('mweb.hostPodActions.resubmitTitle')}
                 </Text>
-                <Text fontSize={12.5} color="$muted" paddingBottom={10}>
+                <Text fontSize={12.5} color="$muted" paddingBottom={8}>
                   {t('mweb.hostPodActions.resubmitHint')}
                 </Text>
                 <ScrollView showsVerticalScrollIndicator={false}>{children}</ScrollView>

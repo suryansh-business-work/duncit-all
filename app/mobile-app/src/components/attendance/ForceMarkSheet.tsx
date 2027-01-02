@@ -62,7 +62,7 @@ export function ForceMarkSheet({ row, labels, busy, onClose, onConfirm }: Readon
   });
 
   const footer = (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <PillButton
           testID="force-mark-cancel"

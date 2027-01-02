@@ -42,7 +42,7 @@ export function VariantChips({
             onPress={() => onSelectVariant(v.id)}
             alignItems="center"
             height={36}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             borderRadius={999}
             backgroundColor={selected ? '$primary' : '$surface'}
           >
@@ -127,7 +127,7 @@ export function BrandPill({
       alignSelf="flex-start"
       alignItems="center"
       height={36}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={999}
       backgroundColor="$surface"
       borderWidth={outlined ? 1 : 0}
@@ -159,7 +159,7 @@ export function ProductInfoCard({
               key={spec.label}
               justifyContent="space-between"
               gap={16}
-              paddingVertical={10}
+              paddingVertical={8}
               borderTopWidth={1}
               borderColor="$borderColor"
             >

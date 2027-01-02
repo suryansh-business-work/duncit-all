@@ -12,7 +12,7 @@ function ContactLine({
 }: Readonly<{ icon: React.ReactNode; value: string }>) {
   if (!value) return null;
   return (
-    <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', color: 'text.secondary' }}>
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', color: 'text.secondary' }}>
       {icon}
       <Typography variant="caption">{value}</Typography>
     </Stack>

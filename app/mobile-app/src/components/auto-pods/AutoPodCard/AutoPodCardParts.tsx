@@ -14,7 +14,7 @@ export function DetailLine({
   tint: string;
 }>) {
   return (
-    <XStack alignItems="flex-start" gap={6}>
+    <XStack alignItems="flex-start" gap={8}>
       <MaterialIcons name={icon} size={18} color={tint} style={{ marginTop: 1 }} />
       <Text flex={1} fontSize={14} color="$color">
         {value}
@@ -36,7 +36,7 @@ export function ModeTag({ virtual, label }: Readonly<{ virtual: boolean; label: 
       alignSelf="flex-start"
       alignItems="center"
       gap={4}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       height={32}
       borderRadius={999}
       backgroundColor={virtual ? '$primary' : '$soft'}

@@ -38,7 +38,7 @@ function DoorOption({
       accessibilityHint={body}
       onPress={onPress}
       gap={12}
-      padding={14}
+      padding={12}
       borderRadius={16}
       borderWidth={1}
       borderColor="$borderColor"

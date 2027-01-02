@@ -33,7 +33,7 @@ export function CategorySuperFilter({ options, value, onChange, label, testID }:
               aria-checked={selected}
               onPress={() => onChange(option.id)}
               minHeight={layout.chipHeight}
-              paddingHorizontal={14}
+              paddingHorizontal={12}
               borderRadius={999}
               borderWidth={1}
               borderColor={selected ? '$primary' : '$borderColor'}

@@ -56,7 +56,7 @@ export function NoticeCard({ tone, title, body, icon, testID }: Readonly<Props>)
       testID={testID}
       gap={12}
       paddingVertical={12}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={14}
       borderWidth={1}
       borderColor="$borderColor"

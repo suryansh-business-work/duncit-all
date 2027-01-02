@@ -12,8 +12,8 @@ export function ClubBulletsSection({ title, items }: Readonly<{ title: string; i
     <SurfaceCard gap={8} testID="club-bullets">
       <SectionHeader title={title} />
       {bullets.map((item) => (
-        <XStack key={item} gap={14} alignItems="flex-start" paddingVertical={4}>
-          <YStack width={8} height={8} borderRadius={4} marginTop={6} backgroundColor="$accent" />
+        <XStack key={item} gap={12} alignItems="flex-start" paddingVertical={4}>
+          <YStack width={8} height={8} borderRadius={4} marginTop={8} backgroundColor="$accent" />
           <Text flex={1} fontSize={14} color="$color" lineHeight={20}>
             {item}
           </Text>

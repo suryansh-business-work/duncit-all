@@ -31,7 +31,7 @@ export function ReelPanelBody({
   const limits = useUploadLimits();
   const fileName = value.slice(value.lastIndexOf('/') + 1);
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <Text fontSize={12} color="$muted">
         {t('mweb.createPod.reelCapHint', { vars: { max: Math.round(limits.maxVideoBytes / MB) } })}
       </Text>

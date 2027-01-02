@@ -117,7 +117,7 @@ export function PodShopSlider() {
             left={0}
             right={0}
             justifyContent="center"
-            gap={6}
+            gap={8}
             pointerEvents="none"
           >
             {media.map((item, i) => (

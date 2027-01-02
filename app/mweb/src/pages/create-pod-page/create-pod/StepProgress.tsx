@@ -61,7 +61,7 @@ export default function StepProgress({ step, fill = 1, onJump }: Readonly<Props>
   const total = STEP_TITLE_KEYS.length;
   return (
     <Box component="nav" aria-label={t('mweb.createPod.stepCounter', { vars: { step: step + 1, total } })}>
-      <Stack data-testid="create-pod-progress" component="ol" direction="row" spacing={0.75} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+      <Stack data-testid="create-pod-progress" component="ol" direction="row" spacing={1} sx={{ listStyle: 'none', m: 0, p: 0 }}>
         {STEP_TITLE_KEYS.map((key, index) => {
           const done = index < step;
           const current = index === step;

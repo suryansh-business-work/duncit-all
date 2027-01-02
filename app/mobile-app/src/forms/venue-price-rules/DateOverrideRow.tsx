@@ -50,7 +50,7 @@ function OverrideDates({ index, control }: Readonly<Omit<Props, 'onRemove'>>) {
               {t('venuePricing.rules.noDates')}
             </Text>
           ) : (
-            <XStack flexWrap="wrap" gap={6}>
+            <XStack flexWrap="wrap" gap={8}>
               {field.value.map((ymd) => (
                 <DuncitButton
                   key={ymd}

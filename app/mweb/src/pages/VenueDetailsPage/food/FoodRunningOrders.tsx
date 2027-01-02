@@ -20,7 +20,7 @@ export default function FoodRunningOrders({ venueId }: Readonly<{ venueId: strin
   if (rows.length === 0) return null;
 
   return (
-    <Stack component="nav" spacing={0.75} sx={{ ...SURFACE_SX, p: 1.5 }} aria-label={t('mweb.venueFood.myOrders.current')} data-testid="venue-food-running-orders">
+    <Stack component="nav" spacing={1} sx={{ ...SURFACE_SX, p: 1.5 }} aria-label={t('mweb.venueFood.myOrders.current')} data-testid="venue-food-running-orders">
       {rows.map((order) => (
         <Link
           key={order.id}

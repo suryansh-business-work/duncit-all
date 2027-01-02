@@ -62,7 +62,7 @@ function SuperCategorySection({ group, onSelect }: Readonly<GroupProps>) {
   const { superCategory, categories } = group;
   const headingId = `category-actions-group-${superCategory.id}-title`;
   return (
-    <Stack data-testid={`category-actions-group-${superCategory.id}`} component="section" aria-labelledby={headingId} spacing={1.25}>
+    <Stack data-testid={`category-actions-group-${superCategory.id}`} component="section" aria-labelledby={headingId} spacing={1}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', color: 'text.secondary' }}>
         {renderSuperCategoryMark(superCategory.icon)}
         <Typography id={headingId} component="h3" sx={{ fontSize: '0.95rem', fontWeight: 600, color: 'text.primary' }}>

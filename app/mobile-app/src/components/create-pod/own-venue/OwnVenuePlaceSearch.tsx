@@ -37,7 +37,7 @@ export function OwnVenuePlaceSearch({ locationId, sessionToken, onPick }: Readon
   const label = t('mweb.createPod.ownVenue.search');
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <FieldLabel label={label} testID="own-venue-search" />
       <Input
         testID="own-venue-search"

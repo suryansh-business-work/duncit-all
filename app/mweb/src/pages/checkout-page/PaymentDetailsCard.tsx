@@ -92,7 +92,7 @@ export default function PaymentDetailsCard({
     PaperProps: {
       sx: {
         mt: 1,
-        '& .MuiMenuItem-root': { minHeight: 42, fontWeight: 600, borderRadius: '12px', mx: 0.75, my: 0.25 },
+        '& .MuiMenuItem-root': { minHeight: 42, fontWeight: 600, borderRadius: '12px', mx: 1, my: 0.25 },
       },
     },
   };

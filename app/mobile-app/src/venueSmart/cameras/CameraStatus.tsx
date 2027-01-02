@@ -12,7 +12,7 @@ export function CameraStatus({
   const { t } = useTranslation();
   const copy = cameraStatusCopy(camera);
   return (
-    <XStack testID={testID} alignItems="center" gap={6}>
+    <XStack testID={testID} alignItems="center" gap={8}>
       <YStack width={10} height={10} borderRadius={5} backgroundColor={copy.color} />
       <Text fontSize={13} fontWeight="600" color={copy.color}>
         {t(copy.labelKey)}

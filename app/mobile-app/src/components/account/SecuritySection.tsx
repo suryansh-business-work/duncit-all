@@ -92,7 +92,7 @@ export function SecuritySection() {
             onPress={() => setChangeOpen(true)}
             height={36}
             alignItems="center"
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             borderRadius={999}
             backgroundColor="$soft"
             pressStyle={PRESS_STYLE.control}

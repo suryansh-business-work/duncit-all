@@ -63,7 +63,7 @@ export default function ClubDetailsDialog({ club, open, onClose }: Readonly<Prop
           )}
         </Stack>
         <ClubSocialLinks club={details} />
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           <Typography variant="subtitle2">{t('mweb.createPod.clubAdmins')}</Typography>
           {details.club_admins.length === 0 ? (
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -88,7 +88,7 @@ export default function ClubDetailsDialog({ club, open, onClose }: Readonly<Prop
         </DuncitRoundButton>
       </DialogTitle>
       <DialogContent dividers>
-        <Stack spacing={1.75}>
+        <Stack spacing={1.5}>
           {images.length > 0 && (
             <Stack direction="row" spacing={1} sx={{ overflowX: 'auto', pb: 0.5 }}>
               {images.map((item) => (

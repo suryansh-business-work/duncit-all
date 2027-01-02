@@ -31,7 +31,7 @@ export function ClubStudioChangeRequests({ state }: Readonly<{ state: StudioPods
   const change = usePodChangeRequests();
 
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       {notice ? (
         <NoticeCard testID="club-studio-change-notice" tone="success" title={notice} />
       ) : null}

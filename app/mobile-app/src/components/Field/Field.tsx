@@ -69,7 +69,7 @@ export function Field({
   return (
     <YStack gap={gap}>
       {labelAction ? (
-        <XStack alignItems="center" justifyContent="space-between" gap={10}>
+        <XStack alignItems="center" justifyContent="space-between" gap={8}>
           {fieldLabel}
           {labelAction}
         </XStack>

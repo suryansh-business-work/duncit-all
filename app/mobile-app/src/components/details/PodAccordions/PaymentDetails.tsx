@@ -36,7 +36,7 @@ export function PaymentDetails({
   // No GST is charged while Duncit is not GST-registered: no tax line, no "inclusive of GST".
   const taxed = gstPct > 0;
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       {taxed ? (
         <XStack gap={spacing.sm} testID="pod-payment-gst-row" justifyContent="space-between">
           <Text flexShrink={1} fontSize={13.5} color="$muted">

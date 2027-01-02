@@ -42,9 +42,9 @@ export function ActionButton({
       onPress={onPress}
       alignItems="center"
       justifyContent="center"
-      gap={6}
+      gap={8}
       height={stacked ? 52 : 36}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={999}
       borderWidth={1}
       borderColor={borderFor(danger, stacked)}

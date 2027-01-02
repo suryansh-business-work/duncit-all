@@ -77,7 +77,7 @@ export function SidebarPolicies({
                 tabIndex={0}
                 onPress={() => onSelect(p.slug)}
                 alignItems="center"
-                gap={10}
+                gap={8}
                 minHeight={48}
                 paddingLeft={64}
                 paddingRight={16}

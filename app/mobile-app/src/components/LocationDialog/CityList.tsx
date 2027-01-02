@@ -73,7 +73,7 @@ function CityTile({
         </YStack>
       ) : null}
       {/* Above the absolute photo: web paints positioned nodes last. */}
-      <YStack zIndex={1} padding={10} paddingTop={photo ? 0 : 10}>
+      <YStack zIndex={1} padding={8} paddingTop={photo ? 0 : 10}>
         {photo ? <MediaScrim /> : null}
         {/* Above the name rather than in a corner, so the badge has the tile's
           whole width and never runs under the check. */}
@@ -83,7 +83,7 @@ function CityTile({
             alignSelf="flex-start"
             maxWidth="100%"
             minHeight={20}
-            marginBottom={6}
+            marginBottom={8}
             alignItems="center"
             paddingHorizontal={8}
             borderRadius={999}

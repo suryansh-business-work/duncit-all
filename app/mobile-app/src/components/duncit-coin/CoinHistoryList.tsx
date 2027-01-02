@@ -104,7 +104,7 @@ export function CoinHistoryList({ transactions, onOpen }: Readonly<Props>) {
   const gold = useCoinGold();
 
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <GroupLabel title={t('mweb.coin.historyTitle')} />
       <SurfaceCard paddingVertical={4}>
         {transactions.length === 0 ? (

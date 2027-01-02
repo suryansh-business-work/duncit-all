@@ -26,7 +26,7 @@ export default function ClubMomentsPreview({ moments, onSeeAll }: Readonly<Props
         actionLabel={t('mweb.home.seeAll')}
         onAction={onSeeAll}
       />
-      <ScrollRail testId="club-moments-preview-rail" gap={1.5} sx={{ pt: 1.25 }}>
+      <ScrollRail testId="club-moments-preview-rail" gap={1.5} sx={{ pt: 1 }}>
         {moments.slice(0, 6).map((moment, index) => (
           <Box key={moment.url} sx={{ width: 160, flex: '0 0 auto' }}>
             <MomentTile

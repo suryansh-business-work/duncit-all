@@ -64,7 +64,7 @@ export function ModerationBlockedDialog({
       showCloseButton={false}
       footer={footer}
     >
-      <YStack gap={10}>
+      <YStack gap={8}>
         {violations.map((violation) => {
           const fixIn = t('mweb.createPod.moderationFixIn', {
             vars: { step: violation.stepTitle },
@@ -72,10 +72,10 @@ export function ModerationBlockedDialog({
           return (
             <YStack
               key={violation.id}
-              gap={6}
+              gap={8}
               backgroundColor="$surface"
               borderRadius={16}
-              padding={14}
+              padding={12}
             >
               <Text fontSize={14} fontWeight="600" color="$color">
                 {violation.message}

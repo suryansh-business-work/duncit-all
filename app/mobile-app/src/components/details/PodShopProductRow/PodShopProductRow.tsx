@@ -77,7 +77,7 @@ export function PodShopProductRow({
           </Text>
         ) : null}
         {canBuy ? (
-          <XStack marginTop={6}>
+          <XStack marginTop={8}>
             <CartQuantityControl
               quantity={quantity}
               max={comingSoon ? quantity : maxQuantity}

@@ -39,11 +39,11 @@ export function RegisterSection({ venueId }: Readonly<{ venueId: string }>) {
     fireAndForget(registers.reload());
   };
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <SectionTitle>{t('venueSmartPos.register.heading')}</SectionTitle>
       <PosStates load={registers} testID="pos-settings-registers">
         {(list) => (
-          <YStack gap={10}>
+          <YStack gap={8}>
             {list.length === 0 ? (
               <Text testID="pos-settings-no-register" fontSize={15} color="$muted">
                 {t('venueSmartPos.register.none')}
@@ -61,7 +61,7 @@ export function RegisterSection({ venueId }: Readonly<{ venueId: string }>) {
                 onPress={() => setEditing(register)}
                 opacity={register.active ? 1 : 0.6}
               >
-                <XStack justifyContent="space-between" alignItems="center" gap={10}>
+                <XStack justifyContent="space-between" alignItems="center" gap={8}>
                   <YStack flex={1}>
                     <Text fontSize={16} fontWeight="700" color="$color">
                       {register.name}

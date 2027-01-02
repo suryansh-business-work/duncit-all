@@ -55,7 +55,7 @@ export function IntegrationPicker({
   return (
     <YStack
       gap={12}
-      padding={14}
+      padding={12}
       borderWidth={1}
       borderColor="$borderColor"
       borderRadius={16}
@@ -77,7 +77,7 @@ export function IntegrationPicker({
         </Text>
       ) : null}
       {connections && connections.length > 0 ? (
-        <YStack gap={6}>
+        <YStack gap={8}>
           <SelectSheet
             testID={`${testID}-select`}
             label={t('partners.integrations.pickLabel', { vars })}

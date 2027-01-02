@@ -137,7 +137,7 @@ export function PodResubmitDialog({ pod, onClose, onSaved, offerPrefill, quick }
     />
   );
   const body = (
-    <YStack gap={spacing.md} paddingBottom={6}>
+    <YStack gap={spacing.md} paddingBottom={8}>
       {quick ? (
         <Text testID="pod-resubmit-hint" fontSize={13} color="$muted">
           {quick.hint}

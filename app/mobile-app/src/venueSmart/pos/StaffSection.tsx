@@ -45,14 +45,14 @@ export function StaffSection({ venueId }: Readonly<{ venueId: string }>) {
     fireAndForget(staff.reload());
   };
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <SectionTitle>{t('venueSmartPos.staff.heading')}</SectionTitle>
       <Text fontSize={13} color="$muted">
         {t('venueSmartPos.staff.hint')}
       </Text>
       <PosStates load={staff} testID="pos-settings-staff">
         {(people) => (
-          <YStack gap={10}>
+          <YStack gap={8}>
             {people.map((person) => (
               <SurfaceCard
                 key={person.id}
@@ -63,7 +63,7 @@ export function StaffSection({ venueId }: Readonly<{ venueId: string }>) {
                 onPress={() => setEditing(person)}
                 opacity={person.active ? 1 : 0.6}
               >
-                <XStack justifyContent="space-between" alignItems="center" gap={10}>
+                <XStack justifyContent="space-between" alignItems="center" gap={8}>
                   <YStack flex={1}>
                     <Text fontSize={16} fontWeight="700" color="$color">
                       {person.name}

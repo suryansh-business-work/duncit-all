@@ -38,8 +38,8 @@ function Breakdown({
   return (
     <YStack
       testID={testID}
-      gap={6}
-      padding={14}
+      gap={8}
+      padding={12}
       borderRadius={16}
       borderWidth={1}
       borderColor="$cardBorder"
@@ -106,9 +106,9 @@ export function PublicPageStatsPanel({
           ))}
         </XStack>
       </ScrollView>
-      <YStack gap={10}>
+      <YStack gap={8}>
         {chunk(tiles, TILES_PER_ROW).map((row) => (
-          <XStack key={row.map((tile) => tile.key).join('-')} gap={10}>
+          <XStack key={row.map((tile) => tile.key).join('-')} gap={8}>
             {row.map((tile) => (
               <StatTile
                 key={tile.key}

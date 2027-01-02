@@ -22,7 +22,7 @@ function StatusPill({ status }: Readonly<{ status: string }>) {
     <XStack
       alignSelf="flex-start"
       height={24}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       alignItems="center"
       borderRadius={999}
       backgroundColor={STATUS_BG[status as Status] ?? '$muted'}
@@ -82,7 +82,7 @@ export function PayoutCard({ payout, symbol, first }: Readonly<Props>) {
         alignItems="center"
         gap={12}
         paddingHorizontal={16}
-        paddingVertical={14}
+        paddingVertical={12}
       >
         <YStack flex={1} gap={8}>
           <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
@@ -101,7 +101,7 @@ export function PayoutCard({ payout, symbol, first }: Readonly<Props>) {
         <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={22} color={muted} />
       </XStack>
       {open ? (
-        <YStack gap={8} paddingHorizontal={16} paddingBottom={14}>
+        <YStack gap={8} paddingHorizontal={16} paddingBottom={12}>
           {lines.map((line) => (
             <PayoutLine key={line.key} label={label(line)} value={fmt(line.value)} />
           ))}

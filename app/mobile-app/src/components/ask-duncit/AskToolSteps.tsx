@@ -29,7 +29,7 @@ export function AskToolSteps({ calls }: Readonly<{ calls: AskDuncitMessageView['
   return (
     <YStack gap={4} marginBottom={8}>
       {shown.map((call, i) => (
-        <XStack key={keys[i]} alignItems="center" gap={6} minWidth={0}>
+        <XStack key={keys[i]} alignItems="center" gap={8} minWidth={0}>
           <StepIcon status={call.status} />
           <Text fontSize={12} color="$muted" flexShrink={1}>
             {`${call.title} · ${t(toolStatusKey(call.status))}`}

@@ -21,7 +21,7 @@ export function ClubMomentsRail({ moments }: Readonly<{ moments: ClubMoment[] }>
   if (moments.length === 0) return null;
   const tile = Math.floor((width - SIDE_PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS);
   return (
-    <YStack gap={10} testID="club-moments">
+    <YStack gap={8} testID="club-moments">
       <SectionHeader title={t('mweb.clubDetailsPage.moments')} />
       <XStack flexWrap="wrap" gap={GAP}>
         {moments.map((moment, i) => (

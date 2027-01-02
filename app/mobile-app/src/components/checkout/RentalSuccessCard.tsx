@@ -19,7 +19,7 @@ export function RentalSuccessCard({ payment, depositRefundable }: Readonly<Props
   const items = paymentRentalSummary(payment?.rental_lines);
   if (!payment || items.length === 0) return null;
   return (
-    <SurfaceCard alignSelf="stretch" gap={10} testID="checkout-success-rentals">
+    <SurfaceCard alignSelf="stretch" gap={8} testID="checkout-success-rentals">
       <Text fontSize={14} fontWeight="700" color="$color" role="heading">
         {t('venueRentals.guest.bookedTitle')}
       </Text>

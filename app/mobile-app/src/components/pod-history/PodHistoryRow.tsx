@@ -50,8 +50,8 @@ export function PodHistoryRow({ item, onPress }: Readonly<Props>) {
       tabIndex={0}
       aria-label={[title, details, state].filter(Boolean).join(', ')}
       onPress={onPress}
-      gap={14}
-      paddingVertical={10}
+      gap={12}
+      paddingVertical={8}
       alignItems="center"
       pressStyle={PRESS_STYLE.row}
     >
@@ -74,7 +74,7 @@ export function PodHistoryRow({ item, onPress }: Readonly<Props>) {
         <Text fontSize={15} fontWeight="700" color="$color" numberOfLines={1}>
           {title}
         </Text>
-        <Text fontSize={14} color="$muted" numberOfLines={1} marginBottom={6}>
+        <Text fontSize={14} color="$muted" numberOfLines={1} marginBottom={8}>
           {details}
         </Text>
         <StatusPill tone={statusTone(item.status, past)} label={state} />

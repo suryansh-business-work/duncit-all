@@ -16,7 +16,7 @@ export function MyGrievancesCard({ grievances }: Readonly<{ grievances: TrackedG
   if (grievances.length === 0) return null;
 
   return (
-    <SurfaceCard testID="my-grievances" gap={14}>
+    <SurfaceCard testID="my-grievances" gap={12}>
       <Text fontSize={16} fontWeight="600" color="$color">
         {t('grievance.mineTitle')}
       </Text>

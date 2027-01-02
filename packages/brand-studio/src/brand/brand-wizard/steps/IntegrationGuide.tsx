@@ -41,7 +41,7 @@ export default function IntegrationGuide({ provider, defaultExpanded }: Readonly
       </AccordionSummary>
       <AccordionDetails id={`${id}-body`}>
         <Stack spacing={1.5}>
-          <Box component="ol" sx={{ m: 0, pl: 2.5, display: 'grid', gap: 0.75 }}>
+          <Box component="ol" sx={{ m: 0, pl: 2.5, display: 'grid', gap: 1 }}>
             {guide.steps.map((step) => (
               <Typography key={step} component="li" variant="body2">
                 {step}

@@ -41,7 +41,7 @@ export default function BookingSteps({ steps }: Readonly<{ steps: BookingStep[] 
           >
             {ICONS[step.key]}
           </Box>
-          <Box sx={{ minWidth: 0, pb: 2.75 }}>
+          <Box sx={{ minWidth: 0, pb: 2.5 }}>
             <Typography component="h2" variant="body1" sx={{ fontWeight: 700 }}>
               {step.title}
             </Typography>

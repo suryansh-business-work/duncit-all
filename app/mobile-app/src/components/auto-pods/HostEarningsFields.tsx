@@ -109,7 +109,7 @@ export function HostEarningsFields({
       ) : null}
 
       {slidable ? (
-        <YStack gap={6}>
+        <YStack gap={8}>
           <XStack gap={spacing.sm} alignItems="center" justifyContent="space-between">
             <Text flexShrink={1} fontSize={14} fontWeight="600" color="$color">
               {labels.spotsField}

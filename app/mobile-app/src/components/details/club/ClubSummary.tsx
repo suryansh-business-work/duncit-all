@@ -19,13 +19,13 @@ export function ClubSummary({
 
   return (
     <TourAnchor tour="club" anchor="club-header">
-      <YStack testID="club-summary-header" gap={10}>
+      <YStack testID="club-summary-header" gap={8}>
         {ratings > 0 ? (
           <XStack
             testID="club-summary-rating"
             alignSelf="flex-start"
             alignItems="center"
-            gap={6}
+            gap={8}
             height={32}
             paddingHorizontal={12}
             borderRadius={999}

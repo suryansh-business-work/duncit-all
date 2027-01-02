@@ -23,7 +23,7 @@ export function IdeaCommentRow({ comment, canDelete, onDelete }: Readonly<Props>
   const initial = (author?.first_name?.[0] ?? author?.full_name?.[0] ?? 'U').toUpperCase();
 
   return (
-    <XStack gap={10} paddingVertical={10} alignItems="flex-start">
+    <XStack gap={8} paddingVertical={8} alignItems="flex-start">
       <YStack
         width={34}
         height={34}

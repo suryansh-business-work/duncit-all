@@ -10,7 +10,7 @@ const GRID_TILES = ['a', 'b', 'c', 'd'];
 
 function TileSkeleton() {
   return (
-    <Stack spacing={1.25} sx={{ ...SURFACE_SX, borderRadius: '16px', p: 1.75 }}>
+    <Stack spacing={1} sx={{ ...SURFACE_SX, borderRadius: '16px', p: 1.5 }}>
       <Skeleton variant="circular" width={36} height={36} />
       <Skeleton width="70%" height={20} />
     </Stack>
@@ -58,7 +58,7 @@ export default function MenuSkeleton() {
   return (
     <Box data-testid="menu-skeleton" role="progressbar" aria-busy aria-label={t('mweb.a11y.loading')}>
       <Box sx={{ px: `${spacing.screen}px`, pb: 1.5 }}>
-        <Stack direction="row" spacing={1.75} sx={{ ...SURFACE_SX, p: 2, alignItems: 'center' }}>
+        <Stack direction="row" spacing={1.5} sx={{ ...SURFACE_SX, p: 2, alignItems: 'center' }}>
           <Skeleton variant="circular" width={52} height={52} />
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Skeleton width="55%" height={26} />

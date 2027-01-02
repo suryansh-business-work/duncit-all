@@ -21,7 +21,7 @@ export default function ChatReplyStrip({ replyTo, mine, onCancel }: Readonly<Pro
       direction="row"
       spacing={1}
       data-testid="chat-reply-strip"
-      sx={{ alignItems: 'center', px: { xs: 1.25, sm: 2 }, py: 0.75, borderTop: 1, borderColor: 'divider', bgcolor: 'action.hover' }}
+      sx={{ alignItems: 'center', px: { xs: 1.25, sm: 2 }, py: 1, borderTop: 1, borderColor: 'divider', bgcolor: 'action.hover' }}
     >
       <Box sx={{ width: 3, alignSelf: 'stretch', bgcolor: 'primary.main', borderRadius: 1 }} />
       <Box sx={{ minWidth: 0, flex: 1 }}>

@@ -44,7 +44,7 @@ export function FreePolicyDialog({ open, onClose, testID }: Readonly<Props>) {
     >
       <YStack gap={12} role="list" aria-label={title}>
         {FREE_POLICY_KEYS.detailsPoints.map((key) => (
-          <XStack key={key} gap={10} alignItems="flex-start" role="listitem">
+          <XStack key={key} gap={8} alignItems="flex-start" role="listitem">
             <MaterialIcons name="check-circle-outline" size={18} color={info} aria-hidden />
             <Text flex={1} fontSize={13} lineHeight={19} color="$color">
               {t(key)}

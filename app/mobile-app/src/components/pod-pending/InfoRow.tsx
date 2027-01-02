@@ -33,7 +33,7 @@ export function InfoRow({ icon, label, value, testID }: Readonly<InfoRowProps>) 
 /** One fact as "label … value" on a single line, no glyph. */
 function SplitRow({ label, value, testID }: Readonly<InfoRowProps>) {
   return (
-    <XStack gap={12} alignItems="center" justifyContent="space-between" paddingVertical={10}>
+    <XStack gap={12} alignItems="center" justifyContent="space-between" paddingVertical={8}>
       <Text fontSize={14} color="$muted">
         {label}
       </Text>

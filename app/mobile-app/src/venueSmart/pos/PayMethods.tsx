@@ -43,7 +43,7 @@ function MethodTile({
       pressStyle={PRESS_STYLE.surface}
       minHeight={72}
       alignItems="center"
-      gap={14}
+      gap={12}
       padding={16}
       borderRadius={20}
       borderWidth={1}
@@ -87,7 +87,7 @@ export function PayMethods({ due, amount, upi, card, onPick }: Readonly<Props>) 
     );
   }
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <Text fontSize={15} fontWeight="700" color="$color" role="heading">
         {t('venueSmartPos.pay.how', { vars: { amount: money(amount) } })}
       </Text>

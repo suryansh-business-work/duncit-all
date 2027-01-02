@@ -69,7 +69,7 @@ export default function ProductsManagePage() {
         </Alert>
       )}
 
-      <Box data-testid="products-manage-page-stats" sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.25 }}>
+      <Box data-testid="products-manage-page-stats" sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1 }}>
         {[{ label: t('mweb.productsManage.products'), value: products.length }, { label: t('mweb.productsManage.inStock'), value: totalStock }, { label: t('mweb.productsManage.avgPrice'), value: `₹${avgPrice}` }].map((item) => (
           <Card key={item.label} data-testid={`products-manage-page-stat-${item.label}`} sx={{ minWidth: 0 }}>
             <CardContent sx={{ p: 1.5, '&:last-child': { pb: 1.5 } }}>
@@ -93,7 +93,7 @@ export default function ProductsManagePage() {
             {t('mweb.productsManage.stockByProduct')}
           </Typography>
           {stockChart.length === 0 ? (
-            <Stack data-testid="products-manage-page-stock-empty" spacing={1.25} sx={{ alignItems: 'center', py: 2 }}>
+            <Stack data-testid="products-manage-page-stock-empty" spacing={1} sx={{ alignItems: 'center', py: 2 }}>
               <Inventory2Icon sx={{ fontSize: 48, color: 'text.secondary' }} />
               <Typography variant="body2" sx={{ color: 'text.secondary', textAlign: 'center' }}>
                 {t('mweb.productsManage.noProductsInCatalogue')}

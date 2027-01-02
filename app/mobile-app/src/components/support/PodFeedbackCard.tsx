@@ -76,7 +76,7 @@ export function PodFeedbackCard({
               onPress={onLeave}
               flex={1}
               height={42}
-              paddingHorizontal={18}
+              paddingHorizontal={16}
               alignItems="center"
               justifyContent="center"
               borderRadius={999}
@@ -98,7 +98,7 @@ export function PodFeedbackCard({
               onPress={ready ? onSubmit : undefined}
               flex={1}
               height={42}
-              paddingHorizontal={18}
+              paddingHorizontal={16}
               alignItems="center"
               justifyContent="center"
               borderRadius={999}

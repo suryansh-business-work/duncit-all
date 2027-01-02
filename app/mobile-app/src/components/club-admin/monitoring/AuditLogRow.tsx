@@ -39,9 +39,9 @@ export function AuditLogRow({ log, when, testID, onPress }: Readonly<Props>) {
       aria-label={onPress ? log.pod_title : undefined}
       onPress={onPress}
       pressStyle={onPress ? PRESS_STYLE.row : undefined}
-      gap={6}
+      gap={8}
       paddingHorizontal={16}
-      paddingVertical={14}
+      paddingVertical={12}
     >
       <XStack alignItems="center" gap={8}>
         <Text flex={1} fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>

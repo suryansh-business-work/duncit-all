@@ -75,9 +75,9 @@ export function CounterImagesField({ control }: Readonly<{ control: Control<Coun
           onPress={photos.uploading ? undefined : () => fireAndForget(photos.add())}
           alignSelf="flex-start"
           alignItems="center"
-          gap={6}
+          gap={8}
           minHeight={40}
-          paddingHorizontal={14}
+          paddingHorizontal={12}
           borderRadius={999}
           borderWidth={1}
           borderColor="$primary"

@@ -46,7 +46,7 @@ export function GigCategoryStrip({ categories, value, onChange }: Readonly<Props
             onPress={() => onChange(tile.id)}
             width={72}
             alignItems="center"
-            gap={6}
+            gap={8}
             pressStyle={PRESS_STYLE.control}
           >
             <GigIconTile icon={tile.icon} size={56} tone="surface" selected={value === tile.id} />

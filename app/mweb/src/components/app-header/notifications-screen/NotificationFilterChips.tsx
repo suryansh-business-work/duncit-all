@@ -19,7 +19,7 @@ export default function NotificationFilterChips({ chips, value, onChange }: Read
       spacing={1}
       sx={{
         px: AIRY.gutter,
-        pb: 1.25,
+        pb: 1,
         overflowX: 'auto',
         flexWrap: 'nowrap',
         // The screen is a column flex container, so this row would otherwise
@@ -42,7 +42,7 @@ export default function NotificationFilterChips({ chips, value, onChange }: Read
           sx={{
             flex: '0 0 auto',
             height: 36,
-            px: 0.75,
+            px: 1,
             bgcolor: value === chip.key ? undefined : 'background.paper',
             transition: 'background-color 160ms ease, color 160ms ease',
           }}

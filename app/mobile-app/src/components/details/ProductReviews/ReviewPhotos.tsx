@@ -31,7 +31,7 @@ export function ReviewPhotos({
   return (
     <>
       {images.length > 0 ? (
-        <XStack gap={6}>
+        <XStack gap={8}>
           {images.map((u) => (
             <AppImage
               key={u}
@@ -49,7 +49,7 @@ export function ReviewPhotos({
         tabIndex={0}
         onPress={uploadBusy ? undefined : () => fireAndForget(upload.pick())}
         alignItems="center"
-        gap={6}
+        gap={8}
         opacity={uploadBusy ? 0.6 : 1}
       >
         <MaterialIcons name="add-photo-alternate" size={18} color={accent} />

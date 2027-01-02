@@ -43,7 +43,7 @@ export function FoodOrderRow({ order, onOpen }: Readonly<Props>) {
   const total = formatFoodMoney(order.total, order.currency_symbol);
 
   return (
-    <SurfaceCard testID={`food-orders-row-${order.id}`} gap={6}>
+    <SurfaceCard testID={`food-orders-row-${order.id}`} gap={8}>
       <XStack alignItems="center" gap={8}>
         <Text role="heading" flex={1} fontSize={15} fontWeight="700" color="$color">
           {t('mweb.venueFood.order.orderNo', { vars: { orderNo: order.order_no } })}

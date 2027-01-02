@@ -109,7 +109,7 @@ export function PackagingFields({ form, variant, note }: Readonly<Props>) {
   };
 
   return (
-    <YStack gap={14} testID={testID}>
+    <YStack gap={12} testID={testID}>
       {note ? (
         <YStack gap={2}>
           <Text role="heading" fontSize={15} fontWeight="700" color="$color">

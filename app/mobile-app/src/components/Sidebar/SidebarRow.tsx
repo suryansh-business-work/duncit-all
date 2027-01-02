@@ -97,7 +97,7 @@ export function SidebarRow({
           backgroundColor="$soft"
           borderRadius={999}
           paddingHorizontal={8}
-          paddingVertical={3}
+          paddingVertical={4}
           overflow="hidden"
         >
           {badge}

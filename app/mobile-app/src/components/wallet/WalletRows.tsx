@@ -50,7 +50,7 @@ export function WalletSection({
 }: Readonly<{ title: string; empty: ReactNode; children: ReactNode[] }>) {
   const content = children.length === 0 ? empty : children;
   return (
-    <YStack testID="wallet-section" gap={10}>
+    <YStack testID="wallet-section" gap={8}>
       <GroupLabel testID="wallet-section-header" title={title} />
       {content ? (
         <SurfaceCard testID="wallet-section-card" paddingVertical={4}>

@@ -16,7 +16,7 @@ interface Props {
 export function LoadErrorNotice({ testID, onRetry, message, retryLabel }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <Text role="alert" testID={testID} fontSize={13} color="$danger">
         {message ?? t('mweb.studioPods.error')}
       </Text>

@@ -54,7 +54,7 @@ export function ChatPreviewCard({
 
   return (
     <YStack
-      gap={10}
+      gap={8}
       paddingHorizontal={spacing.screen}
       testID={`chat-preview-${kind.toLowerCase()}`}
     >
@@ -64,7 +64,7 @@ export function ChatPreviewCard({
             {kind === 'POD' ? t('mweb.chat.podChat') : t('mweb.chat.clubChat')}
           </Text>
           {chat.preview ? (
-            <XStack alignItems="center" gap={6} testID="chat-preview-status">
+            <XStack alignItems="center" gap={8} testID="chat-preview-status">
               <YStack
                 width={8}
                 height={8}
@@ -81,7 +81,7 @@ export function ChatPreviewCard({
           <YStack
             backgroundColor="$primary"
             borderRadius={999}
-            paddingHorizontal={10}
+            paddingHorizontal={8}
             paddingVertical={4}
           >
             <Text fontSize={12} fontWeight="700" color="$onPrimary" testID="chat-preview-count">
@@ -90,7 +90,7 @@ export function ChatPreviewCard({
           </YStack>
         ) : null}
       </XStack>
-      <SurfaceCard gap={14}>
+      <SurfaceCard gap={12}>
         <ChatPreviewBody chat={chat} isExpired={isExpired} />
         {chat.preview && action === 'OPEN' ? (
           <DuncitButton

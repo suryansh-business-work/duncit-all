@@ -32,7 +32,7 @@ export default function VenueImagesGrid({ images, venueName, onOpen, videos }: R
   if (images.length < 2 && playable.length === 0) return null;
 
   return (
-    <Stack spacing={1.25} data-testid="venue-images-grid">
+    <Stack spacing={1} data-testid="venue-images-grid">
       {images.length > 1 && (
         <>
           <SectionHeader

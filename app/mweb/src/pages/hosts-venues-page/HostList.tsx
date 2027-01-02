@@ -81,7 +81,7 @@ export default function HostList({ hosts, meId, statusFor, pendingUserId, onTogg
                   </Typography>
                 )}
                 {h.tags && h.tags.length > 0 && (
-                  <Stack direction="row" spacing={0.5} sx={{ mt: 0.75, flexWrap: 'wrap', gap: 0.5 }}>
+                  <Stack direction="row" spacing={0.5} sx={{ mt: 1, flexWrap: 'wrap', gap: 0.5 }}>
                     {h.tags.slice(0, 3).map((tag) => <Chip key={tag} label={tag} size="small" sx={{ height: 24 }} />)}
                   </Stack>
                 )}

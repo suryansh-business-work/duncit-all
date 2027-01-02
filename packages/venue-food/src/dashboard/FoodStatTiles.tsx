@@ -22,7 +22,7 @@ export default function FoodStatTiles({ stats }: Readonly<Props>) {
             valueVariant="h5"
             valueWeight={900}
             hint={tile.hint}
-            headerSx={{ mb: 0.75 }}
+            headerSx={{ mb: 1 }}
             sx={{ height: '100%', borderRadius: 2 }}
             data-testid={`food-dashboard-tile-${tile.key}`}
           />

@@ -50,7 +50,7 @@ export function AskMessageList(props: Readonly<Props>) {
 
   const renderItem = useCallback(
     ({ item }: { item: AskDuncitMessageView }) => (
-      <YStack paddingHorizontal={spacing.screen} paddingVertical={6}>
+      <YStack paddingHorizontal={spacing.screen} paddingVertical={8}>
         <AskMessageBubble
           message={item}
           canRollback={props.canRollback}

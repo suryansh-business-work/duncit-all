@@ -21,7 +21,7 @@ interface Props {
  * the shown price, stock and images. */
 export default function VariantPills({ variants, selectedId, onSelect }: Readonly<Props>) {
   return (
-    <Stack direction="row" spacing={1.25} useFlexGap sx={{ flexWrap: 'wrap' }}>
+    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
       {variants.map((v) => {
         const selected = selectedId === v.id;
         return (

@@ -19,7 +19,7 @@ export default function RentalTermsField({ control }: Readonly<Props>) {
       control={control}
       name="rental_terms_html"
       render={({ field, fieldState }) => (
-        <Stack spacing={0.75} role="group" aria-labelledby={labelId}>
+        <Stack spacing={1} role="group" aria-labelledby={labelId}>
           <FormLabel id={labelId}>{t('venueRentals.items.terms')}</FormLabel>
           <DuncitRichTextInput
             value={field.value ?? ''}

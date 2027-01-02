@@ -142,7 +142,7 @@ export function SuggestedPricesModal({
                     testID="suggested-prices-note"
                     backgroundColor="$primarySoft"
                     borderRadius={16}
-                    padding={14}
+                    padding={12}
                   >
                     <Text fontSize={13} fontWeight="600" color="$color">
                       {t('mweb.createPod.suggestedPricesNote')}

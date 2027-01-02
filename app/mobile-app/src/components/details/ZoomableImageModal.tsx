@@ -84,7 +84,7 @@ export function ZoomableImageModal({
                 aria-label={t('mweb.details.previousImage')}
                 onPress={() => setCurrent((value) => Math.max(0, value - 1))}
                 paddingHorizontal={16}
-                paddingVertical={10}
+                paddingVertical={8}
                 borderRadius={999}
                 backgroundColor="rgba(255,255,255,0.16)"
               >
@@ -98,7 +98,7 @@ export function ZoomableImageModal({
                 aria-label={t('mweb.details.nextImage')}
                 onPress={() => setCurrent((value) => Math.min(images.length - 1, value + 1))}
                 paddingHorizontal={16}
-                paddingVertical={10}
+                paddingVertical={8}
                 borderRadius={999}
                 backgroundColor="rgba(255,255,255,0.16)"
               >

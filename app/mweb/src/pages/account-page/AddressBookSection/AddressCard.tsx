@@ -35,7 +35,7 @@ export default function AddressCard({ address, onEdit, onDelete }: Readonly<Prop
   return (
     <Card data-testid={`address-book-row-${address.id}`} sx={{ p: 2 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', flex: 1, minWidth: 0 }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flex: 1, minWidth: 0 }}>
           <Typography component="h2" sx={{ fontSize: '0.95rem', fontWeight: 600 }} noWrap>
             {address.label}
           </Typography>

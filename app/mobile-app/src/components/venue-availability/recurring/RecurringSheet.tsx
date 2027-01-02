@@ -66,7 +66,7 @@ export function RecurringSheet({
   if (submitting) createLabel = t('availability.recurring.creating');
 
   const footer = (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <DuncitButton
           testID="recurring-cancel"

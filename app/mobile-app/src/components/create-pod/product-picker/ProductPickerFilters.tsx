@@ -38,7 +38,7 @@ function FilterChip({ label, active, onPress, testID }: Readonly<ChipProps>) {
       onPress={onPress}
       minHeight={layout.chipHeight}
       alignItems="center"
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={999}
       backgroundColor={active ? '$primary' : '$surface'}
       pressStyle={PRESS_STYLE.control}
@@ -60,7 +60,7 @@ export function ProductPickerFilters({ criteria, onChange, onClear, brands }: Re
   const patch = (next: Partial<PodProductCriteria>) => onChange({ ...criteria, ...next });
 
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <XStack
         alignItems="center"
         gap={8}
@@ -115,7 +115,7 @@ export function ProductPickerFilters({ criteria, onChange, onClear, brands }: Re
         ))}
       </XStack>
 
-      <XStack alignItems="center" gap={10} flexWrap="wrap">
+      <XStack alignItems="center" gap={8} flexWrap="wrap">
         <XStack
           testID="product-in-stock"
           tabIndex={0}
@@ -124,7 +124,7 @@ export function ProductPickerFilters({ criteria, onChange, onClear, brands }: Re
           aria-pressed={criteria.inStockOnly}
           onPress={() => patch({ inStockOnly: !criteria.inStockOnly })}
           alignItems="center"
-          gap={6}
+          gap={8}
           pressStyle={PRESS_STYLE.row}
         >
           <MaterialIcons

@@ -81,7 +81,7 @@ export default function PodModeField({ form }: Readonly<{ form: CreatePodForm }>
   const { t } = useTranslation();
   return (
     <Box sx={{ ...SURFACE_SX, p: 2 }}>
-      <Typography id="create-pod-mode-label" variant="subtitle2" component="h3" sx={{ mb: 1.25 }}>
+      <Typography id="create-pod-mode-label" variant="subtitle2" component="h3" sx={{ mb: 1 }}>
         {t('mweb.createPod.podMode')}
       </Typography>
       <Controller
@@ -96,7 +96,7 @@ export default function PodModeField({ form }: Readonly<{ form: CreatePodForm }>
             setValue('club_id', '', { shouldDirty: true });
           };
           return (
-            <Stack data-testid="create-pod-mode" role="radiogroup" aria-labelledby="create-pod-mode-label" direction="row" spacing={1.25} useFlexGap sx={{ [COMPACT]: { flexDirection: 'column' } }}>
+            <Stack data-testid="create-pod-mode" role="radiogroup" aria-labelledby="create-pod-mode-label" direction="row" spacing={1} useFlexGap sx={{ [COMPACT]: { flexDirection: 'column' } }}>
               <ModeCard
                 value="PHYSICAL"
                 icon={<StorefrontRoundedIcon />}

@@ -26,7 +26,7 @@ export function TableHistory({ history }: Readonly<{ history: TableDetail['histo
   const { formatDateTime } = useDateFormat();
   const text = useEntryText();
   return (
-    <YStack gap={10} testID="table-history">
+    <YStack gap={8} testID="table-history">
       <Text role="heading" fontSize={16} fontWeight="700" color="$color">
         {t('venueSmartFloor.history.heading')}
       </Text>

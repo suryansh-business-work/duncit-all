@@ -34,7 +34,7 @@ export function VenueChatContactLink({ kind, value, testID }: Readonly<LinkProps
       tabIndex={0}
       aria-label={`${label} ${value}`}
       hitSlop={8}
-      gap={6}
+      gap={8}
       alignItems="center"
       flexShrink={1}
       minHeight={32}

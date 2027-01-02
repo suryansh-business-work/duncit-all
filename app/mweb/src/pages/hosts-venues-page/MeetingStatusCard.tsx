@@ -66,7 +66,7 @@ export default function MeetingStatusCard({ kind }: Readonly<{ kind: SurveyKind 
           </Typography>
         )}
         {scheduled ? (
-          <Stack spacing={1.25} sx={{
+          <Stack spacing={1} sx={{
             alignItems: "flex-start"
           }}>
             {meeting.scheduled_at && (

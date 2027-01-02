@@ -32,7 +32,7 @@ export default function MoreOptionsSection({ testId, title, hint, defaultOpen = 
         aria-expanded={shown}
         aria-controls={regionId}
         onClick={() => setOpen((value) => !value)}
-        sx={{ ...SURFACE_SX, width: '100%', minHeight: 56, px: 2, py: 1.25, gap: 1.5, justifyContent: 'flex-start', textAlign: 'left' }}
+        sx={{ ...SURFACE_SX, width: '100%', minHeight: 56, px: 2, py: 1, gap: 1.5, justifyContent: 'flex-start', textAlign: 'left' }}
       >
         <Stack sx={{ flex: 1, minWidth: 0 }}>
           <Typography sx={{ fontSize: '0.95rem', fontWeight: 600 }}>{title ?? t('mweb.createPod.moreOptions')}</Typography>

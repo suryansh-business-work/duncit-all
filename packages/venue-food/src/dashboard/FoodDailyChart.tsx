@@ -74,7 +74,7 @@ export default function FoodDailyChart({ daily, currencySymbol }: Readonly<Props
             </Stack>
             <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
               {SERIES.map((series) => (
-                <Stack key={series.key} direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+                <Stack key={series.key} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                   <Box aria-hidden sx={{ width: 12, height: 3, borderRadius: 1, bgcolor: `${series.palette}.main` }} />
                   <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     {seriesLabel[series.label]}

@@ -64,7 +64,7 @@ export function OrderItemsCard({
   const cod = order.payment_method === OrderPaymentMethod.Cod;
 
   return (
-    <YStack gap={10} testID="order-items">
+    <YStack gap={8} testID="order-items">
       <Text role="heading" fontSize={14} fontWeight="700" color="$color">
         {t('mweb.orderDetail.items')}
       </Text>
@@ -72,7 +72,7 @@ export function OrderItemsCard({
         lines={order.line_items}
         renderLine={(line) => (
           <YStack key={`${line.product_id}-${line.variant_id || 'base'}`} gap={4}>
-            <XStack gap={10} alignItems="center">
+            <XStack gap={8} alignItems="center">
               {line.image_url ? (
                 <AppImage
                   source={{ uri: line.image_url }}
@@ -110,7 +110,7 @@ export function OrderItemsCard({
         )}
       />
       <YStack height={1} backgroundColor="$borderColor" />
-      <YStack gap={6} testID="order-price">
+      <YStack gap={8} testID="order-price">
         <Text role="heading" fontSize={14} fontWeight="700" color="$color">
           {t('mweb.orderDetail.priceDetails')}
         </Text>

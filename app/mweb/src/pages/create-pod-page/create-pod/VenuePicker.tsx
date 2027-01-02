@@ -82,7 +82,7 @@ export default function VenuePicker({ venues, selectedId, onSelect, required }: 
                     <Typography variant="caption" noWrap>{locality}</Typography>
                   </Stack>
                 )}
-                <Stack direction="row" spacing={0.5} sx={{ mt: 1, flexWrap: 'wrap', gap: 0.75 }}>
+                <Stack direction="row" spacing={0.5} sx={{ mt: 1, flexWrap: 'wrap', gap: 1 }}>
                   {venue.venue_type && <Chip size="small" label={venue.venue_type} sx={INFO_CHIP_SX} />}
                   {typeof venue.capacity === 'number' && venue.capacity > 0 && (
                     <Chip

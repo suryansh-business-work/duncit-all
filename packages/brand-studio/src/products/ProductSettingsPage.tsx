@@ -111,7 +111,7 @@ export default function ProductSettingsPage({
     </>
   );
   const form = (
-    <Stack spacing={2.25} component="form" id={formId} onSubmit={onSubmit} data-testid="product-settings-form">
+    <Stack spacing={2} component="form" id={formId} onSubmit={onSubmit} data-testid="product-settings-form">
       {saved && <Alert severity="success">{t('partners.listProductsPage.settingsSaved')}</Alert>}
       {apiError && <Alert severity="error">{apiError}</Alert>}
       <ProductSettingsFields control={control} available={available} />
@@ -134,7 +134,7 @@ export default function ProductSettingsPage({
   }
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }}>
+    <Stack spacing={2} sx={{ width: '100%' }}>
       <Box
         sx={{
           p: 2.5,

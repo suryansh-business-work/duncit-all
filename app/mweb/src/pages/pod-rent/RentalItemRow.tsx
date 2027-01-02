@@ -56,7 +56,7 @@ export default function RentalItemRow({ item, catalogue, quantity, max, readOnly
           </Typography>
         )}
         {!readOnly && (!soldOut || quantity > 0) && (
-          <Box sx={{ mt: 0.75 }}>
+          <Box sx={{ mt: 1 }}>
             <CartQuantityControl
               size="small"
               quantity={quantity}

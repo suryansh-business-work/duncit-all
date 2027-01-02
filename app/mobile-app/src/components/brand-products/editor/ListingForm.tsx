@@ -102,7 +102,7 @@ export function ListingForm({ brandId, product, onSaved, onOpenPickups, below }:
 
   return (
     <PinnedScroll barTestID="listing-bar" bar={actions}>
-      <YStack gap={18} testID={`listing-step-${step}`}>
+      <YStack gap={16} testID={`listing-step-${step}`}>
         <YStack gap={8}>
           <XStack alignItems="center" justifyContent="space-between" gap={12}>
             <Text role="heading" flex={1} fontSize={18} fontWeight="700" color="$color">
@@ -114,7 +114,7 @@ export function ListingForm({ brandId, product, onSaved, onOpenPickups, below }:
           </XStack>
           <StepProgressBar steps={steps} current={step + 1} label={label} />
         </YStack>
-        <YStack gap={18}>{bodies[step]}</YStack>
+        <YStack gap={16}>{bodies[step]}</YStack>
         {phase === 'checking' ? <AiChecking /> : null}
         <FieldError message={state.error ?? undefined} testID="listing-error" />
       </YStack>

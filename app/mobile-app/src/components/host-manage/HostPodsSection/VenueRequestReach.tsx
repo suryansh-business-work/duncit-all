@@ -52,7 +52,7 @@ export function VenueRequestReach({ podId }: Readonly<{ podId: string }>) {
   };
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       {/* Two equal halves: talk to the venue, or get its number. */}
       <XStack gap={12}>
         <YStack flex={1}>

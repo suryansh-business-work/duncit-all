@@ -133,7 +133,7 @@ export function PaymentFailureDialog({
             onPress={onClose}
             flex={1}
             height={48}
-            paddingHorizontal={18}
+            paddingHorizontal={16}
             alignItems="center"
             justifyContent="center"
             borderRadius={999}
@@ -153,7 +153,7 @@ export function PaymentFailureDialog({
             onPress={onRetry}
             flex={1}
             height={48}
-            paddingHorizontal={18}
+            paddingHorizontal={16}
             alignItems="center"
             justifyContent="center"
             borderRadius={999}

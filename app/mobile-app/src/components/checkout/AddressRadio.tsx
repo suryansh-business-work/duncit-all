@@ -31,7 +31,7 @@ export function AddressRadio({ address, checked, onPress, testID }: Readonly<Pro
       aria-label={address.label}
       onPress={onPress}
       alignItems="center"
-      gap={10}
+      gap={8}
       padding={12}
       borderRadius={14}
       borderWidth={1}

@@ -69,7 +69,7 @@ export function RentalItemRow({
           </Text>
         )}
         {!readOnly && (!soldOut || quantity > 0) ? (
-          <XStack marginTop={6}>
+          <XStack marginTop={8}>
             <CartQuantityControl
               quantity={quantity}
               max={max}

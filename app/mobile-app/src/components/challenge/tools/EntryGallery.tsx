@@ -30,11 +30,11 @@ export function EntryGallery({ entries, names, canRemove, onRemove, busy }: Read
   const { t } = useTranslation();
   if (!entries.length) return <ToolNote>{t('mweb.challenge.tools.noSubmissions')}</ToolNote>;
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       {entries.map((entry) => {
         const name = names.get(entry.competitor_id) ?? '';
         return (
-          <YStack key={entry.id} gap={6} testID={`challenge-entry-${entry.id}`}>
+          <YStack key={entry.id} gap={8} testID={`challenge-entry-${entry.id}`}>
             {entry.media_type === 'IMAGE' ? (
               <AppImage
                 accessibilityLabel={t('mweb.challenge.tools.entryBy', { vars: { name } })}

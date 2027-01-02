@@ -38,7 +38,7 @@ export default function WhatsAppPreferenceRow({
         py: 1.5
       }}>
       <Stack spacing={0.25} sx={{ flex: 1, minWidth: 0 }}>
-        <Stack direction="row" spacing={0.75} sx={{
+        <Stack direction="row" spacing={1} sx={{
           alignItems: "center"
         }}>
           <Typography sx={{ fontSize: 15, fontWeight: 500 }}>

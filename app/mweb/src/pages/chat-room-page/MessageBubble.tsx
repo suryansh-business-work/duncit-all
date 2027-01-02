@@ -88,7 +88,7 @@ export default function MessageBubble({
       <Paper
         {...reactTriggerProps(onOpenReact, m.id)}
         sx={{
-          p: 1.15,
+          p: 1,
           px: 1.5,
           maxWidth: '100%',
           bgcolor: mine ? 'primary.main' : 'background.paper',

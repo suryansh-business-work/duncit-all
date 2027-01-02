@@ -80,7 +80,7 @@ export function RescheduleDialog({
               backgroundColor="$background"
               borderRadius={28}
               padding={20}
-              gap={10}
+              gap={8}
             >
               <ModalSafeArea edges={[]} style={SHEET_SAFE_AREA}>
                 <Text
@@ -99,7 +99,7 @@ export function RescheduleDialog({
                       testID="reschedule-current"
                       fontSize={13}
                       color="$muted"
-                      paddingBottom={10}
+                      paddingBottom={8}
                     >
                       Currently booked for {formatSlot(currentSlot)}. Pick a different open slot
                       below.
@@ -144,7 +144,7 @@ export function RescheduleDialog({
                     </Text>
                   ) : null}
                 </ScrollView>
-                <XStack gap={10} paddingTop={12}>
+                <XStack gap={8} paddingTop={12}>
                   <XStack
                     testID="reschedule-close"
                     tabIndex={0}

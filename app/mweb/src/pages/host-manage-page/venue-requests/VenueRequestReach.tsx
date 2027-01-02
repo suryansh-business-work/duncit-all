@@ -39,7 +39,7 @@ export default function VenueRequestReach({ podId }: Readonly<{ podId: string }>
   };
 
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       {/* Two equal halves: talk to the venue, or get its number. */}
       <Stack direction="row" spacing={1.5}>
         <DuncitButton

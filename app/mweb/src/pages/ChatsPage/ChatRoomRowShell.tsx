@@ -60,7 +60,7 @@ export default function ChatRoomRowShell({
           sx={{
             minWidth: 22,
             height: 22,
-            px: 0.75,
+            px: 1,
             borderRadius: 999,
             bgcolor: 'primary.main',
             color: 'primary.contrastText',

@@ -129,7 +129,7 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
           </Typography>
         </Stack>
       ) : (
-        <Stack spacing={0.9} data-testid="pod-shop-rows" sx={embedded ? undefined : { ...CAPPED_PANEL_SX, mt: 2 }}>
+        <Stack spacing={1} data-testid="pod-shop-rows" sx={embedded ? undefined : { ...CAPPED_PANEL_SX, mt: 2 }}>
           {(limit ? requests.slice(0, limit) : requests).map((item: any) => (
             <PodShopRow
               key={`${item.product_id}-${item.product_name}`}

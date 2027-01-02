@@ -74,7 +74,7 @@ export function DeletionRequestForm({
   });
 
   return (
-    <YStack gap={14} testID="deletion-request-form">
+    <YStack gap={12} testID="deletion-request-form">
       {apiError ? (
         <Text role="alert" fontSize={13} color="$danger" testID="deletion-request-error">
           {apiError}
@@ -97,7 +97,7 @@ export function DeletionRequestForm({
                   role="radio"
                   aria-checked={checked}
                   tabIndex={0}
-                  gap={10}
+                  gap={8}
                   alignItems="flex-start"
                   pressStyle={PRESS_STYLE.row}
                   onPress={() => field.onChange(mode)}

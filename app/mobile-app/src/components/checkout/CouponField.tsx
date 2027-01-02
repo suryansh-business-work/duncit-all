@@ -81,7 +81,7 @@ export function CouponField({
   }
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <Field label={couponCodeLabel}>
         <XStack gap={8} alignItems="center">
           <Input
@@ -103,7 +103,7 @@ export function CouponField({
             onPress={() => onApply()}
             alignItems="center"
             justifyContent="center"
-            paddingHorizontal={18}
+            paddingHorizontal={16}
             height={44}
             borderRadius={999}
             borderWidth={1}

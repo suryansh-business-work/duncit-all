@@ -70,7 +70,7 @@ export function StepProgress({ step, fill = 1, names, onJump }: Readonly<Props>)
       aria-label={t('mweb.createPod.stepCounter', {
         vars: { step: step + 1, total: names.length },
       })}
-      gap={6}
+      gap={8}
     >
       {names.map((name, index) => {
         const done = index < step;

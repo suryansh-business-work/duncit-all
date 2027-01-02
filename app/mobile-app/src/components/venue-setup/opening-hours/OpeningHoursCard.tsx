@@ -109,7 +109,7 @@ export function OpeningHoursCard({ venueId, settings, onSaved }: Readonly<Props>
         control={control}
         name="weekly_off_days"
         render={({ field }) => (
-          <YStack gap={6}>
+          <YStack gap={8}>
             <Text fontSize={14} fontWeight="600" color="$color">
               {t('partners.venueSetup.weeklyOff')}
             </Text>
@@ -117,7 +117,7 @@ export function OpeningHoursCard({ venueId, settings, onSaved }: Readonly<Props>
               {t('partners.venueSetup.weeklyOffHint')}
             </Text>
             <XStack
-              gap={6}
+              gap={8}
               flexWrap="wrap"
               role="group"
               aria-label={t('partners.venueSetup.weeklyOff')}

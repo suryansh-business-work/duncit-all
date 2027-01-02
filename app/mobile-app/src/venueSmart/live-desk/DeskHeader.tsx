@@ -12,7 +12,7 @@ export function DeskHeader() {
       <Text fontSize={15} color="$muted">
         {formatDate(now())}
       </Text>
-      <XStack alignItems="center" gap={6}>
+      <XStack alignItems="center" gap={8}>
         <YStack width={10} height={10} borderRadius={999} backgroundColor="$success" />
         <Text fontSize={14} fontWeight="700" color="$color">
           {t('venueSmartWebFloor.liveDesk.live')}

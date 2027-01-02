@@ -29,7 +29,7 @@ export function SandboxSection({ control, children }: Readonly<Props>) {
       control={control}
       name="sandbox"
       render={({ field }) => (
-        <YStack gap={10}>
+        <YStack gap={8}>
           <XStack alignItems="center" justifyContent="space-between" gap={12}>
             <Text flex={1} fontSize={14} fontWeight="600" color="$color">
               {label}

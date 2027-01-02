@@ -33,7 +33,7 @@ function StripCard({ pod, distanceKm }: Readonly<{ pod: NearbyPod; distanceKm: n
       <XStack
         width={CARD_WIDTH}
         padding={8}
-        gap={10}
+        gap={8}
         borderRadius={16}
         alignItems="center"
         backgroundColor="$surface"
@@ -80,7 +80,7 @@ export function NearbyPodStrip({ rows }: Readonly<{ rows: readonly NearbyPodRow<
       horizontal
       flexGrow={0}
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ gap: 10, padding: 10 }}
+      contentContainerStyle={{ gap: 8, padding: 8 }}
     >
       {rows.map((row) => (
         <StripCard key={row.pod.id} pod={row.pod} distanceKm={row.distance_km} />

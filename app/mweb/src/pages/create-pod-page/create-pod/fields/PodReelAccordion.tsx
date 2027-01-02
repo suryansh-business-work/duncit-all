@@ -134,7 +134,7 @@ export default function PodReelAccordion({ form }: Readonly<Props>) {
         </Stack>
       </AccordionSummary>
       <AccordionDetails sx={{ px: 2, pb: 2 }}>
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           <Typography variant="caption" sx={{
             color: "text.secondary"
           }}>

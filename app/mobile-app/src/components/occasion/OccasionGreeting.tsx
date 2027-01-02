@@ -67,9 +67,9 @@ export function OccasionGreeting({ lookKey, text, reduceMotion }: Readonly<Props
           alignItems="center"
           gap={8}
           maxWidth={480}
-          paddingVertical={6}
-          paddingLeft={14}
-          paddingRight={6}
+          paddingVertical={8}
+          paddingLeft={12}
+          paddingRight={8}
           borderRadius={radii.pill}
           backgroundColor="$primary"
           shadowColor={neutral[900]}

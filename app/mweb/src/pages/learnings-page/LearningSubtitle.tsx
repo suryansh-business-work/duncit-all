@@ -22,7 +22,7 @@ export default function LearningSubtitle({ id, line }: Readonly<Props>) {
         <Typography
           component="p"
           variant="body2"
-          sx={(theme) => ({ ...glass(theme), justifySelf: 'center', px: 1.25, py: 0.5, borderRadius: 1, whiteSpace: 'pre-line', fontWeight: 600, color: 'common.white' })}
+          sx={(theme) => ({ ...glass(theme), justifySelf: 'center', px: 1, py: 0.5, borderRadius: 1, whiteSpace: 'pre-line', fontWeight: 600, color: 'common.white' })}
         >
           {line}
         </Typography>

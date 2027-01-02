@@ -19,15 +19,15 @@ export default function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Pr
   const name = brand.brand_name || t('partners.ecommBrandPage.untitledBrand');
   const percent = brand.completion?.percent ?? 0;
   return (
-    <Stack direction="row" sx={{ alignItems: 'flex-start', gap: 1.25, px: 2, py: 1.5 }}>
+    <Stack direction="row" sx={{ alignItems: 'flex-start', gap: 1, px: 2, py: 1.5 }}>
       <ButtonBase
         onClick={onOpen}
         aria-label={name}
         data-testid={`brand-row-${brand.id}`}
-        sx={{ flex: 1, minWidth: 0, gap: 1.25, justifyContent: 'flex-start', alignItems: 'flex-start', textAlign: 'left', borderRadius: 1 }}
+        sx={{ flex: 1, minWidth: 0, gap: 1, justifyContent: 'flex-start', alignItems: 'flex-start', textAlign: 'left', borderRadius: 1 }}
       >
         <BrandAvatar name={name} logoUrl={brand.logo_url} />
-        <Stack spacing={0.75} sx={{ flex: 1, minWidth: 0 }}>
+        <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
           <Box>
             <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700 }}>{name}</Typography>
             <Typography variant="caption" noWrap component="p" sx={{ color: 'text.secondary' }}>{brand.tagline || '—'}</Typography>

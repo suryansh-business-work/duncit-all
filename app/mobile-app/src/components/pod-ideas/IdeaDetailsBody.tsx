@@ -30,7 +30,7 @@ export function IdeaDetailsBody({ idea, myId, onToggleLike, onDeleteComment }: R
 
   return (
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: spacing.screen }}>
-      <XStack gap={10} alignItems="center" paddingBottom={12}>
+      <XStack gap={8} alignItems="center" paddingBottom={12}>
         <YStack
           width={40}
           height={40}
@@ -57,7 +57,7 @@ export function IdeaDetailsBody({ idea, myId, onToggleLike, onDeleteComment }: R
         {idea.description}
       </Text>
 
-      <XStack alignItems="center" gap={18} paddingVertical={14}>
+      <XStack alignItems="center" gap={16} paddingVertical={12}>
         <XStack
           hitSlop={hitSlopFor(20)}
           testID="idea-details-like"
@@ -66,7 +66,7 @@ export function IdeaDetailsBody({ idea, myId, onToggleLike, onDeleteComment }: R
           aria-label={t('mweb.podIdeas.likeIdea')}
           onPress={onToggleLike}
           alignItems="center"
-          gap={6}
+          gap={8}
           pressStyle={PRESS_STYLE.inline}
         >
           <MaterialIcons

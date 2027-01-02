@@ -122,7 +122,7 @@ export default function ShopProductCard({
           >
             {product.product_name}
           </Typography>
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 0.75, mt: 0.25 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, mt: 0.25 }}>
             <Typography data-testid={`shop-product-price-${product.id}`} sx={{ fontSize: 15, fontWeight: 700 }}>
               {priceFormat(product.unit_cost)}
             </Typography>

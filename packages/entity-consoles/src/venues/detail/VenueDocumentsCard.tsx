@@ -23,13 +23,13 @@ export default function VenueDocumentsCard({ documents }: Readonly<{ documents: 
 
   return (
     <SectionCard icon={<DescriptionIcon color="primary" />} title={t('admin.venueDetails.tabDocuments')}>
-      <Stack divider={<Divider flexItem />} spacing={1.25}>
+      <Stack divider={<Divider flexItem />} spacing={1}>
         {documents.map((doc) => (
           <Stack
             key={`${doc.type}-${doc.url}`}
             direction="row"
             spacing={2}
-            sx={{ alignItems: 'center', justifyContent: 'space-between', pt: 1.25, ':first-of-type': { pt: 0 } }}
+            sx={{ alignItems: 'center', justifyContent: 'space-between', pt: 1, ':first-of-type': { pt: 0 } }}
           >
             <Stack sx={{ minWidth: 0 }}>
               <Typography variant="body2" sx={{ fontWeight: 700 }}>

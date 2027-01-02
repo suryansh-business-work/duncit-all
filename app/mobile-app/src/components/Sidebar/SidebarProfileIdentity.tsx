@@ -51,7 +51,7 @@ export function SidebarProfileIdentity({
             tabIndex={0}
             onPress={onPress}
             alignItems="center"
-            gap={14}
+            gap={12}
             pressStyle={PRESS_STYLE.surface}
           >
             {me?.profile_photo ? (

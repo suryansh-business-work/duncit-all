@@ -59,9 +59,9 @@ export default function PodActivityDialog({ pod, onClose }: Readonly<Props>) {
                 {t('clubAdmin.pods.noActivity')}
               </Typography>
             )}
-            <Stack spacing={1.75}>
+            <Stack spacing={1.5}>
               {entries.map((entry) => (
-                <Stack key={entry.id} direction="row" spacing={1.25} sx={{
+                <Stack key={entry.id} direction="row" spacing={1} sx={{
                   alignItems: "flex-start"
                 }}>
                   <StatusChip

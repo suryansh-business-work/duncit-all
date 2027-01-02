@@ -120,7 +120,7 @@ export function VenueFoodDashboardBody({ venueId }: Readonly<{ venueId: string }
             </>
           ) : null}
           <SectionHeader title={t('venueFoodOwner.dashboard.recentFeedback')} />
-          <SurfaceCard gap={14}>
+          <SurfaceCard gap={12}>
             {stats.recent_feedback.length === 0 ? (
               <Text fontSize={13} color="$muted">
                 {t('venueFoodOwner.dashboard.noFeedback')}

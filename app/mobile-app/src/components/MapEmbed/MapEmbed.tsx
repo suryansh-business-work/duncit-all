@@ -50,7 +50,7 @@ export function MapEmbed({ query, height = 220 }: Readonly<Props>) {
         alignItems="center"
         alignSelf="flex-end"
         gap={4}
-        paddingVertical={6}
+        paddingVertical={8}
         paddingHorizontal={4}
         pressStyle={PRESS_STYLE.row}
       >

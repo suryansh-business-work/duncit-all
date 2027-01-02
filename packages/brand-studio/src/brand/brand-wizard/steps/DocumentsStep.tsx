@@ -62,7 +62,7 @@ export default function DocumentsStep({ watch, setValue, locked, onPickImage, ap
                 onChange={(event) => rename(index, event.target.value)}
                 sx={{ width: 220 }}
               />
-              <Typography variant="caption" noWrap sx={{ color: 'text.secondary', flex: 1, minWidth: 0, pt: 1.25 }}>
+              <Typography variant="caption" noWrap sx={{ color: 'text.secondary', flex: 1, minWidth: 0, pt: 1 }}>
                 {doc.url}
               </Typography>
               {!locked && (

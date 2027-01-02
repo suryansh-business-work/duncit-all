@@ -55,7 +55,7 @@ function SupportTopicRow({ group, isLast, onOpen }: Readonly<SupportTopicRowProp
       alignItems="center"
       gap={12}
       paddingHorizontal={16}
-      paddingVertical={14}
+      paddingVertical={12}
       borderBottomWidth={isLast ? 0 : 1}
       borderBottomColor="$borderColor"
       pressStyle={PRESS_STYLE.row}

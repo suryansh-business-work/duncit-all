@@ -26,8 +26,8 @@ export function PodShopHeader({
       </YStack>
       {isExpired ? null : (
         <XStack
-          paddingHorizontal={10}
-          paddingVertical={5}
+          paddingHorizontal={8}
+          paddingVertical={4}
           borderRadius={999}
           backgroundColor="$soft"
         >

@@ -40,7 +40,7 @@ export function PodHostStatus({ podId, onAdded }: Readonly<Props>) {
         onPress={pickAndAdd}
         pressStyle={PRESS_STYLE.surface}
         alignItems="center"
-        gap={6}
+        gap={8}
         minHeight={36}
         borderRadius={999}
         paddingHorizontal={12}

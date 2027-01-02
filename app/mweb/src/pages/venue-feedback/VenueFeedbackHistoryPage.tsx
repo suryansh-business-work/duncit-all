@@ -39,7 +39,7 @@ export default function VenueFeedbackHistoryPage() {
     body = (
       <Stack component="ul" divider={<Divider />} sx={{ ...SURFACE_SX, listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }} data-testid="venue-feedback-history-list">
         {rows.map((row) => (
-          <Stack component="li" key={row.id} spacing={0.75} sx={{ p: 2 }} data-testid={`venue-feedback-history-${row.id}`}>
+          <Stack component="li" key={row.id} spacing={1} sx={{ p: 2 }} data-testid={`venue-feedback-history-${row.id}`}>
             <Rating
               readOnly
               size="small"

@@ -26,7 +26,7 @@ function YoutubePlayer({
 }: Readonly<{ video: YoutubeVideo; title: string; testID: string }>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={6} testID={testID}>
+    <YStack gap={8} testID={testID}>
       <YStack
         style={FRAME}
         borderRadius={radii.xs}

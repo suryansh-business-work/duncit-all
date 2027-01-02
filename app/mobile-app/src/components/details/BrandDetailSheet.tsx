@@ -183,9 +183,9 @@ function BrandStat({
   return (
     <XStack
       alignItems="center"
-      gap={5}
-      paddingHorizontal={10}
-      paddingVertical={6}
+      gap={4}
+      paddingHorizontal={8}
+      paddingVertical={8}
       borderRadius={999}
       backgroundColor="$soft"
     >

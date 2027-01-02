@@ -80,7 +80,7 @@ export function HostEngagementForm({
   return (
     <YStack gap={8}>
       <GroupLabel title={t('clubAdmin.hosts.engagementTitle')} />
-      <SurfaceCard testID="club-host-engagement" gap={14}>
+      <SurfaceCard testID="club-host-engagement" gap={12}>
         {updatedAt ? (
           <Text testID="club-host-engagement-updated" fontSize={12} color="$muted">
             {t('clubAdmin.hosts.lastUpdated', { vars: { date: formatDateTime(updatedAt) } })}

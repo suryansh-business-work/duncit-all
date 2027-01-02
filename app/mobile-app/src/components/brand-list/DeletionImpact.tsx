@@ -56,7 +56,7 @@ export function DeletionImpact({ preview }: Readonly<{ preview: DeletionPreview 
         </Text>
       ) : null}
       {orders.length > 0 ? (
-        <YStack gap={6} testID="deletion-orders">
+        <YStack gap={8} testID="deletion-orders">
           <Text role="heading" fontSize={14} fontWeight="700" color="$color">
             {t('partners.deletionRequest.ordersHeading')}
           </Text>
@@ -100,7 +100,7 @@ export function DeletionImpact({ preview }: Readonly<{ preview: DeletionPreview 
         </YStack>
       ) : null}
       {isBrand && products.length > 0 ? (
-        <YStack gap={6} testID="deletion-products">
+        <YStack gap={8} testID="deletion-products">
           <Text role="heading" fontSize={14} fontWeight="700" color="$color">
             {productsHeading}
           </Text>

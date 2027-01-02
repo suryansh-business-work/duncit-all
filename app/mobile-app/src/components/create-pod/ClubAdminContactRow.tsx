@@ -59,7 +59,7 @@ export function ClubAdminContactRow({ admin }: Readonly<{ admin: ClubAdmin }>) {
   }
 
   return (
-    <XStack testID="club-preview-admin" gap={10} alignItems="flex-start">
+    <XStack testID="club-preview-admin" gap={8} alignItems="flex-start">
       {admin.avatar_url ? (
         <AppImage source={{ uri: admin.avatar_url }} style={AVATAR_STYLE} />
       ) : (
@@ -87,7 +87,7 @@ export function ClubAdminContactRow({ admin }: Readonly<{ admin: ClubAdmin }>) {
             hitSlop={8}
             onPress={() => Linking.openURL(line.url)}
             alignItems="center"
-            gap={6}
+            gap={8}
             pressStyle={PRESS_STYLE.inline}
           >
             <MaterialIcons name={line.icon} size={14} color={accent} />

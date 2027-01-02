@@ -52,7 +52,7 @@ export default function HostCategoryField({ form, hostCategories, categoryIcons 
   };
 
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1}>
       <Box>
         <Typography variant="subtitle2" component="div">
           {requiredLabel(t('mweb.createPod.categoryLabel'), true)}

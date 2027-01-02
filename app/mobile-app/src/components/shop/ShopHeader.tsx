@@ -28,9 +28,9 @@ export function ShopHeader({
       alignItems="center"
       gap={8}
       minHeight={72}
-      paddingTop={10}
-      paddingBottom={6}
-      paddingHorizontal={10}
+      paddingTop={8}
+      paddingBottom={8}
+      paddingHorizontal={8}
     >
       <XStack
         testID="shop-screen-back"

@@ -8,7 +8,7 @@ export function SlideCounter({ index, total }: Readonly<{ index: number; total: 
       position="absolute"
       right={12}
       bottom={12}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       paddingVertical={4}
       borderRadius={999}
       backgroundColor="$surface"

@@ -39,7 +39,7 @@ const STAT_TILES: readonly {
 export function RentalStatsTiles({ stats }: Readonly<{ stats: DeskStats }>) {
   const { t } = useTranslation();
   return (
-    <XStack flexWrap="wrap" gap={10} testID="venue-rental-stats">
+    <XStack flexWrap="wrap" gap={8} testID="venue-rental-stats">
       {STAT_TILES.map((tile) => (
         <SurfaceCard
           key={tile.key}
@@ -102,7 +102,7 @@ function BookingCard({
         </Text>
       ) : null}
       {canMarkRental(row) ? (
-        <XStack marginTop={6}>
+        <XStack marginTop={8}>
           <DuncitButton
             testID={`venue-rental-${row.id}-mark`}
             label={t('venueRentals.mark.action')}

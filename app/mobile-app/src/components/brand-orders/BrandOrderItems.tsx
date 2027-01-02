@@ -15,7 +15,7 @@ export function BrandOrderItems({ order }: Readonly<{ order: BrandOrder }>) {
   const money = (amount: number) => formatMoney(amount, { symbol: order.currency_symbol });
   const to = order.shipping_address;
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <Text role="heading" fontSize={14} fontWeight="700" color="$color">
         {t('mweb.brandOrders.items')}
       </Text>
@@ -51,7 +51,7 @@ export function BrandOrderItems({ order }: Readonly<{ order: BrandOrder }>) {
         justifyContent="space-between"
         borderTopWidth={1}
         borderColor="$borderColor"
-        paddingTop={10}
+        paddingTop={8}
       >
         <Text fontSize={14} fontWeight="700" color="$color">
           {t('mweb.brandOrders.total')}

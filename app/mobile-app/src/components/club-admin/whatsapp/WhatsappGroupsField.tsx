@@ -38,7 +38,7 @@ export function WhatsappGroupsField({ control, choices }: Readonly<Props>) {
     });
 
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <Text fontSize={13} color="$muted">
         {t('directory.clubs.whatsapp.groupsHint')}
       </Text>

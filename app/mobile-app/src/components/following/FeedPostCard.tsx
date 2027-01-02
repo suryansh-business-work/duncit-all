@@ -50,7 +50,7 @@ export function FeedPostCard({
           onPress={onOpenAuthor}
           flex={1}
           alignItems="center"
-          gap={10}
+          gap={8}
           padding={12}
           pressStyle={PRESS_STYLE.row}
         >
@@ -135,7 +135,7 @@ export function FeedPostCard({
             {post.caption}
           </Text>
         ) : null}
-        <XStack alignItems="center" gap={18}>
+        <XStack alignItems="center" gap={16}>
           <XStack
             testID={`feed-like-${post.id}`}
             role="button"
@@ -144,7 +144,7 @@ export function FeedPostCard({
             aria-label={post.liked_by_me ? t('mweb.a11y.unlike') : t('mweb.explore.like')}
             onPress={onToggleLike}
             alignItems="center"
-            gap={5}
+            gap={4}
             pressStyle={PRESS_STYLE.inline}
           >
             <MaterialIcons
@@ -164,7 +164,7 @@ export function FeedPostCard({
             aria-label={t('mweb.common.comments')}
             onPress={onOpenComments}
             alignItems="center"
-            gap={5}
+            gap={4}
             pressStyle={PRESS_STYLE.inline}
           >
             <MaterialIcons name="chat-bubble-outline" size={19} color={muted} />

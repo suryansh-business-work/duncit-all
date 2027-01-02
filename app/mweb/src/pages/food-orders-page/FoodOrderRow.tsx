@@ -39,7 +39,7 @@ export default function FoodOrderRow({ order, keys }: Readonly<Props>) {
   const orderNo = t('mweb.venueFood.order.orderNo', { vars: { orderNo: order.order_no } });
 
   return (
-    <Stack component="li" spacing={0.75} sx={{ ...SURFACE_SX, p: 1.5 }} data-testid={`food-orders-row-${order.id}`}>
+    <Stack component="li" spacing={1} sx={{ ...SURFACE_SX, p: 1.5 }} data-testid={`food-orders-row-${order.id}`}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
         <Typography component="h3" sx={{ flex: 1, minWidth: 0, fontSize: '0.9375rem', fontWeight: 700 }}>
           {orderNo}

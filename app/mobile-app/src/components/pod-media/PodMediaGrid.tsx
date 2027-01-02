@@ -22,7 +22,7 @@ function SourcePill({ label }: Readonly<{ label: string }>) {
   return (
     <XStack
       height={24}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       alignItems="center"
       borderRadius={999}
       backgroundColor="$surface"
@@ -54,7 +54,7 @@ export function PodMediaGrid({ items, labels, onRemove, busy = false }: Readonly
   return (
     <XStack flexWrap="wrap" gap={8}>
       {items.map((item) => (
-        <YStack key={item.url} width="48%" gap={6}>
+        <YStack key={item.url} width="48%" gap={8}>
           <YStack borderRadius={radii.xs} overflow="hidden" backgroundColor="$soft">
             <AppImage
               source={{ uri: item.url }}
@@ -66,7 +66,7 @@ export function PodMediaGrid({ items, labels, onRemove, busy = false }: Readonly
               <SourcePill label={item.source === 'HOST' ? labels.byHost : labels.byGuest} />
             </YStack>
           </YStack>
-          <XStack alignItems="center" gap={6} minHeight={44}>
+          <XStack alignItems="center" gap={8} minHeight={44}>
             <Text fontSize={12} color="$muted" numberOfLines={1} flex={1}>
               {labels.uploadedBy(item.uploaded_by_name)}
             </Text>

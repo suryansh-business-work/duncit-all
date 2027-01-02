@@ -27,7 +27,7 @@ export default function CategorySuperFilter({ options, value, onChange, label, t
             sx={{
               flexShrink: 0,
               minHeight: 36,
-              px: 1.75,
+              px: 1.5,
               borderRadius: 999,
               border: 1,
               borderColor: selected ? 'primary.main' : 'divider',

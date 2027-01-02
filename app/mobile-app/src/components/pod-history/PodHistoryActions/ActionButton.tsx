@@ -45,7 +45,7 @@ export function ActionButton({
       }}
       alignItems="center"
       justifyContent="center"
-      gap={6}
+      gap={8}
       height={text ? 44 : 42}
       paddingHorizontal={text ? 0 : 14}
       borderRadius={999}

@@ -41,7 +41,7 @@ function FeedbackEntry({ row, when }: Readonly<{ row: ReviewRowData; when: strin
     <YStack
       testID={`club-pod-detail-rating-${row.id}`}
       gap={4}
-      paddingTop={10}
+      paddingTop={8}
       borderTopWidth={1}
       borderTopColor="$borderColor"
     >

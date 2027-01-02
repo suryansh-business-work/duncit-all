@@ -18,7 +18,7 @@ export function DetailSection({
   children,
 }: Readonly<{ title: string; children: ReactNode }>) {
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <Text role="heading" fontSize={14} fontWeight="700" color="$color">
         {title}
       </Text>

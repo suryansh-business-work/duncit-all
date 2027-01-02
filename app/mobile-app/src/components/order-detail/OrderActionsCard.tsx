@@ -35,7 +35,7 @@ export function OrderActionsCard({
   const downloadIcon = <MaterialIcons name="download" size={16} color={primary} />;
 
   return (
-    <YStack gap={14} testID="order-actions">
+    <YStack gap={12} testID="order-actions">
       <YStack gap={8}>
         <Text role="heading" fontSize={14} fontWeight="700" color="$color">
           {t('mweb.orderDetail.documents')}

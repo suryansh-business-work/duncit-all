@@ -27,7 +27,7 @@ export default function ChannelLinkCard({ icon, name, summary, to, channel }: Re
       component={RouterLink}
       to={to}
       data-testid={`comm-channel-${channel}`}
-      sx={{ px: 2, py: 1.75, borderRadius: 0 }}
+      sx={{ px: 2, py: 1.5, borderRadius: 0 }}
     >
       <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
         <IconDisc>{icon}</IconDisc>

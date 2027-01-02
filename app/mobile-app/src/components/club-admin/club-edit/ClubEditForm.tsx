@@ -44,13 +44,13 @@ export function ClubEditForm({ initialValues, busy, error, onSubmit }: Readonly<
     <YStack gap={20} testID="club-edit-form">
       <YStack gap={8}>
         <GroupLabel title={t('clubForm.clubSections.basicInformation')} />
-        <SurfaceCard gap={14}>
+        <SurfaceCard gap={12}>
           <ClubBasicFields form={form} />
         </SurfaceCard>
       </YStack>
       <YStack gap={8}>
         <GroupLabel title={t('clubForm.clubSections.venuesAndCommunityLinks')} />
-        <SurfaceCard gap={14}>
+        <SurfaceCard gap={12}>
           <FormTextField
             control={control}
             name="community_link"
@@ -81,7 +81,7 @@ export function ClubEditForm({ initialValues, busy, error, onSubmit }: Readonly<
       </YStack>
       <YStack gap={8}>
         <GroupLabel title={t('clubForm.clubSections.mediaAndMoments')} />
-        <SurfaceCard gap={14}>
+        <SurfaceCard gap={12}>
           <Controller
             control={control}
             name="feature_text"
@@ -115,7 +115,7 @@ export function ClubEditForm({ initialValues, busy, error, onSubmit }: Readonly<
       </YStack>
       <YStack gap={8}>
         <GroupLabel title={t('clubForm.clubSections.pageContentWhoWeArePerks')} />
-        <SurfaceCard gap={14}>
+        <SurfaceCard gap={12}>
           <ClubContentFields control={control} />
         </SurfaceCard>
       </YStack>

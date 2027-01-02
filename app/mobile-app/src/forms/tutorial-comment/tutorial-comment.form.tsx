@@ -41,9 +41,9 @@ export function TutorialCommentForm({ onSubmit }: Readonly<Props>) {
 
   return (
     <YStack
-      gap={6}
+      gap={8}
       paddingHorizontal={16}
-      paddingVertical={10}
+      paddingVertical={8}
       borderTopWidth={1}
       borderColor="$borderColor"
     >

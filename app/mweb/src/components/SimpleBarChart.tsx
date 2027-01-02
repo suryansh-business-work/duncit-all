@@ -60,7 +60,7 @@ export default function SimpleBarChart({ data, height = 120, horizontal = false,
     <Stack
       data-testid={testId}
       direction="row"
-      spacing={1.25}
+      spacing={1}
       sx={{
         alignItems: "flex-end",
         height,

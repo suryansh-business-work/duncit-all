@@ -23,7 +23,7 @@ export function GuestsCard({ venueId }: Readonly<{ venueId: string }>) {
       state={keepingLast(footfall)}
     >
       {footfall.data ? (
-        <XStack gap={10} flexWrap="wrap">
+        <XStack gap={8} flexWrap="wrap">
           <Figure
             testID="live-desk-inside"
             label={t('venueSmartWebFloor.liveDesk.kpi.inside')}

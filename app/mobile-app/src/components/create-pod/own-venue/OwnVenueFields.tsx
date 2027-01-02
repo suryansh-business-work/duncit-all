@@ -35,7 +35,7 @@ export function OwnVenueFields({
   );
 
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <OwnVenueRules pct={options?.own_venue_commission_pct} />
       <SavedVenuePicker picked={picked} onPick={fill} />
       {picked ? (

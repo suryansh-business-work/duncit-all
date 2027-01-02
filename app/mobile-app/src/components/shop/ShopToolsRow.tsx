@@ -34,7 +34,7 @@ function Tool({ testID, icon, label, count = 0, onPress }: Readonly<ToolProps>) 
       aria-label={count > 0 ? `${label} ${count}` : label}
       onPress={onPress}
       alignItems="center"
-      gap={6}
+      gap={8}
       height={44}
       pressStyle={PRESS_STYLE.inline}
     >

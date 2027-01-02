@@ -108,7 +108,7 @@ export function CompanionsForm({
   };
 
   return (
-    <YStack gap={10} testID="scan-companions-form">
+    <YStack gap={8} testID="scan-companions-form">
       <Text fontSize={15} fontWeight="600" color="$color">
         {t('mweb.hostScan.companionsTitle')}
       </Text>

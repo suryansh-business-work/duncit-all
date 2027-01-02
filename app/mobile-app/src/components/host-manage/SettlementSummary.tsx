@@ -86,8 +86,8 @@ export function SettlementSummary({ settlement, isLoading, free = false }: Reado
 
   return (
     <YStack
-      gap={6}
-      padding={14}
+      gap={8}
+      padding={12}
       borderRadius={16}
       backgroundColor="$primarySoft"
       testID="settlement-summary"

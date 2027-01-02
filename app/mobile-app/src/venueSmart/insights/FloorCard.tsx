@@ -17,7 +17,7 @@ function FloorFigures({ stats }: Readonly<{ stats: FloorStats }>) {
           vars: { count: stats.average_stay_minutes },
         });
   return (
-    <XStack gap={10} flexWrap="wrap">
+    <XStack gap={8} flexWrap="wrap">
       <Figure
         testID="venue-smart-floor-in-use"
         label={t('venueSmartCameras.insights.floor.inUse')}

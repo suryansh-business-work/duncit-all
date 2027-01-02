@@ -47,7 +47,7 @@ function StatusChip({ status }: Readonly<{ status: VenueKotStatus }>) {
   return (
     <XStack
       alignItems="center"
-      gap={6}
+      gap={8}
       paddingHorizontal={12}
       minHeight={32}
       borderRadius={999}

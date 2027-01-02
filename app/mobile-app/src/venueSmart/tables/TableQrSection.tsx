@@ -55,7 +55,7 @@ export function TableQrSection({ id, label, qrToken, rotating, onRotate }: Reado
 
   return (
     <SurfaceCard testID="table-qr" gap={12}>
-      <XStack alignItems="center" gap={10}>
+      <XStack alignItems="center" gap={8}>
         <MaterialIcons name="qr-code-2" size={28} color={accent} />
         <Text role="heading" flex={1} fontSize={16} fontWeight="700" color="$color">
           {t('venueSmartFloor.qr.heading')}
@@ -84,7 +84,7 @@ export function TableQrSection({ id, label, qrToken, rotating, onRotate }: Reado
           {share.error}
         </Text>
       ) : null}
-      <XStack gap={10}>
+      <XStack gap={8}>
         {link ? (
           <YStack flex={1}>
             <DuncitButton

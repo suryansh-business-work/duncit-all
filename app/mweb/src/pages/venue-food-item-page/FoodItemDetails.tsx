@@ -78,7 +78,7 @@ export default function FoodItemDetails({ venue, item, action }: Readonly<Props>
       )}
       <Stack spacing={1} sx={{ ...SURFACE_SX, p: 2, position: 'relative' }}>
         <CartControlNoticeChip notice={notice} labels={labels} testId={`food-item-details-${item.id}-notice`} />
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <DietMark diet={item.diet} />
           <SpiceMark level={item.spice_level} showNone />
         </Stack>

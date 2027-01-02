@@ -39,7 +39,7 @@ export function PodCardScroll({
       contentContainerStyle={{
         padding: 16,
         paddingHorizontal: spacing.screen,
-        gap: 14,
+        gap: 12,
         paddingBottom: 24,
       }}
     >

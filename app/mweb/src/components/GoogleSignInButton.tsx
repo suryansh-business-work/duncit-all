@@ -59,7 +59,7 @@ export default function GoogleSignInButton({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: 1.25,
+          gap: 1,
           bgcolor: 'background.paper',
           color: 'text.secondary',
         }}

@@ -62,7 +62,7 @@ export function ExploreAdCard({ ad, width, height, isActive }: Readonly<ExploreA
             onPress={() => fireAndForget(Linking.openURL(redirect))}
             alignSelf="flex-start"
             alignItems="center"
-            gap={6}
+            gap={8}
             backgroundColor="$primary"
             borderRadius={999}
             paddingHorizontal={16}

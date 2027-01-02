@@ -17,7 +17,7 @@ export function ReasonField({ testID, label, value, onChangeText }: Readonly<Pro
   const { t } = useTranslation();
   const { muted } = useThemeColors();
   return (
-    <YStack gap={6} paddingTop={12}>
+    <YStack gap={8} paddingTop={12}>
       <Text fontSize={13} fontWeight="600" color="$color">
         {label} *
       </Text>

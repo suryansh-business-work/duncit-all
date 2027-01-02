@@ -45,7 +45,7 @@ export function ExploreActionRail({ actions, availableHeight }: Readonly<Explore
   const hidden = overflow ? actions.slice(visible) : [];
 
   return (
-    <YStack gap={14} alignItems="center">
+    <YStack gap={12} alignItems="center">
       {shown.map((action) => (
         <ExploreActionButton
           key={action.key}
@@ -78,7 +78,7 @@ export function ExploreActionRail({ actions, availableHeight }: Readonly<Explore
               borderRadius={16}
               borderWidth={1}
               borderColor="$cardBorder"
-              padding={6}
+              padding={8}
               gap={2}
               minWidth={160}
             >
@@ -95,8 +95,8 @@ export function ExploreActionRail({ actions, availableHeight }: Readonly<Explore
                     action.onPress();
                   }}
                   alignItems="center"
-                  gap={10}
-                  paddingVertical={10}
+                  gap={8}
+                  paddingVertical={8}
                   paddingHorizontal={12}
                   borderRadius={12}
                   pressStyle={PRESS_STYLE.row}

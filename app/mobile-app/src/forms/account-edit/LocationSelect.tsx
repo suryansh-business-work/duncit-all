@@ -20,7 +20,7 @@ function CityField({ control }: Readonly<{ control: Control<AccountEditValues> }
   const { t } = useTranslation();
   const { field } = useController({ control, name: 'city' });
   return (
-    <YStack gap={6} flex={1}>
+    <YStack gap={8} flex={1}>
       <Text fontSize={14} fontWeight="500" color="$color">
         City
       </Text>
@@ -35,7 +35,7 @@ function CityField({ control }: Readonly<{ control: Control<AccountEditValues> }
         placeholder={t('mweb.accountEdit.enterCity')}
         placeholderTextColor="$muted"
         height={FIELD_HEIGHT}
-        paddingHorizontal={14}
+        paddingHorizontal={12}
         borderRadius={FIELD_RADIUS}
         borderWidth={1}
         borderColor="$inputBorder"
@@ -78,7 +78,7 @@ export function LocationSelect({ control, setValue }: Readonly<Props>) {
     setValue(name, value, { shouldDirty: true, shouldValidate: true });
 
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <SelectSheet
         testID="location-country"
         label={t('mweb.common.country')}

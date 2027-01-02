@@ -97,7 +97,7 @@ export function GiftCardOrdersList({ onOpen }: Readonly<{ onOpen: (orderNo: stri
     );
   }
   return (
-    <YStack gap={10} testID="gift-card-orders-list">
+    <YStack gap={8} testID="gift-card-orders-list">
       {rows.map((order) => {
         const delivery =
           order.delivery_mode === 'PHYSICAL'

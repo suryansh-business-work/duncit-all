@@ -81,7 +81,7 @@ export function ChatMessageList<M extends ChatMessage>({
         ref={listRef}
         testID="chat-room-list"
         style={{ flex: 1 }}
-        contentContainerStyle={{ paddingVertical: 12, gap: 3 }}
+        contentContainerStyle={{ paddingVertical: 12, gap: 4 }}
         onScroll={history.onScroll}
         scrollEventThrottle={64}
         maintainVisibleContentPosition={KEEP_POSITION}

@@ -73,7 +73,7 @@ export function ClubCard({
           ) : null}
         </YStack>
         <YStack gap={4} padding={16}>
-          <XStack gap={6} alignItems="center">
+          <XStack gap={8} alignItems="center">
             <Text
               flexShrink={1}
               fontSize={18}

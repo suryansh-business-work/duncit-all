@@ -115,7 +115,7 @@ export function SuccessNav({
   const { t } = useTranslation();
   return (
     <PinnedActions testID="success-nav">
-      <XStack gap={10} alignSelf="stretch">
+      <XStack gap={8} alignSelf="stretch">
         <XStack
           testID="success-home"
           role="button"

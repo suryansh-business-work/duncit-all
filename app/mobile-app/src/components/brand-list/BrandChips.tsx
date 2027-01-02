@@ -30,7 +30,7 @@ export function BrandStatusChips({
   const { t } = useTranslation();
   const approved = brand.status === EcommBrandStatus.Approved;
   return (
-    <XStack gap={6} flexWrap="wrap">
+    <XStack gap={8} flexWrap="wrap">
       <ToneChip
         label={brand.status}
         tone={STATUS_TONE[brand.status]}
@@ -72,7 +72,7 @@ export function BrandIntegrationChips({
     />
   );
   return (
-    <XStack gap={6} flexWrap="wrap">
+    <XStack gap={8} flexWrap="wrap">
       {brand.shipping_mode === BrandShippingMode.DuncitCourier
         ? chip('courier', t('partners.ecommBrandPage.duncitCourierShort'), true)
         : chip(

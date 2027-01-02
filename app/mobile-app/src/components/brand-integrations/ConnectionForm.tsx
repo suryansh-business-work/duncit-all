@@ -62,7 +62,7 @@ export function ConnectionForm({
   const sandboxOn = useWatch({ control, name: 'sandbox' }) && provider === 'SHIPROCKET';
 
   return (
-    <YStack gap={14} testID={`connection-form-${key}`}>
+    <YStack gap={12} testID={`connection-form-${key}`}>
       <IntegrationGuide provider={provider} defaultExpanded={!hasSecret} />
       {apiError ? (
         <Text role="alert" fontSize={13} color="$danger" testID={`connection-${key}-error`}>

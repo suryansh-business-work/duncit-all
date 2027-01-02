@@ -38,7 +38,7 @@ export function WarehouseForm({
   const primaryLabel = t('partners.ecommBrandPage.useAsTheDefaultWarehouseFor');
 
   return (
-    <YStack gap={14} testID="warehouse-form">
+    <YStack gap={12} testID="warehouse-form">
       {apiError ? (
         <Text role="alert" fontSize={13} color="$danger" testID="warehouse-form-error">
           {apiError}

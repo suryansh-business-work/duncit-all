@@ -46,7 +46,7 @@ export function ChatPodFilter({ value, onChange }: Readonly<Props>) {
             accessibilityState={{ selected }}
             tabIndex={0}
             onPress={() => onChange(option.value)}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             height={36}
             alignItems="center"
             justifyContent="center"

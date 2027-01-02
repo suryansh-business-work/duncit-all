@@ -42,7 +42,7 @@ export function QuoteRangeRows({ quote, quoteMin, money }: Readonly<Props>) {
   const range = offerQuoteRange(quote, quoteMin);
   if (!quoteMin || !range.ranged) return null;
   return (
-    <YStack gap={6} testID="create-pod-quote-range">
+    <YStack gap={8} testID="create-pod-quote-range">
       <RangeRow
         label={t('availability.offers.ask.venueReceives')}
         value={moneyRangeText(range.venueMin, range.venueMax, money)}

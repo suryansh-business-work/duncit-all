@@ -61,7 +61,7 @@ export function CheckoutContactFields({
   const values = useContactSummary(control, contact);
 
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       {hideTitle ? null : (
         <Text
           role="heading"

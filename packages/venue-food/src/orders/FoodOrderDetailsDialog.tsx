@@ -45,7 +45,7 @@ export default function FoodOrderDetailsDialog({ order, onClose }: Readonly<Prop
                   label={foodPaymentStatusLabel(t, order.payment_status)}
                 />
               </Stack>
-              <Stack spacing={0.75}>
+              <Stack spacing={1}>
                 <Line label={t('venueFoodOwner.orders.colPlaced')} value={formatDateTime(order.created_at)} />
                 <Line label={t('venueFoodOwner.orders.colGuest')} value={order.customer_name} />
                 <Line label={t('venueFoodOwner.orders.colPhone')} value={order.customer_phone} />
@@ -60,7 +60,7 @@ export default function FoodOrderDetailsDialog({ order, onClose }: Readonly<Prop
               <Typography variant="subtitle2" component="h3" sx={{ fontWeight: 800 }}>
                 {t('venueFoodOwner.orders.colItems')}
               </Typography>
-              <Stack component="ul" spacing={0.75} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+              <Stack component="ul" spacing={1} sx={{ listStyle: 'none', m: 0, p: 0 }}>
                 {order.items.map((line) => (
                   <Stack
                     key={line.item_id}
@@ -85,7 +85,7 @@ export default function FoodOrderDetailsDialog({ order, onClose }: Readonly<Prop
                 ))}
               </Stack>
               <Divider flexItem />
-              <Stack spacing={0.75}>
+              <Stack spacing={1}>
                 {foodOrderMoneyLines(t, order).map((line) => (
                   <Line key={line.key} label={line.label} value={line.value} />
                 ))}
@@ -93,7 +93,7 @@ export default function FoodOrderDetailsDialog({ order, onClose }: Readonly<Prop
               {order.feedback && (
                 <>
                   <Divider flexItem />
-                  <Stack spacing={0.75}>
+                  <Stack spacing={1}>
                     <Typography variant="subtitle2" component="h3" sx={{ fontWeight: 800 }}>
                       {t('venueFoodOwner.orders.feedback')}
                     </Typography>

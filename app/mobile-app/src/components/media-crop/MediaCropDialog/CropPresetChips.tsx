@@ -41,8 +41,8 @@ export function CropPresetChips({
             aria-pressed={selected}
             tabIndex={0}
             onPress={() => onSelect(preset.key)}
-            paddingHorizontal={14}
-            paddingVertical={9}
+            paddingHorizontal={12}
+            paddingVertical={8}
             borderRadius={999}
             borderWidth={1}
             borderColor={selected ? '$primary' : 'rgba(255,255,255,0.3)'}

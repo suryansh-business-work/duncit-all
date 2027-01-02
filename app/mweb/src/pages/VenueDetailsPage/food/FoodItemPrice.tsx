@@ -20,7 +20,7 @@ export default function FoodItemPrice({ item, currency, dim }: Readonly<Props>) 
   const money = (amount: number) => formatFoodMoney(amount, currency);
 
   return (
-    <Stack direction="row" spacing={0.75} useFlexGap sx={{ alignItems: 'baseline', flexWrap: 'wrap', ...dim }}>
+    <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'baseline', flexWrap: 'wrap', ...dim }}>
       <Typography sx={{ fontSize: '0.875rem', fontWeight: 700 }} data-testid={`food-item-price-${item.id}`}>
         {money(shown.price)}
       </Typography>

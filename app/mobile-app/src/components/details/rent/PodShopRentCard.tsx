@@ -62,7 +62,7 @@ export function PodShopRentCard({
     ? title
     : t('venueRentals.guest.sheetTitle', { vars: { pod: podTitle } });
   return (
-    <SurfaceCard marginHorizontal={AIRY_SPACE.gutter} gap={14} testID="pod-shop-rent">
+    <SurfaceCard marginHorizontal={AIRY_SPACE.gutter} gap={12} testID="pod-shop-rent">
       <XStack alignItems="center" justifyContent="space-between" gap={12}>
         <YStack flex={1}>
           <SectionHeader title={title} />

@@ -25,7 +25,7 @@ export function ReviewPayout({ payout, minPaidGuests = null }: Readonly<Props>) 
   const answer = payout?.result;
   if (!answer?.ok || !answer.payout) return null;
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <OfferPayoutView payout={answer.payout} testID="create-pod-review-payout" />
       {minPaidGuests ? (
         <Text

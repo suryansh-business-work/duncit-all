@@ -9,7 +9,7 @@ import { RISE_IN_SX } from '../../components/motion/riseChildren';
 function RegistrationHeader({ title, status }: Readonly<VenueRegistrationHeader>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <StudioPageHeader
         title={title}
         backTo="/venues/list"

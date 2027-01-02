@@ -35,7 +35,7 @@ function TableSummary({ table, onEdit }: Readonly<{ table: TableDetail; onEdit: 
   const { color } = useThemeColors();
   const place = [table.area, table.floor].filter(Boolean).join(' · ');
   return (
-    <SurfaceCard gap={6}>
+    <SurfaceCard gap={8}>
       <XStack alignItems="center" gap={12}>
         <Text
           testID="table-label"

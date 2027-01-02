@@ -26,7 +26,7 @@ export function ActionRow({ icon, label, onPress, testID, danger = false }: Read
       pressStyle={PRESS_STYLE.row}
       minHeight={56}
       alignItems="center"
-      gap={14}
+      gap={12}
       paddingHorizontal={4}
     >
       <MaterialIcons name={icon} size={24} color={danger ? red : color} />

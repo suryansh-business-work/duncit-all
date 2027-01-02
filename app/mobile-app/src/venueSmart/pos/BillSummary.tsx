@@ -22,7 +22,7 @@ export function BillLines({ bill, symbol }: Readonly<{ bill: Bill; symbol?: stri
     );
   }
   return (
-    <YStack gap={10} testID="pos-bill-lines">
+    <YStack gap={8} testID="pos-bill-lines">
       {lines.map((line) => {
         const detail = lineDetail({
           size: line.size,
@@ -30,12 +30,7 @@ export function BillLines({ bill, symbol }: Readonly<{ bill: Bill; symbol?: stri
           note: line.note,
         });
         return (
-          <XStack
-            key={line.id}
-            gap={10}
-            alignItems="flex-start"
-            testID={`pos-bill-line-${line.id}`}
-          >
+          <XStack key={line.id} gap={8} alignItems="flex-start" testID={`pos-bill-line-${line.id}`}>
             <YStack flex={1} gap={2}>
               <Text fontSize={15} fontWeight="600" color="$color">
                 {t('venueSmartPos.bill.line', { vars: { qty: line.qty, name: line.name } })}
@@ -70,7 +65,7 @@ export function BillTotals({ bill, symbol }: Readonly<{ bill: Bill; symbol?: str
       ? 'venueSmartPos.bill.taxIncluded'
       : 'venueSmartPos.bill.tax';
   return (
-    <YStack gap={6} testID="pos-bill-totals">
+    <YStack gap={8} testID="pos-bill-totals">
       <MoneyRow
         label={t('venueSmartPos.bill.subtotal')}
         value={money(bill.subtotal_paise, symbol)}

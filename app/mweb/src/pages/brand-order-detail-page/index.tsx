@@ -67,12 +67,12 @@ export default function BrandOrderDetailPage() {
             <Alert severity="info" data-testid="brand-order-cancelled">{t('mweb.brandOrders.cancelled')}</Alert>
           )}
         </Stack>
-        <Stack spacing={1.25} sx={SECTION_SX}>
+        <Stack spacing={1} sx={SECTION_SX}>
           <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.brandOrders.shipment')}</Typography>
           <BrandOrderShipment order={order} />
           <BrandOrderActions order={order} />
         </Stack>
-        <Stack spacing={1.25} sx={SECTION_SX}>
+        <Stack spacing={1} sx={SECTION_SX}>
           <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.brandOrders.progress')}</Typography>
           <OrderTrackingTimeline steps={buildOrderTimeline(order, t)} testId="brand-order-timeline" />
         </Stack>

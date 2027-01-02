@@ -37,7 +37,7 @@ function QrState({
     );
   }
   return (
-    <YStack alignItems="center" gap={10}>
+    <YStack alignItems="center" gap={8}>
       {payment.qr_image_url ? (
         <AppImage
           testID="pos-upi-qr"

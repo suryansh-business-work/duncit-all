@@ -27,7 +27,7 @@ function SummaryRow({ items, testId }: Readonly<{ items: readonly InsightSummary
       {items.map((item) => (
         <Stack
           key={item.label}
-          sx={{ flex: 1, minWidth: 0, px: 1.25, py: 1, borderRadius: 2, bgcolor: 'action.hover' }}
+          sx={{ flex: 1, minWidth: 0, px: 1, py: 1, borderRadius: 2, bgcolor: 'action.hover' }}
         >
           <Typography variant="caption" noWrap sx={{ color: 'text.secondary' }}>
             {item.label}

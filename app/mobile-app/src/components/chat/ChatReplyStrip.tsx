@@ -27,7 +27,7 @@ export function ChatReplyStrip({ replyTo, mine, onCancel }: Readonly<Props>) {
       alignItems="center"
       gap={8}
       paddingHorizontal={12}
-      paddingVertical={6}
+      paddingVertical={8}
       backgroundColor="$soft"
       borderTopWidth={1}
       borderColor="$borderColor"

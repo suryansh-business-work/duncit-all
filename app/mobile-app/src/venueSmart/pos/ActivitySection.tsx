@@ -30,7 +30,7 @@ export function ActivitySection({ venueId }: Readonly<{ venueId: string }>) {
   return (
     <PosStates load={events} testID="pos-settings-activity">
       {(list) => (
-        <SurfaceCard gap={14}>
+        <SurfaceCard gap={12}>
           {list.length === 0 ? (
             <Text testID="pos-settings-no-activity" fontSize={15} color="$muted">
               {t('venueSmartPos.activity.none')}

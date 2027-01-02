@@ -35,7 +35,7 @@ export default function SupportTopics({ groups }: Readonly<SupportTopicsProps>) 
                 data-testid={`support-topic-${id}`}
                 divider={index < groups.length - 1}
                 onClick={() => navigate(`/faqs?cat=${id}`)}
-                sx={{ px: 2, py: 1.75, borderRadius: 0 }}
+                sx={{ px: 2, py: 1.5, borderRadius: 0 }}
               >
                 <Box
                   sx={{

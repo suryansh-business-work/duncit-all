@@ -157,7 +157,7 @@ export function WithdrawDialog({
                   {maxAmount.toFixed(2)} max
                 </Text>
                 <ScrollView showsVerticalScrollIndicator={false}>
-                  <YStack gap={12} paddingBottom={6}>
+                  <YStack gap={12} paddingBottom={8}>
                     <FormTextField
                       control={control}
                       name="amount"

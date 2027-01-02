@@ -84,7 +84,7 @@ export default function LearningsToolbar({ filters, topics, onChange }: Readonly
         variant={selected ? 'filled' : 'outlined'}
         aria-pressed={selected}
         onClick={() => onChange({ topic: key, focus: '' })}
-        sx={{ flexShrink: 0, height: 36, px: 0.75 }}
+        sx={{ flexShrink: 0, height: 36, px: 1 }}
       />
     );
   };

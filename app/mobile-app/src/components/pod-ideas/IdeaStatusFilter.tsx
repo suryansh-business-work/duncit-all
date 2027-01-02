@@ -30,7 +30,7 @@ interface Props {
 export function IdeaStatusFilter({ value, onChange }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={6} testID="idea-status-filter">
+    <YStack gap={8} testID="idea-status-filter">
       <Text fontSize={12.5} fontWeight="600" color="$muted">
         Status
       </Text>

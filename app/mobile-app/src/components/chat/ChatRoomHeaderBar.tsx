@@ -53,7 +53,7 @@ export function ChatRoomHeaderBar({ title, isClub, onBack, onOpenPod, actions }:
         onPress={onOpenPod}
         flex={1}
         alignItems="center"
-        gap={10}
+        gap={8}
         pressStyle={PRESS_STYLE.row}
       >
         <XStack

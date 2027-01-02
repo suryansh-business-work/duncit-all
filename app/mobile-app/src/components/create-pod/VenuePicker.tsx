@@ -86,7 +86,7 @@ export function VenuePicker({
                     />
                   ) : null}
                 </YStack>
-                <XStack alignItems="center" gap={6}>
+                <XStack alignItems="center" gap={8}>
                   <Text flex={1} fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
                     {venue.venue_name}
                   </Text>
@@ -102,10 +102,10 @@ export function VenuePicker({
                     </Text>
                   </XStack>
                 ) : null}
-                <XStack gap={6} flexWrap="wrap">
+                <XStack gap={8} flexWrap="wrap">
                   {venue.venue_type ? (
                     <XStack
-                      paddingHorizontal={10}
+                      paddingHorizontal={8}
                       paddingVertical={4}
                       borderRadius={999}
                       backgroundColor="$soft"
@@ -117,7 +117,7 @@ export function VenuePicker({
                   ) : null}
                   {capacity ? (
                     <XStack
-                      paddingHorizontal={10}
+                      paddingHorizontal={8}
                       paddingVertical={4}
                       borderRadius={999}
                       backgroundColor="$soft"

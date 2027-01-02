@@ -59,7 +59,7 @@ export function CameraSummaryCard({
   };
 
   return (
-    <SurfaceCard testID="venue-smart-camera-summary" gap={10}>
+    <SurfaceCard testID="venue-smart-camera-summary" gap={8}>
       <Text fontSize={14} color="$muted">
         {`${t(venueCameraPurposeLabelKey(camera.purpose))} · ${t(venueCameraKindLabelKey(camera.kind))}`}
       </Text>

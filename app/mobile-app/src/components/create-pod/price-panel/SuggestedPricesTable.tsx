@@ -21,8 +21,8 @@ function SuggestedPriceRow({ price, payout, description, testID }: Readonly<RowP
       justifyContent="space-between"
       alignItems="flex-start"
       gap={12}
-      paddingHorizontal={14}
-      paddingVertical={10}
+      paddingHorizontal={12}
+      paddingVertical={8}
       borderTopWidth={1}
       borderTopColor="$borderColor"
     >
@@ -68,8 +68,8 @@ export function SuggestedPricesTable({ prices, symbol }: Readonly<Props>) {
       <XStack
         justifyContent="space-between"
         gap={12}
-        paddingHorizontal={14}
-        paddingVertical={10}
+        paddingHorizontal={12}
+        paddingVertical={8}
         backgroundColor="$soft"
       >
         <Text fontSize={12} fontWeight="600" color="$muted">

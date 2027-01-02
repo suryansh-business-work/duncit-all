@@ -58,9 +58,9 @@ export function StepperActions({
   const showDraft = isLast && !!draftLabel && !!onSaveDraft;
 
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       {notice}
-      <XStack gap={10}>
+      <XStack gap={8}>
         {showBack ? (
           <YStack flex={1}>
             <DuncitButton

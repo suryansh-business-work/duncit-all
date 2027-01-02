@@ -39,7 +39,7 @@ export function SurveyChip({
       label={
         <Box
           component="span"
-          sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75 }}
+          sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}
         >
           {emoji && (
             <Box component="span" aria-hidden sx={{ fontSize: dims.fontSize + 2, lineHeight: 1 }}>

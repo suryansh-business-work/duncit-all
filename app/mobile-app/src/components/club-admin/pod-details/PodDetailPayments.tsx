@@ -44,7 +44,7 @@ function PaymentLine({ row, statusColor, when, divided }: Readonly<RowProps>) {
     <YStack
       testID={`club-pod-detail-payment-${row.id}`}
       gap={4}
-      paddingVertical={10}
+      paddingVertical={8}
       borderTopWidth={divided ? 1 : 0}
       borderTopColor="$borderColor"
     >

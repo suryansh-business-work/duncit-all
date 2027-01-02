@@ -26,7 +26,7 @@ function Section({ title, children }: Readonly<{ title: string; children: ReactN
           lineHeight={26}
           fontWeight="700"
           color="$color"
-          marginBottom={14}
+          marginBottom={12}
         >
           {title}
         </Text>

@@ -20,8 +20,8 @@ export function TutorialCommentRow({ comment, onRequestDelete }: Readonly<Props>
   const photo = comment.author?.profile_photo;
   return (
     <XStack
-      gap={10}
-      paddingVertical={10}
+      gap={8}
+      paddingVertical={8}
       alignItems="flex-start"
       testID={`tutorial-comment-${comment.id}`}
     >

@@ -107,7 +107,7 @@ export default function NotificationsScreen({
           sx={{
             alignItems: "center",
             px: AIRY.gutter,
-            py: 1.25,
+            py: 1,
             flexShrink: 0
           }}>
           <DuncitRoundButton

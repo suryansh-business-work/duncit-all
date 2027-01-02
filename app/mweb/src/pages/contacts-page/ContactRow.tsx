@@ -55,7 +55,7 @@ export default memo(function ContactRow({ row, onToggleFollow, onOpen }: Readonl
           {name[0]?.toUpperCase()}
         </Avatar>
         <Box sx={{ minWidth: 0, flex: 1 }}>
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', minWidth: 0 }}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0 }}>
             <Typography noWrap sx={{ fontSize: 15, fontWeight: 600 }}>
               {name}
             </Typography>

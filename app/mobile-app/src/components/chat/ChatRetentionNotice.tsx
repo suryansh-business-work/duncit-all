@@ -28,7 +28,7 @@ export function ChatRetentionNotice({ deletesAt, retentionDays }: Readonly<Props
       testID="chat-retention-notice"
       alignItems="center"
       justifyContent="center"
-      gap={6}
+      gap={8}
       paddingHorizontal={spacing.screen}
       paddingBottom={8}
     >

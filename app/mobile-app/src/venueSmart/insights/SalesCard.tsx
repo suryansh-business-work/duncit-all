@@ -21,8 +21,8 @@ function SalesFigures({ sales, against }: Readonly<Props & { sales: SalesReport 
   const { currency } = usePublicFinance();
   const inRupees = (paise: number) => money(paise, currency);
   return (
-    <YStack gap={10}>
-      <XStack gap={10} flexWrap="wrap">
+    <YStack gap={8}>
+      <XStack gap={8} flexWrap="wrap">
         <Figure
           testID="venue-smart-sales-total"
           label={t('venueSmartCameras.insights.sales.total')}

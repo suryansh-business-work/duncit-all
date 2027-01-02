@@ -80,7 +80,7 @@ export function HostCard({
               <XStack
                 key={tag}
                 height={24}
-                paddingHorizontal={10}
+                paddingHorizontal={8}
                 borderRadius={999}
                 alignItems="center"
                 backgroundColor="$soft"

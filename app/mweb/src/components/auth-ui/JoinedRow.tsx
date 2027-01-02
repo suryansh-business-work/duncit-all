@@ -25,9 +25,9 @@ export default function JoinedRow({ icon, invalid = false, start, end, children 
         position: 'relative',
         display: 'flex',
         alignItems: 'center',
-        gap: 1.75,
+        gap: 1.5,
         minHeight: auth.fieldHeight,
-        pl: 2.25,
+        pl: 2,
         pr: 1.5,
         '.duncit-joined-row + &::before': {
           content: '""',

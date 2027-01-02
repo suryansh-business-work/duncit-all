@@ -145,7 +145,7 @@ export function VenueCardMedia({ images, venueName, onOpen }: Readonly<Props>) {
             onPress={() => goTo(index - 1)}
           />
           <Arrow side="right" label={t('mweb.details.nextImage')} onPress={() => goTo(index + 1)} />
-          <XStack position="absolute" bottom={8} left={0} right={0} justifyContent="center" gap={5}>
+          <XStack position="absolute" bottom={8} left={0} right={0} justifyContent="center" gap={4}>
             {images.map((url, i) => (
               <YStack
                 key={url}

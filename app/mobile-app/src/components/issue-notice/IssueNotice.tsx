@@ -47,9 +47,9 @@ export function IssueNotice({ issue, page }: Readonly<{ issue: ParsedIssue; page
     <XStack
       testID="issue-notice"
       alignItems="center"
-      gap={10}
-      paddingHorizontal={14}
-      paddingVertical={10}
+      gap={8}
+      paddingHorizontal={12}
+      paddingVertical={8}
       borderRadius={16}
       borderWidth={1}
       borderColor="$borderColor"

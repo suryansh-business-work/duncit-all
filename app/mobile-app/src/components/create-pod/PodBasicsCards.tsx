@@ -64,7 +64,7 @@ export function PodBasicsCards<T extends FieldValues>({
   const titleLength = trimmedLength(useWatch({ control, name: names.title }));
   const descriptionLength = trimmedLength(useWatch({ control, name: names.description }));
   const basics = (
-    <SurfaceCard gap={14}>
+    <SurfaceCard gap={12}>
       <FormTextField
         control={control}
         name={names.title}

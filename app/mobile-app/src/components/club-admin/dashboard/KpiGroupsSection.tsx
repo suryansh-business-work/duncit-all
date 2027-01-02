@@ -43,7 +43,7 @@ export function KpiGroupsSection({ kpis }: Readonly<{ kpis: ClubAdminKpis }>) {
         <YStack key={group.key} gap={12} testID={`club-dashboard-group-${group.key}`}>
           <GroupLabel title={headings[group.key]} />
           {pairs(group.cards).map((row) => (
-            <XStack key={row.map((card) => card.key).join('|')} gap={10}>
+            <XStack key={row.map((card) => card.key).join('|')} gap={8}>
               {row.map((card) => (
                 <StatTile
                   key={card.key}

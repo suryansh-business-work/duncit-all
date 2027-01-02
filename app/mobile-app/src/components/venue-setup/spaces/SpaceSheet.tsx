@@ -67,13 +67,13 @@ export function SpaceSheet({
   const table = kind === SPACE_TABLE;
 
   const footer = (
-    <YStack gap={10}>
+    <YStack gap={8}>
       {error ? (
         <Text role="alert" testID="space-error" fontSize={13} color="$danger">
           {error}
         </Text>
       ) : null}
-      <XStack gap={10}>
+      <XStack gap={8}>
         <YStack flex={1}>
           <DuncitButton
             testID="space-cancel"

@@ -88,7 +88,7 @@ export function GiftCardFace({
         minHeight={minHeight}
         justifyContent="space-between"
       >
-        <XStack alignItems="center" justifyContent="space-between" gap={10}>
+        <XStack alignItems="center" justifyContent="space-between" gap={8}>
           <YStack flex={1} gap={2}>
             <Text color={INK} fontSize={fill ? 17 : 14} fontWeight="700" numberOfLines={1}>
               {title}
@@ -115,7 +115,7 @@ export function GiftCardFace({
             fontSize={fill ? 32 : 24}
             lineHeight={fill ? 36 : undefined}
             fontWeight="700"
-            paddingTop={10}
+            paddingTop={8}
           >
             {amountLabel}
           </Text>

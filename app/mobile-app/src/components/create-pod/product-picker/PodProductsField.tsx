@@ -88,7 +88,7 @@ export function PodProductsField({ value, onChange, products, error }: Readonly<
         onPress={noProducts ? undefined : () => setOpen(true)}
         alignItems="center"
         justifyContent="center"
-        gap={6}
+        gap={8}
         height={44}
         borderRadius={999}
         borderWidth={1}

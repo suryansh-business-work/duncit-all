@@ -152,7 +152,7 @@ export function DeletionRequestPanel({ onDone }: Readonly<Props>) {
   }
 
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <XStack
         hitSlop={hitSlopFor(40)}
         testID="open-delete-account"

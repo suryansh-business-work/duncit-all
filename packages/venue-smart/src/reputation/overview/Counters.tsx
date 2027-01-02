@@ -16,7 +16,7 @@ export default function Counters({ links, complaints }: Readonly<Props>) {
   const most = Math.max(0, ...links.sources.map((source) => source.scans));
   return (
     <Stack spacing={2}>
-      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25 }}>
+      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
         <Figure testId="reputation-scans" label={t('venueReputation.overview.scans')} value={links.scans} />
         <Figure testId="reputation-google-clicks" label={t('venueReputation.overview.googleClicks')} value={links.google_clicks} />
         <Figure testId="reputation-feedback-clicks" label={t('venueReputation.overview.feedbackClicks')} value={links.feedback_clicks} />

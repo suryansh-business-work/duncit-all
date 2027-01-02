@@ -70,7 +70,7 @@ export default function GiftCardRedeemView({ card, currencySymbol }: Readonly<Gi
           currencySymbol={currencySymbol}
           code={card.code}
         />
-        <Stack spacing={0.75} sx={{ px: 0.5 }}>
+        <Stack spacing={1} sx={{ px: 0.5 }}>
           {card.sender_name && (
             <Typography data-testid="gift-card-sender" variant="body2" sx={{ fontWeight: 600 }}>
               {t('mweb.giftCards.claimFrom', { vars: { sender: card.sender_name } })}

@@ -25,7 +25,7 @@ interface Props {
 export function ToolCard({ icon, title, testID, children }: Readonly<Props>) {
   const colors = useThemeColors();
   return (
-    <SurfaceCard gap={10} testID={testID}>
+    <SurfaceCard gap={8} testID={testID}>
       <XStack alignItems="center" gap={8}>
         <MaterialIcons name={icon} size={20} color={colors.primary} />
         <Text flex={1} fontSize={16} fontWeight="700" color="$color" role="heading">

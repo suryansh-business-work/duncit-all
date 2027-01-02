@@ -24,7 +24,7 @@ function Chip({ label, filled }: Readonly<{ label: string; filled?: boolean }>) 
   return (
     <XStack
       borderRadius={999}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       paddingVertical={4}
       backgroundColor={filled ? '$surface' : '$primarySoft'}
     >
@@ -54,7 +54,7 @@ export function PodProductOrderItem({ order }: Readonly<{ order: ProductOrder }>
       padding={12}
       gap={8}
     >
-      <XStack gap={6} alignItems="center" flexWrap="wrap">
+      <XStack gap={8} alignItems="center" flexWrap="wrap">
         <Chip label={fulfilmentLabel(order.fulfilment_method, t)} filled />
         <Chip label={statusLabel(order.fulfilment_status, t)} />
         <YStack flex={1} />

@@ -54,7 +54,7 @@ export function CompanionSendButton({
       onPress={ready ? onStart : undefined}
       alignSelf="flex-start"
       height={36}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       alignItems="center"
       justifyContent="center"
       borderRadius={999}

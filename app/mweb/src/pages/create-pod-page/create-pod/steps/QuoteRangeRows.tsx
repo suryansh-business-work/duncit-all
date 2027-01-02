@@ -32,7 +32,7 @@ export default function QuoteRangeRows({ quote, quoteMin, money }: Readonly<Prop
   const range = offerQuoteRange(quote, quoteMin);
   if (!quoteMin || !range.ranged) return null;
   return (
-    <Stack spacing={0.75} data-testid="create-pod-quote-range">
+    <Stack spacing={1} data-testid="create-pod-quote-range">
       <RangeRow
         label={t('availability.offers.ask.venueReceives')}
         value={moneyRangeText(range.venueMin, range.venueMax, money)}

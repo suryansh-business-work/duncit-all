@@ -86,7 +86,7 @@ export function PodShop({
   return (
     <SurfaceCard
       marginHorizontal={embedded ? 0 : AIRY_SPACE.gutter}
-      gap={14}
+      gap={12}
       testID="pod-shop"
       {...(embedded ? EMBEDDED_CARD : {})}
     >

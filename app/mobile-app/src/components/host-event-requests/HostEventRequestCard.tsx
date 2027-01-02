@@ -54,7 +54,7 @@ export function HostEventRequestCard({ request, busyId, onClose }: Readonly<Prop
   const busy = busyId === request.id;
 
   return (
-    <SurfaceCard gap={10} testID={`host-event-request-${request.id}`}>
+    <SurfaceCard gap={8} testID={`host-event-request-${request.id}`}>
       <XStack justifyContent="space-between" alignItems="center" gap={8}>
         <YStack flex={1} gap={2}>
           <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={2}>

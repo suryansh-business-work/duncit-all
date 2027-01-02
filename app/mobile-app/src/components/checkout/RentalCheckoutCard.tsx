@@ -25,7 +25,7 @@ export function RentalItemLines({
 }: Readonly<RentalLinesProps>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={6} testID={testID}>
+    <YStack gap={8} testID={testID}>
       {lines.map((line) => (
         <YStack key={line.id} gap={2}>
           <SummaryRow
@@ -58,7 +58,7 @@ export function RentalCollectNotice({
   const { primary } = useThemeColors();
   return (
     <XStack
-      gap={10}
+      gap={8}
       padding={12}
       borderRadius={14}
       backgroundColor="$soft"
@@ -92,7 +92,7 @@ export function RentalBillRows({ rentals }: Readonly<{ rentals: CheckoutRentals 
   if (totals.count === 0) return null;
   const refundable = settings?.deposit_refundable !== false;
   return (
-    <YStack gap={6} testID="checkout-rentals">
+    <YStack gap={8} testID="checkout-rentals">
       <Text fontSize={14} fontWeight="700" color="$color" paddingTop={4}>
         {t('venueRentals.guest.rentLine')}
       </Text>

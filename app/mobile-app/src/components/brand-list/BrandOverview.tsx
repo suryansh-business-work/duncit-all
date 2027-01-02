@@ -63,7 +63,7 @@ export function BrandOverview({
 
   return (
     <YStack gap={16}>
-      <SurfaceCard gap={10} testID="brand-go-live">
+      <SurfaceCard gap={8} testID="brand-go-live">
         <Text role="heading" fontSize={16} fontWeight="700" color="$color">
           {t('partners.brandDetails.goLiveTitle')}
         </Text>

@@ -20,7 +20,7 @@ export function GiftCardSummaryRow({
 }: Readonly<Props>) {
   const size = bold ? 16 : 14;
   return (
-    <XStack testID={testID} justifyContent="space-between" gap={10}>
+    <XStack testID={testID} justifyContent="space-between" gap={8}>
       <Text fontSize={size} fontWeight={bold ? '700' : '500'} color={bold ? '$color' : '$muted'}>
         {label}
       </Text>

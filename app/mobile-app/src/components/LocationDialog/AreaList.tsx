@@ -64,7 +64,7 @@ function Row({
       gap={12}
       minHeight={56}
       paddingHorizontal={16}
-      paddingVertical={10}
+      paddingVertical={8}
       backgroundColor={active ? '$primarySoft' : 'transparent'}
       pressStyle={PRESS_STYLE.row}
     >
@@ -121,7 +121,7 @@ export function AreaList({ locationName, zones, draftZone, onZone }: Readonly<Pr
             alignItems="center"
             gap={8}
             height={44}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             borderRadius={999}
             borderWidth={1}
             borderColor="$borderColor"

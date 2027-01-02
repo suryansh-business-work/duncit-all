@@ -21,7 +21,7 @@ interface Props {
 export function FoodFeedbackView({ feedback, testID }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={6} testID={testID}>
+    <YStack gap={8} testID={testID}>
       <Stars
         value={feedback.rating}
         size={16}

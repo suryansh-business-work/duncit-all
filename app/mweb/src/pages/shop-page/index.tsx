@@ -105,8 +105,8 @@ export default function ShopPage({ tabs, panelProps }: Readonly<Props>) {
         sx={{
           display: 'grid',
           gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(3, 1fr)' },
-          columnGap: 1.25,
-          rowGap: 2.75,
+          columnGap: 1,
+          rowGap: 2.5,
           px: 1.5,
           pb: 4,
           ...RISE_CHILDREN_SX,

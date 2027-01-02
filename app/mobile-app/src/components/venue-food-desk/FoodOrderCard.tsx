@@ -68,7 +68,7 @@ export function FoodOrderCard({ order, onAdvance, onView, onCancel }: Readonly<P
       <Text fontSize={13} color="$color">
         {foodItemsSummary(t, order)}
       </Text>
-      <XStack gap={6} flexWrap="wrap">
+      <XStack gap={8} flexWrap="wrap">
         <FoodChip
           label={foodOrderStatusLabel(t, order.status)}
           color={FOOD_ORDER_STATUS_COLORS[order.status]}

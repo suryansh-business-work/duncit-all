@@ -55,7 +55,7 @@ export default function PodRentList({ rentals, picks, seats, limit, joined = fal
   const cutoffHours = rentals.settings?.booking_cutoff_hours;
   const { rows, closedKey, totals } = podRentalList(catalogue, { picks: picks.picks, seats, limit, joined, isExpired, cutoffHours });
   return (
-    <Stack spacing={0.9} data-testid="pod-rent-list">
+    <Stack spacing={1} data-testid="pod-rent-list">
       {closedKey && (
         <Alert severity="info" data-testid="pod-rent-closed">
           {t(closedKey, { vars: { hours: cutoffHours ?? 0 } })}

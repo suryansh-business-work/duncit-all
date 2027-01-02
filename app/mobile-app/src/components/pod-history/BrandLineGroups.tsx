@@ -18,7 +18,7 @@ export function BrandLineGroups<T extends BrandedLine>({ lines, renderLine }: Re
   return (
     <YStack gap={8}>
       {groupLinesByBrand(lines).map((group) => (
-        <YStack key={group.key} gap={6}>
+        <YStack key={group.key} gap={8}>
           {group.seller ? (
             <Text role="heading" fontSize={12} fontWeight="700" color="$muted">
               {t(group.seller.key, { vars: group.seller.vars })}

@@ -175,6 +175,9 @@ describe('ClubWhatsappPanel as a hub', () => {
     renderWithProviders(<Hub />, { mocks: mocks().slice(2) });
     expect(await screen.findByTestId('club-wa-row-log')).toBeInTheDocument();
     expect(screen.queryByTestId('club-wa-row-write')).not.toBeInTheDocument();
+    // Which groups are linked is not known either, so no test message can be sent.
+    open('preview');
+    expect(screen.getByTestId('club-wa-send-test')).toBeDisabled();
   });
 
   it('pins Save where the host has a bar, and it still submits the form', async () => {

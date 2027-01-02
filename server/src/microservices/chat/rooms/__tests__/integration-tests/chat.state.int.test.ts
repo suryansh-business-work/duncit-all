@@ -282,7 +282,7 @@ describe('chat list last line', () => {
     await line(admin._id, 'Welcome', 1000, { type: 'SYSTEM' });
     await line(meera._id, 'from a blocked member', 2000);
     await line(admin._id, 'removed', 3000, { deleted: true });
-    await UserBlockModel.create({ blocker_id: ravi._id, blocked_id: meera._id });
+    await UserBlockModel.create({ blocker_id: ravi._id, blocked_id: meera._id, blocked_at: new Date() });
     expect(await clubRow(clubId, ravi._id)).toMatchObject({
       last_message_preview: 'Welcome',
       last_message_type: 'SYSTEM',

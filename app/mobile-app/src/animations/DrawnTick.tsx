@@ -47,7 +47,14 @@ export function DrawnTick({ size, label }: Readonly<Props>) {
   const box = { width: size, height: size };
 
   return (
-    <View testID="drawn-tick" accessible accessibilityRole="image" role="img" aria-label={label} style={box}>
+    <View
+      testID="drawn-tick"
+      accessible
+      accessibilityRole="image"
+      role="img"
+      aria-label={label}
+      style={box}
+    >
       <Animated.View style={[styles.layer, { opacity: ring, transform: [{ scale }] }]}>
         <Svg width={size} height={size} viewBox="0 0 60 60">
           <Circle cx={30} cy={30} r={26} {...STROKE} />

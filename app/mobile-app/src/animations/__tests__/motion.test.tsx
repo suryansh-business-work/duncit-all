@@ -75,7 +75,12 @@ describe('SwipeToDelete', () => {
 });
 
 describe('RollingNumber', () => {
-  const look = { fontSize: 16, fontWeight: '700' as const, color: '$color' as const, lineHeight: 22 };
+  const look = {
+    fontSize: 16,
+    fontWeight: '700' as const,
+    color: '$color' as const,
+    lineHeight: 22,
+  };
   const digits = () => screen.queryByTestId('rolling-digits', { includeHiddenElements: true });
   const finish = () => act(() => void jest.advanceTimersByTime(motion.slide * 4));
   const renderNumber = (value: string) =>

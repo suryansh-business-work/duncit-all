@@ -41,8 +41,8 @@ describe('ReferralPromptScreen', () => {
     renderWithProviders(<ReferralPromptScreen />);
     typeCode('!!');
     expect(screen.getByTestId('referral-prompt-pattern')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('referral-prompt-apply'));
-    expect(mockApply).not.toHaveBeenCalled();
+    // A refused code leaves nothing to press.
+    expect(screen.getByTestId('referral-prompt-apply')).toBeDisabled();
   });
 
   it("shows the server's refusal", () => {

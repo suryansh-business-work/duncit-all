@@ -115,7 +115,7 @@ export function VenuesScreen() {
               }
               const venue = entry.item;
               return (
-                <YStack key={venue.id} width={cardWidth}>
+                <YStack key={venue.id} testID={`venue-cell-${venue.id}`} width={cardWidth}>
                   <RiseItem index={index}>
                     <VenueCard
                       venue={venue}

@@ -436,6 +436,8 @@ describe('running an ad', () => {
     expect(screen.queryByTestId('field-redirect_url')).toBeNull();
     press('ad-start');
     press('run-ad-submit');
+    // Both rows validate as they are typed in, so the send waits on that first.
+    await waitFor(() => expect(calls(SubmitAdRequestDocument)).toHaveLength(1), { timeout: 4000 });
     await waitFor(() => expect(screen.queryByTestId('run-ad-sheet')).toBeNull());
     expect(sent()).toMatchObject({
       redirect_url: 'https://duncit.com/x',

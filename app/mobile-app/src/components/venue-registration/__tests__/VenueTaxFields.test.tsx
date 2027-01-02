@@ -19,14 +19,14 @@ function Tax({ hasGstin, given }: Readonly<{ hasGstin: boolean; given?: VenueTax
 }
 
 const pick = (field: string, value: string) => {
-  fireEvent.press(screen.getByTestId(field));
+  fireEvent.press(screen.getByTestId(`${field}-trigger`));
   fireEvent.press(screen.getByTestId(`${field}-option-${value}`));
 };
 
 describe('VenueTaxFields', () => {
   it('offers no GST scheme without a GSTIN, and says no GST is added', () => {
     renderWithProviders(<Tax hasGstin={false} given={rates} />);
-    expect(screen.queryByTestId('venue-tax-scheme')).toBeNull();
+    expect(screen.queryByTestId('venue-tax-scheme-trigger')).toBeNull();
     expect(screen.getByText(/Without a GSTIN, no GST is added/)).toBeTruthy();
   });
 

@@ -135,6 +135,8 @@ export function FormTextField<T extends FieldValues>({
           flex={1}
           testID={`field-${name}`}
           autoFocus={focusName === name}
+          // Tamagui's native Input reads this and drops the web-only `autoFocus`.
+          autoFocusNative={focusName === name}
           size="$4"
           minHeight={FIELD_HEIGHT}
           borderRadius={FIELD_RADIUS}

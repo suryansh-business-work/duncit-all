@@ -220,7 +220,9 @@ describe('useFoodFeedback — sending', () => {
     await act(async () => result.current.submit());
     expect(onInvalid).toHaveBeenCalledTimes(1);
     expect(submitMock).not.toHaveBeenCalled();
-    await act(async () => setup().result.current.submit());
+    // A screen that asks for no word back is refused just as quietly.
+    const silent = setup();
+    await act(async () => silent.result.current.submit());
     expect(submitMock).not.toHaveBeenCalled();
   });
 

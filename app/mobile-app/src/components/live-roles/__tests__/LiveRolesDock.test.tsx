@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Linking } from 'react-native';
+import { Animated, Linking, StyleSheet } from 'react-native';
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { spacing } from '@duncit/auth-tokens';
 
@@ -11,6 +11,7 @@ import {
 } from '@/graphql/live-roles';
 import { useBottomBarStore } from '@/stores/bottom-bar.store';
 import { useLiveBarStore } from '@/stores/live-bar.store';
+import { useVenueToastStore } from '@/stores/venue-toast.store';
 import type { LivePod, MyLiveRoles } from '@/utils/live-roles';
 import { renderWithProviders } from '@/utils/test-utils';
 
@@ -19,7 +20,7 @@ const pod = (id: string, over: Partial<LivePod> = {}): LivePod => ({
   title: `Pod ${id}`,
   venue_name: 'Blue Tokai',
   space_name: 'Rooftop',
-  starts_at: '2027-01-02T12:00:00.000Z',
+  starts_at: '2020-01-02T12:00:00.000Z',
   guest_count: 12,
   attended_count: 3,
   guest_names: [],
@@ -127,20 +128,6 @@ beforeEach(() => {
   useBottomBarStore.getState().show();
 });
 
-type Node = { props: { testID?: string }; children: (Node | string)[] | null };
-const find = (node: Node, testID: string): Node | undefined =>
-  node.props.testID === testID
-    ? node
-    : (node.children ?? [])
-        .map((child) => (typeof child === 'string' ? undefined : find(child, testID)))
-        .find(Boolean);
-/** What the sideways row holds, one entry per card. */
-const rowChildren = () => {
-  const row = [screen.toJSON()].flat() as unknown as Node[];
-  const content = row.map((node) => find(node, 'live-carousel')).find(Boolean)?.children?.[0];
-  return ((content as Node).children as Node[]).map((child) => child.props.testID);
-};
-
 describe('the bar', () => {
   it('draws nothing and takes no room when nothing is live', async () => {
     await show();
@@ -168,9 +155,14 @@ describe('the bar', () => {
     live = roles({ hosting: [pod('a')] });
     const view = await show();
     expect(screen.getByTestId('live-bar').props['aria-label']).toBe('Live now');
-    expect(screen.getByText('You are hosting now')).toBeOnTheScreen();
-    expect(screen.getByText('6:00 PM · Rooftop · Blue Tokai')).toBeOnTheScreen();
-    expect(screen.getByTestId('live-card-host-count')).toHaveTextContent('3/12');
+    expect(screen.getByText("You're hosting")).toBeOnTheScreen();
+    expect(screen.getByText('Take attendance · 3 of 12 in')).toBeOnTheScreen();
+    expect(screen.getByTestId('live-card-host').props['aria-label']).toBe(
+      "You're hosting, Pod a, Take attendance · 3 of 12 in",
+    );
+    // The fade behind the bar is never in the way of a tap.
+    expect(screen.getByTestId('live-fade').props.pointerEvents).toBe('none');
+    expect(screen.queryByTestId('live-thumb')).toBeNull();
     expect(screen.queryByTestId('live-dots')).toBeNull();
     expect(screen.queryByTestId('live-carousel')).toBeNull();
     act(() => layout(72));
@@ -179,35 +171,48 @@ describe('the bar', () => {
     expect(useLiveBarStore.getState().height).toBe(0);
   });
 
+  it("draws the pod's own picture where it has one", async () => {
+    live = roles({ hosting: [pod('a', { image_url: 'https://img.example.com/a.jpg' })] });
+    await show();
+    expect(screen.getByTestId('live-thumb')).toBeOnTheScreen();
+  });
+
   it('shrinks while the page is scrolled down and keeps the full height reserved', async () => {
     live = roles({ hosting: [pod('a')] });
     await show();
     act(() => layout(72));
     act(() => useBottomBarStore.setState({ hidden: true }));
-    expect(screen.queryByText('You are hosting now')).toBeNull();
+    expect(screen.queryByText("You're hosting")).toBeNull();
+    expect(screen.queryByText('Take attendance · 3 of 12 in')).toBeNull();
     expect(screen.getByText('Pod a')).toBeOnTheScreen();
     expect(screen.getByTestId('live-bar').props.onLayout).toBeUndefined();
     expect(useLiveBarStore.getState().height).toBe(72 + spacing.sm);
+  });
+
+  it("stands above the venue owner's waiting-requests card", async () => {
+    live = roles({ hosting: [pod('a')] });
+    await show();
+    const bottom = () => StyleSheet.flatten(screen.getByTestId('live-bar').props.style).bottom;
+    const before = bottom() as number;
+    act(() => useVenueToastStore.getState().setHeight(90));
+    expect(bottom()).toBe(before + 90);
+    act(() => useVenueToastStore.getState().setHeight(0));
   });
 
   it('does not shrink on a page with no bottom menu', async () => {
     live = roles({ hosting: [pod('a')] });
     await show(false);
     act(() => useBottomBarStore.setState({ hidden: true }));
-    expect(screen.getByText('You are hosting now')).toBeOnTheScreen();
+    expect(screen.getByText("You're hosting")).toBeOnTheScreen();
   });
 
   it('swipes between roles, marking the card being read', async () => {
     live = roles({ hosting: [pod('a')], venue: [pod('b'), pod('c')], attending: [pod('d')] });
     await show();
     expect(screen.getByTestId('live-carousel')).toBeOnTheScreen();
-    expect(screen.getByTestId('live-depth-venue')).toBeOnTheScreen();
-    expect(screen.getByText('2 events')).toBeOnTheScreen();
-    // Each depth wrapper works out its card's place from its own offset, so it
-    // has to sit straight in the row, not inside a box of its own.
-    expect(rowChildren()).toEqual(['live-depth-host', 'live-depth-venue', 'live-depth-ticket']);
-    // A guest is not told how many others arrived.
-    expect(screen.queryByTestId('live-card-ticket-count')).toBeNull();
+    expect(screen.getByText('2 events running')).toBeOnTheScreen();
+    expect(screen.getByText('Blue Tokai · 24 guests')).toBeOnTheScreen();
+    expect(screen.getByText('Open')).toBeOnTheScreen();
     const dots = () => screen.getByTestId('live-dots', { includeHiddenElements: true }).children;
     const activeAt = () =>
       dots().findIndex((dot) => typeof dot !== 'string' && dot.props.testID === 'live-dot-active');
@@ -219,15 +224,21 @@ describe('the bar', () => {
     expect(activeAt()).toBe(2);
     act(() => useBottomBarStore.setState({ hidden: true }));
     expect(screen.queryByTestId('live-dots', { includeHiddenElements: true })).toBeNull();
+    // Small, the button keeps its word.
+    expect(screen.getByText('Open')).toBeOnTheScreen();
   });
 
-  it('leaves the depth effect out when the device asks for less motion', async () => {
+  it('breathes the live dot only when the device has not asked for less motion', async () => {
+    const loop = jest.spyOn(Animated, 'loop');
+    live = roles({ hosting: [pod('a')] });
     mockReduceMotion = true;
-    live = roles({ hosting: [pod('a')], venue: [pod('b')] });
+    const view = await show();
+    expect(loop).not.toHaveBeenCalled();
+    view.unmount();
+    mockReduceMotion = false;
     await show();
-    expect(screen.queryByTestId('live-depth-host')).toBeNull();
-    await press('live-card-venue');
-    expect(screen.getByTestId('live-event-detail')).toBeOnTheScreen();
+    expect(loop).toHaveBeenCalled();
+    loop.mockRestore();
   });
 });
 
@@ -250,6 +261,16 @@ describe('the host card', () => {
     expect(screen.queryByTestId('scanner')).toBeNull();
   });
 
+  it('names everyone booked under the scanner, the first four before being asked', async () => {
+    live = roles({ hosting: [pod('a', { guest_names: ['Ana', 'Ben', 'Cy', 'Dee', 'Eli'] })] });
+    await show();
+    await press('live-card-host');
+    expect(screen.getByTestId('live-guest-names')).not.toHaveTextContent('Eli');
+    await press('live-guests-more');
+    expect(screen.getByTestId('live-guest-names')).toHaveTextContent('Ana, Ben, Cy, Dee, Eli');
+    expect(screen.queryByTestId('live-guests-more')).toBeNull();
+  });
+
   it('re-reads the counts after a scan and on closing', async () => {
     live = roles({ hosting: [pod('a')] });
     await show();
@@ -268,7 +289,9 @@ describe('the host card', () => {
     await show();
     await press('live-card-host');
     expect(screen.queryByTestId('scanner')).toBeNull();
-    expect(screen.getByText('6:00 PM · Garden · Blue Tokai · 3 of 12 present')).toBeOnTheScreen();
+    expect(screen.getByText('2 events running now')).toBeOnTheScreen();
+    expect(screen.getByText('Garden')).toBeOnTheScreen();
+    expect(screen.getAllByText('3 of 12 arrived')).toHaveLength(2);
     await press('live-event-b');
     expect(screen.getByTestId('scanner-pod')).toHaveTextContent('b:Pod b');
     await press('scanner-profile');
@@ -285,6 +308,9 @@ describe('the host card', () => {
     await press('scanner-scanned');
     expect(screen.queryByTestId('scanner')).toBeNull();
     expect(screen.getByTestId('live-event-list')).toBeOnTheScreen();
+    expect(screen.queryByText('1 events running now')).toBeNull();
+    await press('live-back');
+    expect(screen.queryByTestId('live-page')).toBeNull();
   });
 });
 
@@ -295,17 +321,26 @@ describe('the venue and club admin cards', () => {
   it('lists the venue pods, then shows one with its people and guests', async () => {
     live = roles({
       venue: [
-        pod('a', { host, club_admin: admin, guest_names: ['Asha', 'Asha'] }),
+        pod('a', {
+          host,
+          club_admin: admin,
+          guest_names: ['Asha', 'Asha'],
+          ends_at: '2020-01-02T14:00:00.000Z',
+        }),
         pod('b', { guest_names: undefined }),
       ],
     });
     await show();
     await press('live-card-venue');
     expect(screen.getByTestId('live-event-list')).toBeOnTheScreen();
+    expect(screen.getByText('2 events running now')).toBeOnTheScreen();
+    expect(screen.getByText('Rooftop · Ravi')).toBeOnTheScreen();
     await press('live-event-a');
-    expect(screen.getByTestId('live-arrived')).toHaveTextContent('3Arrived');
-    expect(screen.getByTestId('live-guest-count')).toHaveTextContent('12Guests');
-    expect(screen.getAllByText('Asha')).toHaveLength(2);
+    expect(screen.getByText('Rooftop · ends 6:00 PM')).toBeOnTheScreen();
+    expect(screen.getByTestId('live-guest-count')).toHaveTextContent('12');
+    expect(screen.getByTestId('live-arrived')).toHaveTextContent('guests · 3 arrived');
+    expect(screen.getByTestId('live-guest-names')).toHaveTextContent('Asha, Asha');
+    expect(screen.queryByTestId('live-guests-more')).toBeNull();
     expect(screen.getByText('Meera')).toBeOnTheScreen();
     // No number on file, no Call button.
     expect(screen.queryByTestId('live-club-admin-call')).toBeNull();
@@ -316,22 +351,34 @@ describe('the venue and club admin cards', () => {
     expect(screen.getByTestId('live-event-list')).toBeOnTheScreen();
     await press('live-event-b');
     expect(screen.getByText('No one has booked yet.')).toBeOnTheScreen();
+    expect(screen.getByText('Rooftop · 6:00 PM')).toBeOnTheScreen();
     expect(screen.queryByTestId('live-host')).toBeNull();
     await press('live-support');
     expect(mockNavigate).toHaveBeenCalledWith('SupportTickets', {
       podId: 'b',
       podTitle: 'Pod b',
     });
-    expect(screen.queryByTestId('live-sheet')).toBeNull();
+    expect(screen.queryByTestId('live-page')).toBeNull();
   });
 
-  it('gives the club admin the host and the venue, with no guest names', async () => {
+  it('names the first four guests, then all of them when asked', async () => {
+    live = roles({ venue: [pod('a', { guest_names: ['Ana', 'Ben', 'Cy', 'Dee', 'Eli', 'Fay'] })] });
+    await show();
+    await press('live-card-venue');
+    expect(screen.getByTestId('live-guest-names')).toHaveTextContent('Ana, Ben, Cy, Dee');
+    expect(screen.getByText('+ 2 more')).toBeOnTheScreen();
+    await press('live-guests-more');
+    expect(screen.getByTestId('live-guest-names')).toHaveTextContent('Ana, Ben, Cy, Dee, Eli, Fay');
+    expect(screen.queryByTestId('live-guests-more')).toBeNull();
+  });
+
+  it('gives the club admin the host, the venue and everyone booked', async () => {
     live = roles({
       club_admin: [
         pod('a', {
           host,
           venue: { name: 'Blue Tokai desk', phone: '9000000003' },
-          guest_names: ['Asha'],
+          guest_names: ['Ana', 'Ben', 'Cy', 'Dee', 'Eli'],
         }),
       ],
     });
@@ -340,11 +387,45 @@ describe('the venue and club admin cards', () => {
     expect(screen.getByTestId('live-venue')).toBeOnTheScreen();
     expect(screen.getByTestId('live-host')).toBeOnTheScreen();
     expect(screen.queryByTestId('live-guests')).toBeNull();
-    expect(screen.queryByTestId('live-back')).toBeNull();
+    expect(screen.getByTestId('live-guest-names')).toHaveTextContent('Ana, Ben, Cy, Dee');
+    await press('live-guests-more');
+    expect(screen.getByTestId('live-guest-names')).toHaveTextContent('Ana, Ben, Cy, Dee, Eli');
+    expect(screen.getByTestId('live-guest-count')).toHaveTextContent('of 12 guests arrived');
+    expect(screen.getByTestId('live-progress-fill', { includeHiddenElements: true })).toHaveStyle({
+      width: '25%',
+    });
     await press('live-venue-call');
     expect(openURL).toHaveBeenCalledWith('tel:9000000003');
-    await press('live-sheet-close');
-    expect(screen.queryByTestId('live-sheet')).toBeNull();
+    await press('live-back');
+    expect(screen.queryByTestId('live-page')).toBeNull();
+  });
+
+  it('heads the club admin list with their clubs, naming the venue where a pod has no space', async () => {
+    live = roles({ club_admin: [pod('a', { space_name: null }), pod('b')] });
+    await show();
+    await press('live-card-clubAdmin');
+    expect(screen.getByText('Your clubs')).toBeOnTheScreen();
+    expect(screen.getByTestId('live-event-a')).toHaveTextContent('Blue Tokai', { exact: false });
+    await press('live-event-a');
+    expect(screen.getByText('Blue Tokai · 6:00 PM')).toBeOnTheScreen();
+  });
+
+  it('heads a venue list by the role when no pod names its venue', async () => {
+    const nowhere = { venue_name: null };
+    live = roles({ venue: [pod('a', nowhere), pod('b', nowhere)] });
+    await show();
+    await press('live-card-venue');
+    // Once on the card behind the page, once as the page's own heading.
+    expect(screen.getByTestId('live-page')).toHaveTextContent('Live at your venue', { exact: false });
+  });
+
+  it('draws an empty line for a pod nobody has booked', async () => {
+    live = roles({ club_admin: [pod('a', { guest_count: 0, attended_count: 0 })] });
+    await show();
+    await press('live-card-clubAdmin');
+    expect(screen.getByTestId('live-progress-fill', { includeHiddenElements: true })).toHaveStyle({
+      width: '0%',
+    });
   });
 });
 
@@ -359,7 +440,9 @@ describe('the ticket card', () => {
   };
 
   it('shows the QR, the way there, help, the booking and who sees the name', async () => {
+    live = roles({ attending: [pod('a', { host: { name: 'Ravi', phone: null } })] });
     await open();
+    expect(screen.getByText('6:00 PM · Rooftop · Blue Tokai · Host: Ravi')).toBeOnTheScreen();
     expect(mockRequest).toHaveBeenCalledWith(LiveTicketDocument, { podId: 'a' }, { auth: true });
     // The server's picture of the token, named for a screen reader.
     expect(screen.getByLabelText('Ticket QR code DNC-42').props.source).toEqual({
@@ -458,7 +541,7 @@ describe('the ticket card', () => {
   it('lists two tickets without counts before showing the picked one', async () => {
     live = roles({ attending: [pod('a'), pod('b')] });
     await open();
-    expect(screen.queryByText('3/12')).toBeNull();
+    expect(screen.queryByText('3 of 12 arrived')).toBeNull();
     await press('live-event-b');
     expect(mockRequest).toHaveBeenCalledWith(LiveTicketDocument, { podId: 'b' }, { auth: true });
   });

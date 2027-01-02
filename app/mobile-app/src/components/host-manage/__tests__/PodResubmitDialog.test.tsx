@@ -1,4 +1,5 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import type { QuickResubmit } from '@duncit/utils';
 
 import { PodResubmitDialog } from '@/components/host-manage/PodResubmitDialog';
 import {
@@ -92,6 +93,121 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockUseOfferCalendar.mockImplementation(calendar());
   routeRequests();
+});
+
+describe('PodResubmitDialog fast mode', () => {
+  const last = {
+    model: 'FLAT',
+    rate: 5000,
+    offerings: ['A projector'],
+    note: '',
+    start_at: START,
+    end_at: END,
+    space_label: '',
+    pets: false,
+  };
+  const quickOf = (over: Partial<QuickResubmit> = {}): QuickResubmit => ({
+    title: 'Pick another venue',
+    hint: 'Your last terms are filled in',
+    cta: 'Send request',
+    moreLabel: 'More options',
+    excludeVenueId: 'v1',
+    keepWindow: { start: START, end: END },
+    ...over,
+  });
+  const mount = ({
+    quick = quickOf(),
+    target = { ...pod, venue_id: 'v1' },
+    offerPrefill = last as typeof last | null,
+  } = {}) => {
+    const props = { onClose: jest.fn(), onSaved: jest.fn() };
+    renderWithProviders(
+      <PodResubmitDialog pod={target} offerPrefill={offerPrefill} quick={quick} {...props} />,
+    );
+    return props;
+  };
+  const pickOther = async () => {
+    await waitFor(() => expect(screen.getByTestId('resubmit-venue-v2')).toBeOnTheScreen());
+    fireEvent.press(screen.getByTestId('resubmit-venue-v2'));
+  };
+
+  it('asks only for another venue, keeps the last window and runs the step before sending', async () => {
+    const beforeSend = jest.fn(async () => {
+      // Nothing has gone to the server yet.
+      expect(resubmitCalls()).toHaveLength(0);
+    });
+    const props = mount({ quick: quickOf({ beforeSend }) });
+    await pickOther();
+
+    expect(screen.getByText('Pick another venue')).toBeOnTheScreen();
+    expect(screen.getByTestId('pod-resubmit-hint')).toHaveTextContent('Your last terms are filled in');
+    // The venue that said no is not offered again; the pod's details and pets stay folded.
+    expect(screen.queryByTestId('resubmit-venue-v1')).toBeNull();
+    expect(screen.queryByTestId('field-pod_title')).toBeNull();
+    expect(screen.queryByTestId('pod-resubmit-pets-switch')).toBeNull();
+    expect(screen.queryByTestId('field-offerings')).toBeNull();
+
+    fireEvent.press(screen.getByTestId('pod-resubmit-save'));
+    await waitFor(() => expect(props.onSaved).toHaveBeenCalled());
+    expect(beforeSend).toHaveBeenCalledWith(
+      expect.objectContaining({
+        venue_id: 'v2',
+        venue_offer: expect.objectContaining({ start_at: START, end_at: END, model: 'FLAT', rate: 5000 }),
+      }),
+    );
+    expect(resubmitCalls()).toHaveLength(1);
+  });
+
+  it('sends nothing when the step before it fails', async () => {
+    const beforeSend = jest.fn().mockRejectedValue(new Error('The counter has already closed'));
+    const props = mount({ quick: quickOf({ beforeSend }) });
+    await pickOther();
+    fireEvent.press(screen.getByTestId('pod-resubmit-save'));
+    await waitFor(() =>
+      expect(screen.getByTestId('pod-resubmit-error')).toHaveTextContent(
+        'The counter has already closed',
+      ),
+    );
+    expect(resubmitCalls()).toHaveLength(0);
+    expect(props.onSaved).not.toHaveBeenCalled();
+  });
+
+  it('asks what the venue should provide when none was named, and opens the rest on demand', async () => {
+    mount({ quick: quickOf({ keepWindow: undefined }), offerPrefill: null });
+    await pickOther();
+    expect(screen.getByTestId('field-offerings')).toBeOnTheScreen();
+
+    fireEvent.press(screen.getByTestId('pod-resubmit-more'));
+    expect(screen.getByTestId('field-pod_title')).toBeOnTheScreen();
+    expect(screen.getByTestId('pod-resubmit-pets-switch')).toBeOnTheScreen();
+    expect(screen.queryByTestId('pod-resubmit-more')).toBeNull();
+  });
+
+  it('stays short for a missing venue, and opens up for a fault in a folded field', async () => {
+    mount();
+    fireEvent.press(screen.getByTestId('pod-resubmit-save'));
+    await waitFor(() => expect(screen.getByText('Select a venue')).toBeOnTheScreen());
+    expect(screen.getByTestId('pod-resubmit-more')).toBeOnTheScreen();
+    screen.unmount();
+
+    mount({ target: { ...pod, venue_id: 'v1', pod_title: '' } });
+    fireEvent.press(screen.getByTestId('pod-resubmit-save'));
+    await waitFor(() => expect(screen.getByTestId('field-pod_title')).toBeOnTheScreen());
+    expect(screen.queryByTestId('pod-resubmit-more')).toBeNull();
+  });
+
+  it('closes on the backdrop, but not while the request is in flight', async () => {
+    routeRequests({ resubmit: () => new Promise(() => undefined) });
+    const props = mount();
+    await pickOther();
+    fireEvent.press(screen.getByTestId('pod-resubmit-dialog-backdrop'));
+    expect(props.onClose).toHaveBeenCalledTimes(1);
+
+    fireEvent.press(screen.getByTestId('pod-resubmit-save'));
+    await waitFor(() => expect(screen.getByText('Resubmitting…')).toBeOnTheScreen());
+    fireEvent.press(screen.getByTestId('pod-resubmit-dialog-backdrop'));
+    expect(props.onClose).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('PodResubmitDialog', () => {

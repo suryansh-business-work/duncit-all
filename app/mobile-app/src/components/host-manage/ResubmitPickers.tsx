@@ -1,7 +1,7 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
 import { buildSlotLabels } from '@duncit/slots';
-import { WHOLE_VENUE_SPACE } from '@duncit/utils';
+import { WHOLE_VENUE_SPACE, windowToKeep } from '@duncit/utils';
 import { SlotCalendar } from '@/components/slots';
 
 import { BookingEndPicker } from '@/components/create-pod/steps/VenueSlotStep/BookingEndPicker';
@@ -120,6 +120,8 @@ interface OfferWindowPickerProps {
   error?: string;
   /** A start is always picked with its first end (a start is only offered with room for one). */
   onWindow: (start: string, end: string) => void;
+  /** A window to pick by itself when this venue is free for it (the fast re-request). */
+  preferred?: { start: string; end: string };
 }
 
 /**
@@ -134,12 +136,18 @@ export function OfferWindowPicker({
   end,
   error,
   onWindow,
+  preferred,
 }: Readonly<OfferWindowPickerProps>) {
   const fmt = useDateFormat();
   const { t } = useTranslation();
   const labels = useMemo(() => buildSlotLabels(t, 'mweb.slots'), [t]);
   // The calendar reads the stored space; '' (the whole venue) is its whole-venue label.
   const calendar = useOfferCalendar(venueId, venueId ? spaceLabel || WHOLE_VENUE_SPACE : '');
+
+  useEffect(() => {
+    const keep = windowToKeep(calendar, preferred, start);
+    if (keep) onWindow(keep.start, keep.end);
+  }, [calendar, preferred, start, onWindow]);
 
   if (!venueId) {
     return (

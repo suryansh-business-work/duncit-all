@@ -1,6 +1,7 @@
 import {
   approvalBadge,
   mailtoUrl,
+  pendingBannerState,
   pendingPodImage,
   podPendingStatus,
   telUrl,
@@ -49,6 +50,29 @@ describe('podPendingStatus', () => {
     expect(podPendingStatus('DECLINED')).toBe('Venue declined your slot request');
     expect(podPendingStatus('APPROVED')).toBe('Live');
     expect(podPendingStatus(null)).toBe('Live');
+  });
+});
+
+describe('a counter and an auto-cancel', () => {
+  it('are worded apart from a wait and a refusal', () => {
+    expect(pendingBannerState('PENDING', undefined, 'COUNTERED')).toMatchObject({
+      title: 'The venue sent a counter offer.',
+      icon: 'swap-horiz',
+      tone: 'warning',
+    });
+    expect(pendingBannerState('DECLINED', undefined, 'EXPIRED')).toMatchObject({
+      title: 'Your request was cancelled automatically.',
+      icon: 'timer-off',
+      tone: 'error',
+    });
+    expect(approvalBadge('DECLINED', undefined, 'EXPIRED').label).toBe('Timed out');
+    expect(podPendingStatus('DECLINED', undefined, 'EXPIRED')).toBe('Cancelled: time ran out');
+  });
+
+  it('speak only for the state they belong to', () => {
+    expect(pendingBannerState('APPROVED', undefined, 'COUNTERED').tone).toBe('success');
+    expect(pendingBannerState('DECLINED', undefined, 'REJECTED').icon).toBe('cancel');
+    expect(pendingBannerState('PENDING', undefined, 'EXPIRED').icon).toBe('check-circle');
   });
 });
 

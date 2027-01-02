@@ -1,7 +1,12 @@
-import { screen } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
 
 import { PodPendingScreen } from '@/screens/PodPendingScreen';
-import { CategoryMediaType, PodType, PodVenueApproval } from '@/generated/graphql/graphql';
+import {
+  CategoryMediaType,
+  HostVenueRequestKind,
+  PodType,
+  PodVenueApproval,
+} from '@/generated/graphql/graphql';
 import { usePodPendingView, type PodPendingView } from '@/hooks/usePodPendingView';
 import { renderWithProviders } from '@/utils/test-utils';
 
@@ -11,6 +16,20 @@ jest.mock('@react-navigation/native', () => ({
   useRoute: () => ({ params: mockRouteParams }),
 }));
 jest.mock('@/hooks/usePodPendingView', () => ({ usePodPendingView: jest.fn() }));
+jest.mock('@/components/host-request-toast/HostRequestActions', () => {
+  const { Text } = jest.requireActual('react-native');
+  return {
+    HostRequestActions: (props: {
+      venueId: string;
+      update: { kind: string } | null;
+      onSent: () => void;
+    }) => (
+      <Text testID="host-request-actions" onPress={props.onSent}>
+        {`${props.venueId} ${props.update?.kind ?? 'none'}`}
+      </Text>
+    ),
+  };
+});
 const mockedUse = usePodPendingView as jest.Mock;
 
 const view: PodPendingView = {
@@ -85,6 +104,70 @@ describe('PodPendingScreen', () => {
     expect(screen.getByTestId('club-admin-card')).toBeOnTheScreen();
   });
 
+  const updateOf = (kind: HostVenueRequestKind) => ({
+    kind,
+    pod_id: 'p1',
+    pod_title: 'Sunset Jam',
+    pod_type: 'PAID',
+    no_of_spots: 20,
+    venue_id: 'v1',
+    venue_name: 'The Loft',
+    start_at: '2026-08-01T18:30:00.000Z',
+    end_at: '2026-08-01T20:30:00.000Z',
+    reason: null,
+    happened_at: '2026-07-01T00:00:00.000Z',
+    auto_cancel_in_seconds: null,
+    terms: null,
+  });
+
+  it('offers another venue after an auto-cancel, and re-reads once the new request is sent', () => {
+    const refetch = jest.fn().mockRejectedValue(new Error('offline'));
+    mockedUse.mockReturnValue({
+      view: {
+        ...view,
+        pod: { ...view.pod, venue_approval_status: PodVenueApproval.Declined },
+        request_update: updateOf(HostVenueRequestKind.Expired),
+      },
+      isLoading: false,
+      error: undefined,
+      refetch,
+    });
+    renderWithProviders(<PodPendingScreen />);
+
+    expect(screen.getByTestId('host-request-actions')).toHaveTextContent('v1 EXPIRED');
+    expect(screen.getByText('Your request was cancelled automatically.')).toBeOnTheScreen();
+    expect(screen.getByText('Cancelled: time ran out')).toBeOnTheScreen();
+    expect(screen.getByTestId('venue-pending-badge')).toHaveTextContent('Timed out');
+    fireEvent.press(screen.getByTestId('host-request-actions'));
+    expect(refetch).toHaveBeenCalled();
+  });
+
+  it('offers another venue beside a counter, and after a refusal recorded before updates', () => {
+    mockedUse.mockReturnValue({
+      view: { ...view, request_update: updateOf(HostVenueRequestKind.Countered) },
+      isLoading: false,
+      error: undefined,
+    });
+    const first = renderWithProviders(<PodPendingScreen />);
+    expect(screen.getByTestId('host-request-actions')).toHaveTextContent('v1 COUNTERED');
+    expect(screen.getByText('The venue sent a counter offer.')).toBeOnTheScreen();
+    first.unmount();
+
+    mockedUse.mockReturnValue({
+      view: { ...view, pod: { ...view.pod, venue_approval_status: PodVenueApproval.Declined } },
+      isLoading: false,
+      error: undefined,
+    });
+    renderWithProviders(<PodPendingScreen />);
+    expect(screen.getByTestId('host-request-actions')).toHaveTextContent('v1 none');
+  });
+
+  it('offers nothing of the kind while the venue is simply deciding', () => {
+    mockedUse.mockReturnValue({ view, isLoading: false, error: undefined });
+    renderWithProviders(<PodPendingScreen />);
+    expect(screen.queryByTestId('host-request-actions')).toBeNull();
+  });
+
   it('omits the venue and admin cards when neither is on file', () => {
     mockRouteParams = undefined;
     mockedUse.mockReturnValue({
@@ -97,5 +180,26 @@ describe('PodPendingScreen', () => {
     expect(screen.getByTestId('pod-pending-summary')).toBeOnTheScreen();
     expect(screen.queryByTestId('venue-pending-card')).toBeNull();
     expect(screen.queryByTestId('club-admin-card')).toBeNull();
+  });
+
+  // No slot is asked of an external venue, so the screen is not headed as a slot request.
+  it('is headed "Venue review" at an external venue', () => {
+    const host_venue = {
+      name: 'Chai Courtyard',
+      address: '7 Vibhuti Khand',
+      landmark: '',
+      google_place_id: null,
+      image_urls: [],
+      review_status: 'PENDING',
+      rejection_reason: null,
+    } as unknown as PodPendingView['pod']['host_venue'];
+    mockedUse.mockReturnValue({
+      view: { ...view, venue: null, pod: { ...view.pod, host_venue } },
+      isLoading: false,
+      error: undefined,
+    });
+    renderWithProviders(<PodPendingScreen />);
+    expect(screen.getByTestId('own-venue-review')).toBeOnTheScreen();
+    expect(screen.getByText('Venue review')).toBeOnTheScreen();
   });
 });

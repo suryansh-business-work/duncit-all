@@ -18,6 +18,12 @@ jest.mock('@services/notify/notify.service', () => ({
   notifyEach: (...args: unknown[]) => notifyEach(...args),
 }));
 
+const sendEmail = jest.fn().mockResolvedValue({ skipped: false });
+jest.mock('@services/email/email.service', () => ({
+  ...jest.requireActual('@services/email/email.service'),
+  sendEmail: (...args: unknown[]) => sendEmail(...args),
+}));
+
 import { venueSlotService } from '../../venueSlot.service';
 import { VenueSlotModel } from '../../venueSlot.model';
 import {
@@ -28,6 +34,10 @@ import { VenueModel } from '@modules/venues/venue/venue.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { PodAuditLogModel } from '@modules/pods/podAudit/podAudit.model';
+import { NotificationModel } from '@modules/engagement/notification/notification.model';
+import { logs } from '@observability/log';
+import { notificationService } from '@modules/engagement/notification/notification.service';
+import { notifyRequestExpired } from '../../venueSlot.expiredNotice';
 
 const ownerId = new Types.ObjectId().toString();
 const hostId = new Types.ObjectId().toString();
@@ -239,12 +249,74 @@ describe('who gets told', () => {
   const eventsSent = () =>
     notifyEach.mock.calls.flatMap(([sends]) => (sends ?? []).map((n: any) => n.event));
 
-  it('tells the host their pod is off, because that is not optional news', async () => {
+  it('tells the host the time ran out, once, in the app and by email — not that the venue said no', async () => {
+    sendEmail.mockClear();
+    notifyEach.mockClear();
     await seedRequest(-1);
 
     await runSlotRequestExpirySweep();
+    await runSlotRequestExpirySweep();
 
-    expect(eventsSent()).toContain('HOST_SLOT_REJECTED');
+    const notes = await NotificationModel.find({ target_user_ids: new Types.ObjectId(hostId) }).lean();
+    expect(notes).toHaveLength(1);
+    expect(notes[0].title).toBe('Time ran out on your slot request');
+    expect(notes[0].body).toContain('"Community Meetup #4"');
+    expect(notes[0].body).toContain('cancelled automatically because the time to answer ran out');
+    expect(sendEmail).toHaveBeenCalledTimes(1);
+    expect(sendEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        to: 'host@duncit.com',
+        template: 'host-slot-expired',
+        subject: 'Time ran out — Community Meetup #4',
+        vars: expect.objectContaining({ name: 'Meera Nair', venue: 'Flow Sports Life' }),
+      })
+    );
+    // No approved WhatsApp template says this, so none is sent.
+    expect(eventsSent()).toEqual([]);
+  });
+
+  it('logs a failed email and a failed host read without undoing the cancel', async () => {
+    const logError = jest.spyOn(logs.server, 'error').mockImplementation(() => undefined);
+    sendEmail.mockRejectedValueOnce(new Error('smtp down'));
+    const { podId } = await seedRequest(-1);
+
+    expect(await runSlotRequestExpirySweep()).toBe(1);
+    expect((await PodModel.findById(podId))?.venue_approval_status).toBe('DECLINED');
+    expect(logError).toHaveBeenCalledWith('venueSlot', 'emailRequestExpired', expect.objectContaining({ msg: 'auto-cancel notice failed' }));
+
+    const find = jest.spyOn(UserModel, 'find').mockImplementationOnce(() => {
+      throw new Error('database away');
+    });
+    sendEmail.mockClear();
+    await expect(
+      notifyRequestExpired({ pod_title: null, pod_hosts_id: null }, { _id: new Types.ObjectId(), venue_id: new Types.ObjectId(), start_at: new Date() }, '/host/manage')
+    ).resolves.toBeUndefined();
+    expect(logError).toHaveBeenCalledWith('venueSlot', 'notifyRequestExpired', expect.objectContaining({ msg: 'auto-cancel notice failed' }));
+    expect(sendEmail).not.toHaveBeenCalled();
+    find.mockRestore();
+    logError.mockRestore();
+  });
+
+  it('tells every host it can reach when the lead host or the venue is gone, and logs an in-app failure', async () => {
+    const logError = jest.spyOn(logs.server, 'error').mockImplementation(() => undefined);
+    sendEmail.mockClear();
+    const silent = await UserModel.create({ auth: {}, profile: { first_name: 'No', last_name: 'Mail' } });
+    const create = jest.spyOn(notificationService, 'create').mockRejectedValueOnce(new Error('push down'));
+
+    await notifyRequestExpired(
+      { pod_title: 'Chess night', pod_hosts_id: [new Types.ObjectId(), new Types.ObjectId(hostId), silent._id] },
+      { _id: new Types.ObjectId(), venue_id: new Types.ObjectId(), start_at: inDays(1) },
+      '/host/manage'
+    );
+
+    // A host with no address is skipped; the deleted venue leaves its name empty.
+    expect(sendEmail).toHaveBeenCalledTimes(1);
+    expect(sendEmail).toHaveBeenCalledWith(
+      expect.objectContaining({ to: 'host@duncit.com', vars: expect.objectContaining({ venue: '' }) })
+    );
+    expect(logError).toHaveBeenCalledWith('venueSlot', 'notifyRequestExpired', expect.objectContaining({ msg: 'auto-cancel notice failed' }));
+    create.mockRestore();
+    logError.mockRestore();
   });
 
   it('does NOT tell the venue owner they declined it, because they did not', async () => {

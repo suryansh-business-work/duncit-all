@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Controller, useController } from 'react-hook-form';
 import { isFreeVenueOfferModel } from '@duncit/utils';
 
@@ -28,9 +28,26 @@ const PICKED = { shouldDirty: true, shouldValidate: true } as const;
  * from a declined offer is dropped once either reads as closed. mWeb twin:
  * ResubmitOfferSection.
  */
-export function ResubmitOfferSection({ form }: Readonly<{ form: ResubmitForm }>) {
+export function ResubmitOfferSection({
+  form,
+  folded = false,
+  keepWindow,
+}: Readonly<{
+  form: ResubmitForm;
+  folded?: boolean;
+  keepWindow?: { start: string; end: string };
+}>) {
   const { t } = useTranslation();
-  const { control, setValue, watch } = form;
+  const { control, setValue, watch, formState } = form;
+  // Fast mode asks for the venue's needs only when the last request named none.
+  const askNeeds = !folded || !formState.defaultValues?.offerings?.trim();
+  const setWindow = useCallback(
+    (nextStart: string, nextEnd: string) => {
+      setValue('offer_start', nextStart, PICKED);
+      setValue('offer_end', nextEnd, PICKED);
+    },
+    [setValue],
+  );
   const venueId = watch('venue_id');
   const spaceLabel = watch('space_label');
   const terms = useResubmitVenueTerms(venueId, spaceLabel);
@@ -59,26 +76,26 @@ export function ResubmitOfferSection({ form }: Readonly<{ form: ResubmitForm }>)
         start={start.field.value}
         end={end.field.value}
         error={start.fieldState.error?.message}
-        onWindow={(nextStart, nextEnd) => {
-          setValue('offer_start', nextStart, PICKED);
-          setValue('offer_end', nextEnd, PICKED);
-        }}
+        onWindow={setWindow}
+        preferred={keepWindow}
       />
       {venueId ? (
         <>
           <ResubmitSpotsField form={form} terms={terms} />
-          <Controller
-            control={control}
-            name="pets"
-            render={({ field }) => (
-              <ToggleRow
-                testID="pod-resubmit-pets"
-                label={t('availability.offers.pets')}
-                value={field.value}
-                onChange={field.onChange}
-              />
-            )}
-          />
+          {folded ? null : (
+            <Controller
+              control={control}
+              name="pets"
+              render={({ field }) => (
+                <ToggleRow
+                  testID="pod-resubmit-pets"
+                  label={t('availability.offers.pets')}
+                  value={field.value}
+                  onChange={field.onChange}
+                />
+              )}
+            />
+          )}
           <OfferTermsInputs
             model={model.field.value}
             rate={rate.field.value}
@@ -95,7 +112,9 @@ export function ResubmitOfferSection({ form }: Readonly<{ form: ResubmitForm }>)
               testIDPrefix="pod-resubmit"
             />
           ) : null}
-          <OfferAskFields control={control} offeringsName="offerings" noteName="note" />
+          {askNeeds ? (
+            <OfferAskFields control={control} offeringsName="offerings" noteName="note" />
+          ) : null}
         </>
       ) : null}
     </>

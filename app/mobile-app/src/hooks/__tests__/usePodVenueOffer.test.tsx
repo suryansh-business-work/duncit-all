@@ -59,6 +59,8 @@ describe('usePodVenueOffer', () => {
       }),
     );
     expect(result.current.offer).toBeNull();
+    // A screen with nothing to show can say why.
+    expect(result.current.failed).toBe(true);
   });
 
   it("accepts the venue's counter for the round read, then re-reads the offer and the screen", async () => {

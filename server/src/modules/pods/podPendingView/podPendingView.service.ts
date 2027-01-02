@@ -10,7 +10,9 @@ import { UserModel } from '@modules/access/user/user.model';
 import { contactNumber } from '@utils/contact';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { breakdownService } from '@modules/finance/finance/breakdown.service';
+import { ownVenueCommissionOf } from '@modules/venues/hostVenue/hostVenue.model';
 import { applicableOffers } from '@modules/engagement/commissionOffer/commissionOffer.rules';
+import { hostVenueRequestUpdates } from '@modules/venues/venueOffer/venueOffer.hostUpdates';
 
 const joinParts = (parts: Array<string | null | undefined>) =>
   parts
@@ -109,7 +111,8 @@ async function expectedEarnings(doc: IPod): Promise<number> {
     doc.pod_type,
     null,
     null,
-    null,
+    // A pod at the host's own venue earns at the commission frozen on it.
+    { hostCommissionPct: ownVenueCommissionOf(doc) },
     // This pod's own commission offers, never the host's next pod's.
     applicableOffers(doc)
   );
@@ -138,6 +141,7 @@ export const podPendingViewService = {
     const earnings = await expectedEarnings(doc);
     const financeSettings = await getFinanceSettings();
     const club_admin = await clubAdminContact(club.adminIds);
+    const [request_update = null] = await hostVenueRequestUpdates(userId, podDocId);
 
     return {
       pod: mapPodToPublic(doc, slugMap),
@@ -146,6 +150,7 @@ export const podPendingViewService = {
       currency_symbol: financeSettings.currency_symbol,
       venue,
       club_admin,
+      request_update,
     };
   },
 };

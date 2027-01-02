@@ -6,6 +6,7 @@ import type { PodPendingView } from '@/hooks/usePodPendingView';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { approvalBadge, venueMapUrl } from '@/utils/pod-pending';
+import type { HostVenueRequestKind } from '@duncit/utils';
 import { ActionLink } from './ActionLink';
 import { InfoRowList, type InfoRowProps } from './InfoRow';
 
@@ -16,10 +17,11 @@ type PendingVenue = NonNullable<PodPendingView['venue']>;
 export function VenuePendingCard({
   venue,
   status,
-}: Readonly<{ venue: PendingVenue; status: string }>) {
+  update,
+}: Readonly<{ venue: PendingVenue; status: string; update?: HostVenueRequestKind }>) {
   const { t } = useTranslation();
   const colors = useThemeColors();
-  const badge = approvalBadge(status, t);
+  const badge = approvalBadge(status, t, update);
   const badgeColor = { warning: colors.warning, success: colors.success, error: colors.danger }[
     badge.tone
   ];

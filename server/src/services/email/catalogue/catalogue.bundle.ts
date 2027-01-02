@@ -292,6 +292,9 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
   'email.hostSlotRejected.title': 'Your slot was not approved',
   'email.hostSlotRejected.body':
     'The venue could not give you the slot you asked for. Pick another time or another venue and the pod can still run.',
+  'email.hostSlotExpired.title': 'Time ran out on your slot request',
+  'email.hostSlotExpired.body':
+    'Your request was cancelled automatically because the time to answer ran out. Pick this venue again or another one and the pod can still run.',
   'email.hostPodPublished.title': 'Your pod is live',
   'email.hostPodPublished.body':
     'The pod below is published and taking bookings. Your club admin is named here — they are who to reach on the day.',

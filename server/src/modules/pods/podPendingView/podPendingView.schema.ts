@@ -66,6 +66,8 @@ export const podPendingViewTypeDefs = /* GraphQL */ `
     venue: HostPodPendingVenue
     "The club's first assigned admin. Null when the club has none."
     club_admin: HostPodPendingClubAdmin
+    "The venue's counter, rejection or the auto-cancel on this pod's request, for its hosts. Null while nothing needs them."
+    request_update: HostVenueRequestUpdate
   }
 
   extend type Query {

@@ -4,6 +4,7 @@ import EventIcon from '@mui/icons-material/Event';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import PaymentsIcon from '@mui/icons-material/Payments';
 import PlaceIcon from '@mui/icons-material/Place';
+import { radii } from '@duncit/auth-tokens';
 import { formatMoney, isFreePod } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useDateFormat } from '../../utils/dateFormat';
@@ -69,7 +70,9 @@ export default function PodPendingSummaryCard({ view }: Readonly<{ view: PodPend
   rows.push({
     icon: <InfoOutlinedIcon sx={ICON} />,
     label: t('mweb.podPending.currentStatus'),
-    value: podPendingStatus(pod.venue_approval_status, t),
+    value: pod.host_venue && pod.host_venue.review_status !== 'APPROVED'
+      ? t(pod.host_venue.review_status === 'REJECTED' ? 'mweb.hostVenue.statusRejected' : 'mweb.hostVenue.statusPending')
+      : podPendingStatus(pod.venue_approval_status, t, view.request_update?.kind),
     testId: 'pod-pending-status',
   });
 
@@ -82,7 +85,7 @@ export default function PodPendingSummaryCard({ view }: Readonly<{ view: PodPend
             src={image}
             alt={pod.pod_title}
             data-testid="pod-pending-image"
-            sx={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'contain', bgcolor: 'action.hover', borderRadius: '18px' }}
+            sx={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'contain', bgcolor: 'action.hover', borderRadius: `${radii.xs}px` }}
           />
         )}
         <Typography sx={{ fontSize: '1rem', fontWeight: 600 }}>{pod.pod_title}</Typography>

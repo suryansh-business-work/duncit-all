@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import type { HostVenueRequestKind } from '@duncit/utils';
 import { Card, Chip, Stack, Typography } from '@mui/material';
 import CancelIcon from '@mui/icons-material/Cancel';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
@@ -28,13 +29,15 @@ const BADGE_ICONS: Record<ApprovalIcon, ReactElement> = {
 interface Props {
   venue: PodPendingVenue;
   status: string;
+  /** Words an auto-cancel apart from a refusal. */
+  update?: HostVenueRequestKind;
 }
 
 /** Venue details card — slot-decision badge, the venue's contact details and a
  * "View on Map" deep link. Native twin (rule 27). */
-export default function VenuePendingCard({ venue, status }: Readonly<Props>) {
+export default function VenuePendingCard({ venue, status, update }: Readonly<Props>) {
   const { t } = useTranslation();
-  const badge = approvalBadge(status, t);
+  const badge = approvalBadge(status, t, update);
   const mapUrl = venueMapUrl(venue);
 
   const rows: InfoRowProps[] = [];

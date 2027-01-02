@@ -291,7 +291,55 @@ export const venueOfferTypeDefs = /* GraphQL */ `
     commission_inclusive: Boolean!
   }
 
+  "Why a host's venue request is in front of them again."
+  enum HostVenueRequestKind {
+    "The venue sent its own terms; the host answers before they run out."
+    COUNTERED
+    "The venue turned the request down."
+    REJECTED
+    "Nobody answered in time, so the request cancelled itself."
+    EXPIRED
+    "The host turned the venue's counter down themselves (only on the slot request page, never in the list)."
+    HOST_REJECTED
+  }
+
+  "The host's own last terms to a venue, to start a new request from."
+  type HostVenueRequestTerms {
+    model: VenueOfferModel!
+    rate: Float!
+    pets: Boolean!
+    offerings: [String!]!
+    note: String!
+    space_label: String!
+  }
+
+  "A venue request waiting on the host, or one that ended without a booking."
+  type HostVenueRequestUpdate {
+    kind: HostVenueRequestKind!
+    pod_id: ID!
+    pod_title: String!
+    pod_type: String!
+    no_of_spots: Int!
+    venue_id: ID!
+    venue_name: String!
+    "True for a venue the host chose themselves, rejected by Duncit: venue_id is empty."
+    own_venue: Boolean!
+    "The window that was asked for (ISO)."
+    start_at: String!
+    end_at: String!
+    "The venue's words when it rejected the request."
+    reason: String
+    "When the counter arrived, or the request ended (ISO)."
+    happened_at: String!
+    "Seconds left to answer a counter before it cancels itself; null once the request has ended."
+    auto_cancel_in_seconds: Int
+    "Null on a request made before offers."
+    terms: HostVenueRequestTerms
+  }
+
   extend type Query {
+    "The signed-in host's venue requests that need them: a counter to answer, or one rejected or cancelled in the last 7 days."
+    hostVenueRequestUpdates: [HostVenueRequestUpdate!]!
     "Venues console: a venue's pending and booked holds with their money terms, newest first (at most 100)."
     adminVenueBookingTerms(venue_id: ID!, limit: Int): [VenueBookingTermsRow!]!
     "Prices an offer at a venue and checks it can be sent (venue open, time free, guests fit)."

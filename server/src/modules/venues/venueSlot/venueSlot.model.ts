@@ -144,5 +144,7 @@ venueSlotSchema.index({ venue_id: 1, start_at: 1 });
 venueSlotSchema.index({ venue_id: 1, status: 1, start_at: 1 });
 // The offer-expiry sweep: pending offers whose answer is overdue.
 venueSlotSchema.index({ 'offer.expires_at': 1 }, { partialFilterExpression: { status: 'PENDING' } });
+// The sweep's other half: pending holds whose window has begun. It runs every minute.
+venueSlotSchema.index({ start_at: 1 }, { partialFilterExpression: { status: 'PENDING' }, name: 'venue_slot_pending_start' });
 
 export const VenueSlotModel = model<IVenueSlot>('VenueSlot', venueSlotSchema);

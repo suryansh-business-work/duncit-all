@@ -19,6 +19,16 @@ export const HostPodPendingViewDocument = gql(`
         place_detail
         venue_approval_status
         pod_type
+        host_venue {
+          name
+          address
+          landmark
+          google_place_id
+          image_urls
+          review_status
+          rejection_reason
+          closed
+        }
       }
       category_name
       expected_earnings
@@ -41,6 +51,18 @@ export const HostPodPendingViewDocument = gql(`
         whatsapp
         email
       }
+      request_update {
+        ...MobileHostVenueRequestFields
+      }
+    }
+  }
+`);
+
+/** A refused own venue, corrected and sent to Duncit again. */
+export const HostResubmitOwnVenueDocument = gql(`
+  mutation MobileHostResubmitOwnVenue($pod_doc_id: ID!, $input: HostResubmitPodInput!) {
+    hostResubmitPod(pod_doc_id: $pod_doc_id, input: $input) {
+      id
     }
   }
 `);

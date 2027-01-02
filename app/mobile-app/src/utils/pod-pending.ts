@@ -1,7 +1,7 @@
 /** Pure derivations for the post-create venue-approval waiting screen — kept
  * out of the components so every branch is unit-testable. mWeb twin (rule 27). */
 
-import { coverImageUrl } from '@duncit/utils';
+import { coverImageUrl, type HostVenueRequestKind } from '@duncit/utils';
 
 import { fallbackT, type Translate } from '@/i18n/fallback';
 
@@ -27,19 +27,24 @@ export interface ApprovalBadge {
 
 /** Venue-card badge for the slot decision. The screen stays reachable after
  * the venue decides, so every enum value maps to a badge. */
-export function approvalBadge(status?: string | null, t: Translate = fallbackT): ApprovalBadge {
+export function approvalBadge(
+  status?: string | null,
+  t: Translate = fallbackT,
+  update?: HostVenueRequestKind,
+): ApprovalBadge {
   if (status === 'APPROVED') {
     return { label: t('mweb.podPending.approvalApproved'), icon: 'check-circle', tone: 'success' };
   }
   if (status === 'DECLINED') {
-    return { label: t('mweb.podPending.approvalDeclined'), icon: 'cancel', tone: 'error' };
+    const key = update === 'EXPIRED' ? 'mweb.podPending.approvalExpired' : 'mweb.podPending.approvalDeclined';
+    return { label: t(key), icon: 'cancel', tone: 'error' };
   }
   return { label: t('mweb.podPending.approvalPending'), icon: 'schedule', tone: 'warning' };
 }
 
 /** The banner only ever shows a decision, never the clock the venue badge
  * uses — a pod still waiting keeps the same tick, just in amber. */
-export type PendingBannerIcon = 'check-circle' | 'cancel';
+export type PendingBannerIcon = 'check-circle' | 'cancel' | 'swap-horiz' | 'timer-off';
 
 export interface PendingBannerState {
   title: string;
@@ -53,7 +58,24 @@ export interface PendingBannerState {
 export function pendingBannerState(
   status?: string | null,
   t: Translate = fallbackT,
+  update?: HostVenueRequestKind,
 ): PendingBannerState {
+  if (update === 'COUNTERED' && status === 'PENDING') {
+    return {
+      title: t('mweb.podPending.bannerCounteredTitle'),
+      body: t('mweb.podPending.bannerCounteredBody'),
+      icon: 'swap-horiz',
+      tone: 'warning',
+    };
+  }
+  if (update === 'EXPIRED' && status === 'DECLINED') {
+    return {
+      title: t('mweb.podPending.bannerExpiredTitle'),
+      body: t('mweb.podPending.bannerExpiredBody'),
+      icon: 'timer-off',
+      tone: 'error',
+    };
+  }
   if (status === 'PENDING') {
     return {
       title: t('mweb.podPending.bannerTitle'),
@@ -79,9 +101,15 @@ export function pendingBannerState(
 }
 
 /** Pod-card "current status" line derived from the venue decision. */
-export function podPendingStatus(status?: string | null, t: Translate = fallbackT): string {
+export function podPendingStatus(
+  status?: string | null,
+  t: Translate = fallbackT,
+  update?: HostVenueRequestKind,
+): string {
   if (status === 'PENDING') return t('mweb.podPending.statusAwaitingVenue');
-  if (status === 'DECLINED') return t('mweb.podPending.statusVenueDeclined');
+  if (status === 'DECLINED') {
+    return t(update === 'EXPIRED' ? 'mweb.podPending.statusExpired' : 'mweb.podPending.statusVenueDeclined');
+  }
   return t('mweb.podPending.statusLive');
 }
 

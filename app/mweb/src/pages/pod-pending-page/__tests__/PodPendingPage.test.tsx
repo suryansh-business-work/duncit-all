@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { describe, expect, it, vi } from 'vitest';
@@ -8,6 +8,14 @@ import { HOST_POD_PENDING_VIEW, type PodPendingView } from '../queries';
 
 // Deterministic date output — the admin-configured formatter is covered by its
 // own suite; this test asserts the page wiring.
+vi.mock('../../../components/host-request-toast/HostRequestActions', () => ({
+  default: ({ venueId, update, onSent }: { venueId: string; update: { kind: string } | null; onSent: () => void }) => (
+    <button type="button" data-testid="host-request-actions" onClick={onSent}>
+      {`${venueId} ${update?.kind ?? 'none'}`}
+    </button>
+  ),
+}));
+
 vi.mock('../../../utils/dateFormat', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../../utils/dateFormat')>()),
   useDateFormat: () => ({
@@ -49,7 +57,25 @@ const view: PodPendingView = {
     whatsapp: '+91 90000 11111',
     email: 'admin@duncit.test',
   },
+  request_update: null,
 };
+
+const requestUpdate = (kind: 'COUNTERED' | 'REJECTED' | 'EXPIRED') => ({
+  __typename: 'HostVenueRequestUpdate',
+  kind,
+  pod_id: 'pod-doc-1',
+  pod_title: 'Sunset Rooftop Jam',
+  pod_type: 'PAID',
+  no_of_spots: 20,
+  venue_id: 'v1',
+  venue_name: 'The Loft',
+  start_at: '2026-08-12T12:30:00.000Z',
+  end_at: '2026-08-12T15:30:00.000Z',
+  reason: null,
+  happened_at: '2026-08-01T00:00:00.000Z',
+  auto_cancel_in_seconds: null,
+  terms: null,
+});
 
 const viewMock = (data: PodPendingView | null, error?: Error) => ({
   request: { query: HOST_POD_PENDING_VIEW, variables: { pod_doc_id: 'pod-doc-1' } },
@@ -128,8 +154,55 @@ describe('PodPendingPage (native PodPendingScreen twin, rule 27)', () => {
     expect(screen.queryByTestId('club-admin-card')).not.toBeInTheDocument();
   });
 
+  it('offers another venue after an auto-cancel, and re-reads once the new request is sent', async () => {
+    const cancelled = {
+      ...view,
+      pod: { ...view.pod, venue_approval_status: 'DECLINED' },
+      request_update: requestUpdate('EXPIRED'),
+    };
+    const again = { ...view, request_update: null };
+    renderPage([viewMock(cancelled), viewMock(again)]);
+
+    expect(await screen.findByTestId('host-request-actions')).toHaveTextContent('v1 EXPIRED');
+    expect(screen.getByText('Your request was cancelled automatically.')).toBeInTheDocument();
+    expect(screen.getByTestId('pod-pending-status')).toHaveTextContent('Cancelled: time ran out');
+    expect(screen.getByTestId('venue-pending-badge')).toHaveTextContent('Timed out');
+
+    fireEvent.click(screen.getByTestId('host-request-actions'));
+    expect(await screen.findByText('Your Pod will go live once the venue accepts your slot request.')).toBeInTheDocument();
+    expect(screen.queryByTestId('host-request-actions')).not.toBeInTheDocument();
+  });
+
+  it('offers another venue beside a counter, and after a refusal recorded before updates', async () => {
+    const first = renderPage([viewMock({ ...view, request_update: requestUpdate('COUNTERED') })]);
+    expect(await screen.findByTestId('host-request-actions')).toHaveTextContent('v1 COUNTERED');
+    expect(screen.getByText('The venue sent a counter offer.')).toBeInTheDocument();
+    first.unmount();
+
+    renderPage([viewMock({ ...view, pod: { ...view.pod, venue_approval_status: 'DECLINED' } })]);
+    expect(await screen.findByTestId('host-request-actions')).toHaveTextContent('v1 none');
+  });
+
   it('shows the query error message', async () => {
     renderPage([viewMock(null, new Error('Forbidden'))]);
     expect(await screen.findByTestId('pod-pending-error')).toHaveTextContent('Forbidden');
+  });
+
+  // No slot is asked of an external venue, so the page is not headed as a slot request.
+  it('is headed "Venue review" at an external venue', async () => {
+    const host_venue = {
+      __typename: 'PodHostVenue',
+      name: 'Chai Courtyard',
+      address: '7 Vibhuti Khand',
+      landmark: '',
+      google_place_id: null,
+      image_urls: [],
+      review_status: 'PENDING' as const,
+      rejection_reason: null,
+      closed: false,
+    };
+    renderPage([viewMock({ ...view, venue: null, pod: { ...view.pod, host_venue } })]);
+    expect(await screen.findByTestId('own-venue-review')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Venue review' })).toBeInTheDocument();
   });
 });

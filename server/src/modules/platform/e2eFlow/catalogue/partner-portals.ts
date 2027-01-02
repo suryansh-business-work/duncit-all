@@ -536,7 +536,7 @@ export const PARTNER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         description: 'The 10-minute sweep auto-declines PENDING requests whose slot has started.',
         steps: [
           ['Leave a PENDING request unanswered until after its slot start time', 'The request disappears from /venues/requests as soon as the start time passes'],
-          ['Wait for the next expiry sweep (every 10 minutes)', 'Slot returns to AVAILABLE with decision DECLINED and reason "Missed View Deadline by the Venue"; the pod goes offline as DECLINED'],
+          ['Wait for the next expiry sweep (every minute)', 'Slot returns to AVAILABLE with decision DECLINED and reason "Missed View Deadline by the Venue"; the pod goes offline as DECLINED'],
           ['Check notifications', 'The host is told; no "You declined a slot" message is sent to the venue owner; audit source is SYSTEM'],
         ],
       },

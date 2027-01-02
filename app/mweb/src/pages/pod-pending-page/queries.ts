@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import type { HostVenueRequestUpdate } from '@duncit/utils';
 
 /** Everything the post-create waiting screen renders — the pod summary, the
  * venue contact card (slot decision) and the club admin "need help" card.
@@ -20,6 +21,16 @@ export const HOST_POD_PENDING_VIEW = gql`
         place_detail
         venue_approval_status
         pod_type
+        host_venue {
+          name
+          address
+          landmark
+          google_place_id
+          image_urls
+          review_status
+          rejection_reason
+          closed
+        }
       }
       category_name
       expected_earnings
@@ -42,6 +53,28 @@ export const HOST_POD_PENDING_VIEW = gql`
         whatsapp
         email
       }
+      request_update {
+        kind
+        pod_id
+        pod_title
+        pod_type
+        no_of_spots
+        venue_id
+        venue_name
+        start_at
+        end_at
+        reason
+        happened_at
+        auto_cancel_in_seconds
+        terms {
+          model
+          rate
+          pets
+          offerings
+          note
+          space_label
+        }
+      }
     }
   }
 `;
@@ -61,6 +94,27 @@ export interface PodPendingVenue {
   lat: number | null;
   lng: number | null;
 }
+
+/** A pod at its host's own venue, as its hosts read it. */
+export interface PodPendingHostVenue {
+  name: string;
+  address: string;
+  landmark: string;
+  google_place_id: string | null;
+  image_urls: string[];
+  review_status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  rejection_reason: string | null;
+  /** The pod's date passed without an approval: it cannot be sent again. */
+  closed: boolean;
+}
+
+export const HOST_RESUBMIT_OWN_VENUE = gql`
+  mutation HostResubmitOwnVenue($pod_doc_id: ID!, $input: HostResubmitPodInput!) {
+    hostResubmitPod(pod_doc_id: $pod_doc_id, input: $input) {
+      id
+    }
+  }
+`;
 
 export interface PodPendingClubAdmin {
   user_id: string;
@@ -83,10 +137,14 @@ export interface PodPendingView {
     venue_approval_status: string;
     /** FREE / PAID — a free pod earns nothing, so the card says "Free pod". */
     pod_type: string;
+    /** Set when the pod is at its host's own venue, which Duncit reviews. */
+    host_venue?: PodPendingHostVenue | null;
   };
   category_name: string;
   expected_earnings: number;
   currency_symbol: string;
   venue: PodPendingVenue | null;
   club_admin: PodPendingClubAdmin | null;
+  /** The counter, rejection or auto-cancel waiting on the host, if any. */
+  request_update?: HostVenueRequestUpdate | null;
 }

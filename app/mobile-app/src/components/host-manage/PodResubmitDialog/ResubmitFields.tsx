@@ -11,29 +11,42 @@ import { ResubmitOfferSection } from './ResubmitOfferSection';
 interface ResubmitFieldsProps {
   form: ResubmitForm;
   venues: ResubmitVenueOption[];
+  /** Fast mode: only the venue, time and price; the pod's own details stay folded. */
+  folded?: boolean;
+  /** Fast mode: the last window, picked again when the venue is free for it. */
+  keepWindow?: { start: string; end: string };
 }
 
 /** Title, description, venue, the new offer to it, and media — the resubmission's fields. */
-export function ResubmitFields({ form, venues }: Readonly<ResubmitFieldsProps>) {
+export function ResubmitFields({
+  form,
+  venues,
+  folded = false,
+  keepWindow,
+}: Readonly<ResubmitFieldsProps>) {
   const { t } = useTranslation();
   const { control, setValue } = form;
   return (
     <>
-      <FormTextField
-        control={control}
-        name="pod_title"
-        label={t('mweb.common.title')}
-        required
-        hint={t('mweb.hostPodActions.resubmitTitleLengthHint')}
-      />
-      <FormTextField
-        control={control}
-        name="pod_description"
-        label={t('mweb.common.description')}
-        multiline
-        required
-        hint={t('mweb.hostPodActions.resubmitDescriptionLengthHint')}
-      />
+      {folded ? null : (
+        <>
+          <FormTextField
+            control={control}
+            name="pod_title"
+            label={t('mweb.common.title')}
+            required
+            hint={t('mweb.hostPodActions.resubmitTitleLengthHint')}
+          />
+          <FormTextField
+            control={control}
+            name="pod_description"
+            label={t('mweb.common.description')}
+            multiline
+            required
+            hint={t('mweb.hostPodActions.resubmitDescriptionLengthHint')}
+          />
+        </>
+      )}
       <Controller
         control={control}
         name="venue_id"
@@ -52,20 +65,22 @@ export function ResubmitFields({ form, venues }: Readonly<ResubmitFieldsProps>) 
           />
         )}
       />
-      <ResubmitOfferSection form={form} />
-      <Controller
-        control={control}
-        name="media_text"
-        render={({ field, fieldState }) => (
-          <MediaUploadField
-            value={field.value}
-            onChange={field.onChange}
-            error={fieldState.error?.message}
-            label={t('mweb.hostManage.media')}
-            cropKey={POD_COVER_CROP_KEY}
-          />
-        )}
-      />
+      <ResubmitOfferSection form={form} folded={folded} keepWindow={keepWindow} />
+      {folded ? null : (
+        <Controller
+          control={control}
+          name="media_text"
+          render={({ field, fieldState }) => (
+            <MediaUploadField
+              value={field.value}
+              onChange={field.onChange}
+              error={fieldState.error?.message}
+              label={t('mweb.hostManage.media')}
+              cropKey={POD_COVER_CROP_KEY}
+            />
+          )}
+        />
+      )}
     </>
   );
 }

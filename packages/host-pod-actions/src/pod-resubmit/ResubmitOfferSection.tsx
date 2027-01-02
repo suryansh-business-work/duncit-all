@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Controller, type UseFormReturn } from 'react-hook-form';
 import { FormControlLabel, Switch } from '@mui/material';
 import { FreeArrangementFields, VenueOfferAskFields } from '@duncit/forms';
@@ -12,6 +12,10 @@ import { useResubmitVenueTerms } from './useResubmitVenueTerms';
 
 interface Props {
   form: UseFormReturn<PodResubmitValues, unknown, PodResubmitValues>;
+  /** The fast mode: pets, and points already filled in, stay folded away. */
+  folded?: boolean;
+  /** A window to keep when the picked venue is free for it. */
+  keepWindow?: { start: string; end: string };
 }
 
 const PICKED = { shouldValidate: true } as const;
@@ -29,7 +33,7 @@ const FREE_NAMES = { reason: 'free_reason', details: 'free_details', accepted: '
  * to free bookings for initiatives; a Free carried over from a declined offer
  * is dropped once either reads as closed.
  */
-export default function ResubmitOfferSection({ form }: Readonly<Props>) {
+export default function ResubmitOfferSection({ form, folded = false, keepWindow }: Readonly<Props>) {
   const { t } = useAskTranslation();
   const { control, watch, setValue, formState } = form;
   const venueId = watch('venue_id');
@@ -42,10 +46,16 @@ export default function ResubmitOfferSection({ form }: Readonly<Props>) {
   useEffect(() => {
     if (closedToFree && pickedFree) setValue('venue_offer_model', '', PICKED);
   }, [closedToFree, pickedFree, setValue]);
-  const setWindow = (start: string, end: string) => {
-    setValue('offer_start', start, PICKED);
-    setValue('offer_end', end, PICKED);
-  };
+  const setWindow = useCallback(
+    (start: string, end: string) => {
+      setValue('offer_start', start, PICKED);
+      setValue('offer_end', end, PICKED);
+    },
+    [setValue]
+  );
+  // Points the last request already carried need no retyping; an empty list is asked for.
+  // Read from what the form started with, so typing never folds the field away.
+  const askNeeded = !folded || !formState.defaultValues?.offerings?.trim();
 
   return (
     <>
@@ -56,40 +66,45 @@ export default function ResubmitOfferSection({ form }: Readonly<Props>) {
         end={watch('offer_end')}
         error={formState.errors.offer_start?.message}
         onWindow={setWindow}
+        preferred={keepWindow}
       />
       {venueId && (
         <>
           <ResubmitSpotsField form={form} terms={terms} />
-          <Controller
-            control={control}
-            name="pets"
-            render={({ field }) => (
-              <FormControlLabel
-                control={
-                  <Switch
-                    checked={field.value}
-                    onChange={(event) => field.onChange(event.target.checked)}
-                    data-testid="pod-resubmit-pets"
-                  />
-                }
-                label={t('availability.offers.pets')}
-              />
-            )}
-          />
+          {!folded && (
+            <Controller
+              control={control}
+              name="pets"
+              render={({ field }) => (
+                <FormControlLabel
+                  control={
+                    <Switch
+                      checked={field.value}
+                      onChange={(event) => field.onChange(event.target.checked)}
+                      data-testid="pod-resubmit-pets"
+                    />
+                  }
+                  label={t('availability.offers.pets')}
+                />
+              )}
+            />
+          )}
           <OfferTermsFields control={control} allowFree={podFree && terms.freeBooking === true} />
-          <VenueOfferAskFields
-            control={control}
-            offeringsName="offerings"
-            noteName="note"
-            idPrefix="pod-resubmit"
-            required
-            labels={{
-              offerings: t('availability.offers.ask.offeringsLabel'),
-              offeringsHint: t('availability.offers.ask.offeringsHint'),
-              note: t('availability.offers.ask.noteLabel'),
-              noteHint: t('availability.offers.ask.noteHint', { vars: { max: VENUE_OFFER_ASK_LIMITS.note } }),
-            }}
-          />
+          {askNeeded && (
+            <VenueOfferAskFields
+              control={control}
+              offeringsName="offerings"
+              noteName="note"
+              idPrefix="pod-resubmit"
+              required
+              labels={{
+                offerings: t('availability.offers.ask.offeringsLabel'),
+                offeringsHint: t('availability.offers.ask.offeringsHint'),
+                note: t('availability.offers.ask.noteLabel'),
+                noteHint: t('availability.offers.ask.noteHint', { vars: { max: VENUE_OFFER_ASK_LIMITS.note } }),
+              }}
+            />
+          )}
         </>
       )}
       {free && <FreeArrangementFields control={control} names={FREE_NAMES} t={t} idPrefix="pod-resubmit" />}

@@ -54,6 +54,13 @@ import {
 } from './pod.products';
 import { insertPodWithFreeSlug, resolvePodSlugForCreate } from './pod.slug';
 import { freePodJustification } from './pod.free';
+import {
+  dropHostVenueAfterEdit,
+  HOST_VENUE_REVIEW_STATE,
+  hostVenueForCreate,
+  hostVenueForResubmit,
+} from './pod.hostVenue';
+import { queueHostVenueChecks } from '@modules/venues/hostVenue/hostVenue.checks';
 import { resyncCommissionOffers } from './pod.commissionOffers';
 import { offersForNextPod } from '@modules/engagement/commissionOffer/commissionOffer.live';
 import { claimOffersForPod, releaseOffersOfPod } from '@modules/engagement/commissionOffer/commissionOffer.usage';
@@ -172,6 +179,8 @@ export const podWriteMethods = {
       source: audit?.source ?? 'ADMIN',
     });
     const smartIncentive = await smartIncentiveForCreate(input);
+    // The host's own venue replaces every booking: no venue, slot or offer.
+    const hostVenue = await hostVenueForCreate(input, podMode, audit?.source);
 
     const { slotDoc, needsVenueApproval } = await resolveSlotForCreate(
       input,
@@ -180,7 +189,9 @@ export const podWriteMethods = {
       partnerRequestSlot?.requestId
     );
     const offer = await resolveVenueOfferForCreate(input, podMode, audit?.actorUserId);
-    const venueState = venueStateForCreate({ slotDoc, needsVenueApproval }, offer, autoPodSlot ?? partnerRequestSlot);
+    const venueState = hostVenue
+      ? HOST_VENUE_REVIEW_STATE
+      : venueStateForCreate({ slotDoc, needsVenueApproval }, offer, autoPodSlot ?? partnerRequestSlot);
 
     validateFutureDates(input.pod_date_time, input.pod_end_date_time, podMode === 'VIRTUAL');
     // After the slot / offer is resolved: either may have set the start.
@@ -202,6 +213,7 @@ export const podWriteMethods = {
       noOfSpots: input.no_of_spots ?? 0,
       venueId: venueLocation.venue_id,
       discount: commissionDiscount,
+      hostCommissionPct: hostVenue?.commission_pct,
       venueAmount: venueCostForCreate(offer, slotDoc, input.no_of_spots ?? 0, commissionDiscount),
       // An open slot freezes with the commission on top; an offer's quote, and a
       // held booking's agreed price, already include it. A held slot from before
@@ -270,6 +282,7 @@ export const podWriteMethods = {
         location_id: venueLocation.location_id,
         venue_id: venueLocation.venue_id,
         venue_slot_id: slotDoc ? slotDoc._id : null,
+        host_venue: hostVenue,
         club_id: input.club_id,
         zone_name: venueLocation.zone_name,
         pod_mode: podMode,
@@ -330,6 +343,8 @@ export const podWriteMethods = {
       note: audit?.note,
     });
 
+    if (hostVenue) queueHostVenueChecks(String(doc._id));
+
     // A virtual pod is live from birth with no venue slot to approve, so the slot
     // hooks that answer event requests never run for it — answer its hosts' here.
     if (podMode === 'VIRTUAL' && doc.is_active) fulfilEventRequestsForPod(doc);
@@ -342,7 +357,8 @@ export const podWriteMethods = {
     const userObjectId = new Types.ObjectId(userId);
     await assertActiveHost(userId);
     const podMode = normalizePodMode(input.pod_mode);
-    if (podMode === 'PHYSICAL') {
+    // Their own venue has no partner record to check; create() validates it.
+    if (podMode === 'PHYSICAL' && !input.host_venue) {
       await assertPartnerVenue(input, userObjectId);
     }
     // Arriving from a Pod Request: only its host, only on its confirmed slot.
@@ -421,6 +437,7 @@ export const podWriteMethods = {
     await assertPortalEditEconomics(editedPodView(doc, input, reroute), input, reroute, doc);
     await applyPodEditCore(doc, input);
     if (reroute) applyRerouteState(doc, input, reroute);
+    dropHostVenueAfterEdit(doc, input, !!reroute);
     await doc.save();
     if (reroute && booking) await claimRerouteSlot(doc, reroute, booking, source);
     await resyncCommissionOffers(doc);
@@ -472,6 +489,12 @@ export const podWriteMethods = {
     for (const field of HOST_RESUBMIT_BLOCKED_FIELDS) delete input[field];
 
     const nextMode = normalizePodMode(input.pod_mode ?? doc.pod_mode ?? 'PHYSICAL');
+    const hostVenue = await hostVenueForResubmit(doc, input, nextMode, userId);
+    delete input.host_venue;
+    // A review cannot approve a pod in the past, so one is not sent for review.
+    if (hostVenue) {
+      validateFutureDates(input.pod_date_time ?? doc.pod_date_time, input.pod_end_date_time ?? doc.pod_end_date_time);
+    }
     // Slot resolution mirrors create: the picked slot locks the pod window and
     // decides whether the venue must approve again.
     const slotInput: any = {
@@ -491,7 +514,7 @@ export const podWriteMethods = {
       venue_slot_id: slotInput.venue_slot_id,
       venue_offer: input.venue_offer,
       venue_booking: input.venue_booking,
-      venue_id: input.venue_id ?? (doc.venue_id ? String(doc.venue_id) : null),
+      venue_id: hostVenue ? null : input.venue_id ?? (doc.venue_id ? String(doc.venue_id) : null),
       no_of_spots: input.no_of_spots ?? doc.no_of_spots,
       pod_hosts_id: slotInput.pod_hosts_id,
       reroute_pod_id: String(doc._id),
@@ -513,12 +536,13 @@ export const podWriteMethods = {
     if (startMoves(input.pod_date_time, doc.pod_date_time)) {
       await assertPodMinAdvance(userId, input.pod_date_time);
     }
-    await applyResubmitPhysicalVenue(doc, input, slotDoc, nextMode, userId, !!offer);
+    // Their own venue replaces whatever partner venue the pod asked for before.
+    if (!hostVenue) await applyResubmitPhysicalVenue(doc, input, slotDoc, nextMode, userId, !!offer);
 
     // Same Step-4 economics guard as create, on the MERGED (input over stored)
     // values — a resubmitted paid pod must still cover its venue price and
     // leave the host a positive projected payout.
-    const docVenueId = doc.venue_id ? String(doc.venue_id) : null;
+    const docVenueId = !hostVenue && doc.venue_id ? String(doc.venue_id) : null;
     const resubmitVenueId = nextMode === 'PHYSICAL' ? (input.venue_id ?? docVenueId) : null;
     // On the offers the pod already holds and still would after this resubmit.
     const resubmitDiscount = discountForPod({
@@ -532,6 +556,7 @@ export const podWriteMethods = {
       noOfSpots: input.no_of_spots ?? doc.no_of_spots ?? 0,
       venueId: resubmitVenueId,
       discount: resubmitDiscount,
+      hostCommissionPct: hostVenue?.commission_pct,
       venueAmount: venueCostForCreate(offer, slotDoc, input.no_of_spots ?? doc.no_of_spots ?? 0, resubmitDiscount),
       commissionOnTop: !offer && !!slotDoc,
       minBusiness: await minBusinessForBooking(
@@ -569,20 +594,26 @@ export const podWriteMethods = {
 
     const before = snapshotPod(doc);
     doc.free_justification = freeJustification;
+    if (hostVenue) doc.venue_id = null;
     await applyPodEditCore(doc, input);
+    doc.host_venue = hostVenue;
     doc.min_paid_guests = minPaidGuests;
     // Resubmission state: a slot books instantly (confirmed, live); a
     // virtual / no-venue resubmission needs no venue at all.
     doc.venue_slot_id = slotDoc ? slotDoc._id : null;
-    const state = venueStateForCreate({ slotDoc, needsVenueApproval }, offer, null);
+    const state = hostVenue
+      ? HOST_VENUE_REVIEW_STATE
+      : venueStateForCreate({ slotDoc, needsVenueApproval }, offer, null);
     doc.venue_approval_status = state.approval satisfies PodVenueApproval;
     doc.is_active = !state.pending;
     // A fresh request: the last venue's refusal no longer speaks for this pod.
     doc.venue_decline_reason = null;
+    doc.venue_request_outcome = null;
     await doc.save();
     if (slotDoc) await holdOrBookForResubmit(doc, slotDoc, needsVenueApproval);
     if (offer) await placeOfferForResubmit(doc, offer);
     await resyncCommissionOffers(doc);
+    if (hostVenue) queueHostVenueChecks(String(doc._id));
     await podAuditService.record({
       pod: doc,
       action: 'RESUBMIT',

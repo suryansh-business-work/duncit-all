@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   approvalBadge,
   mailtoUrl,
+  pendingBannerState,
   pendingPodImage,
   podPendingStatus,
   telUrl,
@@ -48,6 +49,25 @@ describe('pod-pending helpers (native twin, rule 27)', () => {
     expect(podPendingStatus('PENDING')).toBe('Awaiting venue approval');
     expect(podPendingStatus('DECLINED')).toBe('Venue declined your slot request');
     expect(podPendingStatus('APPROVED')).toBe('Live');
+  });
+
+  it('words a counter and an auto-cancel apart from a wait and a refusal', () => {
+    expect(pendingBannerState('PENDING', undefined, 'COUNTERED')).toMatchObject({
+      title: 'The venue sent a counter offer.',
+      icon: 'swap',
+      tone: 'warning',
+    });
+    expect(pendingBannerState('DECLINED', undefined, 'EXPIRED')).toMatchObject({
+      title: 'Your request was cancelled automatically.',
+      icon: 'timer-off',
+      tone: 'error',
+    });
+    // An update only speaks for the state it belongs to.
+    expect(pendingBannerState('APPROVED', undefined, 'COUNTERED').tone).toBe('success');
+    expect(pendingBannerState('DECLINED', undefined, 'REJECTED').icon).toBe('cancel');
+    expect(pendingBannerState('PENDING', undefined, 'EXPIRED').icon).toBe('check-circle');
+    expect(approvalBadge('DECLINED', undefined, 'EXPIRED')).toEqual({ label: 'Timed out', icon: 'cancel', tone: 'error' });
+    expect(podPendingStatus('DECLINED', undefined, 'EXPIRED')).toBe('Cancelled: time ran out');
   });
 
   it('builds a map link from coordinates when geocoded, else name + address', () => {

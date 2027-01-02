@@ -1,9 +1,14 @@
 import type { ReactNode } from 'react';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
+
+import { HostRequestActions } from '@/components/host-request-toast/HostRequestActions';
+import { toHostUpdate } from '@/components/host-request-toast/toHostUpdate';
 
 import {
   ClubAdminCard,
+  OwnVenueReviewCard,
   PendingBanner,
   PodPendingSummaryCard,
   RefreshAction,
@@ -11,7 +16,7 @@ import {
   VenuePendingCard,
 } from '@/components/pod-pending';
 import { StackScreen } from '@/components/StackScreen';
-import { PodType } from '@/generated/graphql/graphql';
+import { PodType, PodVenueApproval } from '@/generated/graphql/graphql';
 import { usePodPendingView } from '@/hooks/usePodPendingView';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
@@ -39,6 +44,11 @@ export function PodPendingScreen() {
     refetch().catch(() => undefined);
   };
 
+  // Rejected, countered or cancelled by the clock: another venue, or a word with this one.
+  const update = view?.request_update ? toHostUpdate(view.request_update) : null;
+  const needsHost =
+    view?.pod.venue_approval_status === PodVenueApproval.Declined || update?.kind === 'COUNTERED';
+
   let body: ReactNode;
   if (isLoading) {
     body = <TipsLoader testID="pod-pending-loading" />;
@@ -52,9 +62,27 @@ export function PodPendingScreen() {
     body = (
       <RefreshScrollView
         flex={1}
-        contentContainerStyle={{ padding: 16, paddingBottom: 32, gap: 20 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 32,
+          gap: 20,
+        }}
       >
-        <PendingBanner status={view.pod.venue_approval_status} />
+        {/* The host's own venue waits on Duncit, not on a venue partner. */}
+        {view.pod.host_venue ? (
+          <OwnVenueReviewCard podId={view.pod.id} venue={view.pod.host_venue} onSent={refresh} />
+        ) : (
+          <PendingBanner status={view.pod.venue_approval_status} update={update?.kind} />
+        )}
+        {needsHost && view.venue ? (
+          <HostRequestActions
+            podId={view.pod.id}
+            update={update}
+            venueId={view.venue.venue_id}
+            onSent={refresh}
+          />
+        ) : null}
         <PodPendingSummaryCard view={view} />
         <VenueOfferCard
           podId={view.pod.id}
@@ -64,7 +92,11 @@ export function PodPendingScreen() {
           onAnswered={refresh}
         />
         {view.venue ? (
-          <VenuePendingCard venue={view.venue} status={view.pod.venue_approval_status} />
+          <VenuePendingCard
+            venue={view.venue}
+            status={view.pod.venue_approval_status}
+            update={update?.kind}
+          />
         ) : null}
         {view.club_admin ? <ClubAdminCard admin={view.club_admin} /> : null}
       </RefreshScrollView>
@@ -73,7 +105,7 @@ export function PodPendingScreen() {
 
   return (
     <StackScreen
-      title={t('mweb.podPending.title')}
+      title={t(view?.pod.host_venue ? 'mweb.hostVenue.pendingHeader' : 'mweb.podPending.title')}
       testID="pod-pending-screen"
       right={<RefreshAction refreshing={isRefreshing} onPress={refresh} />}
     >

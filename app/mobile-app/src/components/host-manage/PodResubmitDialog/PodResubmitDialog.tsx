@@ -1,13 +1,12 @@
 import { formResolver } from '../../../utils/form-resolver';
 import { useEffect, useMemo, useState } from 'react';
-import { Modal, ScrollView } from 'react-native';
-import { ModalSafeArea } from '@/components/ModalSafeArea';
-import { SHEET_SAFE_AREA } from '@/components/DuncitDialog/sheet-body';
 import { useForm } from 'react-hook-form';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
+import { hasHiddenQuickError, quickStartValues, type QuickResubmit } from '@duncit/utils';
 
-import { KeyboardScreen } from '@/components/KeyboardScreen';
-import { ModalThemeScope } from '@/components/ModalThemeScope';
+import { DuncitButton } from '@/components/DuncitButton';
+import { DuncitDialog } from '@/components/DuncitDialog';
 import { HostResubmitPodDocument, ResubmitVenuesDocument } from '@/graphql/host-manage';
 import { graphqlRequest } from '@/services/graphql.client';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -22,9 +21,9 @@ import {
   type VenueOfferPrefill,
 } from '../pod-resubmit.form';
 import { useTranslation } from '@/hooks/useTranslation';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { ResubmitFields } from './ResubmitFields';
+import { ResubmitModal } from './ResubmitModal';
 
 interface Props {
   pod: HostPodForResubmit | null;
@@ -36,6 +35,8 @@ interface Props {
    * the points and the note — so a new offer is an edit of the last one.
    */
   offerPrefill?: VenueOfferPrefill | null;
+  /** Fast mode: a bottom sheet asking only for the venue, time and price. */
+  quick?: QuickResubmit;
 }
 
 /** The prefill's own terms, as a value: a parent that rebuilds the object (or
@@ -59,7 +60,13 @@ const prefillKeyOf = (prefill: VenueOfferPrefill | null | undefined): string =>
  * what the host needs from it, update the details and send the offer again —
  * the same pod is reused, no new pod is created. RN twin of mWeb's
  * PodResubmitDialog. */
-export function PodResubmitDialog({ pod, onClose, onSaved, offerPrefill }: Readonly<Props>) {
+export function PodResubmitDialog({
+  pod,
+  onClose,
+  onSaved,
+  offerPrefill,
+  quick,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -70,16 +77,23 @@ export function PodResubmitDialog({ pod, onClose, onSaved, offerPrefill }: Reado
     () => (prefillKey ? (JSON.parse(prefillKey) as VenueOfferPrefill) : null),
     [prefillKey],
   );
+  const fast = !!quick;
+  const startValues = useMemo(() => {
+    const values = podResubmitInitialValues(pod, prefill);
+    return fast ? quickStartValues(values) : values;
+  }, [pod, prefill, fast]);
+  const [more, setMore] = useState(false);
   const form = useForm<PodResubmitValues, unknown, PodResubmitValues>({
     resolver: formResolver<PodResubmitValues>(schema),
-    defaultValues: podResubmitInitialValues(pod, prefill),
+    defaultValues: startValues,
   });
   const { handleSubmit, reset } = form;
 
   useEffect(() => {
-    reset(podResubmitInitialValues(pod, prefill));
+    reset(startValues);
     setError(null);
-  }, [pod, prefill, reset]);
+    setMore(false);
+  }, [startValues, reset]);
 
   useEffect(() => {
     if (!pod) return undefined;
@@ -94,98 +108,87 @@ export function PodResubmitDialog({ pod, onClose, onSaved, offerPrefill }: Reado
     };
   }, [pod]);
 
-  const submit = handleSubmit(async (values) => {
-    /* istanbul ignore next -- the dialog only mounts with a pod */
-    if (!pod) return;
-    setBusy(true);
-    setError(null);
-    try {
-      await graphqlRequest(
-        HostResubmitPodDocument,
-        { pod_doc_id: pod.id, input: buildHostResubmitInput(values) },
-        { auth: true },
-      );
-      onSaved();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t('mweb.hostManage.couldNotResubmitThePod'));
-    } finally {
-      setBusy(false);
-    }
-  });
+  const submit = handleSubmit(
+    async (values) => {
+      /* istanbul ignore next -- the dialog only mounts with a pod */
+      if (!pod) return;
+      setBusy(true);
+      setError(null);
+      try {
+        const input = buildHostResubmitInput(values);
+        await quick?.beforeSend?.(input);
+        await graphqlRequest(
+          HostResubmitPodDocument,
+          { pod_doc_id: pod.id, input },
+          { auth: true },
+        );
+        onSaved();
+      } catch (err) {
+        setError(err instanceof Error ? err.message : t('mweb.hostManage.couldNotResubmitThePod'));
+      } finally {
+        setBusy(false);
+      }
+    },
+    // A fault in a folded field would otherwise stop the send with nothing to see.
+    (errors) => setMore((open) => open || hasHiddenQuickError(errors)),
+  );
 
   const dismiss = busy ? undefined : onClose;
+  const footer = (
+    <ResubmitFooter
+      busy={busy}
+      onCancel={dismiss}
+      onSubmit={() => fireAndForget(submit())}
+      submitLabel={quick?.cta}
+    />
+  );
+  const body = (
+    <YStack gap={spacing.md} paddingBottom={6}>
+      {quick ? (
+        <Text testID="pod-resubmit-hint" fontSize={13} color="$muted">
+          {quick.hint}
+        </Text>
+      ) : null}
+      <ResubmitFields
+        form={form}
+        venues={venues.filter((venue) => venue.id !== quick?.excludeVenueId)}
+        folded={fast && !more}
+        keepWindow={quick?.keepWindow}
+      />
+      {quick && !more ? (
+        <DuncitButton
+          testID="pod-resubmit-more"
+          variant="ghost"
+          label={quick.moreLabel}
+          onPress={() => setMore(true)}
+        />
+      ) : null}
+      {error ? (
+        <Text role="alert" testID="pod-resubmit-error" fontSize={12.5} color="$danger">
+          {error}
+        </Text>
+      ) : null}
+    </YStack>
+  );
 
+  if (quick) {
+    return (
+      <DuncitDialog
+        open={!!pod}
+        onClose={() => dismiss?.()}
+        testID="pod-resubmit-dialog"
+        title={quick.title}
+        closeLabel={t('mweb.common.close')}
+        showCloseButton={false}
+        footer={footer}
+      >
+        {body}
+      </DuncitDialog>
+    );
+  }
   return (
-    <Modal visible={!!pod} transparent animationType="fade" onRequestClose={dismiss}>
-      <ModalThemeScope>
-        <KeyboardScreen flush>
-          <YStack
-            flex={1}
-            alignItems="center"
-            justifyContent="center"
-            testID="pod-resubmit-dialog"
-            onAccessibilityEscape={dismiss}
-          >
-            <YStack
-              pressStyle={PRESS_STYLE.surface}
-              importantForAccessibility="no"
-              role="button"
-              aria-label={t('mweb.common.close')}
-              onPress={dismiss}
-              position="absolute"
-              top={0}
-              left={0}
-              right={0}
-              bottom={0}
-              backgroundColor="rgba(0,0,0,0.5)"
-            />
-            <YStack
-              width="92%"
-              maxWidth={460}
-              maxHeight="88%"
-              backgroundColor="$background"
-              borderRadius={28}
-              padding={18}
-            >
-              <ModalSafeArea edges={[]} style={SHEET_SAFE_AREA}>
-                <Text
-                  testID="pod-resubmit-title"
-                  role="heading"
-                  fontSize={17}
-                  fontWeight="600"
-                  color="$color"
-                  paddingBottom={6}
-                >
-                  {t('mweb.hostPodActions.resubmitTitle')}
-                </Text>
-                <Text fontSize={12.5} color="$muted" paddingBottom={10}>
-                  {t('mweb.hostPodActions.resubmitHint')}
-                </Text>
-                <ScrollView showsVerticalScrollIndicator={false}>
-                  <YStack gap={12} paddingBottom={6}>
-                    <ResubmitFields form={form} venues={venues} />
-                    {error ? (
-                      <Text
-                        role="alert"
-                        testID="pod-resubmit-error"
-                        fontSize={12.5}
-                        color="$danger"
-                      >
-                        {error}
-                      </Text>
-                    ) : null}
-                  </YStack>
-                </ScrollView>
-                <ResubmitFooter
-                  busy={busy}
-                  onCancel={dismiss}
-                  onSubmit={() => fireAndForget(submit())}
-                />
-              </ModalSafeArea>
-            </YStack>
-          </YStack>
-        </KeyboardScreen>
-      </ModalThemeScope>
-    </Modal>
+    <ResubmitModal visible={!!pod} dismiss={dismiss} footer={footer}>
+      {body}
+    </ResubmitModal>
   );
 }

@@ -203,6 +203,35 @@ export const HOST_EMAILS: readonly EmailDef[] = [
   }),
 
   defineEmail({
+    slug: 'host-slot-expired',
+    name: 'Host: Venue Slot Request Timed Out',
+    description: 'The pod’s hosts, when a venue request cancels itself because nobody answered in time.',
+    audience: 'HOST',
+    category: 'notification',
+    fires: 'A venue slot request is cancelled automatically because the time ran out',
+    subject: 'Time ran out — {{pod_title}}',
+    footerNote: FOOTER.podHosted,
+    vars: [
+      v('name', 'The host’s first name.', 'Meera'),
+      v('pod_title', 'The pod’s title, as the heading names it.', 'Sunday Badminton Doubles'),
+      v('pod', 'The pod’s title again, for the details line.', 'Sunday Badminton Doubles'),
+      v('date', 'The date that was asked for, already formatted.', '24 Aug 2026'),
+      v('time', 'The time that was asked for, already formatted.', '7:00 AM'),
+      v('venue', 'The venue that was asked.', 'Sector 62 Sports Arena'),
+    ],
+    body: {
+      copyKey: 'email.hostSlotExpired',
+      nameVar: 'name',
+      tone: STOPPED,
+      calloutLabelKey: LABEL.pod,
+      calloutVar: 'pod_title',
+      rows: [...POD_ROWS, { labelKey: FIELD.venue, valueVar: 'venue' }],
+      ctaKey: CTA.openPartners,
+      ctaVar: 'app_url',
+    },
+  }),
+
+  defineEmail({
     slug: 'host-pod-published',
     name: 'Host: Pod Published',
     description: 'The host, when their pod goes live and a club admin is assigned to it.',

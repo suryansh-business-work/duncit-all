@@ -6,6 +6,7 @@ import type { PodPendingView } from '@/hooks/usePodPendingView';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formatMoney } from '@/utils/checkout-math';
 import { podScheduleLabel } from '@/utils/pod-format';
+import { toHostUpdate } from '@/components/host-request-toast/toHostUpdate';
 import { pendingPodImage, podPendingStatus } from '@/utils/pod-pending';
 import { InfoRowList, type InfoRowProps } from './InfoRow';
 import { PodCoverBox } from '@/components/WholePicture';
@@ -53,7 +54,18 @@ export function PodPendingSummaryCard({ view }: Readonly<{ view: PodPendingView 
   rows.push({
     icon: 'info',
     label: t('mweb.podPending.currentStatus'),
-    value: podPendingStatus(pod.venue_approval_status, t),
+    value:
+      pod.host_venue && pod.host_venue.review_status !== 'APPROVED'
+        ? t(
+            pod.host_venue.review_status === 'REJECTED'
+              ? 'mweb.hostVenue.statusRejected'
+              : 'mweb.hostVenue.statusPending',
+          )
+        : podPendingStatus(
+            pod.venue_approval_status,
+            t,
+            view.request_update ? toHostUpdate(view.request_update).kind : undefined,
+          ),
     testID: 'pod-pending-status',
   });
 

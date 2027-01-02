@@ -101,7 +101,7 @@ club-admin-only board renderable, but that is the narrow case, not the contract.
 
 ### What a surface adds to the scanner
 
-`TicketScanDialog` takes two optional props. `details` is rendered above the camera, for what
+`TicketScanDialog` takes two optional props. `details` is rendered under the camera, for what
 the surface knows about the pod at the door (mWeb's live bar shows the present/total count, the
 club admin and the support button there). `onScanned` is called after each scan the server
 accepted, so that count can be read again.
@@ -372,6 +372,25 @@ pets, pricing option, amount, points and note; a pricing option or amount it can
 the host to pick again. The terms are compared by value, so a parent that rebuilds the object on
 every render never resets what the host has typed. Changing the venue drops the window and the space
 with it. `podResubmitInitialValues(pod, prefill?)` is the same start, outside React.
+
+### Fast mode: `quick`
+
+`quick` (`QuickResubmit` from `@duncit/utils`) turns the same dialog into a sheet at the foot of the
+screen for a host answering a rejection, a counter or an auto-cancel: only the venue, the time and the
+price are asked, everything else carries over, and "more" (`moreLabel`) unfolds the rest. The venue in
+`excludeVenueId` is not offered, `keepWindow` is picked again when the new venue is free for it, and
+`beforeSend` runs with the input before it goes — the home card declines the open counter there, and a
+throw stops the send and shows why.
+
+```tsx
+<PodResubmitDialog
+  pod={pod}
+  offerPrefill={hostRequestPrefill(update)}
+  onClose={close}
+  onSaved={refetch}
+  quick={{ title, hint, cta, moreLabel, excludeVenueId: update.venue_id, keepWindow: { start: update.start_at, end: update.end_at } }}
+/>
+```
 
 ## The pod's media
 

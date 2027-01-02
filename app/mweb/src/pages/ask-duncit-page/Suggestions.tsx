@@ -5,6 +5,7 @@ import { alertText, suggestionText, type AskOrbState } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import AskOrb from './AskOrb';
 import type { Bootstrap } from './queries';
+import { AIRY } from '../../components/ui-standard/layout';
 
 interface BubblesProps {
   suggestions: Bootstrap['suggestions'];
@@ -16,7 +17,7 @@ interface BubblesProps {
 
 const LAYOUT_SX = {
   wrap: { flexWrap: 'wrap', justifyContent: 'center' },
-  scroll: { flexWrap: 'nowrap', overflowX: 'auto', px: 2, scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } },
+  scroll: { flexWrap: 'nowrap', overflowX: 'auto', px: AIRY.gutter, scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } },
 } as const;
 
 /** "What can I do?", "Check my account health"… — server-chosen for this role and page. */
@@ -55,7 +56,7 @@ export function AlertsBar({ alerts, onAsk }: Readonly<AlertsProps>) {
   const { t } = useTranslation();
   if (!alerts.length) return null;
   return (
-    <Stack sx={{ px: 2, pt: 1.5, gap: 1 }}>
+    <Stack sx={{ px: AIRY.gutter, pt: 1.5, gap: 1 }}>
       {alerts.map((alert) => (
         <Alert
           key={alert.id}

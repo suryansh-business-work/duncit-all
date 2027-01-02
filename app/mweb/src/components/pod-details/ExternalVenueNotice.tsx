@@ -1,8 +1,9 @@
 import { Alert, AlertTitle, Box, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import type { HostVenueView } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 
-const PHOTO_SX = { width: 112, height: 84, objectFit: 'cover', borderRadius: 1 } as const;
+const PHOTO_SX = { width: 112, height: 84, objectFit: 'cover', borderRadius: `${radii.xs}px` } as const;
 
 interface Props {
   venue: Pick<HostVenueView, 'name' | 'image_urls'>;

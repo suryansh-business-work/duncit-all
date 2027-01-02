@@ -2,6 +2,7 @@ import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Link, Stack, Typography } from '@mui/material';
 import StorefrontIcon from '@mui/icons-material/Storefront';
+import { radii } from '@duncit/auth-tokens';
 import { InfoRow } from '@duncit/ui';
 import SectionCard from './SectionCard';
 import { useTranslation } from './i18n/useTranslation';
@@ -30,7 +31,7 @@ const REVIEW_KEYS: Record<string, string> = {
   REJECTED: 'podDetailsPanel.hostVenue.rejected',
 };
 
-const PHOTO_SX = { width: 96, height: 72, objectFit: 'cover', borderRadius: 1, display: 'block' } as const;
+const PHOTO_SX = { width: 96, height: 72, objectFit: 'cover', borderRadius: `${radii.xs}px`, display: 'block' } as const;
 
 interface HostVenueDetail {
   pod: {

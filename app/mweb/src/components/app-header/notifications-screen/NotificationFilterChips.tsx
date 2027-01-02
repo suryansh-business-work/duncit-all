@@ -1,5 +1,6 @@
 import { Chip, Stack } from '@mui/material';
 import type { NotificationChip, NotificationFilterKey } from '@duncit/utils';
+import { AIRY } from '../../ui-standard/layout';
 
 interface Props {
   chips: NotificationChip[];
@@ -17,7 +18,7 @@ export default function NotificationFilterChips({ chips, value, onChange }: Read
       direction="row"
       spacing={1}
       sx={{
-        px: 2,
+        px: AIRY.gutter,
         pb: 1.25,
         overflowX: 'auto',
         flexWrap: 'nowrap',

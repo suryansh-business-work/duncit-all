@@ -131,7 +131,7 @@ export function CartScreen() {
       >
         <Text
           role="heading"
-          paddingHorizontal={16}
+          paddingHorizontal={spacing.screen}
           paddingTop={12}
           fontSize={20}
           fontWeight="600"

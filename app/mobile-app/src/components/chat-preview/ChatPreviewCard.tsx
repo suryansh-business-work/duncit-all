@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { chatPreviewAction, type ChatPreviewKind } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -52,7 +53,11 @@ export function ChatPreviewCard({
   const lockedHint = kind === 'POD' ? t('mweb.chat.podChatLocked') : t('mweb.chatRoom.joinToChat');
 
   return (
-    <YStack gap={10} paddingHorizontal={16} testID={`chat-preview-${kind.toLowerCase()}`}>
+    <YStack
+      gap={10}
+      paddingHorizontal={spacing.screen}
+      testID={`chat-preview-${kind.toLowerCase()}`}
+    >
       <XStack alignItems="center" justifyContent="space-between">
         <YStack>
           <Text role="heading" fontSize={18} fontWeight="700" color="$color">

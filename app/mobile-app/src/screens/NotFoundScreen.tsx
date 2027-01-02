@@ -3,6 +3,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AppBackground } from '@/components/AppBackground';
 import { DuncitButton } from '@/components/DuncitButton';
@@ -21,7 +22,14 @@ export function NotFoundScreen() {
     <YStack flex={1} testID="not-found-screen">
       <AppBackground />
       <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
-        <YStack flex={1} alignItems="center" justifyContent="center" gap={16} padding={24}>
+        <YStack
+          flex={1}
+          alignItems="center"
+          justifyContent="center"
+          gap={16}
+          padding={24}
+          paddingHorizontal={spacing.screen}
+        >
           <YStack
             width={96}
             height={96}

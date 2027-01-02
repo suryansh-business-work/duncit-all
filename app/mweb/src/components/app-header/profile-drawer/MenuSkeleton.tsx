@@ -69,7 +69,7 @@ export default function MenuSkeleton() {
 
       <Box
         sx={{
-          px: 2,
+          px: `${spacing.screen}px`,
           pb: 1.5,
           display: 'grid',
           gridTemplateColumns: 'repeat(2, 1fr)',

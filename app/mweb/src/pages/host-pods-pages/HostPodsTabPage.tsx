@@ -80,7 +80,7 @@ function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<
     );
   } else if (list.rows.length === 0) {
     body = (
-      <Stack spacing={1.5} sx={{ alignItems: 'center', py: 3, px: 2 }} data-testid={`${testId}-empty`}>
+      <Stack spacing={1.5} sx={{ alignItems: 'center', py: 3 }} data-testid={`${testId}-empty`}>
         <Typography sx={{ fontSize: 15, color: 'text.secondary', textAlign: 'center' }}>{t(tab.emptyKey)}</Typography>
         <DuncitButton component={RouterLink} to="/create-pod" variant="outlined" startIcon={<AddIcon />}>
           {t('studioMenu.pods.createFirst')}

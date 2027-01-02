@@ -71,7 +71,7 @@ function TutorialSearch({
   }, [search]);
 
   return (
-    <XStack marginHorizontal={16} alignItems="center" gap={8}>
+    <XStack marginHorizontal={spacing.screen} alignItems="center" gap={8}>
       <SearchPill
         testID="tutorials-search"
         ariaLabel={t('mweb.tutorials.searchLabel')}

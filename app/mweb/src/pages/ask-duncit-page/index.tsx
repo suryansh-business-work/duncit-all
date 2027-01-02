@@ -92,7 +92,7 @@ export default function AskDuncitPage() {
       {available ? (
         <>
           <AlertsBar alerts={bootstrap?.alerts ?? []} onAsk={send} />
-          {ai.loadError && <Alert severity="error" sx={{ mx: 2, mt: 1.5 }}>{t('askDuncit.errors.INTERNAL')}</Alert>}
+          {ai.loadError && <Alert severity="error" sx={{ mx: AIRY.gutter, mt: 1.5 }}>{t('askDuncit.errors.INTERNAL')}</Alert>}
           <MessageList
             messages={thread.messages}
             hasMore={thread.hasMore}

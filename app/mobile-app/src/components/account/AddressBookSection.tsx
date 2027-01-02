@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import type { ResultOf } from '@graphql-typed-document-node/core';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SwipeToDelete } from '@/animations/SwipeToDelete';
 import {
@@ -80,7 +81,7 @@ export function AddressBookSection() {
   };
 
   return (
-    <SurfaceCard testID="address-book-section" marginHorizontal={16} gap={4}>
+    <SurfaceCard testID="address-book-section" marginHorizontal={spacing.screen} gap={4}>
       <XStack alignItems="center" justifyContent="space-between" gap={8} marginBottom={4}>
         <Text
           testID="address-book-title"

@@ -3,6 +3,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ShareIcon from '@mui/icons-material/Share';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import BookmarkIcon from '@mui/icons-material/Bookmark';
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitIconButton } from '@duncit/buttons';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -44,8 +45,8 @@ export default function HeroOverlayActions({ onBack, saved, saveLoading, onToggl
       sx={{
         position: 'absolute',
         top: 16,
-        left: 16,
-        right: 16,
+        left: spacing.screen,
+        right: spacing.screen,
         zIndex: 2,
         alignItems: 'center',
         justifyContent: 'space-between',

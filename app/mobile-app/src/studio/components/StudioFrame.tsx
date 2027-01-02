@@ -30,7 +30,7 @@ export function StudioFrame({ testID, title, leading, bell = true, children }: R
     <YStack flex={1} testID={testID}>
       <AppBackground />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-        <XStack alignItems="center" gap={12} paddingHorizontal={16} paddingVertical={8}>
+        <XStack alignItems="center" gap={12} paddingHorizontal={spacing.screen} paddingVertical={8}>
           {leading}
           {title}
           {bell ? <NotificationsBell /> : null}

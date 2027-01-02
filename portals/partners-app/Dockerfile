@@ -57,6 +57,7 @@ COPY packages/logs/package.json ./packages/logs/
 COPY packages/shell/package.json ./packages/shell/
 COPY packages/fallback-icons/package.json ./packages/fallback-icons/
 COPY packages/app-settings/package.json ./packages/app-settings/
+COPY packages/auth-tokens/package.json ./packages/auth-tokens/
 COPY packages/datetime/package.json ./packages/datetime/
 COPY packages/i18n/package.json ./packages/i18n/
 COPY packages/geo/package.json ./packages/geo/

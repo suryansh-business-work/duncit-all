@@ -51,7 +51,13 @@ export function MarketingPreferenceScreen() {
       </Text>
     </RefreshScrollView>
   ) : (
-    <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+    <YStack
+      flex={1}
+      alignItems="center"
+      justifyContent="center"
+      padding={24}
+      paddingHorizontal={spacing.screen}
+    >
       <Text testID="marketing-preference-error" role="alert" color="$muted">
         {t('privacy.marketing.loadFailed')}
       </Text>

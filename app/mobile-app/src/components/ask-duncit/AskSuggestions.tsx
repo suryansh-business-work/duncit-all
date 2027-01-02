@@ -93,7 +93,7 @@ export function AskAlertsBar({
   const { t } = useTranslation();
   if (!alerts.length) return null;
   return (
-    <YStack gap={8} paddingHorizontal={16} paddingTop={12}>
+    <YStack gap={8} paddingHorizontal={spacing.screen} paddingTop={12}>
       {alerts.map((alert) => (
         <XStack
           key={alert.id}
@@ -133,7 +133,7 @@ export function AskEmptyState({
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
     >
-      <YStack alignItems="center" gap={16} paddingVertical={16} paddingHorizontal={16}>
+      <YStack alignItems="center" gap={16} paddingVertical={16} paddingHorizontal={spacing.screen}>
         <AskOrb state={orb} />
         <YStack alignItems="center" gap={8} paddingHorizontal={8}>
           <YStack alignItems="center">

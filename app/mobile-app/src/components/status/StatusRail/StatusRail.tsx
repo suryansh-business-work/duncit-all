@@ -1,3 +1,4 @@
+import { spacing } from '@duncit/auth-tokens';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { ScrollRail } from '@/components/ScrollRail';
 import { AdCard } from '@/components/ads/AdCard';
@@ -34,7 +35,7 @@ export function StatusRail({ userPhoto }: Readonly<StatusRailProps>) {
       <ScrollRail
         testID="status-rail-scroll"
         gap={16}
-        paddingHorizontal={20}
+        paddingHorizontal={spacing.screen}
         arrows={false}
         alignItems="flex-start"
       >

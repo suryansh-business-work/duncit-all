@@ -21,8 +21,8 @@ export function PodHistoryTabs({ tab, counts, onChange }: Readonly<Props>) {
       horizontal
       showsHorizontalScrollIndicator={false}
       aria-label={t('mweb.podHistory.tabsAria')}
-      style={{ flexGrow: 0, marginRight: -spacing.lg }}
-      contentContainerStyle={{ gap: spacing.sm, paddingRight: spacing.lg }}
+      style={{ flexGrow: 0, marginRight: -spacing.screen }}
+      contentContainerStyle={{ gap: spacing.sm, paddingRight: spacing.screen }}
     >
       {POD_HISTORY_TABS.map((value) => {
         const on = tab === value;

@@ -27,7 +27,6 @@ export default function AuthScreenFrame({ children, center }: Readonly<Props>) {
         zIndex: 1,
         width: '100%',
         maxWidth: 420,
-        px: 1,
         animation: `${rise} 0.4s cubic-bezier(.2,.7,.2,1) both`,
         flex: '1 0 auto',
         display: 'flex',

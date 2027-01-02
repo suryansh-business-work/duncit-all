@@ -16,6 +16,7 @@ import {
   ResolveConfirmModal,
   SupportFeedbackModal,
 } from '@/components/support-chat/SupportChatModals';
+import { SIDE_PAD, STATE_PAD } from '@/components/ui-standard';
 import { useTicketDetails } from '@/hooks/useUnifiedTickets';
 import { useAppSettings } from '@/hooks/useAppSettings';
 import { TranscriptFormat } from '@/generated/graphql/graphql';
@@ -130,7 +131,7 @@ export function TicketDetailsScreen() {
             testID="ticket-reply-error"
             color="$danger"
             fontSize={12}
-            paddingHorizontal={16}
+            {...SIDE_PAD}
           >
             {a.error}
           </Text>
@@ -149,7 +150,7 @@ export function TicketDetailsScreen() {
     );
   } else {
     ticketBody = (
-      <Text testID="ticket-details-missing" textAlign="center" color="$muted" padding={24}>
+      <Text testID="ticket-details-missing" textAlign="center" color="$muted" {...STATE_PAD}>
         This ticket is unavailable.
       </Text>
     );

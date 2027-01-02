@@ -3,6 +3,7 @@ import { auth } from '@duncit/auth-tokens';
 import AuthModeToggle from './AuthModeToggle';
 import { useAuthFit } from '../hooks/useAuthFit';
 import { useBrandingAssets } from '../hooks/useBrandingAssets';
+import { AIRY } from './ui-standard/layout';
 
 interface Props {
   children: React.ReactNode;
@@ -34,7 +35,7 @@ export default function AuthBackground({ children }: Readonly<Props>) {
           xs: `calc(${theme.spacing(2)} + ${BANNER_OFFSET})`,
           sm: `calc(${theme.spacing(4)} + ${BANNER_OFFSET})`,
         },
-        px: 2,
+        px: AIRY.gutter,
         overflowY: 'auto',
         // The hero band is 100vw; a desktop scrollbar must not add a sideways scroll.
         overflowX: 'hidden',

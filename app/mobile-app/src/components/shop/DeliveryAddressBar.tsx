@@ -3,6 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { deliveryAddressLine } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -53,7 +54,7 @@ export function DeliveryAddressBar({
     );
   } else if (failed && addresses.length === 0) {
     status = (
-      <YStack paddingHorizontal={16} paddingBottom={16}>
+      <YStack paddingHorizontal={spacing.screen} paddingBottom={16}>
         <LoadErrorNotice
           testID="delivery-address-error"
           message={t('mweb.shop.addressesLoadError')}
@@ -66,7 +67,7 @@ export function DeliveryAddressBar({
     status = (
       <Text
         testID="delivery-address-empty"
-        paddingHorizontal={16}
+        paddingHorizontal={spacing.screen}
         paddingBottom={16}
         fontSize={14}
         color="$muted"
@@ -77,7 +78,7 @@ export function DeliveryAddressBar({
   }
 
   return (
-    <YStack paddingHorizontal={16} paddingBottom={4}>
+    <YStack paddingHorizontal={spacing.screen} paddingBottom={4}>
       <XStack
         testID="shop-delivery-address"
         role="button"

@@ -2,6 +2,7 @@ import { ButtonBase, Stack } from '@mui/material';
 import { radii, spacing } from '@duncit/auth-tokens';
 import { POD_HISTORY_TABS, type PodHistoryTab } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import { AIRY } from '../../components/ui-standard/layout';
 
 interface Props {
   tab: PodHistoryTab;
@@ -22,8 +23,8 @@ export default function PodHistoryTabs({ tab, counts, onChange }: Readonly<Props
         gap: `${spacing.sm}px`,
         overflowX: 'auto',
         flexShrink: 0,
-        mr: -2,
-        pr: 2,
+        mr: -AIRY.gutter,
+        pr: AIRY.gutter,
         scrollbarWidth: 'none',
       }}
     >

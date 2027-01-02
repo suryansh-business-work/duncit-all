@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -28,7 +29,7 @@ export function ChatRetentionNotice({ deletesAt, retentionDays }: Readonly<Props
       alignItems="center"
       justifyContent="center"
       gap={6}
-      paddingHorizontal={16}
+      paddingHorizontal={spacing.screen}
       paddingBottom={8}
     >
       <MaterialIcons name="schedule" size={14} color={muted} />

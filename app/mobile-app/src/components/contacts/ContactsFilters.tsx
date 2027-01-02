@@ -4,6 +4,7 @@ import { Input, Text, XStack, YStack } from 'tamagui';
 import type { ContactsScope } from '@/hooks/useContacts';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 const SCOPES: ContactsScope[] = ['all', 'nearby', 'invite'];
@@ -27,7 +28,7 @@ export function ContactsFilters({ scope, onScope, search, onSearch }: Readonly<P
     invite: t('mweb.contacts.filterInvite'),
   };
   return (
-    <YStack gap={10} paddingHorizontal={16}>
+    <YStack gap={10} paddingHorizontal={spacing.screen}>
       <XStack testID="contacts-scope-tabs" role="tablist" gap={8}>
         {SCOPES.map((value) => {
           const selected = scope === value;

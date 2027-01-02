@@ -83,7 +83,7 @@ export function MembershipPlanCards({
           <PlanCard key={plan.id} plan={plan} accent={plan.accent_color || '$accent'} />
         ))}
       </ScrollView>
-      <Text paddingHorizontal={16} fontSize={12} color="$muted">
+      <Text paddingHorizontal={spacing.screen} fontSize={12} color="$muted">
         {t('mweb.membership.ctaDisabledHint')}
       </Text>
     </YStack>

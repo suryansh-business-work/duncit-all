@@ -35,7 +35,11 @@ export function AiUsageScreen() {
           {t('aiLimits.page.subtitle')}
         </Text>
         {usage ? <AiUsagePanel usage={usage} onRequest={() => setAsking(true)} /> : null}
-        {!usage && isLoading ? <ListSkeleton /> : null}
+        {!usage && isLoading ? (
+          <YStack marginHorizontal={-spacing.screen}>
+            <ListSkeleton />
+          </YStack>
+        ) : null}
         {!usage && failed ? (
           <YStack gap={12} testID="ai-usage-error">
             <Text role="alert" fontSize={14} color="$danger">

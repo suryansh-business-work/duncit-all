@@ -1,5 +1,7 @@
 import { screen } from '@testing-library/react-native';
+import { radii } from '@duncit/auth-tokens';
 
+import { AppImage } from '@/components/AppImage';
 import { ExternalVenueNotice } from '@/components/details/ExternalVenueNotice';
 import { renderWithProviders } from '@/utils/test-utils';
 
@@ -12,6 +14,11 @@ describe('the external venue notice', () => {
     expect(screen.getByText('External venue, chosen by the host')).toBeOnTheScreen();
     expect(screen.getByText(/Duncit does not own or manage it\./)).toBeOnTheScreen();
     expect(screen.getAllByLabelText('Photo of Chai Courtyard')).toHaveLength(2);
+    // A photo's corner is the smallest radius token (4px).
+    expect(screen.UNSAFE_getAllByType(AppImage).map((p) => p.props.style.borderRadius)).toEqual([
+      radii.xs,
+      radii.xs,
+    ]);
   });
 
   it.each([

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   DICTATION_KEYS,
   endAskDuncitDictation,
@@ -86,7 +87,7 @@ export function AskComposer(props: Readonly<Props>) {
 
   return (
     <YStack
-      paddingHorizontal={16}
+      paddingHorizontal={spacing.screen}
       paddingTop={8}
       paddingBottom={8}
       gap={8}

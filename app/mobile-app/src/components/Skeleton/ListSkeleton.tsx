@@ -1,4 +1,5 @@
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SkeletonCard } from '@/components/Skeleton/SkeletonCard';
 import { useLoadingRegion } from '@/components/Skeleton/useLoadingRegion';
@@ -7,7 +8,7 @@ import { useLoadingRegion } from '@/components/Skeleton/useLoadingRegion';
 export function ListSkeleton({ count = 4, testID }: Readonly<{ count?: number; testID?: string }>) {
   const region = useLoadingRegion();
   return (
-    <YStack padding={16} gap={14} testID={testID} {...region}>
+    <YStack padding={16} paddingHorizontal={spacing.screen} gap={14} testID={testID} {...region}>
       {Array.from({ length: count }, (_, i) => `list-card-${i}`).map((key) => (
         <SkeletonCard key={key} height={120} />
       ))}

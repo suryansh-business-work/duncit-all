@@ -1,6 +1,7 @@
 import { useCallback, useMemo, type ReactElement } from 'react';
 import { FlatList, Platform, type ListRenderItemInfo } from 'react-native';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { InvitableContact } from '@duncit/utils';
 
 import { ContactRow } from '@/components/contacts/ContactRow';
@@ -20,7 +21,7 @@ const CARD_RADIUS = 24;
 /** A hairline between two rows, inset past the avatar, on the card's fill. */
 function Separator() {
   return (
-    <YStack marginHorizontal={16} backgroundColor="$surface">
+    <YStack marginHorizontal={spacing.screen} backgroundColor="$surface">
       <YStack height={1} marginLeft={72} backgroundColor="$borderColor" />
     </YStack>
   );
@@ -69,7 +70,7 @@ export function ContactsFeed({
   const renderItem = useCallback(
     ({ item, index }: ListRenderItemInfo<FeedRow>) => (
       <YStack
-        marginHorizontal={16}
+        marginHorizontal={spacing.screen}
         backgroundColor="$surface"
         overflow="hidden"
         borderTopLeftRadius={index === 0 ? CARD_RADIUS : 0}

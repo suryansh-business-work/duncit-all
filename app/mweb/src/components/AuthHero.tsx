@@ -5,6 +5,7 @@ import { auth, radii } from '@duncit/auth-tokens';
 import { useBrandingAssets } from '../hooks/useBrandingAssets';
 import { useThemeTokens } from '../hooks/useThemeTokens';
 import { buildTheme } from '../theme';
+import { AIRY } from './ui-standard/layout';
 
 const { scrim } = auth.hero;
 /** The ground's rounded lip that rises over the photo's darkened foot. */
@@ -102,9 +103,9 @@ export default function AuthHero({ room, gap, children }: Readonly<Props>) {
           the heading's lead inherits the light page's dark body ink onto the scrim. */}
         <Box
           data-testid="auth-hero-ground"
-          sx={{ position: 'relative', bgcolor: scrim.ground, color: 'text.primary', px: 2, pb: `${gap + LIP}px` }}
+          sx={{ position: 'relative', bgcolor: scrim.ground, color: 'text.primary', px: AIRY.gutter, pb: `${gap + LIP}px` }}
         >
-          <Box sx={{ width: '100%', maxWidth: 420, mx: 'auto', px: 1 }}>{children}</Box>
+          <Box sx={{ width: '100%', maxWidth: 420, mx: 'auto' }}>{children}</Box>
         </Box>
       </ThemeProvider>
       <Box

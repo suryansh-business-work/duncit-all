@@ -1,7 +1,7 @@
 import { Box, IconButton, Paper, Slide, Stack, Typography, keyframes } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
-import { radii } from '@duncit/auth-tokens';
+import { radii, spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { RADIUS } from '../../../theme';
@@ -101,8 +101,8 @@ export default function CartReminderNudge({
         sx={{
           position: 'fixed',
           zIndex: (theme) => theme.zIndex.snackbar,
-          left: 16,
-          right: 16,
+          left: spacing.screen,
+          right: spacing.screen,
           mx: 'auto',
           maxWidth: 480,
           bottom:

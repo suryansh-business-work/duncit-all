@@ -48,7 +48,7 @@ export default function LocationAsk({ open, locating, onAllow, onManual }: Reado
       <ErrorBoundary>
         <Stack
           data-testid="location-ask"
-          sx={{ minHeight: '100%', width: '100%', maxWidth: 480, mx: 'auto', px: `${spacing.xl}px`, pt: `${spacing.xl}px`, pb: `${spacing.xxl}px` }}
+          sx={{ minHeight: '100%', width: '100%', maxWidth: 480, mx: 'auto', px: `${spacing.screen}px`, pt: `${spacing.xl}px`, pb: `${spacing.xxl}px` }}
         >
           <Stack sx={{ flex: 1, alignItems: 'center', textAlign: 'center' }}>
             <Stack sx={{ width: '100%', alignItems: 'center', mt: 'min(70px, 8vh)', mb: `${spacing.xl}px` }}>

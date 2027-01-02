@@ -1,6 +1,7 @@
 import { Fragment, useMemo, useState, type ComponentProps, type ReactNode, type RefObject } from 'react';
 import { Badge, Box, Chip, Fab, Typography } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { spacing } from '@duncit/auth-tokens';
 import { chatGroupEdges, isNewerChatLine, type ChatGroupEdges } from '@duncit/utils';
 import ChatHistoryTop from '../../../components/chat-history/ChatHistoryTop';
 import { useScrollUpHistory } from '../../../components/chat-history/useScrollUpHistory';
@@ -177,7 +178,7 @@ export default function ChatMessageList({
               : t('mweb.common.jumpToLatest')
           }
           onClick={follow.jumpToLatest}
-          sx={{ position: 'absolute', right: 16, bottom: 12 }}
+          sx={{ position: 'absolute', right: spacing.screen, bottom: 12 }}
         >
           <Badge badgeContent={follow.unread} color="secondary" max={99}>
             <KeyboardArrowDownIcon />

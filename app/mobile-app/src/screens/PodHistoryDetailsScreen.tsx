@@ -8,6 +8,7 @@ import { isBackoutMaxed } from '@duncit/utils';
 
 import { PodHistoryDetails, PodHistoryDialogs } from '@/components/pod-history';
 import { StackScreen } from '@/components/StackScreen';
+import { STATE_PAD } from '@/components/ui-standard';
 import { useDetailNav } from '@/hooks/useDetailNav';
 import {
   usePodBackout,
@@ -119,7 +120,7 @@ export function PodHistoryDetailsScreen() {
     body = <TipsLoader testID="pod-history-details-loading" />;
   } else if (error) {
     body = (
-      <Text role="alert" testID="pod-history-details-error" padding={24} color="$danger">
+      <Text role="alert" testID="pod-history-details-error" {...STATE_PAD} color="$danger">
         {toErrorMessage(error)}
       </Text>
     );
@@ -169,7 +170,7 @@ export function PodHistoryDetailsScreen() {
     );
   } else {
     body = (
-      <Text testID="pod-history-details-missing" padding={24} color="$muted">
+      <Text testID="pod-history-details-missing" {...STATE_PAD} color="$muted">
         {t('mweb.podHistory.notFound')}
       </Text>
     );
@@ -178,7 +179,6 @@ export function PodHistoryDetailsScreen() {
   return (
     <StackScreen title={t('mweb.podHistory.bookingTitle')} testID="pod-history-details-screen">
       {body}
-
       <PodHistoryDialogs
         backoutOpen={backoutOpen}
         rejoinOpen={rejoinOpen}

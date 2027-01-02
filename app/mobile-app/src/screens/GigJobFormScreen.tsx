@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   emptyGigJobValues,
   gigJobToValues,
@@ -104,7 +105,9 @@ export function GigJobFormScreen() {
       testID="gig-form-screen"
     >
       {state ? (
-        <YStack padding={16}>{state}</YStack>
+        <YStack padding={16} paddingHorizontal={spacing.screen}>
+          {state}
+        </YStack>
       ) : (
         <GigJobEditor
           initial={job ? gigJobToValues(job) : emptyGigJobValues(context.viewer)}

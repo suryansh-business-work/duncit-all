@@ -1,4 +1,5 @@
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { roleLabelKey } from '@duncit/utils';
 
 import { useGoBack } from '@/hooks/useGoBack';
@@ -31,7 +32,7 @@ export function AskHeader({
   const { t } = useTranslation();
   const goBack = useGoBack();
   return (
-    <XStack alignItems="center" gap={6} paddingHorizontal={16} paddingVertical={8}>
+    <XStack alignItems="center" gap={6} paddingHorizontal={spacing.screen} paddingVertical={8}>
       <AskBackButton onPress={goBack} />
       <YStack flex={1} minWidth={0} paddingLeft={2}>
         <XStack alignItems="center" gap={6} minWidth={0}>

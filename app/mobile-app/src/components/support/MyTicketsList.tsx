@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SectionHeader } from '@/components/SectionHeader';
 import { ListSkeleton } from '@/components/Skeleton';
@@ -123,7 +124,9 @@ export function MyTicketsList() {
       </XStack>
 
       {isLoading && tickets.length === 0 ? (
-        <ListSkeleton testID="my-tickets-loading" count={2} />
+        <YStack marginHorizontal={-spacing.screen}>
+          <ListSkeleton testID="my-tickets-loading" count={2} />
+        </YStack>
       ) : (
         listBody
       )}

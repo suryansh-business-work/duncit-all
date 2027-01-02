@@ -46,7 +46,12 @@ export function CheckoutScreen() {
     );
   } else {
     checkoutBody = (
-      <Text testID="checkout-unavailable" padding={24} color="$muted">
+      <Text
+        testID="checkout-unavailable"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$muted"
+      >
         {t('mweb.checkout.unavailable')}
       </Text>
     );

@@ -10,6 +10,7 @@ import { podPriceLabel } from '../../utils/podPrice';
 import { formatDateTime } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 import { mediaScrimSx } from '../../theme/mediaScrim';
+import { AIRY } from '../../components/ui-standard/layout';
 
 interface Props {
   pod: any;
@@ -81,7 +82,7 @@ export default function ExplorePodOverlay({ pod, club, location }: Readonly<Prop
         left: 0,
         right: 0,
         bottom: 0,
-        pl: 2,
+        pl: AIRY.gutter,
         pr: 10,
         // Down to the screen's foot, so the scrim also grounds the join bar.
         pb: 'calc(var(--duncit-bottom-nav-overlay-offset, 88px) + 106px)',

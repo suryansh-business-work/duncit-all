@@ -58,7 +58,7 @@ export function LocationAsk({ locating, onAllow, onManual, children }: Readonly<
                 width="100%"
                 maxWidth={480}
                 alignSelf="center"
-                paddingHorizontal={spacing.xl}
+                paddingHorizontal={spacing.screen}
                 paddingTop={spacing.xl}
                 paddingBottom={spacing.xxl}
               >

@@ -16,6 +16,7 @@ import NotificationsHero from './NotificationsHero';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { SURFACE_SX } from '../../../theme';
 import { HEADER_BUTTON_SX } from '../../../pages/support-chat/calmStyles';
+import { AIRY } from '../../ui-standard/layout';
 
 interface NotificationsScreenProps {
   open: boolean;
@@ -105,7 +106,7 @@ export default function NotificationsScreen({
           spacing={1.5}
           sx={{
             alignItems: "center",
-            px: 2,
+            px: AIRY.gutter,
             py: 1.25,
             flexShrink: 0
           }}>
@@ -154,7 +155,7 @@ export default function NotificationsScreen({
 
         {/* minHeight: 0 lets a flex child actually scroll — without it the
             item's automatic minimum size keeps it as tall as its content. */}
-        <Box sx={{ px: 2, pb: 3, flex: 1, minHeight: 0, overflowY: 'auto' }}>
+        <Box sx={{ px: AIRY.gutter, pb: 3, flex: 1, minHeight: 0, overflowY: 'auto' }}>
           {visible.length === 0 && (
             <Paper data-testid="notifications-empty" role="status" sx={{ ...SURFACE_SX, p: 3, textAlign: 'center' }}>
               <Typography variant="body2" sx={{

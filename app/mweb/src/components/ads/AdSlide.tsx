@@ -7,6 +7,7 @@ import { openAdLink } from './adClick';
 import type { PublicAd } from './useActiveAds';
 import { useTranslation } from '../../i18n/useTranslation';
 import { mediaScrimSx } from '../../theme/mediaScrim';
+import { AIRY } from '../ui-standard/layout';
 
 /** A full-viewport sponsored slide for the Explore reel: cover media with a
  * bottom gradient carrying the Sponsored chip, title and an optional
@@ -26,7 +27,7 @@ export default function AdSlide({ ad }: Readonly<{ ad: PublicAd }>) {
           left: 0,
           right: 0,
           bottom: 0,
-          px: 2,
+          px: AIRY.gutter,
           pb: 'calc(env(safe-area-inset-bottom) + 24px)',
           ...mediaScrimSx('bottom'),
           color: 'common.white'

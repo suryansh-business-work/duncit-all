@@ -5,6 +5,7 @@ import {
   ScrollView as RNScrollView,
 } from 'react-native';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -124,7 +125,7 @@ function LiveChatContent() {
             testID="chat-ticket-no"
             fontSize={12}
             color="$muted"
-            paddingHorizontal={16}
+            paddingHorizontal={spacing.screen}
             paddingTop={8}
           >
             {session.ticket_no} · {closed ? 'Resolved' : 'Open'}
@@ -158,7 +159,7 @@ function LiveChatContent() {
             role="alert"
             color="$danger"
             fontSize={12}
-            paddingHorizontal={16}
+            paddingHorizontal={spacing.screen}
           >
             {sendError}
           </Text>

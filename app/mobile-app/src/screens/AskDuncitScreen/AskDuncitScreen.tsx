@@ -19,6 +19,7 @@ import {
 } from '@/components/ask-duncit/AskSuggestions';
 import { AskUnready } from '@/components/ask-duncit/AskUnready';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
+import { SIDE_PAD, STATE_PAD } from '@/components/ui-standard';
 import { useAskDuncit } from '@/hooks/useAskDuncit';
 import { useAskDuncitVoice } from '@/hooks/useAskDuncitVoice';
 import { useAiSwitchedOff } from '@/hooks/useAiSwitchedOff';
@@ -102,7 +103,7 @@ export function AskDuncitScreen() {
             <>
               <AskAlertsBar alerts={bootstrap.alerts} onAsk={send} />
               {ai.loadError && (
-                <Text color="$danger" paddingHorizontal={16} paddingTop={12} role="alert">
+                <Text color="$danger" {...SIDE_PAD} paddingTop={12} role="alert">
                   {t('askDuncit.errors.INTERNAL')}
                 </Text>
               )}
@@ -135,7 +136,7 @@ export function AskDuncitScreen() {
                 <Text
                   color="$danger"
                   fontSize={13}
-                  paddingHorizontal={16}
+                  {...SIDE_PAD}
                   paddingBottom={8}
                   role="alert"
                   onPress={clearError}
@@ -164,7 +165,7 @@ export function AskDuncitScreen() {
               />
             </>
           ) : (
-            <Text testID="ask-duncit-unavailable" padding={24} color="$muted" textAlign="center">
+            <Text testID="ask-duncit-unavailable" {...STATE_PAD} color="$muted" textAlign="center">
               {t(unavailableKey(bootstrap.unavailable_reason))}
             </Text>
           )}

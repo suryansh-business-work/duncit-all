@@ -3366,6 +3366,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons

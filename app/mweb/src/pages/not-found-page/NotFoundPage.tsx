@@ -9,7 +9,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 export default function NotFoundPage() {
   const { t } = useTranslation();
   return (
-    <Box data-testid="not-found-page" sx={{ minHeight: '60dvh', display: 'grid', placeItems: 'center', p: 3 }}>
+    <Box data-testid="not-found-page" sx={{ minHeight: '60dvh', display: 'grid', placeItems: 'center', py: 3 }}>
       <Stack spacing={2} sx={{ alignItems: 'center', textAlign: 'center' }}>
         <Box
           aria-hidden

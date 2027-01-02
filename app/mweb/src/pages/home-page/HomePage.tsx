@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Alert, Box, Fab, Stack } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
+import { spacing } from '@duncit/auth-tokens';
 import { PriceFilter, DateFilter, SortBy } from './queries';
 import HomeSearchRow from './HomeSearchRow';
 import HomeSkeleton from './HomeSkeleton';
@@ -172,7 +173,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
             position: 'fixed',
             // Above the live bar (and the app-install bar) while they are there.
             bottom: `calc(var(--duncit-bottom-nav-overlay-offset, 88px) + var(--duncit-app-banner-offset, 0px) + var(${LIVE_DOCK_HEIGHT_VAR}, 0px) + 16px)`,
-            right: 16,
+            right: spacing.screen,
             zIndex: 5,
             // Slides with the bottom menu as the page is scrolled.
             transform: LIVE_DOCK_SHIFT,

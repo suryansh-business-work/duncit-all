@@ -78,7 +78,13 @@ export function HostsVenuesScreen() {
     );
   } else if (error) {
     hostsVenuesBody = (
-      <Text role="alert" testID="hosts-venues-error" padding={24} color="$danger">
+      <Text
+        role="alert"
+        testID="hosts-venues-error"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {toErrorMessage(error)}
       </Text>
     );

@@ -33,7 +33,7 @@ export function PolicyScreen() {
     <Text
       testID="policy-error"
       role="alert"
-      paddingHorizontal={24}
+      paddingHorizontal={spacing.screen}
       paddingVertical={32}
       color="$danger"
     >

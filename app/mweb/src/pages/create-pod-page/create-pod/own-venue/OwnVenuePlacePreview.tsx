@@ -1,12 +1,13 @@
 import { useQuery } from '@apollo/client/react';
 import { Box, Link, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '../../../../i18n/useTranslation';
 import { SURFACE_SX } from '../../../../theme';
 import { HOST_VENUE_PLACE } from './queries';
 import { GOOGLE_MAPS_ATTRIBUTION } from '@duncit/utils';
 
-const PHOTO_SX = { width: 112, height: 84, objectFit: 'cover', borderRadius: 1, display: 'block' } as const;
+const PHOTO_SX = { width: 112, height: 84, objectFit: 'cover', borderRadius: `${radii.xs}px`, display: 'block' } as const;
 
 interface Props {
   placeId: string;

@@ -3,6 +3,7 @@ import { Text, XStack } from 'tamagui';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import type { Translate } from '@/i18n/fallback';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 export type ChatPodFilterValue = 'ALL' | 'UPCOMING' | 'PREVIOUS';
@@ -24,7 +25,13 @@ export function ChatPodFilter({ value, onChange }: Readonly<Props>) {
   const { t } = useTranslation();
   const { color: ink, onPrimary } = useThemeColors();
   return (
-    <XStack testID="chat-pod-filter" gap={8} paddingHorizontal={16} paddingTop={12} flexWrap="wrap">
+    <XStack
+      testID="chat-pod-filter"
+      gap={8}
+      paddingHorizontal={spacing.screen}
+      paddingTop={12}
+      flexWrap="wrap"
+    >
       {options(t).map((option) => {
         const selected = option.value === value;
         return (

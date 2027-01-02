@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { nearbyFilterDefaults, type NearbyFilterValues } from '@duncit/forms/schemas';
 import { groupNearbyByPlace } from '@duncit/utils';
@@ -132,7 +133,7 @@ export function DiscoverNearbyScreen() {
         <Text
           testID="nearby-summary"
           role="status"
-          paddingHorizontal={16}
+          paddingHorizontal={spacing.screen}
           fontSize={13}
           color="$muted"
         >

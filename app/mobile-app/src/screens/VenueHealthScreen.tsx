@@ -34,7 +34,13 @@ export function VenueHealthScreen() {
     );
   } else if (error) {
     body = (
-      <Text role="alert" testID="venue-health-error" padding={24} color="$danger">
+      <Text
+        role="alert"
+        testID="venue-health-error"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {toErrorMessage(error)}
       </Text>
     );
@@ -56,7 +62,12 @@ export function VenueHealthScreen() {
     );
   } else {
     body = (
-      <Text testID="venue-health-missing" padding={24} color="$muted">
+      <Text
+        testID="venue-health-missing"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$muted"
+      >
         Venue health is not available for this venue.
       </Text>
     );

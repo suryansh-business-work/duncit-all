@@ -96,7 +96,7 @@ export function HostPodsTabScreen({
     );
   } else if (list.failed) {
     body = (
-      <YStack gap={12} padding={16} alignItems="center" testID={`${testID}-error`}>
+      <YStack gap={12} paddingVertical={16} alignItems="center" testID={`${testID}-error`}>
         <Text fontSize={15} color="$danger" textAlign="center">
           {t('studioMenu.pods.loadFailed')}
         </Text>
@@ -109,7 +109,7 @@ export function HostPodsTabScreen({
     );
   } else if (list.rows.length === 0) {
     body = (
-      <YStack gap={12} padding={16} alignItems="center" testID={`${testID}-empty`}>
+      <YStack gap={12} paddingVertical={16} alignItems="center" testID={`${testID}-empty`}>
         <Text fontSize={15} color="$muted" textAlign="center">
           {t(tab.emptyKey)}
         </Text>

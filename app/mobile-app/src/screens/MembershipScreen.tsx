@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import type { ResultOf } from '@graphql-typed-document-node/core';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
 import { useLoadingRegion } from '@/components/Skeleton';
@@ -54,7 +55,7 @@ export function MembershipScreen() {
       <Text
         testID="membership-error"
         role="alert"
-        paddingHorizontal={16}
+        paddingHorizontal={spacing.screen}
         fontSize={13}
         color="$danger"
       >
@@ -74,7 +75,12 @@ export function MembershipScreen() {
     );
   } else if (plans.length === 0) {
     body = (
-      <Text testID="membership-empty" paddingHorizontal={16} fontSize={13} color="$muted">
+      <Text
+        testID="membership-empty"
+        paddingHorizontal={spacing.screen}
+        fontSize={13}
+        color="$muted"
+      >
         {t('mweb.membership.empty')}
       </Text>
     );
@@ -91,7 +97,7 @@ export function MembershipScreen() {
     <StackScreen title={t('mweb.membership.title')} testID="membership-screen">
       <RefreshScrollView flex={1} showsVerticalScrollIndicator={false}>
         <YStack gap={20} paddingVertical={12}>
-          <XStack paddingHorizontal={16} alignItems="center" gap={8} flexWrap="wrap">
+          <XStack paddingHorizontal={spacing.screen} alignItems="center" gap={8} flexWrap="wrap">
             <Text role="heading" fontSize={17} fontWeight="600" color="$color">
               {t('mweb.membership.heading')}
             </Text>

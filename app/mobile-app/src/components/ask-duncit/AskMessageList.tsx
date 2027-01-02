@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState, type ReactElement } from 'react';
 import { FlatList, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { Spinner, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { isNearBottom, type AskDuncitMessageView } from '@duncit/utils';
 
 import { JumpToLatestButton } from '@/components/support-chat/JumpToLatestButton';
@@ -49,7 +50,7 @@ export function AskMessageList(props: Readonly<Props>) {
 
   const renderItem = useCallback(
     ({ item }: { item: AskDuncitMessageView }) => (
-      <YStack paddingHorizontal={16} paddingVertical={6}>
+      <YStack paddingHorizontal={spacing.screen} paddingVertical={6}>
         <AskMessageBubble
           message={item}
           canRollback={props.canRollback}

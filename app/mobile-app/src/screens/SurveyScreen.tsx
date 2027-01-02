@@ -98,7 +98,7 @@ export function SurveyScreen() {
     <YStack flex={1} backgroundColor="$background">
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
         <AppHeader minimal />
-        <YStack paddingHorizontal={16} paddingVertical={4}>
+        <YStack paddingHorizontal={spacing.screen} paddingVertical={4}>
           <SurveyProgress value={progress} />
         </YStack>
 

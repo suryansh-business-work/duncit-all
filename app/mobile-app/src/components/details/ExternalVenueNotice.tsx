@@ -1,11 +1,12 @@
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import type { HostVenueView } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
 import { WarningBanner } from '@/components/WarningBanner';
 import { useTranslation } from '@/hooks/useTranslation';
 
-const PHOTO_STYLE = { width: 112, height: 84, borderRadius: 8 } as const;
+const PHOTO_STYLE = { width: 112, height: 84, borderRadius: radii.xs } as const;
 
 interface Props {
   venue: Pick<HostVenueView, 'name' | 'image_urls'>;

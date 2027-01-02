@@ -63,7 +63,13 @@ export function MailPreferenceScreen() {
 
   const failed = state.loadFailed || !preference;
   const loaded = failed ? (
-    <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+    <YStack
+      flex={1}
+      alignItems="center"
+      justifyContent="center"
+      padding={24}
+      paddingHorizontal={spacing.screen}
+    >
       <Text testID="mail-preference-error" role="alert" color="$muted">
         {t('mailPreference.loadFailed')}
       </Text>

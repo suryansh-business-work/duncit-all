@@ -29,7 +29,7 @@ export default function PodRequestsPage({ side }: Readonly<{ side: PodRequestSid
   const venuePending = isVenue && venuesQuery.loading && !venuesQuery.data;
 
   return (
-    <Stack spacing={2} sx={{ px: 2, py: 2 }} data-testid={`pod-requests-page-${side.toLowerCase()}`}>
+    <Stack spacing={2} sx={{ py: 2 }} data-testid={`pod-requests-page-${side.toLowerCase()}`}>
       <StudioPageHeader icon={<MoveToInboxRoundedIcon fontSize="small" />} title={t('mweb.studioNav.podRequests')} />
       {isVenue && <VenueSwitcher venues={venues} venueId={venueId} onChange={selectVenue} />}
       {!venuePending && <PodRequestsSection side={side} venueId={isVenue ? (venueId ?? undefined) : undefined} />}

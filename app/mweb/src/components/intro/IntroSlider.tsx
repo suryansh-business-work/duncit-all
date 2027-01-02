@@ -9,6 +9,7 @@ import AuthWordmark from '../AuthWordmark';
 import IntroArtwork from './IntroArtwork';
 import IntroCard from './IntroCard';
 import { useIntroSlides } from './useIntroSlides';
+import { AIRY } from '../ui-standard/layout';
 
 const SLIDES = [
   { id: 'find', title: 'mweb.intro.findTitle', body: 'mweb.intro.findBody' },
@@ -65,7 +66,7 @@ export default function IntroSlider({ onStart, onLogin }: Readonly<Props>) {
         )}
         <Box aria-hidden sx={{ position: 'absolute', inset: 0, backgroundImage: `linear-gradient(180deg, ${scrim.clear} 0%, ${scrim.ground} 100%)` }} />
         <Box sx={{ position: 'relative', width: '100%', maxWidth: 420, display: 'flex', flexDirection: 'column', minHeight: '100%' }}>
-          <Box sx={{ px: 3, pt: 2 }}>
+          <Box sx={{ px: AIRY.gutter, pt: 2 }}>
             <AuthWordmark size={32} />
           </Box>
           <Box

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { PodCardScroll } from '@/components/library/PodCardScroll';
 import { SearchPill } from '@/components/pod-list/SearchPill';
@@ -40,7 +41,7 @@ export function SavedScreen() {
       <YStack flex={1}>
         {/* Search pill + round green filter + round sort in one row — the same
             row mWeb's SavedItemsToolbar draws (rule 27). */}
-        <XStack alignItems="center" gap={8} marginHorizontal={16} marginTop={4}>
+        <XStack alignItems="center" gap={8} marginHorizontal={spacing.screen} marginTop={4}>
           <SearchPill
             testID="saved-search"
             ariaLabel={t('mweb.saved.searchSavedPods')}
@@ -55,7 +56,13 @@ export function SavedScreen() {
           />
         </XStack>
         {error ? (
-          <Text role="alert" testID="saved-error" padding={24} color="$danger">
+          <Text
+            role="alert"
+            testID="saved-error"
+            padding={24}
+            paddingHorizontal={spacing.screen}
+            color="$danger"
+          >
             {toErrorMessage(error)}
           </Text>
         ) : (

@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { describeCommissionOffer, type CommissionOfferKind } from '@duncit/utils';
 
 import { ErrorBoundary } from '@/components/ErrorBoundary';
@@ -27,7 +28,7 @@ function Banner({ kind, venueId, inset = false }: Readonly<Props>) {
       testID="commission-offer-banner"
       aria-live="polite"
       gap={8}
-      paddingHorizontal={inset ? 16 : 0}
+      paddingHorizontal={inset ? spacing.screen : 0}
       paddingTop={inset ? 12 : 0}
     >
       {offers.map((offer) => {

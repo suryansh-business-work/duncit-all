@@ -4,7 +4,9 @@ import { fireEvent, screen } from '@testing-library/react-native';
 import {
   AIRY_SPACE,
   PhotoTile,
+  SIDE_PAD,
   SquareTile,
+  STATE_PAD,
   UI_RADIUS,
   UI_SIZE,
   UI_SPACE,
@@ -26,6 +28,11 @@ describe('the Home standard measurements', () => {
     const { gutter, ...steps } = AIRY_SPACE;
     expect(gutter).toBe(15);
     for (const step of Object.values(steps)) expect(step % 8).toBe(0);
+  });
+
+  it('caps a screen state and a page line at the 15px side gap', () => {
+    expect(STATE_PAD).toEqual({ padding: 24, paddingHorizontal: 15 });
+    expect(SIDE_PAD).toEqual({ paddingHorizontal: 15 });
   });
 });
 

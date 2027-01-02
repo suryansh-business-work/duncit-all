@@ -11,7 +11,10 @@ describe('the external venue notice', () => {
     const notice = screen.getByTestId('external-venue-notice');
     expect(notice).toHaveTextContent('External venue, chosen by the host');
     expect(notice).toHaveTextContent('Duncit does not own or manage it.');
-    expect(screen.getAllByRole('img', { name: 'Photo of Chai Courtyard' })).toHaveLength(2);
+    const photos = screen.getAllByRole('img', { name: 'Photo of Chai Courtyard' });
+    expect(photos).toHaveLength(2);
+    // A photo's corner is the smallest radius token (4px).
+    photos.forEach((photo) => expect(photo).toHaveStyle({ borderRadius: '4px' }));
   });
 
   it.each([

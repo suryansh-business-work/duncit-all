@@ -11,6 +11,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import { SEND_BUTTON_SX } from '../support-chat/calmStyles';
 import ComposerDictation from './ComposerDictation';
 import ComposerMic from './ComposerMic';
+import { AIRY } from '../../components/ui-standard/layout';
 
 interface Props {
   streaming: boolean;
@@ -114,7 +115,7 @@ export default function Composer(props: Readonly<Props>) {
   };
 
   return (
-    <Stack sx={{ px: 2, pt: 1, pb: 1, gap: 1 }} data-testid="ask-duncit-composer">
+    <Stack sx={{ px: AIRY.gutter, pt: 1, pb: 1, gap: 1 }} data-testid="ask-duncit-composer">
       {reading && <Typography role="status" variant="caption" color="text.secondary" data-testid="ask-duncit-reading">{t(DICTATION_KEYS.reading)}</Typography>}
       {error && <Chip role="alert" size="small" color="error" label={error} onDelete={() => setError(null)} sx={{ alignSelf: 'flex-start', maxWidth: '100%' }} />}
       {files.length > 0 && (

@@ -12,7 +12,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Theme, YStack } from 'tamagui';
-import { auth } from '@duncit/auth-tokens';
+import { auth, spacing } from '@duncit/auth-tokens';
 
 import { AppImage } from '@/components/AppImage';
 import { AuthWordmark } from '@/components/AuthWordmark';
@@ -92,7 +92,7 @@ export function IntroScreen() {
           <LinearGradient colors={SCRIM_FADE} style={StyleSheet.absoluteFill} />
         </YStack>
         <SafeAreaView style={{ flex: 1 }}>
-          <YStack paddingHorizontal={24} paddingTop={12}>
+          <YStack paddingHorizontal={spacing.screen} paddingTop={12}>
             <AuthWordmark size={WORDMARK_SIZE} />
           </YStack>
           <ScrollView

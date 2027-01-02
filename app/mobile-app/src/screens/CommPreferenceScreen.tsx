@@ -54,7 +54,13 @@ export function CommPreferenceScreen() {
 
   const failed = state.loadFailed || !state.preference;
   const body = failed ? (
-    <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+    <YStack
+      flex={1}
+      alignItems="center"
+      justifyContent="center"
+      padding={24}
+      paddingHorizontal={spacing.screen}
+    >
       <Text testID="comm-preference-error" role="alert" color="$muted">
         {labels.loadFailed}
       </Text>
@@ -106,12 +112,7 @@ export function CommPreferenceScreen() {
       {/* Three placeholders, matching what is about to arrive — a spinner
           would collapse the screen and shove everything below it. */}
       {state.isLoading ? (
-        <YStack
-          paddingVertical={16}
-          paddingHorizontal={spacing.screen}
-          gap={12}
-          testID="comm-preference-loading"
-        >
+        <YStack paddingVertical={16} gap={12} testID="comm-preference-loading">
           <ListSkeleton count={3} />
         </YStack>
       ) : (

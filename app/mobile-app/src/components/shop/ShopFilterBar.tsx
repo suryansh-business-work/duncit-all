@@ -7,6 +7,7 @@ import { SHOP_RATING_OPTIONS, type ShopFilters } from '@/hooks/useShopFilters';
 import type { ShopSort } from '@/screens/ShopScreen';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 interface Props {
@@ -24,7 +25,7 @@ export function ShopFilterBar({ filters, sortOptions, muted }: Readonly<Props>) 
   const { primary, onPrimary } = useThemeColors();
   const [open, setOpen] = useState(false);
   return (
-    <YStack gap={12} paddingHorizontal={16}>
+    <YStack gap={12} paddingHorizontal={spacing.screen}>
       <XStack gap={10} alignItems="center">
         {/* The pill search field — white on the page ground, borderless in light. */}
         <XStack

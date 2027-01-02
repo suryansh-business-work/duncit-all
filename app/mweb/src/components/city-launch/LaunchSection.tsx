@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Box, Stack } from '@mui/material';
 import LaunchBackdrop from './LaunchBackdrop';
+import { AIRY } from '../ui-standard/layout';
 
 /** The copy column never grows past a phone's width, whatever the viewport. */
 const COLUMN_MAX_WIDTH = 560;
@@ -43,7 +44,7 @@ export default function LaunchSection({ testId, media, minHeight, children }: Re
           width: '100%',
           maxWidth: COLUMN_MAX_WIDTH,
           mx: 'auto',
-          px: 2,
+          px: AIRY.gutter,
           py: 3,
           justifyContent: 'space-between',
         }}

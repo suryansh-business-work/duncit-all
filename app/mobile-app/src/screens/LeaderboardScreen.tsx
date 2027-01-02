@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 
+import { spacing } from '@duncit/auth-tokens';
 import type { LeaderboardCategory, LeaderboardPeriodKey } from '@duncit/utils';
 import type {
   LeaderboardCategory as GqlLeaderboardCategory,
@@ -106,7 +107,7 @@ export function LeaderboardScreen() {
       <Text
         testID="leaderboard-error"
         role="alert"
-        paddingHorizontal={16}
+        paddingHorizontal={spacing.screen}
         fontSize={13}
         color="$danger"
       >

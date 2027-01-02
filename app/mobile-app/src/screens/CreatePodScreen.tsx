@@ -17,6 +17,7 @@ import { useCreatePodDraftId } from '@/hooks/useCreatePodDraftId';
 import { useDraftLeaveGuard } from '@/hooks/useDraftLeaveGuard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { StackScreen } from '@/components/StackScreen';
+import { STATE_PAD } from '@/components/ui-standard';
 import { useCreatePod } from '@/hooks/useCreatePod';
 import { useCreatePodLanding } from '@/hooks/useCreatePodLanding';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -94,7 +95,7 @@ export function CreatePodScreen() {
         </YStack>
       ) : null}
       {!isLoading && loadFailed ? (
-        <YStack flex={1} alignItems="center" justifyContent="center" gap={14} padding={24}>
+        <YStack flex={1} alignItems="center" justifyContent="center" gap={14} {...STATE_PAD}>
           <Text testID="create-pod-load-failed" role="alert" textAlign="center" color="$danger">
             {t('mweb.createPod.autosave.loadFailed')}
           </Text>
@@ -106,7 +107,7 @@ export function CreatePodScreen() {
         </YStack>
       ) : null}
       {ready && !isHost ? (
-        <YStack flex={1} alignItems="center" justifyContent="center" gap={14} padding={24}>
+        <YStack flex={1} alignItems="center" justifyContent="center" gap={14} {...STATE_PAD}>
           <Text testID="create-pod-not-host" textAlign="center" color="$muted">
             {t('mweb.createPod.hostRequired')}
           </Text>
@@ -118,7 +119,7 @@ export function CreatePodScreen() {
         </YStack>
       ) : null}
       {ready && isHost && hostAgain === 'failed' ? (
-        <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+        <YStack flex={1} alignItems="center" justifyContent="center" {...STATE_PAD}>
           <Text
             testID="create-pod-host-again-failed"
             role="alert"

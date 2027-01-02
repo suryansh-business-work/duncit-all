@@ -1,5 +1,6 @@
 import { createContext, useContext, type ComponentType } from 'react';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { SwitchableVenue } from '@duncit/utils';
 
 import { SelectedVenueBar } from '@/components/studio-options/SelectedVenueBar';
@@ -50,7 +51,7 @@ export function VenuePickBar({
   return (
     <YStack
       testID="venue-smart-venue-pick"
-      paddingHorizontal={inset ? 16 : 0}
+      paddingHorizontal={inset ? spacing.screen : 0}
       paddingTop={inset ? 12 : 0}
     >
       <SelectedVenueBar

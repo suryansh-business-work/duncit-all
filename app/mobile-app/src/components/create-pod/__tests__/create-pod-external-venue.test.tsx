@@ -6,7 +6,9 @@
 import { useForm } from 'react-hook-form';
 import { Linking, Text } from 'react-native';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { radii } from '@duncit/auth-tokens';
 
+import { AppImage } from '@/components/AppImage';
 import { WarningBanner } from '@/components/WarningBanner';
 import {
   blankCreatePodForm,
@@ -255,6 +257,9 @@ describe('finding the venue on Google', () => {
     });
     // The place as Google has it now, each photo with its author.
     expect(await screen.findByText('1 Blue Street', {}, SETTLED)).toBeOnTheScreen();
+    // Both Google photos wear the 4px photo corner.
+    const photos = screen.UNSAFE_getAllByType(AppImage).filter((p) => p.props.style?.width === 112);
+    expect(photos.map((p) => p.props.style.borderRadius)).toEqual([radii.xs, radii.xs]);
     fireEvent.press(screen.getByText('Ravi'));
     expect(open).not.toHaveBeenCalled();
     fireEvent.press(screen.getByText('Asha'));

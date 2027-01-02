@@ -33,7 +33,10 @@ describe('PodHostVenueCard', () => {
     expect(screen.getByText('Waiting for review')).toBeInTheDocument();
     expect(screen.getByText('18%')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Open in Maps' })).toHaveAttribute('href', venue.maps_url);
-    expect(screen.getByRole('img', { name: 'Host photo 1 of the venue' })).toHaveAttribute('src', venue.image_urls[0]);
+    const photo = screen.getByRole('img', { name: 'Host photo 1 of the venue' });
+    expect(photo).toHaveAttribute('src', venue.image_urls[0]);
+    // A photo's corner is the smallest radius token (4px).
+    expect(photo).toHaveStyle({ borderRadius: '4px' });
   });
 
   it('shows the rejection reason, and leaves out what is empty or withheld', async () => {

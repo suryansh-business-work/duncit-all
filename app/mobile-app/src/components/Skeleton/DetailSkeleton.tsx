@@ -1,4 +1,5 @@
 import { XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { Skeleton } from '@/components/Skeleton/Skeleton';
 import { useLoadingRegion } from '@/components/Skeleton/useLoadingRegion';
@@ -9,7 +10,7 @@ export function DetailSkeleton({ testID = 'detail-skeleton' }: Readonly<{ testID
   return (
     <YStack flex={1} testID={testID} {...region}>
       <Skeleton width="100%" height={300} radius={0} />
-      <YStack padding={16} gap={12}>
+      <YStack padding={16} paddingHorizontal={spacing.screen} gap={12}>
         <Skeleton width="70%" height={24} />
         <XStack gap={8}>
           <Skeleton width={92} height={28} radius={999} />

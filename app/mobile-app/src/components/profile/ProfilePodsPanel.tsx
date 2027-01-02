@@ -36,7 +36,13 @@ export function ProfilePodsPanel({ userId, kind, requestFromHost }: Readonly<Pro
     return <ListSkeleton testID={`profile-pods-${kind}-loading`} />;
   if (error) {
     return (
-      <Text testID={`profile-pods-${kind}-error`} role="alert" padding={24} color="$danger">
+      <Text
+        testID={`profile-pods-${kind}-error`}
+        role="alert"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {t('mweb.profile.podsLoadFailed')}
       </Text>
     );

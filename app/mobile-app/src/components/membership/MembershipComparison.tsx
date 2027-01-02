@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { ScrollView, Text, XStack, YStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { groupMembershipBenefits, membershipCellKind, membershipCellValue } from '@duncit/utils';
 import { SectionHeader } from '@/components/SectionHeader';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -79,12 +80,12 @@ export function MembershipComparison({
 
   return (
     <YStack gap={10} testID="membership-comparison">
-      <YStack paddingHorizontal={16}>
+      <YStack paddingHorizontal={spacing.screen}>
         <SectionHeader title={t('mweb.membership.compareTitle')} />
       </YStack>
 
       <XStack
-        marginHorizontal={16}
+        marginHorizontal={spacing.screen}
         borderRadius={24}
         borderWidth={1}
         borderColor="$cardBorder"
@@ -175,7 +176,7 @@ export function MembershipComparison({
         </ScrollView>
       </XStack>
 
-      <Text paddingHorizontal={16} fontSize={12} color="$muted">
+      <Text paddingHorizontal={spacing.screen} fontSize={12} color="$muted">
         {t('mweb.membership.footnote')}
       </Text>
     </YStack>

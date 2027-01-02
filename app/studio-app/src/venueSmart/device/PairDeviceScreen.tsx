@@ -1,5 +1,6 @@
 import { ScrollView } from 'react-native';
 import { useRoute, type RouteProp } from '@react-navigation/native';
+import { spacing } from '@duncit/auth-tokens';
 import { venuePairingCode } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -24,7 +25,11 @@ export function PairDeviceScreen() {
     <StackScreen title={t('venueSmart.device.pair.title')} testID="pair-device-screen">
       <ScrollView
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 32 }}
+        contentContainerStyle={{
+          paddingHorizontal: spacing.screen,
+          paddingTop: 8,
+          paddingBottom: 32,
+        }}
       >
         {pairing.step.kind === 'review' ? (
           <PairReviewStep preview={pairing.step.preview} pairing={pairing} />

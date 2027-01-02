@@ -114,7 +114,7 @@ export function ShopScreen() {
     );
   } else if (failed) {
     body = (
-      <YStack padding={24}>
+      <YStack padding={24} paddingHorizontal={spacing.screen}>
         <LoadErrorNotice
           testID="shop-error"
           message={t('mweb.shop.loadError')}
@@ -183,7 +183,7 @@ export function ShopScreen() {
             <PodShopSlider />
             {filters.superOptions.length > 0 ? (
               <YStack
-                paddingHorizontal={16}
+                paddingHorizontal={spacing.screen}
                 testID="shop-category-pills"
                 aria-label={t('mweb.common.category')}
               >

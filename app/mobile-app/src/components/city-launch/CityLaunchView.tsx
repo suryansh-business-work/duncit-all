@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { LAUNCH_ROLE_SECTIONS } from '@duncit/utils';
 
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -102,7 +103,14 @@ export function CityLaunchView({ locationId, bottomSpace }: Readonly<Props>) {
     );
   } else if (launch.loadError) {
     body = (
-      <Text testID="city-launch-error" role="alert" padding={16} fontSize={14} color="$danger">
+      <Text
+        testID="city-launch-error"
+        role="alert"
+        padding={16}
+        paddingHorizontal={spacing.screen}
+        fontSize={14}
+        color="$danger"
+      >
         {launch.loadError}
       </Text>
     );

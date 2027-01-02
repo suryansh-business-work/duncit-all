@@ -38,6 +38,13 @@ export const AIRY_SPACE = {
   title: 16,
 } as const;
 
+/** A screen-level state (failed, empty, not found): 24px above and below, the
+ * page gutter at the sides. */
+export const STATE_PAD = { padding: 24, paddingHorizontal: spacing.screen } as const;
+
+/** The page gutter alone, for a line that sits straight on the page. */
+export const SIDE_PAD = { paddingHorizontal: spacing.screen } as const;
+
 /** Corner radii: tiles 16, cards 20, pills fully round. */
 export const UI_RADIUS = {
   tile: 16,

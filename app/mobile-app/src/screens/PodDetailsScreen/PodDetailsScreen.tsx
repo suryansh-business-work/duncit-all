@@ -16,6 +16,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { usePublicFinance } from '@/hooks/usePublicFinance';
 import { usePodProductSelection } from '@/hooks/usePodProductSelection';
 import type { RootStackParamList } from '@/navigation/types';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useRefetchOnFocus } from '@/hooks/useRefetchOnFocus';
@@ -122,7 +123,14 @@ export function PodDetailsScreen() {
     );
   } else {
     podBody = (
-      <YStack flex={1} alignItems="center" justifyContent="center" gap={12} padding={24}>
+      <YStack
+        flex={1}
+        alignItems="center"
+        justifyContent="center"
+        gap={12}
+        padding={24}
+        paddingHorizontal={spacing.screen}
+      >
         <Text color="$muted" testID="pod-details-error">
           {t('mweb.podDetails.notFound')}
         </Text>
@@ -157,7 +165,7 @@ export function PodDetailsScreen() {
           fontSize={12.5}
           color="$danger"
           textAlign="center"
-          paddingHorizontal={16}
+          paddingHorizontal={spacing.screen}
           paddingBottom={6}
         >
           {actions.joinError}

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Box, Stack } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitRoundButton } from '@duncit/buttons';
 import { isReelPreloaded, shouldExtendReelFeed, type TutorialOptionFlags } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -73,7 +74,7 @@ export default function LearningReels({ cards, topicLabels, options, language, o
         ))}
       </Box>
       {cards.length > 1 && (
-        <Stack spacing={1} sx={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', display: { xs: 'none', md: 'flex' } }}>
+        <Stack spacing={1} sx={{ position: 'absolute', right: spacing.screen, top: '50%', transform: 'translateY(-50%)', display: { xs: 'none', md: 'flex' } }}>
           <DuncitRoundButton data-testid="learnings-previous" aria-label={t('mweb.tutorials.previousVideo')} disabled={activeIndex === 0} onClick={() => goTo(activeIndex - 1)} sx={STEP_SX}>
             <KeyboardArrowUpIcon />
           </DuncitRoundButton>

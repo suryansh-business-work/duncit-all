@@ -121,7 +121,13 @@ export function ProfileScreen() {
       ) : null}
     </YStack>
   ) : (
-    <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+    <YStack
+      flex={1}
+      alignItems="center"
+      justifyContent="center"
+      padding={24}
+      paddingHorizontal={spacing.screen}
+    >
       <Text testID="profile-error" role="alert" color="$muted">
         {t('mweb.profile.loadError')}
       </Text>

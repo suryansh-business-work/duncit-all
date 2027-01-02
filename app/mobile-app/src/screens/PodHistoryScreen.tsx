@@ -39,7 +39,7 @@ function EmptyLine({ text, testID }: Readonly<{ text: string; testID: string }>)
       alignItems="center"
       gap={12}
       paddingVertical={48}
-      paddingHorizontal={24}
+      paddingHorizontal={spacing.screen}
     >
       <YStack
         width={72}
@@ -113,7 +113,13 @@ export function PodHistoryScreen() {
     body = <TipsLoader testID="pod-history-loading" />;
   } else if (error) {
     body = (
-      <Text role="alert" testID="pod-history-error" padding={24} color="$danger">
+      <Text
+        role="alert"
+        testID="pod-history-error"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {toErrorMessage(error)}
       </Text>
     );

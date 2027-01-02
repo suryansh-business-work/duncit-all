@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
 import { TipsLoader } from '@/components/TipsLoader';
@@ -35,7 +36,13 @@ export function BookingScreen() {
     body = <TipsLoader testID="booking-loading" />;
   } else {
     body = (
-      <Text role="alert" testID="booking-error" padding={24} color="$danger">
+      <Text
+        role="alert"
+        testID="booking-error"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {toErrorMessage(error, t('mweb.booking.notFound'))}
       </Text>
     );

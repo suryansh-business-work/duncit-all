@@ -3,6 +3,7 @@ import { Modal } from 'react-native';
 import { ModalSafeArea } from '@/components/ModalSafeArea';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   matchesNotificationFilter,
   notificationChips,
@@ -81,7 +82,12 @@ export function NotificationsScreen({
         <YStack flex={1} testID="notifications-screen" onAccessibilityEscape={onClose}>
           <AppBackground />
           <ModalSafeArea edges={['top', 'bottom']} style={{ flex: 1 }}>
-            <XStack alignItems="center" gap={12} paddingHorizontal={16} paddingVertical={10}>
+            <XStack
+              alignItems="center"
+              gap={12}
+              paddingHorizontal={spacing.screen}
+              paddingVertical={10}
+            >
               <XStack
                 testID="notifications-close"
                 role="button"

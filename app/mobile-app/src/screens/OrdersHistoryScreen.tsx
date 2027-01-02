@@ -65,7 +65,13 @@ export function OrdersHistoryScreen() {
     );
   } else if (error && orders.length === 0) {
     body = (
-      <YStack gap={12} padding={24} alignItems="flex-start" testID="orders-error">
+      <YStack
+        gap={12}
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        alignItems="flex-start"
+        testID="orders-error"
+      >
         <Text role="alert" color="$danger">
           {error}
         </Text>
@@ -116,7 +122,7 @@ export function OrdersHistoryScreen() {
           <Text
             testID="orders-notice"
             role={cancel.error ? 'alert' : 'status'}
-            paddingHorizontal={16}
+            paddingHorizontal={spacing.screen}
             paddingTop={12}
             fontSize={13}
             color={cancel.error ? '$danger' : '$color'}
@@ -125,7 +131,12 @@ export function OrdersHistoryScreen() {
           </Text>
         ) : null}
         {returnsError && orders.length > 0 ? (
-          <YStack gap={8} paddingHorizontal={16} paddingTop={12} testID="orders-returns-error">
+          <YStack
+            gap={8}
+            paddingHorizontal={spacing.screen}
+            paddingTop={12}
+            testID="orders-returns-error"
+          >
             <Text role="alert" fontSize={13} color="$danger">
               {returnsError}
             </Text>

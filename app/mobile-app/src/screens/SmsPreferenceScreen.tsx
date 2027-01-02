@@ -33,7 +33,13 @@ export function SmsPreferenceScreen() {
     : t('mweb.smsPreference.noNumber');
 
   const body = failed ? (
-    <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+    <YStack
+      flex={1}
+      alignItems="center"
+      justifyContent="center"
+      padding={24}
+      paddingHorizontal={spacing.screen}
+    >
       <Text testID="sms-preference-error" role="alert" color="$muted">
         {t('mweb.smsPreference.loadFailed')}
       </Text>

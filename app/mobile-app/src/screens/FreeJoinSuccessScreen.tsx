@@ -54,7 +54,13 @@ export function FreeJoinSuccessScreen() {
     body = <TipsLoader testID="free-join-success-loading" />;
   } else if (error || !pod) {
     body = (
-      <Text role="alert" testID="free-join-success-error" padding={24} color="$danger">
+      <Text
+        role="alert"
+        testID="free-join-success-error"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {error ?? t('mweb.podHistory.notFound')}
       </Text>
     );

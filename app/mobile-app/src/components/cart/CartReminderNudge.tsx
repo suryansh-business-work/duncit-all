@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { CartNudgeTextAction, CartNudgeThumbs } from '@/components/cart/CartNudgeParts';
@@ -74,8 +75,8 @@ export function CartReminderNudge(props: Readonly<Props>) {
       testID="cart-nudge"
       style={{
         position: 'absolute',
-        left: 16,
-        right: 16,
+        left: spacing.screen,
+        right: spacing.screen,
         bottom,
         opacity: enter,
         transform: [{ translateY }],

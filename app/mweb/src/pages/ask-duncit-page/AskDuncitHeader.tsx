@@ -8,6 +8,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import { useGoBack } from '../../hooks/useGoBack';
 import AskBackButton from './AskBackButton';
 import { ASK_ROUND_SX } from './askSurface';
+import { AIRY } from '../../components/ui-standard/layout';
 
 interface Props {
   roleKey: string | null;
@@ -27,7 +28,7 @@ export default function AskDuncitHeader({ roleKey, showHistory, canHandOver, onH
   const { t } = useTranslation();
   const goBack = useGoBack();
   return (
-    <Stack direction="row" sx={{ alignItems: 'center', gap: 0.75, px: 2, py: 1 }}>
+    <Stack direction="row" sx={{ alignItems: 'center', gap: 0.75, px: AIRY.gutter, py: 1 }}>
       <AskBackButton onClick={goBack} />
       <Stack sx={{ flex: 1, minWidth: 0, pl: 0.25 }}>
         <Stack direction="row" sx={{ alignItems: 'center', gap: 0.75, minWidth: 0 }}>

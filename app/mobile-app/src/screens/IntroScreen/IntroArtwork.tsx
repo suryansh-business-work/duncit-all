@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
-import { radii } from '@duncit/auth-tokens';
+import { radii, spacing } from '@duncit/auth-tokens';
 
 import { AppImage } from '@/components/AppImage';
 import type { AuthPicture } from '@/components/AuthBackground/types';
@@ -43,7 +43,7 @@ function CardStack({
 }: Readonly<{ pictures: readonly AuthPicture[]; width: number }>) {
   const cardWidth = Math.round(width * 0.66);
   return (
-    <YStack width="100%" paddingHorizontal={24} gap={16}>
+    <YStack width="100%" paddingHorizontal={spacing.screen} gap={16}>
       {[0, 1, 2].map((index) => (
         <YStack key={index} alignSelf={index === 1 ? 'flex-end' : 'flex-start'}>
           <Picture source={pick(pictures, index)} width={cardWidth} height={88} />

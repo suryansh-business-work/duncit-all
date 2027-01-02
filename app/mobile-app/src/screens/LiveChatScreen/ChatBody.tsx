@@ -61,7 +61,14 @@ export const ChatBody = forwardRef<RNScrollView, Props>(function ChatBody(
   }
   if (error) {
     return (
-      <Text testID="support-chat-error" role="alert" color="$muted" textAlign="center" padding={24}>
+      <Text
+        testID="support-chat-error"
+        role="alert"
+        color="$muted"
+        textAlign="center"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+      >
         {error}
       </Text>
     );
@@ -88,7 +95,13 @@ export const ChatBody = forwardRef<RNScrollView, Props>(function ChatBody(
         onLoadOlder={() => fireAndForget(history.loadOlder())}
       />
       {messages.length === 0 ? (
-        <Text testID="support-chat-empty" color="$muted" textAlign="center" padding={24}>
+        <Text
+          testID="support-chat-empty"
+          color="$muted"
+          textAlign="center"
+          padding={24}
+          paddingHorizontal={spacing.screen}
+        >
           Say hello — our assistant replies instantly and connects you to a human when needed.
         </Text>
       ) : (

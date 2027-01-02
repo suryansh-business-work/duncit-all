@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { useWindowDimensions } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { ImageViewerModal } from '@/components/ImageViewerModal';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -55,7 +56,13 @@ export function DetailHero({
         placeholder={placeholder ?? <MaterialIcons name="event" size={64} color={muted} />}
         onOpen={setViewerIndex}
       >
-        <YStack position="absolute" top={16} left={16} right={16} pointerEvents="box-none">
+        <YStack
+          position="absolute"
+          top={16}
+          left={spacing.screen}
+          right={spacing.screen}
+          pointerEvents="box-none"
+        >
           <XStack justifyContent="space-between" alignItems="center" pointerEvents="box-none">
             <HeroButton
               testID="detail-back"

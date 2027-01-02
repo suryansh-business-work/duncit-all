@@ -59,7 +59,13 @@ export function WhatsAppPreferenceScreen() {
 
   const failed = state.loadFailed || !preference;
   const body = failed ? (
-    <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+    <YStack
+      flex={1}
+      alignItems="center"
+      justifyContent="center"
+      padding={24}
+      paddingHorizontal={spacing.screen}
+    >
       <Text testID="whatsapp-preference-error" role="alert" color="$muted">
         {t('whatsappPreference.loadFailed')}
       </Text>

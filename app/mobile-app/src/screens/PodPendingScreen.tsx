@@ -54,7 +54,13 @@ export function PodPendingScreen() {
     body = <TipsLoader testID="pod-pending-loading" />;
   } else if (error || !view) {
     body = (
-      <Text role="alert" testID="pod-pending-error" padding={24} color="$danger">
+      <Text
+        role="alert"
+        testID="pod-pending-error"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {toErrorMessage(error, t('mweb.podPending.loadFailed'))}
       </Text>
     );

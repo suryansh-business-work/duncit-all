@@ -118,7 +118,7 @@ export function PodIdeasScreen() {
 
   return (
     <StackScreen title={t('mweb.podIdeas.podIdeas')} testID="pod-ideas-screen" right={shareButton}>
-      <XStack marginHorizontal={16} marginTop={4}>
+      <XStack marginHorizontal={spacing.screen} marginTop={4}>
         <SearchPill
           testID="pod-ideas-search"
           ariaLabel={t('mweb.podIdeas.searchPodIdeas')}

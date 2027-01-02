@@ -96,7 +96,13 @@ export function PublicProfileScreen() {
     );
   } else if (error) {
     body = (
-      <Text testID="public-profile-error" role="alert" padding={24} color="$danger">
+      <Text
+        testID="public-profile-error"
+        role="alert"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {toErrorMessage(error)}
       </Text>
     );
@@ -147,7 +153,12 @@ export function PublicProfileScreen() {
     );
   } else {
     body = (
-      <Text testID="public-profile-missing" padding={24} color="$muted">
+      <Text
+        testID="public-profile-missing"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$muted"
+      >
         User not found.
       </Text>
     );

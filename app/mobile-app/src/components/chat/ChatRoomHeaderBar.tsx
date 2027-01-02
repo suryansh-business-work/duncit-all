@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { chatRoomInitials } from '@duncit/utils';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -26,7 +27,7 @@ export function ChatRoomHeaderBar({ title, isClub, onBack, onOpenPod, actions }:
   const { color: ink } = useThemeColors();
   const hint = t(isClub ? 'mweb.chatRoom.clubHint' : 'mweb.chatRoom.podHint');
   return (
-    <XStack alignItems="center" gap={12} paddingHorizontal={16} paddingVertical={8}>
+    <XStack alignItems="center" gap={12} paddingHorizontal={spacing.screen} paddingVertical={8}>
       <XStack
         testID="chat-room-back"
         role="button"

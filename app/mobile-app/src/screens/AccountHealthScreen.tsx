@@ -26,7 +26,13 @@ export function AccountHealthScreen() {
     );
   } else if (error) {
     body = (
-      <Text testID="account-health-error" role="alert" padding={24} color="$danger">
+      <Text
+        testID="account-health-error"
+        role="alert"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {toErrorMessage(error)}
       </Text>
     );
@@ -48,7 +54,12 @@ export function AccountHealthScreen() {
     );
   } else {
     body = (
-      <Text testID="account-health-missing" padding={24} color="$muted">
+      <Text
+        testID="account-health-missing"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$muted"
+      >
         Account health is not available yet.
       </Text>
     );

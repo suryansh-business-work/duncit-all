@@ -80,7 +80,13 @@ export function ClubAutoPodEditorScreen() {
         </YStack>
       ) : null}
       {editor.notFound ? (
-        <Text testID="club-auto-pod-editor-not-found" padding={16} fontSize={14} color="$muted">
+        <Text
+          testID="club-auto-pod-editor-not-found"
+          padding={16}
+          paddingHorizontal={spacing.screen}
+          fontSize={14}
+          color="$muted"
+        >
           {t('clubAdmin.editor.notFound')}
         </Text>
       ) : null}

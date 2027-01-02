@@ -65,7 +65,13 @@ function FaqsContent() {
   if (total === 0) {
     return (
       <StackScreen title="FAQs" testID="faqs-screen">
-        <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+        <YStack
+          flex={1}
+          alignItems="center"
+          justifyContent="center"
+          padding={24}
+          paddingHorizontal={spacing.screen}
+        >
           <Text testID="faqs-empty" color="$muted">
             No FAQs yet.
           </Text>
@@ -79,7 +85,8 @@ function FaqsContent() {
       <XStack
         alignItems="center"
         gap={8}
-        margin={16}
+        marginHorizontal={spacing.screen}
+        marginTop={16}
         marginBottom={4}
         paddingHorizontal={16}
         height={50}
@@ -103,7 +110,13 @@ function FaqsContent() {
         />
       </XStack>
       {filteredGroups.length === 0 ? (
-        <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+        <YStack
+          flex={1}
+          alignItems="center"
+          justifyContent="center"
+          padding={24}
+          paddingHorizontal={spacing.screen}
+        >
           <Text testID="faqs-no-match" color="$muted">
             No FAQs match your search.
           </Text>

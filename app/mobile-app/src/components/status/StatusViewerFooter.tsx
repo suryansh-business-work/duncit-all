@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import type { StatusSlide } from '@/hooks/useStatus';
@@ -123,6 +124,7 @@ export function StatusViewerFooter({
           fontSize={14}
           textAlign="center"
           padding={16}
+          paddingHorizontal={spacing.screen}
         >
           {slide.caption}
         </Text>

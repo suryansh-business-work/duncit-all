@@ -7,6 +7,7 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { Box, Chip, Stack } from '@mui/material';
 import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '../../i18n/useTranslation';
+import { AIRY } from '../ui-standard/layout';
 
 export type IntroSlide = 'find' | 'meet' | 'ticket';
 
@@ -29,7 +30,7 @@ function Picture({ src, width, height }: Readonly<{ src?: string; width: string;
 /** Three wide cards, stepped left and right. */
 function CardStack({ pictures }: Readonly<{ pictures: readonly string[] }>) {
   return (
-    <Stack spacing={2} sx={{ width: '100%', px: 3 }}>
+    <Stack spacing={2} sx={{ width: '100%', px: AIRY.gutter }}>
       {[0, 1, 2].map((index) => (
         <Box key={index} sx={{ width: '66%', alignSelf: index === 1 ? 'flex-end' : 'flex-start' }}>
           <Picture src={pick(pictures, index)} width="100%" height="12dvh" />

@@ -1,5 +1,6 @@
 import { Linking, ScrollView } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 
 import { AppImage } from '@/components/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
@@ -11,7 +12,7 @@ import { graphqlRequest } from '@/services/graphql.client';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { GOOGLE_MAPS_ATTRIBUTION } from '@duncit/utils';
 
-const PHOTO_STYLE = { width: 112, height: 84, borderRadius: 8 } as const;
+const PHOTO_STYLE = { width: 112, height: 84, borderRadius: radii.xs } as const;
 
 interface Props {
   placeId: string;

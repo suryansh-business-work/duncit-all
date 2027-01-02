@@ -18,7 +18,6 @@ export default function StudioStub({ icon, title, subtitle }: Readonly<Props>) {
         maxWidth: 560,
         mx: 'auto',
         py: 8,
-        px: 2,
         textAlign: 'center'
       }}>
       <Box

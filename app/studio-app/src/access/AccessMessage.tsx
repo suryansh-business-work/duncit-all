@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AppBackground } from '@/components/AppBackground';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -30,7 +31,14 @@ export function AccessMessage({
     <YStack flex={1} testID={testID}>
       <AppBackground />
       <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
-        <YStack flex={1} justifyContent="center" alignItems="center" padding={24} gap={16}>
+        <YStack
+          flex={1}
+          justifyContent="center"
+          alignItems="center"
+          padding={24}
+          paddingHorizontal={spacing.screen}
+          gap={16}
+        >
           <YStack
             width={72}
             height={72}

@@ -49,7 +49,12 @@ export function ProductCheckoutScreen() {
     body = <ProductCheckoutForm s={s} actions={actions} breakup={breakup} />;
   } else {
     body = (
-      <Text testID="product-checkout-unavailable" padding={24} color="$muted">
+      <Text
+        testID="product-checkout-unavailable"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$muted"
+      >
         {t('mweb.checkout.unavailable')}
       </Text>
     );

@@ -34,6 +34,13 @@ describe('the full-screen location ask', () => {
     expect(screen.getByTestId('location-ask-manual')).toBeEnabled();
   });
 
+  it('draws the map as a decoration, not as a named picture', () => {
+    ask();
+    const art = screen.getByTestId('location-ask-art');
+    expect(art).toHaveAttribute('alt', '');
+    expect(decodeURIComponent(art.getAttribute('src') ?? '')).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
+  });
+
   it('is nothing while closed', () => {
     ask({ open: false });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

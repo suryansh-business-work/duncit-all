@@ -2,6 +2,7 @@ import { Animated, StyleSheet } from 'react-native';
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { SCRATCH_CELLS, SCRATCH_COLUMNS } from '@duncit/utils';
 
+import { fallbackT } from '@/i18n/fallback';
 import type { GiftCardTheme } from '@/utils/gift-cards';
 import { renderWithProviders } from '@/utils/test-utils';
 
@@ -206,4 +207,29 @@ it('turns at once for somebody who asked for less motion', () => {
   expect(turn.mock.calls.at(-1)![1].duration).toBe(0);
   turn.mockRestore();
   mockReduceMotion = false;
+});
+
+it('names how long the card lasts on the back when the screen knows it', () => {
+  show({ validityMonths: 12 });
+  flip();
+  expect(
+    screen.getByText(fallbackT('mweb.giftCards.coinsNoteValid', { vars: { months: 12 } })),
+  ).toBeTruthy();
+  expect(screen.queryByText(fallbackT('mweb.giftCards.coinsNote'))).toBeNull();
+});
+
+it('keeps the plain coins note when it does not', () => {
+  show();
+  flip();
+  expect(screen.getByText(fallbackT('mweb.giftCards.coinsNote'))).toBeTruthy();
+});
+
+it('says what a catalogue design buys when it was given no line of its own', () => {
+  show({ theme: { ...theme, design_name: 'Diwali Lights' }, caption: undefined });
+  expect(screen.getByText(fallbackT('mweb.giftCards.forAnyPod'))).toBeTruthy();
+});
+
+it('says nothing under the name of a card with no design and no caption', () => {
+  show({ caption: undefined });
+  expect(screen.queryByText(fallbackT('mweb.giftCards.forAnyPod'))).toBeNull();
 });

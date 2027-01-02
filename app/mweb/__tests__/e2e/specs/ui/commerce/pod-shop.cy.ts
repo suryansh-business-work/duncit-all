@@ -18,7 +18,7 @@ import {
  *
  * /shop lists `availablePodProducts` and filters, searches and sorts them on
  * the page (shop-page/useShopFilters.ts): products with no pod stock are hidden
- * until "Include out of stock" is ticked, search matches the product or brand
+ * until "Include out of stock" is picked on the Filter screen, search matches the product or brand
  * name, and the default sort is by name. Every expectation is computed from the
  * same query the page runs. The quick add (useQuickAddToCart) puts the product
  * in this browser's cart from the cheapest pod that stocks it — the cart lives
@@ -68,8 +68,7 @@ describe('Pod Shop', () => {
     openFromMenu('sidebar-item-Pod Shop', '/shop');
     cy.wait('@ShopProducts');
     cy.byTestId('shop-page-header-title').should('have.text', 'Pod Shop');
-    cy.byTestId('shop-featured-heading-title').should('have.text', 'Featured Products');
-    cy.byTestId('shop-search-input').should('have.attr', 'placeholder', 'Search products or brands…');
+    cy.byTestId('shop-search-input').should('have.attr', 'placeholder', 'Search products or brands');
     expectGrid(byName(inStock(products)));
     products
       .filter((product) => product.pod_available_count <= 0)
@@ -99,14 +98,11 @@ describe('Pod Shop', () => {
     cy.byTestIdPrefix(NAME_PREFIX).should('not.exist');
   });
 
-  it('SH-04 the filter panel sorts by price, high to low, and counts the active filter', () => {
+  it('SH-04 the Sort sheet orders by price, high to low, and the row names the choice', () => {
     openShop();
-    cy.byTestId('shop-filter-toggle').should('have.attr', 'aria-expanded', 'false').click();
-    cy.byTestId('shop-filter-toggle').should('have.attr', 'aria-expanded', 'true');
-    cy.byTestId('shop-rating-0').should('have.attr', 'aria-pressed', 'true');
-    cy.byTestId('shop-sort-select').click();
-    cy.byTestId('shop-sort-PRICE_DESC').should('have.text', 'Price: high to low').click();
-    cy.byTestId('shop-filter-count').should('have.text', '1');
+    cy.byTestId('shop-sort-open').should('have.text', 'Sort').click();
+    cy.byTestId('shop-sort-PRICE_DESC').should('have.text', 'Price, high to low').click();
+    cy.byTestId('shop-sort-open').should('have.text', 'Price: high');
     expectGrid(byPriceDesc(inStock(products)));
   });
 
@@ -117,7 +113,10 @@ describe('Pod Shop', () => {
     }
     openShop();
     cy.byTestId('shop-filter-toggle').click();
-    cy.byTestId('shop-oos-toggle').find('input').check();
+    cy.byTestId('shop-filter-rail-availability').click();
+    cy.byTestId('shop-stock-all').find('input').check();
+    cy.byTestId('shop-filter-apply').click();
+    cy.byTestId('shop-applied-stock').should('have.text', 'Include out of stock');
     expectGrid(byName(products));
     soldOut.forEach((product) => {
       cy.byTestId(`shop-product-oos-${product.id}`).should('have.text', 'Out of stock');

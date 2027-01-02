@@ -127,3 +127,29 @@ describe('the two sides of a gift card', () => {
     expect(screen.getByAltText(t('cardBack'))).toHaveAttribute('src', 'https://img/f.png');
   });
 });
+
+describe('the words on a gift card', () => {
+  it('names how long the card lasts when the screen knows it', () => {
+    card({ validityMonths: 12 });
+    expect(back()).toHaveTextContent(fallbackT('mweb.giftCards.coinsNoteValid', { vars: { months: 12 } }));
+    expect(back()).not.toHaveTextContent(t('coinsNote'));
+  });
+
+  it('keeps the plain coins note when it does not', () => {
+    card();
+    expect(back()).toHaveTextContent(t('coinsNote'));
+  });
+
+  it('says what a catalogue design buys, under its name, in place of the overline', () => {
+    card({ designName: 'Diwali Lights' });
+    expect(front()).toHaveTextContent('Diwali Lights');
+    expect(front()).toHaveTextContent(t('forAnyPod'));
+    expect(front()).not.toHaveTextContent(t('title'));
+  });
+
+  it('keeps the overline on a card with no design name, and inside a picker tile', () => {
+    card({ designName: 'Diwali Lights', compact: true });
+    expect(screen.queryByText(t('forAnyPod'))).not.toBeInTheDocument();
+    expect(screen.getAllByText(t('title')).length).toBeGreaterThan(0);
+  });
+});

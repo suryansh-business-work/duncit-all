@@ -28,6 +28,9 @@ jest.mock('@/hooks/usePodHistory', () => ({
   usePodTicket: jest.fn(),
 }));
 jest.mock('@/hooks/usePolicies', () => ({ usePolicy: jest.fn() }));
+jest.mock('@/hooks/useBookingFacts', () => ({
+  useBookingFacts: () => ({ ticket: null, payment: null }),
+}));
 jest.mock('@/hooks/useProductOrders', () => ({
   useProductOrders: () => ({ orders: [], isLoading: false, error: undefined }),
 }));
@@ -181,6 +184,17 @@ describe('PodHistoryDetailsScreen actions', () => {
     fireEvent.press(screen.getByTestId('ph-general-terms'));
     // No Branding terms page set → the shared default terms link.
     expect(openURL).toHaveBeenCalledWith(auth.legal.termsUrl);
+  });
+
+  it('opens the feedback form and the photos of a pod the member went to', () => {
+    setHistory({
+      items: [membership({ pod: { ...pod, pod_date_time: '2000-01-01T10:00:00Z' } })],
+    });
+    renderWithProviders(<PodHistoryDetailsScreen />);
+    fireEvent.press(screen.getByTestId('ph-rate-4'));
+    expect(mockNavigate).toHaveBeenCalledWith('PodFeedback', { podId: 'pod1' });
+    fireEvent.press(screen.getByTestId('ph-photos'));
+    expect(mockNavigate).toHaveBeenCalledWith('PodMedia', { podId: 'pod1' });
   });
 
   it('shows the refund status as a notice', () => {

@@ -73,4 +73,25 @@ describe('payoutFigures', () => {
       deductions: [{ type: 'DUNCIT_SHARE', pct: 10, amount: 100 }],
     });
   });
+
+  it('names the TDS and TCS withheld, apart from anything Finance did not approve', () => {
+    const tax = { tds_amount: 0.9, tcs_amount: 4.5, total_amount: 5.4 };
+    expect(payoutFigures(release({ tax }, v2), 894.6)).toEqual({
+      gross_amount: 1000,
+      deductions: [
+        { type: 'COMMISSION', pct: 10, amount: 100 },
+        { type: 'TDS', pct: null, amount: 0.9 },
+        { type: 'TCS', pct: null, amount: 4.5 },
+      ],
+    });
+    expect(payoutFigures(release({ tax }, v2), 794.6).deductions).toContainEqual({ type: 'NOT_APPROVED', pct: null, amount: 100 });
+  });
+
+  it('shows the tax on a seller payout, which froze no breakdown, and no line for a tax that took nothing', () => {
+    const tax = { tds_amount: 1, tcs_amount: 0, total_amount: 1 };
+    expect(payoutFigures(release({ kind: 'ECOMM_PAYMENT', tax }, null), 899)).toEqual({
+      gross_amount: null,
+      deductions: [{ type: 'TDS', pct: null, amount: 1 }],
+    });
+  });
 });

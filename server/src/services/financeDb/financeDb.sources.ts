@@ -386,6 +386,7 @@ const RELEASES: CopySource = {
         beneficiary_name: ['text', 'beneficiary_name'],
         amount_requested_paise: ['paise', 'amount_requested'],
         approved_amount_paise: ['paise', 'approved_amount'],
+        tax_withheld_paise: ['paise', 'tax.total_amount'],
         approval_type: ['text', 'approval_type'],
         approval_reason: ['text', 'approval_reason'],
         shortfall_funding_note: ['text', 'shortfall_funding_note'],

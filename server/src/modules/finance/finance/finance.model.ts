@@ -16,6 +16,7 @@ import {
   type IGstSetup,
   type IGstTypeRate,
 } from './gstDefaults';
+import { taxDeductionSettingsSchema, type ITaxDeductionSettings } from './taxDeduction.model';
 
 export interface IFinanceSettings extends Document {
   singleton_key: string;
@@ -76,6 +77,8 @@ export interface IFinanceSettings extends Document {
   pod_shop_needs_tax_ids?: boolean;
   /** The per-payment-type GST rates (finance/gstRates); every switch off by default. */
   gst_setup?: IGstSetup;
+  /** TDS and TCS on partner payouts (finance/taxDeduction.model); both switches off by default. */
+  tax_deductions?: ITaxDeductionSettings;
   // Whether Duncit is GST-registered (finance/gstRegistration). Off = no GST is
   // charged on any bill. null on a document saved before the switch existed:
   // it reads ON when it already charges GST or holds a valid GSTIN, so no
@@ -318,6 +321,7 @@ const financeSettingsSchema = new Schema<IFinanceSettings>(
     business_tan: { type: String, default: '' },
     pod_shop_needs_tax_ids: { type: Boolean, default: false },
     gst_setup: { type: gstSetupSchema, default: () => ({}) },
+    tax_deductions: { type: taxDeductionSettingsSchema, default: () => ({}) },
     invoice_label: { type: String, default: 'TAX INVOICE' },
     invoice_support_email: { type: String, default: '' },
     invoice_support_phone: { type: String, default: '' },

@@ -103,7 +103,7 @@ export interface GstGoodsLine {
 }
 
 /** The longest shop row whose HSN starts the product's; else the shop rate. */
-function shopRateFor(setup: IGstSetup, hsn: string): number {
+export function shopRateFor(setup: IGstSetup, hsn: string): number {
   const matches = setup.shop_rates.filter((r) => r.code && hsn.startsWith(r.code));
   matches.sort((a, b) => b.code.length - a.code.length);
   return matches[0]?.rate ?? setup.types.shop_product.rate;

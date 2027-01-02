@@ -3,6 +3,7 @@ import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { PayoutAccount } from '@/hooks/useMyPayoutAccounts';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 interface Props {
   accounts: PayoutAccount[];
@@ -98,7 +99,7 @@ export function AccountPicker({
         fontSize={13}
         fontWeight="600"
         color="$primary"
-        paddingVertical={6}
+        {...TEXT_TARGET}
       >
         {none ? t('withdraw.account.verify') : t('withdraw.account.change')}
       </Text>

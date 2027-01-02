@@ -5,6 +5,7 @@ import {
 } from '@modules/engagement/commissionOffer/commissionOffer.snapshot.model';
 import type { CommissionWaived, PodCommissionOffer } from '@modules/engagement/commissionOffer/commissionOffer.rules';
 import { copiedInTransaction } from '@utils/copiedInTransaction';
+import { releaseTaxSchema, type IReleaseTax } from './taxDeduction.model';
 
 /** VENUE_RENTAL: a venue's rented-item money (rent less Duncit's rental
  * commission, plus deposits it kept) — raised by the rentals sweep, never by a
@@ -135,6 +136,10 @@ export interface IPaymentRelease extends Document {
    * stated it. Empty when there was no shortfall. */
   shortfall_funding_note?: string;
   breakdown?: IPaymentReleaseBreakdown | null;
+  /** On ECOMM_PAYMENT: what buyers paid for the seller's goods, before Duncit's commission. */
+  sale_gross_amount?: number | null;
+  /** TDS and TCS withheld, frozen at approval. Null while neither was switched on. */
+  tax?: IReleaseTax | null;
   created_at: Date;
   updated_at: Date;
 }
@@ -226,6 +231,8 @@ const paymentReleaseSchema = new Schema<IPaymentRelease>(
     approval_reason: { type: String, default: '', trim: true, maxlength: 2000 },
     shortfall_funding_note: { type: String, default: '', trim: true, maxlength: 2000 },
     breakdown: { type: releaseBreakdownSchema, default: null },
+    sale_gross_amount: { type: Number, default: null, min: 0 },
+    tax: { type: releaseTaxSchema, default: null },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );

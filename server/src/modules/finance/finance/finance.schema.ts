@@ -676,8 +676,16 @@ export const financeTypeDefs = /* GraphQL */ `
     "Who funds this release's funding_shortfall, as the approving reviewer stated it. Empty when there was none."
     shortfall_funding_note: String!
     breakdown: PaymentReleaseBreakdown
+    "TDS and TCS withheld from this payout at approval. Null while neither applied."
+    tax: PayoutTax
     created_at: String!
     updated_at: String!
+  }
+
+  type PayoutTax {
+    tds_amount: Float!
+    tcs_amount: Float!
+    total_amount: Float!
   }
 
   "Server-side table page for the shared table engine (paymentReleaseRequestsTable)."

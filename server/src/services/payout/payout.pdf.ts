@@ -1,6 +1,6 @@
 import { appDate } from '@utils/app-time';
 import { PDF_PALETTE, loadPdfImage, pdfCurrencyNote, renderPdf } from '@services/pdf/document';
-import { hasGstin, pctLabel, plainTitle } from '@services/pdf/gst';
+import { hasGstin, plainTitle } from '@services/pdf/gst';
 import {
   A4_PAGE,
   drawBand,

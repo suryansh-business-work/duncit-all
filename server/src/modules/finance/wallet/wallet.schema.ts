@@ -97,6 +97,10 @@ export const walletTypeDefs = /* GraphQL */ `
     GST
     DUNCIT_SHARE
     NOT_APPROVED
+    "Income tax deducted at source from an e-commerce participant."
+    TDS
+    "GST tax collected at source from a registered supplier."
+    TCS
   }
 
   type WalletDeduction {

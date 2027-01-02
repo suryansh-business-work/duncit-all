@@ -1,9 +1,13 @@
 import { generatePayoutPdf } from '@services/payout/payout.pdf';
+import { hasGstin } from '@services/pdf/gst';
+import { toPaise } from '@utils/money';
 import { partyTemplateOf, type IFinanceSettings } from './finance.model';
 import type { IPaymentRelease, IPaymentReleaseBreakdown } from './paymentRelease.model';
+import { payoutStatementLines } from './payoutStatement.lines';
 
 /**
- * The money a release actually moves — ONE definition, because the same number
+ * The money a release actually moves, after any TDS / TCS recorded on it — ONE
+ * definition, because the same number
  * is quoted to the beneficiary by their approval notice and credited to their
  * wallet.
  *
@@ -12,8 +16,9 @@ import type { IPaymentRelease, IPaymentReleaseBreakdown } from './paymentRelease
  * `approved_amount` whose breakdown disagreed with the request therefore mailed
  * a statement — and a PDF — for a number that was never credited.
  */
-export function releasePayout(doc: Pick<IPaymentRelease, 'approved_amount' | 'amount_requested'>): number {
-  return doc.approved_amount ?? doc.amount_requested;
+export function releasePayout(doc: Pick<IPaymentRelease, 'approved_amount' | 'amount_requested' | 'tax'>): number {
+  const approved = doc.approved_amount ?? doc.amount_requested;
+  return (toPaise(approved) - toPaise(doc.tax?.total_amount)) / 100;
 }
 
 /**
@@ -37,14 +42,7 @@ export async function payoutStatementPdf(doc: IPaymentRelease, b: IPaymentReleas
     business_address: fs.business_address,
     business_gstin: fs.business_gstin,
     currency_symbol: fs.currency_symbol,
-    collected_total: b.collected_total,
-    venue_bill: b.venue_bill,
-    gst_pct: b.gst_pct,
-    gst_amount: b.gst_amount,
-    duncit_pct: b.duncit_pct,
-    duncit_amount: b.duncit_amount,
-    payout_pct: b.payout_pct,
-    payout_amount: releasePayout(doc),
+    lines: payoutStatementLines(doc, b, hasGstin(fs.business_gstin)),
     invoice_logo_url: fs.invoice_logo_url,
     invoice_support_email: fs.invoice_support_email,
     invoice_support_phone: fs.invoice_support_phone,

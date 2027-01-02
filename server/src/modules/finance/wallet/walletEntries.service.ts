@@ -14,7 +14,7 @@ import { statementReferenceOf, statementStatusOf } from './walletStatement.servi
  * what the wallet was actually credited.
  */
 
-export type WalletDeductionType = 'COMMISSION' | 'VENUE_BILL' | 'GST' | 'DUNCIT_SHARE' | 'NOT_APPROVED';
+export type WalletDeductionType = 'COMMISSION' | 'VENUE_BILL' | 'GST' | 'DUNCIT_SHARE' | 'NOT_APPROVED' | 'TDS' | 'TCS';
 
 export interface WalletDeduction {
   type: WalletDeductionType;
@@ -24,7 +24,7 @@ export interface WalletDeduction {
 
 type ReleaseRecord = Pick<
   IPaymentRelease,
-  'release_id' | 'kind' | 'status' | 'pod_title' | 'amount_requested' | 'breakdown'
+  'release_id' | 'kind' | 'status' | 'pod_title' | 'amount_requested' | 'breakdown' | 'tax'
 >;
 
 const line = (type: WalletDeductionType, amount: number | undefined, pct?: number): WalletDeduction => ({
@@ -59,19 +59,22 @@ export function payoutFigures(
 ): { gross_amount: number | null; deductions: WalletDeduction[] } {
   if (!release) return { gross_amount: null, deductions: [] };
   const requested = toPaise(release.amount_requested);
-  const withheld = requested - toPaise(credited);
+  // TDS and TCS recorded on the release come off after whatever Finance approved.
+  const tax = [line('TDS', release.tax?.tds_amount), line('TCS', release.tax?.tcs_amount)].filter((t) => t.amount > 0);
+  const withheld = requested - toPaise(credited) - toPaise(release.tax?.total_amount);
   if (withheld < 0) return { gross_amount: null, deductions: [] };
   const notApproved = withheld > 0 ? [line('NOT_APPROVED', withheld / 100)] : [];
+  const after = [...notApproved, ...tax];
   const recorded = recordedFigures(release);
-  if (!recorded) return { gross_amount: null, deductions: notApproved };
+  if (!recorded) return { gross_amount: null, deductions: after };
   const taken = recorded.lines.filter((entry) => entry.amount > 0);
   const gross = toPaise(recorded.gross);
   const total = taken.reduce((sum, entry) => sum + toPaise(entry.amount), 0);
   if (gross - total === requested) {
-    return { gross_amount: round2(recorded.gross), deductions: [...taken, ...notApproved] };
+    return { gross_amount: round2(recorded.gross), deductions: [...taken, ...after] };
   }
-  if (gross === requested) return { gross_amount: round2(recorded.gross), deductions: notApproved };
-  return { gross_amount: null, deductions: notApproved };
+  if (gross === requested) return { gross_amount: round2(recorded.gross), deductions: after };
+  return { gross_amount: null, deductions: after };
 }
 
 /** The releases a payout statement PDF is drawn for: the ones the approval mail attaches it to. */
@@ -86,7 +89,7 @@ async function releasesById(ids: string[]): Promise<Map<string, ReleaseRecord>> 
   if (ids.length === 0) return new Map();
   const { PaymentReleaseModel } = await import('@modules/finance/finance/paymentRelease.model');
   const rows = await PaymentReleaseModel.find({ release_id: { $in: ids } })
-    .select('release_id kind status pod_title amount_requested breakdown')
+    .select('release_id kind status pod_title amount_requested breakdown tax')
     .lean<ReleaseRecord[]>();
   return new Map(rows.map((row) => [row.release_id, row]));
 }

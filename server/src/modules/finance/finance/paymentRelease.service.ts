@@ -11,6 +11,7 @@ import { sendEmail } from '@services/email/email.service';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { getFinanceSettings } from './finance.model';
 import { payoutStatementPdf, releasePayout } from './payoutStatement';
+import { withholdTax } from './taxDeduction.service';
 import {
   venueUsageOf,
   computePodSettlement,
@@ -110,6 +111,9 @@ export function toPub(doc: IPaymentRelease) {
         }
       : null,
     shortfall_funding_note: doc.shortfall_funding_note ?? '',
+    tax: doc.tax
+      ? { tds_amount: doc.tax.tds_amount, tcs_amount: doc.tax.tcs_amount, total_amount: doc.tax.total_amount }
+      : null,
     created_at: doc.created_at.toISOString(),
     updated_at: doc.updated_at.toISOString(),
   };
@@ -200,7 +204,7 @@ async function ecommReleaseRows(
 
   const rows: ReleaseRow[] = [];
   for (const [sellerId, bucket] of bySeller) {
-    const { net_total } = sellerTotals(bucket);
+    const { gross_total, net_total } = sellerTotals(bucket);
     if (net_total <= 0) continue;
     const seller: any = sellerById.get(sellerId);
     if (!seller) {
@@ -226,6 +230,7 @@ async function ecommReleaseRows(
       beneficiary_name: name,
       beneficiary_email: email,
       amount_requested: net_total,
+      sale_gross_amount: gross_total,
       bill_url: '',
       evidence_media: [],
       notes,
@@ -766,17 +771,23 @@ async function walletOwnerOf(doc: IPaymentRelease): Promise<string | null> {
   return null;
 }
 
-/** The wallet leg of an approved release. Idempotent per release_id in the wallet service. */
-async function creditBeneficiary(doc: IPaymentRelease, session: ClientSession | undefined) {
+/**
+ * The wallet leg of an approved release: any TDS / TCS that is switched on is
+ * recorded first, and the wallet gets what is left. Idempotent per release_id
+ * in the wallet service. Answers the release as it now stands.
+ */
+async function creditBeneficiary(doc: IPaymentRelease, session: ClientSession | undefined): Promise<IPaymentRelease> {
   const userId = await walletOwnerOf(doc);
-  if (!userId) return;
+  if (!userId) return doc;
+  const paid = await withholdTax(doc, userId, session);
   const { walletService } = await import('@modules/finance/wallet/wallet.service');
-  await walletService.creditPodPayout(userId, releasePayout(doc), {
-    pod_id: doc.pod_id,
-    release_id: doc.release_id,
-    reason: `${CREDIT_REASON[doc.kind]} ${doc.pod_title}`,
+  await walletService.creditPodPayout(userId, releasePayout(paid), {
+    pod_id: paid.pod_id,
+    release_id: paid.release_id,
+    reason: `${CREDIT_REASON[paid.kind]} ${paid.pod_title}`,
     session,
   });
+  return paid;
 }
 
 /**
@@ -793,11 +804,11 @@ async function decideRelease(id: unknown, decision: AnyKeys<IPaymentRelease>): P
       { new: true, runValidators: true, session }
     );
     if (decided?.status !== 'APPROVED') return { doc: decided, completedPod: false };
-    await creditBeneficiary(decided, session);
+    const paid = await creditBeneficiary(decided, session);
     // Rental money is raised by the rentals sweep, not by a completion, so
     // approving it must never stamp the pod complete.
     const completes = decided.kind !== 'VENUE_RENTAL';
-    return { doc: decided, completedPod: completes && (await stampCompleted(decided.pod_id, session)) };
+    return { doc: paid, completedPod: completes && (await stampCompleted(decided.pod_id, session)) };
   });
   if (!doc) return null;
   if (completedPod) await onCompletedByApproval(doc);

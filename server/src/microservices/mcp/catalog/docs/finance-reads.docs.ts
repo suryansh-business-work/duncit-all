@@ -81,6 +81,14 @@ export const FINANCE_READ_DOCS: FieldDocs = {
   'QUERY:gstSetup': {
     summary: `Duncit's legal name, GSTIN, TAN and address, whether it is GST-registered, the GST rate and switch of each kind of payment, the event and shop category rates, the valid slabs and whether the pod shop is held as view only. ${FINANCE_ONLY}`,
   },
+  'QUERY:taxDeductionSettings': {
+    summary: `TDS on e-commerce participants and GST TCS: whether each is on, the rates, threshold, which payouts they apply to, what a host is taxed on, the CA confirmation and whether Duncit's TAN and GSTIN are on file. ${FINANCE_ONLY}`,
+  },
+  'QUERY:taxDeductionReport': {
+    summary:
+      'Finance roles across the platform (not a City Admin): TDS and TCS recorded on payouts approved in one Indian calendar month, one row per payout with PANs masked, and the totals. Figures are as recorded at approval.',
+    args: { month: 'The month as YYYY-MM.' },
+  },
   'QUERY:podShopOrdering': {
     summary: 'Whether the pod shop takes orders now, and which brands are still view only. No sign-in needed.',
   },
@@ -91,6 +99,11 @@ export const FINANCE_READ_DOCS: FieldDocs = {
       pod_id: 'The pod being booked. Leave out for a pod shop order alone.',
       product_ids: 'Products in the order, to name the brands that supply them.',
     },
+  },
+  'QUERY:foodSellerTerms': {
+    summary:
+      'Who sells a food order, as a guest is told before paying: the venue with its address, GST and FSSAI numbers, and the company the order is placed through. No sign-in needed.',
+    args: { venue_id: 'The venue the food is ordered from.' },
   },
   'QUERY:publicFinanceSettings': {
     summary:

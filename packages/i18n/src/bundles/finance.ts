@@ -1032,6 +1032,8 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
         rates: 'Rates',
         categories: 'Category rates',
         premises: 'Hotel premises',
+        deductions: 'TDS & TCS',
+        deductionReport: 'TDS & TCS report',
       },
       premises: {
         title: 'Restaurants in hotels (specified premises)',
@@ -1155,6 +1157,156 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
         hsnRepeat: 'This HSN already has a rate',
       },
     },
+    // Finance → Invoice Management: what each setting does.
+    invoiceHints: {
+      businessName: 'The issuer name printed on every invoice and ticket.',
+      address: 'Printed under the issuer name.',
+      gstin: '15 characters. Printed on every tax invoice.',
+      logo: 'Web address of the logo drawn on the invoice.',
+      heading: 'The title at the top of the document.',
+      currency: 'Shown before every amount.',
+      prefix: 'Starts every new invoice number.',
+      email: 'Where a buyer writes about an invoice.',
+      phone: 'The number a buyer calls about an invoice.',
+      terms: 'Printed on every invoice.',
+      footer: 'The closing line at the bottom of the document.',
+      paymentMode: 'Dummy mode records payments without charging anyone. Live mode charges real money through Razorpay.',
+    },
+    // The Act or notification behind a tax setting, and what a risky value means.
+    taxRules: {
+      ticket: {
+        rule:
+          'Rule: CGST Act s.22 and s.24 decide who must register, s.32 who may collect GST, and Notification 11/2017-Central Tax (Rate) sets the rate on admission to events.',
+        unusualRate:
+          'Admission to events is usually rated 18% (40% for IPL-type sporting events) under Notification 11/2017-Central Tax (Rate). Have your CA confirm this rate before saving.',
+      },
+      food: {
+        rule:
+          'Rule: restaurant service is 5% without input tax credit, or 18% at specified premises (Notification 11/2017-Central Tax (Rate)).',
+        unusualRate:
+          'This is not a restaurant rate: Notification 11/2017-Central Tax (Rate) sets 5%, or 18% at specified premises. Have your CA confirm it before saving.',
+      },
+      premises: {
+        rule:
+          'Rule: specified premises means a hotel that supplied a room above ₹7,500 per unit per day in the last financial year, or that declared itself one (Notification 05/2025-Central Tax (Rate)).',
+        unusualThreshold:
+          'Notification 05/2025-Central Tax (Rate) sets the limit at ₹7,500 per unit per day. Another figure bills some hotels differently from the rule.',
+        unusualRate:
+          'Restaurant service at specified premises is rated 18% (Notification 11/2017-Central Tax (Rate)). Have your CA confirm another rate before saving.',
+      },
+      categories: {
+        rule:
+          'Rule: services carry a SAC and are rated by Notification 11/2017-Central Tax (Rate); goods carry an HSN and are rated by Notification 9/2025-Central Tax (Rate).',
+      },
+      invoice: {
+        rule:
+          'Rule: a tax invoice must show the supplier’s name, address and GSTIN, and a number of at most 16 characters (CGST Act s.31, CGST Rules rule 46).',
+        gstinMissing: 'No GSTIN: a tax invoice must carry it (CGST Act s.31, CGST Rules rule 46).',
+        gstinInvalid: 'This is not a valid 15-character GSTIN, and it is printed on every tax invoice (CGST Rules rule 46).',
+        prefixLong:
+          'Invoice numbers are the prefix plus 12 characters, and may not pass 16 (CGST Rules rule 46(b)). Use at most {max} characters.',
+        prefixChars: 'An invoice number may hold only letters, numbers, hyphens and slashes (CGST Rules rule 46(b)).',
+      },
+    },
+    // Finance → GST & tax → TDS & TCS: what is held back from partner payouts.
+    taxDeductions: {
+      formLabel: 'TDS and TCS rules',
+      loading: 'Loading TDS and TCS',
+      loadFailed: 'The TDS and TCS rules could not be loaded.',
+      saved: 'TDS and TCS rules saved',
+      caWarning:
+        'These rules change what partners are paid. Keep both switches off until a chartered accountant has confirmed that Duncit must deduct these taxes, and at what figures. A change applies to payouts approved after it and never to earlier ones.',
+      tanMissing: 'Add Duncit’s TAN under Business details before TDS can be switched on.',
+      gstinMissing: 'Add Duncit’s GSTIN under Business details before TCS can be switched on.',
+      tds: {
+        title: 'Income-tax TDS on e-commerce participants',
+        enabled: 'Deduct TDS from payouts',
+        enabledHint: 'Off: no payout has any TDS taken from it.',
+        rate: 'TDS rate (%)',
+        rateHint: 'Charged on the sale, before Duncit’s commission.',
+        noPanRate: 'TDS rate without a PAN (%)',
+        noPanRateHint: 'For a payee with no PAN on file. No threshold applies to them.',
+        threshold: 'Yearly threshold (₹)',
+        thresholdHint: 'An individual or HUF with a PAN has no TDS while their sales from April to March stay at or under this.',
+        catchUp: 'Deduct on earlier sales once the threshold is crossed',
+        catchUpHint: 'The payout that crosses the threshold also carries TDS on the year’s earlier sales.',
+        kinds: 'Payouts that carry TDS',
+        kindsHint: 'Club admin commissions and venue rental money are never included.',
+        rule: 'Rule: Income-tax Act 2025, section 393(1), table serial 8(v), formerly section 194-O of the 1961 Act: 0.1% of the gross amount of sales.',
+      },
+      tcs: {
+        title: 'GST tax collected at source (TCS)',
+        enabled: 'Collect TCS from payouts',
+        enabledHint: 'Off: no payout has any TCS taken from it.',
+        rate: 'TCS rate (%)',
+        rateHint: 'CGST and SGST together, or IGST, on the payee’s taxable sale. Only payees with a GSTIN.',
+        kinds: 'Payouts that carry TCS',
+        kindsHint: 'A payee with no GSTIN, or under the composition scheme, is left out.',
+        rule: 'Rule: CGST Act s.52, at 0.5% from 10 July 2024 (Notification 15/2024-Central Tax). Returns go in GSTR-8.',
+      },
+      basis: { title: 'Basis and confirmation' },
+      hostBase: {
+        label: 'What a host is taxed on',
+        hint: 'Your CA decides whether a host sells their own share or the whole ticket.',
+        HOST_SHARE: 'The host’s own share of the pod',
+        TICKET_SALES: 'All ticket sales of the pod, before GST',
+      },
+      confirmation: {
+        label: 'CA confirmation',
+        hint: 'Who confirmed these rules, and when. Required to switch either tax on.',
+      },
+      kinds: {
+        HOST_PAYMENT: 'Host payouts',
+        VENUE_BILLING: 'Venue payouts',
+        ECOMM_PAYMENT: 'Product seller payouts',
+      },
+      status: {
+        DEDUCTED: 'Deducted',
+        BELOW_THRESHOLD: 'Below threshold',
+        COLLECTED: 'Collected',
+        PAYEE_NOT_REGISTERED: 'No GSTIN',
+        COMPOSITION: 'Composition scheme',
+        NOT_APPLICABLE: 'Not applied',
+      },
+      validation: {
+        range: 'Enter a number from 0 to {max}',
+        tooLong: 'Use at most {max} characters',
+        confirmation: 'Write who confirmed these rules, and when',
+        kinds: 'Choose at least one payout',
+      },
+      warnings: {
+        tdsRate: 'The law sets 0.1% for e-commerce participants. Have your CA confirm another rate before saving.',
+        noPanRate: 'The law sets 5% where no PAN is given. Have your CA confirm another rate before saving.',
+        threshold: 'The law sets ₹5,00,000 a year for individuals and HUFs. Have your CA confirm another figure before saving.',
+        tcsRate: 'The notified TCS rate is 0.5%. Have your CA confirm another rate before saving.',
+      },
+      report: {
+        title: 'TDS and TCS by payout',
+        month: 'Month',
+        download: 'Download CSV',
+        downloadFailed: 'The file could not be downloaded.',
+        loadFailed: 'The report could not be loaded.',
+        empty: 'No TDS or TCS was recorded in this month.',
+        search: 'Search payee, pod or release',
+        totalTaxable: 'Taxable sales',
+        totalTds: 'TDS deducted',
+        totalTcs: 'TCS collected',
+        columns: {
+          approved: 'Approved on',
+          release: 'Release',
+          kind: 'Payout',
+          payee: 'Payee',
+          pan: 'PAN',
+          gstin: 'GSTIN',
+          taxable: 'Taxable sale',
+          tds: 'TDS',
+          tdsStatus: 'TDS status',
+          tcs: 'TCS',
+          tcsStatus: 'TCS status',
+          net: 'Net paid',
+        },
+      },
+    },
     // Finance → Default Deductions → GST: Duncit's own GST registration.
     gstRegistration: {
       title: 'GST',
@@ -1272,6 +1424,7 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
     // edits. The option LABELS are data and live in the database — only the
     // chrome around them is copy.
     expenseConfig: {
+      offeredAbout: 'Off hides this choice when a new expense is filled in.',
       title: 'Expense Settings',
       subtitle:
         'Every dropdown the Expense screens render. Add, reword, reorder or switch off an option here and it changes everywhere, with no release.',

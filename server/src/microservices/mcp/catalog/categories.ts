@@ -160,6 +160,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   podAuditTypeDefs: 'pods',
   podChangeRequestTypeDefs: 'pods',
   podHelpTypeDefs: 'pods',
+  liveRolesTypeDefs: 'pods',
   podPlanTypeDefs: 'pods',
   podDraftTypeDefs: 'pods',
   podSeriesTypeDefs: 'pods',

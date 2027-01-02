@@ -99,6 +99,22 @@ ordinary case, so the Club Admin's section sits inside the provider exactly like
 does. The dialog is mounted only when `canScanTickets(board)` is true, which keeps a
 club-admin-only board renderable, but that is the narrow case, not the contract.
 
+### What a surface adds to the scanner
+
+`TicketScanDialog` takes two optional props. `details` is rendered above the camera, for what
+the surface knows about the pod at the door (mWeb's live bar shows the present/total count, the
+club admin and the support button there). `onScanned` is called after each scan the server
+accepted, so that count can be read again.
+
+```tsx
+<TicketScanDialog
+  pod={{ id: pod.pod_id, pod_title: pod.title }}
+  onClose={close}
+  onScanned={reload}
+  details={<HostScanDetails pod={pod} />}
+/>
+```
+
 ## The attendance board
 
 `PodAttendanceView` is the roster a pod is paid on: who is marked, who is not, and the one action

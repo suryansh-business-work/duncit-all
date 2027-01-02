@@ -46,6 +46,8 @@ export const MEMBER_SELF_SERVICE_FIELDS: ReadonlySet<string> = new Set([
   // Venues (as a guest)
   'myRentalBookings',
   'myVenueFoodOrders',
+  // Pods (what is live for them, in whichever part they play)
+  'myLiveRoles',
   // AI (their own usage and limit)
   'myAiUsage',
   'myAiSwitchedOff',

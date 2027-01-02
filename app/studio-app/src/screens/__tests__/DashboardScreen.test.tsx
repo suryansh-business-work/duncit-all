@@ -8,6 +8,15 @@ import { DashboardScreen } from '../DashboardScreen';
 
 const mockDispatch = jest.fn();
 let mockStudio: StudioVariant;
+let mockDevice: object | null = null;
+jest.mock('@studio/venueSmart/device/deviceSession.store', () => ({
+  useVenueDevice: () => mockDevice,
+}));
+// The live bar has its own tests in the member app; here only that Home carries it.
+jest.mock('@/components/live-roles', () => {
+  const { View } = jest.requireActual('react-native');
+  return { LiveRolesDock: () => <View testID="live-dock" /> };
+});
 
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
@@ -42,6 +51,17 @@ it.each([
   renderWithProviders(<DashboardScreen />);
   expect(screen.getByTestId('studio-dashboard-screen')).toBeTruthy();
   expect(screen.getByTestId('studio-body')).toHaveTextContent(mode);
+});
+
+it('carries the live bar for a signed-in partner, not for a paired venue device', () => {
+  mockStudio = STUDIO_VARIANTS.host;
+  const view = renderWithProviders(<DashboardScreen />);
+  expect(screen.getByTestId('live-dock')).toBeTruthy();
+  view.unmount();
+  mockDevice = { venueName: 'Blue Tokai' };
+  renderWithProviders(<DashboardScreen />);
+  expect(screen.queryByTestId('live-dock')).toBeNull();
+  mockDevice = null;
 });
 
 it('gives Gig Jobs its three ways in, each pushed so Back comes home', () => {

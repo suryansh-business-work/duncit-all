@@ -232,6 +232,34 @@ describe('TicketScanDialog', () => {
     expect(screen.queryByRole('button', { name: 'Scan next', hidden: true })).not.toBeInTheDocument();
   });
 
+  it('shows what the caller puts above the camera, and reports an accepted scan', async () => {
+    const onScanned = vi.fn();
+    wrap(
+      <TicketScanDialog pod={POD} onClose={vi.fn()} onScanned={onScanned} details={<p>3 of 10 in</p>} />,
+      [scanMock(scanResult())]
+    );
+    await settle();
+    expect(screen.getByText('3 of 10 in')).toBeInTheDocument();
+    expect(onScanned).not.toHaveBeenCalled();
+
+    await pasteCode();
+
+    expect(onScanned).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['refused', scanResult({ ok: false, message: 'Wrong pod', attendee: null })],
+    ['answered with nothing', null],
+  ])('reports no scan when the server %s', async (_name, result) => {
+    const onScanned = vi.fn();
+    wrap(<TicketScanDialog pod={POD} onClose={vi.fn()} onScanned={onScanned} />, [scanMock(result)]);
+    await settle();
+
+    await pasteCode();
+
+    expect(onScanned).not.toHaveBeenCalled();
+  });
+
   it('clears the result for the next person in the queue', async () => {
     wrap(<TicketScanDialog pod={POD} onClose={vi.fn()} />, [scanMock(scanResult())]);
     await settle();

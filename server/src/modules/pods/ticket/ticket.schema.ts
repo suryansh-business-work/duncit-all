@@ -17,6 +17,8 @@ export const eventTicketTypeDefs = /* GraphQL */ `
     seats: Int!
     checked_in_at: String
     qr_token: String!
+    "qr_token drawn as a QR picture (PNG data URL), to show at the door from the screen."
+    qr_token_image: String!
     pod_title: String!
     pod_date_time: String
     pod_end_date_time: String

@@ -30,7 +30,7 @@ import { enqueue, startWorker } from '@config/queue';
 import { currentEmailSource, withEmailSource } from '@modules/content/emailLog/emailLog.service';
 import { bookingLinkUrl, getUrlConfigs } from '@config/url-configs';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
-import { phoneKey } from '@utils/phone';
+import { phoneKey, phoneLine } from '@utils/phone';
 import { appDate, appDateTime, appDateTimeLong, appTime } from '@utils/app-time';
 import { logs } from '@observability/log';
 
@@ -44,14 +44,6 @@ const venueAddress = (v: any) =>
   [v.address_line1, v.address_line2, v.locality, v.city, v.state, v.postal_code, v.country]
     .filter(Boolean)
     .join(', ');
-
-/** `+91 9876543210` from the split extension/number pair, '' when unset. */
-const phoneLine = (extension: unknown, number: unknown) => {
-  const digits = String(number ?? '').trim();
-  if (!digits) return '';
-  const ext = String(extension ?? '').trim();
-  return ext ? `${ext} ${digits}` : digits;
-};
 
 /** Everything on file about the person the host just scanned. Joined here so
  * neither app has to know the user document's shape (or repeat the join).
@@ -589,7 +581,7 @@ async function sendAttendanceNotice(ticket: ITicket): Promise<void> {
  * the booking, not the ticket, is what says they are no longer coming. A
  * partial release keeps the booking JOINED on fewer seats and is not here.
  */
-const CANCELLED_SPOT_STATUSES = new Set(['BACKOUT_IN_PROCESS', 'BACKED_OUT']);
+export const CANCELLED_SPOT_STATUSES: ReadonlySet<string> = new Set(['BACKOUT_IN_PROCESS', 'BACKED_OUT']);
 
 /** True when this ticket's holder cancelled their spot, on a free pod (the
  * ticket is voided) or a paid one (the booking is backing out or backed out). */

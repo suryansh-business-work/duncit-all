@@ -23,11 +23,13 @@ interface Props<Row extends WaitingVenueRequest> {
 }
 
 /** Publishes the closed card's height, so pages and bars keep clear of it; the open list does not count. */
-const publishRoom = (key: string) => (node: HTMLElement) => {
-  const update = () => setVenueToastRoom(node.offsetHeight + spacing.sm, key);
+const publishRoom = (key: string) => (node: HTMLElement | null) => {
+  // React hands a node on attach; with a cleanup returned it never calls again with null.
+  const element = node as HTMLElement;
+  const update = () => setVenueToastRoom(element.offsetHeight + spacing.sm, key);
   update();
   const observer = new ResizeObserver(update);
-  observer.observe(node);
+  observer.observe(element);
   return () => {
     observer.disconnect();
     setVenueToastRoom(0, key);

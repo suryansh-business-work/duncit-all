@@ -4,7 +4,7 @@ import { Box } from '@mui/material';
 import { NO_DUNCIT_VENUE, type PodVenueSource } from '@duncit/utils';
 import { useTranslation } from '../../../../i18n/useTranslation';
 import { TypeCard } from '../PodTypeCards';
-import type { CreatePodForm, CreatePodFormValues } from '../create-pod.types';
+import type { CreatePodForm } from '../create-pod.types';
 import { useHostVenueOptions } from './useHostVenueOptions';
 
 /**
@@ -18,8 +18,8 @@ export default function VenueSourceChoice({ form }: Readonly<{ form: CreatePodFo
   const source = form.watch('venue_source');
   if (!options?.own_venue_enabled && source !== 'OWN') return null;
 
-  const clear = <K extends keyof typeof NO_DUNCIT_VENUE>(name: K) =>
-    form.setValue(name, NO_DUNCIT_VENUE[name] as CreatePodFormValues[K], { shouldDirty: true });
+  const clear = (name: keyof typeof NO_DUNCIT_VENUE) =>
+    form.setValue(name, NO_DUNCIT_VENUE[name], { shouldDirty: true });
   const choose = (next: PodVenueSource) => {
     if (next === source) return;
     form.setValue('venue_source', next, { shouldDirty: true });

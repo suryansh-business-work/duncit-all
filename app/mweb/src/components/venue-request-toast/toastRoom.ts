@@ -8,9 +8,10 @@ export const VENUE_TOAST_ROOM = `var(${VENUE_TOAST_ROOM_VAR}, 0px)`;
 export const VENUE_TOAST_LIST_VAR = '--duncit-venue-toast-list';
 
 /** Publishes the open list's height for as long as it is open. */
-export const publishListHeight = (node: HTMLElement) => {
+export const publishListHeight = (node: HTMLElement | null) => {
   const root = document.documentElement;
-  root.style.setProperty(VENUE_TOAST_LIST_VAR, `${node.offsetHeight}px`);
+  // Attach always hands a node: the cleanup below is what runs on detach.
+  root.style.setProperty(VENUE_TOAST_LIST_VAR, `${(node as HTMLElement).offsetHeight}px`);
   return () => {
     root.style.removeProperty(VENUE_TOAST_LIST_VAR);
   };

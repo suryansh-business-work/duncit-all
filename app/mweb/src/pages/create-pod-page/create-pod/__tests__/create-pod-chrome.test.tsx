@@ -58,7 +58,7 @@ describe('StepHero', () => {
   const stepName = (index: number) => fallbackT(STEP_TITLE_KEYS[index] as string);
 
   it('names the step in a nav and lists every step, the current one marked', () => {
-    render(<StepHero step={1} title="Where and when" subtitle="Pick the place and time" onJump={vi.fn()} />);
+    render(<StepHero step={1} fill={1} title="Where and when" subtitle="Pick the place and time" onJump={vi.fn()} />);
     expect(screen.getByTestId('create-pod-step-subtitle')).toHaveTextContent('Pick the place and time');
     const nav = screen.getByRole('navigation', {
       name: fallbackT('mweb.createPod.stepCounter', { vars: { step: 2, total: STEP_TITLE_KEYS.length } }),
@@ -74,7 +74,7 @@ describe('StepHero', () => {
 
   it('turns only the done steps into buttons back to themselves', () => {
     const onJump = vi.fn();
-    render(<StepHero step={2} title="Money" onJump={onJump} />);
+    render(<StepHero step={2} fill={1} title="Money" onJump={onJump} />);
     const back = screen.getAllByRole('button', { name: /^Go back to / });
     expect(back.map((button) => button.getAttribute('aria-label'))).toEqual([
       fallbackT('mweb.createPod.stepGoBack', { vars: { step: stepName(0) } }),
@@ -88,7 +88,7 @@ describe('StepHero', () => {
   });
 
   it('opens the guidelines dialog from the AI chip and closes it again', async () => {
-    render(<StepHero step={0} title="Basics" onJump={vi.fn()} />);
+    render(<StepHero step={0} fill={1} title="Basics" onJump={vi.fn()} />);
     expect(screen.queryByTestId('pod-guidelines-dialog')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('create-pod-ai-chip'));
     const dialog = await screen.findByTestId('pod-guidelines-dialog');

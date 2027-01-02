@@ -56,11 +56,11 @@ const answer = (venues: unknown[]) => ({
 
 let form: CreatePodForm;
 
-function Harness({ values, children }: Readonly<{ values?: Partial<CreatePodFormValues>; children: 'fields' | 'note' }>) {
+function Harness({ values, show }: Readonly<{ values?: Partial<CreatePodFormValues>; show: 'fields' | 'note' }>) {
   form = useForm<CreatePodFormValues>({
     defaultValues: { ...blankCreatePodForm, pod_mode: 'PHYSICAL', venue_source: 'OWN', ...values },
   }) as UseFormReturn<CreatePodFormValues>;
-  return children === 'fields' ? <OwnVenueFields form={form} /> : <OwnVenueReviewNote form={form} />;
+  return show === 'fields' ? <OwnVenueFields form={form} /> : <OwnVenueReviewNote form={form} />;
 }
 
 const withMocks = (mocks: unknown[], ui: React.ReactElement) =>
@@ -84,10 +84,10 @@ describe('what the host is told', () => {
   });
 
   it('says it again on review, for an external venue only', () => {
-    const { unmount } = render(<Harness>note</Harness>);
+    const { unmount } = render(<Harness show="note" />);
     expect(screen.getByTestId('own-venue-review-note')).toHaveTextContent('arrange everything with it yourself');
     unmount();
-    render(<Harness values={{ venue_source: 'DUNCIT' }}>note</Harness>);
+    render(<Harness values={{ venue_source: 'DUNCIT' }} show="note" />);
     expect(screen.queryByTestId('own-venue-review-note')).not.toBeInTheDocument();
   });
 });
@@ -141,7 +141,7 @@ describe('OwnVenueFields', () => {
   it('fills the venue from a past one and folds the details until something is wrong', async () => {
     withMocks(
       [answer([saved('a', { image_urls: ['https://img.test/1.jpg'] })])],
-      <Harness>fields</Harness>,
+      <Harness show="fields" />,
     );
     fireEvent.click(await screen.findByTestId('own-venue-saved-a'));
     expect(form.getValues('own_venue_name')).toBe('Venue a');
@@ -156,7 +156,7 @@ describe('OwnVenueFields', () => {
   });
 
   it('links a Google place, naming it in the host’s words, and unlinks it', () => {
-    withMocks([answer([])], <Harness>fields</Harness>);
+    withMocks([answer([])], <Harness show="fields" />);
     fireEvent.click(screen.getByText('pick place'));
     expect(form.getValues('own_venue_place_id')).toBe('gp1');
     // The box holds the name, so its label has moved out of the way.
@@ -169,7 +169,7 @@ describe('OwnVenueFields', () => {
   });
 
   it('keeps what the host types and the photos they add', () => {
-    withMocks([answer([])], <Harness values={{ own_venue_name: 'Mine' }}>fields</Harness>);
+    withMocks([answer([])], <Harness values={{ own_venue_name: 'Mine' }} show="fields" />);
     fireEvent.click(screen.getByText('pick place'));
     expect(form.getValues('own_venue_name')).toBe('Mine');
     fireEvent.change(nameBox(), { target: { value: 'Rooftop' } });

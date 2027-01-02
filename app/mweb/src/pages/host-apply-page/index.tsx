@@ -3,6 +3,7 @@ import { Box } from '@mui/material';
 import { HostApplyFlow } from '@duncit/earn';
 import AuthLogo from '../../components/AuthLogo';
 import { notifyError } from '../../components/notify';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 import { useTranslation } from '../../i18n/useTranslation';
 import { scrollPageTo } from '../../app/pageScroll';
 
@@ -21,7 +22,7 @@ export default function HostApplyPage() {
   const navigate = useNavigate();
   // The shared flow pads itself; the page already sits in the screen gutter.
   return (
-    <Box sx={{ mx: { xs: -1.5, sm: -2 }, mt: { xs: -1.5, sm: -2 } }}>
+    <Box sx={{ mx: { xs: -1.5, sm: -2 }, mt: { xs: -1.5, sm: -2 }, ...RISE_IN_SX }}>
       <HostApplyFlow
         t={t}
         logo={<AuthLogo />}

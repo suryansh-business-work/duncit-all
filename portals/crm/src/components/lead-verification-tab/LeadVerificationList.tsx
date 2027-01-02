@@ -48,7 +48,7 @@ export default function LeadVerificationList({ entity, leadId }: Readonly<{ enti
           return (
             <VerificationCardShell key={item.type} item={item}>
               {onFile && (
-                <Typography variant="body2" sx={{ mt: 0.75 }} data-testid={`lead-verification-${item.type}-on-file`}>
+                <Typography variant="body2" sx={{ mt: 1 }} data-testid={`lead-verification-${item.type}-on-file`}>
                   {tv(onFile.labelKey)}: {onFile.value}
                 </Typography>
               )}

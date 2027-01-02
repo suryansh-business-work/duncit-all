@@ -24,7 +24,7 @@ function Bubble({ role, children }: Readonly<{ role: string; children: ReactNode
       <Avatar sx={{ width: 26, height: 26, bgcolor: isUser ? 'primary.main' : 'secondary.main' }}>
         {isUser ? <PersonIcon sx={{ fontSize: 16 }} /> : <SmartToyIcon sx={{ fontSize: 16 }} />}
       </Avatar>
-      <Stack spacing={0.75} sx={{ maxWidth: '82%', minWidth: 0 }}>{children}</Stack>
+      <Stack spacing={1} sx={{ maxWidth: '82%', minWidth: 0 }}>{children}</Stack>
     </Stack>
   );
 }
@@ -58,7 +58,7 @@ export default function AskAiMessageList({ messages, pending, error, onSuggestio
               key={s}
               data-testid="crm-ask-ai-suggestion"
               onClick={() => onSuggestion(s)}
-              sx={{ justifyContent: 'flex-start', textAlign: 'left', bgcolor: 'background.paper', border: 1, borderColor: 'divider', borderRadius: 1, px: 1.25, py: 0.75, typography: 'body2' }}
+              sx={{ justifyContent: 'flex-start', textAlign: 'left', bgcolor: 'background.paper', border: 1, borderColor: 'divider', borderRadius: 1, px: 1, py: 1, typography: 'body2' }}
             >
               {s}
             </ButtonBase>

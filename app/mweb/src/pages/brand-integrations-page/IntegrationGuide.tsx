@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Box, ButtonBase, Collapse, Stack, Typography } from '@mui/material';
 import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
 import ExpandLessRoundedIcon from '@mui/icons-material/ExpandLessRounded';
+import HelpOutlineRoundedIcon from '@mui/icons-material/HelpOutlineRounded';
 import ContentCopyRoundedIcon from '@mui/icons-material/ContentCopyRounded';
 import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
 import { DuncitButton } from '@duncit/buttons';
@@ -31,15 +32,19 @@ export default function IntegrationGuide({ provider, defaultExpanded }: Readonly
   };
 
   return (
-    <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 2, p: 1.5 }} data-testid={id}>
+    <Box data-testid={id}>
       <ButtonBase
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls={`${id}-body`}
-        sx={{ width: '100%', justifyContent: 'space-between', borderRadius: 1 }}
+        sx={{ width: '100%', minHeight: 44, gap: 1.5, textAlign: 'left', borderRadius: 1, color: 'primary.main' }}
         data-testid={`${id}-toggle`}
       >
-        <Typography variant="body2" sx={{ fontWeight: 600 }}>{t('partners.brandWizard.integration.guideTitle')}</Typography>
+        <HelpOutlineRoundedIcon fontSize="small" />
+        <Stack sx={{ flex: 1, minWidth: 0 }}>
+          <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>{t('partners.brandWizard.integration.guideTitle')}</Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>{t('partners.integrations.guideSubtitle')}</Typography>
+        </Stack>
         {open ? <ExpandLessRoundedIcon fontSize="small" /> : <ExpandMoreRoundedIcon fontSize="small" />}
       </ButtonBase>
       <Collapse in={open} unmountOnExit>
@@ -70,7 +75,7 @@ export default function IntegrationGuide({ provider, defaultExpanded }: Readonly
               )}
             </Stack>
           )}
-          <Stack direction="row" sx={{ gap: 1, flexWrap: 'wrap' }}>
+          <Stack sx={{ alignItems: 'center', gap: 0.5 }}>
             {guide.links.map((link) => (
               <DuncitButton
                 key={link.key}
@@ -79,9 +84,9 @@ export default function IntegrationGuide({ provider, defaultExpanded }: Readonly
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${link.label} (${newTab})`}
-                variant={link.key === 'openApi' ? 'contained' : 'outlined'}
+                variant="text"
                 size="small"
-                endIcon={<OpenInNewRoundedIcon />}
+                startIcon={<OpenInNewRoundedIcon />}
                 data-testid={`${id}-${link.key}`}
               >
                 {link.label}

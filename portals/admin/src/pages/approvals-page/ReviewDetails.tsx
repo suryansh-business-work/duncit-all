@@ -44,9 +44,9 @@ export default function ReviewDetails({ request, formatDateTime }: Readonly<Prop
         </Typography>
       </Divider>
 
-      <Stack spacing={1.25}>
+      <Stack spacing={1}>
         {request.details.map((d) => (
-          <Stack key={d.label} spacing={0.25}>
+          <Stack key={d.label} spacing={0.5}>
             <Typography
               variant="caption"
               sx={{

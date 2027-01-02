@@ -62,7 +62,7 @@ export default function CounterpartCard({ request }: Readonly<{ request: PodRequ
           >
             {summary.name.charAt(0)}
           </Avatar>
-          <Stack sx={{ flex: 1, minWidth: 0 }} spacing={0.25}>
+          <Stack sx={{ flex: 1, minWidth: 0 }} spacing={0.5}>
             <Typography variant="overline" sx={{ color: 'text.secondary', fontWeight: 800 }}>
               {summary.heading}
             </Typography>

@@ -25,6 +25,8 @@ interface Props<T extends FieldValues, TOut> extends FoodControlProps<T, TOut> {
   config: FoodMenuConfig;
   account: FoodAccountMode;
   idPrefix: string;
+  /** Off where a section row above already names the block. */
+  titled?: boolean;
 }
 
 const isAvailableList = (value: unknown): { is_available: boolean }[] =>
@@ -41,6 +43,7 @@ export default function FoodOrderingFields<T extends FieldValues, TOut = T>({
   config,
   account,
   idPrefix,
+  titled = true,
 }: Readonly<Props<T, TOut>>) {
   const { t } = useTranslation();
   const picking = account.kind === 'picker';
@@ -61,9 +64,11 @@ export default function FoodOrderingFields<T extends FieldValues, TOut = T>({
   return (
     <Stack spacing={1.5} data-testid={`${idPrefix}-food-ordering`}>
       <Stack spacing={0.5}>
-        <Typography variant="subtitle2" component="h3" sx={{ fontWeight: 800 }}>
-          {t('venueFoodOwner.menu.orderingTitle')}
-        </Typography>
+        {titled && (
+          <Typography variant="subtitle2" component="h3" sx={{ fontWeight: 800 }}>
+            {t('venueFoodOwner.menu.orderingTitle')}
+          </Typography>
+        )}
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {t('venueFoodOwner.menu.orderingIntro')}
         </Typography>

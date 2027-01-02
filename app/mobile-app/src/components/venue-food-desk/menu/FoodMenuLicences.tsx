@@ -55,14 +55,19 @@ function LicenceDocumentRow({
  * from the web console can be opened or removed here. Tamagui twin of
  * @duncit/venue-food's FoodLicenceFields.
  */
-export function FoodMenuLicences({ control }: Readonly<{ control: Control<FoodMenuFormValues> }>) {
+export function FoodMenuLicences({
+  control,
+  titled = true,
+}: Readonly<{ control: Control<FoodMenuFormValues>; titled?: boolean }>) {
   const { t } = useTranslation();
 
   return (
     <YStack gap={10} testID="food-menu-licences">
-      <Text role="heading" fontSize={15} fontWeight="700" color="$color">
-        {t('venueFoodOwner.licences.title')}
-      </Text>
+      {titled ? (
+        <Text role="heading" fontSize={15} fontWeight="700" color="$color">
+          {t('venueFoodOwner.licences.title')}
+        </Text>
+      ) : null}
       <Text fontSize={12} color="$muted">
         {t('venueFoodOwner.licences.intro')}
       </Text>

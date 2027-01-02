@@ -43,7 +43,7 @@ export default function DynamicValuesView({ entity, json }: Readonly<Props>) {
 
   return (
     <Box>
-      <Stack spacing={0.25}>
+      <Stack spacing={0.5}>
         {fields.map((f) => (
           <LeadDetailRow key={f.id} label={f.label} value={crmDynamicValueText(f, values[f.name], words)} />
         ))}

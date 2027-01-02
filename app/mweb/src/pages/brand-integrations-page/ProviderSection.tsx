@@ -1,7 +1,10 @@
 import { Stack, Typography } from '@mui/material';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
+import AccountBalanceWalletRoundedIcon from '@mui/icons-material/AccountBalanceWalletRounded';
+import LocalShippingRoundedIcon from '@mui/icons-material/LocalShippingRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { integrationIntro, integrationTitle, type IntegrationProvider } from '@duncit/forms/schemas';
+import EmptyState from '../../components/EmptyState';
 import { useTranslation } from '../../i18n/useTranslation';
 import ConnectionCard from './ConnectionCard';
 import type { PartnerIntegration } from './queries';
@@ -25,18 +28,25 @@ export default function ProviderSection({ provider, connections, busy, onAdd, on
   return (
     <Stack component="section" spacing={1.5} aria-labelledby={`integrations-${key}-title`} data-testid={`integrations-${key}`}>
       <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1.5 }}>
-        <Stack spacing={0.25} sx={{ flex: 1 }}>
-          <Typography id={`integrations-${key}-title`} component="h2" variant="subtitle1" sx={{ fontWeight: 700 }}>{title}</Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>{integrationIntro(t, provider)}</Typography>
-        </Stack>
-        <DuncitButton variant="contained" size="small" startIcon={<AddRoundedIcon />} onClick={onAdd} data-testid={`integrations-add-${key}`}>
+        <Typography id={`integrations-${key}-title`} component="h2" variant="subtitle1" sx={{ flex: 1, fontWeight: 700 }}>{title}</Typography>
+        <DuncitButton
+          variant="contained"
+          size="small"
+          startIcon={<AddRoundedIcon />}
+          onClick={onAdd}
+          aria-label={`${t('partners.integrations.add')}, ${title}`}
+          data-testid={`integrations-add-${key}`}
+        >
           {t('partners.integrations.add')}
         </DuncitButton>
       </Stack>
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>{integrationIntro(t, provider)}</Typography>
       {connections.length === 0 && (
-        <Typography variant="body2" sx={{ color: 'text.secondary' }} data-testid={`integrations-${key}-empty`}>
-          {t('partners.integrations.empty', { vars: { provider: title } })}
-        </Typography>
+        <EmptyState
+          testId={`integrations-${key}-empty`}
+          icon={provider === 'SHIPROCKET' ? <LocalShippingRoundedIcon /> : <AccountBalanceWalletRoundedIcon />}
+          title={t('partners.integrations.empty', { vars: { provider: title } })}
+        />
       )}
       {connections.map((connection) => (
         <ConnectionCard

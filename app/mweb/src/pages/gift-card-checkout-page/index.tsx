@@ -3,8 +3,10 @@ import { Navigate, useLocation, useNavigate } from 'react-router';
 import { Alert, Box, Card, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { formatMoney } from '@duncit/utils';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { giftCardPurchaseTotals } from '@duncit/forms/schemas';
 import PageHeader from '../../components/PageHeader';
+import PinnedActionPage from '../../components/PinnedActionPage';
 import GatewayChip from '../checkout-page/GatewayChip';
 import ProcessingBackdrop from '../checkout-page/ProcessingBackdrop';
 import { PUBLIC_FINANCE, type CheckoutContact } from '../checkout-page/queries';
@@ -91,74 +93,78 @@ export default function GiftCardCheckoutPage() {
   });
 
   return (
-    <Box data-testid="gift-card-checkout-screen" sx={{ maxWidth: 560, mx: 'auto', py: 0.5 }}>
-      <Stack spacing={2}>
-        <PageHeader
-          testId="gift-card-checkout-header"
-          title={t('mweb.giftCards.checkoutTitle')}
-          onBack={() => navigate(-1)}
-          right={<GatewayChip finance={payment.finance} />}
-        />
-        <GiftCardVisual
-          scopeType="SHOP"
-          scopeCategoryId={null}
-          scopeName=""
-          designName={selection.design_name}
-          scopeImageUrl={selection.front_url}
-          artworkFrontUrl={selection.front_url}
-          artworkBackUrl={selection.back_url}
-          amount={selection.amount}
-          currencySymbol={currencySymbol}
-        />
-        <Typography data-testid="gift-card-checkout-recipient" variant="body2" sx={{ color: 'text.secondary' }}>
-          {t('mweb.giftCards.checkoutFor', { vars: { who: forWhom } })}
-        </Typography>
-        <OrderTotalCard totals={totals} currencySymbol={currencySymbol} />
-        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-          {printed ? t('mweb.giftCards.checkoutNotePrinted') : t('mweb.giftCards.checkoutNote')}
-        </Typography>
-        {printed && <DeliveryAddressCard control={deliveryForm.control} />}
-        <Card sx={{ p: 2 }}>
-          {/* Contact (read-only) + the billing address and GST every invoice needs. */}
-          <CheckoutContactFields
-            control={billingForm.control}
-            fieldSx={CHECKOUT_FIELD_SX}
-            mainAddress={billingForm.mainAddress}
-            hasMainAddress={billingForm.hasMainAddress}
-            contact={contact}
-            contactLoading={payment.meLoading && !me}
-            addressRequired
+    <PinnedActionPage>
+      <Box data-testid="gift-card-checkout-screen" sx={{ maxWidth: 560, mx: 'auto', py: 0.5 }}>
+        <Stack spacing={2}>
+          <PageHeader
+            testId="gift-card-checkout-header"
+            title={t('mweb.giftCards.checkoutTitle')}
+            onBack={() => navigate(-1)}
+            right={<GatewayChip finance={payment.finance} />}
           />
-        </Card>
-        {payment.error && (
-          <Alert data-testid="gift-card-checkout-error" severity="error" onClose={() => payment.setError(null)}>
-            {payment.error}
-          </Alert>
-        )}
-        <CheckoutContactGate gate={gate} paying={payment.submitting} />
-        <DuncitButton
-          data-testid="gift-card-checkout-pay"
-          variant="contained"
-          size="large"
-          fullWidth
-          disabled={payment.submitting || payment.financeLoading || !me || gate.blocked}
-          onClick={onPay}
-        >
-          {t('mweb.giftCards.payCta', { vars: { amount: formatMoney(totals.total, { symbol: currencySymbol }) } })}
-        </DuncitButton>
-      </Stack>
-      <PaymentFailureDialog
-        failure={failure.failure}
-        ticketNo={failure.ticketNo}
-        ticketPending={failure.ticketPending}
-        ticketFailed={failure.ticketFailed}
-        onClose={failure.dismiss}
-        onRetry={() => {
-          failure.dismiss();
-          payment.setError(null);
-        }}
-      />
-      <ProcessingBackdrop open={payment.submitting} />
-    </Box>
+          <GiftCardVisual
+            scopeType="SHOP"
+            scopeCategoryId={null}
+            scopeName=""
+            designName={selection.design_name}
+            scopeImageUrl={selection.front_url}
+            artworkFrontUrl={selection.front_url}
+            artworkBackUrl={selection.back_url}
+            amount={selection.amount}
+            currencySymbol={currencySymbol}
+          />
+          <Typography data-testid="gift-card-checkout-recipient" variant="body2" sx={{ color: 'text.secondary' }}>
+            {t('mweb.giftCards.checkoutFor', { vars: { who: forWhom } })}
+          </Typography>
+          <OrderTotalCard totals={totals} currencySymbol={currencySymbol} />
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+            {printed ? t('mweb.giftCards.checkoutNotePrinted') : t('mweb.giftCards.checkoutNote')}
+          </Typography>
+          {printed && <DeliveryAddressCard control={deliveryForm.control} />}
+          <Card sx={{ p: 2 }}>
+            {/* Contact (read-only) + the billing address and GST every invoice needs. */}
+            <CheckoutContactFields
+              control={billingForm.control}
+              fieldSx={CHECKOUT_FIELD_SX}
+              mainAddress={billingForm.mainAddress}
+              hasMainAddress={billingForm.hasMainAddress}
+              contact={contact}
+              contactLoading={payment.meLoading && !me}
+              addressRequired
+            />
+          </Card>
+          <CheckoutContactGate gate={gate} paying={payment.submitting} />
+          <PinnedAction testId="gift-card-checkout-pay-bar">
+            {payment.error && (
+              <Alert data-testid="gift-card-checkout-error" severity="error" onClose={() => payment.setError(null)}>
+                {payment.error}
+              </Alert>
+            )}
+            <DuncitButton
+              data-testid="gift-card-checkout-pay"
+              variant="contained"
+              size="large"
+              fullWidth
+              disabled={payment.submitting || payment.financeLoading || !me || gate.blocked}
+              onClick={onPay}
+            >
+              {t('mweb.giftCards.payCta', { vars: { amount: formatMoney(totals.total, { symbol: currencySymbol }) } })}
+            </DuncitButton>
+          </PinnedAction>
+        </Stack>
+        <PaymentFailureDialog
+          failure={failure.failure}
+          ticketNo={failure.ticketNo}
+          ticketPending={failure.ticketPending}
+          ticketFailed={failure.ticketFailed}
+          onClose={failure.dismiss}
+          onRetry={() => {
+            failure.dismiss();
+            payment.setError(null);
+          }}
+        />
+        <ProcessingBackdrop open={payment.submitting} />
+      </Box>
+    </PinnedActionPage>
   );
 }

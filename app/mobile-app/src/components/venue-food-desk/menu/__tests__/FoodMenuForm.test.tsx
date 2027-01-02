@@ -82,6 +82,11 @@ const mount = (part: FoodFormPart, over: Partial<FoodMenuVenue> = {}, config = C
   return { onSaved, ...view };
 };
 
+const openSections = () => {
+  fireEvent.press(screen.getByTestId('food-row-licences'));
+  fireEvent.press(screen.getByTestId('food-row-tables'));
+};
+
 const stickers = () => screen.getByTestId('food-menu-table-stickers');
 
 const SAVED_INPUT = {
@@ -120,6 +125,13 @@ beforeEach(() => {
 describe('FoodMenuForm on Food Settings', () => {
   it('shows the food switch, the licences and the saved tables, and no dishes', () => {
     mount('settings');
+    expect(screen.getByTestId('food-row-licences')).toHaveTextContent(/FSSAI licence/);
+    expect(screen.getByTestId('food-row-ordering')).toHaveTextContent(
+      /Orders from the venue QR are off/,
+    );
+    expect(screen.getByTestId('food-row-tables')).toHaveTextContent(/2 tables/);
+    expect(screen.queryByTestId('food-menu-licences')).toBeNull();
+    openSections();
 
     expect(screen.getByTestId('food-menu-offers-food')).toBeOnTheScreen();
     expect(screen.getByTestId('food-menu-licences')).toBeOnTheScreen();
@@ -135,6 +147,7 @@ describe('FoodMenuForm on Food Settings', () => {
 
   it('holds the stickers while the venue has no saved tables', () => {
     const { rerender } = mount('settings', { food_tables: [] });
+    openSections();
     expect(stickers().props['aria-disabled']).toBe(true);
 
     rerender(
@@ -159,6 +172,7 @@ describe('FoodMenuForm on Food Settings', () => {
     const saved = venue({ food_tables: ['1', '2', 'Patio'] });
     jest.mocked(saveFoodMenu).mockResolvedValueOnce(saved);
     const { onSaved } = mount('settings');
+    openSections();
 
     fireEvent.press(screen.getByTestId('food-menu-save'));
 
@@ -178,6 +192,43 @@ describe('FoodMenuForm on Food Settings', () => {
     expect(notice).toHaveProp('role', 'alert');
     expect(saveFoodMenu).not.toHaveBeenCalled();
     expect(onSaved).not.toHaveBeenCalled();
+  });
+});
+
+describe('Food Settings section rows', () => {
+  it('counts one table, names both licences and says ordering is on, and folds again', () => {
+    mount('settings', {
+      food_tables: ['Patio'],
+      food_licences: {
+        ...blankFoodLicences,
+        fssai_number: '12345678901234',
+        liquor_licence_number: 'L-1',
+      },
+      food_ordering: { enabled: true, razorpay_linked: true, discount_pct: 0, tax_override: false },
+    });
+
+    expect(screen.getByTestId('food-row-licences')).toHaveTextContent(
+      /FSSAI licence · Liquor licence/,
+    );
+    expect(screen.getByTestId('food-row-ordering')).toHaveTextContent(
+      /Orders from the venue QR are on/,
+    );
+    expect(screen.getByTestId('food-row-tables')).toHaveTextContent(/1 table/);
+
+    openSections();
+    expect(screen.getByTestId('food-menu-tables')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('food-row-tables'));
+    expect(screen.queryByTestId('food-menu-tables')).toBeNull();
+  });
+
+  it('opens the row holding a refused field', async () => {
+    mount('settings', { food_licences: { ...blankFoodLicences, fssai_number: '12' } });
+
+    fireEvent.press(screen.getByTestId('food-menu-save'));
+
+    expect(await screen.findByTestId('field-food_licences.fssai_number')).toBeOnTheScreen();
+    expect(screen.queryByTestId('food-menu-tables')).toBeNull();
+    expect(saveFoodMenu).not.toHaveBeenCalled();
   });
 });
 

@@ -2,6 +2,7 @@ import { Box, CircularProgress, Stack, Typography } from '@mui/material';
 import ChatHistoryTop from '../../../components/chat-history/ChatHistoryTop';
 import { useScrollUpHistory } from '../../../components/chat-history/useScrollUpHistory';
 import ChatBubble from '../ChatBubble';
+import { RISE_IN_SX } from '../../../components/motion/riseChildren';
 import { dayLabel, showDaySeparator } from '../chatHelpers';
 import type { SupportChatMessage } from '../queries';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -114,7 +115,7 @@ export default function ChatMessageList({
         onScroll();
         history.onScrollNearTop();
       }}
-      sx={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain', px: 0.5 }}
+      sx={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain', px: 0.5, ...RISE_IN_SX }}
     >
       {body}
     </Box>

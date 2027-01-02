@@ -37,8 +37,8 @@ export default function ProductListingCards({ brandId, canManageProducts, onEdit
 
   return (
     <Stack spacing={2} component="section" aria-label={t('partners.listProductsPage.yourListedProducts')} data-testid="product-listing-cards">
-      <Typography variant="h6" component="h2" sx={{ fontWeight: 800 }}>{t('partners.listProductsPage.yourListedProducts')}</Typography>
       <DeskSearch value={desk.search} onChange={desk.setSearch} label={t('partners.listProductsPage.searchListings')} testId="product-listing-search" />
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>{t('partners.listProductsPage.productsIntro')}</Typography>
       <DeskNotice notice={manager.notice} testId="product-listing-notice" />
       <DeskBody
         loading={desk.loading}

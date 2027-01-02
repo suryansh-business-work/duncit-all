@@ -1,9 +1,10 @@
 import { useEffect, useMemo } from 'react';
 import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Stack } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { makeShipToSchema } from '@duncit/forms/schemas';
+import ResponsiveDialog from '../../../components/ResponsiveDialog';
 import AddressFields from '../../../forms/components/AddressFields';
 import RhfTextField from '../../../forms/components/RhfTextField';
 import { fallbackT, type Translate } from '../../../i18n/fallback';
@@ -41,26 +42,23 @@ export default function ShipToForm({ open, initial, saving, onCancel, onSubmit }
   }, [open, initial, reset]);
 
   return (
-    <Dialog open={open} onClose={saving ? undefined : onCancel} fullWidth maxWidth="xs" data-testid="ship-to-form">
-      <DialogTitle sx={{ fontWeight: 700 }}>{t('mweb.brandOrders.addressTitle')}</DialogTitle>
+    <ResponsiveDialog open={open} onClose={saving ? () => undefined : onCancel} title={t('mweb.brandOrders.addressTitle')} maxWidth="xs" testId="ship-to-form">
       <form noValidate onSubmit={handleSubmit(onSubmit)}>
-        <DialogContent>
-          <Stack spacing={1.5}>
-            <DialogContentText variant="body2">{t('mweb.brandOrders.addressHint')}</DialogContentText>
-            <RhfTextField control={control} name="name" label={t('mweb.brandOrders.recipientName')} required autoComplete="name" size="small" />
-            <RhfTextField control={control} name="phone" label={t('mweb.brandOrders.phone')} required autoComplete="tel" size="small" />
-            <AddressFields control={control} names={ADDRESS_NAMES} size="small" required />
+        <Stack spacing={1.5}>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>{t('mweb.brandOrders.addressHint')}</Typography>
+          <RhfTextField control={control} name="name" label={t('mweb.brandOrders.recipientName')} required autoComplete="name" size="small" />
+          <RhfTextField control={control} name="phone" label={t('mweb.brandOrders.phone')} required autoComplete="tel" size="small" />
+          <AddressFields control={control} names={ADDRESS_NAMES} size="small" required />
+          <Stack direction="row" sx={{ gap: 1.5, pb: 1 }}>
+            <DuncitButton variant="outlined" fullWidth onClick={onCancel} disabled={saving} data-testid="ship-to-cancel">
+              {t('mweb.common.cancel')}
+            </DuncitButton>
+            <DuncitButton type="submit" variant="contained" fullWidth loading={saving} data-testid="ship-to-save">
+              {t('mweb.brandOrders.saveAddress')}
+            </DuncitButton>
           </Stack>
-        </DialogContent>
-        <DialogActions>
-          <DuncitButton onClick={onCancel} disabled={saving} data-testid="ship-to-cancel">
-            {t('mweb.common.cancel')}
-          </DuncitButton>
-          <DuncitButton type="submit" variant="contained" loading={saving} data-testid="ship-to-save">
-            {t('mweb.brandOrders.saveAddress')}
-          </DuncitButton>
-        </DialogActions>
+        </Stack>
       </form>
-    </Dialog>
+    </ResponsiveDialog>
   );
 }

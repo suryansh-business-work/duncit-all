@@ -7,6 +7,7 @@ import { ownOptionLimitsOf } from '@duncit/forms/schemas';
 import { StudioSearchField } from '@/components/studio-options/StudioSearchField';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { LoadedSetup } from '@/components/venue-setup/VenueSetupBody';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SetupSaveBar } from '@/components/venue-setup/SetupSaveBar';
 import { useSetupSave } from '@/components/venue-setup/useSetupSave';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -97,14 +98,16 @@ export function AmenitiesCard({ venue, config, save }: Readonly<LoadedSetup>) {
       <Text fontSize={12} color="$muted">
         {t('partners.venueSetup.amenitiesFootnote')}
       </Text>
-      <SetupSaveBar
-        testID="venue-amenities"
-        saving={status.saving}
-        saved={status.saved}
-        error={status.error}
-        dirty={form.formState.isDirty}
-        onSave={() => fireAndForget(submit())}
-      />
+      <PinnedActions>
+        <SetupSaveBar
+          testID="venue-amenities"
+          saving={status.saving}
+          saved={status.saved}
+          error={status.error}
+          dirty={form.formState.isDirty}
+          onSave={() => fireAndForget(submit())}
+        />
+      </PinnedActions>
     </SurfaceCard>
   );
 }

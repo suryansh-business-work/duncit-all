@@ -15,6 +15,7 @@ import { QueryGuard } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import MediaPickerDialog from '../../components/MediaPickerDialog';
 import { notifySuccess } from '../../components/notify';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 import { MWEB_CLUB_ADMIN_UPDATE_CLUB, MWEB_CLUB_FOR_EDIT } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -75,7 +76,7 @@ export default function ClubEditPage() {
   };
 
   return (
-    <Box data-testid="club-edit-page" sx={{ maxWidth: 960, mx: 'auto', width: '100%' }}>
+    <Box data-testid="club-edit-page" sx={{ maxWidth: 960, mx: 'auto', width: '100%', ...RISE_IN_SX }}>
       <QueryGuard
         notFound={!club}
         notFoundText={t('clubAdmin.editClub.notFound')}

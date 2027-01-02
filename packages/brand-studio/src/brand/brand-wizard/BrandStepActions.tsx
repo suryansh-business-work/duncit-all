@@ -4,7 +4,7 @@ import { DuncitButton } from '@duncit/buttons';
 import type { BrandWizardStepKey } from '@duncit/utils';
 import { useTranslation } from '@duncit/app-settings';
 
-interface Props {
+export interface BrandStepActionsProps {
   index: number;
   total: number;
   stepKey: BrandWizardStepKey;
@@ -39,7 +39,7 @@ export default function BrandStepActions({
   onNext,
   onSubmit,
   onFinish,
-}: Readonly<Props>) {
+}: Readonly<BrandStepActionsProps>) {
   const { t } = useTranslation();
   const isFirst = index === 0;
   const isLast = index === total - 1;

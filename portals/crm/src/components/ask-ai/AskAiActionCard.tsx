@@ -74,7 +74,7 @@ export default function AskAiActionCard({ action, busy, onReviewEmail, onCreateR
 
   return (
     <Box data-testid="crm-ask-ai-action" sx={{ border: 1, borderColor: 'divider', borderRadius: 1, p: 1, bgcolor: 'background.paper' }}>
-      <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', mb: 0.5 }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 0.5 }}>
         {heading.icon}
         <Typography variant="caption" sx={{ fontWeight: 800, flex: 1 }}>{t(heading.key)}</Typography>
         {action.status === 'DONE' && <Chip size="small" color="success" label={t('crm.components.done')} />}
@@ -85,7 +85,7 @@ export default function AskAiActionCard({ action, busy, onReviewEmail, onCreateR
         <Typography variant="caption" sx={{ display: 'block', color: 'text.secondary', mt: 0.5 }}>{action.result_message}</Typography>
       )}
       {proposed && (
-        <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap', mt: 1 }}>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', mt: 1 }}>
           {action.type === 'EMAIL_DRAFT' && (
             <DuncitButton size="small" variant="contained" onClick={onReviewEmail} disabled={busy}>{t('crm.askAi.reviewAndSend')}</DuncitButton>
           )}

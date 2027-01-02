@@ -97,11 +97,12 @@ export default function AddressCard({ item, onChanged, onError }: Readonly<Props
           </Stack>
         ))}
         <DuncitButton
-          variant="outlined"
+          variant="contained"
+          fullWidth
           disabled={busy}
           onClick={() => onSubmit().catch(() => undefined)}
           data-testid="verification-submit-address"
-          sx={{ borderRadius: 999, fontWeight: 700, alignSelf: 'flex-start' }}
+          sx={{ borderRadius: 999, fontWeight: 700 }}
         >
           {submitLabel}
         </DuncitButton>

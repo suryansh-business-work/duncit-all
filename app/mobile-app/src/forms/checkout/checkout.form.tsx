@@ -69,6 +69,9 @@ export interface CheckoutFormProps {
   sheets?: boolean;
   /** What paying agrees to, said under the Pay button. */
   payNote?: string;
+  /** Pay is pinned under a screen that keeps its contact fields on the page
+   * (the gift card checkout); `sheets` pins it by itself. */
+  pinPay?: boolean;
   onSubmit: (values: CheckoutFormValues) => void | Promise<void>;
 }
 
@@ -93,6 +96,7 @@ export function CheckoutForm({
   shipsParcel = false,
   sheets = false,
   payNote,
+  pinPay = false,
   onSubmit,
 }: Readonly<CheckoutFormProps>) {
   const { t } = useTranslation();
@@ -159,10 +163,10 @@ export function CheckoutForm({
         <CheckoutRequirementsCard missing={eligibility.missing} />
       )}
       {beforePay}
-      {/* With no frame to pin to (the gift card checkout) this draws in place. */}
+      {/* With no frame to pin to this draws in place. */}
       <ScreenFooter>
         <CheckoutPayBar
-          pinned={sheets}
+          pinned={sheets || pinPay}
           errorMessage={errorMessage}
           deliveryStatus={deliveryStatus}
           onRetryDelivery={onRetryDelivery}

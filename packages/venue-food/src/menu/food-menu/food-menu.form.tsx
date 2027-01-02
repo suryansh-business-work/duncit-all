@@ -7,6 +7,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { notifySuccess } from '@duncit/dialogs';
 import { foodMenuLimitsOf, makeFoodMenuSchema } from '@duncit/forms/schemas';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { foodMenuToValues, hiddenFoodErrorKey, hiddenFoodErrorMessage, isFoodMenuEditable, parseApiError, toFoodMenuSaveInput } from '@duncit/utils';
 import { UPDATE_VENUE_FOOD_MENU, UPDATE_VENUE_FOOD_SETUP } from '../../documents';
 import FoodGstinField from '../fields/FoodGstinField';
@@ -30,6 +31,7 @@ export default function FoodMenuForm({
   upload,
   idPrefix,
   part = 'all',
+  sectionRows,
   onSaved,
 }: Readonly<FoodMenuFormProps>) {
   const { t } = useTranslation();
@@ -73,6 +75,14 @@ export default function FoodMenuForm({
     setApiError(message && t(hiddenFoodErrorKey(part), { vars: { message } }));
   };
 
+  const save = (
+    <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
+      <DuncitButton type="submit" variant="contained" loading={loading} data-testid={`${idPrefix}-save`}>
+        {t('venueFoodOwner.common.save')}
+      </DuncitButton>
+    </Stack>
+  );
+
   return (
     <Stack spacing={2.5} component="form" onSubmit={handleSubmit(submit, refused)} noValidate data-testid={`${idPrefix}-form`}>
       {apiError && (
@@ -89,6 +99,7 @@ export default function FoodMenuForm({
         venueName={venue.venue_name}
         hasSavedTables={(venue.food_tables ?? []).length > 0}
         part={part}
+        sectionRows={sectionRows}
         gstin={
           approved || savedGstin ? (
             <FoodGstinField control={control} name="gstin" savedGstin={savedGstin} mode={mode} idPrefix={idPrefix} />
@@ -99,11 +110,8 @@ export default function FoodMenuForm({
           )
         }
       />
-      <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
-        <DuncitButton type="submit" variant="contained" loading={loading} data-testid={`${idPrefix}-save`}>
-          {t('venueFoodOwner.common.save')}
-        </DuncitButton>
-      </Stack>
+      {/* Food Settings can keep its Save on the host's pinned bar; the dishes keep theirs in place. */}
+      {part === 'menu' ? save : <PinnedAction testId={`${idPrefix}-save-bar`}>{save}</PinnedAction>}
     </Stack>
   );
 }

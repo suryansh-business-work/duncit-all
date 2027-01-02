@@ -1,4 +1,6 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { Animated } from 'react-native';
+import { motion } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
 
 import { MobileCheckoutPodDocument } from '@/graphql/checkout';
@@ -52,7 +54,22 @@ beforeEach(() => {
   mockRouteParams = { podId: 'p1' };
 });
 
+/** How many whole bodies have risen in (PageRise) since the spy was set or cleared. */
+const rises = (timing: jest.SpyInstance) =>
+  timing.mock.calls.filter(([, config]) => config.duration === motion.base && config.delay === 0)
+    .length;
+
 describe('FreeJoinSuccessScreen', () => {
+  it('raises the confirmation in once the pod has loaded', async () => {
+    answerPodWith(() => Promise.resolve({ pod }));
+    const timing = jest.spyOn(Animated, 'timing');
+    renderWithProviders(<FreeJoinSuccessScreen />);
+    timing.mockClear();
+    expect(await screen.findByTestId('checkout-success')).toBeOnTheScreen();
+    expect(rises(timing)).toBe(1);
+    timing.mockRestore();
+  });
+
   it('reads the joined pod and confirms the spot with no receipt or invoice', async () => {
     answerPodWith(() => Promise.resolve({ pod }));
     renderWithProviders(<FreeJoinSuccessScreen />);

@@ -1,10 +1,11 @@
+import type { ComponentType } from 'react';
 import { Link as RouterLink, useNavigate, useParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, Stack, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { DuncitButton } from '@duncit/buttons';
 import { BackButton } from '@duncit/ui';
-import type { ProductListingsComponent } from './listings.types';
+import type { ProductListFrameProps, ProductListingsComponent } from './listings.types';
 import {
   PRODUCT_ACCESS_MESSAGE_KEY,
   PRODUCT_LISTING_ACCESS,
@@ -16,12 +17,15 @@ import { primaryHeroBackground } from '@duncit/ui';
 export default function ListProductsPage({
   embedded = false,
   Listings,
+  Frame,
 }: Readonly<{
   /** How this app shows the listings: the Partner app's grid, mWeb's cards. */
   Listings: ProductListingsComponent;
   /** Inside the brand page's Products tab: no hero and no "Back to brands" —
    * the brand page has both — just the Add Product action above the table. */
   embedded?: boolean;
+  /** An app's own header and Add action (the member apps' phone layout). */
+  Frame?: ComponentType<ProductListFrameProps>;
 }>) {
   const { t } = useTranslation();
   const { brandId = '' } = useParams<{ brandId: string }>();
@@ -40,6 +44,28 @@ export default function ListProductsPage({
       {t('partners.listProductsPage.addProduct')}
     </DuncitButton>
   );
+
+  const body = (
+    <>
+      {error && <Alert severity="error">{error.message}</Alert>}
+      {!loading && !canManageProducts && <Alert severity="warning">{t(PRODUCT_ACCESS_MESSAGE_KEY)}</Alert>}
+      <Listings
+        brandId={brandId}
+        canManageProducts={canManageProducts}
+        onEdit={(product) => navigate(`/ecomm-brand/${brandId}/products/${product.id}`, { state: { product } })}
+        onView={(product) => navigate(`/ecomm-brand/${brandId}/products/${product.id}/view`, { state: { product } })}
+        onSettings={(product) => navigate(`/ecomm-brand/${brandId}/products/${product.id}/settings`, { state: { product } })}
+      />
+    </>
+  );
+
+  if (Frame) {
+    return (
+      <Frame canManageProducts={canManageProducts} onAdd={() => navigate(`/ecomm-brand/${brandId}/products/new`)}>
+        {body}
+      </Frame>
+    );
+  }
 
   return (
     <Stack spacing={2.5} sx={{ width: '100%' }}>
@@ -79,15 +105,7 @@ export default function ListProductsPage({
         </Stack>
       </Box>
       )}
-      {error && <Alert severity="error">{error.message}</Alert>}
-      {!loading && !canManageProducts && <Alert severity="warning">{t(PRODUCT_ACCESS_MESSAGE_KEY)}</Alert>}
-      <Listings
-        brandId={brandId}
-        canManageProducts={canManageProducts}
-        onEdit={(product) => navigate(`/ecomm-brand/${brandId}/products/${product.id}`, { state: { product } })}
-        onView={(product) => navigate(`/ecomm-brand/${brandId}/products/${product.id}/view`, { state: { product } })}
-        onSettings={(product) => navigate(`/ecomm-brand/${brandId}/products/${product.id}/settings`, { state: { product } })}
-      />
+      {body}
     </Stack>
   );
 }

@@ -1,11 +1,13 @@
-import { StyleSheet } from 'react-native';
+import { Animated, StyleSheet } from 'react-native';
 import { act, fireEvent, screen } from '@testing-library/react-native';
+import { motion } from '@duncit/auth-tokens';
 import type { AskDuncitMessageView } from '@duncit/utils';
 
 import { AskActionCard } from '@/components/ask-duncit/AskActionCard';
 import { AskAssistantBody } from '@/components/ask-duncit/AskAssistantBody';
 import { AskHistorySheet } from '@/components/ask-duncit/AskHistorySheet';
 import { AskMicButton } from '@/components/ask-duncit/AskMicButton';
+import { AskEmptyState } from '@/components/ask-duncit/AskSuggestions';
 import { AskMessageBubble } from '@/components/ask-duncit/AskMessageBubble';
 import { AskSuggestionCards } from '@/components/ask-duncit/AskSuggestionCards';
 import { AskToolSteps } from '@/components/ask-duncit/AskToolSteps';
@@ -35,6 +37,21 @@ const message = (over: Partial<AskDuncitMessageView> = {}): AskDuncitMessageView
 
 const call = (name: string, status: string) =>
   ({ name, title: name, status }) as AskDuncitMessageView['tool_calls'][number];
+
+/** How many whole bodies have risen in (PageRise) since the spy was set or cleared. */
+const rises = (timing: jest.SpyInstance) =>
+  timing.mock.calls.filter(([, config]) => config.duration === motion.base && config.delay === 0)
+    .length;
+
+describe('AskEmptyState', () => {
+  it('raises the opening screen in once', () => {
+    const timing = jest.spyOn(Animated, 'timing');
+    renderWithProviders(<AskEmptyState name="Asha" />);
+    expect(rises(timing)).toBe(1);
+    expect(screen.getByTestId('ask-duncit-beta-hint')).toBeOnTheScreen();
+    timing.mockRestore();
+  });
+});
 
 describe('AskSuggestionCards', () => {
   const suggestions = [

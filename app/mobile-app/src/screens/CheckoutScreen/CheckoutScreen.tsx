@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Text } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
+import { PageRise } from '@/animations/PageRise';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import {
   CheckoutSuccess,
   AlreadyBookedDialog,
@@ -30,17 +32,23 @@ export function CheckoutScreen() {
     checkoutBody = <TipsLoader testID="checkout-loading" />;
   } else if (breakup) {
     checkoutBody = payment ? (
-      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen }}>
-        <CheckoutSuccess
-          payment={payment}
-          pod={pod}
-          onDownloadInvoice={() => downloadInvoice(payment.id, payment.invoice_no ?? 'invoice')}
-          onDownloadTicket={s.onDownloadTicket}
-          onHome={() => navigation.navigate('Home')}
-          onProfile={() => navigation.navigate('PodHistory')}
-          rentalDepositRefundable={s.rentals.settings?.deposit_refundable !== false}
-        />
-      </RefreshScrollView>
+      <ScreenFooterProvider>
+        <PageRise>
+          <RefreshScrollView
+            contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen }}
+          >
+            <CheckoutSuccess
+              payment={payment}
+              pod={pod}
+              onDownloadInvoice={() => downloadInvoice(payment.id, payment.invoice_no ?? 'invoice')}
+              onDownloadTicket={s.onDownloadTicket}
+              onHome={() => navigation.navigate('Home')}
+              onProfile={() => navigation.navigate('PodHistory')}
+              rentalDepositRefundable={s.rentals.settings?.deposit_refundable !== false}
+            />
+          </RefreshScrollView>
+        </PageRise>
+      </ScreenFooterProvider>
     ) : (
       <CheckoutPayForm s={s} actions={actions} breakup={breakup} />
     );

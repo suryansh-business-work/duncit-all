@@ -53,7 +53,7 @@ export default function MessageBubble({ message, name, accounts }: Readonly<Prop
   return (
     <Box component="article" aria-label={sent ? t('crmWaGen.chat.fromUs') : t('crmWaGen.chat.fromThem', { vars: { name } })} sx={{ alignSelf: sent ? 'flex-end' : 'flex-start', maxWidth: { xs: '92%', sm: '75%' } }}>
       <Paper variant="outlined" sx={{ px: 1.5, py: 1, borderRadius: 2, bgcolor: sent ? 'action.selected' : 'background.paper' }}>
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           {message.group_name ? (
             <Typography variant="caption" sx={{ fontWeight: 700 }}>
               {message.group_name}

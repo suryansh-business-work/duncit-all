@@ -30,7 +30,7 @@ export default function VenueLinkedHostsTab({ lead, t, navigate }: Readonly<Prop
           sx={{
             display: 'grid',
             gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
-            gap: 1.25,
+            gap: 1,
           }}
         >
           {lead.linked_hosts.map((h) => (

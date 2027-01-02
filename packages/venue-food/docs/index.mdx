@@ -112,6 +112,10 @@ because each form names and locks it its own way. `showMenu={false}` leaves the 
 the Partners console's Food Settings page sets up everything else (licences, ordering, GST
 number, tables) while Food > Menu stays the one place that edits the dishes.
 
+`sectionRows` (Food Settings only, on both `VenueFoodMenu` and `VenueFoodFields`) folds the
+licences, ordering and tables into rows that say where each stands and open on a tap; a row
+holding a refused field stays open. mWeb's Food Settings page turns it on.
+
 ```tsx
 <VenueFoodFields
   control={form.control}

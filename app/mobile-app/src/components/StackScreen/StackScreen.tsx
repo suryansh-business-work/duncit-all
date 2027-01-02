@@ -27,6 +27,8 @@ interface StackScreenProps {
   info?: string;
   /** A plain back arrow with the title in the middle, as on your profile. */
   centred?: boolean;
+  /** What the back arrow does when a screen has pages of its own to step out of. */
+  onBack?: () => void;
 }
 
 /** Shared scaffold for pushed (stack) screens: the app ground + a back-bar with
@@ -42,6 +44,7 @@ export function StackScreen({
   info,
   titleAfter,
   centred = false,
+  onBack,
 }: Readonly<StackScreenProps>) {
   const goBack = useGoBack();
   const { color: ink } = useThemeColors();
@@ -71,7 +74,7 @@ export function StackScreen({
             aria-label={t('mweb.common.goBack')}
             tabIndex={0}
             hitSlop={2}
-            onPress={goBack}
+            onPress={onBack ?? goBack}
             width={40}
             height={40}
             alignItems="center"

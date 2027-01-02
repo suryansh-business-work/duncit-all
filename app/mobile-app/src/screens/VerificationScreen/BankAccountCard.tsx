@@ -82,6 +82,7 @@ export function BankAccountCard({ item, busy, onSubmit, onRefresh }: Readonly<Pr
         <XStack>
           <KycPill
             testID="verification-bank-check-status"
+            cta
             label={t('verification.checkStatus')}
             icon="refresh"
             busy={busy}

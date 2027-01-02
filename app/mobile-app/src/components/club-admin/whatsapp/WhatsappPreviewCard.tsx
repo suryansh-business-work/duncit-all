@@ -1,14 +1,14 @@
 import { MaterialIcons } from '@expo/vector-icons';
-import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { Spinner, Text, YStack } from 'tamagui';
 
 import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { useClubWhatsappPreview } from '@/hooks/useClubWhatsappPreview';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { WhatsappSection } from './WhatsappSection';
 
 interface Props {
   clubId: string;
@@ -18,21 +18,28 @@ interface Props {
 
 const BANNER_STYLE = { width: '100%', aspectRatio: 16 / 9, borderRadius: radii.xs } as const;
 
-/** A message as it would be posted, line breaks kept. */
-function MessageBox({ text, testID }: Readonly<{ text: string; testID: string }>) {
+/** A message as it would be posted, line breaks kept, with which one it is under it. */
+function MessageBox({
+  text,
+  kind,
+  testID,
+}: Readonly<{ text: string; kind: string; testID: string }>) {
   return (
-    <YStack backgroundColor="$soft" borderRadius={16} padding={14} testID={testID}>
+    <SurfaceCard gap={8} marginRight={32} testID={testID}>
       <Text selectable fontSize={14} color="$color" lineHeight={20}>
         {text}
       </Text>
-    </YStack>
+      <Text fontSize={12} color="$muted">
+        {kind}
+      </Text>
+    </SurfaceCard>
   );
 }
 
 /** The announcement and the welcome as they would be posted now, and a test into the primary group. */
 export function WhatsappPreviewCard({ clubId, canTest }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { primary } = useThemeColors();
+  const { onPrimary } = useThemeColors();
   const { preview, isLoading, error, sending, result, sendTest } = useClubWhatsappPreview(
     clubId,
     t('mweb.common.somethingWentWrong'),
@@ -42,11 +49,7 @@ export function WhatsappPreviewCard({ clubId, canTest }: Readonly<Props>) {
     : t('directory.clubs.whatsapp.testFailed', { vars: { reason: result?.reason ?? '' } });
 
   return (
-    <WhatsappSection
-      icon={<MaterialIcons name="visibility" size={22} color={primary} />}
-      title={t('directory.clubs.whatsapp.previewTitle')}
-      testID="club-wa-preview-card"
-    >
+    <YStack gap={16} testID="club-wa-preview-card">
       <Text fontSize={13} color="$muted">
         {t('directory.clubs.whatsapp.previewHint')}
       </Text>
@@ -78,9 +81,19 @@ export function WhatsappPreviewCard({ clubId, canTest }: Readonly<Props>) {
         />
       ) : null}
       {preview?.announcement ? (
-        <MessageBox text={preview.announcement} testID="club-wa-preview-announcement" />
+        <MessageBox
+          text={preview.announcement}
+          kind={t('directory.clubs.whatsapp.announcementTemplate')}
+          testID="club-wa-preview-announcement"
+        />
       ) : null}
-      {preview ? <MessageBox text={preview.welcome} testID="club-wa-preview-welcome" /> : null}
+      {preview ? (
+        <MessageBox
+          text={preview.welcome}
+          kind={t('directory.clubs.whatsapp.welcomeTemplate')}
+          testID="club-wa-preview-welcome"
+        />
+      ) : null}
       {result ? (
         <YStack role="alert">
           <NoticeCard
@@ -90,19 +103,17 @@ export function WhatsappPreviewCard({ clubId, canTest }: Readonly<Props>) {
           />
         </YStack>
       ) : null}
-      <XStack>
-        <DuncitButton
-          label={t('directory.clubs.whatsapp.sendTest')}
-          variant="outline"
-          icon={<MaterialIcons name="send" size={18} color={primary} />}
-          loading={sending}
-          disabled={!canTest || sending}
-          onPress={() => {
-            sendTest().catch(() => undefined);
-          }}
-          testID="club-wa-send-test"
-        />
-      </XStack>
-    </WhatsappSection>
+      <DuncitButton
+        label={t('directory.clubs.whatsapp.sendTest')}
+        fullWidth
+        icon={<MaterialIcons name="send" size={18} color={onPrimary} />}
+        loading={sending}
+        disabled={!canTest || sending}
+        onPress={() => {
+          sendTest().catch(() => undefined);
+        }}
+        testID="club-wa-send-test"
+      />
+    </YStack>
   );
 }

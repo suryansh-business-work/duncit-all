@@ -1,4 +1,6 @@
+import { motion } from '@duncit/auth-tokens';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { Animated } from 'react-native';
 
 import { GiftCardCheckoutScreen } from '@/screens/GiftCardCheckoutScreen';
 import { useGiftCardCheckout } from '@/hooks/useGiftCardCheckout';
@@ -199,10 +201,19 @@ describe('GiftCardCheckoutScreen — summary', () => {
   });
 });
 
+/** How many whole bodies have risen in (PageRise) since the spy was set or cleared. */
+const rises = (timing: jest.SpyInstance) =>
+  timing.mock.calls.filter(([, config]) => config.duration === motion.base && config.delay === 0)
+    .length;
+
 describe('GiftCardCheckoutScreen — dummy engine', () => {
   it('pays, then offers the cards, home and the invoice', async () => {
+    const timing = jest.spyOn(Animated, 'timing');
     submit();
     await waitFor(() => expect(screen.getByTestId('gift-card-purchase-success')).toBeOnTheScreen());
+    // The screen rose once as it opened, and the purchase once as it replaced the form.
+    expect(rises(timing)).toBe(2);
+    timing.mockRestore();
     expect(pay).toHaveBeenCalledWith(expect.objectContaining({ line1: '12 Main Street' }), null);
     const bar = screen.getByTestId('gift-card-success-bar');
     expect(bar).toContainElement(screen.getByTestId('gift-card-success-my-cards'));

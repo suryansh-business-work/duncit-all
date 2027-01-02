@@ -8,6 +8,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { notifySuccess } from '@duncit/dialogs';
 import { createLogger } from '@duncit/logs';
 import { Loader } from '@duncit/ui';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { parseApiError } from '@duncit/utils';
 import { FeesSection, RulesSection, buildVenuePricingSchema, savedPricingInput, toFormValues, toPricingInput, type VenuePricingFormValues } from './form';
 import type { VenuePricingData } from './types';
@@ -77,23 +78,28 @@ export default function VenuePricingPartEditor({ venueId, part }: Readonly<Props
     }
   };
 
+  const save = (
+    <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
+      <DuncitButton
+        type="submit"
+        variant="contained"
+        startIcon={<SaveIcon />}
+        loading={pricingModule.saving}
+        disabled={!form.formState.isDirty}
+        data-testid={`venue-pricing-${part}-save`}
+      >
+        {t('venuePricing.part.save')}
+      </DuncitButton>
+    </Stack>
+  );
+
   return (
     <form noValidate data-testid={`venue-pricing-${part}`} onSubmit={submit}>
       <Stack spacing={2.5}>
         {part === 'fees' ? <FeesSection control={form.control} /> : <RulesSection control={form.control} />}
         {error && <Alert severity="error">{error}</Alert>}
-        <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
-          <DuncitButton
-            type="submit"
-            variant="contained"
-            startIcon={<SaveIcon />}
-            loading={pricingModule.saving}
-            disabled={!form.formState.isDirty}
-            data-testid={`venue-pricing-${part}-save`}
-          >
-            {t('venuePricing.part.save')}
-          </DuncitButton>
-        </Stack>
+        {/* Only Price Rules pins its Save; the fees keep theirs with the fields. */}
+        {part === 'rules' ? <PinnedAction testId="venue-pricing-rules-bar">{save}</PinnedAction> : save}
       </Stack>
     </form>
   );

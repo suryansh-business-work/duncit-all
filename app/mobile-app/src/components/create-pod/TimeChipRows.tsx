@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ScrollView } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
 import { layout } from '@duncit/auth-tokens';
+import { pressStyle } from '@duncit/buttons-native';
 import {
   hourChips,
   MERIDIEMS,
@@ -59,6 +60,7 @@ export function TimeChip({
       paddingHorizontal={paddingHorizontal}
       opacity={blocked ? 0.35 : 1}
       {...chipStyle(selected)}
+      pressStyle={pressStyle('control', blocked)}
     >
       <Text fontSize={13} fontWeight="600" color={blocked ? '$muted' : ink}>
         {children}

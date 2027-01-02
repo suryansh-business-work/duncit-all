@@ -53,7 +53,7 @@ export default function DownloadsPanel({ dashboard }: Readonly<{ dashboard: Live
           {t('admin.liveUsers.downloads.noCountries')}
         </Typography>
       ) : (
-        <Stack component="ul" spacing={0.75} sx={{ listStyle: 'none', p: 0, m: 0 }}>
+        <Stack component="ul" spacing={1} sx={{ listStyle: 'none', p: 0, m: 0 }}>
           {countries.map(([code, value]) => (
             <Stack component="li" key={code} direction="row" sx={{ justifyContent: 'space-between' }}>
               <Typography variant="body2">{countryName(code, locale)}</Typography>

@@ -51,7 +51,7 @@ export function JobRequest({ job }: Readonly<Props>) {
   const { t } = useTranslation();
   const where = [job.locality, job.city].filter(Boolean).join(', ');
   return (
-    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
       {where ? <Chip size="small" variant="outlined" label={where} /> : null}
       {job.category ? <Chip size="small" variant="outlined" label={job.category} /> : null}
       {job.keywords ? <Chip size="small" variant="outlined" label={t('crm.leadResearch.keywordsValue', { vars: { keywords: job.keywords } })} /> : null}

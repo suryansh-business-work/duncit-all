@@ -59,12 +59,12 @@ export default function CalendarMonth({ cursor, events, onEvent }: Readonly<Prop
                   fontWeight: isToday(day) ? 800 : 500,
                   color: labelColor,
                   display: 'inline-block',
-                  mb: 0.25,
+                  mb: 0.5,
                 }}
               >
                 {format(day, 'd')}
               </Typography>
-              <Stack spacing={0.25}>
+              <Stack spacing={0.5}>
                 {dayEvents.slice(0, 3).map((e) => <EventPill key={e.id} event={e} onClick={onEvent} />)}
                 {dayEvents.length > 3 && (
                   <Typography variant="caption" sx={{

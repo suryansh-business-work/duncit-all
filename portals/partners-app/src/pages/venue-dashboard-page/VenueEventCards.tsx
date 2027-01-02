@@ -33,7 +33,7 @@ export default function VenueEventCards({ venueId }: Readonly<{ venueId: string 
             hint={card.hint}
             loading={!figures}
             skeletonProps={{ width: 90, height: 36 }}
-            headerSx={{ mb: 0.75 }}
+            headerSx={{ mb: 1 }}
             sx={{ height: '100%', borderRadius: 2 }}
           />
         </Grid>

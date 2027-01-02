@@ -8,20 +8,24 @@ interface Props {
   percent: number;
   busy: boolean;
   onWithdraw: (brandId: string) => void;
+  /** For a drawing that shows progress itself. */
+  hideProgress?: boolean;
 }
 
 /** The progress line and the one alert a brand's status earns: under review, approved, or rejected. */
-export default function BrandWizardAlerts({ brand, percent, busy, onWithdraw }: Readonly<Props>) {
+export default function BrandWizardAlerts({ brand, percent, busy, onWithdraw, hideProgress = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const progressLabel = t('partners.brandWizard.progress', { vars: { percent } });
   return (
     <Stack spacing={1.5}>
-      <Box data-testid="brand-wizard-progress">
-        <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.5 }}>
-          {progressLabel}
-        </Typography>
-        <LinearProgress variant="determinate" value={percent} aria-label={progressLabel} sx={{ height: 8, borderRadius: 4 }} />
-      </Box>
+      {!hideProgress && (
+        <Box data-testid="brand-wizard-progress">
+          <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.5 }}>
+            {progressLabel}
+          </Typography>
+          <LinearProgress variant="determinate" value={percent} aria-label={progressLabel} sx={{ height: 8, borderRadius: 4 }} />
+        </Box>
+      )}
       {brand?.status === 'SUBMITTED' && (
         <Alert
           severity="info"

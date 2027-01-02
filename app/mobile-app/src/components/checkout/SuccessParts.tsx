@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack } from 'tamagui';
 
+import { PinnedActions } from '@/components/PinnedActions';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -95,5 +96,58 @@ export function Row({
         {value}
       </Text>
     </XStack>
+  );
+}
+
+/** Where to go after a booking, pinned under the confirmation: Home, and the
+ * booking (or order) just made. */
+export function SuccessNav({
+  onHome,
+  onProfile,
+  profileLabel,
+}: Readonly<{ onHome: () => void; onProfile: () => void; profileLabel: string }>) {
+  const { t } = useTranslation();
+  return (
+    <PinnedActions testID="success-nav">
+      <XStack gap={10} alignSelf="stretch">
+        <XStack
+          testID="success-home"
+          role="button"
+          tabIndex={0}
+          aria-label={t('mweb.checkout.goHome')}
+          onPress={onHome}
+          flex={1}
+          height={48}
+          alignItems="center"
+          justifyContent="center"
+          borderRadius={999}
+          borderWidth={1}
+          borderColor="$borderColor"
+          pressStyle={PRESS_STYLE.control}
+        >
+          <Text fontSize={14} fontWeight="600" color="$color">
+            {t('mweb.checkout.home')}
+          </Text>
+        </XStack>
+        <XStack
+          testID="success-profile"
+          role="button"
+          tabIndex={0}
+          aria-label={t('mweb.checkout.viewBookings')}
+          onPress={onProfile}
+          flex={1}
+          height={48}
+          alignItems="center"
+          justifyContent="center"
+          borderRadius={999}
+          backgroundColor="$primary"
+          pressStyle={PRESS_STYLE.control}
+        >
+          <Text fontSize={14} fontWeight="600" color="$onPrimary">
+            {profileLabel}
+          </Text>
+        </XStack>
+      </XStack>
+    </PinnedActions>
   );
 }

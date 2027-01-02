@@ -47,8 +47,8 @@ export default function NodePalette({ onAdd }: Readonly<Props>) {
             sx={{
               justifyContent: 'flex-start',
               textAlign: 'left',
-              gap: 1.25,
-              px: 1.25,
+              gap: 1,
+              px: 1,
               py: 1,
               borderRadius: 2,
               border: 1,

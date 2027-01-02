@@ -28,7 +28,7 @@ export default function ReturnDetailDrawer({ row, onClose, onUpdated }: Readonly
       slotProps={{ paper: { sx: { width: { xs: '100%', sm: 480 } }, role: 'dialog', 'aria-labelledby': TITLE_ID } }}
     >
       {row && (
-        <Stack spacing={2.25} sx={{ p: 2.5 }} data-testid="return-detail">
+        <Stack spacing={2} sx={{ p: 2.5 }} data-testid="return-detail">
           <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
             <Box sx={{ flex: 1, minWidth: 0 }}>
               <Typography id={TITLE_ID} variant="h6" component="h2" sx={{ fontWeight: 900 }}>

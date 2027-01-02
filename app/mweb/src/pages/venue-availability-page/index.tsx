@@ -4,6 +4,7 @@ import SellRoundedIcon from '@mui/icons-material/SellRounded';
 import { VenuePricingModule } from '@duncit/availability-calendar';
 import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
+import PinnedActionPage from '../../components/PinnedActionPage';
 import { MY_VENUES_AVAILABILITY, type AvailabilityVenue } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
@@ -50,27 +51,29 @@ export default function VenueAvailabilityPage() {
   const { venue, selectVenue } = useSelectedVenue(venues);
 
   return (
-    <VenuePageFrame
-      icon={<SellRoundedIcon fontSize="small" />}
-      title={t('venuePricing.page.title')}
-      venues={venues}
-      venue={venue}
-      onSelect={selectVenue}
-      loading={loading && !data}
-      // A holiday writes the venue's settings, then this page re-reads them:
-      // the calendar dims for that round trip instead of sitting there stale.
-      refreshing={loading && !!data}
-      error={error}
-      noVenuesMessage={t('mweb.venueAvailabilityPage.noVenues')}
-    >
-      {venue && (
-        <AvailabilityEditor
-          venue={venue}
-          onVenueChanged={async () => {
-            await refetch();
-          }}
-        />
-      )}
-    </VenuePageFrame>
+    <PinnedActionPage>
+      <VenuePageFrame
+        icon={<SellRoundedIcon fontSize="small" />}
+        title={t('venuePricing.page.title')}
+        venues={venues}
+        venue={venue}
+        onSelect={selectVenue}
+        loading={loading && !data}
+        // A holiday writes the venue's settings, then this page re-reads them:
+        // the calendar dims for that round trip instead of sitting there stale.
+        refreshing={loading && !!data}
+        error={error}
+        noVenuesMessage={t('mweb.venueAvailabilityPage.noVenues')}
+      >
+        {venue && (
+          <AvailabilityEditor
+            venue={venue}
+            onVenueChanged={async () => {
+              await refetch();
+            }}
+          />
+        )}
+      </VenuePageFrame>
+    </PinnedActionPage>
   );
 }

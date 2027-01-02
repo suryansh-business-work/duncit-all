@@ -51,9 +51,9 @@ export default function LeadStatTile({ label, value, hint, icon, accent = 'prima
       hint={hint}
       hintSx={{ whiteSpace: 'nowrap' }}
       cardVariant="elevation"
-      headerSx={{ mb: 0.5, gap: 1.25 }}
+      headerSx={{ mb: 0.5, gap: 1 }}
       sx={{ flex: 1, minWidth: 0 }}
-      contentSx={{ p: 1.75, '&:last-child': { pb: 1.75 } }}
+      contentSx={{ p: 2, '&:last-child': { pb: 2 } }}
     />
   );
 }

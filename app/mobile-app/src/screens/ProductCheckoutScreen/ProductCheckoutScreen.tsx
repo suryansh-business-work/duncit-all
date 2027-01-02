@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
+import { PageRise } from '@/animations/PageRise';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { CheckoutSuccess, ProcessingOverlay, RazorpayWebView } from '@/components/checkout';
 import { ProductDetailSheet } from '@/components/details/ProductDetailSheet';
 import { PaymentFailureDialog } from '@/components/payment-failure';
@@ -27,15 +29,21 @@ export function ProductCheckoutScreen() {
   let body: ReactNode;
   if (payment) {
     body = (
-      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen }}>
-        <CheckoutSuccess
-          payment={payment}
-          onDownloadInvoice={() => downloadInvoice(payment.id, payment.invoice_no ?? 'invoice')}
-          onHome={() => navigation.navigate('Home')}
-          onProfile={() => navigation.navigate('OrdersHistory')}
-          profileLabel={t('mweb.checkout.myOrders')}
-        />
-      </RefreshScrollView>
+      <ScreenFooterProvider>
+        <PageRise>
+          <RefreshScrollView
+            contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen }}
+          >
+            <CheckoutSuccess
+              payment={payment}
+              onDownloadInvoice={() => downloadInvoice(payment.id, payment.invoice_no ?? 'invoice')}
+              onHome={() => navigation.navigate('Home')}
+              onProfile={() => navigation.navigate('OrdersHistory')}
+              profileLabel={t('mweb.checkout.myOrders')}
+            />
+          </RefreshScrollView>
+        </PageRise>
+      </ScreenFooterProvider>
     );
   } else if (s.lines.length === 0) {
     body = <EmptyProductCart onCart={() => navigation.navigate('Home', { screen: 'Cart' })} />;

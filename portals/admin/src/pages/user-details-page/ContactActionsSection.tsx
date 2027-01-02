@@ -37,7 +37,7 @@ const renderType = (a: ContactActionRow) => (
 );
 
 const renderNotes = (a: ContactActionRow) => (
-  <Stack spacing={0.25} component="span" sx={{ lineHeight: 1.2 }}>
+  <Stack spacing={0.5} component="span" sx={{ lineHeight: 1.2 }}>
     {a.subject && (
       <Typography variant="caption" component="span">
         {a.subject}
@@ -147,7 +147,7 @@ export default function ContactActionsSection({ userId, refreshToken }: Readonly
 
   return (
     <Stack spacing={2}>
-      <Stack spacing={0.25}>
+      <Stack spacing={0.5}>
         <Typography variant="subtitle1" sx={{
           fontWeight: 700
         }}>

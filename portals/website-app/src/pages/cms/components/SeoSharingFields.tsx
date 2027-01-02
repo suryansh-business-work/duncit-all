@@ -36,12 +36,13 @@ export default function SeoSharingFields<T extends SeoSharingHost>({ control }: 
         control={control}
         name={field<T>('og_description')}
         label={t('websiteApp.cms.seo.ogDescription')}
+        hint={t('websiteApp.cms.seo.ogDescriptionHint')}
         multiline
         minRows={2}
         slotProps={{ htmlInput: { maxLength: 320 } }}
       />
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-        <RhfTextField control={control} name={field<T>('twitter_card')} select label={t('websiteApp.cms.seo.twitterCard')} sx={{ minWidth: 220 }}>
+        <RhfTextField control={control} name={field<T>('twitter_card')} select label={t('websiteApp.cms.seo.twitterCard')} hint={t('websiteApp.cms.seo.twitterCardHint')} sx={{ minWidth: 220 }}>
           {TWITTER_CARDS.map((card) => (
             <MenuItem key={card || 'auto'} value={card}>
               {cardLabel[card]}
@@ -64,8 +65,8 @@ export default function SeoSharingFields<T extends SeoSharingHost>({ control }: 
       </Typography>
       {tags.fields.map((tag, index) => (
         <Stack key={tag.id} direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: { sm: 'flex-start' } }}>
-          <RhfTextField control={control} name={field<T>(`meta_tags.${index}.name`)} label={t('websiteApp.cms.seo.metaName')} sx={{ minWidth: 200 }} />
-          <RhfTextField control={control} name={field<T>(`meta_tags.${index}.content`)} label={t('websiteApp.cms.seo.metaContent')} fullWidth />
+          <RhfTextField control={control} name={field<T>(`meta_tags.${index}.name`)} label={t('websiteApp.cms.seo.metaName')} hint={t('websiteApp.cms.seo.metaNameHint')} sx={{ minWidth: 200 }} />
+          <RhfTextField control={control} name={field<T>(`meta_tags.${index}.content`)} label={t('websiteApp.cms.seo.metaContent')} hint={t('websiteApp.cms.seo.metaContentHint')} fullWidth />
           <IconButton aria-label={t('websiteApp.cms.seo.removeMeta', { vars: { index: index + 1 } })} onClick={() => tags.remove(index)}>
             <DeleteOutlineIcon />
           </IconButton>

@@ -84,7 +84,7 @@ export default function ActivityJourneyDialog({ open, userId, date, onClose }: R
       {visibleEvents.map((event: any) => {
         const title = event.target_label || event.target_text || event.title || event.path;
         return (
-          <Box key={event.id} sx={{ borderBottom: 1, borderColor: 'divider', pb: 1.25 }}>
+          <Box key={event.id} sx={{ borderBottom: 1, borderColor: 'divider', pb: 1 }}>
             <Stack
               direction="row"
               spacing={1}
@@ -102,7 +102,7 @@ export default function ActivityJourneyDialog({ open, userId, date, onClose }: R
               </Typography>
               {event.super_category_slug && <Chip size="small" variant="outlined" label={event.super_category_slug} />}
             </Stack>
-            <Typography variant="subtitle2" sx={{ mt: 0.75 }}>{title}</Typography>
+            <Typography variant="subtitle2" sx={{ mt: 1 }}>{title}</Typography>
             <Typography variant="body2" sx={{
               color: "text.secondary"
             }}>{event.path}</Typography>

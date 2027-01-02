@@ -20,7 +20,7 @@ export default function QualityItem({ item, evidence, onRecord }: Readonly<Props
   const { t } = useTranslation();
   const check = t(keyOr(AUTO_CHECK_KEY, item.auto_check, 'crm.leadQuality.autoNone'));
   return (
-    <Stack spacing={0.75} data-testid={`lead-quality-item-${item.key}`}>
+    <Stack spacing={1} data-testid={`lead-quality-item-${item.key}`}>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} useFlexGap sx={{ alignItems: { sm: 'center' }, flexWrap: 'wrap' }}>
         <Typography variant="body2" sx={{ fontWeight: 600, flex: 1, minWidth: 0 }}>
           {item.name}

@@ -28,7 +28,7 @@ export default function ExternalSurveyAnswers({ items, responseId }: Readonly<{ 
     );
   }
   return (
-    <Stack component="dl" spacing={1.25} sx={{ m: 0 }} data-testid={`external-survey-answers-${responseId}`}>
+    <Stack component="dl" spacing={1} sx={{ m: 0 }} data-testid={`external-survey-answers-${responseId}`}>
       {items.map((item) => {
         const skipped = !item.answer.trim();
         return (

@@ -43,9 +43,9 @@ export default function EntryForm({ entry, aiContext, submitting, errorMessage, 
       )}
       <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) 340px' } }}>
         <Stack spacing={2}>
-          <RhfTextField control={control} name="title" label={t('websiteApp.cms.entryForm.title')} required />
+          <RhfTextField control={control} name="title" label={t('websiteApp.cms.entryForm.title')} hint={t('websiteApp.cms.entryForm.titleHint')} required />
           <RhfTextField control={control} name="slug" label={t('websiteApp.cms.entryForm.slug')} hint={t('websiteApp.cms.entryForm.slugHint')} />
-          <RhfTextField control={control} name="summary" label={t('websiteApp.cms.entryForm.summary')} multiline minRows={2} slotProps={{ htmlInput: { maxLength: 600 } }} />
+          <RhfTextField control={control} name="summary" label={t('websiteApp.cms.entryForm.summary')} hint={t('websiteApp.cms.entryForm.summaryHint')} multiline minRows={2} slotProps={{ htmlInput: { maxLength: 600 } }} />
           <Controller
             control={control}
             name="body_html"

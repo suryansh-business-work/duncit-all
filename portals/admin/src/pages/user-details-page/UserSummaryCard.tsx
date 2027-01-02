@@ -80,7 +80,7 @@ export default function UserSummaryCard({ user, form, busy, onPhotoChange }: Rea
           alignItems: { xs: 'center', sm: 'flex-start' }
         }}>
           <Stack
-            spacing={1.25}
+            spacing={1}
             sx={{
               alignItems: "center",
               minWidth: 140
@@ -97,7 +97,7 @@ export default function UserSummaryCard({ user, form, busy, onPhotoChange }: Rea
               buttonLabel={busy ? 'Updating...' : 'Update Photo'}
             />
           </Stack>
-          <Stack spacing={1.25} sx={{ flex: 1, minWidth: 0, width: '100%' }}>
+          <Stack spacing={1} sx={{ flex: 1, minWidth: 0, width: '100%' }}>
             <Stack spacing={0.5}>
               <Typography variant="h6" component="h2" noWrap>{form.first_name} {form.last_name}</Typography>
               <Stack

@@ -45,24 +45,20 @@ function WizardPage({ id, step }: Readonly<{ id: string | null; step: string | u
             </Text>
           ) : null}
           {record && !missing ? (
-            <>
-              <Text fontSize={13} color="$muted">
-                {t('partners.brandWizard.intro')}
-              </Text>
-              <BrandWizardForm
-                brand={brand}
-                accountEmail={record.accountEmail}
-                openOn={step}
-                onSaved={onSaved}
-                onChanged={reload}
-                onDeleted={() => navigation.replace('BrandList')}
-                onFinish={(brandId) =>
-                  brandId
-                    ? navigation.replace('BrandDetails', { id: brandId })
-                    : navigation.replace('BrandList')
-                }
-              />
-            </>
+            <BrandWizardForm
+              title={title}
+              brand={brand}
+              accountEmail={record.accountEmail}
+              openOn={step}
+              onSaved={onSaved}
+              onChanged={reload}
+              onDeleted={() => navigation.replace('BrandList')}
+              onFinish={(brandId) =>
+                brandId
+                  ? navigation.replace('BrandDetails', { id: brandId })
+                  : navigation.replace('BrandList')
+              }
+            />
           ) : null}
         </YStack>
       </RefreshScrollView>
@@ -73,7 +69,7 @@ function WizardPage({ id, step }: Readonly<{ id: string | null; step: string | u
 /**
  * Brand Studio → set a brand up (/ecomm-brand/new, /ecomm-brand/:id/edit): the
  * Partner app's brand wizard, in the app. A link to another brand starts
- * afresh. mWeb twin: brand-studio-page (wizard).
+ * afresh. mWeb twin: brand-wizard-page.
  */
 export function BrandWizardScreen() {
   const { params } = useRoute<RouteProp<RootStackParamList, 'BrandWizard'>>();

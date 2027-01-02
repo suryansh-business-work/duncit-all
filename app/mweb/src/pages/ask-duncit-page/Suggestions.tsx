@@ -3,6 +3,7 @@ import { Alert, Box, Chip, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { alertText, suggestionText, type AskOrbState } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 import AskOrb from './AskOrb';
 import type { Bootstrap } from './queries';
 import { AIRY } from '../../components/ui-standard/layout';
@@ -79,7 +80,7 @@ export function AlertsBar({ alerts, onAsk }: Readonly<AlertsProps>) {
 export function EmptyState({ name, orb, children }: Readonly<{ name?: string | null; orb?: AskOrbState; children?: ReactNode }>) {
   const { t } = useTranslation();
   return (
-    <Stack sx={{ alignItems: 'center', textAlign: 'center', gap: 2, py: 2, width: '100%', maxWidth: 480, mx: 'auto' }}>
+    <Stack sx={{ alignItems: 'center', textAlign: 'center', gap: 2, py: 2, width: '100%', maxWidth: 480, mx: 'auto', ...RISE_IN_SX }}>
       <AskOrb state={orb} />
       <Stack sx={{ alignItems: 'center', gap: 1, px: 1 }}>
         <Typography variant="h5" component="p" sx={{ fontWeight: 700 }}>

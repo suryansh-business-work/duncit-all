@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { venueCancelDisabledText } from '@duncit/utils';
 
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { asVenuePodRow, type StudioPod } from './studio-pods';
 import { StudioPodFigures } from './StudioPodFigures';
 import { StudioPodActionsSheet } from './StudioPodActionsSheet';
@@ -40,16 +42,18 @@ interface StudioPodsBodyProps extends PodActions {
   emptyKey: string;
   scopeKey: string;
   testID: string;
+  /** Pods at your venue: each pod in a card of its own. */
+  carded?: boolean;
 }
 
-/** Loading / error / empty / loaded — hoisted so the section itself stays a flat
- * header + body and never nests these branches (rule 26g). */
+/** Loading / error / empty / loaded, so the section stays a flat header + body. */
 export function StudioPodsBody({
   state,
   emptyKey,
   scopeKey,
   rows = state.pods,
   testID,
+  carded = false,
   onOpenPod,
   onCancelPod,
   onRequestChange,
@@ -103,12 +107,10 @@ export function StudioPodsBody({
     );
   }
 
-  // The list is capped server-side while the figures count every pod, so the
-  // difference is stated rather than left to look like missing data.
+  // The list is capped server-side while the figures count every pod, so say so.
   const capped = state.figures.total > state.pods.length;
-  // A venue owner may only pull the plug before the pod starts (shared rule).
-  // The sheet SHOWS the action either way and states why it is closed — the row
-  // used to hide it, so an owner never learned the reason (rule 27, mWeb twin).
+  // A venue owner may only cancel before the pod starts (shared rule): the
+  // sheet shows the action either way and states why it is closed.
   const cancelWhy = actionsPod
     ? (venueCancelDisabledText(asVenuePodRow(actionsPod), t) ?? undefined)
     : undefined;
@@ -130,24 +132,35 @@ export function StudioPodsBody({
           {t('mweb.studioPods.showingLatest', { vars: { pods: state.pods.length } })}
         </Text>
       ) : null}
-      {/* One list, hairlines between the rows — not a card per pod. */}
-      <YStack>
-        {rows.map((pod, index) => (
-          <RiseItem key={pod.id} index={index}>
-            <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
-              <StudioPodRow
-                testID={`${testID}-row-${pod.id}`}
-                pod={pod}
-                when={formatDateTime(pod.pod_date_time)}
-                currencySymbol={state.figures.currency_symbol}
-                onOpen={onOpenPod ? () => onOpenPod(pod) : undefined}
-                onOpenActions={
-                  onCancelPod || onRequestChange || onChat ? () => setActionsPod(pod) : undefined
-                }
-              />
-            </YStack>
-          </RiseItem>
-        ))}
+      {/* One list with hairlines between the rows, or a card per pod. */}
+      <YStack gap={carded ? spacing.sm : 0}>
+        {rows.map((pod, index) => {
+          const row = (
+            <StudioPodRow
+              testID={`${testID}-row-${pod.id}`}
+              pod={pod}
+              when={formatDateTime(pod.pod_date_time)}
+              currencySymbol={state.figures.currency_symbol}
+              onOpen={onOpenPod ? () => onOpenPod(pod) : undefined}
+              onOpenActions={
+                onCancelPod || onRequestChange || onChat ? () => setActionsPod(pod) : undefined
+              }
+            />
+          );
+          return (
+            <RiseItem key={pod.id} index={index}>
+              {carded ? (
+                <SurfaceCard testID={`${testID}-card-${pod.id}`} paddingVertical={0}>
+                  {row}
+                </SurfaceCard>
+              ) : (
+                <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
+                  {row}
+                </YStack>
+              )}
+            </RiseItem>
+          );
+        })}
       </YStack>
       <StudioPodActionsSheet
         pod={actionsPod}

@@ -3,7 +3,7 @@ import { cleanup, fireEvent, screen } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { GraphQLError } from 'graphql';
 import ListProductsPage from './ListProductsPage';
-import type { ProductListingsComponent } from './listings.types';
+import type { ProductListFrameProps, ProductListingsComponent } from './listings.types';
 import type { ProductListingRow } from './queries';
 import { PRODUCT_LISTING_ACCESS } from './productAccess';
 import { ECOMM_MANAGER, accessMock } from '../../__tests__/product-fixtures';
@@ -35,6 +35,26 @@ const renderPage = (mocks: MockedResponse[]) =>
   });
 
 describe('ListProductsPage', () => {
+  it('gives an app’s own frame the permission and the add action, in place of the hero', async () => {
+    const Frame = ({ canManageProducts, onAdd, children }: ProductListFrameProps) => (
+      <div>
+        <button type="button" disabled={!canManageProducts} onClick={onAdd}>Own add</button>
+        {children}
+      </div>
+    );
+    renderWithProviders(<ListProductsPage Listings={Listings} Frame={Frame} />, {
+      mocks: [accessMock([ECOMM_MANAGER])],
+      path: '/ecomm-brand/:brandId/products',
+      route: '/ecomm-brand/b1/products',
+    });
+
+    expect(await screen.findByText('Listings of b1 (manageable)')).toBeTruthy();
+    expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Add Product' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Own add' }));
+    expect(screen.getByTestId('location').textContent).toBe('/ecomm-brand/b1/products/new');
+  });
+
   it('lets an Ecomm Manager add products and manage the brand listings', async () => {
     renderPage([accessMock([ECOMM_MANAGER])]);
 

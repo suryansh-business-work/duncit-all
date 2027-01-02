@@ -33,7 +33,7 @@ export function VerificationResult({ result }: Readonly<{ result: CrmEmailVerifi
       </Stack>
       <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none', display: 'grid', gap: 0.5, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' } }}>
         {FLAG_COPY.map(({ flag, key }) => (
-          <Stack component="li" key={flag} direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+          <Stack component="li" key={flag} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             {result[flag] ? (
               <CheckIcon fontSize="small" color="success" aria-hidden />
             ) : (

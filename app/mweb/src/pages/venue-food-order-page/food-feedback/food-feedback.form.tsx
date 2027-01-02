@@ -1,9 +1,10 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, FormHelperText, Rating, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { FOOD_FEEDBACK_LIMITS } from '@duncit/utils';
+import PinnedBottomBar from '../../../components/PinnedBottomBar';
 import RhfTextField from '../../../forms/components/RhfTextField';
 import { useTranslation } from '../../../i18n/useTranslation';
 import FoodFeedbackPhotos from './FoodFeedbackPhotos';
@@ -38,9 +39,12 @@ export default function FoodFeedbackForm({
     mode: 'onSubmit',
   });
   const busy = submitting || uploading;
+  const form = useRef<HTMLFormElement>(null);
+  // Send is pinned, so a refused one brings the form it is about into view.
+  const refused = () => form.current?.scrollIntoView?.({ block: 'start' });
 
   return (
-    <Stack component="form" noValidate onSubmit={handleSubmit(onSubmit)} spacing={2} data-testid="food-feedback-form">
+    <Stack ref={form} component="form" noValidate onSubmit={handleSubmit(onSubmit, refused)} spacing={2} data-testid="food-feedback-form">
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         {t('mweb.venueFood.feedback.subtitle', { vars: { venue: venueName } })}
       </Typography>
@@ -94,14 +98,18 @@ export default function FoodFeedbackForm({
           />
         )}
       />
-      {error && (
-        <Alert severity="error" onClose={onDismissError} data-testid="food-feedback-error">
-          {error}
-        </Alert>
-      )}
-      <DuncitButton type="submit" variant="contained" fullWidth loading={submitting} disabled={busy} data-testid="food-feedback-submit">
-        {t('mweb.venueFood.feedback.submit')}
-      </DuncitButton>
+      <PinnedBottomBar testId="food-feedback-actions">
+        <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
+          {error && (
+            <Alert severity="error" onClose={onDismissError} data-testid="food-feedback-error">
+              {error}
+            </Alert>
+          )}
+          <DuncitButton type="submit" variant="contained" size="large" fullWidth loading={submitting} disabled={busy} data-testid="food-feedback-submit">
+            {t('mweb.venueFood.feedback.submit')}
+          </DuncitButton>
+        </Stack>
+      </PinnedBottomBar>
     </Stack>
   );
 }

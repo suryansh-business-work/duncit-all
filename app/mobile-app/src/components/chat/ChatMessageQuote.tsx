@@ -1,5 +1,6 @@
 import { Text, YStack } from 'tamagui';
 import { chatReplyText, type ChatReplySnippet } from '@duncit/utils';
+import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -28,6 +29,7 @@ export function ChatMessageQuote({ quote, mine, onJump }: Readonly<Props>) {
       paddingHorizontal={8}
       paddingVertical={4}
       backgroundColor="$soft"
+      pressStyle={PRESS_STYLE.surface}
     >
       <Text fontSize={12} fontWeight="700" color="$color" numberOfLines={1}>
         {name}

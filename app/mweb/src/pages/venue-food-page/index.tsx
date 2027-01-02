@@ -20,6 +20,7 @@ import { profileIcon } from '../../components/app-header/profile-drawer/profileI
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
 import { useTranslation } from '../../i18n/useTranslation';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
+import PinnedActionPage from '../../components/PinnedActionPage';
 import AddRazorpayAccount from './AddRazorpayAccount';
 
 /** The food desk options this page draws — their catalogue keys. */
@@ -77,6 +78,7 @@ const TOOLS: Readonly<Record<VenueFoodTool, ToolEntry>> = {
         surface={SURFACE}
         mode="owner"
         part="settings"
+        sectionRows
         account={MWEB_ACCOUNT}
         uploadSurface="MWEB"
         logger={logs.mWeb}
@@ -115,25 +117,27 @@ export default function VenueFoodPage({ tool }: Readonly<{ tool: VenueFoodTool }
   const { noFoodKey, render } = TOOLS[tool];
 
   return (
-    <VenuePageFrame
-      icon={option ? profileIcon(STUDIO_OPTION_ICON[option.icon]) : null}
-      title={option ? t(option.labelKey) : ''}
-      venues={venues}
-      venue={venue}
-      onSelect={selectVenue}
-      loading={loading && !data}
-      error={error}
-      noVenuesMessage={t('mweb.studioOptions.noVenuesYet')}
-    >
-      {venue && (venue.offers_food || !noFoodKey) ? (
-        <div key={venue.id} data-testid={`venue-${tool}`}>
-          {render(venue.id)}
-        </div>
-      ) : (
-        <Alert severity="info" data-testid={`venue-${tool}-no-food`} action={<FoodSettingsLink />}>
-          {noFoodKey ? t(noFoodKey) : null}
-        </Alert>
-      )}
-    </VenuePageFrame>
+    <PinnedActionPage>
+      <VenuePageFrame
+        icon={option ? profileIcon(STUDIO_OPTION_ICON[option.icon]) : null}
+        title={option ? t(option.labelKey) : ''}
+        venues={venues}
+        venue={venue}
+        onSelect={selectVenue}
+        loading={loading && !data}
+        error={error}
+        noVenuesMessage={t('mweb.studioOptions.noVenuesYet')}
+      >
+        {venue && (venue.offers_food || !noFoodKey) ? (
+          <div key={venue.id} data-testid={`venue-${tool}`}>
+            {render(venue.id)}
+          </div>
+        ) : (
+          <Alert severity="info" data-testid={`venue-${tool}-no-food`} action={<FoodSettingsLink />}>
+            {noFoodKey ? t(noFoodKey) : null}
+          </Alert>
+        )}
+      </VenuePageFrame>
+    </PinnedActionPage>
   );
 }

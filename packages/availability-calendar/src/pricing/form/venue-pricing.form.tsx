@@ -5,6 +5,7 @@ import { Grid, Stack } from '@mui/material';
 import SaveIcon from '@mui/icons-material/Save';
 import { useTranslation } from '@duncit/app-settings';
 import { FormActionsRow } from '@duncit/ui';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import FeesSection from './FeesSection';
 import HoursSection from './HoursSection';
 import ModelSection from './ModelSection';
@@ -67,13 +68,19 @@ export default function VenuePricingForm({ defaultValues, onSubmit, saving, erro
         <Grid size={{ xs: 12, lg: 5 }}>
           <Stack sx={{ position: { lg: 'sticky' }, top: { lg: 16 } }}>{renderPreview(values, valid)}</Stack>
         </Grid>
-        <FormActionsRow
-          submitLabel={t('venuePricing.form.save')}
-          busy={saving}
-          disabled={!formState.isDirty}
-          errorMessage={errorMessage}
-          startIcon={<SaveIcon />}
-        />
+        <Grid size={12}>
+          <PinnedAction testId="venue-pricing-bar">
+            <Grid container spacing={1}>
+              <FormActionsRow
+                submitLabel={t('venuePricing.form.save')}
+                busy={saving}
+                disabled={!formState.isDirty}
+                errorMessage={errorMessage}
+                startIcon={<SaveIcon />}
+              />
+            </Grid>
+          </PinnedAction>
+        </Grid>
       </Grid>
     </form>
   );

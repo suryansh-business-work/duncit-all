@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { Box } from '@mui/material';
 import { describe, expect, it } from 'vitest';
 import { motion } from '@duncit/auth-tokens';
-import { RISE_CHILDREN_SX } from '../riseChildren';
+import { RISE_CHILDREN_SX, RISE_IN_SX } from '../riseChildren';
 
 const css = () => Array.from(document.querySelectorAll('style'), (node) => node.textContent).join('');
 
@@ -24,5 +24,15 @@ describe('RISE_CHILDREN_SX', () => {
     expect(screen.getByText('first')).toBeInTheDocument();
     expect(css()).toContain(`${motion.base}ms`);
     expect(css()).toContain('prefers-reduced-motion');
+  });
+});
+
+describe('RISE_IN_SX', () => {
+  it('brings one block in once and holds it still for less motion', () => {
+    render(<Box sx={RISE_IN_SX}>block</Box>);
+    expect(screen.getByText('block')).toBeInTheDocument();
+    expect(css()).toContain(`${motion.base}ms`);
+    expect(css()).toContain('backwards');
+    expect(css()).toContain('animation:none');
   });
 });

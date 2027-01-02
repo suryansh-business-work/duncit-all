@@ -6,7 +6,14 @@ import { fallbackT } from '../../../i18n/fallback';
 
 // The panel has its own suite in @duncit/whatsapp-groups; here it only has to get the club.
 vi.mock('@duncit/whatsapp-groups', () => ({
-  ClubWhatsappPanel: ({ clubId }: { clubId: string }) => <div data-testid="club-wa-panel">{clubId}</div>,
+  ClubWhatsappPanel: ({ clubId, nav }: { clubId: string; nav: { view: string | null; open: (view: 'log' | null) => void } }) => (
+    <>
+      <div data-testid="club-wa-panel">{clubId}</div>
+      <button type="button" onClick={() => nav.open(nav.view ? null : 'log')}>
+        {nav.view ?? 'hub'}
+      </button>
+    </>
+  ),
 }));
 
 function Where() {
@@ -38,6 +45,16 @@ describe('ClubWhatsappPage', () => {
     expect(back).toHaveTextContent(fallbackT('clubAdmin.pods.clubPods'));
     fireEvent.click(back);
     expect(screen.getByTestId('where')).toHaveTextContent('/clubs/c1/pods');
+  });
+
+  it('names the open page from the address, and closes it again', () => {
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: 'hub' }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(fallbackT('directory.clubs.whatsapp.logTitle'));
+    expect(screen.queryByTestId('club-whatsapp-back')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'log' }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(fallbackT('directory.clubs.tabWhatsapp'));
+    expect(screen.getByTestId('club-whatsapp-back')).toBeInTheDocument();
   });
 
   it('carries the panel’s own words in the bundled copy, so they never show as keys', () => {

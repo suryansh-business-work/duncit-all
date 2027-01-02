@@ -124,7 +124,7 @@ export default function BankAccountForm({ defaultValues, exhausted, onChanged, o
           variant="contained"
           disabled={busy || exhausted}
           data-testid="verification-bank-submit"
-          sx={{ borderRadius: 999, fontWeight: 700 }}
+          sx={{ borderRadius: 999, fontWeight: 700, flex: 1 }}
         >
           {busy ? t('verification.verifyingBank') : t('verification.verifyBank')}
         </DuncitButton>

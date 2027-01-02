@@ -10,6 +10,7 @@ import { findFoodItem } from '@duncit/utils';
 import { useEntityPageMeta } from '../../app/pageMeta';
 import EmptyState from '../../components/EmptyState';
 import PageHeader from '../../components/PageHeader';
+import { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import { useTranslation } from '../../i18n/useTranslation';
 import { venueUrl } from '../../utils/seoUrls';
 import { PUBLIC_VENUE, type PublicVenue } from '../VenueDetailsPage/queries';
@@ -47,12 +48,7 @@ export default function VenueFoodItemPage() {
   if (loading && !data) {
     body = <Skeleton variant="rounded" height={420} role="progressbar" aria-label={t('mweb.a11y.loading')} data-testid="food-item-loading" />;
   } else if (venue && item) {
-    body = (
-      <>
-        <FoodItemDetails venue={venue} item={item} />
-        {backToMenu}
-      </>
-    );
+    body = <FoodItemDetails venue={venue} item={item} action={backToMenu} />;
   } else if (error && !venue) {
     body = (
       <EmptyState
@@ -73,7 +69,7 @@ export default function VenueFoodItemPage() {
   }
 
   return (
-    <Stack spacing={2} sx={{ py: 0.5, pb: 4 }} data-testid="food-item-screen">
+    <Stack spacing={2} sx={{ py: 0.5, pb: venue && item ? PINNED_BAR_ROOM : 4 }} data-testid="food-item-screen">
       <PageHeader testId="food-item-header" title={t('mweb.venueFood.item.title')} onBack={() => navigate(menuPath)} />
       {body}
     </Stack>

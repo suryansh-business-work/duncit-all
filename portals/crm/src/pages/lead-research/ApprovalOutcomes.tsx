@@ -45,7 +45,7 @@ export default function ApprovalOutcomes({ results, onDismiss }: Readonly<Props>
   return (
     <Alert severity={added === outcomes.length ? 'success' : 'warning'} onClose={onDismiss} closeText={t('shell.common.close')} data-testid="approval-outcomes">
       <AlertTitle>{t('crm.leadResearch.outcomesTitle', { vars: { added, total: outcomes.length } })}</AlertTitle>
-      <Box component="ul" sx={{ m: 0, pl: 0, listStyle: 'none', display: 'grid', gap: 0.75 }}>
+      <Box component="ul" sx={{ m: 0, pl: 0, listStyle: 'none', display: 'grid', gap: 1 }}>
         {outcomes.map((outcome) => (
           <li key={outcome.candidate_id}>
             <OutcomeLine outcome={outcome} results={results} />

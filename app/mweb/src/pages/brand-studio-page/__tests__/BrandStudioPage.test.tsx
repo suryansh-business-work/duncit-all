@@ -53,6 +53,16 @@ describe('BrandStudioPage', () => {
 });
 
 describe('ProductListingCards', () => {
+  it('heads the page for a phone and pins Add Product, which opens a new listing', async () => {
+    renderProducts();
+    await screen.findByTestId('product-listing-p1');
+    expect(screen.getByRole('heading', { level: 1, name: 'Brand products' })).toBeInTheDocument();
+    expect(screen.getByText(/Once the products portal approves them/)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId('brand-products-add')).toBeEnabled());
+    fireEvent.click(screen.getByTestId('brand-products-add'));
+    expect(where()).toBe('/ecomm-brand/b1/products/new');
+  });
+
   it('shows a listing with its price, standing and stock, and opens it', async () => {
     renderProducts();
     const card = await screen.findByTestId('product-listing-p1');
@@ -128,5 +138,42 @@ describe('ProductListingCards', () => {
     expect(await screen.findByTestId('product-listing-error')).toHaveTextContent('Server is down');
     fireEvent.click(screen.getByTestId('product-listing-retry'));
     expect(await screen.findByTestId('product-listing-p1')).toBeInTheDocument();
+  });
+});
+
+describe('ProductSettingsFrame', () => {
+  it('pins Save under the settings of a listing', async () => {
+    renderBrandPage(<BrandStudioPage page="product-settings" />, {
+      path: '/ecomm-brand/:brandId/products/:productId/settings',
+      route: { pathname: '/ecomm-brand/b1/products/p1/settings', state: { product: listingRow() } },
+      answers: PRODUCTS,
+    });
+    const save = await screen.findByTestId('product-settings-save');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Alpha Tee');
+    expect(screen.getByTestId('product-settings-bar')).toContainElement(save);
+    expect(save).toHaveAttribute('form', screen.getByTestId('product-settings-form').id);
+  });
+});
+
+describe('ProductDetailFrame and ListingActionsBar', () => {
+  it('heads a listing’s details with Edit, which opens the editor', async () => {
+    renderBrandPage(<BrandStudioPage page="product-details" />, {
+      path: '/ecomm-brand/:brandId/products/:productId/view',
+      route: { pathname: '/ecomm-brand/b1/products/p1/view', state: { product: listingRow() } },
+      answers: PRODUCTS,
+    });
+    fireEvent.click(await screen.findByTestId('product-detail-edit'));
+    expect(where()).toBe('/ecomm-brand/b1/products/p1');
+  });
+
+  it('pins the new product wizard’s Back and Next', async () => {
+    renderBrandPage(<BrandStudioPage page="product-editor" />, {
+      path: '/ecomm-brand/:brandId/products/new',
+      route: '/ecomm-brand/b1/products/new',
+      answers: PRODUCTS,
+    });
+    const bar = await screen.findByTestId('listing-bar');
+    expect(within(bar).getByRole('button', { name: 'Back' })).toBeDisabled();
+    expect(within(bar).getByRole('button', { name: 'Next' })).toBeInTheDocument();
   });
 });

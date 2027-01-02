@@ -913,6 +913,8 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
       failedCheck: 'failed its last check',
       picked: '{provider} account picked for this brand',
       manage: 'Manage integrations',
+      actions: 'Connection actions',
+      guideSubtitle: 'Steps and links',
     },
 
     brandWizard: {
@@ -921,6 +923,7 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
       viewTitle: 'Brand details',
       intro: 'Ten short steps. Save a draft at any point and come back — your progress is kept. Integration comes last: submit for review first, and your brand goes live once it is connected.',
       progress: '{percent}% complete',
+      progressAllSteps: '{percent}% complete · All steps',
       backToBrands: 'Back to Your brands',
       saveDraft: 'Save draft',
       saved: 'Draft saved.',

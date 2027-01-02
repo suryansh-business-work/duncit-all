@@ -7,6 +7,7 @@ import { logs } from '@duncit/logs';
 import { toggleDayKey } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -140,17 +141,17 @@ export function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly<Props>)
           ))}
         </YStack>
       )}
-      {feedback ? (
-        <Text
-          testID="venue-leaves-feedback"
-          role={feedback.ok ? 'status' : 'alert'}
-          fontSize={13}
-          color={feedback.ok ? '$success' : '$danger'}
-        >
-          {feedback.text}
-        </Text>
-      ) : null}
-      <YStack>
+      <PinnedActions>
+        {feedback ? (
+          <Text
+            testID="venue-leaves-feedback"
+            role={feedback.ok ? 'status' : 'alert'}
+            fontSize={13}
+            color={feedback.ok ? '$success' : '$danger'}
+          >
+            {feedback.text}
+          </Text>
+        ) : null}
         <PrimaryButton
           testID="venue-leaves-save"
           label={saving ? t('shell.common.saving') : t('partners.venueSetup.saveLeaves')}
@@ -158,7 +159,7 @@ export function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly<Props>)
           disabled={!dirty || saving}
           loading={saving}
         />
-      </YStack>
+      </PinnedActions>
     </SurfaceCard>
   );
 }

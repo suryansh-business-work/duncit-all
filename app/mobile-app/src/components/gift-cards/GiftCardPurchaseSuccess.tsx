@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
+import { PageRise } from '@/animations/PageRise';
 import { DuncitButton } from '@/components/DuncitButton';
 import { PinnedBottomBar } from '@/components/PinnedBottomBar';
 import { PrimaryButton } from '@/components/PrimaryButton';
@@ -66,83 +67,85 @@ export function GiftCardPurchaseSuccess({
 
   return (
     <YStack flex={1}>
-      <RefreshScrollView
-        contentContainerStyle={{
-          padding: spacing.lg,
-          paddingHorizontal: spacing.screen,
-          paddingBottom: barRoom.height,
-        }}
-      >
-        <YStack testID="gift-card-purchase-success" alignItems="center" gap={16}>
-          <YStack
-            width={80}
-            height={80}
-            borderRadius={40}
-            alignItems="center"
-            justifyContent="center"
-            backgroundColor="$primarySoft"
-          >
-            <MaterialIcons name="check" size={44} color={accent} />
+      <PageRise>
+        <RefreshScrollView
+          contentContainerStyle={{
+            padding: spacing.lg,
+            paddingHorizontal: spacing.screen,
+            paddingBottom: barRoom.height,
+          }}
+        >
+          <YStack testID="gift-card-purchase-success" alignItems="center" gap={16}>
+            <YStack
+              width={80}
+              height={80}
+              borderRadius={40}
+              alignItems="center"
+              justifyContent="center"
+              backgroundColor="$primarySoft"
+            >
+              <MaterialIcons name="check" size={44} color={accent} />
+            </YStack>
+            <YStack gap={8} alignItems="center">
+              <TwoToneHeading lead={t('mweb.giftCards.successTitle')} align="center" />
+              <Text testID="gift-card-success-body" fontSize={14} color="$muted" textAlign="center">
+                {body}
+              </Text>
+            </YStack>
+            <SurfaceCard alignSelf="stretch" gap={10}>
+              <Row label={t('mweb.checkout.invoiceLabel')} value={payment.invoice_no ?? '—'} />
+              <Row
+                label={t('mweb.checkout.amountPaid')}
+                value={formatMoney(payment.currency_symbol, payment.total)}
+                bold
+              />
+              <Row
+                label={t('mweb.checkout.paidOn')}
+                value={formatDateTime(payment.paid_at ?? payment.created_at)}
+              />
+            </SurfaceCard>
+            {error ? (
+              <Text testID="gift-card-invoice-error" role="alert" fontSize={13} color="$danger">
+                {error}
+              </Text>
+            ) : null}
+            <XStack
+              alignSelf="stretch"
+              testID="gift-card-download-invoice"
+              role="button"
+              aria-label={invoiceLabel}
+              aria-disabled={busy}
+              aria-busy={busy}
+              tabIndex={0}
+              onPress={
+                busy
+                  ? undefined
+                  : () => {
+                      download().catch(() => undefined);
+                    }
+              }
+              alignItems="center"
+              justifyContent="center"
+              gap={8}
+              minHeight={52}
+              paddingVertical={spacing.xs}
+              borderRadius={999}
+              backgroundColor="$primarySoft"
+              opacity={busy ? 0.6 : 1}
+              pressStyle={PRESS_STYLE.control}
+            >
+              {busy ? (
+                <Spinner size="small" color="$color" />
+              ) : (
+                <MaterialIcons name="download" size={18} color={ink} />
+              )}
+              <Text flexShrink={1} textAlign="center" fontSize={15} fontWeight="600" color="$color">
+                {busy ? t('mweb.checkout.preparing') : invoiceLabel}
+              </Text>
+            </XStack>
           </YStack>
-          <YStack gap={8} alignItems="center">
-            <TwoToneHeading lead={t('mweb.giftCards.successTitle')} align="center" />
-            <Text testID="gift-card-success-body" fontSize={14} color="$muted" textAlign="center">
-              {body}
-            </Text>
-          </YStack>
-          <SurfaceCard alignSelf="stretch" gap={10}>
-            <Row label={t('mweb.checkout.invoiceLabel')} value={payment.invoice_no ?? '—'} />
-            <Row
-              label={t('mweb.checkout.amountPaid')}
-              value={formatMoney(payment.currency_symbol, payment.total)}
-              bold
-            />
-            <Row
-              label={t('mweb.checkout.paidOn')}
-              value={formatDateTime(payment.paid_at ?? payment.created_at)}
-            />
-          </SurfaceCard>
-          {error ? (
-            <Text testID="gift-card-invoice-error" role="alert" fontSize={13} color="$danger">
-              {error}
-            </Text>
-          ) : null}
-          <XStack
-            alignSelf="stretch"
-            testID="gift-card-download-invoice"
-            role="button"
-            aria-label={invoiceLabel}
-            aria-disabled={busy}
-            aria-busy={busy}
-            tabIndex={0}
-            onPress={
-              busy
-                ? undefined
-                : () => {
-                    download().catch(() => undefined);
-                  }
-            }
-            alignItems="center"
-            justifyContent="center"
-            gap={8}
-            minHeight={52}
-            paddingVertical={spacing.xs}
-            borderRadius={999}
-            backgroundColor="$primarySoft"
-            opacity={busy ? 0.6 : 1}
-            pressStyle={PRESS_STYLE.control}
-          >
-            {busy ? (
-              <Spinner size="small" color="$color" />
-            ) : (
-              <MaterialIcons name="download" size={18} color={ink} />
-            )}
-            <Text flexShrink={1} textAlign="center" fontSize={15} fontWeight="600" color="$color">
-              {busy ? t('mweb.checkout.preparing') : invoiceLabel}
-            </Text>
-          </XStack>
-        </YStack>
-      </RefreshScrollView>
+        </RefreshScrollView>
+      </PageRise>
       <PinnedBottomBar testID="gift-card-success-bar" onLayout={barRoom.onLayout}>
         <DuncitButton
           testID="gift-card-success-home"

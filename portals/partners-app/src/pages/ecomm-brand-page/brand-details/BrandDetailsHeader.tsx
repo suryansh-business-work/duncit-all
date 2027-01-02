@@ -33,7 +33,7 @@ export default function BrandDetailsHeader({ brand }: Readonly<{ brand: EcommBra
                 {brand.tagline}
               </Typography>
             )}
-            <Stack direction="row" spacing={0.75} useFlexGap sx={{ mt: 1, flexWrap: 'wrap', alignItems: 'center' }}>
+            <Stack direction="row" spacing={1} useFlexGap sx={{ mt: 1, flexWrap: 'wrap', alignItems: 'center' }}>
               {brand.brand_no && <Chip size="small" variant="outlined" label={brand.brand_no} />}
               <StatusCell brand={brand} />
             </Stack>

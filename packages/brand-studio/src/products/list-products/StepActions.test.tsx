@@ -68,3 +68,25 @@ describe('StepActions', () => {
     expect((screen.getByRole('button', { name: 'Back' }) as HTMLButtonElement).disabled).toBe(true);
   });
 });
+
+describe('StepActions in an app frame', () => {
+  it('draws the controls inside the frame, still part of the form', () => {
+    renderWithProviders(
+      <form aria-label="listing">
+        <StepActions
+          isFirst={false}
+          isLast
+          loading={false}
+          moderating={false}
+          submitLabel="Submit for approval"
+          onBack={vi.fn()}
+          onNext={vi.fn()}
+          Frame={({ children }) => <div data-testid="own-bar">{children}</div>}
+        />
+      </form>,
+    );
+    const submit = screen.getByRole('button', { name: 'Submit for approval' }) as HTMLButtonElement;
+    expect(screen.getByTestId('own-bar').contains(submit)).toBe(true);
+    expect(submit.form).toBe(screen.getByRole('form', { name: 'listing' }));
+  });
+});

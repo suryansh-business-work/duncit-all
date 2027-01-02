@@ -88,7 +88,7 @@ export default function ChatPage() {
             uploadTypes={boot?.upload_types ?? []}
             onStop={() => streamingId && chat.stop(streamingId)}
           />
-          <Typography variant="caption" color="text.secondary" component="p" sx={{ textAlign: 'center', mt: 0.75 }}>
+          <Typography variant="caption" color="text.secondary" component="p" sx={{ textAlign: 'center', mt: 1 }}>
             {t('intel.chat.disclaimer')}
           </Typography>
         </Container>

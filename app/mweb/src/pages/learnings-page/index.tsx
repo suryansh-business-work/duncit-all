@@ -7,6 +7,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { hasTutorialFilters, parseTutorialFilters, SUPPORT_FLAGS, tutorialFilterParams, type TutorialFilters } from '@duncit/utils';
 import ReportContentDialog from '../../components/content-report/ReportContentDialog';
 import EmptyState from '../../components/EmptyState';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import SupportShell from '../support-hub/SupportShell';
@@ -131,7 +132,7 @@ function LearningsReel() {
   };
 
   return (
-    <Stack data-testid="learnings-page" useFlexGap spacing={1.5} sx={{ height: '100%', minHeight: 0 }}>
+    <Stack data-testid="learnings-page" useFlexGap spacing={1.5} sx={{ height: '100%', minHeight: 0, ...RISE_CHILDREN_SX }}>
       <LearningsToolbar filters={filters} topics={topics} onChange={setFilters} />
       {renderBody()}
       <LearningCommentsDrawer card={commentsFor} onClose={() => setCommentsFor(null)} onCountChange={onCountChange} />

@@ -11,7 +11,7 @@ import { useTranslation } from '@duncit/shell';
 
 /** Thumbnail + name (+ verified badge) + slug caption — the primary club cell. */
 const renderClub = (club: ClubAdminClubInfoRow) => (
-  <Stack direction="row" spacing={1.25} sx={{
+  <Stack direction="row" spacing={1} sx={{
     alignItems: "center"
   }}>
     <Avatar

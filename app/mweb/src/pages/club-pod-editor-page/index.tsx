@@ -16,6 +16,7 @@ import { QueryGuard } from '@duncit/ui';
 import { clubAdminVenueOptions } from '@duncit/utils';
 import MediaPickerDialog from '../../components/MediaPickerDialog';
 import { notifySuccess } from '../../components/notify';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { Translate } from '../../i18n/fallback';
@@ -90,7 +91,7 @@ export default function ClubPodEditorPage() {
   };
 
   return (
-    <Box data-testid="club-pod-editor-page" sx={{ maxWidth: 960, mx: 'auto', width: '100%' }}>
+    <Box data-testid="club-pod-editor-page" sx={{ maxWidth: 960, mx: 'auto', width: '100%', ...RISE_IN_SX }}>
       <QueryGuard
         loading={podQuery.loading && !pod}
         error={podQuery.error}

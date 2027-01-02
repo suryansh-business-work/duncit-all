@@ -30,7 +30,7 @@ function Facts({ step }: Readonly<{ step: RunStep }>) {
     step.tool,
   ].filter(Boolean);
   return (
-    <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: 'wrap' }}>
+    <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }}>
       {facts.map((fact) => (
         <Chip key={fact} size="small" variant="outlined" label={fact} />
       ))}
@@ -115,7 +115,7 @@ export default function StepCard({ step, open = false }: Readonly<{ step: RunSte
         </Stack>
       </AccordionSummary>
       <AccordionDetails>
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           <Facts step={step} />
           <Messages step={step} />
           <StepData step={step} />

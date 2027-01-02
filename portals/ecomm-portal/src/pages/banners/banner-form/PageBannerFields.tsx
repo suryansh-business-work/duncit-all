@@ -18,7 +18,7 @@ function PictureFields({ control }: Readonly<Pick<BannerFieldsProps, 'control'>>
         <RhfImageField control={control} name="image_url" label={t('ecommPortal.form.image')} hint={t('ecommPortal.banners.wholeImage')} required />
         <RhfImageField control={control} name="mobile_image_url" label={t('ecommPortal.homePage.mobileImage')} hint={t('ecommPortal.banners.mobileImageHint')} />
         <RhfImageField control={control} name="dark_image_url" label={t('ecommPortal.form.darkImage')} hint={t('ecommPortal.form.darkImageHint')} />
-        <RhfImageField control={control} name="dark_mobile_image_url" label={t('ecommPortal.form.darkMobileImage')} />
+        <RhfImageField control={control} name="dark_mobile_image_url" label={t('ecommPortal.form.darkMobileImage')} hint={t('ecommPortal.banners.darkMobileImageHint')} />
       </Box>
       <RhfTextField control={control} name="image_alt" label={t('ecommPortal.form.imageAlt')} hint={t('ecommPortal.form.imageAltHint')} required />
     </>
@@ -32,21 +32,21 @@ export default function PageBannerFields({ control, linkOptions }: Readonly<Bann
   return (
     <Stack spacing={1}>
       <Box sx={TWO_COLUMNS}>
-        <RhfSelect control={control} name="style" label={t('ecommPortal.banners.style')} options={STYLE_KEYS} />
-        <RhfSelect control={control} name="position" label={t('ecommPortal.banners.position')} options={POSITION_KEYS} />
+        <RhfSelect control={control} name="style" label={t('ecommPortal.banners.style')} hint={t('ecommPortal.banners.styleHint')} options={STYLE_KEYS} />
+        <RhfSelect control={control} name="position" label={t('ecommPortal.banners.position')} hint={t('ecommPortal.banners.positionHint')} options={POSITION_KEYS} />
       </Box>
       {picture ? (
         <PictureFields control={control} />
       ) : (
         <>
-          <RhfTextField control={control} name="heading" label={t('ecommPortal.banners.heading')} required />
-          <RhfTextField control={control} name="body" label={t('ecommPortal.banners.body')} multiline minRows={2} />
-          <RhfSelect control={control} name="theme" label={t('ecommPortal.banners.theme')} options={THEME_KEYS} />
+          <RhfTextField control={control} name="heading" label={t('ecommPortal.banners.heading')} hint={t('ecommPortal.banners.headingHint')} required />
+          <RhfTextField control={control} name="body" label={t('ecommPortal.banners.body')} hint={t('ecommPortal.banners.bodyHint')} multiline minRows={2} />
+          <RhfSelect control={control} name="theme" label={t('ecommPortal.banners.theme')} hint={t('ecommPortal.banners.themeHint')} options={THEME_KEYS} />
         </>
       )}
       <Box sx={TWO_COLUMNS}>
         <RhfLinkField control={control} name="link" label={t('ecommPortal.homePage.link')} options={linkOptions} hint={t('ecommPortal.homePage.linkHint')} />
-        {!picture && <RhfTextField control={control} name="link_label" label={t('ecommPortal.homePage.ctaLabel')} />}
+        {!picture && <RhfTextField control={control} name="link_label" label={t('ecommPortal.homePage.ctaLabel')} hint={t('ecommPortal.banners.buttonWordsHint')} />}
       </Box>
     </Stack>
   );

@@ -7,6 +7,7 @@ import ChatHistoryTop from '../../../components/chat-history/ChatHistoryTop';
 import { useScrollUpHistory } from '../../../components/chat-history/useScrollUpHistory';
 import MomentLightbox from '../../../components/moments/MomentLightbox';
 import ChatRoomNotice from '../ChatRoomNotice';
+import { RISE_IN_SX } from '../../../components/motion/riseChildren';
 import MessageBubble from '../MessageBubble';
 import { RISE_SX } from '../chatMotion';
 import { useChatFollow } from '../useChatFollow';
@@ -102,7 +103,7 @@ export default function ChatMessageList({
     );
 
   return (
-    <Box sx={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column' }}>
+    <Box sx={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column', ...RISE_IN_SX }}>
       <Box
         ref={scrollRef}
         data-testid="chat-room-messages"

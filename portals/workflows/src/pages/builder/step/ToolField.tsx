@@ -13,7 +13,7 @@ import type { FieldProps } from './FieldInput';
 function ToolFacts({ tool }: Readonly<{ tool: Tool }>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
         <StatusChip status={tool.risk} colorMap={RISK_COLORS} label={t(RISK_KEYS[tool.risk])} />
         {tool.always_asks ? <Chip size="small" color="warning" variant="outlined" label={t('workflows.step.alwaysAsks')} /> : null}

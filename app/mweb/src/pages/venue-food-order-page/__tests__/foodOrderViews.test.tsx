@@ -290,6 +290,15 @@ describe('FoodFeedbackForm', () => {
     expect((props.onSubmit as unknown as { mock: { calls: any[][] } }).mock.calls[0][0]).toEqual({ rating: 4, comment: 'Tasty', images: ['https://ik/p.jpg'] });
   });
 
+  it('brings the form into view when the pinned Send is refused', async () => {
+    const scroll = vi.fn();
+    window.HTMLElement.prototype.scrollIntoView = scroll;
+    form();
+    fireEvent.click(screen.getByTestId('food-feedback-submit'));
+    await waitFor(() => expect(scroll).toHaveBeenCalledWith({ block: 'start' }));
+    expect(scroll.mock.contexts[0]).toBe(screen.getByTestId('food-feedback-form'));
+  });
+
   it('treats clearing the rating as no rating', async () => {
     const props = form();
     const four = screen.getByLabelText(fallbackT('mweb.venueFood.feedback.stars', { vars: { count: '4' } }));

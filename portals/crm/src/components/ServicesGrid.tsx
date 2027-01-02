@@ -44,7 +44,7 @@ export default function ServicesGrid({ services }: Readonly<Props>) {
       {services.map((s, idx) => {
         const name = displayName(s);
         return (
-          <Card key={`${name}-${idx}`} variant="outlined" sx={{ p: 1.25 }}>
+          <Card key={`${name}-${idx}`} variant="outlined" sx={{ p: 1 }}>
             <Stack
               direction="row"
               spacing={1}

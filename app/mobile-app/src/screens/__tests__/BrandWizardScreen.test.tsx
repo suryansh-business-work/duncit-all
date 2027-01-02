@@ -180,6 +180,13 @@ const gone = (id: string) =>
     if (screen.queryByTestId(id)) throw new Error(`${id} is still shown`);
   });
 const press = (id: string) => fireEvent.press(screen.getByTestId(id));
+/** Every step lives in the sheet behind the progress card. */
+const openSteps = () => press('brand-wizard-all-steps');
+/** Opens the sheet and presses one step in it. */
+const pickStep = (key: string) => {
+  openSteps();
+  press(`brand-wizard-step-${key}`);
+};
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -255,6 +262,25 @@ describe('opening the wizard', () => {
   });
 });
 
+describe('the progress card', () => {
+  it('heads the open step and opens every step in a sheet, which closes again', async () => {
+    open({ id: 'b1', step: 'business' });
+    await screen.findByTestId('brand-wizard-panel-business');
+    expect(screen.getByTestId('brand-wizard-all-steps')).toHaveTextContent(/2\. Business/);
+    expect(screen.getByTestId('brand-wizard-all-steps')).toHaveTextContent(
+      /% complete · All steps/,
+    );
+    expect(screen.queryByTestId('brand-wizard-steps')).toBeNull();
+    expect(screen.queryByTestId('brand-wizard-progress-errors')).toBeNull();
+    openSteps();
+    expect(screen.getByText(/Ten short steps/)).toBeTruthy();
+    expect(screen.getByTestId('brand-wizard-step-details')).toHaveTextContent(/Done/);
+    press('brand-wizard-step-details');
+    expect(screen.getByTestId('brand-wizard-panel-details')).toBeTruthy();
+    expect(screen.queryByTestId('brand-wizard-steps')).toBeNull();
+  });
+});
+
 describe('typing and saving', () => {
   it('makes the brand on the first Next, then saves over it', async () => {
     open(undefined);
@@ -286,8 +312,10 @@ describe('typing and saving', () => {
     type('postal_code', '12');
     press('brand-wizard-next');
     await waitFor(() =>
-      expect(screen.getByTestId('brand-wizard-step-address')).toHaveTextContent(/PIN/i),
+      expect(screen.getByTestId('brand-wizard-progress-errors')).toHaveTextContent(/PIN/i),
     );
+    openSteps();
+    expect(screen.getByTestId('brand-wizard-step-address')).toHaveTextContent(/PIN/i);
     expect(screen.getByTestId('brand-wizard-panel-address')).toBeTruthy();
     expect(calls(SaveBrandDocument)).toHaveLength(0);
   });
@@ -304,11 +332,14 @@ describe('typing and saving', () => {
   it('opens a finished or earlier step from the list, but not one still ahead', async () => {
     open({ id: 'b1', step: 'business' }, { product_categories: [] });
     await screen.findByTestId('brand-wizard-panel-business');
-    press('brand-wizard-step-categories');
+    // A step still ahead does nothing, so the sheet stays open.
+    pickStep('categories');
     expect(screen.getByTestId('brand-wizard-panel-business')).toBeTruthy();
     press('brand-wizard-step-media');
     expect(screen.getByTestId('brand-wizard-panel-media')).toBeTruthy();
+    expect(screen.queryByTestId('brand-wizard-steps')).toBeNull();
     // Skipped while still missing something: now it says so, and opens.
+    openSteps();
     expect(screen.getByTestId('brand-wizard-step-categories')).toHaveTextContent(/missing/i);
     press('brand-wizard-step-categories');
     expect(screen.getByTestId('brand-wizard-panel-categories')).toBeTruthy();
@@ -431,6 +462,7 @@ describe('review and submit', () => {
     await screen.findByTestId('brand-wizard-panel-review');
     press('brand-wizard-submit');
     await waitFor(() => expect(screen.getByTestId('brand-wizard-notice')).toBeTruthy());
+    openSteps();
     expect(screen.getByTestId('brand-wizard-step-payout')).toHaveTextContent(/UPI/i);
     expect(calls(SaveBrandDocument)).toHaveLength(0);
     expect(screen.getByTestId('brand-wizard-panel-review')).toBeTruthy();
@@ -475,10 +507,10 @@ describe('a brand in review, approved or sent back', () => {
     expect(await screen.findByTestId('brand-wizard-approved')).toBeTruthy();
     expect(screen.queryByTestId('brand-wizard-document-add-pdf')).toBeNull();
     expect(screen.queryByTestId('brand-wizard-document-0-remove')).toBeNull();
-    press('brand-wizard-step-review');
+    pickStep('review');
     expect(screen.getByTestId('brand-review-details')).toBeTruthy();
     expect(screen.queryByTestId('brand-review-edit-details')).toBeNull();
-    press('brand-wizard-step-consent');
+    pickStep('consent');
     expect(await screen.findByTestId('brand-consent-policy')).toBeTruthy();
     expect(screen.queryByTestId('brand-consent-sign')).toBeNull();
   });

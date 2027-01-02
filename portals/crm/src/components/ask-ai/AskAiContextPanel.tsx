@@ -58,7 +58,7 @@ export default function AskAiContextPanel({ context, loading }: Readonly<Props>)
         {open ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
       </ButtonBase>
       <Collapse in={open} id="crm-ask-ai-context-sources">
-        <Stack component="ul" spacing={0.5} sx={{ listStyle: 'none', m: 0, px: 1.5, pb: 1.25 }}>
+        <Stack component="ul" spacing={0.5} sx={{ listStyle: 'none', m: 0, px: 1.5, pb: 1 }}>
           {context.sources.map((s) => (
             <Stack component="li" key={s.key} direction="row" spacing={1} sx={{ alignItems: 'center' }} data-testid={`crm-ask-ai-source-${s.key}`}>
               <Typography variant="caption" sx={{ flex: 1, color: s.chars > 0 ? 'text.primary' : 'text.disabled' }}>

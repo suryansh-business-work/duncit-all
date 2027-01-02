@@ -11,7 +11,7 @@ import type { UserRow } from '../queries';
 export const renderUser = (u: UserRow) => (
   <Stack
     direction="row"
-    spacing={1.25}
+    spacing={1}
     component="span"
     sx={{
       alignItems: "center",

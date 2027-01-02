@@ -21,6 +21,7 @@ import SurveyStepper, { type SurveyAnswerInput, type SurveyAnswerState } from '.
 import SubmittedSummary from './SubmittedSummary';
 import MeetingForm, { type MeetingInput } from './MeetingForm';
 import GateHeader from './GateHeader';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import GateThanks from './GateThanks';
 import SocialHandlesSection from './SocialHandlesSection';
 import { getGateDraft, setGateDraft, clearGateDraft } from './draft';
@@ -159,7 +160,7 @@ export default function SurveyGatePage() {
     : '';
 
   return (
-    <Box data-testid="survey-gate-page" sx={{ maxWidth: 680, mx: 'auto', pb: { xs: 10, sm: 8 } }}>
+    <Box data-testid="survey-gate-page" sx={{ maxWidth: 680, mx: 'auto', pb: { xs: 10, sm: 8 }, ...RISE_CHILDREN_SX }}>
       <GateHeader title={heading} onBack={goBackStep} />
       {step === 'intro' && (
         <IntroStep html={introFieldFor(kind, introData?.onboardingIntro)} onContinue={() => setStep('category')} />

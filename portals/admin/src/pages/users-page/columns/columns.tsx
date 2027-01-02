@@ -36,7 +36,7 @@ export function getUsersColumns({
   const renderLogin = (u: UserRow) => {
     const meta = loginMeta(u, t);
     return (
-      <Stack spacing={0.25} component="span" sx={{ lineHeight: 1.2 }}>
+      <Stack spacing={0.5} component="span" sx={{ lineHeight: 1.2 }}>
         <Chip
           icon={meta.icon}
           label={meta.label}

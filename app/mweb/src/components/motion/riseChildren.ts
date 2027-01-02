@@ -18,13 +18,18 @@ const turns = Object.fromEntries(
   }),
 );
 
+const entry = `${rise} ${motion.base}ms ${EASE_STANDARD} backwards`;
+
+/** For one block's `sx`: it fades and rises once as it arrives. The app's twin is `PageRise`. */
+export const RISE_IN_SX = { animation: entry, [REDUCED_MOTION]: { animation: 'none' } };
+
 /**
  * For a list container's `sx`: its entries fade and rise one after another as
  * they arrive (opacity and transform only). Not for virtualised lists. The
  * app's twin is `Reveal enter={index}` around each entry.
  */
 export const RISE_CHILDREN_SX = {
-  '& > *': { animation: `${rise} ${motion.base}ms ${EASE_STANDARD} backwards` },
+  '& > *': { animation: entry },
   ...turns,
   [REDUCED_MOTION]: { '& > *': { animation: 'none' } },
 };

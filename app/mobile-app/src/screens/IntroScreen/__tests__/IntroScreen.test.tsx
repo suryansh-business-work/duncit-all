@@ -1,4 +1,6 @@
+import { motion } from '@duncit/auth-tokens';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { Animated } from 'react-native';
 import { logs } from '@duncit/logs';
 
 import { IntroScreen } from '../IntroScreen';
@@ -48,7 +50,23 @@ beforeEach(() => {
   useIntroStore.setState({ seen: false });
 });
 
+/** How many whole bodies have risen in (PageRise) since the spy was set or cleared. */
+const rises = (timing: jest.SpyInstance) =>
+  timing.mock.calls.filter(([, config]) => config.duration === motion.base && config.delay === 0)
+    .length;
+
 describe('IntroScreen', () => {
+  it('raises the pictures in once; changing slide never replays it', () => {
+    answerWith([]);
+    const timing = jest.spyOn(Animated, 'timing');
+    renderWithProviders(<IntroScreen />);
+    expect(rises(timing)).toBe(1);
+    timing.mockClear();
+    pageTo(width);
+    expect(rises(timing)).toBe(0);
+    timing.mockRestore();
+  });
+
   it('draws Admin’s pictures behind and inside the slides', async () => {
     answerWith(PICTURES);
     renderWithProviders(<IntroScreen />);

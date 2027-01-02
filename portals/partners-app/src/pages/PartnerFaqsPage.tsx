@@ -60,7 +60,7 @@ export default function PartnerFaqsPage() {
   }
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }}>
+    <Stack spacing={2} sx={{ width: '100%' }}>
       <Box sx={{ p: 2.5, borderRadius: 2, color: '#fff', background: 'linear-gradient(145deg, #15111c 0%, #2a1926 55%, #111827 100%)' }}>
         <Stack direction="row" spacing={1.5} sx={{
           alignItems: "center"
@@ -73,7 +73,7 @@ export default function PartnerFaqsPage() {
             <Typography variant="h4" component="h1" sx={{
               fontWeight: 950
             }}>FAQs</Typography>
-            <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.76)', mt: 0.75 }}>{t('partners.page.answersForVenuesHostsAndProduct')}</Typography>
+            <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.76)', mt: 1 }}>{t('partners.page.answersForVenuesHostsAndProduct')}</Typography>
           </Box>
         </Stack>
       </Box>
@@ -103,7 +103,7 @@ export default function PartnerFaqsPage() {
         }}><CircularProgress size={24} aria-label={t('shell.a11y.loading')} /></Stack>}
       {error && <Alert severity="error">{error.message}</Alert>}
       {!loading && filteredFaqs.length === 0 && <Alert severity="info" data-testid="partner-faqs-empty">{t('partners.page.noFaqsFoundForThisFilter')}</Alert>}
-      <Stack spacing={1.25}>
+      <Stack spacing={1}>
         {filteredFaqs.map((faq: any) => (
           <Accordion key={faq.id} disableGutters data-testid={`partner-faq-${faq.id}`}>
             <AccordionSummary expandIcon={<ExpandMoreIcon />} data-testid={`partner-faq-${faq.id}-question`}>

@@ -20,7 +20,7 @@ interface Props {
   disabled?: boolean;
 }
 
-const selectSx = { minWidth: 0, maxWidth: { xs: '100%', sm: 220 }, '& .MuiSelect-select': { py: 0.75, fontSize: '0.8125rem' } };
+const selectSx = { minWidth: 0, maxWidth: { xs: '100%', sm: 220 }, '& .MuiSelect-select': { py: 1, fontSize: '0.8125rem' } };
 
 const modelOf = (models: readonly IntelModel[], id: string) => models.find((m) => m.id === id);
 

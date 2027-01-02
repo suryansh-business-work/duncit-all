@@ -1,3 +1,5 @@
+import { YStack } from 'tamagui';
+
 import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -29,6 +31,8 @@ interface StudioPodsSectionProps extends PodActions {
   rows?: readonly StudioPod[];
   /** The slice's own empty sentence; the variant's when omitted. */
   emptyKey?: string;
+  /** Each pod in its own card, with no card around the section. */
+  carded?: boolean;
 }
 
 /**
@@ -44,6 +48,7 @@ export function StudioPodsSection({
   testID,
   rows,
   emptyKey,
+  carded,
   onOpenPod,
   onCancelPod,
   onRequestChange,
@@ -53,8 +58,8 @@ export function StudioPodsSection({
   const { t } = useTranslation();
   const copy = VARIANT_COPY[variant];
 
-  return (
-    <SurfaceCard testID={testID} gap={12}>
+  const content = (
+    <>
       <SectionHeader title={t(copy.title)} />
       <StudioPodsBody
         state={state}
@@ -62,12 +67,24 @@ export function StudioPodsSection({
         emptyKey={emptyKey ?? copy.empty}
         scopeKey={copy.scope}
         testID={testID}
+        carded={carded}
         onOpenPod={onOpenPod}
         onCancelPod={onCancelPod}
         onRequestChange={onRequestChange}
         requestChangeLabel={requestChangeLabel}
         onChat={onChat}
       />
+    </>
+  );
+
+  // Pods at your venue draws a card per pod, so the section itself has none.
+  return carded ? (
+    <YStack testID={testID} gap={12}>
+      {content}
+    </YStack>
+  ) : (
+    <SurfaceCard testID={testID} gap={12}>
+      {content}
     </SurfaceCard>
   );
 }

@@ -19,6 +19,7 @@ export function PinnedScroll({
     <>
       <RefreshScrollView
         flex={1}
+        keyboardShouldPersistTaps="handled"
         contentContainerStyle={{
           ...PAGE_CONTENT,
           gap: spacing.lg,

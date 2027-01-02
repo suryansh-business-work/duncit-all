@@ -44,7 +44,7 @@ export default function LeadHeader({ lead }: Readonly<{ lead: LeadDetail }>) {
               <Link href={`https://web.whatsapp.com/send?phone=${lead.phone}`} target="_blank" rel="noopener" underline="hover">
                 +{lead.phone}
               </Link>
-              <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap', mt: 1 }} data-testid="wa-lead-chips">
+              <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', mt: 1 }} data-testid="wa-lead-chips">
                 <CodeChip view={waStageView(lead.stage)} />
                 <CodeChip view={waNumberStatusView(lead.number_status)} variant="outlined" />
                 {onDuncit && <Chip size="small" color="success" label={t('crmWa.field.duncitUser')} />}

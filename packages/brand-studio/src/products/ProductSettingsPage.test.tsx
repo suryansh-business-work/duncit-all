@@ -5,6 +5,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { GraphQLError } from 'graphql';
 import ProductSettingsPage from './ProductSettingsPage';
+import type { ProductSettingsFrameProps } from './listings.types';
 import { MY_PRODUCT_LISTINGS, UPDATE_PRODUCT_SETTINGS } from './queries';
 import { PRODUCT_LISTING_ACCESS } from './productAccess';
 
@@ -309,5 +310,57 @@ describe('ProductSettingsPage', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Back' }));
     expect(await screen.findByText('Products home')).toBeTruthy();
+  });
+});
+
+describe('ProductSettingsPage in an app frame', () => {
+  const Frame = ({ title, formId, children }: ProductSettingsFrameProps) => (
+    <div>
+      <h2>{title}</h2>
+      {children}
+      {formId && (
+        <button type="submit" form={formId}>
+          Own save
+        </button>
+      )}
+    </div>
+  );
+  const renderFramed = (mocks: MockedResponse[]) =>
+    render(
+      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
+        <MemoryRouter initialEntries={[{ pathname: SETTINGS_URL, state: { product: listingRow() } }]}>
+          <Routes>
+            <Route path={SETTINGS_PATH} element={<ProductSettingsPage Frame={Frame} />} />
+          </Routes>
+        </MemoryRouter>
+      </MockedProvider>,
+    );
+
+  it('saves through the frame’s own button, with no Save of its own', async () => {
+    let sent: Record<string, unknown> | null = null;
+    renderFramed([
+      accessMock(['ECOMM_MANAGER']),
+      {
+        request: {
+          query: UPDATE_PRODUCT_SETTINGS,
+          variables: { product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 3, country_of_origin: '', importer_details: '' },
+        },
+        result: (variables) => {
+          sent = variables as Record<string, unknown>;
+          return { data: { updateMyProductSettings: listingRow() } };
+        },
+      },
+    ]);
+    const save = await screen.findByRole('button', { name: 'Own save' });
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toContain('Alpha Tee');
+    expect(screen.queryByRole('button', { name: 'Save settings' })).toBeNull();
+    fireEvent.click(save);
+    await waitFor(() => expect(sent).not.toBeNull());
+  });
+
+  it('gives the frame nothing to save for a partner without the role', async () => {
+    renderFramed([accessMock(['VENUE_MANAGER'])]);
+    expect(await screen.findByText(PRODUCT_ACCESS_MESSAGE)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Own save' })).toBeNull();
   });
 });

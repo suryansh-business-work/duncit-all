@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Box, ButtonBase, Chip, Stack, Typography } from '@mui/material';
 import RestaurantIcon from '@mui/icons-material/RestaurantRounded';
 import { radii } from '@duncit/auth-tokens';
@@ -8,6 +8,7 @@ import { useCartControlLabels } from '../../components/cart/useCartControlLabels
 import { useOwnPublicPage } from '../../components/public-page/useOwnPublicPage';
 import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import MomentLightbox from '../../components/moments/MomentLightbox';
+import PinnedBottomBar from '../../components/PinnedBottomBar';
 import { usePricing } from '../../hooks/usePricing';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SURFACE_SX } from '../../theme';
@@ -22,6 +23,8 @@ import type { PublicVenue } from '../VenueDetailsPage/queries';
 interface Props {
   venue: PublicVenue;
   item: VenueFoodItem;
+  /** The page's way back, pinned beside the quantity. */
+  action: ReactNode;
 }
 
 const PHOTO_SX = { width: '100%', aspectRatio: '4 / 3', borderRadius: `${radii.xs}px`, overflow: 'hidden', bgcolor: 'action.hover' } as const;
@@ -34,7 +37,7 @@ const THUMB_SX = { width: 64, height: 64, flex: '0 0 auto', borderRadius: `${rad
  * (kept per venue on this device, so the menu shows what was added here).
  * Native twin: screens/VenueFoodItemScreen.
  */
-export default function FoodItemDetails({ venue, item }: Readonly<Props>) {
+export default function FoodItemDetails({ venue, item, action }: Readonly<Props>) {
   const { t } = useTranslation();
   const { currency } = usePricing();
   const cart = useFoodCart(venue.id, venue.food_menu, venue.food_ordering.discount_pct, venue.food_ordering);
@@ -83,18 +86,7 @@ export default function FoodItemDetails({ venue, item }: Readonly<Props>) {
           {item.name}
         </Typography>
         <FoodRatingBadge venueId={venue.id} />
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-          <FoodItemPrice item={item} currency={currency} />
-          {canOrder && (
-            <CartQuantityControl
-              quantity={quantity}
-              max={FOOD_ORDER_LIMITS.maxQuantity}
-              labels={labels}
-              onChange={(next) => cart.setQuantity(item.id, next)}
-              testIdPrefix={`food-item-details-${item.id}`}
-            />
-          )}
-        </Stack>
+        <FoodItemPrice item={item} currency={currency} />
         {!item.is_available && (
           <Chip size="small" label={t('mweb.venueFood.unavailable')} sx={{ alignSelf: 'flex-start', fontWeight: 600 }} data-testid="food-item-details-unavailable" />
         )}
@@ -105,6 +97,18 @@ export default function FoodItemDetails({ venue, item }: Readonly<Props>) {
         )}
         <FoodItemVideos item={item} />
       </Stack>
+      <PinnedBottomBar testId="food-item-actions">
+        {canOrder && (
+          <CartQuantityControl
+            quantity={quantity}
+            max={FOOD_ORDER_LIMITS.maxQuantity}
+            labels={labels}
+            onChange={(next) => cart.setQuantity(item.id, next)}
+            testIdPrefix={`food-item-details-${item.id}`}
+          />
+        )}
+        {action}
+      </PinnedBottomBar>
       <MomentLightbox
         moments={item.images.map((url) => ({ url }))}
         index={zoom}

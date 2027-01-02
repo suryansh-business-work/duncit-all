@@ -1,4 +1,6 @@
+import { motion } from '@duncit/auth-tokens';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { Animated } from 'react-native';
 
 import { CheckoutScreen } from '@/screens/CheckoutScreen';
 import { useCheckout } from '@/hooks/useCheckout';
@@ -114,6 +116,11 @@ async function fireRazorpaySuccess() {
   });
 }
 
+/** How many whole bodies have risen in (PageRise) since the spy was set or cleared. */
+const rises = (timing: jest.SpyInstance) =>
+  timing.mock.calls.filter(([, config]) => config.duration === motion.base && config.delay === 0)
+    .length;
+
 describe('CheckoutScreen', () => {
   it('shows the loader and the unavailable state', () => {
     mockedCheckout.mockReturnValue({
@@ -187,13 +194,17 @@ describe('CheckoutScreen', () => {
     await waitFor(() => expect(pay).toHaveBeenCalledWith(expect.anything(), 500, null, 0, [], 500));
   });
 
-  it('pays and shows the success view', async () => {
+  it('pays and shows the success view, which rises in as it replaces the form', async () => {
+    const timing = jest.spyOn(Animated, 'timing');
     renderWithProviders(<CheckoutScreen />);
     expect(screen.getByTestId('order-summary')).toBeOnTheScreen();
     fill();
+    timing.mockClear();
     fireEvent.press(screen.getByTestId('checkout-submit'));
     await waitFor(() => expect(pay).toHaveBeenCalled());
     await waitFor(() => expect(screen.getByTestId('checkout-success')).toBeOnTheScreen());
+    expect(rises(timing)).toBe(1);
+    timing.mockRestore();
     fireEvent.press(screen.getByTestId('success-home'));
     expect(mockNavigate).toHaveBeenCalledWith('Home');
   });

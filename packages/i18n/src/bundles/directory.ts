@@ -134,6 +134,15 @@ export const DIRECTORY_BUNDLE: NestedCatalogue = {
           POD_RESCHEDULED: 'Pod schedule or venue changed',
           POD_REMINDER: 'Upcoming pod reminder',
         },
+        // The counts under each row of the WhatsApp hub.
+        hub: {
+          oneGroup: '1 group',
+          groupCount: '{count} groups',
+          triggerCount: '{on} of {total} on',
+          onceADay: 'Once a day',
+          oneMessage: '1 message',
+          messageCount: '{count} messages',
+        },
         saved: 'WhatsApp settings saved.',
       },
       hostsTitle: 'Hosts of this club',

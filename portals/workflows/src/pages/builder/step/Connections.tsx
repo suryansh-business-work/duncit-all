@@ -22,7 +22,7 @@ export default function Connections({ node, drawing }: Readonly<{ node: CanvasNo
         const linked = new Set(arrows.map((edge) => edge.target));
         const free = drawing.nodes.filter((one) => one.id !== node.id && one.data.kind !== 'start' && one.data.kind !== 'note' && !linked.has(one.id));
         return (
-          <Stack key={exit} spacing={0.75}>
+          <Stack key={exit} spacing={1}>
             <TextField select size="small" label={exitLabel(exit, config, t)} value="" onChange={(event) => drawing.connect(node.id, exit, event.target.value)}>
               {free.length === 0 ? (
                 <MenuItem value="" disabled>
@@ -35,7 +35,7 @@ export default function Connections({ node, drawing }: Readonly<{ node: CanvasNo
                 </MenuItem>
               ))}
             </TextField>
-            <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: 'wrap' }}>
+            <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }}>
               {arrows.map((edge) => (
                 <Chip key={edge.id} size="small" label={nameOf(edge.target)} onDelete={() => drawing.disconnect(edge.id)} />
               ))}

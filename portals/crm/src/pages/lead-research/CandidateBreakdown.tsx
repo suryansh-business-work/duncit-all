@@ -13,7 +13,7 @@ function Gates({ gates }: Readonly<{ gates: Result['gates'] }>) {
   const { t } = useTranslation();
   if (gates.length === 0) return null;
   return (
-    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75, mb: 1.5 }}>
+    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mb: 1.5 }}>
       {gates.map((gate) => (
         <Chip
           key={gate.key}
@@ -88,7 +88,7 @@ export function CandidateGaps({ candidate }: Readonly<{ candidate: LeadCandidate
             {t('crm.leadResearch.nothingMissing')}
           </Typography>
         ) : (
-          <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+          <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
             {candidate.missing_evidence.map((name) => (
               <Chip key={name} size="small" variant="outlined" label={name} />
             ))}

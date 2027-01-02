@@ -34,7 +34,7 @@ export default function ChatThread({ subject, id, conversationId, name }: Readon
   }
   return (
     <Stack
-      spacing={1.25}
+      spacing={1}
       role="log"
       aria-label={t('socialChats.threadLabel', { vars: { name } })}
       sx={{ p: 1 }}

@@ -28,7 +28,7 @@ export default function ToolChips({ items }: Readonly<{ items: ToolChipItem[] }>
   const { t } = useTranslation();
   if (items.length === 0) return null;
   return (
-    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75, mb: 1 }} aria-live="polite">
+    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mb: 1 }} aria-live="polite">
       {items.map((item, i) => (
         <Chip
           key={`${item.name}-${i}`}

@@ -117,7 +117,7 @@ export default function SendAdminCredentials() {
                 data-testid="send-admin-credentials-code"
                 sx={{
                   flex: 1,
-                  py: 1.25,
+                  py: 1,
                   textAlign: 'center',
                   fontFamily: 'monospace',
                   fontSize: 24,

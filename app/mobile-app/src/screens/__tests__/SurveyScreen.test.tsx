@@ -1,4 +1,6 @@
+import { motion } from '@duncit/auth-tokens';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { Animated } from 'react-native';
 
 import { SurveyScreen } from '@/screens/SurveyScreen';
 import { useSurveyData } from '@/hooks/useSurvey';
@@ -50,7 +52,22 @@ beforeEach(() => {
   useSignupWelcomeStore.getState().clear();
 });
 
+/** How many whole bodies have risen in (PageRise) since the spy was set or cleared. */
+const rises = (timing: jest.SpyInstance) =>
+  timing.mock.calls.filter(([, config]) => config.duration === motion.base && config.delay === 0)
+    .length;
+
 describe('SurveyScreen', () => {
+  it('raises the body in once; picking an interest never replays it', () => {
+    const timing = jest.spyOn(Animated, 'timing');
+    renderWithProviders(<SurveyScreen />);
+    expect(rises(timing)).toBe(1);
+    timing.mockClear();
+    fireEvent.press(screen.getByTestId('chip-c1'));
+    expect(rises(timing)).toBe(0);
+    timing.mockRestore();
+  });
+
   it('renders the heading and chips', () => {
     renderWithProviders(<SurveyScreen />);
     expect(screen.getByText("What's your vibe? ✨")).toBeOnTheScreen();

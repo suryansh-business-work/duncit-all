@@ -45,7 +45,7 @@ export default function PodRequestListRow({ request, onRespond, busy = false }: 
         <Avatar src={other.image || undefined} alt="" variant={request.viewer_side === 'VENUE' ? 'circular' : 'rounded'}>
           {other.name.charAt(0)}
         </Avatar>
-        <Stack sx={{ minWidth: 0 }} spacing={0.25}>
+        <Stack sx={{ minWidth: 0 }} spacing={0.5}>
           <Link
             component={RouterLink}
             to={podRequestPath(request.viewer_side, request.id)}

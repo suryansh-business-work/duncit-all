@@ -66,6 +66,16 @@ import { ListProductsPage } from '@duncit/brand-studio';
 import { ProductListingsTable } from '@duncit/brand-studio/listings-table';
 ```
 
+The page draws its own hero header and Add Product button. An app with another layout passes
+`Frame` (`ProductListFrameProps`: `canManageProducts`, `onAdd`, `children`), which replaces both:
+mWeb heads the page with its Studio header and pins Add Product under the list.
+
+`ProductSettingsPage` takes `Frame` too (`ProductSettingsFrameProps`: `title`, `formId`, `saving`,
+`children`). The frame draws the header and a Save button that submits the form by `formId`.
+`ProductDetailPage` takes `Frame` (`ProductDetailFrameProps`: `onEdit`, `children`), and
+`ProductListingEditorPage` takes `ActionsFrame`, which draws the wizard's Back and Next where the
+app wants them, still inside the form.
+
 `useListingManager` holds the row actions (pause, delete, withdraw, quantity), so both drawings do
 the same thing. `ListingStatus` shows a switched-off listing as Paused, never as Approved.
 
@@ -91,3 +101,7 @@ refuses it again.
 
 `npx vitest run --coverage` in the package. `@duncit/brand-studio/test-fixtures`, `/test-products`
 and `/test-link` are its Apollo fixtures, shared with the two apps' own route tests.
+
+## The wizard's `Frame`
+
+`BrandWizardRoute` draws its own stepper page. An app with another layout passes `Frame` (`BrandWizardFrameProps`: title, status, percent, activeStep, states, problems, locked, onJump, body, actions, dangerZone). The wizard keeps the data, saves, rules and media picker. mWeb uses it for a progress card with a step sheet.

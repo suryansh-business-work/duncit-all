@@ -6,7 +6,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { CheckoutReceiptCard, type ReceiptPayment } from './CheckoutReceiptCard';
 import { RentalSuccessCard } from './RentalSuccessCard';
 import { ConfirmationPodCard } from '@/components/checkout/ConfirmationPodCard';
-import { ActionButton } from '@/components/checkout/SuccessParts';
+import { ActionButton, SuccessNav } from '@/components/checkout/SuccessParts';
 import { TwoToneHeading } from '@/components/TwoToneHeading';
 import { DrawnTick } from '@/animations/DrawnTick';
 import { refreshCoinBalance } from '@/hooks/useCoins';
@@ -15,7 +15,6 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import type { CheckoutPod } from '@/hooks/useCheckout';
 import { formatMoney } from '@/utils/checkout-math';
 import { toErrorMessage } from '@/utils/errors';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 import { fireAndForget } from '@/utils/fire-and-forget';
 
 export interface CheckoutSuccessProps {
@@ -156,45 +155,7 @@ export function CheckoutSuccess({
         />
       ) : null}
 
-      <XStack gap={10} alignSelf="stretch">
-        <XStack
-          testID="success-home"
-          role="button"
-          tabIndex={0}
-          aria-label={t('mweb.checkout.goHome')}
-          onPress={onHome}
-          flex={1}
-          height={48}
-          alignItems="center"
-          justifyContent="center"
-          borderRadius={999}
-          borderWidth={1}
-          borderColor="$borderColor"
-          pressStyle={PRESS_STYLE.control}
-        >
-          <Text fontSize={14} fontWeight="600" color="$color">
-            {t('mweb.checkout.home')}
-          </Text>
-        </XStack>
-        <XStack
-          testID="success-profile"
-          role="button"
-          tabIndex={0}
-          aria-label={t('mweb.checkout.viewBookings')}
-          onPress={onProfile}
-          flex={1}
-          height={48}
-          alignItems="center"
-          justifyContent="center"
-          borderRadius={999}
-          backgroundColor="$primary"
-          pressStyle={PRESS_STYLE.control}
-        >
-          <Text fontSize={14} fontWeight="600" color="$onPrimary">
-            {profileAction}
-          </Text>
-        </XStack>
-      </XStack>
+      <SuccessNav onHome={onHome} onProfile={onProfile} profileLabel={profileAction} />
     </YStack>
   );
 }

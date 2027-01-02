@@ -8,6 +8,7 @@ import OrderSummaryCard from '../OrderSummaryCard';
 import PaymentDetailsCard from '../PaymentDetailsCard';
 import ProcessingBackdrop from '../ProcessingBackdrop';
 import AlreadyBookedDialog from '../AlreadyBookedDialog';
+import { RISE_IN_SX } from '../../../components/motion/riseChildren';
 import type { useCheckoutSession } from '../useCheckoutSession';
 import type { usePodCheckoutBill } from '../usePodCheckoutBill';
 import { PaymentFailureDialog, type usePaymentFailure } from '../../../components/payment-failure';
@@ -73,7 +74,7 @@ export default function CheckoutView({
     <Box sx={{ maxWidth: 720, mx: 'auto' }} data-testid="checkout-screen">
       {/* One column: the Pay bar sticks to the bottom of exactly this. */}
       <Stack spacing={1.5}>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', ...RISE_IN_SX }}>
           <DuncitIconButton
             onClick={() => navigate(-1)}
             aria-label={t('mweb.common.goBack')}
@@ -94,7 +95,10 @@ export default function CheckoutView({
           </Box>
         )}
         {/* No "Deliver to" picker here: a pod ships nothing, and rented items are collected at the venue. */}
-        <OrderSummaryCard pod={pod} stateTitle={stateTitle} breakup={payBreakup ?? breakup} grossTotal={breakup.total} discounts={discounts} seats={seats} unitAmount={unitAmount} coins={coinSummary} roundOff={payBreakup ? coins.roundOff : 0} rentals={rentals.totals.count > 0 ? { rows: <RentalBillRows rentals={rentals} />, total: rentals.totals.total } : null} />
+        {/* The pay card stays still: it holds the sticky Pay bar. */}
+        <Box sx={RISE_IN_SX}>
+          <OrderSummaryCard pod={pod} stateTitle={stateTitle} breakup={payBreakup ?? breakup} grossTotal={breakup.total} discounts={discounts} seats={seats} unitAmount={unitAmount} coins={coinSummary} roundOff={payBreakup ? coins.roundOff : 0} rentals={rentals.totals.count > 0 ? { rows: <RentalBillRows rentals={rentals} />, total: rentals.totals.total } : null} />
+        </Box>
         <PaymentDetailsCard
           isPodBooking
           control={session.control}

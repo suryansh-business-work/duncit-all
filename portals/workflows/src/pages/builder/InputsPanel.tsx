@@ -18,7 +18,7 @@ interface RowProps {
 function InputRow({ input, onChange, onRemove }: Readonly<RowProps>) {
   const { t } = useTranslation();
   return (
-    <Paper variant="outlined" sx={{ p: 1.25 }}>
+    <Paper variant="outlined" sx={{ p: 1 }}>
       <Stack spacing={1}>
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <TextField size="small" sx={{ flex: 1 }} label={t('workflows.inputs.key')} value={input.key} onChange={(event) => onChange({ key: event.target.value.replaceAll(/\W/g, '_') })} slotProps={{ htmlInput: { maxLength: 40 } }} />

@@ -1,5 +1,5 @@
 import { useQuery } from '@apollo/client/react';
-import { Card, CardContent, Stack } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import EventNoteRoundedIcon from '@mui/icons-material/EventNoteRounded';
 import { DuncitTabs, useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import { podsByPhase, type VenuePodPhase } from '@duncit/utils';
@@ -41,22 +41,21 @@ function VenuePhaseTabs({ venueId }: Readonly<{ venueId: string }>) {
   return (
     <Stack spacing={1.5}>
       <DuncitTabs {...tabs} variant="fullWidth" />
-      <Card data-testid="venue-pods">
-        <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-          <StudioPodsBody
-            loading={loading && !data}
-            failed={!!error && !data}
-            pods={phases[tabs.value]}
-            emptyText={emptyText[tabs.value]}
-            currencySymbol={summary.currency_symbol}
-            onRetry={() => {
-              refetch().catch((retryError: unknown) => console.warn('[VenuePodsPage] retry failed', retryError));
-            }}
-            sectionId="venue-pods"
-            {...actions.rowActions}
-          />
-        </CardContent>
-      </Card>
+      <Box data-testid="venue-pods">
+        <StudioPodsBody
+          carded
+          loading={loading && !data}
+          failed={!!error && !data}
+          pods={phases[tabs.value]}
+          emptyText={emptyText[tabs.value]}
+          currencySymbol={summary.currency_symbol}
+          onRetry={() => {
+            refetch().catch((retryError: unknown) => console.warn('[VenuePodsPage] retry failed', retryError));
+          }}
+          sectionId="venue-pods"
+          {...actions.rowActions}
+        />
+      </Box>
       {actions.dialogs}
     </Stack>
   );

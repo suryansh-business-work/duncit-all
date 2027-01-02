@@ -43,7 +43,7 @@ export default function ConnectorFreshness({ connector: c, run: active, onChange
         <Typography variant="subtitle2" noWrap sx={{ flex: 1, minWidth: 0 }}>{c.name}</Typography>
         <ConnectorStatusChip connector={c} syncing={Boolean(active)} />
       </Stack>
-      <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 0.75 }}>
+      <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 1 }}>
         {[t(SOURCE_LABEL_KEYS[c.kind] ?? 'intel.sources.MEDIA'), t(ENV_LABEL_KEYS[c.environment] ?? 'intel.env.STAGING'), t('intel.sync.indexed', { vars: { count: c.indexed_count } })].join(' · ')}
       </Typography>
       <Typography variant="caption" color="text.secondary" component="p">

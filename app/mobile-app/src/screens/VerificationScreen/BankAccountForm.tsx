@@ -137,6 +137,7 @@ export function BankAccountForm({
       <XStack gap={spacing.sm} flexWrap="wrap">
         <KycPill
           testID="verification-bank-submit"
+          cta
           label={busy ? t('verification.verifyingBank') : t('verification.verifyBank')}
           busy={busy}
           disabled={exhausted}

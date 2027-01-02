@@ -70,7 +70,7 @@ export default function EcommStatCards({ stats }: Readonly<{ stats?: PartnerEcom
           variant="outlined"
           sx={{ borderRadius: 1.25, minWidth: { xs: '100%', sm: 156 }, flex: '1 1 156px' }}
         >
-          <CardContent sx={{ p: 1.75, '&:last-child': { pb: 1.75 } }}>
+          <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
             <Typography
               variant="caption"
               sx={{

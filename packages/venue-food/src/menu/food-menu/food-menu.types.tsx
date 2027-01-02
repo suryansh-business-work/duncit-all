@@ -11,6 +11,8 @@ import type { FoodAccountMode } from '../fields/FoodOrderingFields';
 export type { FoodMenuFormValues } from '@duncit/utils';
 
 export interface FoodMenuFormProps {
+  /** Food Settings only: fold licences, ordering and tables into rows that open on a tap. */
+  sectionRows?: boolean;
   /** The venue as the server last returned it — what the form opens on, and the saved GST number. */
   venue: FoodMenuVenue;
   config: FoodMenuConfig;

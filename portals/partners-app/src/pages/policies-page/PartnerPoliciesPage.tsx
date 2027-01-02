@@ -16,13 +16,13 @@ export default function PartnerPoliciesPage() {
   if (!slug && policies.length > 0) return <Navigate to={`/policies/${policies[0].slug}`} replace />;
 
   return (
-    <Stack spacing={2.25}>
-      <Box sx={{ p: 2.25, borderRadius: 2, color: '#fff', background: 'linear-gradient(145deg, #15111c 0%, #2a1926 55%, #111827 100%)' }}>
+    <Stack spacing={2}>
+      <Box sx={{ p: 2, borderRadius: 2, color: '#fff', background: 'linear-gradient(145deg, #15111c 0%, #2a1926 55%, #111827 100%)' }}>
         <Typography variant="overline" sx={{ color: 'rgba(255,255,255,0.68)', fontWeight: 900 }}>{t('partners.common.duncitPartners')}</Typography>
         <Typography variant="h4" component="h1" sx={{
           fontWeight: 950
         }}>{t('shell.nav.policies')}</Typography>
-        <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.72)', mt: 0.75 }}>{t('partners.policiesPage.policyContentIsManagedFromThe')}</Typography>
+        <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.72)', mt: 1 }}>{t('partners.policiesPage.policyContentIsManagedFromThe')}</Typography>
       </Box>
       {error && <Alert severity="error">{error.message}</Alert>}
       <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{

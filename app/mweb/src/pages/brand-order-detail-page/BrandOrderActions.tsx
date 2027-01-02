@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Stack, Typography } from '@mui/material';
+import { Portal, Stack } from '@mui/material';
 import LocalShippingRoundedIcon from '@mui/icons-material/LocalShippingRounded';
 import EditLocationAltRoundedIcon from '@mui/icons-material/EditLocationAltRounded';
 import SyncRoundedIcon from '@mui/icons-material/SyncRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { shipToValues } from '@duncit/forms/schemas';
 import { brandOrderActions } from '@duncit/utils';
+import PinnedBottomBar from '../../components/PinnedBottomBar';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { BrandOrderDetail } from '../brand-orders-page/queries';
 import BrandOrderDocuments from './BrandOrderDocuments';
@@ -28,28 +29,28 @@ export default function BrandOrderActions({ order }: Readonly<{ order: BrandOrde
   if (!allowed.book && !allowed.editAddress && !allowed.documents && !allowed.refreshTracking) return null;
 
   return (
-    <Stack spacing={1.25} data-testid="brand-order-actions">
-      <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>
-        {t('mweb.brandOrders.actions')}
-      </Typography>
-      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
-        {allowed.book && (
-          <DuncitButton variant="contained" size="small" startIcon={<LocalShippingRoundedIcon />} disabled={actions.busy} onClick={actions.book} data-testid="brand-order-book">
-            {t(order.last_error ? 'mweb.brandOrders.retryBooking' : 'mweb.brandOrders.book')}
-          </DuncitButton>
-        )}
-        {allowed.editAddress && (
-          <DuncitButton variant="outlined" size="small" startIcon={<EditLocationAltRoundedIcon />} disabled={actions.busy} onClick={() => setEditing(true)} data-testid="brand-order-fix-address">
-            {t('mweb.brandOrders.fixAddress')}
-          </DuncitButton>
-        )}
-        {allowed.refreshTracking && (
-          <DuncitButton variant="outlined" size="small" startIcon={<SyncRoundedIcon />} disabled={actions.busy} onClick={actions.refreshTracking} data-testid="brand-order-refresh">
-            {t('mweb.brandOrders.refreshTracking')}
-          </DuncitButton>
-        )}
-      </Stack>
+    <Stack spacing={1} data-testid="brand-order-actions">
       {allowed.documents && <BrandOrderDocuments busy={actions.busy} onDocument={actions.document} />}
+      {allowed.editAddress && (
+        <DuncitButton variant="outlined" fullWidth startIcon={<EditLocationAltRoundedIcon />} disabled={actions.busy} onClick={() => setEditing(true)} data-testid="brand-order-fix-address">
+          {t('mweb.brandOrders.fixAddress')}
+        </DuncitButton>
+      )}
+      {allowed.refreshTracking && (
+        <DuncitButton variant="outlined" fullWidth startIcon={<SyncRoundedIcon />} disabled={actions.busy} onClick={actions.refreshTracking} data-testid="brand-order-refresh">
+          {t('mweb.brandOrders.refreshTracking')}
+        </DuncitButton>
+      )}
+      {allowed.book && (
+        // A portal: the page's entry motion would otherwise hold the fixed bar inside its card.
+        <Portal>
+          <PinnedBottomBar testId="brand-order-book-bar">
+            <DuncitButton variant="contained" size="large" fullWidth startIcon={<LocalShippingRoundedIcon />} disabled={actions.busy} onClick={actions.book} data-testid="brand-order-book">
+              {t(order.last_error ? 'mweb.brandOrders.retryBooking' : 'mweb.brandOrders.book')}
+            </DuncitButton>
+          </PinnedBottomBar>
+        </Portal>
+      )}
       <ShipToForm
         open={editing}
         initial={initial}

@@ -67,7 +67,7 @@ export default function PartnerPodsPage() {
 
   return (
     <Stack spacing={2.5}>
-      <Box sx={{ p: 2.25, borderRadius: 2, color: '#fff', background: 'linear-gradient(145deg, #15111c 0%, #2a1926 55%, #111827 100%)' }}>
+      <Box sx={{ p: 2, borderRadius: 2, color: '#fff', background: 'linear-gradient(145deg, #15111c 0%, #2a1926 55%, #111827 100%)' }}>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
           spacing={2}
@@ -80,7 +80,7 @@ export default function PartnerPodsPage() {
             <Typography variant="h4" component="h1" sx={{
               fontWeight: 950
             }}>{t('partners.podsPage.createAndManagePods')}</Typography>
-            <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.72)', mt: 0.75 }}>{t('partners.podsPage.useTheSamePodSetupFlow')}</Typography>
+            <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.72)', mt: 1 }}>{t('partners.podsPage.useTheSamePodSetupFlow')}</Typography>
           </Box>
           <DuncitButton variant="contained" startIcon={<AddIcon />} disabled={!approvedHost} onClick={() => setOpen(true)} sx={{ bgcolor: '#fff', color: '#15111c', '&:hover': { bgcolor: 'rgba(255,255,255,0.9)' } }}>{t('partners.podsPage.addPod')}</DuncitButton>
         </Stack>

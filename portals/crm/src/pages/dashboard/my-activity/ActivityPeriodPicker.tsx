@@ -72,7 +72,7 @@ export default function ActivityPeriodPicker({ pick, onChange }: Readonly<Props>
       )}
 
       {pick.period === 'custom' && (
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
           <DatePicker
             label={t('crmMyActivity.from')}
             value={pick.from ?? null}

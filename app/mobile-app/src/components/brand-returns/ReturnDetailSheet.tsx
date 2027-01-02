@@ -9,7 +9,7 @@ import { ConfirmFooter } from '@/components/DuncitDialog/ConfirmFooter';
 import type { BrandReturn, ReturnStep } from '@/hooks/useBrandReturns';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
-import { ReturnActionButtons } from './ReturnActionButtons';
+import { hasReturnActions, ReturnActionButtons } from './ReturnActionButtons';
 import { ReturnDecisionForm } from './ReturnDecisionForm';
 import { ReturnDetailSections } from './ReturnDetailSections';
 import { ReturnStatusChip } from './ReturnRow';
@@ -100,16 +100,18 @@ export function ReturnDetailSheet({
         </Text>
         <ReturnStatusChip status={row.status} testID="return-detail-status" />
         <DeskNotice notice={notice} testID="return-notice" />
-        <ReturnActionButtons
-          row={row}
-          busy={busy}
-          onDecide={setPanel}
-          onRefund={() => setPanel('refund')}
-          onStep={(step) => fireAndForget(onStep(step))}
-        />
         <ReturnDetailSections row={row} />
       </YStack>
     );
+    footer = hasReturnActions(row) ? (
+      <ReturnActionButtons
+        row={row}
+        busy={busy}
+        onDecide={setPanel}
+        onRefund={() => setPanel('refund')}
+        onStep={(step) => fireAndForget(onStep(step))}
+      />
+    ) : null;
   }
 
   return (

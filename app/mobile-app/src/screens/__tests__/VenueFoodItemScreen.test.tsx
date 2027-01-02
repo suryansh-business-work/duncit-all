@@ -10,8 +10,19 @@ jest.mock('@/components/details/venue-food/FoodItemDetails', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { Text } = require('react-native');
   return {
-    FoodItemDetails: ({ venue, item }: { venue: { id: string }; item: { id: string } }) => (
-      <Text testID="food-item-details-stub">{`${venue.id}:${item.id}`}</Text>
+    FoodItemDetails: ({
+      venue,
+      item,
+      action,
+    }: {
+      venue: { id: string };
+      item: { id: string };
+      action: import('react').ReactNode;
+    }) => (
+      <>
+        <Text testID="food-item-details-stub">{`${venue.id}:${item.id}`}</Text>
+        {action}
+      </>
     ),
   };
 });

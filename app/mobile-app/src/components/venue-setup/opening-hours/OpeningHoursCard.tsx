@@ -14,6 +14,7 @@ import {
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { SelectChip } from '@/components/venue-availability/SelectChip';
 import { TimePickerField } from '@/components/venue-availability/TimePickerField';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SetupSaveBar } from '@/components/venue-setup/SetupSaveBar';
 import { useSetupSave } from '@/components/venue-setup/useSetupSave';
 import { FieldError } from '@/forms/venue-pricing/ControlledTimeField';
@@ -154,14 +155,16 @@ export function OpeningHoursCard({ venueId, settings, onSaved }: Readonly<Props>
           {summary}
         </Text>
       ) : null}
-      <SetupSaveBar
-        testID="opening-hours"
-        saving={status.saving}
-        saved={status.saved && !formState.isDirty}
-        error={status.error}
-        dirty={formState.isDirty}
-        onSave={() => fireAndForget(submit())}
-      />
+      <PinnedActions>
+        <SetupSaveBar
+          testID="opening-hours"
+          saving={status.saving}
+          saved={status.saved && !formState.isDirty}
+          error={status.error}
+          dirty={formState.isDirty}
+          onSave={() => fireAndForget(submit())}
+        />
+      </PinnedActions>
     </SurfaceCard>
   );
 }

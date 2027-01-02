@@ -57,7 +57,7 @@ function PortalCard({
         }}>
           {portal.name}
         </Typography>
-        <Stack spacing={0.25} sx={{ mb: 0.75, mt: 0.25 }}>
+        <Stack spacing={0.5} sx={{ mb: 1, mt: 0.5 }}>
           {links.map((link) => (
             <Stack
               key={link.url}
@@ -89,7 +89,7 @@ function PortalCard({
             </Stack>
           ))}
         </Stack>
-        <Stack spacing={0.25}>
+        <Stack spacing={0.5}>
           {portal.roles.map((r) => (
             <FormControlLabel
               key={r.key}
@@ -109,7 +109,7 @@ function PortalCard({
                   }}>
                     {r.name}
                     {r.required && (
-                      <Chip size="small" label={t('admin.roles.default')} color="info" sx={{ ml: 0.75, height: 18 }} />
+                      <Chip size="small" label={t('admin.roles.default')} color="info" sx={{ ml: 1, height: 18 }} />
                     )}
                   </Typography>
                   <Typography variant="caption" sx={{

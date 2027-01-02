@@ -188,6 +188,9 @@ export const SUPPORT_BUNDLE: NestedCatalogue = {
     },
 
     faqs: {
+      questionHint: 'Written the way a member would ask it.',
+      answerHint: 'Shown when the question is opened.',
+      sortOrderHint: 'Lower numbers show first.',
       appTitle: 'App FAQs',
       subtitle: 'The questions and answers the app shows its members.',
       hint: 'These answers surface in the app and mWeb Help Centre, grouped by super category and ordered by Sort. Hide one rather than deleting it to take it off the screen without losing the wording.',
@@ -453,6 +456,8 @@ export const SUPPORT_BUNDLE: NestedCatalogue = {
     },
 
     tutorialTopics: {
+      fieldLabelHint: 'The topic name members see in the filter.',
+      fieldOrderHint: 'Lower numbers show first.',
       title: 'Learning topics',
       subtitle: 'The topics members filter learnings by. A topic with learnings cannot be deleted.',
       newTopic: 'New topic',

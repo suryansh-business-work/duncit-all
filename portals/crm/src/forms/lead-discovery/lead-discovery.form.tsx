@@ -59,7 +59,7 @@ export default function LeadDiscoveryForm({ submitting, onSubmit, onCancel }: Re
             />
           </Stack>
           <SourcesField />
-          <Stack spacing={0.25}>
+          <Stack spacing={0.5}>
             <SwitchField name="ai_evidence" label={t('crm.leadResearch.aiEvidence')} />
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
               {t('crm.leadResearch.aiEvidenceHint')}

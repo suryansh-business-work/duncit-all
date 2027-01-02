@@ -89,7 +89,7 @@ export default function PersonFacts({ contact }: Readonly<{ contact: ContactDeta
         <Typography component="h3" variant="subtitle2" sx={{ mb: 0.5 }}>
           {t('crmWaGen.person.facts')}
         </Typography>
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           {factRows(t, contact).map(([label, value]) => (
             <InfoRow key={label} variant="inline" labelWidth={150} label={label} value={value} />
           ))}

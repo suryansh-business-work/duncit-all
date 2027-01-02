@@ -115,7 +115,7 @@ export default function PolicyFormDialog({
           {error && <Alert severity="error" data-testid="policy-form-error">{error}</Alert>}
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
             {/* eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves into the dialog the user just opened (WCAG 2.4.3) */}
-            <TextField label={t('shell.common.title')} value={form.title} onChange={(e) => onTitle(e.target.value)} required fullWidth autoFocus slotProps={{ htmlInput: { 'data-testid': 'policy-form-title-input' } }} />
+            <TextField label={t('shell.common.title')} helperText={t('legal.policies.titleHint')} value={form.title} onChange={(e) => onTitle(e.target.value)} required fullWidth autoFocus slotProps={{ htmlInput: { 'data-testid': 'policy-form-title-input' } }} />
             <TextField
               label={t('legal.policies.slug')}
               value={form.slug}
@@ -135,11 +135,12 @@ export default function PolicyFormDialog({
           }}>
             <TextField
               label={t('legal.policies.sortOrder')}
+              helperText={t('legal.policies.sortOrderHint')}
               type="number"
               value={form.sort_order}
               onChange={(e) => onChange({ sort_order: Number(e.target.value) })}
               size="small"
-              sx={{ width: 150 }}
+              sx={{ width: 200 }}
               slotProps={{ htmlInput: { 'data-testid': 'policy-form-sort' } }}
             />
             <FormControlLabel

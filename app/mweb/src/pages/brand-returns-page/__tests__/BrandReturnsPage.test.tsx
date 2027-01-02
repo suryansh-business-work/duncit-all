@@ -49,6 +49,52 @@ describe('BrandReturnsPage', () => {
     expect(await screen.findByRole('dialog')).toHaveTextContent('RET-1');
   });
 
+  it('folds the pickup, refund and history, each saying where it stands, until pressed', async () => {
+    renderReturns([
+      returnRow('1', {
+        pickup: { awb: 'AWB-9', courier_name: '', status: '', tracking_status: '', last_error: null },
+        events: [{ status: 'REQUESTED', note: 'Box opened', by: 'Riya', at: '2026-10-01T10:00:00.000Z' }],
+      }),
+    ]);
+    fireEvent.click(await screen.findByTestId('brand-return-1'));
+    const pickup = await screen.findByTestId('brand-return-pickup-section');
+    expect(pickup).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('AWB-9')).toBeNull();
+    fireEvent.click(pickup);
+    expect(screen.getByRole('dialog')).toHaveTextContent('AWB-9');
+    fireEvent.click(screen.getByTestId('brand-return-history-section'));
+    expect(screen.getByText('Box opened — Riya')).toBeInTheDocument();
+    fireEvent.click(pickup);
+    expect(screen.getByRole('dialog')).not.toHaveTextContent('AWB-9');
+  });
+
+  it('opens what needs attention: a failed pickup and a failed refund', async () => {
+    renderReturns([
+      returnRow('1', {
+        status: 'APPROVED',
+        pickup: { awb: '', courier_name: '', status: '', tracking_status: '', last_error: 'Courier refused' },
+        refund: { status: 'FAILED', amount: 500, coins: 5, error: 'Bank declined' },
+      }),
+    ]);
+    fireEvent.click(await screen.findByTestId('brand-return-1'));
+    expect(await screen.findByTestId('brand-return-pickup-error')).toHaveTextContent('Courier refused');
+    expect(screen.getByTestId('brand-return-refund-error')).toHaveTextContent('Bank declined');
+    expect(screen.getByTestId('return-retry-pickup')).toBeInTheDocument();
+    expect(screen.getByTestId('return-retry-refund')).toBeInTheDocument();
+  });
+
+  it('offers a requested return both decisions, and a closed one none', async () => {
+    renderReturns([returnRow('1'), returnRow('2', { status: 'REFUNDED' })]);
+    fireEvent.click(await screen.findByTestId('brand-return-1'));
+    expect(await screen.findByTestId('return-reject')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('return-approve'));
+    expect(screen.queryByTestId('return-detail')).toBeNull();
+    fireEvent.click(screen.getByTestId('return-dialog-close'));
+    fireEvent.click(await screen.findByTestId('brand-return-2'));
+    expect(await screen.findByTestId('return-detail')).toBeInTheDocument();
+    expect(screen.queryByTestId('return-approve')).toBeNull();
+  });
+
   it('pages on from the first page', async () => {
     const sent = renderReturns([returnRow('1')], 45);
     fireEvent.click(await screen.findByRole('button', { name: 'Next page' }));

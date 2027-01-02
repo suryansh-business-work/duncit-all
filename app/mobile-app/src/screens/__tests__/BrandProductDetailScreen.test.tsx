@@ -233,6 +233,7 @@ describe('BrandProductSettingsScreen', () => {
     type('return_window_days', '10');
     type('country_of_origin', ' China ');
     type('importer_details', 'Acme Imports, Pune');
+    expect(screen.getByTestId('product-settings-bar')).toBeTruthy();
     press('product-settings-save');
     await waitFor(() => expect(calls(UpdateProductSettingsDocument)).toHaveLength(1));
     expect(screen.getByTestId('product-settings-save')).toBeDisabled();

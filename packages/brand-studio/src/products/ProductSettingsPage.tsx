@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Controller, useForm, type Resolver } from 'react-hook-form';
+import { useEffect, useId, useMemo, useState, type ComponentType } from 'react';
+import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery } from '@apollo/client/react';
@@ -9,22 +9,19 @@ import {
   Card,
   CardContent,
   CircularProgress,
-  FormControlLabel,
   Stack,
-  Switch,
   Typography,
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { DuncitButton } from '@duncit/buttons';
-import { RhfTextField } from '@duncit/forms';
 import {
-  RETURN_WINDOW_MAX_DAYS,
   makeProductSettingsSchema as makeSettingsSchema,
   type ProductSettingsValues as SettingsValues,
 } from '@duncit/forms/schemas';
 import { parseApiError } from '@duncit/utils';
 import { MY_PRODUCT_LISTINGS, UPDATE_PRODUCT_SETTINGS } from './queries';
-import ProductOriginFields from './ProductOriginFields';
+import ProductSettingsFields from './ProductSettingsFields';
+import type { ProductSettingsFrameProps } from './listings.types';
 import {
   PRODUCT_ACCESS_MESSAGE_KEY,
   PRODUCT_LISTING_ACCESS,
@@ -33,9 +30,14 @@ import {
 import { useTranslation } from '@duncit/app-settings';
 import { primaryHeroBackground } from '@duncit/ui';
 
-
-export default function ProductSettingsPage() {
+export default function ProductSettingsPage({
+  Frame,
+}: Readonly<{
+  /** An app's own header and Save action (the member apps' phone layout). */
+  Frame?: ComponentType<ProductSettingsFrameProps>;
+}>) {
   const { t } = useTranslation();
+  const formId = useId();
   const { brandId = '', productId = '' } = useParams<{ brandId: string; productId: string }>();
   const navigate = useNavigate();
   const location = useLocation();
@@ -97,6 +99,37 @@ export default function ProductSettingsPage() {
   }
 
   const available = Number(product?.available_count ?? product?.inventory_count ?? 0);
+  const title = t('partners.listProductsPage.settingsTitle', {
+    vars: { name: product?.product_name || t('partners.listProductsPage.product') },
+  });
+  const warnings = (
+    <>
+      {!canManageProducts && <Alert severity="warning">{t(PRODUCT_ACCESS_MESSAGE_KEY)}</Alert>}
+      {canManageProducts && !product && <Alert severity="warning" data-testid="product-settings-not-found">{t('partners.listProductsPage.productListingWasNotFound')}</Alert>}
+    </>
+  );
+  const form = (
+    <Stack spacing={2.25} component="form" id={formId} onSubmit={onSubmit} data-testid="product-settings-form">
+      {saved && <Alert severity="success">{t('partners.listProductsPage.settingsSaved')}</Alert>}
+      {apiError && <Alert severity="error">{apiError}</Alert>}
+      <ProductSettingsFields control={control} available={available} />
+      {!Frame && (
+        <DuncitButton type="submit" variant="contained" loading={saving} sx={{ alignSelf: 'flex-start' }}>
+          {saving ? t('partners.listProductsPage.saving') : t('partners.listProductsPage.saveSettings')}
+        </DuncitButton>
+      )}
+    </Stack>
+  );
+
+  if (Frame) {
+    const editable = canManageProducts && Boolean(product);
+    return (
+      <Frame title={title} saving={saving} formId={editable ? formId : undefined}>
+        {warnings}
+        {editable && form}
+      </Frame>
+    );
+  }
 
   return (
     <Stack spacing={2.25} sx={{ width: '100%' }}>
@@ -118,59 +151,13 @@ export default function ProductSettingsPage() {
             fontWeight: 950,
             mt: 1
           }}>
-          {t('partners.listProductsPage.settingsTitle', {
-            vars: { name: product?.product_name || t('partners.listProductsPage.product') },
-          })}
+          {title}
         </Typography>
       </Box>
-      {!canManageProducts && <Alert severity="warning">{t(PRODUCT_ACCESS_MESSAGE_KEY)}</Alert>}
-      {canManageProducts && !product && <Alert severity="warning" data-testid="product-settings-not-found">{t('partners.listProductsPage.productListingWasNotFound')}</Alert>}
+      {warnings}
       {canManageProducts && product && (
         <Card variant="outlined" sx={{ borderRadius: 2 }}>
-          <CardContent>
-            <Stack spacing={2.25} component="form" onSubmit={onSubmit} data-testid="product-settings-form">
-              {saved && <Alert severity="success">{t('partners.listProductsPage.settingsSaved')}</Alert>}
-              {apiError && <Alert severity="error">{apiError}</Alert>}
-              <Typography variant="body2" sx={{
-                color: "text.secondary"
-              }}>
-                {t('partners.listProductsPage.unitsAvailable', { count: available })}
-              </Typography>
-              <RhfTextField
-                control={control}
-                name="low_stock_alert"
-                label={t('partners.listProductsPage.lowStockThreshold')}
-                type="number"
-                slotProps={{ htmlInput: { min: 0, step: 1, inputMode: 'numeric' } }}
-                hint={t('partners.listProductsPage.lowStockHint')}
-                sx={{ maxWidth: 260 }}
-              />
-              <Controller
-                control={control}
-                name="notify_low_stock"
-                render={({ field }) => (
-                  <FormControlLabel
-                    control={<Switch checked={field.value} onChange={(_, checked) => field.onChange(checked)} />}
-                    label={t('partners.listProductsPage.notifyMeWhenThisProductHits')}
-                  />
-                )}
-              />
-              <RhfTextField
-                control={control}
-                name="return_window_days"
-                label={t('partners.productSettings.returnWindowLabel')}
-                type="number"
-                slotProps={{ htmlInput: { min: 0, max: RETURN_WINDOW_MAX_DAYS, step: 1, inputMode: 'numeric' } }}
-                hint={t('partners.productSettings.returnWindowHint')}
-                sx={{ maxWidth: 420 }}
-                data-testid="product-settings-return-window"
-              />
-              <ProductOriginFields control={control} />
-              <DuncitButton type="submit" variant="contained" loading={saving} sx={{ alignSelf: 'flex-start' }}>
-                {saving ? t('partners.listProductsPage.saving') : t('partners.listProductsPage.saveSettings')}
-              </DuncitButton>
-            </Stack>
-          </CardContent>
+          <CardContent>{form}</CardContent>
         </Card>
       )}
     </Stack>

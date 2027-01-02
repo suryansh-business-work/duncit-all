@@ -6,6 +6,7 @@ import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import { useCart } from '../../components/cart/CartContext';
 import EmptyState from '../../components/EmptyState';
 import PageHeader from '../../components/PageHeader';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 import GrievanceContact from '../../components/booking-terms/GrievanceContact';
 import { buildBreakup } from '../checkout-page/checkoutMath';
 import BeforeYouPay from '../checkout-page/BeforeYouPay';
@@ -118,17 +119,19 @@ export default function ProductCheckoutPage() {
             setPickedPincode(address.pincode);
           }}
         />
-        <ProductOrderSummaryCard
-          lines={lines}
-          breakup={breakup}
-          subtotal={subtotal}
-          quote={quote}
-          shippingLoading={shippingLoading}
-          pincodeValid={pincodeValid}
-          onInfo={setInfoProductId}
-          roundOff={roundOff}
-          payable={payable}
-        />
+        <Box sx={RISE_IN_SX}>
+          <ProductOrderSummaryCard
+            lines={lines}
+            breakup={breakup}
+            subtotal={subtotal}
+            quote={quote}
+            shippingLoading={shippingLoading}
+            pincodeValid={pincodeValid}
+            onInfo={setInfoProductId}
+            roundOff={roundOff}
+            payable={payable}
+          />
+        </Box>
         <PaymentDetailsCard
           control={session.control}
           onSubmit={submit}

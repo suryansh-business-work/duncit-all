@@ -43,7 +43,7 @@ function StepPill({ label, testId }: Readonly<{ label: string; testId: string }>
     <Box
       component="span"
       data-testid={testId}
-      sx={{ bgcolor: 'background.paper', color: 'text.primary', borderRadius: 1, px: 0.75, typography: 'caption', fontWeight: 600, lineHeight: 1.6 }}
+      sx={{ bgcolor: 'background.paper', color: 'text.primary', borderRadius: 1, px: 1, typography: 'caption', fontWeight: 600, lineHeight: 1.6 }}
     >
       {label}
     </Box>
@@ -84,7 +84,7 @@ export default function FunnelStep({ stage, index, width, bottomWidth, isBottlen
           {/* The same-colour round-joined stroke rounds the trapezoid's corners. */}
           <polygon points={points} fill={fill} stroke={fill} strokeWidth={10} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
         </Box>
-        <Stack spacing={0.25} sx={{ position: 'relative', width: `${bottomWidth}%`, minWidth: 0, px: 1.5, color: text, alignItems: 'center', textAlign: 'center' }}>
+        <Stack spacing={0.5} sx={{ position: 'relative', width: `${bottomWidth}%`, minWidth: 0, px: 1.5, color: text, alignItems: 'center', textAlign: 'center' }}>
           <Box component="span" sx={SR_ONLY}>
             {t('crmFunnel.funnel.step.aria', { vars: { name: stage.name, reached: stage.reached, current: stage.current } })}
           </Box>

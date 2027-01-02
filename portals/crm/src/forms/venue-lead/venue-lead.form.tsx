@@ -102,14 +102,14 @@ export default function VenueLeadForm({
   return (
     <FormProvider {...methods}>
       <form onSubmit={handle} noValidate>
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           {status && <Alert severity="error" data-testid="lead-form-status">{status}</Alert>}
           {flat.length > 0 && (
             <Alert severity="error" data-testid="lead-form-errors">
               <AlertTitle>
                 {flat.length} {flat.length === 1 ? 'field has' : 'fields have'} validation errors
               </AlertTitle>
-              <Box component="ul" sx={{ m: 0, pl: 2.25 }}>
+              <Box component="ul" sx={{ m: 0, pl: 2 }}>
                 {flat.map((entry) => (
                   <li key={entry.path}>
                     <Typography component="span" sx={{ fontWeight: 700 }}>{entry.label}:</Typography>{' '}

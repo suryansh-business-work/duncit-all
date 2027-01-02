@@ -26,11 +26,11 @@ export default function ReviewForm({ decision, busy, onSubmit }: Readonly<Review
         render={({ field: { value, onChange } }) => (
           <ToggleButtonGroup exclusive size="small" value={value} onChange={(_event, next: ReviewValues['verdict'] | null) => next && onChange(next)} aria-labelledby="workflow-review-label">
             <ToggleButton value="CORRECT">
-              <ThumbUpOutlinedIcon fontSize="small" sx={{ mr: 0.75 }} />
+              <ThumbUpOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
               {t('workflows.decisions.right')}
             </ToggleButton>
             <ToggleButton value="WRONG">
-              <ThumbDownOutlinedIcon fontSize="small" sx={{ mr: 0.75 }} />
+              <ThumbDownOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
               {t('workflows.decisions.wrong')}
             </ToggleButton>
           </ToggleButtonGroup>

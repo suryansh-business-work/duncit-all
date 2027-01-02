@@ -68,7 +68,7 @@ export function NameCell({ lead }: Readonly<{ lead: LeadRow }>) {
     <span title={[lead.name, other].filter(Boolean).join(' / ')}>
       {lead.name || other}
       {lead.name && other && (
-        <Typography component="span" variant="caption" sx={{ color: 'text.secondary', ml: 0.75 }}>
+        <Typography component="span" variant="caption" sx={{ color: 'text.secondary', ml: 1 }}>
           {t('crmWaLeads.table.waName', { vars: { name: other } })}
         </Typography>
       )}

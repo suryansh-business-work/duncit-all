@@ -16,6 +16,8 @@ interface Props<T extends FieldValues, TOut> extends FoodControlProps<T, TOut> {
   /** Whether the venue already has tables saved — the stickers print the saved list. */
   hasSavedTables: boolean;
   idPrefix: string;
+  /** Off where a section row above already names the block. */
+  titled?: boolean;
 }
 
 /**
@@ -30,6 +32,7 @@ export default function FoodTablesFields<T extends FieldValues, TOut = T>({
   venueName,
   hasSavedTables,
   idPrefix,
+  titled = true,
 }: Readonly<Props<T, TOut>>) {
   const { t } = useTranslation();
   const { field, fieldState } = useController({ control, name: 'food_tables' as Path<T> });
@@ -40,9 +43,11 @@ export default function FoodTablesFields<T extends FieldValues, TOut = T>({
   return (
     <Stack spacing={1.5} data-testid={`${idPrefix}-food-tables`}>
       <Stack spacing={0.5}>
-        <Typography variant="subtitle2" component="h3" sx={{ fontWeight: 800 }}>
-          {t('venueFoodOwner.tables.title')}
-        </Typography>
+        {titled && (
+          <Typography variant="subtitle2" component="h3" sx={{ fontWeight: 800 }}>
+            {t('venueFoodOwner.tables.title')}
+          </Typography>
+        )}
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {t('venueFoodOwner.tables.intro')}
         </Typography>

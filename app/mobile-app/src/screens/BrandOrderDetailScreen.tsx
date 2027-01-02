@@ -1,7 +1,7 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
-import { spacing } from '@duncit/auth-tokens';
-import { buildOrderTimeline } from '@duncit/utils';
+import { brandOrderActions, buildOrderTimeline } from '@duncit/utils';
 
 import { BrandOrderActions } from '@/components/brand-orders/BrandOrderActions';
 import { BrandOrderItems } from '@/components/brand-orders/BrandOrderItems';
@@ -9,11 +9,14 @@ import { OrderStatusChip } from '@/components/brand-orders/BrandOrderRow';
 import { BrandOrderShipment } from '@/components/brand-orders/BrandOrderShipment';
 import { DuncitButton } from '@/components/DuncitButton';
 import { OrderTrackingTimeline } from '@/components/pod-history/OrderTrackingTimeline';
+import { PinnedScroll } from '@/components/PinnedScroll';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { useBrandOrder } from '@/hooks/useBrandOrder';
 import { useDateFormat } from '@/hooks/useDateFormat';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 
@@ -27,6 +30,7 @@ export function BrandOrderDetailScreen() {
   const { formatDateTime } = useDateFormat();
   const { id } = useRoute<RouteProp<RootStackParamList, 'BrandOrderDetail'>>().params;
   const desk = useBrandOrder(id);
+  const { onPrimary } = useThemeColors();
   const order = desk.order;
 
   let body;
@@ -58,7 +62,7 @@ export function BrandOrderDetailScreen() {
     body = (
       <YStack gap={16}>
         <SurfaceCard gap={8} testID="brand-order-summary">
-          <XStack alignItems="center" gap={8} flexWrap="wrap">
+          <XStack alignItems="center" justifyContent="space-between" gap={8} flexWrap="wrap">
             <Text fontSize={16} fontWeight="700" color="$color">
               {t('mweb.brandOrders.orderNo', { vars: { no: order.order_no } })}
             </Text>
@@ -82,7 +86,6 @@ export function BrandOrderDetailScreen() {
           <BrandOrderActions
             order={order}
             busy={desk.busy}
-            onBook={desk.book}
             onRefresh={desk.refreshTracking}
             onDocument={desk.document}
             onSaveAddress={desk.saveAddress}
@@ -110,30 +113,48 @@ export function BrandOrderDetailScreen() {
     );
   }
 
+  const content = (
+    <YStack gap={16}>
+      {desk.notice ? (
+        <Text
+          testID="brand-order-notice"
+          role={desk.notice.tone === 'error' ? 'alert' : 'status'}
+          fontSize={13}
+          color={desk.notice.tone === 'error' ? '$danger' : '$success'}
+        >
+          {desk.notice.text}
+        </Text>
+      ) : null}
+      {body}
+    </YStack>
+  );
+  const bookBar =
+    order && brandOrderActions(order).book ? (
+      <DuncitButton
+        label={t(order.last_error ? 'mweb.brandOrders.retryBooking' : 'mweb.brandOrders.book')}
+        size="lg"
+        fullWidth
+        icon={<MaterialIcons name="local-shipping" size={18} color={onPrimary} />}
+        disabled={desk.busy}
+        testID="brand-order-book"
+        onPress={desk.book}
+      />
+    ) : null;
+
   return (
     <StackScreen title={t('mweb.brandOrders.detailTitle')} testID="brand-order-detail-screen">
-      <RefreshScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{
-          padding: 16,
-          paddingHorizontal: spacing.screen,
-          paddingBottom: 48,
-        }}
-      >
-        <YStack gap={16}>
-          {desk.notice ? (
-            <Text
-              testID="brand-order-notice"
-              role={desk.notice.tone === 'error' ? 'alert' : 'status'}
-              fontSize={13}
-              color={desk.notice.tone === 'error' ? '$danger' : '$success'}
-            >
-              {desk.notice.text}
-            </Text>
-          ) : null}
-          {body}
-        </YStack>
-      </RefreshScrollView>
+      {bookBar ? (
+        <PinnedScroll barTestID="brand-order-book-bar" bar={bookBar}>
+          {content}
+        </PinnedScroll>
+      ) : (
+        <RefreshScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={PAGE_CONTENT}
+        >
+          {content}
+        </RefreshScrollView>
+      )}
     </StackScreen>
   );
 }

@@ -22,7 +22,7 @@ function ApproveDialog({ actions }: Readonly<Props>) {
       message={
         <Stack spacing={1.5}>
           <DialogContentText>{t('crm.leadResearch.approveBody')}</DialogContentText>
-          <Stack spacing={0.25}>
+          <Stack spacing={0.5}>
             <FormControlLabel
               control={
                 <Checkbox

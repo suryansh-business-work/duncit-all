@@ -7,6 +7,7 @@ import {
 } from '@duncit/forms/schemas';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { EmptyState } from '@/components/EmptyState';
 import type { ConnectionAction, PartnerIntegration } from '@/hooks/useBrandIntegrations';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -42,26 +43,27 @@ export function ProviderSection({
   return (
     <YStack gap={12} testID={`integrations-${key}`}>
       <XStack alignItems="center" justifyContent="space-between" gap={12}>
-        <YStack flex={1} gap={2}>
-          <Text role="heading" fontSize={17} fontWeight="700" color="$color">
-            {title}
-          </Text>
-          <Text fontSize={13} color="$muted">
-            {integrationIntro(t, provider)}
-          </Text>
-        </YStack>
+        <Text role="heading" flex={1} fontSize={17} fontWeight="700" color="$color">
+          {title}
+        </Text>
         <DuncitButton
           label={t('partners.integrations.add')}
+          accessibilityLabel={`${t('partners.integrations.add')}, ${title}`}
           size="sm"
           icon={<MaterialIcons name="add" size={16} color={onPrimary} />}
           testID={`integrations-add-${key}`}
           onPress={onAdd}
         />
       </XStack>
+      <Text fontSize={13} color="$muted">
+        {integrationIntro(t, provider)}
+      </Text>
       {connections.length === 0 ? (
-        <Text fontSize={13} color="$muted" testID={`integrations-${key}-empty`}>
-          {t('partners.integrations.empty', { vars: { provider: title } })}
-        </Text>
+        <EmptyState
+          testID={`integrations-${key}-empty`}
+          icon={provider === 'SHIPROCKET' ? 'local-shipping' : 'account-balance-wallet'}
+          title={t('partners.integrations.empty', { vars: { provider: title } })}
+        />
       ) : null}
       {connections.map((connection) => (
         <ConnectionCard

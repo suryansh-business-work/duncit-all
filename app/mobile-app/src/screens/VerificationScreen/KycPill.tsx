@@ -17,6 +17,8 @@ interface Props {
   selected?: boolean;
   /** Set for an option of a choice row: it is announced as a radio. */
   radio?: boolean;
+  /** The card's main action: filled, and as wide as its row. */
+  cta?: boolean;
 }
 
 /**
@@ -32,8 +34,11 @@ export function KycPill({
   icon,
   selected = false,
   radio = false,
+  cta = false,
 }: Readonly<Props>) {
-  const { primary } = useThemeColors();
+  const { primary, onPrimary } = useThemeColors();
+  const filled = selected || cta;
+  const ink = filled ? onPrimary : primary;
   const inert = busy || disabled;
   return (
     <XStack
@@ -45,19 +50,21 @@ export function KycPill({
       aria-checked={radio ? selected : undefined}
       onPress={inert ? undefined : onPress}
       alignItems="center"
+      justifyContent="center"
+      flexGrow={cta ? 1 : 0}
       gap={spacing.sm}
       paddingHorizontal={16}
       height={44}
       borderRadius={999}
       borderWidth={1}
       borderColor="$primary"
-      backgroundColor={selected ? '$primary' : 'transparent'}
+      backgroundColor={filled ? '$primary' : 'transparent'}
       opacity={inert ? 0.6 : 1}
       pressStyle={PRESS_STYLE.control}
     >
-      {busy ? <Spinner size="small" color={primary} /> : null}
-      {!busy && icon ? <MaterialIcons name={icon} size={16} color={primary} /> : null}
-      <Text fontSize={14} fontWeight="600" color={selected ? '$onPrimary' : '$accent'}>
+      {busy ? <Spinner size="small" color={ink} /> : null}
+      {!busy && icon ? <MaterialIcons name={icon} size={16} color={ink} /> : null}
+      <Text fontSize={14} fontWeight="600" color={filled ? '$onPrimary' : '$accent'}>
         {label}
       </Text>
     </XStack>

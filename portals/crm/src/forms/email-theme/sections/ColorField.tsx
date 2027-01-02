@@ -33,7 +33,7 @@ export default function ColorField({ name, label, hint }: Readonly<Props>) {
             sx={(theme) => ({
               width: 40,
               height: 40,
-              p: 0.25,
+              p: 0.5,
               flexShrink: 0,
               cursor: 'pointer',
               border: `1px solid ${theme.palette.divider}`,

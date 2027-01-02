@@ -8,7 +8,9 @@ import { alpha } from '@mui/material/styles';
 import { DuncitButton } from '@duncit/buttons';
 import PaymentLottie from '../../../components/PaymentLottie';
 import ConfettiOverlay from '../../../components/ConfettiOverlay';
+import { RISE_IN_SX } from '../../../components/motion/riseChildren';
 import TwoToneHeading from '../../../components/TwoToneHeading';
+import PinnedBottomBar, { PINNED_BAR_ROOM } from '../../../components/PinnedBottomBar';
 import { SuccessPodCard, SuccessReceiptCard } from '../SuccessDetails';
 import { formatMoney } from '../checkoutMath';
 import { parseApiError } from '../../../utils/parseApiError';
@@ -85,11 +87,12 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
 
   return (
     <Box
-      sx={{ maxWidth: 540, mx: 'auto', minHeight: '100%', display: 'grid', alignItems: 'center', py: 2 }}
+      sx={{ maxWidth: 540, mx: 'auto', minHeight: '100%', display: 'grid', alignItems: 'center', pt: 2, pb: PINNED_BAR_ROOM }}
       data-testid="checkout-success"
     >
       <ConfettiOverlay open={confetti} onClose={() => setConfetti(false)} />
-      <Stack spacing={2} sx={{ textAlign: 'center' }}>
+      {/* On the column, not the page: a transform up there would move the confetti. */}
+      <Stack spacing={2} sx={{ textAlign: 'center', ...RISE_IN_SX }}>
         <Box
           sx={(theme) => ({
             width: 96,
@@ -153,7 +156,7 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
               {t('mweb.checkout.downloadInvoice')}
             </DuncitButton>
           )}
-          <Stack direction="row" spacing={1.25}>
+          <PinnedBottomBar testId="success-nav">
             <DuncitButton
               fullWidth
               variant="outlined"
@@ -172,7 +175,7 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
             >
               {profileAction}
             </DuncitButton>
-          </Stack>
+          </PinnedBottomBar>
         </Stack>
       </Stack>
     </Box>

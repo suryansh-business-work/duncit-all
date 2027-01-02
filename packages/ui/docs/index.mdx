@@ -62,6 +62,8 @@ exports:
   - 'playMessagePing'
   - 'mergeSx'
   - 'floatingSurfaceSx'
+  - 'PinnedAction'
+  - 'PinnedActionProvider'
   - 'FLOATING_BAR_BOTTOM'
   - 'FLOATING_BAR_BASE'
   - 'VENUE_TOAST_ROOM_VAR'
@@ -565,6 +567,8 @@ row, keep using `actionsColumn` from `@duncit/table`.
 | `FLOATING_BAR_BOTTOM` | `string` | The CSS `bottom` of a bar floating above the bottom menu, and above mWeb's venue requests card while it shows. |
 | `FLOATING_BAR_BASE` | `string` | The same without the card's room: where that card itself stands. |
 | `VENUE_TOAST_ROOM_VAR` | `string` | The CSS variable the venue requests card publishes its room in. |
+| `PinnedActionProvider` | `{ bar, children }` from `@duncit/ui/pinned-action` | Names the floating bar a host draws main actions on. |
+| `PinnedAction` | `{ testId, children }` from `@duncit/ui/pinned-action` | A shared form's main action: on the host's bar, or in place when there is no provider. |
 | `RICH_TEXT_BODY_SX` | `SxProps<Theme>` | How authored rich-text HTML looks when printed read-only. See below. |
 
 ## `StatusChip` — the default map has already drifted

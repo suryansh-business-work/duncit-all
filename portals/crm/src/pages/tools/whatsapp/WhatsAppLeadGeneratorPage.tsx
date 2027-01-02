@@ -35,11 +35,11 @@ export default function WhatsAppLeadGeneratorPage() {
     <Box sx={{ p: { xs: 2, md: 3 } }}>
       <Stack
         direction="row"
-        spacing={1.25}
+        spacing={1}
         useFlexGap
         sx={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', mb: 2 }}
       >
-        <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <WhatsAppIcon color="success" />
           <Typography component="h1" variant="h5" sx={{ fontWeight: 800 }}>
             {t('shell.nav.whatsappLeadGenerator')}

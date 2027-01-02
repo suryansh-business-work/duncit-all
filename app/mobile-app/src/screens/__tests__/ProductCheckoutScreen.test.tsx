@@ -1,4 +1,6 @@
+import { motion } from '@duncit/auth-tokens';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { Animated } from 'react-native';
 
 import { ProductCheckoutScreen } from '@/screens/ProductCheckoutScreen';
 import { useProductCheckout } from '@/hooks/useProductCheckout';
@@ -161,6 +163,11 @@ beforeEach(() => {
   (graphqlRequest as jest.Mock).mockResolvedValue({ myAddresses: [] });
 });
 
+/** How many whole bodies have risen in (PageRise) since the spy was set or cleared. */
+const rises = (timing: jest.SpyInstance) =>
+  timing.mock.calls.filter(([, config]) => config.duration === motion.base && config.delay === 0)
+    .length;
+
 describe('ProductCheckoutScreen', () => {
   it('shows the empty state and routes back to the cart when no lines remain', () => {
     useCartStore.setState({ lines: [], hydrated: true });
@@ -291,11 +298,16 @@ describe('ProductCheckoutScreen', () => {
       lines: [line(), line({ pod_id: 'p2', product_id: 'b', product_name: 'Beta Mug' })],
       hydrated: true,
     });
+    const timing = jest.spyOn(Animated, 'timing');
     renderWithProviders(<ProductCheckoutScreen />);
     fill();
+    timing.mockClear();
     fireEvent.press(screen.getByTestId('checkout-submit'));
     await waitFor(() => expect(payProduct).toHaveBeenCalled());
     await waitFor(() => expect(screen.getByTestId('checkout-success')).toBeOnTheScreen());
+    // The success view rises in as it replaces the form.
+    expect(rises(timing)).toBe(1);
+    timing.mockRestore();
     // EVERY cart line (all pods) is cleared on success — one combined payment.
     expect(useCartStore.getState().lines).toEqual([]);
     expect(screen.getByText('My orders')).toBeOnTheScreen();

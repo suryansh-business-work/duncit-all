@@ -16,7 +16,7 @@ export default function ColumnMappingStep({ fields, headers, mapping, onChange }
   const { t } = useTranslation();
   const set = (field: string, header: string) => onChange({ ...mapping, [field]: header });
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1}>
       <Typography variant="body2" sx={{
         color: "text.secondary"
       }}>

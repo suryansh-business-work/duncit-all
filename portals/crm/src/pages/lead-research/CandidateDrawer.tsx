@@ -35,11 +35,11 @@ function CandidateBody({ candidate, results, busy, onApprove, onReject }: Readon
       <Stack spacing={2.5} sx={{ p: 2, overflowY: 'auto', flex: 1 }}>
         <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
           <QualityScoreRing score={candidate.score} tone={candidate.tone} label={candidate.classification_label} size="large" />
-          <Stack spacing={0.75} sx={{ minWidth: 0 }}>
+          <Stack spacing={1} sx={{ minWidth: 0 }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               {candidate.classification_label || t('crm.leadQuality.notScored')}
             </Typography>
-            <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+            <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
               <QualificationChip value={candidate.qualification} />
               <CandidateStatusChip value={candidate.status} />
             </Stack>

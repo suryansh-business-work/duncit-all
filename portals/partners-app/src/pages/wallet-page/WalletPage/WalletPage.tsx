@@ -62,7 +62,7 @@ export default function WalletPage() {
   const withdrawals = data?.myWithdrawals ?? [];
 
   return (
-    <Stack data-testid="wallet-page" spacing={2.25} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
+    <Stack data-testid="wallet-page" spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
       <PageHeader
         icon={<AccountBalanceWalletIcon color="primary" />}
         title={t('partners.walletPage.title')}
@@ -113,7 +113,7 @@ export default function WalletPage() {
                 sx={{
                   color: "text.secondary",
                   display: 'block',
-                  mt: 0.75
+                  mt: 1
                 }}>
                 {t('withdraw.ledger.minimumBlocked', { vars: { amount: `${currency}${minWithdrawal.toFixed(2)}` } })}
               </Typography>

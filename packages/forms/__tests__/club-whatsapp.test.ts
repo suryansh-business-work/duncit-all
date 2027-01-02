@@ -2,6 +2,15 @@ import { describe, expect, it } from 'vitest';
 
 import {
   CLUB_WA_BLANK_DESTINATION,
+  CLUB_WA_VIEW_TITLE_KEY,
+  CLUB_WA_VIEWS,
+  clubWaGroupsCaption,
+  clubWaLogCaption,
+  clubWaStatusCaption,
+  clubWaTriggersCaption,
+  clubWaViewOf,
+  clubWaViewOfErrors,
+  isClubWaFormView,
   CLUB_WA_TRIGGERS,
   clubWaFollowerMessageDefaults,
   clubWaFollowerMessages,
@@ -159,5 +168,48 @@ describe('the follower update rules', () => {
   it('leaves the link out when there is none, so the club page is used', () => {
     expect(toClubWaFollowerMessageInput({ update: 'Gate 2 this Sunday', link: '' })).toEqual({ update: 'Gate 2 this Sunday' });
     expect(toClubWaFollowerMessageInput({ update: 'Gate 2 this Sunday', link: 'https://x.com' })).toEqual({ update: 'Gate 2 this Sunday', link: 'https://x.com' });
+  });
+});
+
+describe('the WhatsApp hub pages', () => {
+  const words: Translate = (key, options) => (options?.vars ? `${key}:${Object.values(options.vars).join(',')}` : key);
+
+  it('names every page and reads only a page it knows', () => {
+    for (const view of CLUB_WA_VIEWS) {
+      expect(CLUB_WA_VIEW_TITLE_KEY[view]).toMatch(/^directory\.clubs\.whatsapp\./);
+      expect(clubWaViewOf(view)).toBe(view);
+    }
+    expect(clubWaViewOf('nope')).toBeNull();
+    expect(clubWaViewOf(null)).toBeNull();
+  });
+
+  it('keeps the form on the hub and its four settings pages only', () => {
+    expect([null, ...CLUB_WA_VIEWS].filter(isClubWaFormView)).toEqual([null, 'groups', 'announce', 'followers', 'templates']);
+  });
+
+  it('opens the page that holds a refused field, staying put when the open one does', () => {
+    expect(clubWaViewOfErrors({ destinations: {} }, null)).toBe('groups');
+    expect(clubWaViewOfErrors({ triggers: {} }, null)).toBe('announce');
+    expect(clubWaViewOfErrors({ follower_update_mode: {} }, null)).toBe('followers');
+    expect(clubWaViewOfErrors({ follower_update_every: {} }, null)).toBe('followers');
+    expect(clubWaViewOfErrors({ announcement_template: {} }, null)).toBe('templates');
+    expect(clubWaViewOfErrors({ destinations: {}, welcome_template: {} }, 'templates')).toBe('templates');
+    expect(clubWaViewOfErrors({}, 'announce')).toBe('announce');
+  });
+
+  it('sums up the groups by how many there are and how the primary one stands', () => {
+    const on = { primary: true, enabled: true };
+    expect(clubWaGroupsCaption(words, [])).toBe('directory.clubs.whatsapp.hub.groupCount:0');
+    expect(clubWaGroupsCaption(words, [on])).toBe('directory.clubs.whatsapp.hub.oneGroup · directory.clubs.whatsapp.primary, directory.clubs.whatsapp.groupOn');
+    expect(clubWaGroupsCaption(words, [{ primary: false, enabled: true }, { primary: true, enabled: false }])).toBe(
+      'directory.clubs.whatsapp.hub.groupCount:2 · directory.clubs.whatsapp.primary',
+    );
+  });
+
+  it('sums up what is announced, what waits and how much was sent', () => {
+    expect(clubWaTriggersCaption(words, [{ enabled: true }, { enabled: false }])).toBe('directory.clubs.whatsapp.hub.triggerCount:1,2');
+    expect(clubWaStatusCaption(words, { pending: 2, suppressed: 1 })).toBe('directory.clubs.whatsapp.pending 2 · directory.clubs.whatsapp.suppressed 1');
+    expect(clubWaLogCaption(words, 1)).toBe('directory.clubs.whatsapp.hub.oneMessage');
+    expect(clubWaLogCaption(words, 12)).toBe('directory.clubs.whatsapp.hub.messageCount:12');
   });
 });

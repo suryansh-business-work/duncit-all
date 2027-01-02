@@ -48,7 +48,7 @@ export default function AssistantMessage({ message, live, onRegenerate }: Readon
         <ToolChips items={tools} />
         {text ? <AnswerMarkdown text={text} /> : null}
         {streaming && !text && (
-          <Stack spacing={0.75} aria-label={t('intel.chat.thinking')}>
+          <Stack spacing={1} aria-label={t('intel.chat.thinking')}>
             <Typography variant="caption" color="text.secondary">
               {t('intel.chat.thinking')}
             </Typography>

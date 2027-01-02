@@ -9,6 +9,7 @@ import { FoodItemDetails } from '@/components/details/venue-food/FoodItemDetails
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
 import { useVenueDetails } from '@/hooks/useHostsVenues';
@@ -60,8 +61,7 @@ export function VenueFoodItemScreen() {
           paddingBottom: spacing.xxl,
         }}
       >
-        <FoodItemDetails venue={venue} item={item} />
-        {backToMenu}
+        <FoodItemDetails venue={venue} item={item} action={backToMenu} />
       </RefreshScrollView>
     );
   } else if (error && !venue) {
@@ -89,7 +89,7 @@ export function VenueFoodItemScreen() {
 
   return (
     <StackScreen title={t('mweb.venueFood.item.title')} testID="food-item-screen">
-      {body}
+      <ScreenFooterProvider>{body}</ScreenFooterProvider>
     </StackScreen>
   );
 }

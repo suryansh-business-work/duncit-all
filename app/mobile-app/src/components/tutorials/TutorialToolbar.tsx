@@ -89,6 +89,7 @@ function TutorialSearch({
           tabIndex={0}
           aria-label={t('mweb.tutorials.clearSearch')}
           onPress={() => setText('')}
+          pressStyle={PRESS_STYLE.ghost}
           width={44}
           height={44}
           alignItems="center"

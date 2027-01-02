@@ -1,6 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
-import { radii, spacing } from '@duncit/auth-tokens';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { SPACE_TABLE, spaceSummary, type VenueSpaceValues } from '@duncit/forms/schemas';
 
@@ -18,7 +18,7 @@ interface IconProps {
 }
 
 function RowIcon({ testID, icon, label, disabled, onPress }: Readonly<IconProps>) {
-  const { muted } = useThemeColors();
+  const { muted, danger } = useThemeColors();
   return (
     <XStack
       testID={testID}
@@ -34,7 +34,7 @@ function RowIcon({ testID, icon, label, disabled, onPress }: Readonly<IconProps>
       pressStyle={PRESS_STYLE.inline}
       onPress={disabled ? undefined : onPress}
     >
-      <MaterialIcons name={icon} size={22} color={muted} />
+      <MaterialIcons name={icon} size={22} color={icon === 'delete-outline' ? danger : muted} />
     </XStack>
   );
 }
@@ -57,10 +57,10 @@ export function SpaceRow({ space, index, busy, onEdit, onRemove, onAi }: Readonl
   return (
     <YStack
       testID={`space-${index}`}
-      padding={spacing.md}
+      paddingVertical={spacing.md}
       gap={spacing.xs}
-      borderRadius={radii.md}
-      borderWidth={1}
+      // A hairline between rows of the one list, none above the first.
+      borderTopWidth={index > 0 ? 1 : 0}
       borderColor="$borderColor"
     >
       <XStack gap={12} alignItems="center">

@@ -36,7 +36,7 @@ export default function MediaTable({ view, folder, onOpen, refetchRef }: Readonl
         type: 'text',
         valueGetter: (r) => r.name,
         cellRenderer: (r) => (
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', minWidth: 0 }}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0 }}>
             {r.favorite && <StarIcon fontSize="inherit" color="warning" aria-label={t('intel.media.favorite')} />}
             <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>
               {r.name}

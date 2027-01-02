@@ -58,6 +58,7 @@ export function VenueStudioPods({ state, testID, rows, emptyKey }: Readonly<Prop
       ) : null}
       <StudioPodsSection
         variant="VENUE"
+        carded
         state={state}
         testID={testID}
         rows={rows}

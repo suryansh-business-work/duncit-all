@@ -34,7 +34,7 @@ export function ManualLogList({ groups, people, canChange, onEdit, onDelete }: R
           >
             {formatDate(day)} · {t('crm.manualLogs.count', { count: entries.length })}
           </Typography>
-          <Stack spacing={1.25} sx={{ mt: 1 }}>
+          <Stack spacing={1} sx={{ mt: 1 }}>
             {entries.map((log) => (
               <ManualLogCard
                 key={logKey(log)}

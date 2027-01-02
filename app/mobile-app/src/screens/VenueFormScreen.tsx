@@ -8,6 +8,7 @@ import type { RegisterVenueMode } from '@duncit/forms/schemas';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { PublishPageCard } from '@/components/public-page';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { StackScreen } from '@/components/StackScreen';
 import { VenueRegistrationForm } from '@/components/venue-registration/VenueRegistrationForm';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -81,51 +82,53 @@ export function VenueFormScreen() {
 
   return (
     <StackScreen title={title} testID="venue-form-screen">
-      <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack
-          gap={spacing.lg}
-          paddingTop={spacing.sm}
-          paddingHorizontal={spacing.screen}
-          paddingBottom={48}
-        >
-          <Text fontSize={13} color="$muted">
-            {t('partners.registerVenuePage.completeEachSection')}
-          </Text>
-          {error ? (
-            <LoadErrorNotice
-              testID="venue-form-load-error"
-              message={error}
-              onRetry={() => fireAndForget(refetch())}
-            />
-          ) : null}
-          {!record && !error ? (
-            <Spinner
-              role="progressbar"
-              aria-label={t('mweb.a11y.loading')}
-              testID="venue-form-loading"
-              color="$primary"
-            />
-          ) : null}
-          {record?.notFound ? (
-            <Text role="alert" testID="venue-form-not-found" fontSize={14} color="$danger">
-              {t('partners.page.thisVenueRegistrationWasNotFound')}
+      <ScreenFooterProvider>
+        <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+          <YStack
+            gap={spacing.lg}
+            paddingTop={spacing.sm}
+            paddingHorizontal={spacing.screen}
+            paddingBottom={48}
+          >
+            <Text fontSize={13} color="$muted">
+              {t('partners.registerVenuePage.completeEachSection')}
             </Text>
-          ) : null}
-          {venue ? <StatusNote venue={venue} /> : null}
-          {venue?.status === 'APPROVED' ? (
-            <PublishPageCard kind="VENUE" refId={venue.id} title={venue.venue_name ?? ''} />
-          ) : null}
-          {record && !record.notFound ? (
-            // A venue that moves on (submitted, then approved) opens in its new mode.
-            <VenueRegistrationForm
-              key={`${venue?.id ?? NEW_VENUE}-${venue?.status ?? ''}`}
-              record={record}
-              mode={modeOf(venue?.status)}
-              onSubmitted={(id) => navigation.replace('VenueForm', { venueId: id })}
-            />
-          ) : null}
-        </YStack>
-      </RefreshScrollView>
+            {error ? (
+              <LoadErrorNotice
+                testID="venue-form-load-error"
+                message={error}
+                onRetry={() => fireAndForget(refetch())}
+              />
+            ) : null}
+            {!record && !error ? (
+              <Spinner
+                role="progressbar"
+                aria-label={t('mweb.a11y.loading')}
+                testID="venue-form-loading"
+                color="$primary"
+              />
+            ) : null}
+            {record?.notFound ? (
+              <Text role="alert" testID="venue-form-not-found" fontSize={14} color="$danger">
+                {t('partners.page.thisVenueRegistrationWasNotFound')}
+              </Text>
+            ) : null}
+            {venue ? <StatusNote venue={venue} /> : null}
+            {venue?.status === 'APPROVED' ? (
+              <PublishPageCard kind="VENUE" refId={venue.id} title={venue.venue_name ?? ''} />
+            ) : null}
+            {record && !record.notFound ? (
+              // A venue that moves on (submitted, then approved) opens in its new mode.
+              <VenueRegistrationForm
+                key={`${venue?.id ?? NEW_VENUE}-${venue?.status ?? ''}`}
+                record={record}
+                mode={modeOf(venue?.status)}
+                onSubmitted={(id) => navigation.replace('VenueForm', { venueId: id })}
+              />
+            ) : null}
+          </YStack>
+        </RefreshScrollView>
+      </ScreenFooterProvider>
     </StackScreen>
   );
 }

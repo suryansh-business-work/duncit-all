@@ -191,6 +191,7 @@ export const BrandListPage = lazy(() => import('../../pages/brand-list-page'));
 export const BrandDetailsPage = lazy(() => import('../../pages/brand-details-page'));
 // Brand setup, settings and products (@duncit/brand-studio).
 export const BrandStudioPage = lazy(() => import('../../pages/brand-studio-page'));
+export const BrandWizardStudioPage = lazy(() => import('../../pages/brand-wizard-page'));
 export const BrandIntegrationsPage = lazy(() => import('../../pages/brand-integrations-page'));
 export const BrandReturnsPage = lazy(() => import('../../pages/brand-returns-page'));
 export const BrandDeletionRefundsPage = lazy(() => import('../../pages/brand-deletion-refunds-page'));

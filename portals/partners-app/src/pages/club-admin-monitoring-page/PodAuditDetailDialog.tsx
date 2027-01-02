@@ -30,7 +30,7 @@ interface ChangeRowProps {
 /** One tracked field: what it was, then what it became. */
 function ChangeRow({ change, emptyValue }: Readonly<ChangeRowProps>) {
   return (
-    <Stack spacing={0.25}>
+    <Stack spacing={0.5}>
       <Typography variant="caption" sx={{
         fontWeight: 800
       }}>

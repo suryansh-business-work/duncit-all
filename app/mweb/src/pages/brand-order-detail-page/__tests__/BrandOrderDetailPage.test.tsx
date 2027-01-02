@@ -141,6 +141,7 @@ describe('BrandOrderDetailPage', () => {
       'https://app.shiprocket.in/seller/orders/details/SR1',
     );
     expect(screen.getByText('Opens this order in your brand’s ShipRocket account.')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('brand-order-documents'));
     for (const kind of ['LABEL', 'INVOICE', 'MANIFEST']) {
       expect(screen.getByTestId(`brand-order-print-${kind}`)).toBeInTheDocument();
       expect(screen.getByTestId(`brand-order-download-${kind}`)).toBeInTheDocument();
@@ -157,9 +158,11 @@ describe('BrandOrderDetailPage', () => {
       },
     });
     renderPage([orderMock(SHIPPED), fileMock('LABEL', 'label.pdf'), fileMock('INVOICE', 'invoice.pdf')]);
-    fireEvent.click(await screen.findByTestId('brand-order-print-LABEL'));
+    fireEvent.click(await screen.findByTestId('brand-order-documents'));
+    fireEvent.click(screen.getByTestId('brand-order-print-LABEL'));
     await waitFor(() => expect(files.print).toHaveBeenCalledWith('JVBE', 'application/pdf', 'label.pdf'));
-    fireEvent.click(screen.getByTestId('brand-order-download-INVOICE'));
+    fireEvent.click(screen.getByTestId('brand-order-documents'));
+    fireEvent.click(await screen.findByTestId('brand-order-download-INVOICE'));
     await waitFor(() => expect(files.download).toHaveBeenCalledWith('JVBE', 'invoice.pdf', 'application/pdf'));
   });
 
@@ -168,7 +171,8 @@ describe('BrandOrderDetailPage', () => {
       orderMock(SHIPPED),
       { request: { query: BRAND_SHIPMENT_FILE, variables: { ids: ['o1'], kind: 'MANIFEST' } }, error: new Error('No manifest yet') },
     ]);
-    fireEvent.click(await screen.findByTestId('brand-order-print-MANIFEST'));
+    fireEvent.click(await screen.findByTestId('brand-order-documents'));
+    fireEvent.click(screen.getByTestId('brand-order-print-MANIFEST'));
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('No manifest yet'));
     expect(files.print).not.toHaveBeenCalled();
   });

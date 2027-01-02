@@ -39,7 +39,7 @@ export default function SiteSeoFields({ control, fragments }: Readonly<Props>) {
               folder={IMAGE_FOLDER}
               label={t('websiteApp.cms.site.favicon')}
               error={Boolean(fieldState.error)}
-                helperText={fieldState.error?.message}
+                helperText={fieldState.error?.message ?? t('websiteApp.cms.site.faviconHint')}
             />
           )}
         />
@@ -53,16 +53,17 @@ export default function SiteSeoFields({ control, fragments }: Readonly<Props>) {
               folder={IMAGE_FOLDER}
               label={t('websiteApp.cms.site.seoImage')}
               error={Boolean(fieldState.error)}
-                helperText={fieldState.error?.message}
+                helperText={fieldState.error?.message ?? t('websiteApp.cms.site.seoImageHint')}
             />
           )}
         />
       </Stack>
-      <RhfTextField control={control} name="seo_title" label={t('websiteApp.cms.site.seoTitle')} slotProps={{ htmlInput: { maxLength: 160 } }} />
+      <RhfTextField control={control} name="seo_title" label={t('websiteApp.cms.site.seoTitle')} hint={t('websiteApp.cms.site.seoTitleHint')} slotProps={{ htmlInput: { maxLength: 160 } }} />
       <RhfTextField
         control={control}
         name="seo_description"
         label={t('websiteApp.cms.site.seoDescription')}
+        hint={t('websiteApp.cms.site.seoDescriptionHint')}
         multiline
         minRows={2}
         slotProps={{ htmlInput: { maxLength: 320 } }}
@@ -70,7 +71,7 @@ export default function SiteSeoFields({ control, fragments }: Readonly<Props>) {
       <SeoSharingFields control={control} />
       {fragments.length > 0 && (
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-          <RhfTextField control={control} name="header_fragment_id" select label={t('websiteApp.cms.site.header')}>
+          <RhfTextField control={control} name="header_fragment_id" select label={t('websiteApp.cms.site.header')} hint={t('websiteApp.cms.site.headerHint')}>
             <MenuItem value="">{t('websiteApp.cms.site.none')}</MenuItem>
             {headers.map((f) => (
               <MenuItem key={f.id} value={f.id}>
@@ -78,7 +79,7 @@ export default function SiteSeoFields({ control, fragments }: Readonly<Props>) {
               </MenuItem>
             ))}
           </RhfTextField>
-          <RhfTextField control={control} name="footer_fragment_id" select label={t('websiteApp.cms.site.footer')}>
+          <RhfTextField control={control} name="footer_fragment_id" select label={t('websiteApp.cms.site.footer')} hint={t('websiteApp.cms.site.footerHint')}>
             <MenuItem value="">{t('websiteApp.cms.site.none')}</MenuItem>
             {footers.map((f) => (
               <MenuItem key={f.id} value={f.id}>

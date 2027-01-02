@@ -74,7 +74,7 @@ export default function StudioSwitcher({ roles, products, active }: Readonly<Pro
         sx={{
           width: '100%',
           justifyContent: 'flex-start',
-          gap: 1.25,
+          gap: 1,
           px: 1.5,
           py: 1,
           borderRadius: 2,

@@ -131,7 +131,7 @@ export default function ExcelImportDialog({ open, entity, title, onClose, onImpo
             )}
             <Divider />
             <input ref={inputRef} type="file" accept=".xlsx,.xls,.csv,text/csv" hidden onChange={(e) => onFile(e.target.files?.[0] ?? null)} />
-            <Stack direction="row" spacing={1.25} sx={{
+            <Stack direction="row" spacing={1} sx={{
               alignItems: "center"
             }}>
               <DuncitButton variant="outlined" startIcon={<CloudUploadIcon />} onClick={() => inputRef.current?.click()} disabled={inspecting}>

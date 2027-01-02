@@ -60,7 +60,7 @@ export default function SurveyStepper({ survey, initialAnswers, submitting, onSu
           {sections.map((s) => <Step key={s.title}><StepLabel>{s.title}</StepLabel></Step>)}
         </Stepper>
       )}
-      <Stack spacing={1.75}>
+      <Stack spacing={2}>
         <Typography component="h2" variant="subtitle1" sx={{
           fontWeight: 800
         }}>{active.title}</Typography>

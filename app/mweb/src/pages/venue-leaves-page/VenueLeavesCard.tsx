@@ -9,6 +9,7 @@ import SaveRoundedIcon from '@mui/icons-material/SaveRounded';
 import { formatDay } from '@duncit/app-settings';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { fireAndForget, logs } from '@duncit/logs';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { parseApiError, toggleDayKey } from '@duncit/utils';
 import DateField from '../../components/DateField';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -114,23 +115,25 @@ export default function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly
               ))}
             </Stack>
           )}
-          {feedback && (
-            <Alert severity={feedback.ok ? 'success' : 'error'} role={feedback.ok ? 'status' : 'alert'} data-testid="venue-leaves-feedback">
-              {feedback.text}
-            </Alert>
-          )}
-          <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
-            <DuncitButton
-              variant="contained"
-              startIcon={<SaveRoundedIcon />}
-              loading={saving}
-              disabled={!dirty || saving}
-              onClick={() => fireAndForget(save(), logs.mWeb, 'venueLeaves', 'save')}
-              data-testid="venue-leaves-save"
-            >
-              {saving ? t('shell.common.saving') : t('partners.venueSetup.saveLeaves')}
-            </DuncitButton>
-          </Stack>
+          <PinnedAction testId="venue-leaves-bar">
+            {feedback && (
+              <Alert severity={feedback.ok ? 'success' : 'error'} role={feedback.ok ? 'status' : 'alert'} data-testid="venue-leaves-feedback">
+                {feedback.text}
+              </Alert>
+            )}
+            <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
+              <DuncitButton
+                variant="contained"
+                startIcon={<SaveRoundedIcon />}
+                loading={saving}
+                disabled={!dirty || saving}
+                onClick={() => fireAndForget(save(), logs.mWeb, 'venueLeaves', 'save')}
+                data-testid="venue-leaves-save"
+              >
+                {saving ? t('shell.common.saving') : t('partners.venueSetup.saveLeaves')}
+              </DuncitButton>
+            </Stack>
+          </PinnedAction>
         </Stack>
       </CardContent>
     </Card>

@@ -11,6 +11,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
 import { OrderDetailTimeline } from '@/components/order-detail/OrderDetailTimeline';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { SectionHeader } from '@/components/SectionHeader';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
@@ -71,10 +72,13 @@ export function VenueFoodOrderScreen() {
   // The "rate your order" link (`?feedback=1`) lands on the rating form, once, when it is drawn.
   const scroll = useRef<ScrollView>(null);
   const landOnFeedback = useRef(!!route.params?.feedback);
+  const feedbackY = useRef(0);
+  const showFeedback = () => scroll.current?.scrollTo({ y: feedbackY.current, animated: true });
   const onFeedbackLayout = (y: number) => {
+    feedbackY.current = y;
     if (!landOnFeedback.current) return;
     landOnFeedback.current = false;
-    scroll.current?.scrollTo({ y, animated: true });
+    showFeedback();
   };
 
   const menuVenueId = order?.venue_id ?? venueId;
@@ -153,6 +157,7 @@ export function VenueFoodOrderScreen() {
           paid={paid}
           onChanged={reload}
           onFeedbackLayout={onFeedbackLayout}
+          onFeedbackInvalid={showFeedback}
         />
         {backToMenu}
       </RefreshScrollView>
@@ -182,7 +187,7 @@ export function VenueFoodOrderScreen() {
 
   return (
     <StackScreen title={t('mweb.venueFood.order.title')} testID="food-order-screen">
-      {body}
+      <ScreenFooterProvider>{body}</ScreenFooterProvider>
       <RazorpayWebView {...checkout.gateway} />
     </StackScreen>
   );

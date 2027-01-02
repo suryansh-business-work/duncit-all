@@ -25,6 +25,8 @@ interface Props {
   venueName: string;
   /** The venue has tables saved — the stickers print the saved list. */
   hasSavedTables: boolean;
+  /** Off where a section row above already names the block. */
+  titled?: boolean;
 }
 
 /**
@@ -38,6 +40,7 @@ export function FoodMenuTables({
   venueId,
   venueName,
   hasSavedTables,
+  titled = true,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const [count, setCount] = useState('');
@@ -72,9 +75,11 @@ export function FoodMenuTables({
 
   return (
     <YStack gap={10} testID="food-menu-tables">
-      <Text role="heading" fontSize={15} fontWeight="700" color="$color">
-        {t('venueFoodOwner.tables.title')}
-      </Text>
+      {titled ? (
+        <Text role="heading" fontSize={15} fontWeight="700" color="$color">
+          {t('venueFoodOwner.tables.title')}
+        </Text>
+      ) : null}
       <Text fontSize={12} color="$muted">
         {t('venueFoodOwner.tables.intro')}
       </Text>

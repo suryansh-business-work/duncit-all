@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Text } from 'tamagui';
 
+import { PinnedActions } from '@/components/PinnedActions';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { VenuePricingInput } from '@/generated/graphql/graphql';
@@ -98,23 +99,25 @@ export function PriceRulesForm({ saved, regular, onSave }: Readonly<Props>) {
     <SurfaceCard gap={16} testID="venue-price-rules-card">
       <PriceRulesSection control={rulesForm.control} />
       <DateOverridesSection control={overridesForm.control} />
-      {error ? (
-        <Text testID="venue-price-rules-error" role="alert" fontSize={13} color="$danger">
-          {error}
-        </Text>
-      ) : null}
-      {done ? (
-        <Text testID="venue-price-rules-saved" role="status" fontSize={13} color="$success">
-          {t('venuePricing.part.saved')}
-        </Text>
-      ) : null}
-      <PrimaryButton
-        testID="venue-price-rules-save"
-        label={t('venuePricing.part.save')}
-        onPress={() => fireAndForget(submit())}
-        disabled={!dirty || saving}
-        loading={saving}
-      />
+      <PinnedActions>
+        {error ? (
+          <Text testID="venue-price-rules-error" role="alert" fontSize={13} color="$danger">
+            {error}
+          </Text>
+        ) : null}
+        {done ? (
+          <Text testID="venue-price-rules-saved" role="status" fontSize={13} color="$success">
+            {t('venuePricing.part.saved')}
+          </Text>
+        ) : null}
+        <PrimaryButton
+          testID="venue-price-rules-save"
+          label={t('venuePricing.part.save')}
+          onPress={() => fireAndForget(submit())}
+          disabled={!dirty || saving}
+          loading={saving}
+        />
+      </PinnedActions>
     </SurfaceCard>
   );
 }

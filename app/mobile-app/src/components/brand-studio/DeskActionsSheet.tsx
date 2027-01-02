@@ -22,6 +22,8 @@ interface Props<Key extends string> {
   items: readonly DeskAction<Key>[];
   onPick: (key: Key) => void;
   onClose: () => void;
+  /** A line under the actions, e.g. why one is off; shown as `<id>-actions-hint`. */
+  hint?: string;
   /** `<id>-actions-sheet` and `<id>-action-<key>`. */
   testID: string;
 }
@@ -32,6 +34,7 @@ export function DeskActionsSheet<Key extends string>({
   items,
   onPick,
   onClose,
+  hint,
   testID,
 }: Readonly<Props<Key>>) {
   const { t } = useTranslation();
@@ -70,6 +73,11 @@ export function DeskActionsSheet<Key extends string>({
             </XStack>
           );
         })}
+        {hint ? (
+          <Text fontSize={13} color="$muted" paddingTop={8} testID={`${testID}-actions-hint`}>
+            {hint}
+          </Text>
+        ) : null}
       </YStack>
     </DuncitDialog>
   );

@@ -51,7 +51,7 @@ export function RentalTermsConsent({ rentals }: Readonly<{ rentals: CheckoutRent
           role="link"
           tabIndex={0}
           onPress={() => setOpen(true)}
-          {...PRESS_STYLE}
+          pressStyle={PRESS_STYLE.inline}
           testID="checkout-rental-terms"
         >
           <Text fontSize={13.5} fontWeight="600" color="$accent" textDecorationLine="underline">

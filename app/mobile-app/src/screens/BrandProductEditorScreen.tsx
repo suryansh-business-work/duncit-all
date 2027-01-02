@@ -1,12 +1,10 @@
+import type { ReactNode } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { YStack } from 'tamagui';
-import { spacing } from '@duncit/auth-tokens';
 
 import { ProductReviews } from '@/components/brand-products/detail/ProductReviews';
 import { ListingForm } from '@/components/brand-products/editor/ListingForm';
 import { ProductPage } from '@/components/brand-products/ProductPage';
-import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { useBrandProduct } from '@/hooks/useBrandProduct';
 import type { BrandProduct } from '@/hooks/useBrandProducts';
@@ -16,9 +14,10 @@ import type { RootStackParamList } from '@/navigation/types';
 interface FormProps {
   brandId: string;
   product: BrandProduct | null;
+  below?: ReactNode;
 }
 
-function EditorForm({ brandId, product }: Readonly<FormProps>) {
+function EditorForm({ brandId, product, below }: Readonly<FormProps>) {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   return (
     <ListingForm
@@ -28,6 +27,7 @@ function EditorForm({ brandId, product }: Readonly<FormProps>) {
         navigation.popTo('BrandProducts', { brandId, notice: product ? 'updated' : 'submitted' })
       }
       onOpenPickups={() => navigation.navigate('BrandWarehouses', { brandId })}
+      below={below}
     />
   );
 }
@@ -41,12 +41,15 @@ function EditListing({ brandId, productId }: Readonly<{ brandId: string; product
       title={desk.product?.product_name ?? t('partners.listProductsPage.editProduct')}
       testID="brand-product-editor-screen"
       desk={desk}
+      ownScroll
     >
       {(product) => (
-        <>
-          <EditorForm key={product.id} brandId={brandId} product={product} />
-          <ProductReviews productId={product.id} />
-        </>
+        <EditorForm
+          key={product.id}
+          brandId={brandId}
+          product={product}
+          below={<ProductReviews productId={product.id} />}
+        />
       )}
     </ProductPage>
   );
@@ -66,11 +69,7 @@ export function BrandProductEditorScreen() {
       title={t('partners.listProductsPage.newProduct')}
       testID="brand-product-editor-screen"
     >
-      <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
-          <EditorForm brandId={brandId} product={null} />
-        </YStack>
-      </RefreshScrollView>
+      <EditorForm brandId={brandId} product={null} />
     </StackScreen>
   );
 }

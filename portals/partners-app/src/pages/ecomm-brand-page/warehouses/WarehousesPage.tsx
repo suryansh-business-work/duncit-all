@@ -34,7 +34,7 @@ export default function WarehousesPage() {
   };
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }}>
+    <Stack spacing={2} sx={{ width: '100%' }}>
       <BrandToolHero title={t('partners.warehouses.title')} intro={t('partners.warehouses.intro')} />
       {body()}
     </Stack>

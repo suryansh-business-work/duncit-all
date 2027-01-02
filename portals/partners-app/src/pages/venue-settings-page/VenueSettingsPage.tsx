@@ -78,7 +78,7 @@ export default function VenueSettingsPage() {
   }
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%', pb: 4 }}>
+    <Stack spacing={2} sx={{ width: '100%', pb: 4 }}>
       <Stack spacing={0.5}>
         <Typography variant="h5" component="h1" data-testid="venue-settings-title" sx={{
           fontWeight: 700

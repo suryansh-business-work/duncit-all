@@ -45,7 +45,7 @@ export default function OrdersPage() {
   const openOrder = useCallback((row: OrderRow) => navigate(`/ecomm-brand/orders/${row.id}`), [navigate]);
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }}>
+    <Stack spacing={2} sx={{ width: '100%' }}>
       <BrandToolHero title={t('partners.orders.title')} intro={t('partners.orders.intro')} />
       <Card variant="outlined" sx={{ borderRadius: 2 }}>
         <CardContent>

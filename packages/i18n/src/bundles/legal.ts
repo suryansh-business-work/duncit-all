@@ -229,6 +229,8 @@ export const LEGAL_BUNDLE: NestedCatalogue = {
       colSort: 'Sort',
       slug: 'Slug',
       slugHint: 'lowercase letters, numbers and dashes',
+      titleHint: 'The name members see for this policy.',
+      sortOrderHint: 'Lower numbers show first.',
       sortOrder: 'Sort order',
       content: 'Content',
       colVersions: 'Wordings',

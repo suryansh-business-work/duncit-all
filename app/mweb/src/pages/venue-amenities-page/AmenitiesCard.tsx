@@ -3,6 +3,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { Card, CardContent, Stack, Typography } from '@mui/material';
 import { ownOptionLimitsOf } from '@duncit/forms/schemas';
 import { fireAndForget, logs } from '@duncit/logs';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { useTranslation } from '../../i18n/useTranslation';
 import StudioSearchField from '../studio-options/StudioSearchField';
 import type { LoadedSetup } from '../venue-setup-shared/VenueSetupBody';
@@ -71,14 +72,16 @@ export default function AmenitiesCard({ venue, config, save }: Readonly<LoadedSe
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {t('partners.venueSetup.amenitiesFootnote')}
           </Typography>
-          <SetupSaveBar
-            testId="venue-amenities"
-            saving={status.saving}
-            saved={status.saved}
-            error={status.error}
-            dirty={form.formState.isDirty}
-            onSave={() => fireAndForget(submit(), logs.mWeb, 'venueAmenities', 'save')}
-          />
+          <PinnedAction testId="venue-amenities-bar">
+            <SetupSaveBar
+              testId="venue-amenities"
+              saving={status.saving}
+              saved={status.saved}
+              error={status.error}
+              dirty={form.formState.isDirty}
+              onSave={() => fireAndForget(submit(), logs.mWeb, 'venueAmenities', 'save')}
+            />
+          </PinnedAction>
         </Stack>
       </CardContent>
     </Card>

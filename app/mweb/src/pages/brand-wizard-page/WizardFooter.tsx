@@ -1,0 +1,43 @@
+import { Stack } from '@mui/material';
+import { spacing } from '@duncit/auth-tokens';
+import { DuncitButton } from '@duncit/buttons';
+import { useTranslation } from '../../i18n/useTranslation';
+import type { BrandWizardFrameProps } from './frame.types';
+
+/** Back / Save draft / Next under the open step, Submit above them on Review and
+ * Consent. Native twin: brand-wizard/WizardActions. */
+export default function WizardFooter(props: Readonly<BrandWizardFrameProps['actions']>) {
+  const { index, total, stepKey, locked, busy, canSubmit } = props;
+  const { t } = useTranslation();
+  const isLast = index === total - 1;
+  const editing = !locked && !isLast;
+  const submitStep = editing && (stepKey === 'review' || stepKey === 'consent');
+  return (
+    <Stack spacing={`${spacing.sm}px`}>
+      {submitStep ? (
+        <DuncitButton variant="contained" size="large" fullWidth disabled={busy || !canSubmit} onClick={props.onSubmit} data-testid="brand-wizard-submit">
+          {t('partners.brandWizard.submit')}
+        </DuncitButton>
+      ) : null}
+      <Stack direction="row" spacing={`${spacing.md}px`}>
+        <DuncitButton variant="outlined" color="inherit" size="large" fullWidth disabled={index === 0 || busy} onClick={props.onBack} data-testid="brand-wizard-back">
+          {t('partners.brandWizard.back')}
+        </DuncitButton>
+        {editing ? (
+          <DuncitButton variant="text" size="large" fullWidth loading={busy} onClick={props.onSaveDraft} data-testid="brand-wizard-save-draft" sx={{ bgcolor: 'action.selected' }}>
+            {t('partners.brandWizard.saveDraft')}
+          </DuncitButton>
+        ) : null}
+        {isLast ? (
+          <DuncitButton variant="contained" size="large" fullWidth disabled={busy} onClick={props.onFinish} data-testid="brand-wizard-finish">
+            {t('partners.brandWizard.integration.goToBrand')}
+          </DuncitButton>
+        ) : (
+          <DuncitButton variant={submitStep ? 'outlined' : 'contained'} size="large" fullWidth disabled={busy} onClick={props.onNext} data-testid="brand-wizard-next">
+            {t('partners.brandWizard.next')}
+          </DuncitButton>
+        )}
+      </Stack>
+    </Stack>
+  );
+}

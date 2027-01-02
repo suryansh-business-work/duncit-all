@@ -41,7 +41,7 @@ export default function NearbyResultCard({ item, canRequest, onRequest }: Readon
           >
             {item.name.charAt(0)}
           </Avatar>
-          <Stack sx={{ minWidth: 0 }} spacing={0.25}>
+          <Stack sx={{ minWidth: 0 }} spacing={0.5}>
             <Typography component="h3" sx={{ fontWeight: 700 }} noWrap>
               {item.name}
             </Typography>

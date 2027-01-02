@@ -21,7 +21,7 @@ export default function CronPreview({ cron, timezone }: Readonly<Props>) {
   if (!data) return null;
   const { next, timezone: zone } = data.workflowCronPreview;
   return (
-    <Stack spacing={0.25} data-testid="workflow-cron-preview">
+    <Stack spacing={0.5} data-testid="workflow-cron-preview">
       <Typography variant="overline">{`${t('workflows.schedule.next')} (${zone})`}</Typography>
       {next.map((moment) => (
         <Typography key={moment} variant="body2">

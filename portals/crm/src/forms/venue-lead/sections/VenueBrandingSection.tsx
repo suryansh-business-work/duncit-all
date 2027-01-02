@@ -6,7 +6,7 @@ import { useTranslation } from '@duncit/shell';
 export default function VenueBrandingSection() {
   const { t } = useTranslation();
   return (
-    <Stack spacing={1.75}>
+    <Stack spacing={2}>
       <ImageUploadField
         name="logo_url"
         label={t('crm.forms.venueLogo')}

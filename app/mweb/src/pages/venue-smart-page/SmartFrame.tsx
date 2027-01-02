@@ -10,6 +10,7 @@ import { profileIcon } from '../../components/app-header/profile-drawer/profileI
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
 import { useTranslation } from '../../i18n/useTranslation';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
+import PinnedActionPage from '../../components/PinnedActionPage';
 import { PLANS_PATH, smartOption, type SmartOptionKey } from './smartOptions';
 
 interface Props {
@@ -39,36 +40,38 @@ export default function SmartFrame({ option, info, noFoodMessage, children }: Re
   const item = smartOption(option);
 
   return (
-    <VenuePageFrame
-      icon={profileIcon(STUDIO_OPTION_ICON[item.icon])}
-      title={t(item.labelKey)}
-      info={info}
-      venues={venues}
-      venue={venue}
-      onSelect={selectVenue}
-      loading={loading && !data}
-      error={error}
-      noVenuesMessage={t('mweb.studioOptions.noVenuesYet')}
-    >
-      {venue && (venue.offers_food || !noFoodMessage) ? (
-        <Fragment key={venue.id}>
-          <PlanLock venueId={venue.id} flags={item.featureFlags ?? []} onSeePlans={() => navigate(PLANS_PATH)}>
-            {children(venue.id)}
-          </PlanLock>
-        </Fragment>
-      ) : (
-        <Alert
-          severity="info"
-          data-testid={`venue-${option}-no-food`}
-          action={
-            <DuncitButton size="small" color="inherit" component={RouterLink} to="/venues/food-settings">
-              {t('venueFoodOwner.common.editVenue')}
-            </DuncitButton>
-          }
-        >
-          {noFoodMessage}
-        </Alert>
-      )}
-    </VenuePageFrame>
+    <PinnedActionPage>
+      <VenuePageFrame
+        icon={profileIcon(STUDIO_OPTION_ICON[item.icon])}
+        title={t(item.labelKey)}
+        info={info}
+        venues={venues}
+        venue={venue}
+        onSelect={selectVenue}
+        loading={loading && !data}
+        error={error}
+        noVenuesMessage={t('mweb.studioOptions.noVenuesYet')}
+      >
+        {venue && (venue.offers_food || !noFoodMessage) ? (
+          <Fragment key={venue.id}>
+            <PlanLock venueId={venue.id} flags={item.featureFlags ?? []} onSeePlans={() => navigate(PLANS_PATH)}>
+              {children(venue.id)}
+            </PlanLock>
+          </Fragment>
+        ) : (
+          <Alert
+            severity="info"
+            data-testid={`venue-${option}-no-food`}
+            action={
+              <DuncitButton size="small" color="inherit" component={RouterLink} to="/venues/food-settings">
+                {t('venueFoodOwner.common.editVenue')}
+              </DuncitButton>
+            }
+          >
+            {noFoodMessage}
+          </Alert>
+        )}
+      </VenuePageFrame>
+    </PinnedActionPage>
   );
 }

@@ -18,7 +18,7 @@ export default function ContactBlock({ contact }: Readonly<{ contact: PodRequest
     );
   }
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography variant="subtitle2" component="h3" sx={{ fontWeight: 700 }}>
         {t('podRequests.contactTitle')}
       </Typography>

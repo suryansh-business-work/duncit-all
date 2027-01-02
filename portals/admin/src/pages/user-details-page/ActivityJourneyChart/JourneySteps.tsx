@@ -14,13 +14,13 @@ export function JourneySteps({ steps, stepBg }: Readonly<Props>) {
     <Box sx={{ mt: 1.5, overflowX: 'auto', pb: 0.5 }}>
       <Stack
         direction="row"
-        spacing={1.25}
+        spacing={1}
         sx={{
           alignItems: "stretch",
           minWidth: 'max-content'
         }}>
         {steps.map((event, index) => (
-          <Stack key={event.id} direction="row" spacing={1.25} sx={{
+          <Stack key={event.id} direction="row" spacing={1} sx={{
             alignItems: "center"
           }}>
             <Box
@@ -51,7 +51,7 @@ export function JourneySteps({ steps, stepBg }: Readonly<Props>) {
                 noWrap
                 sx={{
                   fontWeight: 700,
-                  mt: 0.75
+                  mt: 1
                 }}>{pageLabel(event)}</Typography>
               <Typography
                 variant="caption"

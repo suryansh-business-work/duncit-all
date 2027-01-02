@@ -106,6 +106,7 @@ export default function FaqForm({
             control={control}
             name="question"
             label={t('support.faqs.question')}
+            hint={t('support.faqs.questionHint')}
             slotProps={{ htmlInput: { 'data-testid': 'faq-form-question' } }}
             required
           />
@@ -113,6 +114,7 @@ export default function FaqForm({
             control={control}
             name="answer"
             label={t('support.faqs.answer')}
+            hint={t('support.faqs.answerHint')}
             slotProps={{ htmlInput: { 'data-testid': 'faq-form-answer' } }}
             multiline
             minRows={4}
@@ -125,6 +127,7 @@ export default function FaqForm({
               control={control}
               name="sort_order"
               label={t('support.faqs.sortOrder')}
+              hint={t('support.faqs.sortOrderHint')}
               type="number"
               sx={{ width: 160 }}
               fullWidth={false}

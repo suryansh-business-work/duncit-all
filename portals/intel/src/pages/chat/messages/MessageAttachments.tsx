@@ -21,7 +21,7 @@ export default function MessageAttachments({ attachments }: Readonly<{ attachmen
     }
   };
   return (
-    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75, justifyContent: 'flex-end', mt: 0.75, maxWidth: { xs: '92%', md: '75%' } }}>
+    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, justifyContent: 'flex-end', mt: 1, maxWidth: { xs: '92%', md: '75%' } }}>
       {attachments.map((file) => (
         <Chip
           key={file.id}

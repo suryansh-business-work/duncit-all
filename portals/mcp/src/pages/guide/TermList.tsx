@@ -8,7 +8,7 @@ export default function TermList({ terms }: Readonly<{ terms: readonly GuideTerm
   return (
     <Box component="dl" sx={{ m: 0 }}>
       {terms.map((term) => (
-        <Stack key={term.name} spacing={0.25} sx={{ mb: 1.5 }}>
+        <Stack key={term.name} spacing={0.5} sx={{ mb: 1.5 }}>
           <Typography component="dt" variant="body2" sx={{ fontWeight: 'fontWeightBold' }}>
             <code>{term.name}</code>
           </Typography>

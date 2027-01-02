@@ -5,6 +5,7 @@ import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { formatMoney } from '@duncit/utils';
 import TwoToneHeading from '../../components/TwoToneHeading';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 import PinnedBottomBar, { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { CheckoutPaymentRow } from '../checkout-page/queries';
@@ -52,16 +53,16 @@ export default function GiftCardSuccessCard({ payment, gift, recipientEmail, pri
       spacing={2.5}
       sx={{ maxWidth: 540, mx: 'auto', pt: 3, pb: PINNED_BAR_ROOM, textAlign: 'center' }}
     >
-      <Box sx={CHECK_DISC_SX}>
+      <Box sx={{ ...CHECK_DISC_SX, ...RISE_IN_SX }}>
         <CheckRoundedIcon />
       </Box>
-      <Stack spacing={1}>
+      <Stack spacing={1} sx={RISE_IN_SX}>
         <TwoToneHeading lead={t('mweb.giftCards.successTitle')} align="center" />
         <Typography data-testid="gift-card-success-body" variant="body2" sx={{ color: 'text.secondary' }}>
           {body}
         </Typography>
       </Stack>
-      <Card sx={{ p: 2, textAlign: 'left' }}>
+      <Card sx={{ p: 2, textAlign: 'left', ...RISE_IN_SX }}>
         <Stack spacing={1}>
           <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>

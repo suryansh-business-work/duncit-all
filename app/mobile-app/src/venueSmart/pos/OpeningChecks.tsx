@@ -13,7 +13,9 @@ import { SectionTitle } from './PosBits';
 import { usePosLoad } from './usePosLoad';
 import { usePosRequest } from './usePosRequest';
 
-const CHECK_ICON: Readonly<Record<VenuePosCheck['key'], ComponentProps<typeof MaterialIcons>['name']>> = {
+const CHECK_ICON: Readonly<
+  Record<VenuePosCheck['key'], ComponentProps<typeof MaterialIcons>['name']>
+> = {
   kitchen: 'kitchen',
   counter: 'tablet-android',
   printer: 'print',

@@ -11,6 +11,7 @@ import {
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { BrandReturn } from '@/hooks/useBrandReturns';
+import { FoldSection } from './FoldSection';
 
 export function DetailSection({
   title,
@@ -66,11 +67,15 @@ function Problem({ text, testID }: Readonly<{ text: string; testID: string }>) {
   );
 }
 
-/** What came back, why, the pickup, the refund and the history — the Partner drawer's sections. */
+/** What came back and why, then the pickup, refund and history folded — the Partner drawer's sections. */
 export function ReturnDetailSections({ row }: Readonly<{ row: BrandReturn }>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
   const { pickup, refund } = row;
+  const statusLine = (state: string) => `${t('shell.common.status')}: ${state}`;
+  const eventLine = (event: BrandReturn['events'][number]) =>
+    `${t(brandReturnStatus(event.status).key)} · ${formatDateTime(event.at)}`;
+  const latest = row.events.at(-1);
   return (
     <YStack gap={16}>
       <DetailSection title={t('partners.returns.itemsHeading')}>
@@ -94,53 +99,64 @@ export function ReturnDetailSections({ row }: Readonly<{ row: BrandReturn }>) {
         <Fact label={t('partners.returns.buyerComments')} value={row.comments} />
         <Fact label={t('partners.returns.decisionNote')} value={row.decision_note} />
       </DetailSection>
-      <DetailSection title={t('partners.returns.pickupHeading')}>
-        <Fact
-          label={t('shell.common.status')}
-          value={t(brandReturnPickupStateKey(pickup.status))}
-        />
-        <Fact label={t('partners.returns.awb')} value={pickup.awb} />
-        <Fact label={t('partners.returns.courier')} value={pickup.courier_name} />
-        <Fact label={t('partners.returns.tracking')} value={pickup.tracking_status} />
-        {pickup.last_error ? (
-          <Problem
-            testID="brand-return-pickup-error"
-            text={t('partners.returns.pickupError', { vars: { error: pickup.last_error } })}
-          />
-        ) : null}
-      </DetailSection>
-      <DetailSection title={t('partners.returns.refundHeading')}>
-        <Fact
-          label={t('shell.common.status')}
-          value={t(brandReturnRefundStateKey(refund.status))}
-        />
-        {refund.status === 'NONE' ? null : (
-          <Fact
-            label={t('partners.returns.refundAmount')}
-            value={formatMoney(refund.amount, { decimals: 2 })}
-          />
-        )}
-        {refund.coins > 0 ? (
-          <Fact label={t('partners.returns.refundCoins')} value={refund.coins} />
-        ) : null}
-        {refund.status === 'FAILED' && refund.error ? (
-          <Problem testID="brand-return-refund-error" text={refund.error} />
-        ) : null}
-      </DetailSection>
-      <DetailSection title={t('partners.returns.historyHeading')}>
-        {row.events.map((event) => (
-          <YStack key={`${event.status}-${event.at}`}>
-            <Text fontSize={13} color="$color">
-              {t(brandReturnStatus(event.status).key)} · {formatDateTime(event.at)}
-            </Text>
-            {event.note || event.by ? (
-              <Text fontSize={12} color="$muted">
-                {[event.note, event.by].filter(Boolean).join(' — ')}
+      <YStack>
+        <FoldSection
+          testID="brand-return-pickup-section"
+          icon="local-shipping"
+          title={t('partners.returns.pickupHeading')}
+          summary={statusLine(t(brandReturnPickupStateKey(pickup.status)))}
+          defaultOpen={Boolean(pickup.last_error)}
+        >
+          <Fact label={t('partners.returns.awb')} value={pickup.awb} />
+          <Fact label={t('partners.returns.courier')} value={pickup.courier_name} />
+          <Fact label={t('partners.returns.tracking')} value={pickup.tracking_status} />
+          {pickup.last_error ? (
+            <Problem
+              testID="brand-return-pickup-error"
+              text={t('partners.returns.pickupError', { vars: { error: pickup.last_error } })}
+            />
+          ) : null}
+        </FoldSection>
+        <FoldSection
+          testID="brand-return-refund-section"
+          icon="payments"
+          title={t('partners.returns.refundHeading')}
+          summary={statusLine(t(brandReturnRefundStateKey(refund.status)))}
+          defaultOpen={refund.status === 'FAILED'}
+        >
+          {refund.status === 'NONE' ? null : (
+            <Fact
+              label={t('partners.returns.refundAmount')}
+              value={formatMoney(refund.amount, { decimals: 2 })}
+            />
+          )}
+          {refund.coins > 0 ? (
+            <Fact label={t('partners.returns.refundCoins')} value={refund.coins} />
+          ) : null}
+          {refund.status === 'FAILED' && refund.error ? (
+            <Problem testID="brand-return-refund-error" text={refund.error} />
+          ) : null}
+        </FoldSection>
+        <FoldSection
+          testID="brand-return-history-section"
+          icon="history"
+          title={t('partners.returns.historyHeading')}
+          summary={latest ? eventLine(latest) : ''}
+        >
+          {row.events.map((event) => (
+            <YStack key={`${event.status}-${event.at}`}>
+              <Text fontSize={13} color="$color">
+                {eventLine(event)}
               </Text>
-            ) : null}
-          </YStack>
-        ))}
-      </DetailSection>
+              {event.note || event.by ? (
+                <Text fontSize={12} color="$muted">
+                  {[event.note, event.by].filter(Boolean).join(' — ')}
+                </Text>
+              ) : null}
+            </YStack>
+          ))}
+        </FoldSection>
+      </YStack>
     </YStack>
   );
 }

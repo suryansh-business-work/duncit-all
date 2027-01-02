@@ -21,6 +21,7 @@ import {
 } from './signup-survey/queries';
 import SubmitFooter from './signup-survey/SubmitFooter';
 import AuthPodBanner from '../components/AuthPodBanner';
+import { RISE_CHILDREN_SX } from '../components/motion/riseChildren';
 import { readWelcome, SurveyLoading, VerifyEmailNotice } from '../components/signup-welcome';
 import { useTranslation } from '../i18n/useTranslation';
 
@@ -165,7 +166,7 @@ export default function SignupSurveyPage() {
         {skip}
       </Box>
 
-      <Stack spacing={2} sx={{ pb: 1 }}>
+      <Stack spacing={2} sx={{ pb: 1, ...RISE_CHILDREN_SX }}>
         {supers.map((superCategory) => (
           <SuperCategoryGroup
             key={superCategory.id}

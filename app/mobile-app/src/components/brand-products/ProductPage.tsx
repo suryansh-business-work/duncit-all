@@ -14,13 +14,29 @@ interface Props {
   testID: string;
   right?: ReactNode;
   desk: ReturnType<typeof useBrandProduct>;
+  /** The loaded page scrolls by itself, to pin its own action under the scroll. */
+  ownScroll?: boolean;
   children: (product: BrandProduct) => ReactNode;
 }
 
 /** A page about one saved listing: loading, failed (with Retry), not found, or the page itself. */
-export function ProductPage({ title, testID, right, desk, children }: Readonly<Props>) {
+export function ProductPage({
+  title,
+  testID,
+  right,
+  desk,
+  ownScroll = false,
+  children,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const { product } = desk;
+  if (ownScroll && product && !desk.isLoading && !desk.error) {
+    return (
+      <StackScreen title={title} testID={testID} right={right}>
+        {children(product)}
+      </StackScreen>
+    );
+  }
   return (
     <StackScreen title={title} testID={testID} right={right}>
       <RefreshScrollView

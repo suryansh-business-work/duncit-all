@@ -16,11 +16,12 @@ export default function EntrySeoFields({ control }: Readonly<{ control: Control<
       <Typography component="h2" variant="subtitle1" sx={{ fontWeight: 700 }}>
         {t('websiteApp.cms.entryForm.seo')}
       </Typography>
-      <RhfTextField control={control} name="seo_title" label={t('websiteApp.cms.pageForm.seoTitle')} slotProps={{ htmlInput: { maxLength: 160 } }} />
+      <RhfTextField control={control} name="seo_title" label={t('websiteApp.cms.pageForm.seoTitle')} hint={t('websiteApp.cms.entryForm.seoTitleHint')} slotProps={{ htmlInput: { maxLength: 160 } }} />
       <RhfTextField
         control={control}
         name="seo_description"
         label={t('websiteApp.cms.pageForm.seoDescription')}
+        hint={t('websiteApp.cms.entryForm.seoDescriptionHint')}
         multiline
         minRows={2}
         slotProps={{ htmlInput: { maxLength: 320 } }}
@@ -35,11 +36,11 @@ export default function EntrySeoFields({ control }: Readonly<{ control: Control<
             folder="/website/cms"
             label={t('websiteApp.cms.pageForm.seoImage')}
             error={Boolean(fieldState.error)}
-                helperText={fieldState.error?.message}
+                helperText={fieldState.error?.message ?? t('websiteApp.cms.entryForm.seoImageHint')}
           />
         )}
       />
-      <RhfSwitch control={control} name="noindex" label={t('websiteApp.cms.pageForm.noindex')} />
+      <RhfSwitch control={control} name="noindex" label={t('websiteApp.cms.pageForm.noindex')} hint={t('websiteApp.cms.pageForm.noindexHint')} />
       <SeoSharingFields control={control} />
     </Stack>
   );

@@ -9,7 +9,7 @@ export { default as ConnectionDialog } from './brand/integrations/ConnectionDial
 export type { PartnerIntegration } from './brand/integrations/integrations.queries';
 export * from './brand/queries';
 export { default as ListProductsPage } from './products/ListProductsPage';
-export type { ListingNotice, ProductListingsComponent, ProductListingsProps } from './products/listings.types';
+export type { ListingNotice, ProductListFrameProps, ProductSettingsFrameProps, ProductDetailFrameProps, ProductListingsComponent, ProductListingsProps } from './products/listings.types';
 export { useListingManager } from './products/useListingManager';
 export { ListingProduct, ListingStatus, QuantityCell } from './products/ProductListingCells';
 export { default as ProductRowActions } from './products/ProductRowActions';

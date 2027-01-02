@@ -21,7 +21,7 @@ export default function RhfRichText<T extends FieldValues>({ control, name, labe
       control={control}
       name={name}
       render={({ field }) => (
-        <Stack spacing={0.75} role="group" aria-labelledby={labelId}>
+        <Stack spacing={1} role="group" aria-labelledby={labelId}>
           <FormLabel id={labelId}>{label}</FormLabel>
           <DuncitRichTextInput
             value={field.value ?? ''}

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Text, XStack, YStack } from 'tamagui';
-import { spacing } from '@duncit/auth-tokens';
+import { MaterialIcons } from '@expo/vector-icons';
+import { Text, YStack } from 'tamagui';
+import { radii, spacing } from '@duncit/auth-tokens';
 import {
   BLANK_VENUE_SPACE,
   spacesTotal,
@@ -14,11 +15,13 @@ import {
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { ConfirmSheet } from '@/components/DuncitDialog';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useSetupSave } from '@/components/venue-setup/useSetupSave';
 import type { LoadedSetup } from '@/components/venue-setup/VenueSetupBody';
 import type { VenueSpaceKind } from '@/generated/graphql/graphql';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { SpaceRow } from './SpaceRow';
@@ -33,6 +36,7 @@ type Open = { index: number | null; space: VenueSpaceValues };
  */
 export function SpacesCard({ venue, config, save }: Readonly<LoadedSetup>) {
   const { t } = useTranslation();
+  const { color } = useThemeColors();
   const spaces = useMemo(() => venueSpacesOf(venue), [venue]);
   const [open, setOpen] = useState<Open | null>(null);
   const [removing, setRemoving] = useState<{ index: number; name: string } | null>(null);
@@ -64,7 +68,17 @@ export function SpacesCard({ venue, config, save }: Readonly<LoadedSetup>) {
           {t('partners.venueSpaces.hint')}
         </Text>
         {total > 0 ? (
-          <Text testID="venue-spaces-total" fontSize={13} fontWeight="700" color="$color">
+          <Text
+            testID="venue-spaces-total"
+            alignSelf="flex-start"
+            paddingHorizontal={spacing.md}
+            paddingVertical={spacing.xs}
+            borderRadius={radii.pill}
+            backgroundColor="$soft"
+            fontSize={13}
+            fontWeight="700"
+            color="$accent"
+          >
             {t('partners.venueSpaces.total', { vars: { total } })}
           </Text>
         ) : null}
@@ -79,28 +93,34 @@ export function SpacesCard({ venue, config, save }: Readonly<LoadedSetup>) {
           {t('partners.venueSpaces.empty')}
         </Text>
       ) : null}
-      {spaces.map((space, index) => (
-        <SpaceRow
-          key={space.label}
-          space={space}
-          index={index}
-          busy={status.saving}
-          onEdit={() => show({ index, space })}
-          onRemove={spaces.length > 1 ? () => askRemove(index, space.label) : undefined}
-          onAi={(ai_enabled) =>
-            fireAndForget(write(withSpace(spaces, index, { ...space, ai_enabled })))
-          }
-        />
-      ))}
-      <XStack>
+      {/* No gap between rows: their hairlines make them one list. */}
+      <YStack>
+        {spaces.map((space, index) => (
+          <SpaceRow
+            key={space.label}
+            space={space}
+            index={index}
+            busy={status.saving}
+            onEdit={() => show({ index, space })}
+            onRemove={spaces.length > 1 ? () => askRemove(index, space.label) : undefined}
+            onAi={(ai_enabled) =>
+              fireAndForget(write(withSpace(spaces, index, { ...space, ai_enabled })))
+            }
+          />
+        ))}
+      </YStack>
+      <PinnedActions>
         <DuncitButton
           testID="space-add"
           label={t('partners.venueSpaces.add')}
+          icon={<MaterialIcons name="add" size={20} color={color} />}
           variant="outline"
+          size="lg"
+          fullWidth
           disabled={full || status.saving}
           onPress={() => show({ index: null, space: BLANK_VENUE_SPACE })}
         />
-      </XStack>
+      </PinnedActions>
       {full ? (
         <Text role="status" testID="venue-spaces-limit" fontSize={12} color="$muted">
           {t('partners.venueSpaces.limit', { vars: { max: config.capacity_item_limit } })}

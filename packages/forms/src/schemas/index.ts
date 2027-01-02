@@ -775,6 +775,18 @@ export {
   type ClubWaSettingsSource,
   type ClubWaSettingsValues,
   type ClubWaTrigger,
+  CLUB_WA_SETTINGS_VIEWS,
+  CLUB_WA_VIEW_TITLE_KEY,
+  CLUB_WA_VIEWS,
+  clubWaGroupsCaption,
+  clubWaLogCaption,
+  clubWaStatusCaption,
+  clubWaTriggersCaption,
+  clubWaViewOf,
+  clubWaViewOfErrors,
+  isClubWaFormView,
+  type ClubWaSettingsView,
+  type ClubWaView,
 } from './club-whatsapp';
 // WhatsApp leads: messages, bulk sends, sending limits, lists, lead edits (CRM portal + Duncit CRM app).
 export {

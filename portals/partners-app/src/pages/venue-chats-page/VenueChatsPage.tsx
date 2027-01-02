@@ -78,7 +78,7 @@ export default function VenueChatsPage() {
   return (
     <Stack spacing={2}>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'space-between' }}>
-        <Stack spacing={0.25}>
+        <Stack spacing={0.5}>
           <Typography variant="h5" component="h1" sx={{ fontWeight: 950 }}>
             {t('mweb.venueChat.inboxTitle')}
           </Typography>

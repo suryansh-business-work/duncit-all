@@ -80,7 +80,7 @@ export default function KpiCards({
           loading={loading}
           skeletonProps={{ variant: 'rounded', height: 28, width: 64 }}
           cardVariant="elevation"
-          headerSx={{ mb: 0.75, gap: 1.25 }}
+          headerSx={{ mb: 1, gap: 1 }}
           sx={{ flex: 1 }}
           contentSx={{ p: 2, '&:last-child': { pb: 2 } }}
         />

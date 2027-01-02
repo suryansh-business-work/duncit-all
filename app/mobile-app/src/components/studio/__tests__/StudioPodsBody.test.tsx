@@ -22,7 +22,7 @@ const pod: StudioPod = {
   cancelled_at: null,
 };
 
-const show = (actions: PodActions) =>
+const show = (actions: PodActions, carded?: boolean) =>
   renderWithProviders(
     <StudioPodsBody
       state={{
@@ -35,6 +35,7 @@ const show = (actions: PodActions) =>
       emptyKey="mweb.studioPods.venueEmpty"
       scopeKey="mweb.studioPods.venues"
       testID="pods"
+      carded={carded}
       {...actions}
     />,
   );
@@ -58,5 +59,17 @@ describe('a studio pod row', () => {
     show({});
     expect(screen.getByTestId('pods-row-p1')).toHaveTextContent(/Sunset Jam/);
     expect(screen.queryByRole('button')).toBeNull();
+  });
+});
+
+describe('a studio pod list', () => {
+  it('gives each pod a card of its own only where asked', () => {
+    show({}, true);
+    expect(screen.getByTestId('pods-card-p1')).toHaveTextContent(/Sunset Jam/);
+  });
+
+  it('keeps one hairline list otherwise', () => {
+    show({});
+    expect(screen.queryByTestId('pods-card-p1')).toBeNull();
   });
 });

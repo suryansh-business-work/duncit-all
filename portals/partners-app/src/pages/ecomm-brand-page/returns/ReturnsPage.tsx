@@ -23,7 +23,7 @@ export default function ReturnsPage() {
   }, []);
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }}>
+    <Stack spacing={2} sx={{ width: '100%' }}>
       <BrandToolHero title={t('partners.returns.title')} intro={t('partners.returns.intro')} />
       <Card variant="outlined" sx={{ borderRadius: 2 }}>
         <CardContent>

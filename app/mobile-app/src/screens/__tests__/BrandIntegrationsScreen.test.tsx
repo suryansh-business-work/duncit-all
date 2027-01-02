@@ -77,6 +77,12 @@ const listing = (connections: unknown[]) =>
     [MyPartnerIntegrationsDocument, () => ({ myPartnerIntegrations: connections })],
   ]);
 
+/** Opens a saved account's menu and picks one of its actions. */
+async function pick(id: string, action: 'edit' | 'recheck' | 'delete') {
+  fireEvent.press(await screen.findByTestId(`connection-row-${id}-menu`));
+  fireEvent.press(screen.getByTestId(`connection-row-${id}-action-${action}`));
+}
+
 beforeEach(() => {
   mockRequest.mockReset();
   jest.mocked(Clipboard.setStringAsync).mockReset();
@@ -90,8 +96,6 @@ describe('BrandIntegrationsScreen', () => {
     const razorpay = screen.getByTestId('connection-row-c1');
     expect(razorpay).toHaveTextContent(/rzp_live_123/);
     expect(screen.getByTestId('connection-row-c1-brands')).toHaveTextContent(/Paws/);
-    expect(screen.getByTestId('connection-row-c1-delete')).toBeDisabled();
-    expect(screen.getByTestId('connection-row-c1-delete-hint')).toBeTruthy();
     expect(screen.getByTestId('connection-row-c2')).toHaveTextContent(
       /ShipRocket refused the login/,
     );
@@ -100,7 +104,14 @@ describe('BrandIntegrationsScreen', () => {
     );
     expect(screen.getAllByTestId('integration-chip-sandbox')).toHaveLength(1);
     expect(screen.getAllByTestId('integration-chip-mode')).toHaveLength(1);
-    expect(screen.queryByTestId('connection-row-c2-delete-hint')).toBeNull();
+    // In use: Delete is off in the menu, and the menu says why.
+    fireEvent.press(screen.getByTestId('connection-row-c1-menu'));
+    expect(screen.getByTestId('connection-row-c1-action-delete')).toBeDisabled();
+    expect(screen.getByTestId('connection-row-c1-actions-hint')).toHaveTextContent(/in use/i);
+    fireEvent.press(screen.getByTestId('connection-row-c1-actions-sheet-close'));
+    fireEvent.press(screen.getByTestId('connection-row-c2-menu'));
+    expect(screen.getByTestId('connection-row-c2-action-delete')).not.toBeDisabled();
+    expect(screen.queryByTestId('connection-row-c2-actions-hint')).toBeNull();
   });
 
   it('says when a provider has no saved account, and shows a not-set-up one plainly', async () => {
@@ -123,7 +134,7 @@ describe('BrandIntegrationsScreen', () => {
     renderWithProviders(<BrandIntegrationsScreen />);
     expect(await screen.findByTestId('integration-chip-mode')).toHaveTextContent(/Test/i);
     expect(screen.getByTestId('connection-row-c1')).not.toHaveTextContent(/Checked/i);
-    fireEvent.press(screen.getByTestId('connection-row-c1-delete'));
+    await pick('c1', 'delete');
     fireEvent.press(screen.getByTestId('connection-row-c1-confirm-cancel'));
     await waitFor(() => expect(screen.queryByTestId('connection-row-c1-confirm')).toBeNull());
     expect(screen.getByTestId('connection-row-c1')).toBeTruthy();
@@ -188,7 +199,7 @@ describe('BrandIntegrationsScreen', () => {
     });
     serve(handlers);
     renderWithProviders(<BrandIntegrationsScreen />);
-    fireEvent.press(await screen.findByTestId('connection-row-c2-edit'));
+    await pick('c2', 'edit');
     expect(screen.getByTestId('field-label').props.value).toBe('Warehouse SR');
     expect(screen.getByTestId('field-sandbox_email').props.value).toBe('sandbox@paws.in');
     expect(screen.getByTestId('field-sandbox_password').props.value).toBe('');
@@ -209,7 +220,7 @@ describe('BrandIntegrationsScreen', () => {
   it('switches the ShipRocket sandbox off to use the production user again', async () => {
     serve(listing([SHIPROCKET]));
     renderWithProviders(<BrandIntegrationsScreen />);
-    fireEvent.press(await screen.findByTestId('connection-row-c2-edit'));
+    await pick('c2', 'edit');
     fireEvent(screen.getByTestId('integration-shiprocket-sandbox'), 'valueChange', false);
     await waitFor(() =>
       expect(screen.queryByTestId('integration-shiprocket-sandbox-section')).toBeNull(),
@@ -256,11 +267,11 @@ describe('BrandIntegrationsScreen', () => {
     handlers.set(DeletePartnerIntegrationDocument, () => ({ deletePartnerIntegration: true }));
     serve(handlers);
     renderWithProviders(<BrandIntegrationsScreen />);
-    fireEvent.press(await screen.findByTestId('connection-row-c2-recheck'));
+    await pick('c2', 'recheck');
     await waitFor(() =>
       expect(screen.getByTestId('connection-row-c2')).not.toHaveTextContent(/refused/),
     );
-    fireEvent.press(screen.getByTestId('connection-row-c2-delete'));
+    await pick('c2', 'delete');
     fireEvent.press(screen.getByTestId('connection-row-c2-confirm-confirm'));
     await waitFor(() =>
       expect(mockRequest).toHaveBeenCalledWith(
@@ -285,7 +296,7 @@ describe('BrandIntegrationsScreen', () => {
     });
     serve(handlers);
     renderWithProviders(<BrandIntegrationsScreen />);
-    fireEvent.press(await screen.findByTestId('connection-row-c2-recheck'));
+    await pick('c2', 'recheck');
     expect(await screen.findByTestId('brand-integrations-notice')).toHaveTextContent(
       'Vendor timed out',
     );

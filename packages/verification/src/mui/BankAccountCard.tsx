@@ -71,8 +71,8 @@ export default function BankAccountCard({ item, onChanged, onError }: Readonly<P
       ) : null}
       {inProgress ? (
         <DuncitButton
-          size="small"
-          variant="outlined"
+          variant="contained"
+          fullWidth
           startIcon={<RefreshIcon />}
           disabled={refreshing}
           onClick={() => checkStatus().catch(() => undefined)}

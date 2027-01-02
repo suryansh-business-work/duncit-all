@@ -27,7 +27,7 @@ export default function ClubAdminKpiCards({ kpis, loading }: Readonly<Props>) {
   const blocks = (groups: ClubAdminKpiGroup[]) => (
     <Stack spacing={2.5}>
       {groups.map((group) => (
-        <Stack key={group.key} spacing={1.25}>
+        <Stack key={group.key} spacing={1}>
           <Typography
             variant="overline"
             component="h2"
@@ -56,7 +56,7 @@ export default function ClubAdminKpiCards({ kpis, loading }: Readonly<Props>) {
                   hint={labels[card.key].hint}
                   loading={loading}
                   skeletonProps={{ width: 90, height: 36 }}
-                  headerSx={{ mb: 0.75 }}
+                  headerSx={{ mb: 1 }}
                   sx={{ height: '100%', borderRadius: 2 }}
                 />
               </Grid>

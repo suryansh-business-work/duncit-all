@@ -46,7 +46,7 @@ export function getTranslationColumns({
       headerName: t('localization.translations.key'),
       type: 'text',
       cellRenderer: (row: TranslationRow) => (
-        <Stack spacing={0.25}>
+        <Stack spacing={0.5}>
           <Typography variant="body2" noWrap title={row.key} sx={{ fontWeight: 700 }}>
             {row.key}
           </Typography>

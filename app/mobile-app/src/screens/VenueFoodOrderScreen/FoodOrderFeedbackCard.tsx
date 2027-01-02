@@ -5,6 +5,7 @@ import { FoodFeedbackForm } from '@/components/details/venue-food/food-feedback/
 import { FoodFeedbackPhotos } from '@/components/details/venue-food/food-feedback/FoodFeedbackPhotos';
 import { Stars } from '@/components/details/ProductReviews/Stars';
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useFoodFeedback } from '@/hooks/useFoodFeedback';
@@ -17,6 +18,8 @@ interface Props {
   orderKey: string | null;
   /** The rating went in: read the order again. */
   onSubmitted: () => void;
+  /** Send was pressed with something missing: bring the form into view. */
+  onInvalid?: () => void;
 }
 
 /** The rating as it was given — it is written once, so this is all there is to do with it. */
@@ -44,12 +47,13 @@ function FeedbackThanks({ feedback }: Readonly<{ feedback: VenueFoodFeedback }>)
   );
 }
 
-function FeedbackAsk({ order, orderKey, onSubmitted }: Readonly<Props>) {
+function FeedbackAsk({ order, orderKey, onSubmitted, onInvalid }: Readonly<Props>) {
   const { t } = useTranslation();
   const feedback = useFoodFeedback({
     orderId: order.id,
     accessKey: orderKey,
     onDone: onSubmitted,
+    onInvalid,
   });
   // A photo still going up would be left out of the rating, so Send waits for it.
   const busy = feedback.submitting || feedback.uploading;
@@ -64,19 +68,22 @@ function FeedbackAsk({ order, orderKey, onSubmitted }: Readonly<Props>) {
         {t('mweb.venueFood.feedback.subtitle', { vars: { venue: order.venue_name } })}
       </Text>
       <FoodFeedbackForm feedback={feedback} disabled={feedback.submitting} />
-      {feedback.error ? (
-        <Text testID="food-order-feedback-error" role="alert" fontSize={13} color="$danger">
-          {feedback.error}
-        </Text>
-      ) : null}
-      <DuncitButton
-        testID="food-order-feedback-submit"
-        label={t('mweb.venueFood.feedback.submit')}
-        fullWidth
-        loading={feedback.submitting}
-        disabled={busy}
-        onPress={() => fireAndForget(feedback.submit())}
-      />
+      <PinnedActions testID="food-order-feedback-actions">
+        {feedback.error ? (
+          <Text testID="food-order-feedback-error" role="alert" fontSize={13} color="$danger">
+            {feedback.error}
+          </Text>
+        ) : null}
+        <DuncitButton
+          testID="food-order-feedback-submit"
+          label={t('mweb.venueFood.feedback.submit')}
+          size="lg"
+          fullWidth
+          loading={feedback.submitting}
+          disabled={busy}
+          onPress={() => fireAndForget(feedback.submit())}
+        />
+      </PinnedActions>
     </SurfaceCard>
   );
 }
@@ -87,7 +94,19 @@ function FeedbackAsk({ order, orderKey, onSubmitted }: Readonly<Props>) {
  * order in one of those two states. Tamagui twin of mWeb's
  * venue-food-order-page feedback card.
  */
-export function FoodOrderFeedbackCard({ order, orderKey, onSubmitted }: Readonly<Props>) {
+export function FoodOrderFeedbackCard({
+  order,
+  orderKey,
+  onSubmitted,
+  onInvalid,
+}: Readonly<Props>) {
   if (order.feedback) return <FeedbackThanks feedback={order.feedback} />;
-  return <FeedbackAsk order={order} orderKey={orderKey} onSubmitted={onSubmitted} />;
+  return (
+    <FeedbackAsk
+      order={order}
+      orderKey={orderKey}
+      onSubmitted={onSubmitted}
+      onInvalid={onInvalid}
+    />
+  );
 }

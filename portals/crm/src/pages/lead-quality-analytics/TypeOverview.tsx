@@ -19,7 +19,7 @@ export function StatGrid({ items }: Readonly<{ items: readonly StatItem[] }>) {
       sx={{ m: 0, display: 'grid', gridTemplateColumns: (theme) => `repeat(auto-fill, minmax(min(100%, ${theme.spacing(17)}), 1fr))`, gap: 1.5 }}
     >
       {items.map((item) => (
-        <Box key={item.key} sx={{ p: 1.25, borderRadius: 1, bgcolor: 'action.hover' }}>
+        <Box key={item.key} sx={{ p: 1, borderRadius: 1, bgcolor: 'action.hover' }}>
           <Typography component="dt" variant="caption" sx={{ color: 'text.secondary' }}>
             {item.label}
           </Typography>

@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
 import type { Control } from 'react-hook-form';
-import { Stack } from '@mui/material';
+import { Card, Stack } from '@mui/material';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
-import { DuncitIconButton } from '@duncit/buttons';
+import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { RhfSelect, RhfSwitch, RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/app-settings';
+import ChipChoiceField from '../hub/ChipChoiceField';
 import type { GroupChoice } from '../queries';
 import { BATCH_WINDOWS, INTERVAL_BOUNDS, groupKey, type SettingsForm, type SettingsFormInput } from './whatsapp-settings.types';
 
@@ -13,12 +14,14 @@ interface Props {
   index: number;
   choices: readonly GroupChoice[];
   onRemove: (index: number) => void;
+  /** The hub's Groups page: one card per group, the window as chips. */
+  hub?: boolean;
 }
 
 const INTERVAL_BOX = { htmlInput: { min: INTERVAL_BOUNDS.min, max: INTERVAL_BOUNDS.max } };
 
 /** One group the club posts to: which group (through which number), whether it is primary, and how often it may hear from us. */
-export default function DestinationRow({ control, index, choices, onRemove }: Readonly<Props>) {
+export default function DestinationRow({ control, index, choices, onRemove, hub = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const groups = useMemo(
     () =>
@@ -30,13 +33,35 @@ export default function DestinationRow({ control, index, choices, onRemove }: Re
     [choices],
   );
   const batches = BATCH_WINDOWS.map((minutes) => ({ value: String(minutes), label: t('directory.clubs.whatsapp.batchMinutes', { vars: { minutes } }) }));
+  const testId = `club-wa-destination-${index}`;
+  const group = <RhfSelect control={control} name={`destinations.${index}.group`} label={t('directory.clubs.whatsapp.group')} options={groups} sx={{ flex: 2, minWidth: 220 }} />;
+  const interval = <RhfTextField control={control} name={`destinations.${index}.min_interval_minutes`} type="number" label={t('directory.clubs.whatsapp.interval')} slotProps={INTERVAL_BOX} sx={{ flex: 1, minWidth: 160 }} />;
+  const primary = <RhfSwitch control={control} name={`destinations.${index}.primary`} label={t('directory.clubs.whatsapp.primary')} />;
+  const enabled = <RhfSwitch control={control} name={`destinations.${index}.enabled`} label={t('directory.clubs.whatsapp.groupOn')} />;
+
+  if (hub) {
+    return (
+      <Card variant="outlined" data-testid={testId}>
+        <Stack spacing={2} sx={{ p: 2 }}>
+          {group}
+          <ChipChoiceField control={control} name={`destinations.${index}.batch_minutes`} label={t('directory.clubs.whatsapp.batch')} options={batches} />
+          {interval}
+          {primary}
+          {enabled}
+          <DuncitButton variant="text" startIcon={<DeleteOutlinedIcon />} onClick={() => onRemove(index)} sx={{ alignSelf: 'center' }}>
+            {t('directory.clubs.whatsapp.removeGroup')}
+          </DuncitButton>
+        </Stack>
+      </Card>
+    );
+  }
   return (
-    <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} sx={{ alignItems: { md: 'center' } }} data-testid={`club-wa-destination-${index}`}>
-      <RhfSelect control={control} name={`destinations.${index}.group`} label={t('directory.clubs.whatsapp.group')} options={groups} sx={{ flex: 2, minWidth: 220 }} />
+    <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} sx={{ alignItems: { md: 'center' } }} data-testid={testId}>
+      {group}
       <RhfSelect control={control} name={`destinations.${index}.batch_minutes`} label={t('directory.clubs.whatsapp.batch')} options={batches} sx={{ flex: 1, minWidth: 140 }} />
-      <RhfTextField control={control} name={`destinations.${index}.min_interval_minutes`} type="number" label={t('directory.clubs.whatsapp.interval')} slotProps={INTERVAL_BOX} sx={{ flex: 1, minWidth: 160 }} />
-      <RhfSwitch control={control} name={`destinations.${index}.primary`} label={t('directory.clubs.whatsapp.primary')} />
-      <RhfSwitch control={control} name={`destinations.${index}.enabled`} label={t('directory.clubs.whatsapp.groupOn')} />
+      {interval}
+      {primary}
+      {enabled}
       <DuncitIconButton aria-label={t('directory.clubs.whatsapp.removeGroup')} onClick={() => onRemove(index)}>
         <DeleteOutlinedIcon />
       </DuncitIconButton>

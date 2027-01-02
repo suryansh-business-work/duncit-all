@@ -15,14 +15,14 @@ export const linkCitations = (text: string): string => text.replace(/\[(S\d{1,3}
 
 const COMPONENTS = {
   p: ({ children }: Kids) => (
-    <Typography variant="body2" component="p" sx={{ my: 0.75, lineHeight: 1.7 }}>
+    <Typography variant="body2" component="p" sx={{ my: 1, lineHeight: 1.7 }}>
       {children}
     </Typography>
   ),
   a: ({ href, children }: Kids & { href?: string }) => {
     if (href?.startsWith('#cite-')) {
       return (
-        <Link href={href} underline="none" sx={{ display: 'inline-block', px: 0.75, mx: 0.25, borderRadius: 2, bgcolor: 'action.selected', color: 'text.primary', fontSize: '0.7rem', fontWeight: 600, lineHeight: '18px', verticalAlign: 'baseline', '&:hover, &:focus-visible': { bgcolor: 'action.focus' } }}>
+        <Link href={href} underline="none" sx={{ display: 'inline-block', px: 1, mx: 0.5, borderRadius: 2, bgcolor: 'action.selected', color: 'text.primary', fontSize: '0.7rem', fontWeight: 600, lineHeight: '18px', verticalAlign: 'baseline', '&:hover, &:focus-visible': { bgcolor: 'action.focus' } }}>
           {children}
         </Link>
       );

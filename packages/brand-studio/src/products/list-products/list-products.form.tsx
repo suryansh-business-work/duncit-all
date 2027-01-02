@@ -1,6 +1,6 @@
 import { gql } from '@apollo/client';
 import { useMutation } from '@apollo/client/react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react';
 import { useForm, type Path, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Card, CardContent, Stack, Step, StepContent, StepLabel, Stepper } from '@mui/material';
@@ -49,9 +49,10 @@ interface Props {
   brandId: string;
   product?: any;
   onSaved?: () => void;
+  ActionsFrame?: ComponentType<{ children: ReactNode }>;
 }
 
-export default function ListProductsForm({ brandId, product = null, onSaved }: Readonly<Props>) {
+export default function ListProductsForm({ brandId, product = null, onSaved, ActionsFrame }: Readonly<Props>) {
   const { t } = useTranslation();
   const [submitProduct, submitState] = useMutation<any>(SUBMIT_PRODUCT_LISTING);
   const [updateProduct, updateState] = useMutation<any>(UPDATE_PRODUCT_LISTING);
@@ -143,6 +144,7 @@ export default function ListProductsForm({ brandId, product = null, onSaved }: R
                         submitLabel={submitLabel}
                         onBack={() => setActiveStep((step) => step - 1)}
                         onNext={next}
+                        Frame={ActionsFrame}
                       />
                     </Stack>
                   )}

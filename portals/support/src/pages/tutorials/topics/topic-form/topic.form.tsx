@@ -34,6 +34,7 @@ export default function TopicForm({ initialValues, submitting, errorMessage, onS
           name="label"
           required
           label={t('support.tutorialTopics.fieldLabel')}
+          hint={t('support.tutorialTopics.fieldLabelHint')}
           slotProps={{ htmlInput: { maxLength: TOPIC_FIELD_MAX } }}
         />
         <RhfTextField
@@ -50,6 +51,7 @@ export default function TopicForm({ initialValues, submitting, errorMessage, onS
             name="sort_order"
             type="number"
             label={t('support.tutorialTopics.fieldOrder')}
+            hint={t('support.tutorialTopics.fieldOrderHint')}
             sx={{ maxWidth: 160 }}
           />
           <Controller

@@ -21,7 +21,6 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
 import { toErrorMessage } from '@/utils/errors';
-import { WhatsappSection } from './WhatsappSection';
 
 interface Props {
   clubId: string;
@@ -33,7 +32,7 @@ interface Props {
 export function WhatsappFollowerMessageCard({ clubId, lastSentAt }: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
-  const { primary, onPrimary } = useThemeColors();
+  const { onPrimary } = useThemeColors();
   const [pending, setPending] = useState<ClubWaFollowerMessageValues | null>(null);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
@@ -76,22 +75,16 @@ export function WhatsappFollowerMessageCard({ clubId, lastSentAt }: Readonly<Pro
   };
 
   return (
-    <WhatsappSection
-      icon={<MaterialIcons name="campaign" size={22} color={primary} />}
-      title={t('directory.clubs.whatsapp.message.title')}
-      testID="club-wa-follower-message"
-    >
+    <YStack gap={16} testID="club-wa-follower-message">
       <Text fontSize={13} color="$muted">
         {t('directory.clubs.whatsapp.message.hint')}
       </Text>
       {lastSentAt ? (
-        <NoticeCard
-          tone="note"
-          title={t('directory.clubs.whatsapp.message.last', {
+        <Text fontSize={13} color="$muted" testID="club-wa-follower-last">
+          {t('directory.clubs.whatsapp.message.last', {
             vars: { when: formatDateTime(lastSentAt) },
           })}
-          testID="club-wa-follower-last"
-        />
+        </Text>
       ) : null}
       <FormTextField
         control={control}
@@ -122,6 +115,7 @@ export function WhatsappFollowerMessageCard({ clubId, lastSentAt }: Readonly<Pro
         icon={<MaterialIcons name="send" size={18} color={onPrimary} />}
         loading={busy}
         disabled={busy}
+        fullWidth
         onPress={() => {
           ask().catch(() => undefined);
         }}
@@ -141,6 +135,6 @@ export function WhatsappFollowerMessageCard({ clubId, lastSentAt }: Readonly<Pro
           testID="club-wa-follower-confirm"
         />
       ) : null}
-    </WhatsappSection>
+    </YStack>
   );
 }

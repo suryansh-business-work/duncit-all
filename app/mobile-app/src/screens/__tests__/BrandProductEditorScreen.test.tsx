@@ -213,6 +213,7 @@ describe('a new product', () => {
       'New product',
     );
     expect(calls(BrandProductsDocument)).toHaveLength(0);
+    expect(screen.getByTestId('listing-bar')).toBeTruthy();
     expect(screen.getByTestId('listing-back')).toBeDisabled();
 
     // Category: a blank row is refused, then every pick re-checks it.

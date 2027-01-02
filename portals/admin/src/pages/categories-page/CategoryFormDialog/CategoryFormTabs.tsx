@@ -51,7 +51,7 @@ export default function CategoryFormTabs({ tabs, state, errorsByTab }: Readonly<
         count > 0 ? (
           <Stack
             direction="row"
-            spacing={0.75}
+            spacing={1}
             sx={{ alignItems: 'center' }}
             aria-label={t('admin.categories.form.tabWithIssues', { vars: { label, count } })}
           >

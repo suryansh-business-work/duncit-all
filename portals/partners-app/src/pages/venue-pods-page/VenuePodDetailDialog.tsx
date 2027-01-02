@@ -84,7 +84,7 @@ export default function VenuePodDetailDialog({ row, onClose }: Readonly<Props>) 
             )}
             <Stack spacing={1}>
               {profiles.map((person) => (
-                <Stack key={person.user_id} direction="row" spacing={1.25} sx={{
+                <Stack key={person.user_id} direction="row" spacing={1} sx={{
                   alignItems: "center"
                 }}>
                   <Avatar src={person.profile_photo ?? undefined} alt="" sx={{ width: 30, height: 30 }}>

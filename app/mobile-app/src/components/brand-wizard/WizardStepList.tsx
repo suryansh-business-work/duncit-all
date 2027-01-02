@@ -4,7 +4,6 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 import { brandStepLabels, type BrandStepProblems } from '@duncit/forms/schemas';
 import { BRAND_WIZARD_STEPS, type BrandStepState } from '@duncit/utils';
 
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -32,7 +31,7 @@ export function WizardStepList({ active, states, problems, locked, onOpen }: Rea
   const { muted, success, danger } = useThemeColors();
   const labels = brandStepLabels(t);
   return (
-    <SurfaceCard padding={0} paddingVertical={4} overflow="hidden" testID="brand-wizard-steps">
+    <YStack testID="brand-wizard-steps">
       {states.map((state, index) => {
         const { key } = BRAND_WIZARD_STEPS[index]!;
         const messages = problems[key];
@@ -83,6 +82,6 @@ export function WizardStepList({ active, states, problems, locked, onOpen }: Rea
           </XStack>
         );
       })}
-    </SurfaceCard>
+    </YStack>
   );
 }

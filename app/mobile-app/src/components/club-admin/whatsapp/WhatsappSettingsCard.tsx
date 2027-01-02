@@ -1,41 +1,45 @@
-import { useMemo } from 'react';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { Spinner, Text } from 'tamagui';
-import { toClubWaSettingsForm } from '@duncit/forms/schemas';
+import { useMemo, type ReactNode } from 'react';
+import { Spinner, Text, YStack } from 'tamagui';
+import { isClubWaFormView, toClubWaSettingsForm, type ClubWaView } from '@duncit/forms/schemas';
 
 import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import type { useClubWhatsappSettings } from '@/hooks/useClubWhatsappSettings';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { toSettingsBoxes } from './clubWhatsapp.convert';
-import { WhatsappSection } from './WhatsappSection';
 import { WhatsappSettingsForm } from './WhatsappSettingsForm';
 
 interface Props {
   state: ReturnType<typeof useClubWhatsappSettings>;
+  view: ClubWaView | null;
+  onView: (view: ClubWaView | null) => void;
+  /** The hub's other rows, kept on screen even when the settings cannot be read. */
+  extra: ReactNode;
 }
 
 /** "WhatsApp integration & automation": the settings form once the club's settings are read, and the saved line. */
-export function WhatsappSettingsCard({ state }: Readonly<Props>) {
+export function WhatsappSettingsCard({ state, view, onView, extra }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { primary } = useThemeColors();
   const { settings } = state;
+  const shown = isClubWaFormView(view);
   const initial = useMemo(
     () => (settings ? toSettingsBoxes(toClubWaSettingsForm(settings)) : null),
     [settings],
   );
 
   return (
-    <WhatsappSection
-      icon={<MaterialCommunityIcons name="whatsapp" size={22} color={primary} />}
-      title={t('directory.clubs.whatsapp.title')}
-      testID="club-wa-settings-card"
-    >
-      <Text fontSize={13} color="$muted">
-        {t('directory.clubs.whatsapp.subtitle')}
-      </Text>
-      {state.isLoading ? (
+    <YStack gap={12} testID="club-wa-settings-card">
+      {view === null ? (
+        <>
+          <Text role="heading" aria-level={2} fontSize={20} fontWeight="700" color="$color">
+            {t('directory.clubs.whatsapp.title')}
+          </Text>
+          <Text fontSize={13} color="$muted">
+            {t('directory.clubs.whatsapp.subtitle')}
+          </Text>
+        </>
+      ) : null}
+      {shown && state.isLoading ? (
         <Spinner
           role="progressbar"
           aria-label={t('mweb.a11y.loading')}
@@ -43,7 +47,7 @@ export function WhatsappSettingsCard({ state }: Readonly<Props>) {
           color="$primary"
         />
       ) : null}
-      {state.error ? (
+      {shown && state.error ? (
         <LoadErrorNotice
           testID="club-wa-settings-load-error"
           message={state.error}
@@ -59,16 +63,20 @@ export function WhatsappSettingsCard({ state }: Readonly<Props>) {
           initial={initial}
           choices={state.choices}
           busy={state.busy}
+          view={view}
+          onView={onView}
+          extra={extra}
           onSave={state.save}
         />
       ) : null}
-      {state.saved ? (
+      {!initial && view === null ? extra : null}
+      {shown && state.saved ? (
         <NoticeCard
           tone="success"
           title={t('directory.clubs.whatsapp.saved')}
           testID="club-wa-saved"
         />
       ) : null}
-    </WhatsappSection>
+    </YStack>
   );
 }

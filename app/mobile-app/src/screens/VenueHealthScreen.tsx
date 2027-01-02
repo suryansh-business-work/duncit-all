@@ -3,6 +3,7 @@ import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, Text, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { HealthBreakdown, HealthMeter } from '@/components/health';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -48,15 +49,21 @@ export function VenueHealthScreen() {
     body = (
       <RefreshScrollView
         flex={1}
-        contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 24 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: spacing.sectionGap,
+        }}
       >
-        <SurfaceCard alignItems="center" padding={24}>
-          <HealthMeter
-            score={health.total_score}
-            band={health.band}
-            label={t('mweb.venueHealth.venueHealth')}
-          />
-        </SurfaceCard>
+        <RiseItem index={0}>
+          <SurfaceCard alignItems="center" padding={24}>
+            <HealthMeter
+              score={health.total_score}
+              band={health.band}
+              label={t('mweb.venueHealth.venueHealth')}
+            />
+          </SurfaceCard>
+        </RiseItem>
         <HealthBreakdown score={health} onAppealed={reload} />
       </RefreshScrollView>
     );

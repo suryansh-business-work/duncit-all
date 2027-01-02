@@ -49,7 +49,12 @@ export function VenuePricingScreen() {
   return (
     <StackScreen title={t('availability.pricingModule.title')} testID="venue-pricing-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
+        <YStack
+          gap={spacing.sectionGap}
+          paddingVertical={16}
+          paddingHorizontal={spacing.screen}
+          paddingBottom={48}
+        >
           {isLoading || pricingState.isLoading ? (
             <Spinner
               role="progressbar"

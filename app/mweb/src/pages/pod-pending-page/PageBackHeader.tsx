@@ -42,7 +42,8 @@ export default function PageBackHeader({ title, backLabel, action }: Readonly<Pr
       </DuncitRoundButton>
       <Typography
         data-testid="page-back-header-title"
-        component="h1"
+        // No empty heading while a page is still finding out what to call itself.
+        component={title ? 'h1' : 'div'}
         noWrap
         sx={{ flex: 1, minWidth: 0, fontSize: '1.0625rem', fontWeight: 600, textAlign }}
       >

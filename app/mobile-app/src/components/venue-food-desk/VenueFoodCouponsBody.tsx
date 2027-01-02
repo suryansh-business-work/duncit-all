@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { Text, YStack } from 'tamagui';
 import { foodCouponToggledMessage, type FoodOwnerCoupon } from '@duncit/utils';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
 import { useFoodDeskList } from '@/hooks/useFoodDesk';
@@ -91,15 +92,16 @@ export function VenueFoodCouponsBody({ venueId }: Readonly<{ venueId: string }>)
           {notice.text}
         </Text>
       ) : null}
-      {list.rows.map((coupon) => (
-        <FoodCouponCard
-          key={coupon.id}
-          coupon={coupon}
-          switching={switching.has(coupon.id)}
-          onToggle={(row) => fireAndForget(toggle(row))}
-          onEdit={setEditing}
-          onDelete={setDeleting}
-        />
+      {list.rows.map((coupon, index) => (
+        <RiseItem key={coupon.id} index={index}>
+          <FoodCouponCard
+            coupon={coupon}
+            switching={switching.has(coupon.id)}
+            onToggle={(row) => fireAndForget(toggle(row))}
+            onEdit={setEditing}
+            onDelete={setDeleting}
+          />
+        </RiseItem>
       ))}
       <FoodListState
         isLoading={list.isLoading}

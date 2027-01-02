@@ -51,7 +51,7 @@ export function FoodDeskFrame({ title, testID, noFoodMessage, children, info }: 
           paddingBottom: 48,
         }}
       >
-        <YStack gap={16}>
+        <YStack gap={spacing.sectionGap}>
           <SelectedVenueBar
             venues={venues}
             venue={venue}

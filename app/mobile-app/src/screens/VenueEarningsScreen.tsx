@@ -1,11 +1,10 @@
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
-import { RiseItem } from '@/animations/RiseItem';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
-import { RowDivider } from '@/components/club-admin/NavRow';
+import { RowGroup } from '@/components/host-manage/RowGroup';
 import { EarningsSummaryTiles } from '@/components/earnings/EarningsSummaryTiles';
 import { useVenueEarnings, type VenuePayout } from '@/hooks/useVenueEarnings';
 import { formatDate } from '@/utils/date-format';
@@ -91,7 +90,12 @@ export function VenueEarningsScreen() {
   return (
     <StackScreen header title={t('mweb.venueEarnings.earnings')} testID="venue-earnings-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={24} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
+        <YStack
+          gap={spacing.sectionGap}
+          paddingVertical={16}
+          paddingHorizontal={spacing.screen}
+          paddingBottom={48}
+        >
           {isLoading ? (
             <Spinner
               role="progressbar"
@@ -103,20 +107,19 @@ export function VenueEarningsScreen() {
           {summary ? <EarningsSummaryTiles summary={summary} /> : null}
           <YStack gap={12}>
             <SectionHeader title="Payout history" />
-            {showHistory ? (
-              <SurfaceCard padding={0} overflow="hidden">
-                {payouts.length === 0 ? (
-                  <Text testID="venue-earnings-empty" padding={16} fontSize={14} color="$muted">
-                    {t('mweb.venueEarnings.payoutsAppearHereAfterAPod')}
-                  </Text>
-                ) : null}
-                {payouts.map((payout, index) => (
-                  <RiseItem key={payout.id} index={index}>
-                    {index > 0 ? <RowDivider /> : null}
-                    <PayoutRow payout={payout} symbol={symbol} />
-                  </RiseItem>
-                ))}
+            {showHistory && payouts.length === 0 ? (
+              <SurfaceCard>
+                <Text testID="venue-earnings-empty" fontSize={14} color="$muted">
+                  {t('mweb.venueEarnings.payoutsAppearHereAfterAPod')}
+                </Text>
               </SurfaceCard>
+            ) : null}
+            {payouts.length > 0 ? (
+              <RowGroup testID="venue-earnings-payouts" rise>
+                {payouts.map((payout) => (
+                  <PayoutRow key={payout.id} payout={payout} symbol={symbol} />
+                ))}
+              </RowGroup>
             ) : null}
           </YStack>
         </YStack>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Text } from 'tamagui';
 
+import { Reveal } from '@/animations/Reveal';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -29,7 +30,9 @@ export function ThisDeviceScreen() {
 
   return (
     <DeviceTabFrame testID="this-device-screen" title={t('venueSmart.device.info.heading')}>
-      <DeviceFacts session={session} />
+      <Reveal enter={0}>
+        <DeviceFacts session={session} />
+      </Reveal>
       <DuncitButton
         testID="device-unpair"
         label={t('venueSmart.device.info.unpair')}

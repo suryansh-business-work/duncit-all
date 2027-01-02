@@ -50,15 +50,22 @@ export function VenueEventRequestsScreen() {
 
   return (
     <StackScreen title={t('availability.eventInbox.title')} testID="venue-event-requests-screen">
-      <PillTabs
-        tabs={TABS}
-        value={tab}
-        onChange={setTab}
-        ariaLabel={t('availability.eventInbox.tabsLabel')}
-        testIDPrefix="venue-event-requests-tab"
-      />
+      <YStack paddingHorizontal={spacing.screen}>
+        <PillTabs
+          underline
+          tabs={TABS}
+          value={tab}
+          onChange={setTab}
+          ariaLabel={t('availability.eventInbox.tabsLabel')}
+          testIDPrefix="venue-event-requests-tab"
+        />
+      </YStack>
       <RefreshScrollView
-        contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 16 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: spacing.sectionGap,
+        }}
       >
         {tab === 'bookings' && (
           <SlotRequestQueue

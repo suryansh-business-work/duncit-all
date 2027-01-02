@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { Reveal } from '@/animations/Reveal';
 import { useMe } from '@/hooks/useMe';
 import { StudioDashboardBody } from '@/studio/dashboard/StudioDashboardBody';
 import { VenueDashboardBody } from '@/studio/dashboard/VenueDashboardBody';
@@ -30,25 +32,27 @@ export function DashboardTab({
   const firstName = useMe().data?.me?.first_name?.trim();
   return (
     <>
-      <YStack gap={8}>
-        <Text
-          testID="studio-dashboard-greeting"
-          role="heading"
-          fontSize={26}
-          lineHeight={34}
-          fontWeight="700"
-          color="$color"
-        >
-          {firstName
-            ? t('studioApp.dashboard.greeting', { vars: { name: firstName } })
-            : t('studioApp.dashboard.greetingNoName')}
-        </Text>
-        {studio.mode ? (
-          <Text testID="studio-dashboard-lead" fontSize={15} lineHeight={22} color="$muted">
-            {t('studioApp.dashboard.lead')}
+      <Reveal enter={0}>
+        <YStack gap={spacing.sm}>
+          <Text
+            testID="studio-dashboard-greeting"
+            role="heading"
+            fontSize={26}
+            lineHeight={34}
+            fontWeight="700"
+            color="$color"
+          >
+            {firstName
+              ? t('studioApp.dashboard.greeting', { vars: { name: firstName } })
+              : t('studioApp.dashboard.greetingNoName')}
           </Text>
-        ) : null}
-      </YStack>
+          {studio.mode ? (
+            <Text testID="studio-dashboard-lead" fontSize={15} lineHeight={22} color="$muted">
+              {t('studioApp.dashboard.lead')}
+            </Text>
+          ) : null}
+        </YStack>
+      </Reveal>
       <DashboardBody studio={studio}>{children}</DashboardBody>
     </>
   );

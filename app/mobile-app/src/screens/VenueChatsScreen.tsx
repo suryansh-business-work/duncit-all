@@ -5,6 +5,7 @@ import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState/EmptyState';
+import { RowGroup } from '@/components/host-manage/RowGroup';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { SelectedVenueBar } from '@/components/studio-options/SelectedVenueBar';
@@ -43,14 +44,16 @@ function VenueChatInbox({ venueId }: Readonly<{ venueId: string }>) {
     );
   }
   return (
-    <YStack gap={10}>
-      {inbox.rows.map((row) => (
-        <VenueChatThreadCard
-          key={row.pod_id}
-          row={row}
-          onPress={() => navigation.navigate('VenueChat', { podId: row.pod_id })}
-        />
-      ))}
+    <YStack gap={spacing.cardGap}>
+      <RowGroup testID="venue-chats-list" rise>
+        {inbox.rows.map((row) => (
+          <VenueChatThreadCard
+            key={row.pod_id}
+            row={row}
+            onPress={() => navigation.navigate('VenueChat', { podId: row.pod_id })}
+          />
+        ))}
+      </RowGroup>
       {inbox.rows.length < inbox.total ? (
         <DuncitButton
           testID="venue-chats-more"
@@ -85,7 +88,7 @@ export function VenueChatsScreen() {
           paddingBottom: 48,
         }}
       >
-        <YStack gap={16}>
+        <YStack gap={spacing.sectionGap}>
           <SelectedVenueBar
             venues={venues}
             venue={venue}

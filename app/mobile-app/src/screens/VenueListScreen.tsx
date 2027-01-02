@@ -7,13 +7,12 @@ import { spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@/components/DuncitButton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
-import { SurfaceCard } from '@/components/SurfaceCard';
+import { RowGroup } from '@/components/host-manage/RowGroup';
 import { VenueListRow } from '@/components/studio-options/VenueListRow';
 import { useMyVenues } from '@/hooks/useMyVenues';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
-import { RiseItem } from '@/animations/RiseItem';
 
 /**
  * Venue Options → Your Venues (/venues/list): every venue the owner has, with
@@ -41,7 +40,7 @@ export function VenueListScreen() {
           paddingBottom: 48,
         }}
       >
-        <YStack gap={16}>
+        <YStack gap={spacing.sectionGap}>
           <DuncitButton
             testID="venue-list-add"
             label={t('mweb.studioOptions.addVenue')}
@@ -67,20 +66,17 @@ export function VenueListScreen() {
             </Text>
           ) : null}
           {venues.length > 0 ? (
-            <SurfaceCard testID="venue-list" padding={0} paddingVertical={4} overflow="hidden">
-              {venues.map((venue, index) => (
-                <RiseItem key={venue.id} index={index}>
-                  <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
-                    <VenueListRow
-                      venue={venue}
-                      selected={venue.id === venueId}
-                      onOpen={() => open(venue.id)}
-                      onEdit={() => navigation.navigate('VenueForm', { venueId: venue.id })}
-                    />
-                  </YStack>
-                </RiseItem>
+            <RowGroup testID="venue-list" rise>
+              {venues.map((venue) => (
+                <VenueListRow
+                  key={venue.id}
+                  venue={venue}
+                  selected={venue.id === venueId}
+                  onOpen={() => open(venue.id)}
+                  onEdit={() => navigation.navigate('VenueForm', { venueId: venue.id })}
+                />
               ))}
-            </SurfaceCard>
+            </RowGroup>
           ) : null}
         </YStack>
       </RefreshScrollView>

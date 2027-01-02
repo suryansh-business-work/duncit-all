@@ -8,6 +8,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 const FSSAI_LENGTH = 14;
 
@@ -32,6 +33,7 @@ function LicenceDocumentRow({
         fontSize={13}
         color="$primary"
         onPress={() => fireAndForget(Linking.openURL(url))}
+        {...TEXT_TARGET}
       >
         {t('venueFoodOwner.licences.documentView', { vars: { name } })}
       </Text>

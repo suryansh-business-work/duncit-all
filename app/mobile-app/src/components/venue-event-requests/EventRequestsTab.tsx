@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { DuncitButton } from '@/components/DuncitButton';
 import { AnswerNoteForm, CounterOfferForm } from '@/forms/event-answer';
 import { EventRequestResponse } from '@/generated/graphql/graphql';
@@ -37,7 +39,7 @@ export function EventRequestsTab() {
   };
 
   return (
-    <YStack gap={16} testID="event-requests-tab">
+    <YStack gap={spacing.cardGap} testID="event-requests-tab">
       {inbox.feedback ? (
         <Text
           role="button"
@@ -65,13 +67,14 @@ export function EventRequestsTab() {
           {t('availability.eventInbox.empty')}
         </Text>
       ) : null}
-      {inbox.rows.map((request) => (
-        <EventRequestCard
-          key={request.id}
-          request={request}
-          busy={inbox.busy}
-          onAnswer={(row, kind) => setAnswering({ request: row, kind })}
-        />
+      {inbox.rows.map((request, index) => (
+        <RiseItem key={request.id} index={index}>
+          <EventRequestCard
+            request={request}
+            busy={inbox.busy}
+            onAnswer={(row, kind) => setAnswering({ request: row, kind })}
+          />
+        </RiseItem>
       ))}
       {inbox.hasMore ? (
         <XStack justifyContent="center">

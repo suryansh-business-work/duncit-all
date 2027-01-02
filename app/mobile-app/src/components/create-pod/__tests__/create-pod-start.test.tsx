@@ -82,7 +82,7 @@ describe('CreatePodStart', () => {
       auth: true,
     });
     expect(within(paid).getByText('Sunday Pottery Jam')).toBeOnTheScreen();
-    expect(within(paid).getByText('12 spots · ₹799')).toBeOnTheScreen();
+    expect(within(paid).getByText('12 spots · ₹799.00')).toBeOnTheScreen();
     // Only the latest pod is listed until the host asks for more.
     expect(screen.queryByTestId('create-pod-start-repeat-pod-2')).toBeNull();
     const more = screen.getByTestId('create-pod-start-more');
@@ -93,7 +93,7 @@ describe('CreatePodStart', () => {
     expect(
       within(screen.getByTestId('create-pod-start-repeat-pod-2')).getByText('1 spot · Free'),
     ).toBeOnTheScreen();
-    expect(paid).toHaveProp('aria-label', 'Sunday Pottery Jam, 12 spots · ₹799');
+    expect(paid).toHaveProp('aria-label', 'Sunday Pottery Jam, 12 spots · ₹799.00');
     expect(
       screen.getByText('Everything is copied from that pod. You pick a new date.'),
     ).toBeOnTheScreen();
@@ -194,7 +194,12 @@ describe('CreatePodStart', () => {
 describe('CreatePodStartGate', () => {
   const renderGate = (fresh: boolean) =>
     renderWithProviders(
-      <CreatePodStartGate fresh={fresh} hostCategories={CATEGORIES} currencySymbol="₹">
+      <CreatePodStartGate
+        fresh={fresh}
+        hostCategories={CATEGORIES}
+        currencySymbol="₹"
+        header={<Text testID="gate-header">offer</Text>}
+      >
         {(categoryKey) => <Text testID="stepper">{categoryKey ?? 'none'}</Text>}
       </CreatePodStartGate>,
     );
@@ -209,8 +214,11 @@ describe('CreatePodStartGate', () => {
     renderGate(true);
     await screen.findByTestId('create-pod-start-repeat-pod-1');
     expect(screen.queryByTestId('stepper')).toBeNull();
+    // The header belongs to the Start screen; the stepper draws its own.
+    expect(screen.getByTestId('gate-header')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('create-pod-start-scratch'));
     expect(screen.getByTestId('stepper')).toHaveTextContent('none');
+    expect(screen.queryByTestId('gate-header')).toBeNull();
   });
 
   it('hands the stepper the category picked on the Start screen', async () => {

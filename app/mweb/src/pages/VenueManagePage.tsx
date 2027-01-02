@@ -4,6 +4,7 @@ import SimpleBarChart, { buildMonthlyCounts } from '../components/SimpleBarChart
 import { MY_VENUE_HEALTH, type HealthScore } from '../components/health/queries';
 import { Alert, Card, CardContent, CircularProgress, Stack } from '@mui/material';
 import SectionHeader from '../components/SectionHeader';
+import { RISE_CHILDREN_SX } from '../components/motion/riseChildren';
 import CommissionOfferBanner from '../components/commission-offer/CommissionOfferBanner';
 import { emptyVenueOwnerStats, type VenueOwnerStats } from '@duncit/utils';
 import { UpcomingBookings, VenueSetupCard } from '@duncit/availability-calendar';
@@ -67,7 +68,7 @@ export default function VenueManagePage() {
   }
 
   return (
-    <Stack spacing={3} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="venue-manage-screen">
+    <Stack spacing={3} sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }} data-testid="venue-manage-screen">
       <VenueStudioHeader />
 
       {error && !data && (

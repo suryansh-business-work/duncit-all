@@ -3,6 +3,7 @@ import { useRoute, type RouteProp } from '@react-navigation/native';
 import { spacing } from '@duncit/auth-tokens';
 import { venuePairingCode } from '@duncit/utils';
 
+import { Reveal } from '@/animations/Reveal';
 import { StackScreen } from '@/components/StackScreen';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
@@ -27,15 +28,18 @@ export function PairDeviceScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{
           paddingHorizontal: spacing.screen,
-          paddingTop: 8,
-          paddingBottom: 32,
+          paddingTop: spacing.sm,
+          paddingBottom: spacing.xxl,
         }}
       >
-        {pairing.step.kind === 'review' ? (
-          <PairReviewStep preview={pairing.step.preview} pairing={pairing} />
-        ) : (
-          <PairCodeStep initialCode={initialCode ?? ''} pairing={pairing} />
-        )}
+        {/* Each step arrives as its own entry. */}
+        <Reveal key={pairing.step.kind} enter={0}>
+          {pairing.step.kind === 'review' ? (
+            <PairReviewStep preview={pairing.step.preview} pairing={pairing} />
+          ) : (
+            <PairCodeStep initialCode={initialCode ?? ''} pairing={pairing} />
+          )}
+        </Reveal>
       </ScrollView>
     </StackScreen>
   );

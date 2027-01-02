@@ -79,6 +79,9 @@ describe('PodPendingScreen', () => {
     mockedUse.mockReturnValue({ view: null, isLoading: true, error: undefined });
     renderWithProviders(<PodPendingScreen />);
     expect(screen.getByTestId('pod-pending-loading')).toBeOnTheScreen();
+    // Until the pod is known the bar names neither a slot request nor a review.
+    expect(screen.getByTestId('pod-pending-screen-title')).toHaveTextContent('');
+    expect(screen.queryByRole('heading')).toBeNull();
   });
 
   it('surfaces a load error', () => {
@@ -101,6 +104,7 @@ describe('PodPendingScreen', () => {
     renderWithProviders(<PodPendingScreen />);
     expect(mockedUse).toHaveBeenCalledWith('p1');
     expect(screen.getByTestId('pod-pending-banner')).toBeOnTheScreen();
+    expect(screen.getByRole('heading', { name: 'Slot Request Sent' })).toBeOnTheScreen();
     expect(screen.getByTestId('pod-pending-summary')).toBeOnTheScreen();
     expect(screen.getByTestId('venue-pending-card')).toBeOnTheScreen();
     expect(screen.getByTestId('club-admin-card')).toBeOnTheScreen();

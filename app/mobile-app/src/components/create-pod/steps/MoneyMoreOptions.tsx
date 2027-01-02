@@ -56,6 +56,7 @@ export function MoneyMoreOptions({
             control={control}
             name="payment_terms"
             label={t('mweb.createPod.paymentTerms')}
+            hint={t('mweb.createPod.paymentTermsHint')}
             multiline
           />
         </SurfaceCard>
@@ -66,7 +67,11 @@ export function MoneyMoreOptions({
             control={control}
             name="place_charges"
             render={({ field }) => (
-              <PlaceChargesField value={field.value} onChange={field.onChange} />
+              <PlaceChargesField
+                value={field.value}
+                onChange={field.onChange}
+                helperText={t('mweb.createPod.placeChargesHint')}
+              />
             )}
           />
         </SurfaceCard>

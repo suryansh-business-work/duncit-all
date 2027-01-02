@@ -14,6 +14,7 @@ import { SelectChip } from '@/components/venue-availability/SelectChip';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { OwnEntry } from './OwnEntry';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 export interface AmenityGroupDef {
   name: 'amenities' | 'facilities' | 'security';
@@ -65,6 +66,7 @@ export function AmenityGroup({ group, value, onChange, search, limits }: Readonl
         ))}
         {ownShown.map((entry) => (
           <XStack
+            hitSlop={hitSlopFor(36)}
             key={entry}
             testID={`amenity-${group.name}-own-${entry}`}
             role="button"

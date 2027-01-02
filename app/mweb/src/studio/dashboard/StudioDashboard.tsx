@@ -13,6 +13,7 @@ import {
 } from '@duncit/utils';
 import { VenueSmartHome } from '@duncit/venue-smart/home';
 import { DEFAULT_INSIGHT_PERIOD, useInsightWindow } from '@duncit/venue-smart/insights';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import { useStudioEmailGate } from '../../hooks/useStudioEmailGate';
 import type { useStudioMenu } from '../../pages/studio-options/useStudioMenu';
 import { useUserInfo } from '../../user-info/useUserInfo';
@@ -75,7 +76,7 @@ export default function StudioDashboard({ mode, menu, venue }: Readonly<Props>) 
   const waiting = items.map((item) => ({ item, count: menu.countFor(item, mode) })).filter((entry) => entry.count > 0);
 
   return (
-    <Stack spacing={4} data-testid="studio-dashboard">
+    <Stack spacing={3} data-testid="studio-dashboard" sx={RISE_CHILDREN_SX}>
       <Stack spacing={1}>
         <Typography component="h2" data-testid="studio-dashboard-greeting" sx={{ fontSize: 26, fontWeight: 700, lineHeight: '34px' }}>
           {firstName ? t('studioApp.dashboard.greeting', { vars: { name: firstName } }) : t('studioApp.dashboard.greetingNoName')}

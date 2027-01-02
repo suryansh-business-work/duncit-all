@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Text, YStack } from 'tamagui';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { EmptyState } from '@/components/EmptyState';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
@@ -56,19 +57,20 @@ export function NetworkCameraList({ device, frames, model, purposes }: Readonly<
             {t('venueSmartCameras.processor.privacy')}
           </Text>
           {running.length > 0 ? <LiveLine link={link} watching={false} /> : null}
-          {list.map((camera) => (
-            <NetworkCameraRow
-              key={camera.id}
-              camera={camera}
-              token={device.token}
-              frames={frames}
-              pump={pump}
-              publisher={publisher}
-              running={running.includes(camera.id)}
-              canStart={!full}
-              onStart={() => setRunning((ids) => [...ids, camera.id])}
-              onStop={() => setRunning((ids) => ids.filter((id) => id !== camera.id))}
-            />
+          {list.map((camera, index) => (
+            <RiseItem key={camera.id} index={index}>
+              <NetworkCameraRow
+                camera={camera}
+                token={device.token}
+                frames={frames}
+                pump={pump}
+                publisher={publisher}
+                running={running.includes(camera.id)}
+                canStart={!full}
+                onStart={() => setRunning((ids) => [...ids, camera.id])}
+                onStop={() => setRunning((ids) => ids.filter((id) => id !== camera.id))}
+              />
+            </RiseItem>
           ))}
           <Text testID="venue-smart-processor-max" fontSize={12} color="$muted">
             {t('venueSmartCameras.processor.maxStreams', { vars: { count: frames.maxStreams } })}

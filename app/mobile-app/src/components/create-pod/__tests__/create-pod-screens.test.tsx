@@ -72,6 +72,8 @@ describe('the fields of a screen', () => {
     pod_mode: 'PHYSICAL' as const,
     venue_slot_id: '',
     venue_offer_model: '',
+    venue_source: 'DUNCIT' as const,
+    partner_request_id: '',
     pod_type: 'PAID',
   };
 
@@ -93,6 +95,14 @@ describe('the fields of a screen', () => {
       'free_reason',
     );
     expect(screenFieldsFor('ticket', { ...values, pod_type: 'FREE' })).toContain('free_accepted');
+    // The host's own venue and a Pod Request send no offer, so nothing there is free.
+    const stale = { ...values, venue_offer_model: 'FREE' };
+    expect(screenFieldsFor('offer', { ...stale, venue_source: 'OWN' })).not.toContain(
+      'free_reason',
+    );
+    expect(screenFieldsFor('offer', { ...stale, partner_request_id: 'req-1' })).not.toContain(
+      'free_reason',
+    );
   });
 
   it('finds the screen a field is drawn on', () => {
@@ -250,6 +260,10 @@ describe('PodSummaryCard', () => {
     return screen.getByTestId('create-pod-summary');
   };
 
+  it('shows the ticket price with its paise', () => {
+    expect(summary({ pod_type: 'PAID', pod_amount_text: '799' })).toHaveTextContent(/₹799\.00/);
+  });
+
   it('names the external venue', () => {
     expect(summary({ venue_source: 'OWN', own_venue_name: 'Rooftop' })).toHaveTextContent(
       /Rooftop/,
@@ -269,6 +283,13 @@ describe('PodSummaryCard', () => {
 });
 
 describe('the step header on a screen', () => {
+  it('keeps the four step names in the track for a virtual pod', () => {
+    renderWithProviders(
+      <StepHeader screen="venue" podMode="VIRTUAL" sendsOffer onJump={jest.fn()} />,
+    );
+    expect(screen.getByTestId('create-pod-progress-step-1')).toHaveTextContent('Where & when');
+  });
+
   it('asks for the external venue in its own words', () => {
     renderWithProviders(
       <StepHeader screen="venue" podMode="PHYSICAL" sendsOffer ownVenue onJump={jest.fn()} />,

@@ -22,6 +22,8 @@ interface Props<T extends FieldValues> {
   subCategoryName?: string | null;
   /** Draws the cover above the title, as Create Pod does. */
   mediaFirst?: boolean;
+  /** Shows an example inside the empty title and description, as Create Pod does. */
+  placeholders?: boolean;
 }
 
 /** Characters typed, counted as the schema counts them: trimmed. */
@@ -56,6 +58,7 @@ export function PodBasicsCards<T extends FieldValues>({
   folder,
   subCategoryName,
   mediaFirst = false,
+  placeholders = false,
 }: Readonly<Props<T>>) {
   const { t } = useTranslation();
   const titleLength = trimmedLength(useWatch({ control, name: names.title }));
@@ -66,6 +69,7 @@ export function PodBasicsCards<T extends FieldValues>({
         control={control}
         name={names.title}
         label={t('mweb.createPod.podTitleLabel')}
+        placeholder={placeholders ? t('mweb.createPod.podTitlePlaceholder') : undefined}
         required
         hint={t('mweb.createPod.podTitleHint')}
         maxLength={POD_TITLE_MAX}
@@ -83,6 +87,7 @@ export function PodBasicsCards<T extends FieldValues>({
         control={control}
         name={names.description}
         label={t('mweb.createPod.podDescriptionLabel')}
+        placeholder={placeholders ? t('mweb.createPod.podDescriptionPlaceholder') : undefined}
         multiline
         required
         hint={t('mweb.createPod.podDescriptionHint')}

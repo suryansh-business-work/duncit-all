@@ -1,4 +1,6 @@
+import { Animated } from 'react-native';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { motion } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
@@ -309,6 +311,19 @@ describe('POS tab: an open till', () => {
       { auth: true },
     );
     expect(screen.queryByTestId('pos-bills-period')).toBeNull();
+  });
+
+  it('brings the bills in one after another', async () => {
+    answers.set(VsPosBillsDocument, () => bills([OPEN_BILL, PART_PAID]));
+    const timing = jest.spyOn(Animated, 'timing');
+    renderWithProviders(<VenueSmartPosScreen />);
+    await screen.findByTestId('pos-bill-o2');
+    const delays = timing.mock.calls
+      .map(([, config]) => config)
+      .filter((config) => config.duration === motion.base && config.useNativeDriver)
+      .map((config) => config.delay);
+    expect(delays).toEqual(expect.arrayContaining([0, motion.stagger]));
+    timing.mockRestore();
   });
 
   it('reaches an older paid bill by its period, with when it was rung up and nothing "still to pay"', async () => {

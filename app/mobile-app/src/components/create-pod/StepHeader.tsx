@@ -2,21 +2,20 @@ import { useState } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
 import {
   CREATE_POD_SCREEN_STEP,
-  CREATE_POD_STEP_COUNT,
   createPodScreenCopy,
   createPodStepFill,
   type CreatePodScreen,
 } from '@duncit/utils';
 
 import { useTranslation } from '@/hooks/useTranslation';
-import { stepTitleKey } from './create-pod.form';
+import { STEP_TITLE_KEYS } from './create-pod.form';
 import { AiMonitorChip } from './AiMonitorChip';
 import { PodGuidelinesDialog } from './PodGuidelinesDialog';
 import { StepProgress } from './StepProgress';
 
 interface Props {
   screen: CreatePodScreen;
-  /** Where & when is "Meeting Time & Medium" for a virtual pod. */
+  /** A virtual pod's second screen asks for its meeting, not a venue. */
   podMode?: string | null;
   /** A pod without a venue offer walks no Offer screen, so Money fills at once. */
   sendsOffer: boolean;
@@ -25,8 +24,6 @@ interface Props {
   /** Opens an earlier step from its bar. */
   onJump: (target: number) => void;
 }
-
-const STEPS = Array.from({ length: CREATE_POD_STEP_COUNT }, (_, index) => index);
 
 /** The stepper header: the step track (StepProgress — done steps go back), the
  * screen's title with the "AI monitoring" chip (opens the guidelines dialog),
@@ -41,7 +38,7 @@ export function StepHeader({ screen, podMode, sendsOffer, ownVenue, onJump }: Re
       <StepProgress
         step={step}
         fill={createPodStepFill(screen, sendsOffer)}
-        names={STEPS.map((index) => t(stepTitleKey(index, podMode)))}
+        names={STEP_TITLE_KEYS.map((key) => t(key))}
         onJump={onJump}
       />
       <YStack gap={4}>

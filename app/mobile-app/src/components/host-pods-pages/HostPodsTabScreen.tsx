@@ -167,7 +167,7 @@ export function HostPodsTabScreen({
               {notice}
             </Text>
           ) : null}
-          {listed ? body : <RowGroup>{body}</RowGroup>}
+          {listed ? body : <RowGroup rise>{body}</RowGroup>}
           {list.hasMore && !list.isLoading ? (
             <DuncitButton
               label={t('studioMenu.pods.showMore')}

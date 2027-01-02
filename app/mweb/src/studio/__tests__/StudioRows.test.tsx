@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { motion } from '@duncit/auth-tokens';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 import { StudioAccount, StudioMore } from '../StudioRows';
 
@@ -59,6 +60,18 @@ describe('a studio’s Account tab', () => {
     fullName = null;
     show(<StudioAccount />);
     expect(screen.queryByTestId('studio-account-name')).not.toBeInTheDocument();
+  });
+});
+
+describe('the rows’ entrance', () => {
+  it.each([
+    ['Account', <StudioAccount key="a" />],
+    ['More', <StudioMore key="m" />],
+  ])('rises the %s rows in turn, and holds still for less motion', (_name, ui) => {
+    show(ui);
+    const css = Array.from(document.querySelectorAll('style'), (node) => node.textContent).join('');
+    expect(css).toMatch(new RegExp(`nth-child\\(2\\)\\{[^}]*animation-delay:${motion.stagger}ms`));
+    expect(css).toContain('prefers-reduced-motion');
   });
 });
 

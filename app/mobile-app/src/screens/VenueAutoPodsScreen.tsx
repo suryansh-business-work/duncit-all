@@ -87,7 +87,7 @@ export function VenueAutoPodsScreen() {
           paddingBottom: 40,
         }}
       >
-        <YStack gap={20}>
+        <YStack gap={spacing.sectionGap}>
           <AutoPodVenueRow value={venue} onChange={setVenue} labels={labels} />
           <AutoPodLocationRow labels={labels} />
           <AutoPodQueue

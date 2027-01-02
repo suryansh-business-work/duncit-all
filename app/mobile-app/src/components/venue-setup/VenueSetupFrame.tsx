@@ -38,7 +38,7 @@ export function VenueSetupFrame({ title, hint, info, testID, children }: Readonl
       <ScreenFooterProvider>
         <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
           <YStack
-            gap={20}
+            gap={spacing.sectionGap}
             paddingVertical={16}
             paddingHorizontal={spacing.screen}
             paddingBottom={48}

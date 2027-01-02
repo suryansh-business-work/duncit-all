@@ -1,5 +1,6 @@
+import { Animated } from 'react-native';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
-import { radii } from '@duncit/auth-tokens';
+import { motion, radii } from '@duncit/auth-tokens';
 
 import { AppImage } from '@/components/AppImage';
 import { PartnerAvatar } from '@/components/pod-requests/PartnerAvatar';
@@ -11,6 +12,7 @@ import { PartnerSide } from '@/generated/graphql/graphql';
 import { RespondPodPartnerRequestDocument } from '@/graphql/pod-requests';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { graphqlRequest } from '@/services/graphql.client';
+import { formatDate } from '@/utils/date-format';
 import { renderWithProviders } from '@/utils/test-utils';
 
 const mockNavigate = jest.fn();
@@ -144,6 +146,9 @@ describe('PodRequestRow', () => {
     expect(within(row).getByText('Hall')).toBeOnTheScreen();
     expect(within(row).getByText('Sports · Bandra · Mumbai')).toBeOnTheScreen();
     expect(within(row).getByText('Sunday?')).toBeOnTheScreen();
+    expect(screen.getByTestId('pod-request-date-r1')).toHaveTextContent(
+      formatDate('2030-01-01T00:00:00.000Z'),
+    );
     expect(screen.getByTestId('pod-request-status-r1')).toHaveTextContent('Accepted');
     fireEvent.press(screen.getByLabelText('Hall'));
     expect(mockNavigate).toHaveBeenCalledWith('PodRequestDetail', { id: 'r1' });
@@ -198,6 +203,23 @@ describe('PodRequestsSection', () => {
 
     fireEvent.press(screen.getByTestId('pod-requests-search'));
     expect(mockNavigate).toHaveBeenCalledWith('NearbyVenues');
+  });
+
+  it('keeps a list in one card whose rows rise in turn', async () => {
+    mockRequest.mockResolvedValue(
+      list([req('in1', 'VENUE_TO_HOST', 'REQUESTED'), req('in2', 'VENUE_TO_HOST', 'REQUESTED')]),
+    );
+    const timing = jest.spyOn(Animated, 'timing');
+    renderWithProviders(<PodRequestsSection side={PartnerSide.Host} />);
+    const card = await screen.findByTestId('pod-requests-incoming');
+    expect(within(card).getByTestId('pod-request-row-in1')).toBeOnTheScreen();
+    expect(within(card).getByTestId('pod-request-row-in2')).toBeOnTheScreen();
+    const delays = timing.mock.calls
+      .map(([, config]) => config)
+      .filter((config) => config.duration === motion.base && config.useNativeDriver)
+      .map((config) => config.delay);
+    expect(delays).toEqual([0, motion.stagger]);
+    timing.mockRestore();
   });
 
   it('accepting a request moves the viewer to the accepted tab', async () => {

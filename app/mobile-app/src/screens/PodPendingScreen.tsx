@@ -109,9 +109,12 @@ export function PodPendingScreen() {
     );
   }
 
+  // No title until the pod is loaded: which one it takes depends on its venue.
+  const titleKey = view?.pod.host_venue ? 'mweb.hostVenue.pendingHeader' : 'mweb.podPending.title';
+
   return (
     <StackScreen
-      title={t(view?.pod.host_venue ? 'mweb.hostVenue.pendingHeader' : 'mweb.podPending.title')}
+      title={view ? t(titleKey) : ''}
       testID="pod-pending-screen"
       right={<RefreshAction refreshing={isRefreshing} onPress={refresh} />}
     >

@@ -3,6 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { VsPosBillsQuery } from '@/generated/graphql/graphql';
 import { useDateFormat } from '@/hooks/useDateFormat';
@@ -38,34 +39,35 @@ export function BillRows({ bills }: Readonly<{ bills: readonly Bill[] }>) {
       {bills.map((bill, index) => {
         const title = billTitle(t, bill);
         return (
-          <XStack
-            key={bill.id}
-            testID={`pos-bill-${bill.id}`}
-            role="button"
-            aria-label={t('venueSmartPos.home.openBill', { vars: { bill: title } })}
-            tabIndex={0}
-            onPress={() => navigation.navigate('VenueSmartPosBill', { orderId: bill.id })}
-            pressStyle={PRESS_STYLE.row}
-            alignItems="center"
-            gap={12}
-            minHeight={68}
-            paddingVertical={12}
-            borderTopWidth={index === 0 ? 0 : 1}
-            borderColor="$borderColor"
-          >
-            <YStack flex={1} gap={2}>
-              <Text fontSize={16} fontWeight="700" color="$color">
-                {title}
+          <RiseItem key={bill.id} index={index}>
+            <XStack
+              testID={`pos-bill-${bill.id}`}
+              role="button"
+              aria-label={t('venueSmartPos.home.openBill', { vars: { bill: title } })}
+              tabIndex={0}
+              onPress={() => navigation.navigate('VenueSmartPosBill', { orderId: bill.id })}
+              pressStyle={PRESS_STYLE.row}
+              alignItems="center"
+              gap={12}
+              minHeight={68}
+              paddingVertical={12}
+              borderTopWidth={index === 0 ? 0 : 1}
+              borderColor="$borderColor"
+            >
+              <YStack flex={1} gap={2}>
+                <Text fontSize={16} fontWeight="700" color="$color">
+                  {title}
+                </Text>
+                <Text fontSize={13} color="$muted">
+                  {hintOf(bill)}
+                </Text>
+              </YStack>
+              <Text fontSize={17} fontWeight="800" color="$color">
+                {money(bill.total_paise)}
               </Text>
-              <Text fontSize={13} color="$muted">
-                {hintOf(bill)}
-              </Text>
-            </YStack>
-            <Text fontSize={17} fontWeight="800" color="$color">
-              {money(bill.total_paise)}
-            </Text>
-            <MaterialIcons name="chevron-right" size={20} color={muted} aria-hidden />
-          </XStack>
+              <MaterialIcons name="chevron-right" size={20} color={muted} aria-hidden />
+            </XStack>
+          </RiseItem>
         );
       })}
     </SurfaceCard>

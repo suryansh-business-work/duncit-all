@@ -8,6 +8,7 @@ import HealthBreakdown from '../../components/health/HealthBreakdown';
 import TwoToneHeading from '../../components/TwoToneHeading';
 import { MY_VENUE_HEALTH, type HealthScore } from '../../components/health/queries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Venue Health detail for an owned venue: the round back button and the
@@ -54,7 +55,7 @@ export default function VenueHealthPage() {
       {error && <Alert severity="error" data-testid="venue-health-page-error">{error.message}</Alert>}
 
       {data?.myVenueHealth && (
-        <Stack spacing={3}>
+        <Stack spacing={3} sx={RISE_CHILDREN_SX}>
           <Card data-testid="venue-health-page-meter">
             <CardContent sx={{ p: 3, display: 'flex', justifyContent: 'center', '&:last-child': { pb: 3 } }}>
               <HealthMeter

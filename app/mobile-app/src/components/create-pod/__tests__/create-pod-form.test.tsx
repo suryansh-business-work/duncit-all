@@ -270,6 +270,25 @@ describe('createPodSchema', () => {
     expect(createPodSchema.safeParse(valid(virtualPod)).success).toBe(true);
   });
 
+  it('says a blank start is required, and asks the format only of typed text', () => {
+    const messagesFor = (field: string, over: Partial<CreatePodFormValues>) => {
+      const result = createPodSchema.safeParse(valid(over));
+      return result.success
+        ? []
+        : result.error.issues.filter((i) => i.path[0] === field).map((i) => i.message);
+    };
+    expect(messagesFor('pod_date_time_text', { pod_date_time_text: '' })).toEqual([
+      'Start date/time required',
+    ]);
+    expect(messagesFor('pod_date_time_text', { pod_date_time_text: '  ' })).toEqual([
+      'Start date/time required',
+    ]);
+    const typed = messagesFor('pod_date_time_text', { pod_date_time_text: 'tomorrow' });
+    expect(typed).toHaveLength(1);
+    expect(typed[0]).toContain('Use the format');
+    expect(messagesFor('pod_type', { pod_type: '' })).toContain('Select a pod type');
+  });
+
   it('rejects past starts, ends before start, and bad numbers', () => {
     expect(issuesOf(valid({ pod_date_time_text: pastText }))).toContain('pod_date_time_text');
     expect(issuesOf(valid({ pod_end_date_time_text: pastText }))).toContain(
@@ -461,6 +480,11 @@ describe('stepFieldsFor', () => {
     expect(stepFieldsFor(2, valid())).toEqual(moneyStep);
     // A held slot sends no offer, so a stale FREE model there is not a free venue.
     expect(stepFieldsFor(2, valid({ venue_offer_model: 'FREE' }))).toEqual(moneyStep);
+    // Nor do the host's own venue or a Pod Request, whatever model is left behind.
+    const ownVenue = valid({ ...freeVenueOffer, venue_source: 'OWN' });
+    const request = valid({ ...freeVenueOffer, partner_request_id: 'req-1' });
+    expect(stepFieldsFor(2, ownVenue)).toEqual(moneyStep);
+    expect(stepFieldsFor(2, request)).toEqual(moneyStep);
   });
 
   it('never blocks a step that does not draw the fields', () => {

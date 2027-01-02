@@ -728,6 +728,17 @@ describe('VenueOfferStep', () => {
       );
     });
 
+    it('draws no minimum box for a pod with no paid seat to fill, and keeps the payout', () => {
+      renderWithProviders(
+        <OfferHarness
+          initial={{ ...paid, no_of_spots_text: '1' }}
+          quote={{ ...noQuote, payout }}
+        />,
+      );
+      expect(screen.queryByTestId('field-min_paid_guests_text')).toBeNull();
+      expect(screen.getByTestId('create-pod-payout-range')).toBeOnTheScreen();
+    });
+
     it('asks none for a free pod or a free venue', () => {
       const { unmount } = renderWithProviders(
         <OfferHarness initial={{ ...paid, pod_type: 'FREE' }} />,

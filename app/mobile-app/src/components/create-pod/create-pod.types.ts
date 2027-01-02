@@ -180,6 +180,8 @@ export interface CreatePodVenue {
   owner_user_id?: string | null;
   venue_name: string;
   venue_type?: string | null;
+  /** The picture on the venue's card; none leaves a plain block. */
+  cover_image_url?: string | null;
   capacity?: number | null;
   capacity_items?: { label: string; capacity: number }[] | null;
   /** The fewest guests an offer may be for: the venue's own setting, else the platform default. */

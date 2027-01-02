@@ -291,6 +291,15 @@ function refineSchedule(
   minAdvance: MinAdvanceRule | null,
 ) {
   const start = parseDateTimeText(values.pod_date_time_text);
+  // A blank start says it is required. A venue booking's own "pick a time"
+  // message (refineVenue) runs first and wins on this field.
+  if (!values.pod_date_time_text.trim()) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['pod_date_time_text'],
+      message: t('mweb.createPod.validation.startRequired'),
+    });
+  }
   if (start && start.getTime() <= Date.now()) {
     ctx.addIssue({
       code: 'custom',
@@ -379,21 +388,21 @@ export const isFreeTicket = (
   values: Pick<CreatePodFormValues, 'pod_type' | 'pod_amount_text'>,
 ): boolean => values.pod_type === 'FREE' || (Number(values.pod_amount_text) || 0) <= 0;
 
-/** Whether the pod sends its venue a FREE offer: a physical pod with no held
- * slot, asking for the window for nothing. mWeb twin. */
-export const sendsFreeVenueOffer = (
-  values: Pick<CreatePodFormValues, 'pod_mode' | 'venue_slot_id' | 'venue_offer_model'>,
-): boolean =>
-  values.pod_mode === 'PHYSICAL' &&
-  !values.venue_slot_id &&
-  isFreeVenueOfferModel(values.venue_offer_model);
+/** What says whether the pod sends its venue an offer, and on what terms. */
+type FreeVenueFields = Pick<
+  CreatePodFormValues,
+  'pod_mode' | 'venue_slot_id' | 'venue_offer_model' | 'venue_source' | 'partner_request_id'
+>;
+
+/** Whether the pod sends its venue a FREE offer: a physical pod at a Duncit venue
+ * with no held slot or Pod Request, asking for the window for nothing. mWeb twin:
+ * offersFreeVenue. */
+export const sendsFreeVenueOffer = (values: FreeVenueFields): boolean =>
+  createPodOffersFreeVenue(values);
 
 /** Whether the host must say why something here is free — the venue, the pod or both. */
 export const needsFreeJustification = (
-  values: Pick<
-    CreatePodFormValues,
-    'pod_mode' | 'venue_slot_id' | 'venue_offer_model' | 'pod_type'
-  >,
+  values: FreeVenueFields & Pick<CreatePodFormValues, 'pod_type'>,
 ): boolean => sendsFreeVenueOffer(values) || isFreePod(values.pod_type);
 
 /** A form's free justification as the shared helpers read it (Create Pod, the resubmit sheet). */
@@ -472,8 +481,9 @@ export function makeCreatePodSchema(
         .trim()
         .min(POD_DESCRIPTION_MIN, t('mweb.createPod.validation.descriptionShort')),
       pod_info: z.string().max(2000),
+      // Blank is refineSchedule's "required"; anything typed must be a real moment.
       pod_date_time_text: z.string().refine(
-        (text) => !!parseDateTimeText(text),
+        (text) => !text.trim() || !!parseDateTimeText(text),
         t('mweb.createPod.validation.dateTimeFormat', {
           vars: { format: appFormatter().dateTimePlaceholder },
         }),
@@ -484,7 +494,7 @@ export function makeCreatePodSchema(
           vars: { format: appFormatter().dateTimePlaceholder },
         }),
       ),
-      pod_type: z.string().min(1),
+      pod_type: z.string().min(1, t('mweb.createPod.validation.podTypeRequired')),
       pod_amount_text: z
         .string()
         .refine(intIn(0, 1999), t('mweb.createPod.validation.amountRange')),
@@ -639,10 +649,7 @@ const FREE_JUSTIFICATION_FIELDS: (keyof CreatePodFormValues)[] = [
  */
 export function stepFieldsFor(
   step: number,
-  values: Pick<
-    CreatePodFormValues,
-    'pod_mode' | 'venue_slot_id' | 'venue_offer_model' | 'pod_type'
-  >,
+  values: FreeVenueFields & Pick<CreatePodFormValues, 'pod_type'>,
 ): (keyof CreatePodFormValues)[] {
   const fields = STEP_FIELDS[step] ?? [];
   const showsFree =
@@ -662,10 +669,7 @@ const SCREEN_TEXT_FIELDS: Readonly<Record<string, keyof CreatePodFormValues>> = 
 /** The fields leaving `screen` validates (rules in @duncit/utils, shared with mWeb). */
 export function screenFieldsFor(
   screen: CreatePodScreen,
-  values: Pick<
-    CreatePodFormValues,
-    'pod_mode' | 'venue_slot_id' | 'venue_offer_model' | 'pod_type'
-  >,
+  values: FreeVenueFields & Pick<CreatePodFormValues, 'pod_type'>,
 ): (keyof CreatePodFormValues)[] {
   const fields = createPodScreenFields(screen, {
     venue: sendsFreeVenueOffer(values),

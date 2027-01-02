@@ -25,7 +25,7 @@ interface Props {
 function Fact({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
     <XStack gap={8} justifyContent="space-between">
-      <Text fontSize={12} color="$muted">
+      <Text flexShrink={1} fontSize={12} color="$muted">
         {label}
       </Text>
       <Text fontSize={12} fontWeight="600" color="$color">

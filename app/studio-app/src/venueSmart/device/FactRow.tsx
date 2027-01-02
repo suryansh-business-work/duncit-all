@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 
@@ -19,7 +20,7 @@ interface Props {
 export function FactRow({ testID, icon, label, value, detail, lead }: Readonly<Props>) {
   const { accent } = useThemeColors();
   return (
-    <XStack testID={testID} gap={14} alignItems="center" paddingVertical={10}>
+    <XStack testID={testID} gap={spacing.md} alignItems="center" paddingVertical={spacing.sm}>
       <MaterialIcons name={icon} size={24} color={accent} />
       <YStack flex={1} gap={2}>
         <Text fontSize={13} color="$muted">

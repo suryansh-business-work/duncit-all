@@ -7,6 +7,7 @@ import {
   type VenueFoodOrderStatus,
 } from '@duncit/utils';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { useFoodDeskList } from '@/hooks/useFoodDesk';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fetchFoodOrdersPage, setFoodOrderStatus } from '@/services/venue-food-owner';
@@ -72,14 +73,15 @@ export function VenueFoodOrdersBody({ venueId }: Readonly<{ venueId: string }>) 
           {notice.text}
         </Text>
       ) : null}
-      {list.rows.map((order) => (
-        <FoodOrderCard
-          key={order.id}
-          order={order}
-          onAdvance={advance}
-          onView={setViewing}
-          onCancel={setCancelling}
-        />
+      {list.rows.map((order, index) => (
+        <RiseItem key={order.id} index={index}>
+          <FoodOrderCard
+            order={order}
+            onAdvance={advance}
+            onView={setViewing}
+            onCancel={setCancelling}
+          />
+        </RiseItem>
       ))}
       <FoodListState
         isLoading={list.isLoading}

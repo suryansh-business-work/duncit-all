@@ -5,7 +5,8 @@ import { useTranslation } from '../../i18n/useTranslation';
 import PageBackHeader, { ROUND_HEADER_BUTTON_SX } from './PageBackHeader';
 
 interface Props {
-  /** At an external venue no slot is requested: the pod is with Duncit for review. */
+  /** At an external venue no slot is requested: the pod is with Duncit for review.
+   * Undefined until the pod is loaded, and the header has no title till then. */
   external?: boolean;
   refreshing: boolean;
   onRefresh: () => void;
@@ -16,10 +17,11 @@ interface Props {
  * three controls on the PodPending stack screen's back bar (rule 27). */
 export default function PodPendingHeader({ external, refreshing, onRefresh }: Readonly<Props>) {
   const { t } = useTranslation();
+  const titleKey = external ? 'mweb.hostVenue.pendingHeader' : 'mweb.podPending.title';
 
   return (
     <PageBackHeader
-      title={t(external ? 'mweb.hostVenue.pendingHeader' : 'mweb.podPending.title')}
+      title={external === undefined ? '' : t(titleKey)}
       backLabel={t('mweb.common.goBack')}
       action={
         <Tooltip title={t('mweb.podPending.refresh')}>

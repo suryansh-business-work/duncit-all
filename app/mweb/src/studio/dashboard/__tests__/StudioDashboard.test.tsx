@@ -5,6 +5,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConfirmProvider } from '@duncit/dialogs';
+import { motion } from '@duncit/auth-tokens';
 import { STUDIO_OPTION_LIST, type PartnerStudioMode, type StudioOptionItem, type SwitchableVenue } from '@duncit/utils';
 import StudioDashboard from '../StudioDashboard';
 
@@ -126,6 +127,13 @@ beforeEach(() => {
 });
 
 describe('a studio’s dashboard: earnings and activity', () => {
+  it('rises its sections in turn, and holds still for less motion', () => {
+    show('HOST');
+    const css = Array.from(document.querySelectorAll('style'), (node) => node.textContent).join('');
+    expect(css).toMatch(new RegExp(`nth-child\\(2\\)\\{[^}]*animation-delay:${motion.stagger}ms`));
+    expect(css).toContain('prefers-reduced-motion');
+  });
+
   it('greets the partner, then shows what they earned and how it moved', async () => {
     answers.StudioEarnings = partner('host');
     show('HOST');

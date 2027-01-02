@@ -35,7 +35,7 @@ export default function VenueFeesPage() {
       noVenuesMessage={t('mweb.venueSettingsPage.noVenues')}
     >
       {venue && (
-        <Stack spacing={2} data-testid="venue-fees-page" key={venue.id}>
+        <Stack spacing={1.5} data-testid="venue-fees-page" key={venue.id}>
           <BookingOffersCard venue={venue} onSaved={refetch} />
           <Card sx={{ overflow: 'visible' }}>
             <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>

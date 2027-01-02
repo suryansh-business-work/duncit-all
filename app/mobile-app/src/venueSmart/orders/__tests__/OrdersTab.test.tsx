@@ -1,4 +1,6 @@
+import { Animated } from 'react-native';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { motion } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
@@ -132,6 +134,19 @@ describe('Orders tab around the board', () => {
 describe('Orders board lists', () => {
   it('keeps everything on the one board: its only screen is the board itself', () => {
     expect(ORDERS_SCREENS).toEqual({ VenueSmartKitchen: VenueSmartKitchenScreen });
+  });
+
+  it('brings the tickets in one after another', async () => {
+    const timing = jest.spyOn(Animated, 'timing');
+    boards([ticket(), ticket({ id: 'k2' })]);
+    show();
+    await screen.findByTestId('order-card-k2');
+    const delays = timing.mock.calls
+      .map(([, config]) => config)
+      .filter((config) => config.duration === motion.base && config.useNativeDriver)
+      .map((config) => config.delay);
+    expect(delays).toEqual(expect.arrayContaining([0, motion.stagger]));
+    timing.mockRestore();
   });
 
   it('shows an active ticket with every dish detail and its one next step', async () => {

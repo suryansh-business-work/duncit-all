@@ -1,5 +1,7 @@
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { SelectChip } from '@/components/venue-availability/SelectChip';
 import { OfferNoticeText } from '@/components/venue-offer/OfferNoticeText';
 import { SlotRequestCard } from '@/components/venue-slot-requests/SlotRequestCard';
@@ -27,7 +29,7 @@ export function SlotRequestQueue({ onDecided, onChat }: Readonly<Props>) {
   const { answers } = slots;
 
   return (
-    <YStack gap={16} testID="slot-request-queue">
+    <YStack gap={spacing.cardGap} testID="slot-request-queue">
       {slots.venues.length > 1 && (
         <XStack gap={8} flexWrap="wrap" role="radiogroup" aria-label={t('mweb.common.venue')}>
           <SelectChip
@@ -71,13 +73,10 @@ export function SlotRequestQueue({ onDecided, onChat }: Readonly<Props>) {
         </Text>
       )}
 
-      {slots.requests.map((request) => (
-        <SlotRequestCard
-          key={request.slot_id}
-          request={request}
-          answers={answers}
-          onChat={onChat}
-        />
+      {slots.requests.map((request, index) => (
+        <RiseItem key={request.slot_id} index={index}>
+          <SlotRequestCard request={request} answers={answers} onChat={onChat} />
+        </RiseItem>
       ))}
     </YStack>
   );

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Text, YStack } from 'tamagui';
-import { isFreePod, isFreeVenueOfferModel } from '@duncit/utils';
+import { isFreePod, isFreeVenueOfferModel, minPaidGuestsBounds } from '@duncit/utils';
 
 import { MinPaidGuestsField } from '@/components/venue-offer/MinPaidGuestsField';
 import { OfferPayoutAnswer } from '@/components/venue-offer/OfferPayoutAnswer';
@@ -72,6 +72,7 @@ export function VenueOfferStep({ form, venues, quote, currencySymbol }: Readonly
       });
     }
   }, [suggested, form]);
+  const spots = Number(form.watch('no_of_spots_text')) || 0;
   // Only once the venue is known: a venue list still loading must not drop a draft's Free.
   const closedToFree = venue !== null && !allowFree;
   useEffect(() => {
@@ -118,12 +119,15 @@ export function VenueOfferStep({ form, venues, quote, currencySymbol }: Readonly
       {asksMin ? (
         <OnScreen name="ticket">
           <SurfaceCard gap={10}>
-            <MinPaidGuestsField
-              control={form.control}
-              name="min_paid_guests_text"
-              spots={Number(form.watch('no_of_spots_text')) || 0}
-              value={form.watch('min_paid_guests_text')}
-            />
+            {/* A pod of one spot has no paid seat to ask a minimum of. */}
+            {minPaidGuestsBounds(spots).max > 0 ? (
+              <MinPaidGuestsField
+                control={form.control}
+                name="min_paid_guests_text"
+                spots={spots}
+                value={form.watch('min_paid_guests_text')}
+              />
+            ) : null}
             <OfferPayoutAnswer state={quote.payout} testID="create-pod-payout" />
           </SurfaceCard>
         </OnScreen>

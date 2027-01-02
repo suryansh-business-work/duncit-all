@@ -639,6 +639,17 @@ describe('Money more options', () => {
     expect(screen.getByTestId('pricing-step-payment-terms-card')).toBeOnTheScreen();
   });
 
+  it('says what payment terms and place charges are for', () => {
+    renderWithProviders(<PricingHarness initial={paidPod} />);
+    openMoneyMore();
+    expect(screen.getByText('Refund policy, cancellation, tax info.')).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'Charges guests pay at the venue (entry, table, etc.). Say who pays each one.',
+      ),
+    ).toBeOnTheScreen();
+  });
+
   it('has nothing to offer a free virtual pod without products', () => {
     renderWithProviders(
       <PricingHarness

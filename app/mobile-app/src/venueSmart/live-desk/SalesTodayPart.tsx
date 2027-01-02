@@ -27,7 +27,7 @@ function Methods({ sales, currency }: Readonly<{ sales: SalesReport; currency: s
       {paid.map((row) => (
         <YStack key={row.method} testID={`live-desk-sales-${row.method}`} gap={6}>
           <XStack justifyContent="space-between" gap={12}>
-            <Text fontSize={14} color="$color">
+            <Text flexShrink={1} fontSize={14} color="$color">
               {t(`venueSmartPos.method.${row.method}`)}
             </Text>
             <Text fontSize={14} fontWeight="700" color="$color">

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Text, YStack } from 'tamagui';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { EmptyState } from '@/components/EmptyState';
 import type { VenueFoodStation } from '@/generated/graphql/graphql';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -64,14 +65,15 @@ export function BoardLists({ cards, reload }: Readonly<Props>) {
           hint={tab === 'active' ? t('venueSmartOrders.empty.hint') : undefined}
         />
       ) : (
-        list.map((card) => (
-          <TicketCard
-            key={card.id}
-            card={card}
-            busy={busyId === card.id}
-            locked={busyId !== null}
-            onMove={move}
-          />
+        list.map((card, index) => (
+          <RiseItem key={card.id} index={index}>
+            <TicketCard
+              card={card}
+              busy={busyId === card.id}
+              locked={busyId !== null}
+              onMove={move}
+            />
+          </RiseItem>
         ))
       )}
     </YStack>

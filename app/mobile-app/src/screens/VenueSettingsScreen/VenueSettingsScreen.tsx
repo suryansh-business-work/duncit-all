@@ -61,7 +61,12 @@ export function VenueSettingsScreen() {
   return (
     <StackScreen title={t('mweb.venueSettingsPage.title')} testID="venue-settings-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
+        <YStack
+          gap={spacing.sectionGap}
+          paddingVertical={16}
+          paddingHorizontal={spacing.screen}
+          paddingBottom={48}
+        >
           {isLoading ? (
             <Spinner
               role="progressbar"

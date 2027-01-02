@@ -88,7 +88,8 @@ export function StackScreen({
               and knows which page it has landed on. */}
           <Text
             testID={`${testID}-title`}
-            role="heading"
+            // No empty heading while a screen is still finding out what to call itself.
+            role={title ? 'heading' : undefined}
             flex={beside ? undefined : 1}
             flexShrink={1}
             fontSize={17}

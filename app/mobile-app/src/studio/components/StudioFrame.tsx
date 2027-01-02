@@ -38,12 +38,12 @@ export function StudioFrame({ testID, title, leading, bell = true, children }: R
         <RefreshScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{
-            padding: 16,
+            padding: spacing.lg,
             paddingHorizontal: spacing.screen,
             paddingBottom: bottom,
           }}
         >
-          <YStack gap={32}>{children}</YStack>
+          <YStack gap={spacing.sectionGap}>{children}</YStack>
         </RefreshScrollView>
       </SafeAreaView>
     </YStack>

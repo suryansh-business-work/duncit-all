@@ -1,6 +1,8 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { ScrollView, Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 
+import { AppImage } from '@/components/AppImage';
 import { FieldLabel, FieldErrorText } from '@/components/Field';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -37,6 +39,7 @@ export function VenuePicker({
         <Text testID="create-pod-venue-empty" fontSize={13} color="$muted">
           {emptyHint ?? t('mweb.createPod.noVenues')}
         </Text>
+        {error ? <FieldErrorText testID="create-pod-venue-error">{error}</FieldErrorText> : null}
       </YStack>
     );
   }
@@ -69,6 +72,20 @@ export function VenuePicker({
                 backgroundColor="$surface"
                 pressStyle={PRESS_STYLE.control}
               >
+                <YStack
+                  height={96}
+                  borderRadius={radii.xs}
+                  backgroundColor="$soft"
+                  overflow="hidden"
+                >
+                  {venue.cover_image_url ? (
+                    <AppImage
+                      testID={`create-pod-venue-cover-${venue.id}`}
+                      source={{ uri: venue.cover_image_url }}
+                      style={{ width: '100%', height: '100%' }}
+                    />
+                  ) : null}
+                </YStack>
                 <XStack alignItems="center" gap={6}>
                   <Text flex={1} fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
                     {venue.venue_name}

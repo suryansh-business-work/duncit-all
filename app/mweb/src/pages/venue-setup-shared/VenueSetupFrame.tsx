@@ -42,7 +42,7 @@ export default function VenueSetupFrame({ icon, title, hint, testId, children }:
       noVenuesMessage={t('mweb.venueSettingsPage.noVenues')}
     >
       {venue && (
-        <Stack spacing={2.5} key={venue.id} data-testid={testId}>
+        <Stack spacing={3} key={venue.id} data-testid={testId}>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {hint}
           </Typography>

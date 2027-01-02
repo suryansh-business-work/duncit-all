@@ -136,6 +136,7 @@ export function CreatePodScreen() {
           hostCategories={hostCategories}
           categoryIcons={categoryIcons}
           currencySymbol={finance.currency_symbol}
+          header={<CommissionOfferBanner kind="HOST" inset />}
         >
           {(category) => (
             <CreatePodStepper

@@ -59,15 +59,22 @@ jest.mock('@/stores/home.store', () => ({
 }));
 // The Start screen gate has its own suite: here it records what it was told and
 // opens the stepper with the category a test sets.
-const mockGate: { fresh?: boolean; currency?: string; category: string | null } = {
+const mockGate: {
+  fresh?: boolean;
+  currency?: string;
+  header?: React.ReactNode;
+  category: string | null;
+} = {
   category: null,
 };
 jest.mock('@/components/create-pod/start/CreatePodStartGate', () => ({
   CreatePodStartGate: (p: {
     fresh: boolean;
     currencySymbol: string;
+    header?: React.ReactNode;
     children: (category: string | null) => React.ReactNode;
   }) => {
+    mockGate.header = p.header;
     mockGate.fresh = p.fresh;
     mockGate.currency = p.currencySymbol;
     return p.children(mockGate.category);
@@ -160,6 +167,13 @@ describe('CreatePodScreen', () => {
     mockedUse.mockReturnValue(api());
     renderWithProviders(<CreatePodScreen />);
     expect(screen.getByTestId('offer-banner-HOST')).toBeOnTheScreen();
+  });
+
+  it('gives the Start screen the same commission banner', () => {
+    mockedUse.mockReturnValue(api({ fresh: true }));
+    renderWithProviders(<CreatePodScreen />);
+    const banner = mockGate.header as React.ReactElement<{ kind: string }>;
+    expect(banner.props.kind).toBe('HOST');
   });
 
   it('opens a fresh pod on the Start screen with the pod currency, and a draft straight on the stepper', () => {

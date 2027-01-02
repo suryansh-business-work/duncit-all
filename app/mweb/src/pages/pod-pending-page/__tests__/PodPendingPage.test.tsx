@@ -97,11 +97,15 @@ describe('PodPendingPage (native PodPendingScreen twin, rule 27)', () => {
   it('shows the spinner while the pending view loads', () => {
     renderPage([viewMock(view)]);
     expect(screen.getByTestId('pod-pending-loading')).toBeInTheDocument();
+    // Until the pod is known the bar names neither a slot request nor a review.
+    expect(screen.getByTestId('page-back-header-title')).toBeEmptyDOMElement();
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
   });
 
   it('renders the banner, pod summary, venue card and club-admin card', async () => {
     renderPage([viewMock(view)]);
     expect(await screen.findByTestId('pod-pending-banner')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Slot Request Sent' })).toBeInTheDocument();
     expect(
       screen.getByText('Your Pod will go live once the venue accepts your slot request.'),
     ).toBeInTheDocument();

@@ -12,6 +12,8 @@ import { newPlaceCharge } from '@duncit/utils';
 interface Props {
   value: PodPlaceCharge[];
   onChange: (next: PodPlaceCharge[]) => void;
+  /** What these charges are for, under the heading. */
+  helperText?: string;
 }
 
 const inputStyle = {
@@ -29,7 +31,7 @@ const PAYERS = [
 
 /** Venue-side charges (entry, table, etc.), each said to be for every guest or
  * only for those who use it. mWeb twin: create-pod/fields/PlaceChargesField. */
-export function PlaceChargesField({ value, onChange }: Readonly<Props>) {
+export function PlaceChargesField({ value, onChange, helperText }: Readonly<Props>) {
   const { primary, danger, muted } = useThemeColors();
   const { t } = useTranslation();
   const chargeLabel = t('mweb.createPod.chargeLabel');
@@ -54,6 +56,11 @@ export function PlaceChargesField({ value, onChange }: Readonly<Props>) {
   return (
     <YStack gap={12}>
       <SectionHeader title={t('mweb.createPod.placeCharges')} />
+      {helperText ? (
+        <Text fontSize={12} color="$muted">
+          {helperText}
+        </Text>
+      ) : null}
       {value.map((row, idx) => (
         <YStack
           key={keys.current[idx]}

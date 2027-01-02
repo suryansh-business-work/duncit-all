@@ -24,7 +24,12 @@ export function VenueFeesScreen() {
   return (
     <StackScreen title={t('mweb.studioOptions.venueFees')} testID="venue-fees-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
+        <YStack
+          gap={spacing.sectionGap}
+          paddingVertical={16}
+          paddingHorizontal={spacing.screen}
+          paddingBottom={48}
+        >
           {isLoading ? (
             <Spinner
               role="progressbar"
@@ -46,7 +51,7 @@ export function VenueFeesScreen() {
           ) : null}
           {venue ? (
             // Keyed on the venue so switching venues starts fresh forms and save states.
-            <YStack key={venue.id} gap={20}>
+            <YStack key={venue.id} gap={spacing.cardGap}>
               <BookingOffersCard venue={venue} onSaved={refetch} />
               <VenueFeesCard venueId={venue.id} regular={venue.settings.operating_hours} />
             </YStack>

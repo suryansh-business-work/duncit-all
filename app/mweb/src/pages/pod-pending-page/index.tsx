@@ -90,7 +90,11 @@ export default function PodPendingPage() {
       data-testid="pod-pending-page"
       sx={{ p: 2, maxWidth: 720, mx: 'auto', minHeight: '100%' }}
     >
-      <PodPendingHeader external={Boolean(view?.pod.host_venue)} refreshing={refreshing} onRefresh={refresh} />
+      <PodPendingHeader
+        external={view ? Boolean(view.pod.host_venue) : undefined}
+        refreshing={refreshing}
+        onRefresh={refresh}
+      />
       <PullToRefreshIndicator
         pull={pull}
         refreshing={refreshing}

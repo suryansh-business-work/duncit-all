@@ -1,6 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
-import { formatMoney, isOwnVenuePod } from '@duncit/utils';
+import { formatStatementMoney, isOwnVenuePod } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -32,7 +32,7 @@ export function PodSummaryCard({ form, venues, currencySymbol, onEdit }: Readonl
   const price =
     form.watch('pod_type') === 'FREE'
       ? t('mweb.createPod.summaryFree')
-      : formatMoney(amount, { symbol: currencySymbol });
+      : formatStatementMoney(amount, currencySymbol);
   const when = [formatDateTime(start), end ? formatTime(end) : ''].filter(Boolean).join(' – ');
   const ownVenue = isOwnVenuePod({
     pod_mode: form.watch('pod_mode'),

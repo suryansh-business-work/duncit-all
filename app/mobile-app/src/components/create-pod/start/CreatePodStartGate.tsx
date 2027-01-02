@@ -13,6 +13,8 @@ interface Props {
   hostCategories: readonly CreatePodHostCategory[];
   categoryIcons?: CreatePodCategoryIcon[];
   currencySymbol: string;
+  /** Drawn above the Start screen (the commission offer), scrolling with it. */
+  header?: ReactNode;
   /** The stepper, given the category picked on the Start screen (null for none). */
   children: (categoryKey: string | null) => ReactNode;
 }
@@ -29,6 +31,7 @@ export function CreatePodStartGate({
   hostCategories,
   categoryIcons,
   currencySymbol,
+  header,
   children,
 }: Readonly<Props>) {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -38,6 +41,7 @@ export function CreatePodStartGate({
   if (choice) return <>{children(choice.category)}</>;
   return (
     <ScrollView keyboardShouldPersistTaps="handled">
+      {header}
       <CreatePodStart
         hostCategories={hostCategories}
         categoryIcons={categoryIcons}

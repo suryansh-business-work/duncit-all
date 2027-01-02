@@ -12,7 +12,7 @@ import { OwnVenueFixDialog } from './OwnVenueFixDialog';
 const STATES = {
   PENDING: {
     icon: 'hourglass-top',
-    tone: 'warning',
+    tone: 'info',
     title: 'mweb.hostVenue.pendingTitle',
     body: 'mweb.hostVenue.pendingBody',
   },

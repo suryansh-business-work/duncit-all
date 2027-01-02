@@ -59,6 +59,7 @@ export function BasicsStep({ form, hostCategories }: Readonly<Props>) {
         names={POD_BASICS}
         subCategoryName={subCategoryName}
         mediaFirst
+        placeholders
       />
       <SurfaceCard gap={16}>
         <Controller

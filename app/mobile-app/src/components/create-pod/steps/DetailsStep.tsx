@@ -64,7 +64,10 @@ export function DetailsStep({
           currencySymbol={currencySymbol}
           onEdit={onEdit}
         />
-        <ReviewPayout payout={payout} />
+        <ReviewPayout
+          payout={payout}
+          minPaidGuests={Number(form.watch('min_paid_guests_text')) || null}
+        />
         <OwnVenueReviewNote form={form} />
       </OnScreen>
       <OnScreen name="page">

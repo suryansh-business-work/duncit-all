@@ -26,6 +26,7 @@ const fullView: PodPendingView = {
     place_detail: 'Indiranagar',
     venue_approval_status: PodVenueApproval.Pending,
     pod_type: PodType.Paid,
+    host_venue: null,
   },
   category_name: 'Music',
   expected_earnings: 1234.5,

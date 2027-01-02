@@ -48,7 +48,8 @@ export function VenueRequestCard<Row extends WaitingVenueRequest>({
   const enter = useRef(new Animated.Value(0)).current;
   const many = requests.length > 1;
   const expanded = many && open;
-  const [first] = requests;
+  // The toast draws this card only when something is waiting.
+  const first = requests[0] as Row;
   const venues = [...new Set(requests.map((request) => request.venue_name))].join(', ');
 
   useEffect(() => {

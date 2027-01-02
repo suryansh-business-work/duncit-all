@@ -91,7 +91,7 @@ export function SplashLoader({ reduceMotion }: Readonly<{ reduceMotion: boolean 
             fontWeight="600"
             textAlign="center"
           >
-            {t(SPLASH_CAPTION_KEYS[caption])}
+            {t(SPLASH_CAPTION_KEYS[caption] as string)}
           </Text>
         </Reveal>
       </Reveal>

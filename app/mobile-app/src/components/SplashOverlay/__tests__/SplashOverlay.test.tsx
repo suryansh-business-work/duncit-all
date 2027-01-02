@@ -198,7 +198,7 @@ describe('SplashOverlay', () => {
     const runner = StyleSheet.flatten(screen.getByTestId('splash-runner').props.style);
     expect(runner.transform).toEqual([{ translateX: 0 }]);
     const [step] = screen.getAllByTestId('splash-step');
-    expect(StyleSheet.flatten(step.props.style).transform).toEqual([
+    expect(StyleSheet.flatten(step?.props.style).transform).toEqual([
       { translateY: 0 },
       { scale: 1 },
     ]);

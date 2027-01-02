@@ -39,7 +39,7 @@ const DIRTY = { shouldDirty: true, shouldValidate: true } as const;
  * saved venues, or a new one found on Google or typed. mWeb twin. */
 export function OwnVenueFixDialog({ podId, venue, onClose, onSent }: Readonly<Props>) {
   const { t } = useTranslation();
-  const options = useHostVenueOptions();
+  const options = useHostVenueOptions(true);
   const [session, setSession] = useState(newPlaceSessionToken);
   const [picked, setPicked] = useState('');
   const { control, handleSubmit, formState, setValue, getValues, watch } =

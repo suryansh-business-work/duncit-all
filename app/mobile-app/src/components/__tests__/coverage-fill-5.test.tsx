@@ -24,14 +24,9 @@ describe('PodHistoryActions busy ticket', () => {
             refund_status: 'NONE',
           } as never
         }
-        backingOut={false}
-        rejoining={false}
         invoiceBusy={false}
         ticketBusy
         onPodDetails={jest.fn()}
-        onBackout={jest.fn()}
-        onRejoin={jest.fn()}
-        onRefundStatus={jest.fn()}
         onInvoice={jest.fn()}
         onTicket={jest.fn()}
         onSupport={jest.fn()}

@@ -70,7 +70,7 @@ const outcome = (agoMs: number, over: Record<string, unknown> = {}) => ({
 });
 
 describe('a venue counter waiting on the host', () => {
-  it('is put in front of them with the window, the counter terms and the time left', async () => {
+  it('is put in front of them with the window, their own terms and the time left', async () => {
     const { w, slotId } = await counteredWorld();
     const slot = await VenueSlotModel.findById(slotId).lean();
 
@@ -88,7 +88,8 @@ describe('a venue counter waiting on the host', () => {
       start_at: slot!.start_at.toISOString(),
       end_at: slot!.end_at.toISOString(),
       reason: null,
-      terms: { model: 'PER_GUEST', rate: 650, pets: false, offerings: ['Projector'], space_label: '' },
+      // What a new request starts from: the host's own terms. The counter itself is read from the offer.
+      terms: { model: 'PER_GUEST', rate: 500, pets: false, offerings: ['Projector', 'Snacks for 20'], space_label: '' },
     });
     // The venue gave the host 12 hours to answer.
     expect(rows[0].auto_cancel_in_seconds).toBeGreaterThan(43_000);

@@ -163,7 +163,10 @@ describe('Duncit Coins on shop orders', () => {
     );
     const paid = await paymentService.dummyProductCheckout({ ...input, redeem_coins: 0 }, String(user._id));
     expect(paid).toMatchObject({ status: 'SUCCESS', coins_redeemed: 0, total: 540 });
-    expect(await CoinBalanceModel.findOne({ user_id: user._id }).lean()).toMatchObject({ balance: 300 });
+    // Nothing is spent; the order still earns at Finance's shop rate.
+    expect(await CoinBalanceModel.findOne({ user_id: user._id }).lean()).toMatchObject({
+      balance: 300 + paid.coins_earned,
+    });
   });
 
   it('spends none on a pet-store cart, whatever the client asks', async () => {

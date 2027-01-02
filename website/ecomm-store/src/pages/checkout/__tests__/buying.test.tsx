@@ -161,8 +161,12 @@ describe('/checkout', () => {
 
   it('goes back to a finished step to change it', async () => {
     const store = await checkout();
+    const reached = () => screen.getByTestId('checkout-progress').querySelectorAll('[data-reached="true"]').length;
+    expect(reached()).toBe(1);
     await giveContact(store);
+    await waitFor(() => expect(reached()).toBe(2));
     await store.user.click(main().getByRole('button', { name: 'Change Contact' }));
+    await waitFor(() => expect(reached()).toBe(1));
     expect((await main().findByRole('textbox', { name: /Full name/ }) as HTMLInputElement).value).toBe('Aarav Sharma');
     expect(step('Delivery address').getAttribute('aria-current')).toBeNull();
   });

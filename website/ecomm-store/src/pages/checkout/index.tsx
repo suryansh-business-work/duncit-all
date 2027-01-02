@@ -15,6 +15,7 @@ import { usePageSeo } from '../../lib/usePageSeo';
 import { useStoreT } from '../../i18n';
 import { STORE_TOKENS as T } from '../../theme/tokens';
 import { AddressStep } from './address-step';
+import { CheckoutProgress } from './CheckoutProgress';
 import { CheckoutStep, type StepState } from './CheckoutStep';
 import { CheckoutSummary } from './CheckoutSummary';
 import { ContactStep } from './ContactStep';
@@ -29,6 +30,13 @@ const STEP_KEYS: Record<(typeof STEPS)[number], string> = {
   address: 'ecommStore.checkout.step.address',
   payment: 'ecommStore.checkout.step.payment',
   review: 'ecommStore.checkout.step.review',
+};
+
+const PROGRESS_KEYS: Record<(typeof STEPS)[number], string> = {
+  contact: 'ecommStore.checkout.progress.contact',
+  address: 'ecommStore.checkout.progress.address',
+  payment: 'ecommStore.checkout.progress.payment',
+  review: 'ecommStore.checkout.progress.review',
 };
 
 const stateOf = (index: number, current: number): StepState => {
@@ -78,10 +86,11 @@ export function CheckoutPage() {
       <Typography variant="h1" sx={{ pt: '20px' }}>
         {t('ecommStore.checkout.title')}
       </Typography>
-      <Box sx={{ ...WITH_SUMMARY_SX, pt: { xs: '24px', md: '36px' } }}>
+      <CheckoutProgress labels={STEPS.map((name) => t(PROGRESS_KEYS[name]))} current={step} />
+      <Box sx={{ ...WITH_SUMMARY_SX, pt: { xs: '16px', md: '24px' } }}>
         <Box component="ol" sx={{ listStyle: 'none', p: 0, m: 0 }}>
           {STEPS.map((name, index) => (
-            <CheckoutStep key={name} number={index + 1} title={t(STEP_KEYS[name])} state={stateOf(index, step)} answer={answers[index]} onChange={() => controls.goTo(index)}>
+            <CheckoutStep key={name} title={t(STEP_KEYS[name])} state={stateOf(index, step)} answer={answers[index]} onChange={() => controls.goTo(index)}>
               {bodies[index]}
             </CheckoutStep>
           ))}

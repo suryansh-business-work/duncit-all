@@ -827,6 +827,7 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
         payment: 'Delivery & payment',
         review: 'Review & place order',
       },
+      progress: { contact: 'Contact', address: 'Address', payment: 'Payment', review: 'Review' },
       signInPitch: 'Sign in to use your saved addresses, Duncit Coins and order history.',
       signInRequired: 'Please sign in to place an order.',
       asGuest: 'Continue as a guest',

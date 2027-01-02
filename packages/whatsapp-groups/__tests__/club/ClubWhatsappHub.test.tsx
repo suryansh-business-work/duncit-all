@@ -12,6 +12,7 @@ import {
   CLUB_WHATSAPP_PREVIEW,
   CLUB_WHATSAPP_SETTINGS,
   CLUB_WHATSAPP_STATUS,
+  SAVE_CLUB_WHATSAPP_SETTINGS,
   type WhatsappSettings,
 } from '../../src/club/queries';
 
@@ -145,6 +146,18 @@ describe('ClubWhatsappPanel as a hub', () => {
     toHub();
     open('log');
     expect(screen.getByTestId('club-wa-log')).toBeInTheDocument();
+  });
+
+  it('says on the hub that a save was kept', async () => {
+    const save = vi.fn(() => ({ data: { saveClubWhatsappSettings: settings({ updated_at: '2026-12-03T10:00:00.000Z' }) } }));
+    renderWithProviders(<Hub />, { mocks: [...mocks(), { request: { query: SAVE_CLUB_WHATSAPP_SETTINGS, variables: () => true }, result: save }] });
+    await screen.findByTestId('club-wa-switches');
+    expect(screen.queryByText('WhatsApp settings saved.')).not.toBeInTheDocument();
+    save.mockClear();
+
+    fireEvent.click(screen.getByTestId('club-wa-settings-save'));
+    expect(await screen.findByText('WhatsApp settings saved.')).toBeInTheDocument();
+    expect(save).toHaveBeenCalledOnce();
   });
 
   it('opens the page holding a refused field, and says one message as one', async () => {

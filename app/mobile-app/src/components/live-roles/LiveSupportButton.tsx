@@ -1,10 +1,16 @@
-import { MaterialIcons } from '@expo/vector-icons';
+import { radii } from '@duncit/auth-tokens';
 import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { useFeatureFlag } from '@/hooks/useFeatureFlag';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+
+interface Props {
+  onPress: () => void;
+  labelKey?: string;
+  /** Filled where it is the page's one action; outlined beside another. */
+  variant?: 'solid' | 'outline';
+}
 
 /**
  * Opens the support ticket form with this pod already attached. Like the pod
@@ -13,18 +19,20 @@ import { useTranslation } from '@/hooks/useTranslation';
 export function LiveSupportButton({
   onPress,
   labelKey = 'mweb.liveRoles.raiseTicket',
-}: Readonly<{ onPress: () => void; labelKey?: string }>) {
+  variant = 'solid',
+}: Readonly<Props>) {
   const { t } = useTranslation();
-  const { primary } = useThemeColors();
   const open = useFeatureFlag(SUPPORT_FLAGS.TICKET_OPEN, true);
   if (!open) return null;
   return (
     <DuncitButton
       testID="live-support"
       label={t(labelKey)}
-      variant="outline"
+      variant={variant}
+      tone={variant === 'solid' ? 'primary' : 'neutral'}
+      size="lg"
+      radius={radii.lg}
       fullWidth
-      icon={<MaterialIcons name="support-agent" size={18} color={primary} />}
       onPress={onPress}
     />
   );

@@ -18,7 +18,7 @@ interface Props {
   pod: ScanTarget | null;
   onClose: () => void;
   onOpenProfile: (userId: string) => void;
-  /** Drawn above the scanner: what the caller knows about this pod. */
+  /** Drawn under the scanner: what the caller knows about this pod. */
   details?: ReactNode;
   /** A ticket was just marked present. */
   onScanned?: () => void;
@@ -116,7 +116,6 @@ export function TicketScanDialog({
 
                 <ScrollView showsVerticalScrollIndicator={false}>
                   <YStack gap={12} paddingBottom={6}>
-                    {details}
                     <TicketScanBody
                       pod={pod}
                       scan={scan}
@@ -125,6 +124,7 @@ export function TicketScanDialog({
                       confirmation={confirmation}
                       onOpenProfile={onOpenProfile}
                     />
+                    {details}
                   </YStack>
                 </ScrollView>
 

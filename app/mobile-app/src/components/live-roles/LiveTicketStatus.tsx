@@ -8,20 +8,30 @@ import type { useLiveTicket } from '@/hooks/useLiveTicket';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
-const QR_SIZE = 220;
+const QR_SIZE = 190;
+const TICK_DISC = 76;
 const QR_STYLE = { width: QR_SIZE, height: QR_SIZE };
 
 /** The middle of the ticket sheet: the QR until the door has scanned it, then the checked-in mark. */
 export function LiveTicketStatus({ state }: Readonly<{ state: ReturnType<typeof useLiveTicket> }>) {
   const { t } = useTranslation();
-  const { success } = useThemeColors();
+  const { success, onSuccess } = useThemeColors();
   const { ticket, isLoading, failed, checkedIn, retry } = state;
 
   if (checkedIn) {
     return (
-      <YStack testID="live-ticket-checked-in" alignItems="center" gap={spacing.sm} role="status">
-        <MaterialIcons name="check-circle" size={64} color={success} />
-        <Text fontSize={typography.size.title} fontWeight="700" color="$color">
+      <YStack testID="live-ticket-checked-in" alignItems="center" gap={spacing.md} role="status">
+        <YStack
+          width={TICK_DISC}
+          height={TICK_DISC}
+          borderRadius={radii.pill}
+          alignItems="center"
+          justifyContent="center"
+          backgroundColor={success}
+        >
+          <MaterialIcons name="check" size={40} color={onSuccess} />
+        </YStack>
+        <Text fontSize={typography.size.title} fontWeight="800" color="$success">
           {t('mweb.liveRoles.checkedIn')}
         </Text>
       </YStack>
@@ -65,7 +75,7 @@ export function LiveTicketStatus({ state }: Readonly<{ state: ReturnType<typeof 
   return (
     <YStack alignItems="center" gap={spacing.sm}>
       {/* Dark on light in every theme: a scanner reads nothing else reliably. */}
-      <YStack borderRadius={radii.lg} overflow="hidden" backgroundColor={light.surface}>
+      <YStack borderRadius={radii.xs} overflow="hidden" backgroundColor={light.surface}>
         <AppImage
           testID="live-ticket-qr"
           source={{ uri: ticket.qr_token_image }}

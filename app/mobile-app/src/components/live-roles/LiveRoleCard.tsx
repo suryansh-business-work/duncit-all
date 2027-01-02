@@ -6,12 +6,16 @@ import { PRESS_STYLE, TOUCH_TARGET } from '@duncit/buttons-native';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { livePlace, type LiveRoleGroup } from '@/utils/live-roles';
+import type { LiveRoleGroup } from '@/utils/live-roles';
 
-import { ROLE_META } from './liveRoleMeta';
+import { liveCardText } from './liveCardText';
+import { LiveDot } from './LiveDot';
+import { LiveThumb } from './LiveThumb';
 
-const DISC = 40;
-const COMPACT_DISC = 28;
+const THUMB = 50;
+const ACTION = 48;
+const COMPACT = 32;
+const SHADOW_OFFSET = { width: 0, height: 4 };
 
 interface Props {
   group: LiveRoleGroup;
@@ -20,93 +24,92 @@ interface Props {
 }
 
 /**
- * One role's live strip: what it is, which pod, and how many have arrived. Two
- * or more pods under one role read as a count, and open as a list.
+ * One role's live strip: the pod's picture, what is live, and the way in. Two or
+ * more pods under one role read as a count, and open as a list. While the page
+ * is read it keeps only the picture, the name and the button.
  */
 export function LiveRoleCard({ group, compact, onPress }: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatTime } = useDateFormat();
-  const { accent, muted } = useThemeColors();
-  const meta = ROLE_META[group.role];
-  const label = t(meta.labelKey);
-  const pod = group.pods[0]!;
-  const single = group.pods.length === 1;
-  const title = single
-    ? pod.title
-    : t('mweb.liveRoles.eventCount', { vars: { count: group.pods.length } });
-  const detail = single
-    ? [formatTime(pod.starts_at), livePlace(pod)].filter(Boolean).join(' · ')
-    : '';
-  // A guest is not shown who else has arrived.
-  const count =
-    single && group.role !== 'ticket'
-      ? t('mweb.liveRoles.presentShort', {
-          vars: { present: pod.attended_count, total: pod.guest_count },
-        })
-      : '';
-  const disc = compact ? COMPACT_DISC : DISC;
+  const { onPrimary } = useThemeColors();
+  const text = liveCardText(group, { t, formatTime, now: Date.now() });
+  const action = compact ? COMPACT : ACTION;
 
   return (
     <XStack
       testID={`live-card-${group.role}`}
       role="button"
       tabIndex={0}
-      aria-label={[label, title, detail, count].filter(Boolean).join(', ')}
+      aria-label={[text.line, text.title, text.sub].filter(Boolean).join(', ')}
       onPress={onPress}
       // Cards side by side share the tallest one's height.
       flexGrow={1}
       alignItems="center"
       gap={spacing.md}
       minHeight={TOUCH_TARGET}
-      paddingHorizontal={spacing.md}
-      paddingVertical={compact ? spacing.sm : spacing.md}
+      paddingHorizontal={compact ? spacing.sm : spacing.md}
+      paddingVertical={compact ? spacing.sm : spacing.lg}
       borderRadius={radii.lg}
-      borderWidth={1}
-      borderColor="$borderColor"
       backgroundColor="$surface"
       shadowColor={neutral[900]}
-      shadowOpacity={0.14}
-      shadowRadius={12}
-      shadowOffset={{ width: 0, height: 6 }}
+      shadowOpacity={0.16}
+      shadowRadius={14}
+      shadowOffset={SHADOW_OFFSET}
       elevation={6}
       pressStyle={PRESS_STYLE.surface}
     >
+      <LiveThumb url={group.pods[0]!.image_url} size={compact ? COMPACT : THUMB} />
+      <YStack flex={1} minWidth={0}>
+        {compact ? null : (
+          <XStack alignItems="center" gap={spacing.xs}>
+            <LiveDot />
+            <Text
+              fontSize={typography.size.min}
+              lineHeight={15}
+              fontWeight="700"
+              color="$success"
+              numberOfLines={1}
+            >
+              {text.line}
+            </Text>
+          </XStack>
+        )}
+        <Text
+          fontSize={typography.size.body}
+          lineHeight={19}
+          fontWeight="800"
+          color="$color"
+          numberOfLines={1}
+        >
+          {text.title}
+        </Text>
+        {compact || !text.sub ? null : (
+          <Text fontSize={typography.size.min} lineHeight={15} color="$muted" numberOfLines={1}>
+            {text.sub}
+          </Text>
+        )}
+      </YStack>
       <YStack
-        width={disc}
-        height={disc}
-        borderRadius={radii.pill}
+        testID={`live-card-${group.role}-action`}
+        width={action}
+        height={action}
+        borderRadius={radii.lg}
         alignItems="center"
         justifyContent="center"
-        backgroundColor="$soft"
+        backgroundColor="$primary"
       >
-        <MaterialIcons name={meta.icon} size={compact ? 16 : 20} color={accent} />
-      </YStack>
-      <YStack flex={1}>
-        {compact ? null : (
-          <Text fontSize={typography.size.min} fontWeight="600" color="$accent" numberOfLines={1}>
-            {label}
+        {text.action ? (
+          <Text
+            fontSize={compact ? typography.size.min : typography.size.hint}
+            fontWeight="800"
+            color={onPrimary}
+          >
+            {text.action}
           </Text>
-        )}
-        <Text fontSize={typography.size.body} fontWeight="600" color="$color" numberOfLines={1}>
-          {title}
-        </Text>
-        {compact || !detail ? null : (
-          <Text fontSize={typography.size.hint} color="$muted" numberOfLines={1}>
-            {detail}
-          </Text>
+        ) : (
+          <MaterialIcons name="qr-code-2" size={compact ? 18 : 26} color={onPrimary} />
         )}
       </YStack>
-      {count ? (
-        <Text
-          testID={`live-card-${group.role}-count`}
-          fontSize={typography.size.body}
-          fontWeight="700"
-          color="$color"
-        >
-          {count}
-        </Text>
-      ) : null}
-      <MaterialIcons name="chevron-right" size={20} color={muted} />
     </XStack>
   );
 }

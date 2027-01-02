@@ -348,6 +348,17 @@ describe('PROMO_BANNERS', () => {
     expect(own.querySelector('img')?.getAttribute('src')).toBe('https://img.test/own.jpg');
   });
 
+  it('prints the product’s price today where the operator’s line asks for it', async () => {
+    await openHome([
+      section('PROMO_BANNERS', {
+        title: 'Cosy days',
+        products: [card('raincoat', { price: 649 })],
+        items: [sectionItem('a', { title: 'For the walk', subtitle: 'Raincoat {price}', link: '/p/raincoat' })],
+      }),
+    ]);
+    expect(within(await region('Cosy days')).getByRole('link').textContent).toBe('For the walkRaincoat ₹649');
+  });
+
   it('may stand without a title', async () => {
     await openHome([section('PROMO_BANNERS', { items: [sectionItem('a', { title: 'Raincoat', link: '/p/raincoat' })] }), section('RANGE_SHOWCASE', { items: [sectionItem('r', { title: 'Beds' })] })]);
     expect(await screen.findByRole('link', { name: 'Raincoat' })).toBeTruthy();

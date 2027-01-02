@@ -29,6 +29,33 @@ export const PRODUCT_COVERS: Readonly<Record<string, string>> = {
   'duncit-adjustable-nylon-dog-collar': 'product-dog-collar.webp',
 };
 
+/** The taller cut-out the approved home page's four shelf cards are drawn with. */
+const PICK_COVERS: Readonly<Record<string, string>> = {
+  'dog-food': 'cover-puppy-food.webp',
+  'duncit-dog-harness': 'cover-dog-harness.webp',
+  'duncit-dog-wipes': 'cover-dog-wipes.webp',
+  'duncit-winter-knit-dog-sweater': 'cover-sweater.webp',
+};
+
+/** Puts each named picture in front of its product's photos, once; the ones already there move one place down. */
+const coverWrites = (art: ArtUrl, covers: Readonly<Record<string, string>>) =>
+  StoreProductModel.bulkWrite(
+    Object.entries(covers).map(([slug, file]) => ({
+      updateOne: {
+        filter: { 'store.slug': slug, images: { $ne: art(file) } },
+        update: { $push: { images: { $each: [art(file)], $position: 0 } } },
+      },
+    }))
+  );
+
+/** The four shelf cards get the taller cut-out. It is the same picture as their earlier cover, so that one leaves the gallery. */
+export async function dressPicks(art: ArtUrl) {
+  await StoreProductModel.bulkWrite(
+    Object.keys(PICK_COVERS).map((slug) => ({ updateOne: { filter: { 'store.slug': slug }, update: { $pull: { images: art(PRODUCT_COVERS[slug]) } } } }))
+  );
+  await coverWrites(art, PICK_COVERS);
+}
+
 const PETS = [
   { slug: 'dogs', icon: 'icon-dog.webp', banner: 'dogs.webp' },
   { slug: 'cats', icon: 'icon-cat.webp', banner: 'cats.webp' },
@@ -47,13 +74,7 @@ const CATEGORY_ART: Readonly<Record<string, string>> = {
  * photos all stay, one place down, so nothing an operator uploaded is lost.
  */
 export async function dressShelf(art: ArtUrl) {
-  const covers = Object.entries(PRODUCT_COVERS).map(([slug, file]) => ({
-    updateOne: {
-      filter: { 'store.slug': slug, images: { $ne: art(file) } },
-      update: { $push: { images: { $each: [art(file)], $position: 0 } } },
-    },
-  }));
-  await StoreProductModel.bulkWrite(covers);
+  await coverWrites(art, PRODUCT_COVERS);
   await Promise.all([
     ...PETS.map((pet) => StorePetTypeModel.updateOne({ slug: pet.slug }, { $set: { icon_url: art(pet.icon), image_url: art(pet.banner) } })),
     ...Object.entries(CATEGORY_ART).map(([slug, file]) => StoreCategoryModel.updateOne({ slug }, { $set: { image_url: art(file), banner_url: art(file) } })),

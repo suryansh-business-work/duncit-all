@@ -16804,7 +16804,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "ecommPortal.homePage.productLimitRange": "Between 1 and {max}",
   "ecommPortal.homePage.productSource": "Products from",
   "ecommPortal.homePage.productsRequired": "Pick at least one product",
-  "ecommPortal.homePage.promoItemHint": "Link a tile to a product and leave the rest blank: its photo, name and price fill in and stay up to date.",
+  "ecommPortal.homePage.promoItemHint": "Link a tile to a product and leave the rest blank: its photo, name and price fill in and stay up to date. In a line of your own, {price} becomes that price.",
   "ecommPortal.homePage.question": "Question",
   "ecommPortal.homePage.reviewsNote": "The reviews come from Storefront, Reviews, once approved.",
   "ecommPortal.homePage.saleEndRequired": "A flash sale needs an end — the store counts down to it",

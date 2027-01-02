@@ -51,6 +51,8 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "marketing.status.noStatusesYet": ["No statuses yet"],
   "marketing.status.statusCreated": ["Status created"],
   "marketing.status.statusUpdated": ["Status updated"],
+  // Photo banners gained the live price in a line of their own.
+  "ecommPortal.homePage.promoItemHint": ["Link a tile to a product and leave the rest blank: its photo, name and price fill in and stay up to date."],
   // Gift cards became one design (no category themes), with quantity and printed delivery.
   "mweb.giftCards.sidebarBuyCaption": ["For a category or the Pod Shop"],
   "mweb.giftCards.howStep1": ["Pick a theme — any category, or the Pod Shop — choose an amount, and pay."],

@@ -1084,7 +1084,7 @@ export const ECOMM_PORTAL_BUNDLE: NestedCatalogue = {
       productFeatureTitleHint: 'Blank shows the product’s own name.',
       productFeatureItemHint: 'Up to four figures: the title is the big figure (30%), the subtitle is what it counts (protein).',
       featureProductRequired: 'Pick the product to show',
-      promoItemHint: 'Link a tile to a product and leave the rest blank: its photo, name and price fill in and stay up to date.',
+      promoItemHint: 'Link a tile to a product and leave the rest blank: its photo, name and price fill in and stay up to date. In a line of your own, {price} becomes that price.',
       addFact: 'Add figure',
       noFacts: 'No figures: only the product shows.',
       linkPetPods: 'Pet pods',

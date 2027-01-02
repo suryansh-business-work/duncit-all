@@ -14,10 +14,13 @@ import type { SectionProps } from './types';
 
 type Banner = SectionProps['section']['items'][number];
 
-/** A banner opening a product's page takes the photo, name and price it was not given from that product. */
+/**
+ * A banner opening a product's page takes the photo, name and price it was not
+ * given from that product; `{price}` in its line is that product's price today.
+ */
 function filledFrom(item: Banner, product: StoreProductCard | undefined, money: (amount: number) => string): Banner {
   if (!product) return item;
-  return { ...item, image_url: item.image_url || product.image_url, title: item.title || product.title, subtitle: item.subtitle || money(product.price) };
+  return { ...item, image_url: item.image_url || product.image_url, title: item.title || product.title, subtitle: item.subtitle.replaceAll('{price}', money(product.price)) || money(product.price) };
 }
 
 const TILE_SX = { position: 'relative', display: 'block', height: { xs: 220, md: 380 }, borderRadius: `${T.radius.tile}px`, overflow: 'hidden', bgcolor: T.brandTint, color: T.ink } as const;

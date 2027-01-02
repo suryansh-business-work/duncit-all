@@ -146,7 +146,7 @@ export interface IStoreSettings extends Document {
   meta_pixel_id: string;
   /** The phone home page's greeting line; '' shows none. */
   home_greeting: string;
-  /** The desktop header's links after "Shop by pet"; empty lists the menu aisles automatically. */
+  /** The desktop header's menu; empty lets the store build one from its pets and aisles. */
   nav_links: IStoreNavLink[];
   /** Extra links in the footer's About column. */
   footer_links: IStoreNavLink[];

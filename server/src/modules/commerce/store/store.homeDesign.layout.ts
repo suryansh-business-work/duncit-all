@@ -9,7 +9,7 @@ export type SectionDraft = Partial<Omit<IStoreHomeSection, 'items'>> & { items?:
 const PUPPY_FOOD = 'dog-food';
 const HARNESS = 'duncit-dog-harness';
 /** The four products the page opens its shelf with, by their page slug. */
-const PICKS = [PUPPY_FOOD, 'duncit-stainless-steel-pet-bowl', 'duncit-chicken-jerky-dog-treats', HARNESS];
+const PICKS = [PUPPY_FOOD, HARNESS, 'duncit-dog-wipes', 'duncit-winter-knit-dog-sweater'];
 
 const productLink = (slug: string) => `/p/${slug}`;
 
@@ -30,27 +30,34 @@ export const HERO_SLIDES = {
 
 export const slideOf = (art: ArtUrl, { art: file, ...words }: (typeof HERO_SLIDES)[keyof typeof HERO_SLIDES]) => ({ ...words, ...cutOut(art(file)) });
 
+/** The one slide the home page opens with: the puppy food, its claim as printed on the pack. */
+const PUPPY_SLIDE = {
+  eyebrow: 'Duncit puppy food · Chicken, egg & milk',
+  title: 'Raised on real chicken.',
+  subtitle: '30% protein, 39 essential nutrients, with DHA and colostrum.',
+  cta_label: 'Shop puppy food',
+  link: productLink(PUPPY_FOOD),
+} as const;
+
 const heroOf = (art: ArtUrl, { products }: Shelf): SectionDraft => ({
   kind: 'HERO_SLIDER',
   title: 'Featured',
   items: [
-    ...(products.has(HARNESS) ? [slideOf(art, HERO_SLIDES.walk)] : []),
-    { ...slideOf(art, HERO_SLIDES.meal), ...(products.has(PUPPY_FOOD) ? {} : { cta_label: 'Shop food', link: '/shop' }) },
-    slideOf(art, HERO_SLIDES.home),
+    products.has(PUPPY_FOOD)
+      ? { ...PUPPY_SLIDE, ...cutOut(art('hero-puppy.webp')), mobile_image_url: art('hero-puppy-sm.webp'), dark_mobile_image_url: art('hero-puppy-sm.webp') }
+      : slideOf(art, HERO_SLIDES.home),
   ],
 });
 
-/** The round shortcuts under the hero: each opens a pet, an aisle or a search of the shelf. */
+/** The round shortcuts under the hero: each opens an aisle or a search of the shelf. */
 const SHORTCUTS = [
-  { title: 'Dogs', art: 'icon-dog.webp', link: '/pet/dogs' },
-  { title: 'Cats', art: 'icon-cat.webp', link: '/pet/cats' },
   { title: 'Dog food', art: 'circle-dog-food.webp', link: '/c/pet-food' },
   { title: 'Cat food', art: 'circle-cat-food.webp', link: '/c/cat-foods' },
-  { title: 'Treats', art: 'circle-treats.webp', link: '/search?q=treats' },
-  { title: 'Toys', art: 'circle-toys.webp', link: '/search?q=toy' },
+  { title: 'Harness', art: 'circle-harnesses.webp', link: '/search?q=harness' },
   { title: 'Collars', art: 'circle-collars.webp', link: '/search?q=collar' },
-  { title: 'Harnesses', art: 'circle-harnesses.webp', link: '/search?q=harness' },
-  { title: 'Winter wear', art: 'circle-wear.webp', link: '/search?q=sweater' },
+  { title: 'Wear', art: 'circle-wear.webp', link: '/search?q=sweater' },
+  { title: 'Toys', art: 'circle-toys.webp', link: '/search?q=toy' },
+  { title: 'Treats', art: 'circle-treats.webp', link: '/search?q=treats' },
   { title: 'Grooming', art: 'circle-grooming.webp', link: '/search?q=wipes' },
 ] as const;
 
@@ -60,17 +67,42 @@ const shortcutsOf = (art: ArtUrl): SectionDraft => ({
   items: SHORTCUTS.map(({ art: file, ...words }) => ({ ...words, ...cutOut(art(file)) })),
 });
 
+const picksOf = ({ products }: Shelf): SectionDraft[] => {
+  const product_ids = PICKS.flatMap((slug) => products.get(slug) ?? []);
+  return product_ids.length > 0 ? [{ kind: 'PRODUCT_SLIDER', title: 'The essentials', product_source: 'MANUAL', product_ids, product_limit: PICKS.length }] : [];
+};
+
+/** The two photo banners; the harness one prints that product's live price where its words say {price}. */
+const bannersOf = (art: ArtUrl, { products }: Shelf): SectionDraft => ({
+  kind: 'PROMO_BANNERS',
+  items: [
+    ...(products.has(HARNESS) ? [{ title: 'For the walk', subtitle: 'Harness {price}', link: productLink(HARNESS), ...cutOut(art('photo-dog-harness.webp')) }] : []),
+    { title: 'For your cat', subtitle: 'Cat gear and food', link: '/c/cat-foods', ...cutOut(art('photo-cat-harness.webp')) },
+  ],
+});
+
+/** What a kilo of puppy food costs in each pack, when the store sells it. */
+const packsOf = ({ products }: Shelf): SectionDraft[] => {
+  const food = products.get(PUPPY_FOOD);
+  return food ? [{ kind: 'PACK_VALUE', product_ids: [food] }] : [];
+};
+
+const communityOf = (art: ArtUrl): SectionDraft => ({
+  kind: 'RANGE_SHOWCASE',
+  items: [{ title: 'Your dog has a social life now', subtitle: 'Meet pet parents near you at Duncit Pet pods.', cta_label: 'Explore Pet pods', link: '/pet-pods', ...cutOut(art('community-pods.webp')) }],
+});
+
+type Promises = Pick<IStoreSettings, 'free_shipping_above' | 'returns_enabled' | 'return_window_days' | 'cod_enabled'>;
+
 /** Why shop here: only what the store's own settings promise today. */
-const trustOf = (art: ArtUrl, settings: Pick<IStoreSettings, 'free_shipping_above' | 'returns_enabled'>): SectionDraft => {
+const promisesOf = (art: ArtUrl, settings: Promises, currency: string): SectionDraft => {
   const point = (icon: string, title: string, subtitle: string) => ({ title, subtitle, ...cutOut(art(`icon-${icon}.svg`)) });
   return {
-    kind: 'TRUST_BAND',
-    title: 'Loved by pets. Easy on their people.',
+    kind: 'USP_STRIP',
     items: [
-      point('care', 'Made by Duncit', 'Food, gear and care'),
-      ...(settings.free_shipping_above > 0 ? [point('delivery', 'Free delivery', 'On bigger baskets')] : []),
-      ...(settings.returns_enabled ? [point('returns', 'Easy returns', 'From your order page')] : []),
-      point('track', 'Tracked orders', 'All the way home'),
+      ...(settings.free_shipping_above > 0 ? [point('delivery', 'Free delivery', `On orders ${currency}${settings.free_shipping_above}+`)] : []),
+      ...(settings.returns_enabled ? [point('returns', `${settings.return_window_days}-day returns`, 'From delivery')] : []),
+      settings.cod_enabled ? point('pay', 'Pay your way', 'Online or cash on delivery') : point('pay', 'Pay online', 'Secure online payment'),
     ],
   };
 };
@@ -83,28 +115,11 @@ const FAQS = [
   ['What is a pet pod?', 'A small meetup for pets and their people: a walk, a playdate or a grooming day. You book a seat on Duncit and come along with your pet.'],
 ] as const;
 
-const picksOf = ({ products }: Shelf): SectionDraft[] => {
-  const product_ids = PICKS.flatMap((slug) => products.get(slug) ?? []);
-  return product_ids.length > 0 ? [{ kind: 'PRODUCT_SLIDER', title: 'Start with these', product_source: 'MANUAL', product_ids, product_limit: PICKS.length }] : [];
-};
-
-/**
- * The home page: eight bands at most, because shoppers stop scrolling early. A
- * band with nothing in it (no combo, no review yet) does not show.
- */
-export async function designSections(art: ArtUrl, settings: Pick<IStoreSettings, 'free_shipping_above' | 'returns_enabled'>): Promise<SectionDraft[]> {
+/** The home page, band for band as the approved design draws it. A band the shelf cannot fill is left out. */
+export async function designSections(art: ArtUrl, settings: Promises, currency: string): Promise<SectionDraft[]> {
   const products = await StoreProductModel.find({ 'store.slug': { $in: PICKS } }).select('store.slug').lean();
   const shelf: Shelf = { products: new Map(products.map((p) => [p.store.slug, p._id])) };
-  return [
-    heroOf(art, shelf),
-    shortcutsOf(art),
-    ...picksOf(shelf),
-    { kind: 'COMBOS', title: 'Better together', subtitle: 'Add the set and the saving comes off by itself.', product_limit: 3 },
-    { kind: 'BREEDS', title: 'Which one is yours?', subtitle: 'Tap your breed. See how many homes have one.', product_limit: 12 },
-    trustOf(art, settings),
-    { kind: 'BLOG', title: 'Pet care, made easier' },
-    { kind: 'REVIEWS', title: 'What pet parents say' },
-  ];
+  return [heroOf(art, shelf), shortcutsOf(art), ...picksOf(shelf), bannersOf(art, shelf), ...packsOf(shelf), communityOf(art), promisesOf(art, settings, currency)];
 }
 
 /** The About page: the bands that tell the store's story, moved off the home page. */

@@ -7,6 +7,7 @@ import { spacing } from '@duncit/auth-tokens';
 import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { SupportFeatureOff } from '@/components/support/SupportFeatureOff';
 import { TicketForm } from '@/components/support/TicketForm';
@@ -54,14 +55,7 @@ export function SupportTicketsScreen() {
 
   return (
     <StackScreen title={t('mweb.common.createSupportTickets')} testID="support-tickets-screen">
-      <RefreshScrollView
-        contentContainerStyle={{
-          padding: 16,
-          paddingHorizontal: spacing.screen,
-          gap: 16,
-          paddingBottom: 24,
-        }}
-      >
+      <RefreshScrollView contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
         <SurfaceCard testID="tickets-help-banner" flexDirection="row" alignItems="center" gap={12}>
           <IconDisc name="support-agent" />
           <YStack flex={1}>

@@ -55,6 +55,19 @@ describe('PayoutStatementButton', () => {
     await waitFor(() => expect(errorText()).toBeNull());
   });
 
+  it('stays usable even when logging the failure itself throws', async () => {
+    const warn = jest.spyOn(logs.mobileApp, 'warn').mockImplementationOnce(() => {
+      throw new Error('logger down');
+    });
+    request.mockRejectedValueOnce(new Error('offline'));
+    renderWithProviders(<PayoutStatementButton transactionId="t1" />);
+    fireEvent.press(screen.getByTestId(button));
+    await waitFor(() => expect(warn).toHaveBeenCalled());
+    await waitFor(() => expect(screen.getByTestId(button).props['aria-busy']).toBe(false));
+    fireEvent.press(screen.getByTestId(button));
+    await waitFor(() => expect(share).toHaveBeenCalledTimes(1));
+  });
+
   it('says so when the phone cannot share the file', async () => {
     share.mockResolvedValue(false);
     renderWithProviders(<PayoutStatementButton transactionId="t1" />);

@@ -22,7 +22,7 @@ export const RICH_TEXT_BODY_SX: SxProps<Theme> = {
   '& img': { borderRadius: `${radii.xs}px`, display: 'block', height: 'auto', maxWidth: '100%', my: 2 },
   '& a': { color: 'primary.main' },
   '& h1, & h2, & h3': { mt: 3, mb: 1.5, fontWeight: 700 },
-  '& p': { mb: 1.25, lineHeight: 1.7 },
+  '& p': { mb: 1.5, lineHeight: 1.7 },
   '& ul, & ol': { pl: 3, mb: 1.5 },
   '& blockquote': {
     borderLeft: 4,

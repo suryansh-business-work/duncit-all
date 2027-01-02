@@ -46,7 +46,7 @@ export function AppSidebar({
     <Stack sx={{ height: '100%' }} data-testid="shell-sidebar">
       <SidebarBrand name={name} collapsed={collapsed} onNavigate={onNavigate} />
       {header && !collapsed && (
-        <Box sx={{ px: 1.25, pb: 1 }} data-testid="shell-sidebar-header">
+        <Box sx={{ px: 1.5, pb: 1 }} data-testid="shell-sidebar-header">
           {header}
         </Box>
       )}
@@ -59,7 +59,7 @@ export function AppSidebar({
       <Box
         sx={{
           px: collapsed ? 1 : 1.5,
-          py: 0.75,
+          py: 1,
           display: 'flex',
           alignItems: 'center',
           gap: 1,

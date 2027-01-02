@@ -39,8 +39,8 @@ interface GroupItemProps extends NodeProps {
 
 interface NavNodeProps extends LeafItemProps, GroupItemProps {}
 
-const rowSx = { py: 0.5, px: 1.25, minHeight: tokens.size.navRow };
-const leafSx = { ...rowSx, mb: 0.25 };
+const rowSx = { py: 0.5, px: 1.5, minHeight: tokens.size.navRow };
+const leafSx = { ...rowSx, mb: 0.5 };
 
 /** Row glyphs: muted, one size under body icons. The selected row's accent
  * icon comes from the theme's ListItemButton override. */
@@ -58,8 +58,8 @@ const chevronSx = { fontSize: tokens.size.icon.sm, color: 'text.secondary' };
 const featuredLeafSx = {
   ...leafSx,
   mt: 0.5,
-  mb: 0.75,
-  py: 0.75,
+  mb: 1,
+  py: 1,
   border: '1px solid',
   borderColor: 'primary.main',
   bgcolor: (theme: Theme) => alpha(theme.palette.primary.main, tokens.state.selected),
@@ -120,7 +120,7 @@ function GroupItem({ item, pathname, onNavigate, searching, expandAll }: Readonl
   // While closed, the group carries its children's waiting work so it is not hidden.
   const badge = isOpen ? null : navBadgeOf(item);
   return (
-    <Box sx={{ mb: 0.25 }}>
+    <Box sx={{ mb: 0.5 }}>
       <NavBadgeTooltip badge={badge}>
         <ListItemButton
           onClick={() => setOpen((v) => !v)}
@@ -147,7 +147,7 @@ function GroupItem({ item, pathname, onNavigate, searching, expandAll }: Readonl
       </NavBadgeTooltip>
       <Collapse in={isOpen} timeout="auto" unmountOnExit>
         {/* A guide line down the group's children, so nesting reads at a glance. */}
-        <List disablePadding sx={{ ml: 2.25, pl: 0.75, borderLeft: 1, borderColor: 'divider' }}>
+        <List disablePadding sx={{ ml: 2.5, pl: 1, borderLeft: 1, borderColor: 'divider' }}>
           {children.map((child) => (
             <NavNode
               key={child.label}

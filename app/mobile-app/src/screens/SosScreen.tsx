@@ -7,6 +7,7 @@ import { SUPPORT_FLAGS } from '@duncit/utils';
 import { Field } from '@/components/Field';
 import { PodPicker } from '@/components/support-live';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { withSupportFlag } from '@/components/support/withSupportFlag';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -95,9 +96,7 @@ function SosContent() {
 
   return (
     <StackScreen title="SOS" testID="sos-screen">
-      <RefreshScrollView
-        contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 16 }}
-      >
+      <RefreshScrollView contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
         <PodPicker options={options} selectedId={selectedId} onChange={setSelectedId} />
 
         {active ? (

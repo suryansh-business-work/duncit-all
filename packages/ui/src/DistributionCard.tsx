@@ -31,10 +31,10 @@ export function DistributionCard({ title, buckets, emptyText, formatValue }: Rea
             {emptyText ?? t('ui.distributionCard.empty')}
           </Typography>
         ) : (
-          <Stack spacing={1.25} sx={{ mt: 1 }}>
+          <Stack spacing={1.5} sx={{ mt: 1 }}>
             {buckets.map((b) => (
               <Box key={b.key}>
-                <Stack direction="row" sx={{ justifyContent: 'space-between', mb: 0.25 }}>
+                <Stack direction="row" sx={{ justifyContent: 'space-between', mb: 0.5 }}>
                   <Typography variant="caption" noWrap title={b.key} sx={{ maxWidth: '75%' }}>
                     {b.key}
                   </Typography>

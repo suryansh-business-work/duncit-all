@@ -6,6 +6,7 @@ import { spacing } from '@duncit/auth-tokens';
 import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { withSupportFlag } from '@/components/support/withSupportFlag';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -26,14 +27,7 @@ function ChatWithUsContent() {
 
   return (
     <StackScreen title={t('mweb.common.chatWithUs')} testID="chat-with-us-screen">
-      <RefreshScrollView
-        contentContainerStyle={{
-          padding: 16,
-          paddingHorizontal: spacing.screen,
-          gap: 12,
-          paddingBottom: 24,
-        }}
-      >
+      <RefreshScrollView contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.md }}>
         <SurfaceCard
           testID="chat-live-card"
           role="button"

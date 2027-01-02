@@ -5,6 +5,7 @@ import { MY_FOOD_ORDERS_PAGE_SIZE, type MyVenueFoodOrder } from '@duncit/utils';
 import { spacing } from '@duncit/auth-tokens';
 
 import { RefreshScrollView, useRefreshRegistration } from '@/components/PullToRefresh';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { StackScreen } from '@/components/StackScreen';
 import { FoodOrdersSection } from '@/components/venue-food-orders/FoodOrdersSection';
 import { useMyFoodOrders } from '@/hooks/useMyFoodOrders';
@@ -43,12 +44,7 @@ export function MyFoodOrdersScreen() {
     <StackScreen title={t('mweb.venueFood.myOrders.title')} testID="food-orders-screen">
       <RefreshScrollView
         flex={1}
-        contentContainerStyle={{
-          padding: 16,
-          paddingHorizontal: spacing.screen,
-          gap: 24,
-          paddingBottom: 32,
-        }}
+        contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.sectionGap }}
       >
         <FoodOrdersSection
           testID="food-orders-current"

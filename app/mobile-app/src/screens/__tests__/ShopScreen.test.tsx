@@ -1,3 +1,4 @@
+import { Dimensions, StyleSheet } from 'react-native';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { ShopScreen, sortShopProducts, type ShopProduct } from '@/screens/ShopScreen';
@@ -107,6 +108,20 @@ describe('sortShopProducts', () => {
 });
 
 describe('ShopScreen', () => {
+  it.each([
+    [390, '50%'],
+    [700, '33.33%'],
+  ])('lays a %i-wide window out with cells %s wide', async (width, cellWidth) => {
+    const size = jest
+      .spyOn(Dimensions, 'get')
+      .mockReturnValue({ width, height: 800, scale: 2, fontScale: 1 });
+    await renderShop([product()]);
+    const grid = screen.getByTestId('shop-product-grid');
+    const [cell] = grid.findAll((node) => typeof node.type === 'string' && node !== grid);
+    expect(StyleSheet.flatten(cell!.props.style).width).toBe(cellWidth);
+    size.mockRestore();
+  });
+
   it('shows the grid with its count, price and ratings, and opens a product', async () => {
     mockRequest.mockResolvedValue({
       availablePodProducts: [
@@ -219,7 +234,8 @@ describe('ShopScreen', () => {
     fireEvent.press(screen.getByTestId('shop-filter-rail-sub'));
     fireEvent.press(screen.getByTestId('shop-cat-cat1'));
     fireEvent.press(screen.getByTestId('shop-sub-sub1'));
-    expect(screen.getByTestId('shop-filter-apply')).toHaveTextContent('Show 0 products');
+    // A product tagged at the category matches its sub-categories; the other super does not.
+    expect(screen.getByTestId('shop-filter-apply')).toHaveTextContent('Show 1 product');
     fireEvent.press(screen.getByTestId('shop-sub-all'));
 
     fireEvent.press(screen.getByTestId('shop-filter-rail-rating'));
@@ -234,10 +250,10 @@ describe('ShopScreen', () => {
     expect(screen.queryByTestId('shop-filters')).toBeNull();
 
     expect(screen.getByTestId('shop-filter-count')).toHaveTextContent('3');
-    expect(screen.getByTestId('shop-applied-category')).toHaveTextContent('Lifestyle');
-    expect(screen.getByTestId('shop-applied-sub')).toHaveTextContent('Apparel');
-    expect(screen.getByTestId('shop-applied-rating')).toHaveTextContent('4★ and up');
-    expect(screen.getByTestId('shop-applied-stock')).toHaveTextContent('Include out of stock');
+    expect(screen.getByTestId('shop-applied-category')).toHaveTextContent(/Lifestyle/);
+    expect(screen.getByTestId('shop-applied-sub')).toHaveTextContent(/Apparel/);
+    expect(screen.getByTestId('shop-applied-rating')).toHaveTextContent(/4★ and up/);
+    expect(screen.getByTestId('shop-applied-stock')).toHaveTextContent(/Include out of stock/);
 
     // Each chip takes only its own filter off.
     fireEvent.press(screen.getByTestId('shop-applied-rating'));

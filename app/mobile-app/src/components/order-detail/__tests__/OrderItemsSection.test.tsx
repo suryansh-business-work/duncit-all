@@ -1,6 +1,7 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { logs } from '@duncit/logs';
 
+import { AppImage } from '@/components/AppImage';
 import { OrderItemsCard } from '@/components/order-detail/OrderItemsCard';
 import { OrderItemsSection } from '@/components/order-detail/OrderItemsSection';
 import { CreateOrderItemTicketDocument, MyOrderItemTicketsDocument } from '@/graphql/item-issue';
@@ -168,6 +169,25 @@ describe('OrderItemsSection', () => {
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 
+  it('frees the sheet again even when the failure itself cannot be read', async () => {
+    const unreadable = Object.defineProperty(new Error('refused'), 'networkError', {
+      get() {
+        throw new Error('unreadable');
+      },
+    });
+    answer([], () => Promise.reject(unreadable));
+    renderWithProviders(<OrderItemsSection order={order()} />);
+    await press('item-report-p1');
+    await fillForm();
+    await press('item-issue-submit');
+
+    expect(screen.queryByText('Sending…')).toBeNull();
+    expect(screen.getByTestId('item-issue-form')).toBeOnTheScreen();
+    expect(mockNavigate).not.toHaveBeenCalled();
+    await press('item-issue-cancel');
+    expect(screen.queryByTestId('item-issue-form')).toBeNull();
+  });
+
   it.each(['item-issue-cancel', 'item-issue-dialog-close'])('closes from %s', async (testID) => {
     renderWithProviders(<OrderItemsSection order={order()} />);
     await press('item-report-p1');
@@ -218,6 +238,18 @@ describe('OrderItemsCard', () => {
     renderWithProviders(<OrderItemsCard order={order()} />);
     expect(screen.getByText('Bowl — L')).toBeOnTheScreen();
     expect(screen.queryByTestId('item-report-p1')).toBeNull();
+  });
+
+  it('shows a variant-less line with its own picture', () => {
+    renderWithProviders(
+      <OrderItemsCard
+        order={order({
+          line_items: [line({ variant_id: '', variant_label: '', image_url: 'https://img/b.jpg' })],
+        })}
+      />,
+    );
+    expect(screen.getByText('Bowl')).toBeOnTheScreen();
+    expect(screen.UNSAFE_getByType(AppImage).props.source).toEqual({ uri: 'https://img/b.jpg' });
   });
 
   it('heads the lines with their seller and calls the sum the order total', () => {

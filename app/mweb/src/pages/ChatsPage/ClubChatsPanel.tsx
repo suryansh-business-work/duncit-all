@@ -9,6 +9,7 @@ import ChatRoomRowShell from './ChatRoomRowShell';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { Translate } from '../../i18n/fallback';
 import ChatSearchField from './ChatSearchField';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import type { ClubChatRoomRow, ClubChatRoomsData } from '../chat-room-page/chat.types';
 
 const MY_CLUB_CHAT_ROOMS = gql`
@@ -71,7 +72,7 @@ export default function ClubChatsPanel({ superCategorySlug }: Readonly<{ superCa
   if (error) return <Alert severity="error" data-testid="club-chats-error">{error.message}</Alert>;
 
   return (
-    <Stack spacing={2}>
+    <Stack spacing={1.5}>
       <ChatSearchField
         testId="club-chats-search"
         placeholder={t('mweb.chat.searchClubs')}
@@ -83,7 +84,7 @@ export default function ClubChatsPanel({ superCategorySlug }: Readonly<{ superCa
           {rooms.length === 0 ? t('mweb.chat.clubsEmpty') : t('mweb.chat.clubsNoMatch')}
         </Alert>
       ) : (
-        <Stack spacing={1.75} data-testid="club-chats-list">
+        <Stack spacing={1.5} data-testid="club-chats-list" sx={RISE_CHILDREN_SX}>
           {visible.map((room) => (
             <ChatRoomRowShell
               key={room.id}

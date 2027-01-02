@@ -63,9 +63,9 @@ export function ModerationBlockedDialog({
           }}>
           {description ?? t('ui.moderation.description')}
         </Typography>
-        <Stack spacing={1.25}>
+        <Stack spacing={1.5}>
           {violations.map((violation) => (
-            <Stack key={violation.id} spacing={0.5} sx={{ p: 1.25, borderRadius: 2, bgcolor: 'action.hover' }}>
+            <Stack key={violation.id} spacing={0.5} sx={{ p: 1.5, borderRadius: 2, bgcolor: 'action.hover' }}>
               <Typography variant="body2" sx={{ fontWeight: 700 }}>
                 {violation.message}
               </Typography>

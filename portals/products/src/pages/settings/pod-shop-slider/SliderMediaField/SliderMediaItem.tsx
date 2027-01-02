@@ -89,6 +89,7 @@ export default function SliderMediaItem({ item, index, total, move, remove, upda
         <TextField
           size="small"
           label={t('products.settings.heading')}
+          helperText={t('products.settings.headingHint')}
           value={item.heading ?? ''}
           onChange={(e) => update(index, { heading: e.target.value })}
           fullWidth
@@ -97,6 +98,7 @@ export default function SliderMediaItem({ item, index, total, move, remove, upda
         <TextField
           size="small"
           label={t('products.settings.subheading')}
+          helperText={t('products.settings.subheadingHint')}
           value={item.subheading ?? ''}
           onChange={(e) => update(index, { subheading: e.target.value })}
           fullWidth
@@ -107,6 +109,7 @@ export default function SliderMediaItem({ item, index, total, move, remove, upda
         <TextField
           size="small"
           label={t('products.settings.ctaLabel')}
+          helperText={t('products.settings.ctaLabelHint')}
           value={item.cta_label ?? ''}
           onChange={(e) => update(index, { cta_label: e.target.value })}
           fullWidth
@@ -115,6 +118,7 @@ export default function SliderMediaItem({ item, index, total, move, remove, upda
         <TextField
           size="small"
           label={t('products.settings.ctaLink')}
+          helperText={t('products.settings.ctaLinkHint')}
           value={item.cta_url ?? ''}
           onChange={(e) => update(index, { cta_url: e.target.value })}
           fullWidth

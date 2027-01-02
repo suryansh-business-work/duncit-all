@@ -1,7 +1,9 @@
 import type { ComponentProps } from 'react';
+import { StyleSheet } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { ProductOrderSummary } from '@/components/checkout/ProductOrderSummary';
+import { Row } from '@/components/checkout/ProductOrderSummary/SummaryRow';
 import type { CartLine } from '@/stores/cart.store';
 import type { ProductShippingQuote } from '@/hooks/useProductShippingQuote';
 import type { CheckoutBreakup } from '@/utils/checkout-math';
@@ -226,5 +228,19 @@ describe('ProductOrderSummary — no GST charged', () => {
     render({ breakup: { ...breakup, gst: 0, gstPct: 0, subtotal: 130 } });
     expect(screen.queryByText(/GST/)).toBeNull();
     expect(screen.getByText('Total payable')).toBeOnTheScreen();
+  });
+});
+
+describe('a summary row', () => {
+  it('draws a bold figure larger than an ordinary one', () => {
+    renderWithProviders(
+      <>
+        <Row label="Total" value="₹900" bold />
+        <Row label="Subtotal" value="₹800" />
+      </>,
+    );
+    const size = (text: string) => StyleSheet.flatten(screen.getByText(text).props.style).fontSize;
+    expect(size('₹900')).toBeGreaterThan(size('₹800'));
+    expect(size('Total')).toBeGreaterThan(size('Subtotal'));
   });
 });

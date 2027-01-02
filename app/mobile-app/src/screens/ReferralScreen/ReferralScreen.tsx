@@ -4,7 +4,9 @@ import * as Clipboard from 'expo-clipboard';
 import { Spinner, Text, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
+import { RiseStack } from '@/animations/RiseStack';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { referralLink, renderReferralMessage } from '@duncit/utils';
@@ -74,12 +76,7 @@ export function ReferralScreen() {
         </YStack>
       ) : (
         <RefreshScrollView showsVerticalScrollIndicator={false}>
-          <YStack
-            gap={16}
-            paddingVertical={16}
-            paddingHorizontal={spacing.screen}
-            paddingBottom={48}
-          >
+          <RiseStack {...PAGE_CONTENT} gap={spacing.sectionGap}>
             {referral ? (
               <ReferralCodeCard
                 referral={referral}
@@ -126,7 +123,7 @@ export function ReferralScreen() {
                 ))}
               </SurfaceCard>
             )}
-          </YStack>
+          </RiseStack>
         </RefreshScrollView>
       )}
     </StackScreen>

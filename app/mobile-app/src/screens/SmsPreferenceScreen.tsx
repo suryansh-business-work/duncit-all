@@ -6,6 +6,7 @@ import { AuthMessagesCard } from '@/components/comm-preference';
 import { AddContactButton } from '@/components/contact-change/AddContactButton';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { useCommPreference } from '@/hooks/useCommPreference';
 import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -45,15 +46,7 @@ export function SmsPreferenceScreen() {
       </Text>
     </YStack>
   ) : (
-    <RefreshScrollView
-      flex={1}
-      contentContainerStyle={{
-        padding: 16,
-        paddingHorizontal: spacing.screen,
-        gap: 16,
-        paddingBottom: 32,
-      }}
-    >
+    <RefreshScrollView flex={1} contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
       <Text fontSize={14} color="$muted">
         {subtitle}
       </Text>

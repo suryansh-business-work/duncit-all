@@ -1,7 +1,11 @@
 import { AccessibilityInfo, AppState, StyleSheet } from 'react-native';
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { dock, spacing } from '@duncit/auth-tokens';
-import { VENUE_REQUESTS_MIN_GAP_MS, venueRequestsChanged } from '@duncit/utils';
+import {
+  VENUE_REQUESTS_MIN_GAP_MS,
+  VENUE_REQUESTS_POLL_MS,
+  venueRequestsChanged,
+} from '@duncit/utils';
 
 import { VenueRequestToast } from '@/components/venue-request-toast';
 import { openVenueRequest } from '@/components/venue-request-toast/openVenueRequest';
@@ -212,6 +216,30 @@ describe('VenueRequestToast', () => {
     expect(mockWarn).toHaveBeenCalledWith('venueRequestToast', 'load', {
       error: expect.any(Error),
     });
+  });
+
+  it('re-reads on its interval only while the app is in front', async () => {
+    const original = Object.getOwnPropertyDescriptor(AppState, 'currentState');
+    const setState = (value: string) =>
+      Object.defineProperty(AppState, 'currentState', { value, configurable: true });
+    setState('background');
+    answer(row('a'));
+    await mount();
+    const calls = mockRequest.mock.calls.length;
+    await flush(VENUE_REQUESTS_POLL_MS);
+    expect(mockRequest).toHaveBeenCalledTimes(calls);
+
+    setState('active');
+    await flush(VENUE_REQUESTS_POLL_MS);
+    expect(mockRequest).toHaveBeenCalledTimes(calls + 1);
+    if (original) Object.defineProperty(AppState, 'currentState', original);
+  });
+
+  it('still shows a request when the navigator has no current screen yet', async () => {
+    mockRoute = undefined as unknown as string;
+    answer(row('a'));
+    await mount();
+    expect(screen.getByText('A new booking request has come')).toBeOnTheScreen();
   });
 
   it('waits for the navigator before naming the screen', async () => {

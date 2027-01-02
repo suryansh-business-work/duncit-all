@@ -294,6 +294,7 @@ describe('its own weights', () => {
     expect(await inside.findByText('Follows the score weights of Settings.')).toBeInTheDocument();
     const toggle = inside.getByRole('switch', { name: 'Use its own weights' });
     expect(toggle).not.toBeChecked();
+    expect(toggle).toHaveAccessibleDescription('When on, this business is scored with its own weights. Turning it off saves straight away.');
     fireEvent.click(toggle);
     const fields = within(inside.getByRole('form', { name: 'Score weights' }));
     await waitFor(() => expect(fields.getByRole('spinbutton', { name: 'Reach' })).toHaveValue(10));

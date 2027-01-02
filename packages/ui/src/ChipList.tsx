@@ -22,7 +22,7 @@ export interface ChipListProps {
 export function ChipList({ items, empty, size = 'small', testId }: Readonly<ChipListProps>) {
   if (items.length === 0) return <>{empty}</>;
   return (
-    <Stack direction="row" spacing={0.75} useFlexGap data-testid={testId} sx={{ flexWrap: 'wrap' }}>
+    <Stack direction="row" spacing={1} useFlexGap data-testid={testId} sx={{ flexWrap: 'wrap' }}>
       {items.map((item) => (
         <Chip key={item} size={size} variant="outlined" label={item} />
       ))}

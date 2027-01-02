@@ -7,6 +7,7 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { AddContactButton } from '@/components/contact-change/AddContactButton';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { MailPreferenceBulkButton, MailPreferenceSection } from '@/components/mail-preference';
 import { useMailPreferences } from '@/hooks/useMailPreferences';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -75,15 +76,7 @@ export function MailPreferenceScreen() {
       </Text>
     </YStack>
   ) : (
-    <RefreshScrollView
-      flex={1}
-      contentContainerStyle={{
-        padding: 16,
-        paddingHorizontal: spacing.screen,
-        gap: 16,
-        paddingBottom: 32,
-      }}
-    >
+    <RefreshScrollView flex={1} contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
       <Text fontSize={14} color="$muted">
         {t('mailPreference.subtitle', { vars: { email: preference.email } })}
       </Text>

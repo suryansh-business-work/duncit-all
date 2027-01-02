@@ -44,7 +44,7 @@ export function WalletLedgerRow({ view, testId, icon, children }: Readonly<Walle
         </Stack>
       </Stack>
       {view.lines.length > 0 ? (
-        <Stack spacing={0.25} sx={{ mt: 1 }} data-testid={`${testId}-lines`}>
+        <Stack spacing={0.5} sx={{ mt: 1 }} data-testid={`${testId}-lines`}>
           {view.lines.map((line) => (
             <Stack key={line.id} direction="row" spacing={1} sx={{ justifyContent: 'space-between' }}>
               <Typography variant="caption" sx={{ color: 'text.secondary' }}>

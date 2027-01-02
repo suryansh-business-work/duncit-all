@@ -10,6 +10,7 @@ import { McpConnectorCard } from '@/components/mcp/McpConnectorCard';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { usePartnerMcpConnectors } from '@/hooks/usePartnerMcpConnectors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -65,7 +66,7 @@ export function McpScreen() {
   return (
     <StackScreen header title={t('partners.mcp.title')} testID="mcp-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
+        <YStack {...PAGE_CONTENT} gap={spacing.lg}>
           <SurfaceCard gap={12}>
             <Text role="heading" fontSize={17} fontWeight="700" color="$color">
               {t('partners.mcp.introTitle')}

@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { radii } from '@duncit/auth-tokens';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { Alert, Skeleton, Stack, Typography } from '@mui/material';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorderRounded';
@@ -63,8 +64,8 @@ export default function FollowFeedList({
   if (loading && !data) {
     return (
       <Stack data-testid="following-feed-loading" role="progressbar" aria-busy aria-label={t('mweb.a11y.loading')} spacing={2}>
-        <Skeleton variant="rounded" height={320} sx={{ borderRadius: '24px' }} />
-        <Skeleton variant="rounded" height={320} sx={{ borderRadius: '24px' }} />
+        <Skeleton variant="rounded" height={320} sx={{ borderRadius: `${radii.xs}px` }} />
+        <Skeleton variant="rounded" height={320} sx={{ borderRadius: `${radii.xs}px` }} />
       </Stack>
     );
   }

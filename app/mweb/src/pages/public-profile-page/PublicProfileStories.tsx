@@ -49,7 +49,7 @@ export default function PublicProfileStories({
 
   return (
     <>
-      <ScrollRail testId="public-profile-stories" gap={1.25}>
+      <ScrollRail testId="public-profile-stories" gap={1.5}>
         {slides.map((slide, index) => (
           <Avatar
             key={slide.id}
@@ -66,12 +66,15 @@ export default function PublicProfileStories({
                 setOpenIndex(index);
               }
             }}
+            // A 60px picture inside an accent ring with a 2px gap, as on native.
             sx={{
-              width: 64,
-              height: 64,
+              width: 70,
+              height: 70,
+              p: '2px',
               cursor: 'pointer',
               border: 3,
-              borderColor: 'secondary.main',
+              borderColor: 'accent.main',
+              '& img': { borderRadius: '50%' },
             }}
           />
         ))}

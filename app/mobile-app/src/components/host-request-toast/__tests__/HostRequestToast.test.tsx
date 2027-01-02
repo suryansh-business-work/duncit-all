@@ -500,7 +500,9 @@ describe('choosing a different venue', () => {
       reason: null,
       round: null,
     });
-    expect(screen.getByTestId('quick-hint')).toHaveTextContent('The counter offer is declined');
+    expect(screen.getByTestId('quick-hint')).toHaveTextContent(
+      'The counter offer is declined, but your new request has not gone out. Fix the problem below and send again.',
+    );
     // A retry after a failed send declines nothing again.
     await act(async () => mockDialog?.quick.beforeSend?.(NEXT));
     expect(callsFor(RejectVenueCounterOfferDocument)).toHaveLength(1);

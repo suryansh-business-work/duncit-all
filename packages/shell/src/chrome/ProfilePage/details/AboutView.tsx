@@ -21,7 +21,7 @@ export function AboutView({ bio, links }: Readonly<Props>) {
         {bio || t('shell.profile.details.noBio')}
       </Typography>
       {links.length > 0 ? (
-        <Stack component="ul" spacing={0.75} sx={{ listStyle: 'none', p: 0, m: 0 }}>
+        <Stack component="ul" spacing={1} sx={{ listStyle: 'none', p: 0, m: 0 }}>
           {links.map((link) => (
             <Stack component="li" key={`${link.label}-${link.url}`} direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0 }}>
               <LinkIcon fontSize="small" sx={{ color: 'text.secondary' }} />

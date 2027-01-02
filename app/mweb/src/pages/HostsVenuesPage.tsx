@@ -137,20 +137,21 @@ export default function HostsVenuesPage() {
   }
 
   return (
-    <Stack spacing={2.5} sx={{ maxWidth: 960, mx: 'auto', width: '100%' }} data-testid="hosts-venues-screen">
+    <Stack spacing={1.5} sx={{ maxWidth: 960, mx: 'auto', width: '100%' }} data-testid="hosts-venues-screen">
       <PageHeader testId="hosts-venues-header" title={t('mweb.hostsVenues.hostsAndVenues')} onBack={() => navigate(-1)} />
 
-      <HostsVenuesIntroCard />
-
-      <MeetingStatusCard kind="HOST" />
-      <MeetingStatusCard kind="VENUE" />
-
+      {/* Tabs sit right under the title, as on native. */}
       <DuncitTabs
         {...tabs}
         textColor="primary"
         slotProps={{ indicator: { sx: { display: 'none' } } }}
         sx={SEGMENTED_SX}
       />
+
+      <HostsVenuesIntroCard />
+
+      <MeetingStatusCard kind="HOST" />
+      <MeetingStatusCard kind="VENUE" />
 
       {content}
     </Stack>

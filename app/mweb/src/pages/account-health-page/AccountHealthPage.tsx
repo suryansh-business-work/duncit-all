@@ -5,6 +5,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBackRounded';
 import { DuncitIconButton } from '@duncit/buttons';
 import HealthMeter from '../../components/health/HealthMeter';
 import HealthBreakdown from '../../components/health/HealthBreakdown';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import { MY_ACCOUNT_HEALTH, type HealthScore } from '../../components/health/queries';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -45,9 +46,7 @@ export default function AccountHealthPage() {
       {error && <Alert severity="error" data-testid="account-health-error">{error.message}</Alert>}
 
       {data?.myAccountHealth && (
-        <Stack spacing={3} sx={{
-          alignItems: "center"
-        }}>
+        <Stack spacing={3} sx={{ alignItems: 'center', ...RISE_CHILDREN_SX }}>
           <HealthMeter
             score={data.myAccountHealth.total_score}
             band={data.myAccountHealth.band}

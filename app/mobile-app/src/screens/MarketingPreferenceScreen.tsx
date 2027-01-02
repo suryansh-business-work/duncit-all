@@ -3,6 +3,7 @@ import { spacing } from '@duncit/auth-tokens';
 
 import { MarketingConsentRow, PushOffNotice } from '@/components/comm-preference';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -15,15 +16,7 @@ export function MarketingPreferenceScreen() {
   const { consents, isLoading, saveFailed, busy, answer } = useMarketingConsents();
 
   const body = consents ? (
-    <RefreshScrollView
-      flex={1}
-      contentContainerStyle={{
-        padding: 16,
-        paddingHorizontal: spacing.screen,
-        gap: 16,
-        paddingBottom: 32,
-      }}
-    >
+    <RefreshScrollView flex={1} contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
       <Text fontSize={14} color="$muted">
         {t('privacy.marketing.subtitle')}
       </Text>

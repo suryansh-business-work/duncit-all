@@ -4,9 +4,11 @@ import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import { walletHoldView } from '@duncit/utils';
 
+import { RiseStack } from '@/animations/RiseStack';
 import { RollingNumber } from '@/animations/RollingNumber';
 import { DuncitButton } from '@/components/DuncitButton';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { PayoutCycleCard } from '@/components/wallet/PayoutCycleCard';
@@ -57,7 +59,7 @@ export function WalletScreen() {
   return (
     <StackScreen header title={t('mweb.studioOptions.withdrawal')} testID="wallet-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
+        <RiseStack {...PAGE_CONTENT} gap={spacing.sectionGap}>
           {isLoading && !wallet ? (
             <Spinner testID="wallet-loading" color="$primary" {...loadingRegion} />
           ) : null}
@@ -130,7 +132,7 @@ export function WalletScreen() {
               <TxnRow key={txn.id} txn={txn} symbol={symbol} divided={rowIndex > 0} />
             ))}
           </WalletSection>
-        </YStack>
+        </RiseStack>
       </RefreshScrollView>
 
       <WithdrawDialog

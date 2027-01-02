@@ -20,7 +20,7 @@ export default function AiUsageRequests({ t, requests, formatDateTime }: Readonl
         </Typography>
         <Stack component="ul" spacing={1.5} sx={{ m: 0, p: 0, listStyle: 'none' }}>
           {requests.map((request) => (
-            <Stack component="li" key={request.id} spacing={0.25}>
+            <Stack component="li" key={request.id} spacing={0.5}>
               <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
                 <Typography variant="body2">{aiRequestAmounts(request, t)}</Typography>
                 <Chip size="small" color={TONE[request.status]} label={t(AI_REQUEST_STATUS_KEYS[request.status])} />

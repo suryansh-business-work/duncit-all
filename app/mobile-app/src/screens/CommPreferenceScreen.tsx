@@ -11,9 +11,11 @@ import {
   type CommChannel,
 } from '@duncit/utils';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { ChannelLinkCard } from '@/components/comm-preference';
 import { ListSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useCommPreference } from '@/hooks/useCommPreference';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -66,44 +68,40 @@ export function CommPreferenceScreen() {
       </Text>
     </YStack>
   ) : (
-    <RefreshScrollView
-      flex={1}
-      contentContainerStyle={{
-        padding: 16,
-        paddingHorizontal: spacing.screen,
-        gap: 12,
-        paddingBottom: 32,
-      }}
-    >
-      <SurfaceCard padding={0} overflow="hidden">
-        {COMM_CHANNELS.map((channel, index) => {
-          const row = findCommChannel(state.preference?.channels, channel);
-          if (!row) return null;
-          return (
-            <YStack key={channel}>
-              {index > 0 ? (
-                <YStack height={1} marginLeft={68} backgroundColor="$borderColor" />
-              ) : null}
-              <ChannelLinkCard
-                channel={channel}
-                icon={CHANNEL_ICONS[channel]}
-                name={labels.channel(channel).name}
-                summary={commChannelSummary(row, labels)}
-                onPress={open[channel]}
-              />
-            </YStack>
-          );
-        })}
-      </SurfaceCard>
-      <SurfaceCard padding={0} overflow="hidden">
-        <ChannelLinkCard
-          channel="MARKETING"
-          icon="campaign"
-          name={t('privacy.marketing.title')}
-          summary={t('privacy.marketing.summary')}
-          onPress={() => navigation.navigate('MarketingPreference')}
-        />
-      </SurfaceCard>
+    <RefreshScrollView flex={1} contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.md }}>
+      <RiseItem index={0}>
+        <SurfaceCard padding={0} overflow="hidden">
+          {COMM_CHANNELS.map((channel, index) => {
+            const row = findCommChannel(state.preference?.channels, channel);
+            if (!row) return null;
+            return (
+              <YStack key={channel}>
+                {index > 0 ? (
+                  <YStack height={1} marginLeft={68} backgroundColor="$borderColor" />
+                ) : null}
+                <ChannelLinkCard
+                  channel={channel}
+                  icon={CHANNEL_ICONS[channel]}
+                  name={labels.channel(channel).name}
+                  summary={commChannelSummary(row, labels)}
+                  onPress={open[channel]}
+                />
+              </YStack>
+            );
+          })}
+        </SurfaceCard>
+      </RiseItem>
+      <RiseItem index={1}>
+        <SurfaceCard padding={0} overflow="hidden">
+          <ChannelLinkCard
+            channel="MARKETING"
+            icon="campaign"
+            name={t('privacy.marketing.title')}
+            summary={t('privacy.marketing.summary')}
+            onPress={() => navigation.navigate('MarketingPreference')}
+          />
+        </SurfaceCard>
+      </RiseItem>
     </RefreshScrollView>
   );
 

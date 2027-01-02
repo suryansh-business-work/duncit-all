@@ -13,6 +13,7 @@ import {
   serializeDraft,
   stepFieldsFor,
 } from '@/components/create-pod/create-pod.form';
+import { podToCreatePodForm } from '@/components/create-pod/pod-to-form';
 import {
   blankCreatePodForm,
   type CreatePodFormValues,
@@ -481,8 +482,10 @@ describe('stepFieldsFor', () => {
     // A held slot sends no offer, so a stale FREE model there is not a free venue.
     expect(stepFieldsFor(2, valid({ venue_offer_model: 'FREE' }))).toEqual(moneyStep);
     // Nor do the host's own venue or a Pod Request, whatever model is left behind.
-    const ownVenue = valid({ ...freeVenueOffer, venue_source: 'OWN' });
-    const request = valid({ ...freeVenueOffer, partner_request_id: 'req-1' });
+    // On a paid ticket, so nothing else on the pod is free either.
+    const leftOver = { ...freeVenueOffer, pod_type: valid().pod_type };
+    const ownVenue = valid({ ...leftOver, venue_source: 'OWN' });
+    const request = valid({ ...leftOver, partner_request_id: 'req-1' });
     expect(stepFieldsFor(2, ownVenue)).toEqual(moneyStep);
     expect(stepFieldsFor(2, request)).toEqual(moneyStep);
   });
@@ -846,5 +849,79 @@ describe('draft serialize/hydrate', () => {
     // A virtual pod keeps FREE and maps every retired paid type onto PAID.
     expect(asDraft({ pod_mode: 'VIRTUAL', pod_type: 'FREE' })).toBe('FREE');
     expect(asDraft({ pod_mode: 'VIRTUAL', pod_type: 'NATIVE_PAID' })).toBe('PAID');
+  });
+});
+
+describe('a pod at the host’s own venue', () => {
+  const own: Partial<CreatePodFormValues> = {
+    venue_source: 'OWN',
+    venue_id: '',
+    venue_slot_id: '',
+    venue_space_label: '',
+    pod_end_date_time_text: futureEndText,
+    own_venue_name: ' Chai Courtyard ',
+    own_venue_address: '12 Lake Road, Pune',
+    own_venue_images: 'https://cdn/one.jpg\nhttps://cdn/two.jpg\n',
+  };
+
+  it('asks for the venue’s details and an end, never for a Duncit venue booking', () => {
+    const issues = issuesOf(
+      valid({ ...own, own_venue_name: '', own_venue_address: '', pod_end_date_time_text: '' }),
+    );
+    expect(issues).toEqual(
+      expect.arrayContaining(['own_venue_name', 'own_venue_address', 'pod_end_date_time_text']),
+    );
+    expect(issues).not.toContain('venue_id');
+    expect(issuesOf(valid(own))).toEqual([]);
+  });
+
+  it('sends the typed venue and books nothing', () => {
+    expect(buildCreatePodInput(valid(own))).toMatchObject({
+      venue_id: null,
+      venue_slot_id: null,
+      venue_offer: null,
+      host_venue: {
+        name: 'Chai Courtyard',
+        address: '12 Lake Road, Pune',
+        landmark: '',
+        google_place_id: null,
+        image_urls: ['https://cdn/one.jpg', 'https://cdn/two.jpg'],
+      },
+    });
+  });
+
+  it.each([
+    ['a picked Google place', 'place-1', 'place-1'],
+    ['a typed address', null, ''],
+  ])('fills the form back from a stored pod with %s', (_name, placeId, expected) => {
+    const stored = {
+      pod_title: 'Sunday hike',
+      club_id: 'club-1',
+      pod_mode: 'PHYSICAL',
+      pod_description: 'A walk',
+      pod_type: 'PAID',
+      pod_hashtag: [],
+      pod_images_and_videos: [],
+      what_this_pod_offers: [],
+      available_perks: [],
+      product_requests: [],
+      place_charges: [],
+      host_venue: {
+        name: 'Chai Courtyard',
+        address: '12 Lake Road',
+        landmark: 'Near the park',
+        google_place_id: placeId,
+        image_urls: ['https://cdn/one.jpg', 'https://cdn/two.jpg'],
+      },
+    } as unknown as Parameters<typeof podToCreatePodForm>[0];
+
+    expect(podToCreatePodForm(stored, 'dd/MM/yyyy HH:mm')).toMatchObject({
+      venue_source: 'OWN',
+      own_venue_name: 'Chai Courtyard',
+      own_venue_address: '12 Lake Road',
+      own_venue_landmark: 'Near the park',
+      own_venue_place_id: expected,
+      own_venue_images: 'https://cdn/one.jpg\nhttps://cdn/two.jpg',
+    });
   });
 });

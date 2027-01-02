@@ -26,7 +26,7 @@ export function SidebarUserCard({ user, fallbackName, collapsed = false }: Reado
   );
   if (collapsed) {
     return (
-      <Box sx={{ px: 1, py: 1.25, borderTop: 1, borderColor: 'divider', display: 'flex', justifyContent: 'center' }}>
+      <Box sx={{ px: 1, py: 1.5, borderTop: 1, borderColor: 'divider', display: 'flex', justifyContent: 'center' }}>
         <Tooltip title={name} placement="right">
           {avatar}
         </Tooltip>
@@ -34,7 +34,7 @@ export function SidebarUserCard({ user, fallbackName, collapsed = false }: Reado
     );
   }
   return (
-    <Box sx={{ px: 1.5, py: 1, borderTop: 1, borderColor: 'divider', display: 'flex', alignItems: 'center', gap: 1.25 }}>
+    <Box sx={{ px: 1.5, py: 1, borderTop: 1, borderColor: 'divider', display: 'flex', alignItems: 'center', gap: 1.5 }}>
       {avatar}
       <Box sx={{ minWidth: 0 }}>
         <Typography variant="body2" noWrap sx={{ fontWeight: 'fontWeightMedium' }}>

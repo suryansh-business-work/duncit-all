@@ -104,13 +104,15 @@ describe('swipe to delete on a list row', () => {
     });
     renderWithProviders(<AddressBookSection />);
     await waitFor(() => expect(screen.getByText('Home')).toBeOnTheScreen());
-    await act(async () => {
-      swipeAndDelete('address-swipe-a1');
-    });
-    const deleteCall = mockRequest.mock.calls.find((call) =>
-      JSON.stringify(call[0]).includes('MobileDeleteMyAddress'),
-    );
-    expect(deleteCall?.[1]).toEqual({ id: 'a1' });
+    // Not inside an async act: the swipe must render its Delete before the press.
+    swipeAndDelete('address-swipe-a1');
+    const deleteCall = () =>
+      mockRequest.mock.calls.find((call) =>
+        JSON.stringify(call[0]).includes('MobileDeleteMyAddress'),
+      );
+    await waitFor(() => expect(deleteCall()?.[1]).toEqual({ id: 'a1' }));
+    // The list is asked again once the server has dropped the address.
+    await waitFor(() => expect(mockRequest).toHaveBeenCalledTimes(3));
   });
 
   it('asks to delete the swiped draft', () => {

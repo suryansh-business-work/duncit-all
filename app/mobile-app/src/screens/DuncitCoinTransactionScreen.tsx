@@ -1,13 +1,13 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
-import { spacing } from '@duncit/auth-tokens';
 import { coinSupportDraft } from '@duncit/utils';
 
 import { CoinTransactionDetails } from '@/components/duncit-coin';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
 import { useCoinTransaction } from '@/hooks/useCoins';
@@ -81,11 +81,7 @@ export function DuncitCoinTransactionScreen() {
     <StackScreen title={t('mweb.coin.detailTitle')} testID="duncit-coin-transaction-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{
-          padding: 16,
-          paddingHorizontal: spacing.screen,
-          paddingBottom: 48,
-        }}
+        contentContainerStyle={{ ...PAGE_CONTENT }}
       >
         {body}
       </RefreshScrollView>

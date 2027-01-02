@@ -68,9 +68,9 @@ export default function MembershipPage() {
 
   return (
     <Stack
-      spacing={2.5}
+      spacing={3}
       data-testid="membership-page"
-      sx={{ maxWidth: 760, mx: 'auto', width: '100%', py: 0.5 }}
+      sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}
     >
       <PageHeader testId="membership-header" title={t('mweb.membership.title')} />
 

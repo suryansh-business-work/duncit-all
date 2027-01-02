@@ -122,6 +122,8 @@ describe('BrandingPage — query states', () => {
     expect(await screen.findByLabelText('App name')).toHaveValue('Duncit');
     expect(screen.getByLabelText('Home header tagline')).toHaveValue('Your city, tonight');
     expect(screen.getByLabelText('Support email')).toHaveValue('help@duncit.com');
+    expect(screen.getByLabelText('App name')).toHaveAccessibleDescription('The product name shown in the apps and used in the emails Duncit sends.');
+    expect(screen.getByLabelText('Support email')).toHaveAccessibleDescription('The support address given in emails such as the contact form reply.');
     // primary_color came back null — the shipped default is used, not an empty box.
     expect(screen.getByLabelText('Primary color')).toHaveValue('#1976d2');
   });

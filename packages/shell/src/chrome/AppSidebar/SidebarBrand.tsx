@@ -30,7 +30,7 @@ export function SidebarBrand({ name, collapsed = false, onNavigate }: Readonly<S
         display: 'flex',
         alignItems: 'center',
         justifyContent: collapsed ? 'center' : 'flex-start',
-        gap: 1.25,
+        gap: 1.5,
         textDecoration: 'none',
         color: 'inherit',
         cursor: 'pointer',

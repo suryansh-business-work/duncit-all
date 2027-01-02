@@ -67,11 +67,11 @@ export function PaceSection({ control }: Readonly<{ control: SettingsControl }>)
   const { t } = useTranslation();
   return (
     <Section title={t('openwa.settings.pace')}>
-      <Grid size={THIRD}><RhfTextField control={control} name="writes_per_minute" type="number" required label={t('openwa.settings.writesPerMinute')} slotProps={range(L.writesPerMinute)} /></Grid>
-      <Grid size={THIRD}><RhfTextField control={control} name="writes_per_hour" type="number" required label={t('openwa.settings.writesPerHour')} slotProps={range(L.writesPerHour)} /></Grid>
-      <Grid size={THIRD}><RhfTextField control={control} name="sends_per_day_per_account" type="number" required label={t('openwa.settings.sendsPerDay')} slotProps={range(L.sendsPerDay)} /></Grid>
-      <Grid size={THIRD}><RhfTextField control={control} name="event_retention_days" type="number" required label={t('openwa.settings.eventRetention')} slotProps={range(L.eventRetentionDays)} /></Grid>
-      <Grid size={THIRD}><RhfTextField control={control} name="audit_retention_days" type="number" required label={t('openwa.settings.auditRetention')} slotProps={range(L.auditRetentionDays)} /></Grid>
+      <Grid size={THIRD}><RhfTextField control={control} name="writes_per_minute" type="number" required label={t('openwa.settings.writesPerMinute')} hint={t('openwa.settings.writesPerMinuteHint')} slotProps={range(L.writesPerMinute)} /></Grid>
+      <Grid size={THIRD}><RhfTextField control={control} name="writes_per_hour" type="number" required label={t('openwa.settings.writesPerHour')} hint={t('openwa.settings.writesPerHourHint')} slotProps={range(L.writesPerHour)} /></Grid>
+      <Grid size={THIRD}><RhfTextField control={control} name="sends_per_day_per_account" type="number" required label={t('openwa.settings.sendsPerDay')} hint={t('openwa.settings.sendsPerDayHint')} slotProps={range(L.sendsPerDay)} /></Grid>
+      <Grid size={THIRD}><RhfTextField control={control} name="event_retention_days" type="number" required label={t('openwa.settings.eventRetention')} hint={t('openwa.settings.eventRetentionHint')} slotProps={range(L.eventRetentionDays)} /></Grid>
+      <Grid size={THIRD}><RhfTextField control={control} name="audit_retention_days" type="number" required label={t('openwa.settings.auditRetention')} hint={t('openwa.settings.auditRetentionHint')} slotProps={range(L.auditRetentionDays)} /></Grid>
       <Grid size={12}><RhfSwitch control={control} name="events_enabled" label={t('openwa.settings.eventsEnabled')} hint={t('openwa.settings.eventsHint')} /></Grid>
     </Section>
   );

@@ -121,6 +121,12 @@ describe('a booking still to come', () => {
     expect(screen.queryByTestId('ph-rate')).toBeNull();
   });
 
+  it('reads a booking with no seat count as one seat on the ticket', () => {
+    mockFacts = { ticket: TICKET, payment: PAYMENT };
+    details(coming({ seats: null }));
+    expect(screen.getByTestId('ph-ticket-stub')).toHaveTextContent(/Ticket for 1 seat/);
+  });
+
   it('lets the facts take the room their words need, so a price stays on one line', () => {
     mockFacts = { ticket: TICKET, payment: PAYMENT };
     details(coming());
@@ -242,6 +248,17 @@ describe('the sections of Pod History', () => {
     fireEvent.press(screen.getByTestId('pod-history-view-ticket'));
     fireEvent.press(screen.getByTestId('pod-history-card-m3'));
     expect(onOpen.mock.calls).toEqual([['m1'], ['m1'], ['m3']]);
+  });
+
+  it('lists a backed-out booking whose pod is gone without a month heading', () => {
+    renderWithProviders(
+      <PodHistorySections
+        items={[booking('m6', null, { status: 'BACKED_OUT' })]}
+        onOpen={jest.fn()}
+      />,
+    );
+    expect(screen.getByTestId('pod-history-card-m6')).toBeOnTheScreen();
+    expect(screen.queryByRole('heading')).toBeNull();
   });
 
   it('draws the next pod with its day, venue and directions', () => {

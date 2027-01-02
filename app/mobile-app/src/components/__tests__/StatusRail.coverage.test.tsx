@@ -100,7 +100,9 @@ describe('StatusRail', () => {
   it('puts the first ring, not its wider tile, on the page gutter', () => {
     renderWithProviders(<StatusRail userName="You" />);
     expect(screen.getByTestId('status-rail-scroll').props.contentContainerStyle).toMatchObject({
-      paddingHorizontal: spacing.screen - spacing.xs,
+      // Tamagui hands the scroller the two sides of the horizontal padding.
+      paddingLeft: spacing.screen - spacing.xs,
+      paddingRight: spacing.screen - spacing.xs,
       gap: spacing.lg,
     });
   });

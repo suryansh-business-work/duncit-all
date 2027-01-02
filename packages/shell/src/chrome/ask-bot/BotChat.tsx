@@ -40,7 +40,7 @@ export function BotChat({ botKey, copy, onRegisterRestart, focusOnOpen = true }:
 
   return (
     <Stack sx={{ flex: 1, minHeight: 0 }}>
-      <Stack spacing={1.25} sx={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain', px: 2, py: 1.5 }}>
+      <Stack spacing={1.5} sx={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain', px: 2, py: 1.5 }}>
         <Typography variant="body2" sx={{
           color: "text.secondary"
         }}>
@@ -54,7 +54,7 @@ export function BotChat({ botKey, copy, onRegisterRestart, focusOnOpen = true }:
             }}>
               {t('shell.askBot.tryAsking')}
             </Typography>
-            <Stack spacing={0.75} sx={{ mt: 0.75, alignItems: 'flex-start' }}>
+            <Stack spacing={1} sx={{ mt: 1, alignItems: 'flex-start' }}>
               {copy.starters.map((starter) => (
                 <Chip key={starter} label={starter} size="small" variant="outlined" onClick={() => send(starter)} />
               ))}
@@ -86,7 +86,7 @@ export function BotChat({ botKey, copy, onRegisterRestart, focusOnOpen = true }:
             }}>
               {t('shell.askBot.thenAsk')}
             </Typography>
-            <Stack spacing={0.75} sx={{ mt: 0.75, alignItems: 'flex-start' }}>
+            <Stack spacing={1} sx={{ mt: 1, alignItems: 'flex-start' }}>
               {followups.map((followup) => (
                 <Chip key={followup} label={followup} size="small" variant="outlined" onClick={() => send(followup)} />
               ))}

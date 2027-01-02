@@ -140,6 +140,13 @@ describe('CreatePodStart', () => {
     expect(screen.queryByTestId('create-pod-start-error')).toBeNull();
   });
 
+  it('offers no “show more” to a host who has hosted just one pod', async () => {
+    mockedRequest.mockResolvedValue({ myHostPodsTable: { rows: ROWS.slice(0, 1) } });
+    renderStart();
+    expect(await screen.findByTestId('create-pod-start-repeat-pod-1')).toBeOnTheScreen();
+    expect(screen.queryByTestId('create-pod-start-more')).toBeNull();
+  });
+
   it('says the past pods could not be loaded and still lets the host start from scratch', async () => {
     mockedRequest.mockRejectedValue(new Error('network down'));
     const handlers = renderStart();

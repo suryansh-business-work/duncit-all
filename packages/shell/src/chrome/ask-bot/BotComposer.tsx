@@ -43,7 +43,7 @@ export function BotComposer({ placeholder, loading, onAsk, focusOnOpen }: Readon
   return (
     <Box component="form" onSubmit={submit} sx={{ px: 2, py: 1.5, borderTop: 1, borderColor: 'divider' }}>
       <ChatVoiceStrip voice={voice} />
-      <Stack direction="row" sx={{ alignItems: 'center', gap: 0.75 }}>
+      <Stack direction="row" sx={{ alignItems: 'center', gap: 1 }}>
         {/* Hidden, not removed, while speaking: what was typed stays, with its caret. */}
         <Box sx={{ flex: 1, minWidth: 0, display: voice.speaking ? 'none' : 'block' }}>
           <TextField
@@ -57,7 +57,7 @@ export function BotComposer({ placeholder, loading, onAsk, focusOnOpen }: Readon
             slotProps={{ htmlInput: { 'aria-label': placeholder, 'data-testid': 'ask-bot-composer' } }}
           />
         </Box>
-        <Stack direction="row" sx={{ ml: 'auto', alignItems: 'center', gap: 0.75 }}>
+        <Stack direction="row" sx={{ ml: 'auto', alignItems: 'center', gap: 1 }}>
           <ChatMicButton voice={voice} disabled={voice.speaking} />
           <ChatSendButton canSend={Boolean(draft.trim()) && !voice.speaking} sending={loading} testId="ask-bot-send" />
         </Stack>

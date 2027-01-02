@@ -56,7 +56,7 @@ function TimelineNode({ node, depth, formatDateTime, highlightBackoutNo, nodeId 
       )}
       <Stack
         direction="row"
-        spacing={1.25}
+        spacing={1.5}
         sx={{
           alignItems: "flex-start",
           py: 0.6
@@ -65,7 +65,7 @@ function TimelineNode({ node, depth, formatDateTime, highlightBackoutNo, nodeId 
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Stack
             direction="row"
-            spacing={0.75}
+            spacing={1}
             sx={{
               alignItems: "center",
               flexWrap: 'wrap'
@@ -155,7 +155,7 @@ export function PodParticipationTimeline({
   const nodes = buildPodParticipationTimeline(input);
 
   return (
-    <Stack spacing={0.25} data-testid="pod-history-timeline">
+    <Stack spacing={0.5} data-testid="pod-history-timeline">
       {nodes.map((node, index) => {
         const nodeId = `${node.kind}-${node.backoutNo ?? index}`;
         return (

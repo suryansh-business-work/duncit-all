@@ -1501,6 +1501,8 @@ export const AI_BUNDLE: NestedCatalogue = {
         fieldWatermark: 'Watermark',
         fieldWatermarkCorner: 'Watermark position',
         fieldWatermarkWidth: 'Watermark width (% of the frame)',
+        fieldWatermarkWidthHint: 'How wide the watermark is drawn on the video.',
+        fieldVoiceoverVolumeHint: 'From 0, which is silent, to 100.',
         hint: 'These apply to the whole reel. Select something on the timeline to edit it instead.',
         noWatermark: 'No watermark',
         open: 'Reel settings',

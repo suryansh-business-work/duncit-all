@@ -146,7 +146,7 @@ function BucketRow({
             </Typography>
           )}
           {bucket.lines.map((line) => (
-            <Stack key={line.key} spacing={0.25} data-testid={`earnings-split-line-${line.key}`}>
+            <Stack key={line.key} spacing={0.5} data-testid={`earnings-split-line-${line.key}`}>
               <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
                 <Typography variant="body2">{line.label}</Typography>
                 <Typography variant="body2" sx={{ fontWeight: 700 }}>

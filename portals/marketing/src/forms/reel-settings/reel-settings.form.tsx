@@ -55,6 +55,7 @@ export default function ReelSettingsForm({ spec, pictures, onChange }: Readonly<
             control={control}
             name="watermark_width_pct"
             label={t('ai.reels.settings.fieldWatermarkWidth')}
+            hint={t('ai.reels.settings.fieldWatermarkWidthHint')}
             type="number"
             size="small"
             slotProps={{
@@ -68,6 +69,7 @@ export default function ReelSettingsForm({ spec, pictures, onChange }: Readonly<
           control={control}
           name="voiceover_volume_pct"
           label={t('ai.reels.settings.fieldVoiceoverVolume')}
+          hint={t('ai.reels.settings.fieldVoiceoverVolumeHint')}
           type="number"
           size="small"
           slotProps={{ htmlInput: { step: 5, min: 0, max: 100, 'data-testid': 'reel-settings-voiceover-volume' } }}

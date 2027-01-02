@@ -85,6 +85,7 @@ const query = (result: unknown) => {
   const q: Record<string, unknown> = {};
   q.sort = jest.fn(() => q);
   q.select = jest.fn(() => q);
+  q.session = jest.fn(() => q);
   q.skip = jest.fn(() => q);
   q.limit = jest.fn(() => Promise.resolve(result));
   q.lean = jest.fn(() => Promise.resolve(result));

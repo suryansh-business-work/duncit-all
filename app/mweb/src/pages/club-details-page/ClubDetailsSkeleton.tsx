@@ -26,7 +26,7 @@ export default function ClubDetailsSkeleton() {
         }}
       >
         {[0, 1, 2].map((item) => (
-          <Skeleton key={item} variant="rectangular" height={240} sx={{ borderRadius: '24px' }} />
+          <Skeleton key={item} variant="rectangular" height={240} sx={{ borderRadius: `${radii.xs}px` }} />
         ))}
       </Box>
     </Stack>

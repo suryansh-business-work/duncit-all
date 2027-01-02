@@ -68,7 +68,7 @@ export function BulkSection(props: Readonly<SectionProps>) {
           <NumberField {...props} name="bulk_gap_seconds" />
           <NumberField {...props} name="bulk_person_gap_days" />
           <Grid size={HALF}>
-            <RhfSelect control={props.control} name="bulk_schedule" label={t('marketing.followers.schedule')} options={options} disabled={props.disabled} />
+            <RhfSelect control={props.control} name="bulk_schedule" label={t('marketing.followers.schedule')} hint={t('marketing.followers.scheduleHint')} options={options} disabled={props.disabled} />
           </Grid>
           {schedule === 'BETWEEN' && (
             <>

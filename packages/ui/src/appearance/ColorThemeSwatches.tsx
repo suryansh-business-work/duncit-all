@@ -81,7 +81,7 @@ export function ColorThemeSwatches(props: Readonly<ColorThemeSwatchesProps>) {
             onClick={() => choose(theme.id)}
             sx={{
               flexDirection: 'column',
-              gap: 0.75,
+              gap: 1,
               py: 0.5,
               borderRadius: 2,
               color: on ? 'text.primary' : 'text.secondary',

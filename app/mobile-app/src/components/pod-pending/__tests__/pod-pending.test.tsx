@@ -97,6 +97,17 @@ describe('PodPendingSummaryCard', () => {
     expect(earnings).not.toHaveTextContent(/₹/);
   });
 
+  it.each([
+    ['REJECTED', 'Venue not approved'],
+    ['PENDING', 'With Duncit for review'],
+  ])('reads a %s venue of the host’s own as Duncit’s answer', (review_status, status) => {
+    const host_venue = { review_status } as unknown as PodPendingView['pod']['host_venue'];
+    renderWithProviders(
+      <PodPendingSummaryCard view={{ ...fullView, pod: { ...fullView.pod, host_venue } }} />,
+    );
+    expect(screen.getByTestId('pod-pending-status')).toHaveTextContent(status);
+  });
+
   it('hides the image, location and category rows when absent', () => {
     const view: PodPendingView = {
       ...fullView,

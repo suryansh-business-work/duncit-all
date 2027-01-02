@@ -172,6 +172,11 @@ export const SUPPORT_BUNDLE: NestedCatalogue = {
       minCharacters: 'Minimum characters',
       allowScreenshots: 'Let reporters attach screenshots',
       maxScreenshots: 'Max screenshots',
+      questionHint: 'The label above the message box on the report form.',
+      helperTextHint: 'The guidance shown under the message box.',
+      minCharactersHint: 'A shorter message cannot be sent.',
+      allowScreenshotsHint: 'When off, the report form has no screenshot upload.',
+      maxScreenshotsHint: 'The most screenshots one report can carry.',
       categories: 'Categories',
       categoriesHint:
         'These are the chips a reporter picks from. Turning one off hides it from the app without touching the reports already filed under it.',

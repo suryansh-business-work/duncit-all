@@ -7,6 +7,7 @@ import { spacing } from '@duncit/auth-tokens';
 import { GiftCardBuySection, GiftCardOrdersList, MyGiftCardsList } from '@/components/gift-cards';
 import { GiftCardSegmented, type SegmentOption } from '@/components/gift-cards/GiftCardSegmented';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { useFinanceCurrency, useGiftCards } from '@/hooks/useGiftCards';
 import { useMe } from '@/hooks/useMe';
@@ -95,7 +96,7 @@ export function GiftCardsScreen() {
   return (
     <StackScreen title={t('mweb.giftCards.title')} testID="gift-cards-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
+        <YStack {...PAGE_CONTENT} gap={spacing.sectionGap}>
           <GiftCardSegmented options={tabs} value={tab} onChange={setTab} />
           {body}
         </YStack>

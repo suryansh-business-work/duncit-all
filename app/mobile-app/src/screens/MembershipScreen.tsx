@@ -96,7 +96,7 @@ export function MembershipScreen() {
   return (
     <StackScreen title={t('mweb.membership.title')} testID="membership-screen">
       <RefreshScrollView flex={1} showsVerticalScrollIndicator={false}>
-        <YStack gap={20} paddingVertical={12}>
+        <YStack gap={spacing.sectionGap} paddingTop={spacing.sm} paddingBottom={spacing.xxl}>
           <XStack paddingHorizontal={spacing.screen} alignItems="center" gap={8} flexWrap="wrap">
             <Text role="heading" fontSize={17} fontWeight="600" color="$color">
               {t('mweb.membership.heading')}

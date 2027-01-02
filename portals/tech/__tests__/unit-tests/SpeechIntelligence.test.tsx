@@ -335,6 +335,13 @@ describe('settings', () => {
     seed('SpeechSettings', { speechSettings: settings({ external_fallback_enabled: true, fallback_provider: 'SARVAM' }) });
     renderWithProviders(<SettingsPage />);
     expect(screen.getByText(/may use Sarvam AI/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Beam size/)).toHaveAccessibleDescription('How many alternatives the engine weighs while it decodes. A higher number is slower.');
+    expect(screen.getByLabelText(/Minutes per piece/)).toHaveAccessibleDescription('Long recordings are transcribed in pieces of about this length, cut at a quiet moment.');
+    expect(screen.getByLabelText(/processor is above/)).toHaveAccessibleDescription('Batch transcriptions wait while processor use is at or above this.');
+    expect(screen.getByLabelText(/memory is above/)).toHaveAccessibleDescription('Batch transcriptions wait while memory use is at or above this.');
+    expect(screen.getByLabelText(/Names and words to expect/)).toHaveAccessibleDescription('Given to the engine so it recognises and spells these correctly.');
+    expect(screen.getByRole('switch', { name: 'Reduce background noise' })).toHaveAccessibleDescription('Cleans background noise out of a recording before it is transcribed.');
+    expect(screen.getByRole('switch', { name: /^Mask phone/ })).toHaveAccessibleDescription('Applies to transcripts made from now on. Stored ones stay as they are.');
     fireEvent.change(screen.getByLabelText(/Beam size/), { target: { value: '2' } });
     fireEvent.change(screen.getByLabelText(/Languages to detect/), { target: { value: 'HI, ta' } });
     const save = screen.getByRole('button', { name: 'Save settings' });

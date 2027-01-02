@@ -65,6 +65,10 @@ describe('SliderMediaField', () => {
       <SliderMediaField media={[image, video]} onChange={vi.fn()} />,
     );
     expect(screen.getByAltText('slide')).toHaveAttribute('src', image.url);
+    expect(screen.getAllByText('The large line over the slide. Leave empty for none.')).toHaveLength(2);
+    expect(screen.getAllByText('The smaller line under the heading.')).toHaveLength(2);
+    expect(screen.getAllByText('The button text. With none, the slide has no button.')).toHaveLength(2);
+    expect(screen.getAllByText('Where the button goes: a full web address or an app path.')).toHaveLength(2);
     expect(container.querySelector('video')).toHaveAttribute('src', video.url);
     expect(screen.getByText(`IMAGE · ${image.url}`)).toBeInTheDocument();
     expect(screen.getByText(`VIDEO · ${video.url}`)).toBeInTheDocument();

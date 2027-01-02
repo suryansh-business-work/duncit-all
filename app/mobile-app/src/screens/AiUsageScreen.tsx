@@ -5,6 +5,7 @@ import { spacing } from '@duncit/auth-tokens';
 import { AiUsagePanel, AiUsageRequestDialog } from '@/components/ai-usage';
 import { DuncitButton } from '@/components/DuncitButton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { ListSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
 import { useAiUsage } from '@/hooks/useAiUsage';
@@ -22,15 +23,7 @@ export function AiUsageScreen() {
   const refresh = () => fireAndForget(reload());
   return (
     <StackScreen title={t('aiLimits.page.title')} testID="ai-usage-page">
-      <RefreshScrollView
-        flex={1}
-        contentContainerStyle={{
-          padding: 16,
-          paddingHorizontal: spacing.screen,
-          gap: 16,
-          paddingBottom: 32,
-        }}
-      >
+      <RefreshScrollView flex={1} contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
         <Text fontSize={14} color="$muted">
           {t('aiLimits.page.subtitle')}
         </Text>

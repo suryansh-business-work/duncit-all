@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { MyCheckoutPaymentsDocument } from '@/graphql/checkout-orders';
 import { MyPodShopReturnsDocument } from '@/graphql/pod-shop-returns';
+import * as ordersHistory from '@/hooks/useOrdersHistory';
 import { OrdersHistoryScreen } from '@/screens/OrdersHistoryScreen';
 import { graphqlRequest } from '@/services/graphql.client';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -176,6 +177,25 @@ describe('OrdersHistoryScreen', () => {
     fireEvent.press(screen.getByTestId('checkout-payment-retry'));
     await waitFor(() => expect(screen.getByTestId('checkout-amount')).toHaveTextContent('₹400'));
     expect(screen.queryByTestId('checkout-payment-error')).toBeNull();
+  });
+
+  it('keeps the orders on screen when a retry is itself refused', async () => {
+    const realDesk = ordersHistory.useOrdersHistory;
+    const reload = jest.fn(() => Promise.reject(new Error('still down')));
+    const desk = jest
+      .spyOn(ordersHistory, 'useOrdersHistory')
+      .mockImplementation(() => ({ ...realDesk(), reload }));
+    respond([order({ payment_id: 'pay-1' })]);
+    const answer = mockRequest.getMockImplementation()!;
+    mockRequest.mockImplementation((doc: unknown) =>
+      doc === MyCheckoutPaymentsDocument ? Promise.reject(new Error('down')) : answer(doc),
+    );
+    renderWithProviders(<OrdersHistoryScreen />);
+    await waitFor(() => expect(screen.getByTestId('checkout-payment-error')).toBeOnTheScreen());
+    fireEvent.press(screen.getByTestId('checkout-payment-retry'));
+    await waitFor(() => expect(reload).toHaveBeenCalledTimes(1));
+    expect(screen.getByText('Sunset Jam')).toBeOnTheScreen();
+    desk.mockRestore();
   });
 
   it('shows the empty state when there are no orders', async () => {

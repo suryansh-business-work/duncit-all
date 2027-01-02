@@ -1,6 +1,7 @@
 import {
   Alert,
   FormControlLabel,
+  FormHelperText,
   MenuItem,
   Stack,
   Switch,
@@ -63,7 +64,7 @@ export default function ScheduleFields({
               <Switch
                 checked={field.value}
                 onChange={(event) => field.onChange(event.target.checked)}
-                slotProps={{ input: { 'aria-label': t('admin.accountDeletion.cronEnabled') } }}
+                slotProps={{ input: { 'aria-label': t('admin.accountDeletion.cronEnabled'), 'aria-describedby': 'deletion-cron-hint' } }}
                 data-testid="deletion-cron-enabled"
               />
             }
@@ -71,6 +72,7 @@ export default function ScheduleFields({
           />
         )}
       />
+      <FormHelperText id="deletion-cron-hint">{t('admin.accountDeletion.cronEnabledHint')}</FormHelperText>
       {enabled && <Alert severity="warning">{t('admin.accountDeletion.cronOnWarning')}</Alert>}
 
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>

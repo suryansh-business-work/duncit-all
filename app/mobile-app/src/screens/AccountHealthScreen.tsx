@@ -2,8 +2,10 @@ import type { ReactNode } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { HealthBreakdown, HealthMeter } from '@/components/health';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { useAccountHealth } from '@/hooks/useHealth';
 import { toErrorMessage } from '@/utils/errors';
@@ -40,16 +42,20 @@ export function AccountHealthScreen() {
     body = (
       <RefreshScrollView
         flex={1}
-        contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 20 }}
+        contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.sectionGap }}
       >
-        <YStack alignItems="center">
-          <HealthMeter
-            score={health.total_score}
-            band={health.band}
-            label={t('mweb.common.accountHealth')}
-          />
-        </YStack>
-        <HealthBreakdown score={health} onAppealed={reload} />
+        <RiseItem index={0}>
+          <YStack alignItems="center">
+            <HealthMeter
+              score={health.total_score}
+              band={health.band}
+              label={t('mweb.common.accountHealth')}
+            />
+          </YStack>
+        </RiseItem>
+        <RiseItem index={1}>
+          <HealthBreakdown score={health} onAppealed={reload} />
+        </RiseItem>
       </RefreshScrollView>
     );
   } else {

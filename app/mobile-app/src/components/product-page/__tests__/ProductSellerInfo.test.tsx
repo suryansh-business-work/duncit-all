@@ -37,6 +37,18 @@ describe('ProductSellerInfo', () => {
     expect(screen.getByTestId('product-seller-delivery')).toHaveTextContent(/40/);
   });
 
+  it('draws the delivery line alone, with no seller heading, when nothing else is on record', () => {
+    const deliveryOnly = {
+      ...terms,
+      seller: null,
+      grievance_officer: null,
+      country_of_origin: '',
+    };
+    renderWithProviders(<ProductSellerInfo terms={deliveryOnly} withDelivery />);
+    expect(screen.getByTestId('product-seller-delivery')).toHaveTextContent(/40/);
+    expect(screen.queryByRole('heading')).toBeNull();
+  });
+
   it('draws nothing at all when there is nothing to say', () => {
     const blank = { ships: true, seller: null, grievance_officer: null, country_of_origin: '' };
     renderWithProviders(<ProductSellerInfo terms={blank} withDelivery />);

@@ -1352,6 +1352,8 @@ changeRequests: {
       taglinePlaceholder: 'It All Starts Here!',
       taglineHint: 'Shown at the top of the home screen, above the location (mWeb + mobile app).',
       supportEmail: 'Support email',
+      appNameHint: 'The product name shown in the apps and used in the emails Duncit sends.',
+      supportEmailHint: 'The support address given in emails such as the contact form reply.',
       supportPhone: 'Support phone (Bouncers → Quick Support)',
       supportPhoneHint: 'Users tap “Call Now” in Bouncers → Quick Support to dial this number.',
       assetLogo: 'Logo',
@@ -1507,6 +1509,8 @@ changeRequests: {
       allowCoHosts: 'Allow Co-Hosts',
       maxCoHosts: 'Max co-hosts per pod',
       maxCoHostsHint: 'How many co-hosts a host may invite to one pod in this sub-category.',
+      allowCoHostsHint: 'When on, a host can invite co-hosts to a pod in this sub-category.',
+      iconSurfaceHint: 'mWeb and the native app keep separate icon layouts. Pick the one you are editing.',
       minPax: 'Min number of pax allowed',
       deleteWarning: 'This will also remove its sub-categories, clubs and pods.',
       allTabIcon: 'All tab icon',
@@ -1667,6 +1671,7 @@ changeRequests: {
       dateFormatAbout: 'How dates are written across the apps and portals.',
       timeFormatAbout: 'How times are written across the apps and portals.',
       timeZoneAbout: 'Dates and times are shown in this zone.',
+      appearanceHint: 'Switches this console between light and dark. This browser remembers the choice.',
       title: 'Settings',
       timeTitle: 'Time zone &amp; source',
       timeZone: 'Time zone',
@@ -1727,6 +1732,7 @@ changeRequests: {
         'Applies to requests filed after you save. Somebody already waiting keeps the date they were promised — moving a deletion date under them is what a grace period exists to prevent.',
       // The schedule.
       cronEnabled: 'Carry out due requests automatically',
+      cronEnabledHint: 'When off, due requests wait until someone runs them from this page.',
       cronOnWarning:
         'While this is on, accounts past their date are deleted permanently with nobody watching. The deletion reaches every collection the member appears in and cannot be undone.',
       frequency: 'Runs',

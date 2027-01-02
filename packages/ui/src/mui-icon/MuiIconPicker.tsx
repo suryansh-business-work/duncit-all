@@ -93,7 +93,7 @@ export function MuiIconPicker({
       renderOption={({ key, ...optionProps }, option) => {
         const Icon = icons[option];
         return (
-          <Box component="li" key={key} {...optionProps} sx={{ display: 'flex', gap: 1.25 }}>
+          <Box component="li" key={key} {...optionProps} sx={{ display: 'flex', gap: 1.5 }}>
             <Icon fontSize="small" />
             <Typography variant="body2">{option}</Typography>
           </Box>

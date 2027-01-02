@@ -33,13 +33,13 @@ export default function CostLimitsForm({ values, saving, onSubmit }: Readonly<Pr
     <form noValidate onSubmit={handleSubmit(onSubmit)} data-testid="openai-cost-limits-form">
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 4 }}>
-          <RhfTextField control={control} name="high_input_per_1m" type="number" required label={t('tech.openAiModels.limits.input')} slotProps={PRICE_INPUT} />
+          <RhfTextField control={control} name="high_input_per_1m" type="number" required label={t('tech.openAiModels.limits.input')} hint={t('tech.openAiModels.limits.inputHint')} slotProps={PRICE_INPUT} />
         </Grid>
         <Grid size={{ xs: 12, md: 4 }}>
-          <RhfTextField control={control} name="high_output_per_1m" type="number" required label={t('tech.openAiModels.limits.output')} slotProps={PRICE_INPUT} />
+          <RhfTextField control={control} name="high_output_per_1m" type="number" required label={t('tech.openAiModels.limits.output')} hint={t('tech.openAiModels.limits.outputHint')} slotProps={PRICE_INPUT} />
         </Grid>
         <Grid size={{ xs: 12, md: 4 }}>
-          <RhfTextField control={control} name="shutdown_warn_days" type="number" required label={t('tech.openAiModels.limits.days')} slotProps={DAYS_INPUT} />
+          <RhfTextField control={control} name="shutdown_warn_days" type="number" required label={t('tech.openAiModels.limits.days')} hint={t('tech.openAiModels.limits.daysHint')} slotProps={DAYS_INPUT} />
         </Grid>
       </Grid>
       <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>

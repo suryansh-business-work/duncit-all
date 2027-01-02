@@ -426,6 +426,14 @@ describe('ProductDetailScreen', () => {
     expect(screen.queryByText('The charge shows at checkout')).toBeNull();
   });
 
+  it('promises nothing about delivery for a product with no shop terms on record', async () => {
+    await renderPage(product({ pod_shop_terms: null }));
+    expect(screen.getByTestId('product-fact-delivery')).toHaveTextContent(
+      /The charge shows at checkout/,
+    );
+    expect(screen.queryByTestId('product-seller-info')).toBeNull();
+  });
+
   it('spins while loading, with a way back', () => {
     mockRequest.mockReturnValue(new Promise(() => undefined));
     renderWithProviders(<ProductDetailScreen />);
@@ -459,18 +467,22 @@ describe('ProductDetailScreen', () => {
   });
 
   it('ignores a late pods answer after the screen closes', async () => {
-    let resolve: (value: unknown) => void = () => undefined;
+    const logError = jest.spyOn(logs.mobileApp, 'error').mockImplementation(() => undefined);
+    const answers: ((value: unknown) => void)[] = [];
     mockRequest.mockImplementation(
       () =>
         new Promise((done) => {
-          resolve = done;
+          answers.push(done);
         }),
     );
-    const { unmount } = renderWithProviders(<ProductDetailScreen />);
-    unmount();
+    const view = renderWithProviders(<ProductDetailScreen />);
+    view.unmount();
     await act(async () => {
-      resolve({ podsForProduct: [pod()] });
+      answers.forEach((answer) => answer({ podsForProduct: [pod()] }));
     });
-    expect(screen.queryByTestId('product-buy-bar')).toBeNull();
+    expect(mockRequest.mock.calls.some(([doc]) => doc === PodsForProductDocument)).toBe(true);
+    expect(view.toJSON()).toBeNull();
+    expect(logError).not.toHaveBeenCalled();
+    logError.mockRestore();
   });
 });

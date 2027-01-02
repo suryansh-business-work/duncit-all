@@ -1,6 +1,6 @@
-import { Controller, type Control } from 'react-hook-form';
-import { Box, Divider, FormControlLabel, Switch, Typography } from '@mui/material';
-import { RhfTextField } from '@duncit/forms';
+import type { Control } from 'react-hook-form';
+import { Box, Divider, Typography } from '@mui/material';
+import { RhfSwitch, RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/app-settings';
 import EnumSelect from './EnumSelect';
 import { enumOptions } from '../../labels';
@@ -63,17 +63,11 @@ export default function ResponseSection({ control, options }: Readonly<Props>) {
         multiline
         minRows={2}
       />
-      <Controller
+      <RhfSwitch
         control={control}
         name="notify_slack"
-        render={({ field }) => (
-          <FormControlLabel
-            control={
-              <Switch checked={Boolean(field.value)} onChange={(_, v) => field.onChange(v)} />
-            }
-            label={t('tech.rateLimit.field.notifySlack')}
-          />
-        )}
+        label={t('tech.rateLimit.field.notifySlack')}
+        hint={t('tech.rateLimit.field.notifySlackHint')}
       />
     </>
   );

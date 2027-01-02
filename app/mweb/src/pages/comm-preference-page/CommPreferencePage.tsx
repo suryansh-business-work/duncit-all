@@ -7,6 +7,7 @@ import {
 } from '@duncit/utils';
 import { useTranslation } from '@duncit/app-settings';
 import { useCommPreference } from '../account-page/comm-preference';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import ChannelLinkCard from './ChannelLinkCard';
 import { CHANNEL_UI, COMM_CHANNELS } from './channels';
 
@@ -63,7 +64,7 @@ export default function CommPreferencePage() {
   const channels = state.preference.channels;
 
   return (
-    <Stack spacing={2} sx={{ maxWidth: 640, mx: 'auto', pb: 4 }}>
+    <Stack spacing={1.5} sx={{ maxWidth: 640, mx: 'auto', pb: 4, ...RISE_CHILDREN_SX }}>
       {heading}
 
       <Card>

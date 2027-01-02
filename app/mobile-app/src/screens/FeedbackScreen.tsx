@@ -3,6 +3,7 @@ import { Text } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { FeedbackForm } from '@/components/support/FeedbackForm';
 import { submitAppFeedback } from '@/hooks/useFeedback';
@@ -37,14 +38,7 @@ export function FeedbackScreen() {
 
   return (
     <StackScreen title={t('mweb.common.reportAProblem')} testID="feedback-screen">
-      <RefreshScrollView
-        contentContainerStyle={{
-          padding: 16,
-          paddingHorizontal: spacing.screen,
-          gap: 16,
-          paddingBottom: 24,
-        }}
-      >
+      <RefreshScrollView contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
         {sent ? (
           <SurfaceCard testID="feedback-sent" gap={6}>
             <Text fontSize={16} fontWeight="600" color="$color">

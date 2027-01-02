@@ -32,7 +32,7 @@ function LinkRow({ link }: Readonly<RowProps>) {
           icon={<LockOutlinedIcon />}
           variant="outlined"
           label={`${link.label} — ${t('shell.askBot.noAccess')}`}
-          sx={{ justifyContent: 'flex-start', height: 'auto', py: 0.75, '& .MuiChip-label': { whiteSpace: 'normal' } }}
+          sx={{ justifyContent: 'flex-start', height: 'auto', py: 1, '& .MuiChip-label': { whiteSpace: 'normal' } }}
         />
       </Tooltip>
     );
@@ -44,7 +44,7 @@ function LinkRow({ link }: Readonly<RowProps>) {
         icon={<PhoneIphoneIcon />}
         variant="outlined"
         label={`${link.label} — ${t('shell.askBot.noLocalAddress')}`}
-        sx={{ justifyContent: 'flex-start', height: 'auto', py: 0.75, '& .MuiChip-label': { whiteSpace: 'normal' } }}
+        sx={{ justifyContent: 'flex-start', height: 'auto', py: 1, '& .MuiChip-label': { whiteSpace: 'normal' } }}
       />
     );
   }
@@ -84,7 +84,7 @@ interface Props {
 export function AnswerLinks({ links }: Readonly<Props>) {
   if (links.length === 0) return null;
   return (
-    <Stack spacing={0.75} sx={{ mt: 1 }}>
+    <Stack spacing={1} sx={{ mt: 1 }}>
       {links.map((link) => (
         <LinkRow key={`${link.surface_key}${link.path}`} link={link} />
       ))}

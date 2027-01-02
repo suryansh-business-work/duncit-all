@@ -115,7 +115,9 @@ describe('PodShopSlider', () => {
   });
 
   it('starts paused when the device asks for less motion, and plays on request', async () => {
-    const reduce = jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
+    // Already a mock in the React Native preset: restoring a spy would strip its answer.
+    const reduce = jest.mocked(AccessibilityInfo.isReduceMotionEnabled);
+    reduce.mockResolvedValue(true);
     mockRequest.mockResolvedValue(
       sliderData([image('https://cdn/a.jpg', 0), image('https://cdn/b.jpg', 1)]),
     );
@@ -125,7 +127,7 @@ describe('PodShopSlider', () => {
     );
     fireEvent.press(screen.getByTestId('slideshow-toggle'));
     expect(screen.getByTestId('slideshow-toggle').props['aria-label']).toBe('Pause slideshow');
-    reduce.mockRestore();
+    reduce.mockResolvedValue(false);
   });
 
   it('opens an in-app CTA path on its screen once the navigator is ready', () => {

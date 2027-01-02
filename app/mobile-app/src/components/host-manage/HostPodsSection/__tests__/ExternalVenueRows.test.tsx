@@ -127,3 +127,36 @@ describe('a pod a Duncit venue turned down', () => {
     expect(onOpen).toHaveBeenCalledWith(booked);
   });
 });
+
+describe('a pod request a Duncit venue has not answered yet', () => {
+  const waiting = {
+    ...pod,
+    host_venue: null,
+    venue_id: 'venue-1',
+    venue_approval_status: 'PENDING',
+    venue_decline_reason: null,
+  };
+
+  it('carries no rejection note on Requested Pods', () => {
+    renderWithProviders(
+      <RequestedPodRow pod={waiting as unknown as HostPodsPageRow} {...handlers} />,
+    );
+    expect(screen.getByText('Rooftop Jam')).toBeOnTheScreen();
+    expect(screen.queryByTestId('venue-request-note-p1')).toBeNull();
+  });
+
+  it('offers the venue’s chat and contact in the requests section', () => {
+    renderWithProviders(
+      <VenueRequestsSection
+        testID="requested"
+        title="Requested"
+        emptyText="None"
+        pods={[waiting] as unknown as HostPod[]}
+        isLoading={false}
+        {...handlers}
+      />,
+    );
+    expect(screen.getByTestId('venue-request-chat-p1')).toBeOnTheScreen();
+    expect(screen.getByTestId('venue-request-contact-p1')).toBeOnTheScreen();
+  });
+});

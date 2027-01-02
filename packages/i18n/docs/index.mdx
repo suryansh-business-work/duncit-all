@@ -142,13 +142,13 @@ catalogueBranch(authored, 'mweb')           // one branch, {} for a leaf or a mi
 ```
 
 A surface that renders ONE namespace of a bigger bundle ships a slice of it rather than the
-whole bundle: `SHELL_FOOD_TAX_SLICE` is `shell.foodTax.*` alone, which mWeb and the native app
-spread into their fallbacks because the venue food menu (and its shared GST rules) render there
+whole bundle: `SHELL_FOOD_TAX_SLICE` is `shell.foodTax.*` and `shell.venueTax.*` alone, which mWeb and the native app
+spread into their fallbacks because the venue food menu and venue registration (with their shared GST rules) render there
 without the portal shell. `NATIVE_STUDIO_SETUP_SLICE` is the native app's slice for the Venue and
 Host Options pages it draws itself (Banner Kit, Banners, the venue setup pages, Price Rules):
 `venuePricing.*`, `shell.bannerKit|podBanners|common.*` and `partners.venueSetup|venueSpaces|registerVenuePage|common.*`. `VENUE_LIVE_DESK_SLICE` is only `venueSmartWebFloor.liveDesk.*`, for the native Live Desk screen. `VENUE_SPACES_SLICE` is only the shared
 spaces editor's words, which every portal shell ships because the Venues console draws that editor too.
-Its `shell` also carries `foodTax`, so spreading it after `SHELL_FOOD_TAX_SLICE` keeps that branch.
+Its `shell` also carries `foodTax` and `venueTax`, so spreading it after `SHELL_FOOD_TAX_SLICE` keeps that branch.
 
 ```ts
 mergeCatalogues(flattenCatalogue(authored), server)

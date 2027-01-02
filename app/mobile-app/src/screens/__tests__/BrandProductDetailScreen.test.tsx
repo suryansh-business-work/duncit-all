@@ -258,6 +258,8 @@ describe('BrandProductSettingsScreen', () => {
       low_stock_alert: null,
       notify_low_stock: null,
       return_window_days: null,
+      country_of_origin: null,
+      importer_details: null,
     };
     handlers.set(UpdateProductSettingsDocument, fail('Not yours'));
     renderWithProviders(<BrandProductSettingsScreen />);
@@ -266,6 +268,8 @@ describe('BrandProductSettingsScreen', () => {
     );
     expect(screen.getByTestId('field-low_stock_alert').props.value).toBe('5');
     expect(screen.getByTestId('field-return_window_days').props.value).toBe('0');
+    expect(screen.getByTestId('field-country_of_origin').props.value).toBe('');
+    expect(screen.getByTestId('field-importer_details').props.value).toBe('');
     type('return_window_days', '45');
     press('product-settings-save');
     await waitFor(() =>

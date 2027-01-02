@@ -10,6 +10,7 @@ import {
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { GrievanceEscalationNotice } from '@/components/support/grievance/GrievanceEscalationNotice';
 import { GrievanceForm } from '@/components/support/grievance/GrievanceForm';
@@ -62,14 +63,7 @@ export function GrievanceScreen() {
 
   return (
     <StackScreen title={t('grievance.title')} testID="grievance-screen">
-      <RefreshScrollView
-        contentContainerStyle={{
-          padding: 16,
-          paddingHorizontal: spacing.screen,
-          gap: 16,
-          paddingBottom: 24,
-        }}
-      >
+      <RefreshScrollView contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
         {sent ? (
           <SurfaceCard testID="grievance-sent" gap={6}>
             <Text fontSize={16} fontWeight="600" color="$color">

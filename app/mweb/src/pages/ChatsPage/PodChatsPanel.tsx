@@ -82,7 +82,7 @@ export default function PodChatsPanel({ superCategorySlug }: Readonly<{ superCat
   if (error) return <Alert severity="error" data-testid="chats-error">{error.message}</Alert>;
 
   return (
-    <Stack spacing={2}>
+    <Stack spacing={1.5}>
       <ChatSearchField
         testId="chats-search"
         placeholder={t('mweb.chatsPage.searchChatsByPodName')}

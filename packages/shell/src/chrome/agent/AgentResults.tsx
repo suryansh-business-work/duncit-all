@@ -25,12 +25,12 @@ export function AgentResults({ items }: Readonly<{ items: AgentResultItem[] }>) 
       }}>
         {t('shell.agent.resultsTitle')}
       </Typography>
-      <List dense disablePadding sx={{ mt: 0.25 }}>
+      <List dense disablePadding sx={{ mt: 0.5 }}>
         {items.map((item) => (
           <ListItem
             key={`${item.kind}-${item.title}`}
             disableGutters
-            sx={{ alignItems: 'flex-start', py: 0.25 }}
+            sx={{ alignItems: 'flex-start', py: 0.5 }}
           >
             <Box sx={{ mr: 1, mt: 0.25, display: 'flex' }}>
               {item.ok ? (
@@ -42,7 +42,7 @@ export function AgentResults({ items }: Readonly<{ items: AgentResultItem[] }>) 
             <ListItemText
               primary={
                 <Box
-                  sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexWrap: 'wrap' }}
+                  sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}
                 >
                   <Typography variant="body2" sx={{
                     fontWeight: 600

@@ -6,6 +6,7 @@ import { fallbackT } from '@/i18n/fallback';
 import type { GiftCardTheme } from '@/utils/gift-cards';
 import { renderWithProviders } from '@/utils/test-utils';
 
+import { GiftCardFace } from '../GiftCardFace';
 import { GiftCardVisual } from '../GiftCardVisual';
 
 let mockReduceMotion = false;
@@ -232,4 +233,15 @@ it('says what a catalogue design buys when it was given no line of its own', () 
 it('says nothing under the name of a card with no design and no caption', () => {
   show({ caption: undefined });
   expect(screen.queryByText(fallbackT('mweb.giftCards.forAnyPod'))).toBeNull();
+});
+
+describe('GiftCardFace without an amount', () => {
+  it('shows the theme and caption and no figure', () => {
+    renderWithProviders(
+      <GiftCardFace theme={theme} imageUrl="" artworkUrl="" caption="Pick an amount" />,
+    );
+    expect(screen.getByText('Sports')).toBeOnTheScreen();
+    expect(screen.getByText('Pick an amount')).toBeOnTheScreen();
+    expect(screen.queryByText(/₹/)).toBeNull();
+  });
 });

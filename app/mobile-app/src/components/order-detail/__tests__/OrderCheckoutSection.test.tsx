@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { OrderCheckoutSection } from '@/components/order-detail/OrderCheckoutSection';
 import { MyCheckoutPaymentDocument } from '@/graphql/checkout-orders';
+import * as orderCheckout from '@/hooks/useOrderCheckout';
 import type { OrderDetail } from '@/hooks/useOrderDetail';
 import { graphqlRequest } from '@/services/graphql.client';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -107,6 +108,21 @@ describe('OrderCheckoutSection', () => {
     expect(screen.queryByTestId('order-other-shipments')).toBeNull();
     expect(screen.queryByTestId('checkout-amount')).toBeNull();
     expect(screen.queryByTestId('checkout-payment-error')).toBeNull();
+  });
+
+  it('stays on screen when asking to load again is itself refused', async () => {
+    const realDesk = orderCheckout.useOrderCheckout;
+    const reload = jest.fn(() => Promise.reject(new Error('still down')));
+    const desk = jest
+      .spyOn(orderCheckout, 'useOrderCheckout')
+      .mockImplementation((paymentId) => ({ ...realDesk(paymentId), reload }));
+    mockRequest.mockRejectedValue(new Error('down'));
+    renderSection();
+    await waitFor(() => expect(screen.getByTestId('order-shipments-error')).toBeOnTheScreen());
+    fireEvent.press(screen.getByTestId('order-shipments-retry'));
+    await waitFor(() => expect(reload).toHaveBeenCalledTimes(1));
+    expect(screen.getByTestId('order-shipments-error')).toBeOnTheScreen();
+    desk.mockRestore();
   });
 
   it('says what could not be read and loads both again on retry', async () => {

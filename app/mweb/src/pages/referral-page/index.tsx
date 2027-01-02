@@ -14,6 +14,7 @@ import { useShareUrl } from '../../lib/share-link';
 import { notifySuccess } from '../../components/notify';
 import { formatRelative } from '../../components/app-header/queries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import ReferralCodeCard from './ReferralCodeCard';
 import { MY_REFERRAL, type MyReferral } from './queries';
 import { fireAndForget, logs } from '@duncit/logs';
@@ -92,7 +93,7 @@ export default function ReferralPage() {
   const friends = referral.referred;
 
   return (
-    <Stack data-testid="referral-page" spacing={3} sx={{ maxWidth: 640, mx: 'auto', width: '100%' }}>
+    <Stack data-testid="referral-page" spacing={3} sx={{ maxWidth: 640, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }}>
       <ReferralCodeCard
         referral={referral}
         onCopyCode={() => fireAndForget(copy(referral.code, t('mweb.referral.codeCopied')), logs.mWeb, 'referral-page', 'copy')}

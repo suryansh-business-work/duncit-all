@@ -80,7 +80,7 @@ export function HeaderSearch({ items, nav, placeholder, variant = 'field', disab
             maxWidth: 420,
             gap: 1,
             px: 1.5,
-            py: 0.75,
+            py: 1,
             borderRadius: 1,
             border: 1,
             borderColor: 'divider',

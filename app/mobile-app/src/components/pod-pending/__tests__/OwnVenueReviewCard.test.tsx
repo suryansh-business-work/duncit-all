@@ -159,6 +159,15 @@ describe('the external venue review card', () => {
     expect(sentVenue()).toMatchObject({ name: 'Lake House', google_place_id: 'gp2' });
   });
 
+  it('names an unnamed venue from the words the host searched with', async () => {
+    renderCard({ name: '' });
+    press('own-venue-fix');
+    press('search');
+    await send();
+    await waitFor(() => expect(onSent).toHaveBeenCalledTimes(1));
+    expect(sentVenue()).toMatchObject({ name: 'lake hou', google_place_id: 'gp2' });
+  });
+
   it('shows what the server refused, and closes', async () => {
     mockSearch = false;
     mockedRequest.mockRejectedValue(new Error('This pod can no longer be sent again.'));

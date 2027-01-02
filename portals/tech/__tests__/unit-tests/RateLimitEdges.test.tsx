@@ -101,6 +101,10 @@ describe('rate limit rule form / edges', () => {
   it('switches a rule off and its Slack notice on from the form', async () => {
     const dialog = await openEdit();
 
+    expect(within(dialog).getByRole('switch', { name: 'Enabled' })).toHaveAccessibleDescription('Only switched-on rules are applied.');
+    expect(within(dialog).getByRole('switch', { name: 'Post refusals to Slack' })).toHaveAccessibleDescription(
+      'Posts what this rule catches to Slack. With Slack posting on in Settings, every rule posts anyway.',
+    );
     fireEvent.click(within(dialog).getByRole('switch', { name: 'Enabled' }));
     fireEvent.click(within(dialog).getByRole('switch', { name: 'Post refusals to Slack' }));
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }));

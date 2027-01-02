@@ -8,6 +8,7 @@ import { AuthMessagesCard, OptOutReasonCard } from '@/components/comm-preference
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import {
   WhatsAppNoNumberNotice,
   WhatsAppPreferenceBulkButton,
@@ -71,15 +72,7 @@ export function WhatsAppPreferenceScreen() {
       </Text>
     </YStack>
   ) : (
-    <RefreshScrollView
-      flex={1}
-      contentContainerStyle={{
-        padding: 16,
-        paddingHorizontal: spacing.screen,
-        gap: 16,
-        paddingBottom: 32,
-      }}
-    >
+    <RefreshScrollView flex={1} contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
       <Text fontSize={14} color="$muted">
         {t('whatsappPreference.subtitle', { vars: { destination: preference.destination } })}
       </Text>

@@ -42,6 +42,14 @@ export const AIRY_SPACE = {
  * page gutter at the sides. */
 export const STATE_PAD = { padding: 24, paddingHorizontal: spacing.screen } as const;
 
+/** A pushed page's scrolling content: 8px under its header, the page gutter at
+ * the sides and room after the last card. */
+export const PAGE_CONTENT = {
+  paddingTop: spacing.sm,
+  paddingHorizontal: spacing.screen,
+  paddingBottom: spacing.xxl,
+} as const;
+
 /** The page gutter alone, for a line that sits straight on the page. */
 export const SIDE_PAD = { paddingHorizontal: spacing.screen } as const;
 

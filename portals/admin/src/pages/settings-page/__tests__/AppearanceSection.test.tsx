@@ -23,6 +23,7 @@ describe('AppearanceSection', () => {
 
     const toggle = screen.getByRole('switch', { name: 'Light mode' });
     expect(toggle).not.toBeChecked();
+    expect(toggle).toHaveAccessibleDescription('Switches this console between light and dark. This browser remembers the choice.');
 
     fireEvent.click(toggle);
 

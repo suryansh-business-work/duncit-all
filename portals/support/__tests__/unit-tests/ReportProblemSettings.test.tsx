@@ -44,6 +44,11 @@ describe('ReportProblemSettingsPage — the form the app shows', () => {
     expect(screen.getByLabelText('Helper text')).toHaveValue('Tell us what you were doing.');
     expect(screen.getByLabelText('Minimum characters')).toHaveValue(10);
     expect(screen.getByLabelText('Max screenshots')).toHaveValue(5);
+    expect(screen.getByLabelText('Question')).toHaveAccessibleDescription('The label above the message box on the report form.');
+    expect(screen.getByLabelText('Helper text')).toHaveAccessibleDescription('The guidance shown under the message box.');
+    expect(screen.getByLabelText('Minimum characters')).toHaveAccessibleDescription('A shorter message cannot be sent.');
+    expect(screen.getByLabelText('Max screenshots')).toHaveAccessibleDescription('The most screenshots one report can carry.');
+    expect(screen.getByRole('switch', { name: 'Let reporters attach screenshots' })).toHaveAccessibleDescription('When off, the report form has no screenshot upload.');
     const shown = screen.getAllByRole('switch', { name: 'Shown' });
     expect(shown[0]).toBeChecked();
     expect(shown[1]).not.toBeChecked();

@@ -4,6 +4,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { AddPostFab } from '@/components/profile/AddPostFab';
 import { ProfileShortcuts } from '@/components/profile/ProfileShortcuts';
 import { ProfileTopBar } from '@/components/profile/ProfileTopBar';
+import { FAB_SPACE } from '@/components/profile/useFabClearance';
 import { renderWithProviders } from '@/utils/test-utils';
 
 const mockCopy = jest.fn().mockResolvedValue(true);
@@ -120,5 +121,16 @@ describe('AddPostFab', () => {
     rerender(<AddPostFab uploading onPress={onPress} />);
     fireEvent.press(screen.getByTestId('profile-add-post'));
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('is not drawn once it has moved wholly out of its band', () => {
+    const { rerender } = renderWithProviders(
+      <AddPostFab uploading={false} onPress={jest.fn()} shift={FAB_SPACE - 1} />,
+    );
+    expect(screen.getByTestId('profile-add-post')).toHaveStyle({ display: 'flex' });
+    rerender(<AddPostFab uploading={false} onPress={jest.fn()} shift={FAB_SPACE} />);
+    expect(screen.getByTestId('profile-add-post', { includeHiddenElements: true })).toHaveStyle({
+      display: 'none',
+    });
   });
 });

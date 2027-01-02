@@ -723,6 +723,10 @@ export const PRODUCTS_BUNDLE: NestedCatalogue = {
       headingPlaceholder: 'Gear Up Your Game',
       subheadingPlaceholder: 'Top picks for every champion.',
       ctaPlaceholder: 'Shop Now',
+      headingHint: 'The large line over the slide. Leave empty for none.',
+      subheadingHint: 'The smaller line under the heading.',
+      ctaLabelHint: 'The button text. With none, the slide has no button.',
+      ctaLinkHint: 'Where the button goes: a full web address or an app path.',
     },
 
     // Cart > Cart Settings: the in-app cart nudge and the cart reminder email.

@@ -5,12 +5,8 @@ import {
   Card,
   CardContent,
   Divider,
-  FormControlLabel,
   Snackbar,
   Stack,
-  Switch,
-  TextField,
-  Typography,
 } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
@@ -20,6 +16,7 @@ import {
   type ReportProblemConfig,
 } from '../../../graphql/reported-problems';
 import CategoryList from './CategoryList';
+import { PromptFields, ScreenshotFields } from './ReportFormFields';
 import { draftCategory, toEditable, type EditableCategory } from './categories';
 
 /**
@@ -97,67 +94,18 @@ export default function FormFieldsCard() {
 
             <Divider />
 
-            <Typography variant="subtitle1" sx={{
-              fontWeight: 700
-            }}>
-              {t('support.problemSettings.prompt')}
-            </Typography>
-            <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5}>
-              <TextField
-                size="small"
-                label={t('support.problemSettings.question')}
-                value={messageLabel}
-                onChange={(event) => setMessageLabel(event.target.value)}
-                fullWidth
-              />
-              <TextField
-                size="small"
-                label={t('support.problemSettings.helperText')}
-                value={messageHint}
-                onChange={(event) => setMessageHint(event.target.value)}
-                fullWidth
-              />
-              <TextField
-                size="small"
-                type="number"
-                label={t('support.problemSettings.minCharacters')}
-                value={minLength}
-                onChange={(event) => setMinLength(Number(event.target.value) || 1)}
-                sx={{ minWidth: 180 }}
-              />
-            </Stack>
+            <PromptFields
+              question={messageLabel}
+              helperText={messageHint}
+              minLength={minLength}
+              onQuestion={setMessageLabel}
+              onHelperText={setMessageHint}
+              onMinLength={setMinLength}
+            />
 
             <Divider />
 
-            <Typography variant="subtitle1" sx={{
-              fontWeight: 700
-            }}>
-              {t('support.problemSettings.screenshots')}
-            </Typography>
-            <Stack direction="row" spacing={2} sx={{
-              alignItems: "center"
-            }}>
-              <FormControlLabel
-                control={
-                  <Switch
-                    checked={allowMedia}
-                    onChange={(event) => setAllowMedia(event.target.checked)}
-                    data-testid="problem-settings-allow-screenshots"
-                  />
-                }
-                label={t('support.problemSettings.allowScreenshots')}
-              />
-              <TextField
-                size="small"
-                type="number"
-                label={t('support.problemSettings.maxScreenshots')}
-                value={maxMedia}
-                disabled={!allowMedia}
-                onChange={(event) => setMaxMedia(Number(event.target.value) || 1)}
-                slotProps={{ htmlInput: { 'data-testid': 'problem-settings-max-screenshots' } }}
-                sx={{ maxWidth: 200 }}
-              />
-            </Stack>
+            <ScreenshotFields allowed={allowMedia} max={maxMedia} onAllowed={setAllowMedia} onMax={setMaxMedia} />
 
             {saveState.error && <Alert severity="error">{saveState.error.message}</Alert>}
 

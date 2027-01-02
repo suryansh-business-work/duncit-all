@@ -7,6 +7,7 @@ import { WalletHoldCard } from '@duncit/ui';
 import { formatMoney, walletHoldView } from '@duncit/utils';
 import PageHeader from '../../components/PageHeader';
 import RollingNumber from '../../components/motion/RollingNumber';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import { useTranslation } from '../../i18n/useTranslation';
 import { MY_WALLET } from './queries';
 import { StatementForm } from './statement';
@@ -55,7 +56,7 @@ export default function WalletPage() {
   const payoutKey: string | undefined = PAYOUT_LABEL_KEY[wallet?.payout_mode];
 
   return (
-    <Stack data-testid="wallet-page" spacing={3} sx={{ maxWidth: 760, mx: 'auto', width: '100%', py: 0.5 }}>
+    <Stack data-testid="wallet-page" spacing={3} sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }}>
       <PageHeader testId="wallet-page-header" title={t('mweb.studioOptions.withdrawal')} />
 
       {error && <Alert severity="error" data-testid="wallet-page-error">{error.message}</Alert>}

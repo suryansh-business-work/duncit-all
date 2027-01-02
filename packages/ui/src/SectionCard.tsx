@@ -19,7 +19,7 @@ export function SectionCard({ title, subtitle, icon, action, children }: Readonl
         <Stack direction="row" spacing={1} useFlexGap sx={{ justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', mb: 2 }}>
           <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', minWidth: 0 }}>
             {icon}
-            <Stack spacing={0.25} sx={{ minWidth: 0 }}>
+            <Stack spacing={0.5} sx={{ minWidth: 0 }}>
               <Typography variant="subtitle1" sx={{ fontWeight: 700, overflowWrap: 'anywhere' }}>
                 {title}
               </Typography>

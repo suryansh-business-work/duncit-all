@@ -63,6 +63,11 @@ describe('loading', () => {
     expect(screen.getByText('The webhook address is set on this server.')).toBeInTheDocument();
     expect(screen.getByText(/^Last changed by admin@duncit\.com at /)).toBeInTheDocument();
     expect(box(/^Writes a minute, per person/)).toHaveValue(10);
+    expect(box(/^Writes a minute, per person/)).toHaveAccessibleDescription('The most changes one person may make through the gateway in a minute');
+    expect(box(/^Writes an hour, per person/)).toHaveAccessibleDescription('The most changes one person may make through the gateway in an hour');
+    expect(box(/^Sends a day, per account/)).toHaveAccessibleDescription('The most messages one WhatsApp account may send through the gateway in any 24 hours');
+    expect(box(/^Keep events \(days\)/)).toHaveAccessibleDescription('Stored gateway events older than this are deleted');
+    expect(box(/^Keep the audit log \(days\)/)).toHaveAccessibleDescription('Audit log entries older than this are deleted');
     expect(box('Switched-off capabilities')).toHaveValue('SessionController_forceKill');
     expect(saveButton()).toBeDisabled();
   });

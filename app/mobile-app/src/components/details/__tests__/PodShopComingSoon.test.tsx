@@ -1,6 +1,8 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 
 import { PodShop } from '@/components/details/PodShop';
+import { PodShopProductRow } from '@/components/details/PodShopProductRow';
+import type { ComponentProps } from 'react';
 import type { PodDetail } from '@/hooks/useDetails';
 import { renderWithProviders } from '@/utils/test-utils';
 
@@ -82,5 +84,22 @@ describe('PodShop while ordering is not open', () => {
     });
     expect(await screen.findByTestId('product-detail-name')).toHaveTextContent('Item b');
     expect(screen.queryByTestId('product-detail-add')).toBeNull();
+  });
+});
+
+describe('a product row that is not told about ordering', () => {
+  it('treats ordering as open and lets the member add from stock', () => {
+    const onUpdate = jest.fn();
+    renderWithProviders(
+      <PodShopProductRow
+        product={request('a') as ComponentProps<typeof PodShopProductRow>['product']}
+        quantity={0}
+        onUpdate={onUpdate}
+        onInfo={jest.fn()}
+      />,
+    );
+    expect(screen.queryByTestId('pod-shop-soon-a')).toBeNull();
+    fireEvent.press(screen.getByTestId('pod-shop-add-a'));
+    expect(onUpdate).toHaveBeenCalledWith('a', 1);
   });
 });

@@ -1241,6 +1241,13 @@ that answers ids in catalogue order. Names come from `colorThemeName` / `colorMo
 <ColorThemeSwatches themes={ids.map((id) => ({ id, color: colorThemes[id][mode].primary }))} value={themeId} onChange={setTheme} />
 ```
 
+## Spacing stays on the grid
+
+Layout spacing in these components (gaps, stacks, block margins and padding)
+uses theme multiples of `0.5` (4px), per `docs/design-rules.md`. Values such as
+`0.25`, `0.75` or `1.25` are kept only for optical nudges that line an icon up
+with its text.
+
 ## Localization and coverage
 
 `LanguageSelect` renders each option as its own endonym plus the English name, so a user who has

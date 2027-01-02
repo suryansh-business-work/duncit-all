@@ -119,6 +119,9 @@ describe('AccountDeletionSection — schedule', () => {
     // The job is on, so the warning shows and the fields are editable.
     expect(screen.getByText(WARNING)).toBeInTheDocument();
     expect(screen.getByText('Server time, in the platform timezone set above.')).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Carry out due requests automatically' })).toHaveAccessibleDescription(
+      'When off, due requests wait until someone runs them from this page.',
+    );
     expect(timeInput()).toBeEnabled();
     expect(runButton()).toBeEnabled();
     // The saved schedule is what the selects SHOW (they used to keep showing

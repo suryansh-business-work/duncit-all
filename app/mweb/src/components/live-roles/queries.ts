@@ -9,9 +9,11 @@ export const MY_LIVE_ROLES = gql`
   fragment LivePodFields on LivePodSummary {
     pod_id
     title
+    image_url
     venue_name
     space_name
     starts_at
+    ends_at
     guest_count
     attended_count
   }
@@ -19,6 +21,7 @@ export const MY_LIVE_ROLES = gql`
     myLiveRoles {
       hosting {
         ...LivePodFields
+        guest_names
         club_admin {
           ...LiveContactFields
         }
@@ -35,6 +38,7 @@ export const MY_LIVE_ROLES = gql`
       }
       club_admin {
         ...LivePodFields
+        guest_names
         host {
           ...LiveContactFields
         }
@@ -44,6 +48,9 @@ export const MY_LIVE_ROLES = gql`
       }
       attending {
         ...LivePodFields
+        host {
+          ...LiveContactFields
+        }
       }
     }
   }

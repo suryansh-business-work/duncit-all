@@ -11,6 +11,8 @@ import type { LivePod, LiveRoles } from '../liveRoleGroups';
 export const livePod = (over: Partial<LivePod> = {}): LivePod => ({
   pod_id: 'pod-1',
   title: 'Sunday Badminton',
+  image_url: null,
+  ends_at: null,
   venue_name: 'Court House',
   space_name: 'Court 2',
   starts_at: '2026-08-30T12:30:00.000Z',

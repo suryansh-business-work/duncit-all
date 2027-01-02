@@ -1,23 +1,16 @@
 import { lazy, Suspense, useState } from 'react';
-import { Box, Stack, Typography } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import { DuncitButton } from '@duncit/buttons';
-import { spacing, typography } from '@duncit/auth-tokens';
-import ResponsiveDialog from '../ResponsiveDialog';
+import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 import LiveEventDetail from './LiveEventDetail';
 import LiveEventList from './LiveEventList';
+import LivePage from './LivePage';
+import LiveSheet from './LiveSheet';
 import LiveSupportButton from './LiveSupportButton';
 import LiveTicketBody from './LiveTicketBody';
-import { ROLE_META, type LivePod, type LiveRole, type LiveRoleGroup } from './liveRoleGroups';
+import { livePlace, ROLE_META, venueNames, type LiveRoleGroup } from './liveRoleGroups';
 
 // The scanner brings the host's pod tools with it; only a host who taps their card loads them.
 const HostScanner = lazy(() => import('./HostScanner'));
-
-function SheetBody({ role, pod }: Readonly<{ role: LiveRole; pod: LivePod }>) {
-  if (role === 'venue' || role === 'clubAdmin') return <LiveEventDetail role={role} pod={pod} />;
-  return <LiveTicketBody pod={pod} />;
-}
 
 interface Props {
   group: LiveRoleGroup;
@@ -27,11 +20,13 @@ interface Props {
 }
 
 /**
- * What a live card opens. One pod opens straight away; several are listed
- * first. The host's pod opens on the ticket scanner, everyone else's on a sheet.
+ * What a live card opens. One pod opens straight away; several are listed first.
+ * The host's pod opens on the ticket scanner, the guest's on a sheet, the venue's
+ * and the club admin's on a screen of their own.
  */
 export default function LiveRoleSheets({ group, onClose, reload }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { formatTime } = useDateFormat();
   const { role, pods } = group;
   const single = pods.length === 1;
   // Held by id from the start: a pod that ends must not be swapped for another under the reader.
@@ -54,32 +49,50 @@ export default function LiveRoleSheets({ group, onClose, reload }: Readonly<Prop
     );
   }
 
-  const title = (
-    <Box>
-      {pod && <Typography sx={{ fontSize: typography.size.min, fontWeight: 600, color: 'primary.main' }}>{label}</Typography>}
-      <Typography component="span" sx={{ fontSize: typography.size.title, fontWeight: 700 }}>
-        {pod ? pod.title : label}
-      </Typography>
-    </Box>
-  );
+  if (role === 'ticket') {
+    const host = pod?.host ? t('mweb.liveRoles.hostNamed', { vars: { name: pod.host.name } }) : '';
+    return (
+      <LiveSheet
+        title={pod ? pod.title : label}
+        subtitle={pod ? [formatTime(pod.starts_at), livePlace(pod), host].filter(Boolean).join(' · ') : undefined}
+        onClose={onClose}
+      >
+        {pod ? <LiveTicketBody pod={pod} /> : <LiveEventList role={role} pods={pods} onPick={setPodId} />}
+      </LiveSheet>
+    );
+  }
 
+  if (!pod) {
+    const where = role === 'venue' ? venueNames(pods).join(' · ') : '';
+    // A lone leftover is headed by the role itself, so it is not said twice.
+    const mine = single ? '' : label;
+    const whose = role === 'clubAdmin' ? t('mweb.liveRoles.yourClubs') : mine;
+    return (
+      <LivePage
+        // One left, after the pod being read ended: no count to announce.
+        title={single ? label : t('mweb.liveRoles.eventsNowTitle', { vars: { count: pods.length } })}
+        subtitle={where || whose}
+        backLabel={t('mweb.liveRoles.homeBack')}
+        onBack={onClose}
+      >
+        <LiveEventList role={role} pods={pods} onPick={setPodId} />
+      </LivePage>
+    );
+  }
+
+  // Only the venue and the club admin reach here: a host's pod is on the scanner.
+  const when = pod.ends_at
+    ? t('mweb.liveRoles.endsAt', { vars: { time: formatTime(pod.ends_at) } })
+    : formatTime(pod.starts_at);
   return (
-    <ResponsiveDialog
-      open
-      onClose={onClose}
-      testId="live-sheet"
-      maxWidth="xs"
-      title={title}
-      actions={pod && role !== 'ticket' ? <LiveSupportButton pod={pod} label="mweb.liveRoles.raiseTicket" /> : undefined}
+    <LivePage
+      title={pod.title}
+      subtitle={[pod.space_name || pod.venue_name, when].filter(Boolean).join(' · ')}
+      backLabel={t(single ? 'mweb.liveRoles.homeBack' : 'mweb.liveRoles.allEvents')}
+      onBack={single ? onClose : () => setPodId(null)}
     >
-      <Stack sx={{ gap: `${spacing.md}px` }}>
-        {pod && !single && (
-          <DuncitButton data-testid="live-back" startIcon={<ArrowBackIcon />} onClick={() => setPodId(null)} sx={{ alignSelf: 'flex-start', minHeight: 44 }}>
-            {t('mweb.liveRoles.allEvents')}
-          </DuncitButton>
-        )}
-        {pod ? <SheetBody role={role} pod={pod} /> : <LiveEventList role={role} pods={pods} onPick={setPodId} />}
-      </Stack>
-    </ResponsiveDialog>
+      <LiveEventDetail role={role === 'venue' ? 'venue' : 'clubAdmin'} pod={pod} />
+      <LiveSupportButton pod={pod} />
+    </LivePage>
   );
 }

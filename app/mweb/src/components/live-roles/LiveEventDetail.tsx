@@ -1,69 +1,56 @@
-import { Box, Stack, Typography } from '@mui/material';
-import { radii, spacing, typography } from '@duncit/auth-tokens';
-import { useDateFormat } from '../../utils/dateFormat';
+import { Box, Typography } from '@mui/material';
+import { spacing, typography } from '@duncit/auth-tokens';
 import { useTranslation } from '../../i18n/useTranslation';
+import LiveBar from './LiveBar';
 import LiveContactRow from './LiveContactRow';
-import { livePlace, type LivePod } from './liveRoleGroups';
+import LiveGuestNames from './LiveGuestNames';
+import LiveGuestsCard from './LiveGuestsCard';
+import type { LivePod } from './liveRoleGroups';
+import { LIVE_CARD_SX, liveText } from './liveStyles';
 
-function Figure({ testId, value, label }: Readonly<{ testId: string; value: number; label: string }>) {
+/** What the club admin reads about arrivals: the count, how full it is and who is booked. */
+function ArrivedCard({ pod }: Readonly<{ pod: LivePod }>) {
+  const { t } = useTranslation();
   return (
-    <Box data-testid={testId} sx={{ flex: 1, textAlign: 'center', p: `${spacing.md}px`, borderRadius: `${radii.lg}px`, bgcolor: 'action.hover' }}>
-      <Typography sx={{ fontSize: typography.size.title, fontWeight: 700 }}>{value}</Typography>
-      <Typography sx={{ fontSize: typography.size.hint, color: 'text.secondary' }}>{label}</Typography>
+    <Box sx={{ ...LIVE_CARD_SX, display: 'flex', flexDirection: 'column', gap: `${spacing.md}px`, p: `${spacing.lg}px` }}>
+      <Box sx={{ display: 'flex', alignItems: 'baseline', gap: `${spacing.sm}px` }}>
+        <Typography
+          component="span"
+          data-testid="live-arrived"
+          sx={liveText(typography.size.title * 1.5, typography.weight.extrabold)}
+        >
+          {pod.attended_count}
+        </Typography>
+        <Typography
+          component="span"
+          data-testid="live-guest-count"
+          sx={liveText(typography.size.hint, typography.weight.bold, 'text.secondary')}
+        >
+          {t('mweb.liveRoles.ofGuestsArrived', { vars: { total: pod.guest_count } })}
+        </Typography>
+      </Box>
+      <LiveBar value={pod.attended_count} total={pod.guest_count} />
+      <LiveGuestNames names={pod.guest_names} />
     </Box>
   );
 }
 
-/** Who is booked in, by name. */
-function GuestNames({ names }: Readonly<{ names: string[] }>) {
-  const { t } = useTranslation();
-  return (
-    <Stack data-testid="live-guests" sx={{ gap: `${spacing.xs}px` }}>
-      <Typography component="h3" sx={{ fontSize: typography.size.sectionHeader, fontWeight: 600, color: 'text.secondary' }}>
-        {t('mweb.liveRoles.guestList')}
-      </Typography>
-      {names.length === 0 ? (
-        <Typography sx={{ fontSize: typography.size.hint, color: 'text.secondary' }}>{t('mweb.liveRoles.noGuests')}</Typography>
-      ) : (
-        <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none' }}>
-          {names.map((name, position) => (
-            // Two guests may share a name, so the place in the list is part of the key.
-            <Typography component="li" key={`${position}-${name}`} sx={{ fontSize: typography.size.body, py: `${spacing.xs}px`, overflowWrap: 'anywhere' }}>
-              {name}
-            </Typography>
-          ))}
-        </Box>
-      )}
-    </Stack>
-  );
-}
-
 /**
- * One live pod as the venue or the club admin sees it: when and where, how many
- * have arrived, and who to ring. No orders, prices or money here.
+ * One live pod as the venue or the club admin sees it: who to ring and who has
+ * arrived. No orders, prices or money here.
  */
 export default function LiveEventDetail({ role, pod }: Readonly<{ role: 'venue' | 'clubAdmin'; pod: LivePod }>) {
   const { t } = useTranslation();
-  const { formatTime } = useDateFormat();
   const venue = role === 'venue';
   return (
-    <Stack data-testid="live-event-detail" sx={{ gap: `${spacing.lg}px` }}>
-      <Typography sx={{ fontSize: typography.size.hint, color: 'text.secondary' }}>
-        {[formatTime(pod.starts_at), livePlace(pod)].filter(Boolean).join(' · ')}
-      </Typography>
-      <Stack direction="row" sx={{ gap: `${spacing.md}px` }}>
-        <Figure testId="live-arrived" value={pod.attended_count} label={t('mweb.liveRoles.arrived')} />
-        <Figure testId="live-guest-count" value={pod.guest_count} label={t('mweb.liveRoles.guests')} />
-      </Stack>
-      <LiveContactRow testId="live-host" caption={t('mweb.liveRoles.host')} contact={pod.host} />
+    <Box data-testid="live-event-detail" sx={{ display: 'flex', flexDirection: 'column', gap: `${spacing.md}px` }}>
+      <LiveContactRow boxed testId="live-host" caption={t('mweb.liveRoles.host')} contact={pod.host} />
       {venue ? (
-        <>
-          <LiveContactRow testId="live-club-admin" caption={t('mweb.liveRoles.clubAdmin')} contact={pod.club_admin} />
-          <GuestNames names={pod.guest_names ?? []} />
-        </>
+        <LiveContactRow boxed testId="live-club-admin" caption={t('mweb.liveRoles.clubAdmin')} contact={pod.club_admin} />
       ) : (
-        <LiveContactRow testId="live-venue" caption={t('mweb.liveRoles.venue')} contact={pod.venue} />
+        <LiveContactRow boxed testId="live-venue" caption={t('mweb.liveRoles.venue')} contact={pod.venue} />
       )}
-    </Stack>
+      {venue ? <LiveGuestsCard pod={pod} /> : <ArrivedCard pod={pod} />}
+    </Box>
   );
 }

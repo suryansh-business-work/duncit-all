@@ -58,15 +58,20 @@ describe('LiveRolesDock', () => {
     expect(screen.getByTestId('live-card-venue')).not.toHaveAttribute('data-compact');
     expect(screen.getByTestId('live-card-ticket')).toBeInTheDocument();
     expect(screen.getByTestId('live-dots')).toBeInTheDocument();
+    expect(screen.getByTestId('live-fade')).toHaveAttribute('aria-hidden', 'true');
+    // It stands clear of the venue's waiting-requests card, as the app's bar does.
+    const css = Array.from(document.querySelectorAll('style'), (style) => style.textContent).join('');
+    expect(css).toMatch(/bottom:\s*calc\([^;}]*--duncit-venue-toast-room,\s*0px/);
     expect(dockHeight()).toBe('81px');
     expect(getComputedStyle(screen.getByTestId('live-dock-room')).height).toBe('81px');
 
     await scrollTo(400);
     expect(screen.getByTestId('live-card-venue')).toHaveAttribute('data-compact', 'true');
+    expect(screen.queryByTestId('live-dots')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('live-card-venue'));
     expect(screen.getByTestId('live-event-detail')).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId('live-sheet-close'));
+    fireEvent.click(screen.getByTestId('live-back'));
     await settle(500);
     expect(screen.queryByTestId('live-event-detail')).not.toBeInTheDocument();
 
@@ -81,16 +86,16 @@ describe('LiveRolesDock', () => {
       rolesMock({ hosting: [livePod({ attended_count: 4 })] }),
     ]);
     await settle();
-    expect(screen.getByTestId('live-card-host-count')).toHaveTextContent('3/10');
+    expect(screen.getByTestId('live-card-host')).toHaveTextContent('3 of 10 in');
 
     setHidden(true);
     await settle(LIVE_ROLES_POLL_MS);
-    expect(screen.getByTestId('live-card-host-count')).toHaveTextContent('3/10');
+    expect(screen.getByTestId('live-card-host')).toHaveTextContent('3 of 10 in');
 
     setHidden(false);
     await settle(LIVE_ROLES_POLL_MS);
     await settle();
-    expect(screen.getByTestId('live-card-host-count')).toHaveTextContent('4/10');
+    expect(screen.getByTestId('live-card-host')).toHaveTextContent('4 of 10 in');
   });
 });
 

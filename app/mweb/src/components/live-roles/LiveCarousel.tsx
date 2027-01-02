@@ -1,27 +1,45 @@
 import { Children, useState, type ReactNode, type UIEvent } from 'react';
 import { Box } from '@mui/material';
-import { dock, radii, spacing } from '@duncit/auth-tokens';
+import { radii, spacing } from '@duncit/auth-tokens';
 
-/** How much of the next card shows beside the one in view. */
-const PEEK = spacing.xxl;
+/** A card never grows wider than a phone's, on a tablet or a fold opened out. */
+const MAX_CARD = 480;
+/** From the screen's edge to the card being read; the neighbours peek into it. */
+const SIDE = spacing.xl;
+const GAP = spacing.sm;
+const CARD_WIDTH = `min(calc(100% - ${SIDE * 2}px), ${MAX_CARD}px)`;
 const DOT = 6;
+const ACTIVE_DOT = DOT * 3;
+
+interface Props {
+  children: ReactNode;
+  /** While the page is read: no dots. */
+  compact: boolean;
+}
 
 /**
- * The live cards side by side: one snaps into view at a time, with the next one
- * peeking in and a dot for each. A single card is just the card.
+ * The live strip: one card sits in the middle; two or more swipe and snap, with
+ * the neighbours peeking in and a dot for each.
  */
-export default function LiveCarousel({ children }: Readonly<{ children: ReactNode }>) {
+export default function LiveCarousel({ children, compact }: Readonly<Props>) {
   const [index, setIndex] = useState(0);
   const cards = Children.toArray(children);
-  const many = cards.length > 1;
+
+  if (cards.length === 1) {
+    return (
+      <Box
+        data-testid="live-single"
+        sx={{ width: CARD_WIDTH, alignSelf: 'center', display: 'flex', pb: compact ? 0 : `${spacing.md}px`, pointerEvents: 'auto' }}
+      >
+        {cards}
+      </Box>
+    );
+  }
 
   const follow = (event: UIEvent<HTMLUListElement>) => {
     const row = event.currentTarget;
-    const card = row.firstElementChild as HTMLElement;
-    const step = card.offsetWidth + spacing.cardGap;
-    // The last card cannot scroll to the left edge, so the end of the row is its dot.
-    const atEnd = row.scrollLeft >= row.scrollWidth - row.clientWidth - 1;
-    setIndex(atEnd ? cards.length - 1 : Math.round(row.scrollLeft / step));
+    const step = (row.firstElementChild as HTMLElement).offsetWidth + GAP;
+    setIndex(Math.max(0, Math.round(row.scrollLeft / step)));
   };
   const current = Math.min(index, cards.length - 1);
 
@@ -30,23 +48,27 @@ export default function LiveCarousel({ children }: Readonly<{ children: ReactNod
       <Box
         component="ul"
         data-testid="live-carousel"
-        onScroll={many ? follow : undefined}
+        onScroll={follow}
         sx={{
           display: 'flex',
-          gap: `${spacing.cardGap}px`,
+          gap: `${GAP}px`,
           m: 0,
-          px: `${dock.inset}px`,
-          // Room for the cards' shadow inside the scroller.
-          pt: `${spacing.xs}px`,
+          p: 0,
+          pt: `${spacing.md}px`,
           pb: `${spacing.sm}px`,
           listStyle: 'none',
           overflowX: 'auto',
           overscrollBehaviorX: 'contain',
           scrollSnapType: 'x mandatory',
-          scrollPaddingInline: `${dock.inset}px`,
+          scrollPaddingInlineStart: `${SIDE}px`,
           scrollbarWidth: 'none',
           '&::-webkit-scrollbar': { display: 'none' },
           pointerEvents: 'auto',
+          // The side room is drawn as two empty slots: padding would change what
+          // the cards' percentage width is measured against.
+          '&::before': { content: '""', flex: `0 0 ${SIDE - GAP}px` },
+          // Enough room after the last card for it to snap to the reading place.
+          '&::after': { content: '""', flex: `0 0 calc(100% - ${SIDE + GAP}px - ${CARD_WIDTH})` },
         }}
       >
         {cards.map((card, position) => (
@@ -54,36 +76,24 @@ export default function LiveCarousel({ children }: Readonly<{ children: ReactNod
             component="li"
             // The cards keep their own keys; the slot is the place in the row.
             key={position}
-            sx={{ flex: many ? `0 0 calc(100% - ${PEEK}px)` : '0 0 100%', minWidth: 0, display: 'flex', alignItems: 'stretch', scrollSnapAlign: 'start' }}
+            sx={{ flex: `0 0 ${CARD_WIDTH}`, minWidth: 0, display: 'flex', alignItems: 'stretch', scrollSnapAlign: 'start' }}
           >
             {card}
           </Box>
         ))}
       </Box>
-      {many && (
-        <Box
-          aria-hidden
-          data-testid="live-dots"
-          sx={{
-            display: 'flex',
-            gap: `${spacing.xs}px`,
-            alignSelf: 'center',
-            px: `${spacing.sm}px`,
-            py: `${spacing.xs}px`,
-            borderRadius: `${radii.pill}px`,
-            // Its own chip: the bar floats over the feed, and bare dots would
-            // read as part of whatever line is behind them.
-            bgcolor: 'background.paper',
-            border: 1,
-            borderColor: 'divider',
-            boxShadow: 3,
-          }}
-        >
+      {!compact && (
+        <Box aria-hidden data-testid="live-dots" sx={{ display: 'flex', gap: `${spacing.xs}px`, alignSelf: 'center' }}>
           {cards.map((_card, position) => (
             <Box
               key={position}
               data-active={position === current || undefined}
-              sx={{ width: DOT, height: DOT, borderRadius: '50%', bgcolor: position === current ? 'primary.main' : 'text.disabled' }}
+              sx={{
+                width: position === current ? ACTIVE_DOT : DOT,
+                height: DOT,
+                borderRadius: `${radii.pill}px`,
+                bgcolor: position === current ? 'primary.main' : 'divider',
+              }}
             />
           ))}
         </Box>

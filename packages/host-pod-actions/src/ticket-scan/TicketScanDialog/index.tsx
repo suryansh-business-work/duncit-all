@@ -16,7 +16,7 @@ import type { HostTicketScanResult, PodCompanionInput, ScanTarget } from '../../
 interface Props {
   pod: ScanTarget | null;
   onClose: () => void;
-  /** Shown above the camera: what else this surface knows about the pod at the door. */
+  /** Shown under the camera: what else this surface knows about the pod at the door. */
   details?: ReactNode;
   /** Called after each scan the server accepted, so a count on show can be read again. */
   onScanned?: () => void;
@@ -89,8 +89,6 @@ export default function TicketScanDialog({ pod, onClose, details, onScanned }: R
       <ScanDialogTitle heading={labels.scanTitle} podTitle={pod?.pod_title} />
       <DialogContent dividers>
         <Stack spacing={1.5}>
-          {details}
-
           {scanState.loading && <ScanBusy text={labels.scanChecking} />}
 
           {!result && !scanState.loading && (
@@ -114,6 +112,8 @@ export default function TicketScanDialog({ pod, onClose, details, onScanned }: R
               onCompanions={submit}
             />
           )}
+
+          {details}
         </Stack>
       </DialogContent>
       <DialogActions>

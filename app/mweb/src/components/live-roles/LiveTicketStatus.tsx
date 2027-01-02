@@ -1,13 +1,17 @@
-import { Box, CircularProgress, Stack, Typography } from '@mui/material';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import { Box, CircularProgress, Typography } from '@mui/material';
+import CheckIcon from '@mui/icons-material/Check';
 import { DuncitButton } from '@duncit/buttons';
 import { light, radii, spacing, typography } from '@duncit/auth-tokens';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { useLiveTicket } from './useLiveTicket';
+import { liveButtonSx, liveText } from './liveStyles';
 
-const QR_SIZE = 220;
+const QR_SIZE = 190;
+const TICK_DISC = 76;
 
-const NOTE_SX = { fontSize: typography.size.hint, color: 'text.secondary', textAlign: 'center' } as const;
+const NOTE_SX = { ...liveText(typography.size.hint, typography.weight.regular, 'text.secondary'), textAlign: 'center' } as const;
+
+const COLUMN_SX = { display: 'flex', flexDirection: 'column', alignItems: 'center' } as const;
 
 /** The middle of the ticket sheet: the QR until the door has scanned it, then the checked-in mark. */
 export default function LiveTicketStatus({ state }: Readonly<{ state: ReturnType<typeof useLiveTicket> }>) {
@@ -16,29 +20,44 @@ export default function LiveTicketStatus({ state }: Readonly<{ state: ReturnType
 
   if (checkedIn) {
     return (
-      <Stack role="status" data-testid="live-ticket-checked-in" sx={{ alignItems: 'center', gap: `${spacing.sm}px` }}>
-        <CheckCircleIcon aria-hidden sx={{ fontSize: 64, color: 'success.main' }} />
-        <Typography sx={{ fontSize: typography.size.title, fontWeight: 700 }}>{t('mweb.liveRoles.checkedIn')}</Typography>
-      </Stack>
+      <Box role="status" data-testid="live-ticket-checked-in" sx={{ ...COLUMN_SX, gap: `${spacing.md}px` }}>
+        <Box
+          aria-hidden
+          sx={{
+            width: TICK_DISC,
+            height: TICK_DISC,
+            borderRadius: '50%',
+            display: 'grid',
+            placeItems: 'center',
+            bgcolor: 'success.main',
+            color: 'success.contrastText',
+          }}
+        >
+          <CheckIcon sx={{ fontSize: 40 }} />
+        </Box>
+        <Typography sx={liveText(typography.size.title, typography.weight.extrabold, 'success.main')}>
+          {t('mweb.liveRoles.checkedIn')}
+        </Typography>
+      </Box>
     );
   }
   if (isLoading) {
     return (
-      <Stack data-testid="live-ticket-loading" sx={{ alignItems: 'center', py: `${spacing.xl}px` }}>
-        <CircularProgress aria-label={t('mweb.a11y.loading')} />
-      </Stack>
+      <Box data-testid="live-ticket-loading" sx={{ ...COLUMN_SX, p: `${spacing.xl}px` }}>
+        <CircularProgress size={20} aria-label={t('mweb.a11y.loading')} />
+      </Box>
     );
   }
   if (failed) {
     return (
-      <Stack data-testid="live-ticket-failed" sx={{ alignItems: 'center', gap: `${spacing.md}px` }}>
+      <Box data-testid="live-ticket-failed" sx={{ ...COLUMN_SX, gap: `${spacing.md}px` }}>
         <Typography role="alert" sx={{ ...NOTE_SX, color: 'error.main' }}>
           {t('mweb.liveRoles.ticketFailed')}
         </Typography>
-        <DuncitButton data-testid="live-ticket-retry" variant="outlined" onClick={retry} sx={{ minHeight: 44 }}>
+        <DuncitButton data-testid="live-ticket-retry" variant="outlined" onClick={retry} sx={liveButtonSx('sm', radii.pill)}>
           {t('mweb.liveRoles.retry')}
         </DuncitButton>
-      </Stack>
+      </Box>
     );
   }
   if (!ticket) {
@@ -49,17 +68,17 @@ export default function LiveTicketStatus({ state }: Readonly<{ state: ReturnType
     );
   }
   return (
-    <Stack sx={{ alignItems: 'center', gap: `${spacing.sm}px` }}>
+    <Box sx={{ ...COLUMN_SX, gap: `${spacing.sm}px` }}>
       {/* Dark on light in every theme: a scanner reads nothing else reliably. */}
       <Box
         component="img"
         data-testid="live-ticket-qr"
         src={ticket.qr_token_image}
         alt={t('mweb.liveRoles.qrLabel', { vars: { code: ticket.ticket_code } })}
-        sx={{ width: QR_SIZE, height: QR_SIZE, maxWidth: '100%', borderRadius: `${radii.lg}px`, bgcolor: light.surface }}
+        sx={{ width: QR_SIZE, height: QR_SIZE, maxWidth: '100%', borderRadius: `${radii.xs}px`, bgcolor: light.surface }}
       />
-      <Typography sx={{ fontSize: typography.size.body, fontWeight: 700, letterSpacing: 1 }}>{ticket.ticket_code}</Typography>
+      <Typography sx={liveText(typography.size.body, typography.weight.bold)}>{ticket.ticket_code}</Typography>
       <Typography sx={NOTE_SX}>{t('mweb.liveRoles.showAtDoor')}</Typography>
-    </Stack>
+    </Box>
   );
 }

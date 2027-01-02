@@ -1,17 +1,25 @@
 import { useCallback, useState } from 'react';
 import { Box } from '@mui/material';
-import { motion } from '@duncit/auth-tokens';
+import { alpha } from '@mui/material/styles';
+import { dock, motion, spacing } from '@duncit/auth-tokens';
 import { APP_SHELL_MAX_WIDTH } from '../../app/appLayout';
 import { useBarOnScroll } from '../../hooks/useBarOnScroll';
 import { useTranslation } from '../../i18n/useTranslation';
 import { REDUCED_MOTION, transformEase } from '../../theme/motion';
 import ErrorBoundary from '../ErrorBoundary';
+import { VENUE_TOAST_ROOM } from '../venue-request-toast/toastRoom';
 import { LIVE_DOCK_SHIFT, publishDockHeight } from './dockOffsets';
 import LiveCarousel from './LiveCarousel';
 import LiveRoleCard from './LiveRoleCard';
 import LiveRoleSheets from './LiveRoleSheets';
 import { liveRoleGroups, type LiveRole } from './liveRoleGroups';
 import { useMyLiveRoles } from './useMyLiveRoles';
+
+/** How far above the cards the page starts to fade into its own ground. */
+const FADE_RISE = spacing.xxl + spacing.sm;
+/** The same ground, from clear to almost solid, by this far down. */
+const FADE_ALPHA = 0.97;
+const FADE_STOP = '45%';
 
 function Dock() {
   const { t } = useTranslation();
@@ -39,7 +47,8 @@ function Dock() {
           position: 'fixed',
           left: 0,
           right: 0,
-          bottom: 'calc(var(--duncit-bottom-nav-overlay-offset, 88px) + var(--duncit-app-banner-offset, 0px))',
+          // The venue's waiting-requests card stands between the menu and this bar.
+          bottom: `calc(var(--duncit-bottom-nav-height, ${dock.height + dock.gap}px) + ${spacing.sm}px + ${VENUE_TOAST_ROOM} + var(--duncit-app-banner-offset, 0px))`,
           zIndex: theme.zIndex.appBar - 1,
           maxWidth: APP_SHELL_MAX_WIDTH,
           mx: 'auto',
@@ -52,7 +61,20 @@ function Dock() {
           [REDUCED_MOTION]: { transition: 'none' },
         })}
       >
-        <LiveCarousel>
+        <Box
+          aria-hidden
+          data-testid="live-fade"
+          sx={(theme) => ({
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: -FADE_RISE,
+            bottom: -spacing.sm,
+            zIndex: -1,
+            background: `linear-gradient(to bottom, ${alpha(theme.palette.background.default, 0)} 0%, ${alpha(theme.palette.background.default, FADE_ALPHA)} ${FADE_STOP})`,
+          })}
+        />
+        <LiveCarousel compact={compact}>
           {groups.map((group) => (
             <LiveRoleCard key={group.role} group={group} compact={compact} onOpen={() => setOpen(group.role)} />
           ))}

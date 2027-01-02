@@ -7,6 +7,7 @@ import HomeSearchRow from './HomeSearchRow';
 import HomeSkeleton from './HomeSkeleton';
 import HomeStatusRail from './HomeStatusRail';
 import MarketingAskBanner from './MarketingAskBanner';
+import VerifyEmailBanner from './VerifyEmailBanner';
 import Entrance from '../../components/motion/Entrance';
 import HomeNearbySection from './HomeNearbySection';
 import HomeClubsSection from './HomeClubsSection';
@@ -93,16 +94,16 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
   // the See-all cards drop their count + jump-to-index while one is active.
   const railsFiltered = Boolean(categoryId) || priceFilter !== 'ALL' || dateFilter !== 'ALL';
 
-  // One 24px gutter for the whole page; the rails bleed out of it to the screen
-  // edges. The top group (search, stories, tiles) sits 24px apart, sections
-  // 40px — all on the 8px grid, the same as native.
+  // One page gutter (`spacing.screen`); the rails bleed out of it to the screen
+  // edges. The top group (search, stories, tiles) sits 16px apart, sections
+  // 40px — the same as native.
   return (
     <Stack
       data-testid="home-screen"
       spacing={AIRY.section}
-      sx={{ mt: -1, mx: -2, px: AIRY.gutter, minHeight: '100%' }}
+      sx={{ mx: -AIRY.gutter, px: AIRY.gutter, minHeight: '100%' }}
     >
-      <Stack spacing={AIRY.cluster}>
+      <Stack spacing={AIRY.title}>
       <Entrance enter={0}>
         <HomeSearchRow
           locationId={locationId}
@@ -119,6 +120,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
         clubStories={clubStories}
         followedUsers={followedUsers}
       />
+      {me?.email && me.is_email_verified === false && <VerifyEmailBanner onOpen={() => navigate('/profile?verifyEmail=1')} />}
       <MarketingAskBanner userId={me?.user_id} />
       <Entrance enter={1}>
         <Box ref={tilesRef} data-tour="home-categories">

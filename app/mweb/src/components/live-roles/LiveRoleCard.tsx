@@ -1,17 +1,20 @@
 import { Box, ButtonBase, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import { motion, radii, spacing, typography } from '@duncit/auth-tokens';
+import QrCode2Icon from '@mui/icons-material/QrCode2';
+import { motion, neutral, radii, spacing, typography } from '@duncit/auth-tokens';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 import { REDUCED_MOTION, transformEase } from '../../theme/motion';
-import { livePlace, ROLE_META, type LiveRoleGroup } from './liveRoleGroups';
+import { liveCardText } from './liveCardText';
+import LiveDot from './LiveDot';
+import type { LiveRoleGroup } from './liveRoleGroups';
+import { LINE_SX, liveText, TOUCH_TARGET } from './liveStyles';
+import LiveThumb from './LiveThumb';
 
-const DISC = 40;
-const COMPACT_DISC = 28;
-const TOUCH_TARGET = 44;
-
-const LINE_SX = { display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } as const;
+const THUMB = 50;
+const ACTION = 48;
+const COMPACT = 32;
+const SHADOW = `0 4px 14px ${alpha(neutral[900], 0.16)}`;
 
 interface Props {
   group: LiveRoleGroup;
@@ -21,31 +24,22 @@ interface Props {
 }
 
 /**
- * One part's live strip: what it is, which pod, and how many have arrived. Two
- * or more pods under one part read as a count and open as a list.
+ * One role's live strip: the pod's picture, what is live, and the way in. Two or
+ * more pods under one role read as a count, and open as a list. While the page
+ * is read it keeps only the picture, the name and the button.
  */
 export default function LiveRoleCard({ group, compact, onOpen }: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatTime } = useDateFormat();
-  const { Icon, labelKey } = ROLE_META[group.role];
-  const label = t(labelKey);
-  const pod = group.pods[0];
-  const single = group.pods.length === 1;
-  const title = single ? pod.title : t('mweb.liveRoles.eventCount', { vars: { count: group.pods.length } });
-  const detail = single ? [formatTime(pod.starts_at), livePlace(pod)].filter(Boolean).join(' · ') : '';
-  // A guest is not shown how many others have arrived.
-  const count =
-    single && group.role !== 'ticket'
-      ? t('mweb.liveRoles.presentShort', { vars: { present: pod.attended_count, total: pod.guest_count } })
-      : '';
-  const disc = compact ? COMPACT_DISC : DISC;
+  const text = liveCardText(group, { t, formatTime, now: Date.now() });
+  const action = compact ? COMPACT : ACTION;
 
   return (
     <ButtonBase
       data-testid={`live-card-${group.role}`}
       data-compact={compact || undefined}
       onClick={onOpen}
-      aria-label={[label, title, detail, count].filter(Boolean).join(', ')}
+      aria-label={[text.line, text.title, text.sub].filter(Boolean).join(', ')}
       sx={(theme) => ({
         width: '100%',
         minHeight: TOUCH_TARGET,
@@ -53,55 +47,71 @@ export default function LiveRoleCard({ group, compact, onOpen }: Readonly<Props>
         alignItems: 'center',
         gap: `${spacing.md}px`,
         textAlign: 'left',
-        px: `${spacing.md}px`,
-        py: `${compact ? spacing.sm : spacing.md}px`,
+        px: `${compact ? spacing.sm : spacing.md}px`,
+        py: `${compact ? spacing.sm : spacing.lg}px`,
         borderRadius: `${radii.lg}px`,
-        border: `1px solid ${theme.palette.divider}`,
         bgcolor: 'background.paper',
         color: 'text.primary',
-        boxShadow: `0 6px 16px ${alpha(theme.palette.common.black, theme.palette.mode === 'dark' ? 0.45 : 0.14)}`,
+        boxShadow: SHADOW,
         transition: transformEase(motion.press),
         '&:active': { transform: `scale(${motion.pressScale})` },
         '&.Mui-focusVisible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: -2 },
         [REDUCED_MOTION]: { transition: 'none' },
       })}
     >
-      <Box
-        aria-hidden
-        sx={{
-          width: disc,
-          height: disc,
-          flexShrink: 0,
-          borderRadius: '50%',
-          display: 'grid',
-          placeItems: 'center',
-          bgcolor: 'action.hover',
-          color: 'primary.main',
-        }}
-      >
-        <Icon fontSize="small" />
-      </Box>
+      <LiveThumb url={group.pods[0].image_url} size={compact ? COMPACT : THUMB} />
       <Box component="span" sx={{ flex: 1, minWidth: 0 }}>
         {!compact && (
-          <Typography component="span" sx={{ ...LINE_SX, fontSize: typography.size.min, fontWeight: 600, color: 'primary.main' }}>
-            {label}
-          </Typography>
+          <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: `${spacing.xs}px` }}>
+            <LiveDot />
+            <Typography
+              component="span"
+              sx={{ ...liveText(typography.size.min, typography.weight.bold, 'success.main'), ...LINE_SX, lineHeight: '15px' }}
+            >
+              {text.line}
+            </Typography>
+          </Box>
         )}
-        <Typography component="span" sx={{ ...LINE_SX, fontSize: typography.size.body, fontWeight: 600 }}>
-          {title}
+        <Typography
+          component="span"
+          sx={{ ...liveText(typography.size.body, typography.weight.extrabold), ...LINE_SX, lineHeight: '19px' }}
+        >
+          {text.title}
         </Typography>
-        {!compact && detail && (
-          <Typography component="span" sx={{ ...LINE_SX, fontSize: typography.size.hint, color: 'text.secondary' }}>
-            {detail}
+        {!compact && text.sub && (
+          <Typography
+            component="span"
+            sx={{ ...liveText(typography.size.min, typography.weight.regular, 'text.secondary'), ...LINE_SX, lineHeight: '15px' }}
+          >
+            {text.sub}
           </Typography>
         )}
       </Box>
-      {count && (
-        <Typography component="span" data-testid={`live-card-${group.role}-count`} sx={{ flexShrink: 0, fontSize: typography.size.body, fontWeight: 700 }}>
-          {count}
-        </Typography>
-      )}
-      <ChevronRightIcon aria-hidden fontSize="small" sx={{ color: 'text.secondary', flexShrink: 0 }} />
+      <Box
+        component="span"
+        data-testid={`live-card-${group.role}-action`}
+        sx={{
+          width: action,
+          height: action,
+          flexShrink: 0,
+          borderRadius: `${radii.lg}px`,
+          display: 'grid',
+          placeItems: 'center',
+          bgcolor: 'primary.main',
+          color: 'primary.contrastText',
+        }}
+      >
+        {text.action ? (
+          <Typography
+            component="span"
+            sx={liveText(compact ? typography.size.min : typography.size.hint, typography.weight.extrabold, 'inherit')}
+          >
+            {text.action}
+          </Typography>
+        ) : (
+          <QrCode2Icon aria-hidden sx={{ fontSize: compact ? 18 : 26 }} />
+        )}
+      </Box>
     </ButtonBase>
   );
 }

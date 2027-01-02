@@ -25,6 +25,7 @@ describe('LiveTicketBody', () => {
     expect(decodeURIComponent(directions)).toContain('Court House, 12 MG Road');
     expect(screen.getByTestId('live-name-note')).toHaveTextContent('can see your name');
     expect(screen.getByTestId('live-support')).toHaveTextContent('Need help?');
+    expect(screen.getByTestId('live-directions')).toHaveTextContent('Directions');
 
     fireEvent.click(screen.getByTestId('live-history'));
     expect(lastLocation).toBe('/pod-history/pm-1');

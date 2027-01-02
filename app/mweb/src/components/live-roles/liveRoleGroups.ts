@@ -1,8 +1,3 @@
-import type { SvgIconComponent } from '@mui/icons-material';
-import ConfirmationNumberIcon from '@mui/icons-material/ConfirmationNumber';
-import GroupsIcon from '@mui/icons-material/Groups';
-import QrCodeScannerIcon from '@mui/icons-material/QrCodeScanner';
-import StorefrontIcon from '@mui/icons-material/Storefront';
 import type { LiveContact as Contact, LivePodSummary } from '@duncit/gql-types';
 
 export type LiveContact = Pick<Contact, 'name' | 'phone'>;
@@ -12,6 +7,8 @@ export type LivePod = Pick<
   LivePodSummary,
   'pod_id' | 'title' | 'venue_name' | 'space_name' | 'starts_at' | 'guest_count' | 'attended_count'
 > & {
+  image_url?: string | null;
+  ends_at?: string | null;
   guest_names?: string[];
   host?: LiveContact | null;
   venue?: LiveContact | null;
@@ -32,12 +29,12 @@ export interface LiveRoleGroup {
   pods: LivePod[];
 }
 
-/** Each part's glyph and the words that head its card and its sheet. */
-export const ROLE_META: Readonly<Record<LiveRole, { Icon: SvgIconComponent; labelKey: string }>> = {
-  host: { Icon: QrCodeScannerIcon, labelKey: 'mweb.liveRoles.hostLabel' },
-  venue: { Icon: StorefrontIcon, labelKey: 'mweb.liveRoles.venueLabel' },
-  clubAdmin: { Icon: GroupsIcon, labelKey: 'mweb.liveRoles.clubAdminLabel' },
-  ticket: { Icon: ConfirmationNumberIcon, labelKey: 'mweb.liveRoles.ticketLabel' },
+/** The words that head each role's card and its sheet. */
+export const ROLE_META: Readonly<Record<LiveRole, { labelKey: string }>> = {
+  host: { labelKey: 'mweb.liveRoles.hostingNow' },
+  venue: { labelKey: 'mweb.liveRoles.venueLabel' },
+  clubAdmin: { labelKey: 'mweb.liveRoles.clubsLive' },
+  ticket: { labelKey: 'mweb.liveRoles.ticketLabel' },
 };
 
 /** The order the cards sit in: the jobs first, the member's own ticket last. */
@@ -57,3 +54,15 @@ export function liveRoleGroups(roles: LiveRoles | null | undefined): LiveRoleGro
 /** The space inside the venue, the venue, or both. */
 export const livePlace = (pod: Pick<LivePod, 'space_name' | 'venue_name'>): string =>
   [pod.space_name, pod.venue_name].filter(Boolean).join(' · ');
+
+/** How long until a pod starts; null once it has (or when the time cannot be read). */
+export function untilStart(startsAt: string, now: number): { hours: number; minutes: number } | null {
+  const total = Math.ceil((new Date(startsAt).getTime() - now) / 60_000);
+  if (!(total > 0)) return null;
+  return { hours: Math.floor(total / 60), minutes: total % 60 };
+}
+
+/** Where a role's pods are: each venue's name, once. */
+export function venueNames(pods: readonly LivePod[]): string[] {
+  return [...new Set(pods.flatMap((pod) => (pod.venue_name ? [pod.venue_name] : [])))];
+}

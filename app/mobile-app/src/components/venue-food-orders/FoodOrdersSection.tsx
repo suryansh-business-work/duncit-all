@@ -3,6 +3,7 @@ import type { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, YStack } from 'tamagui';
 import { foodOrderKeyFor, type MyVenueFoodOrder } from '@duncit/utils';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -57,12 +58,13 @@ export function FoodOrdersSection({
   } else {
     body = (
       <YStack gap={10} testID={`${testID}-list`}>
-        {orders.rows.map((order) => (
-          <FoodOrderRow
-            key={order.id}
-            order={order}
-            onOpen={() => onOpen(order, foodOrderKeyFor(orders.keys, order.id))}
-          />
+        {orders.rows.map((order, index) => (
+          <RiseItem key={order.id} index={index}>
+            <FoodOrderRow
+              order={order}
+              onOpen={() => onOpen(order, foodOrderKeyFor(orders.keys, order.id))}
+            />
+          </RiseItem>
         ))}
       </YStack>
     );

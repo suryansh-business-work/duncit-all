@@ -1,5 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import { SURFACE_SX } from '../../theme';
+import RollingNumber from '../../components/motion/RollingNumber';
 
 /** The round 40px disc a dashboard icon sits in — accent glyph on the soft fill. */
 export const ICON_DISC_SX = {
@@ -41,7 +42,7 @@ export default function StatCard({ label, value, size = 'md', testId = 'stat-til
         noWrap
         sx={{ mt: 0.5, fontSize: size === 'lg' ? '1.5rem' : '1.25rem', fontWeight: 700, lineHeight: 1.2 }}
       >
-        {value}
+        <RollingNumber value={value} />
       </Typography>
     </Box>
   );

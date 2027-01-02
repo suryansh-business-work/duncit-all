@@ -2,6 +2,7 @@ import { alpha, Avatar, Box, Card, Divider, Stack, Typography } from '@mui/mater
 import { leaderboardMedal, type LeaderboardMedal } from '@duncit/utils';
 import type { LeaderboardEntry } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** Podium metals as theme tokens — gold, silver, bronze — so the ring flips
  * with light/dark like every other colour. Native twin: LeaderboardBoardList. */
@@ -138,7 +139,7 @@ export default function LeaderboardList({ rows }: Readonly<Props>) {
       {rest.length > 0 && (
         <>
           <Divider />
-          <Stack divider={<Divider />}>
+          <Stack divider={<Divider />} sx={RISE_CHILDREN_SX}>
             {rest.map((entry) => (
               <BoardRow key={entry.user_id} entry={entry} />
             ))}

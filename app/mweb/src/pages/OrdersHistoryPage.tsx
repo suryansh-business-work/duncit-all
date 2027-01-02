@@ -18,6 +18,7 @@ import {
   type MyPodShopReturnsData,
   type PodShopReturn,
 } from './orders-history-page/podShopReturns.queries';
+import { RISE_CHILDREN_SX } from '../components/motion/riseChildren';
 
 const NO_RETURNS: readonly PodShopReturn[] = [];
 
@@ -64,7 +65,7 @@ export default function OrdersHistoryPage() {
     );
 
   return (
-    <Stack spacing={2} sx={{ py: 0.5 }} data-testid="orders-history-screen">
+    <Stack spacing={2} sx={{ py: 0.5, ...RISE_CHILDREN_SX }} data-testid="orders-history-screen">
       <PageHeader testId="orders-history-header" title={t('mweb.ordersHistory.myProductOrders')} />
       {returns.error && (
         <Alert

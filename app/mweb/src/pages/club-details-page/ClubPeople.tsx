@@ -5,6 +5,7 @@ import { Avatar, AvatarGroup, ButtonBase, Stack, Typography } from '@mui/materia
 import { DuncitButton } from '@duncit/buttons';
 import PodAttendeesDialog, { type AttendeePerson } from '../../components/pod-details/PodAttendeesDialog';
 import { useTranslation } from '../../i18n/useTranslation';
+import { avatarFanSx } from '../../components/motion/avatarFan';
 import ClubFriendsDialog from './ClubFriendsDialog';
 
 const CLUB_MEMBERS = gql`
@@ -28,6 +29,10 @@ interface Props {
   /** The members the viewer follows — a subset of `memberIds`. */
   friendIds: string[];
 }
+
+/** AvatarGroup's `max`, and how far apart two of its 36px faces sit. */
+const SHOWN_FACES = 5;
+const FACE_STEP = 28;
 
 const AVATARS_SX = {
   '& .MuiAvatar-root': {
@@ -82,7 +87,7 @@ export default function ClubPeople({ memberIds, friendIds }: Readonly<Props>) {
           aria-label={t('mweb.clubDetails.viewAllClubMembers')}
           sx={{ borderRadius: 999 }}
         >
-          <AvatarGroup max={5} sx={AVATARS_SX}>
+          <AvatarGroup max={SHOWN_FACES} sx={[avatarFanSx(Math.min(people.length, SHOWN_FACES), FACE_STEP), AVATARS_SX]}>
             {people.map((person) => (
               <Avatar key={person.user_id} src={person.profile_photo || undefined} alt={person.full_name || ''}>
                 {(person.full_name?.[0] ?? '?').toUpperCase()}

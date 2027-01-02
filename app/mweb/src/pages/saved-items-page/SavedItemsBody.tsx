@@ -4,6 +4,7 @@ import EmptyState from '../../components/EmptyState';
 import { useTranslation } from '../../i18n/useTranslation';
 import SavedItemCard from './SavedItemCard';
 import type { SavedPod } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Props {
   loading: boolean;
@@ -40,7 +41,7 @@ export default function SavedItemsBody({ loading, hasData, error, pods, onOpen }
     return <EmptyState testId="saved-items-body-empty" icon={<BookmarkBorderIcon />} title={t('mweb.saved.noSavedPodsYetTapThe')} />;
   }
   return (
-    <Stack data-testid="saved-items-body-list" spacing={1.5}>
+    <Stack data-testid="saved-items-body-list" spacing={1.5} sx={RISE_CHILDREN_SX}>
       {pods.map((pod) => (
         <SavedItemCard key={pod.id} pod={pod} onOpen={onOpen} />
       ))}

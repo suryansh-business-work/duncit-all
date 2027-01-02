@@ -3,6 +3,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { coinAmountText, coinLedgerLabelKey } from '@duncit/utils';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useCoinGold } from '@/hooks/useCoins';
@@ -112,7 +113,9 @@ export function CoinHistoryList({ transactions, onOpen }: Readonly<Props>) {
           </Text>
         ) : (
           transactions.map((txn, rowIndex) => (
-            <CoinRow key={txn.id} txn={txn} gold={gold} divided={rowIndex > 0} onOpen={onOpen} />
+            <RiseItem key={txn.id} index={rowIndex}>
+              <CoinRow txn={txn} gold={gold} divided={rowIndex > 0} onOpen={onOpen} />
+            </RiseItem>
           ))
         )}
       </SurfaceCard>

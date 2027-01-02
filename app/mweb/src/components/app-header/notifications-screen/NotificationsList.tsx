@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 import { Paper } from '@mui/material';
 import NotificationRow from './NotificationRow';
 import { SURFACE_SX } from '../../../theme';
+import { RISE_CHILDREN_SX } from '../../motion/riseChildren';
 
 type NotificationItem = ComponentProps<typeof NotificationRow>['item'];
 
@@ -29,6 +30,7 @@ export default function NotificationsList({
         overflow: 'hidden',
         // Hairlines between rows, drawn by the list (rows stay self-contained).
         '& > * + *': { borderTop: 1, borderColor: 'divider' },
+        ...RISE_CHILDREN_SX,
       }}
     >
       {visible.map((item: NotificationItem) => (

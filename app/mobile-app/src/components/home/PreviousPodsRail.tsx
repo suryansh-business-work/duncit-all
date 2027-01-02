@@ -38,6 +38,7 @@ export function PreviousPodsRail({ pods, filtered, onSeeAll, onOpenPod }: Readon
         gap={AIRY_SPACE.title}
         paddingHorizontal={AIRY_SPACE.gutter}
         arrows={false}
+        depth
       >
         {pods.slice(0, RAIL_CAP).map((pod, index) => (
           <Reveal key={pod.id} index={index} scale>

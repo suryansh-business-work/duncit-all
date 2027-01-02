@@ -5,6 +5,7 @@ import { COIN_GOLD_TINT, coinGold } from '../../theme/coinGold';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useDateFormat } from '../../utils/dateFormat';
 import type { CoinBalance } from './queries';
+import RollingNumber from '../../components/motion/RollingNumber';
 
 interface Props {
   balance: CoinBalance | null;
@@ -62,7 +63,7 @@ export default function CoinBalanceCard({ balance, currencySymbol }: Readonly<Pr
             {t('mweb.coin.balanceLabel')}
           </Typography>
           <Typography data-testid="coin-balance-value" sx={{ fontSize: '2rem', fontWeight: 700, color: gold, lineHeight: 1.2 }}>
-            {balance?.balance ?? 0}
+            <RollingNumber value={String(balance?.balance ?? 0)} />
           </Typography>
           {expiringCoins > 0 && nextExpiryAt ? (
             <CoinExpiryNote coins={expiringCoins} at={nextExpiryAt} />

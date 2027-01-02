@@ -62,6 +62,7 @@ export function PodBookBar({
         value={ticket}
         detail={atVenue}
         emphasis="price"
+        rolls={!isFree}
         note={note}
         noteTestID="pod-smart-incentive-applied"
       />

@@ -27,7 +27,7 @@ export default function HomeRandomPods({ pods, categoryLabelOf, categoryIconOf }
 
   return (
     <HomeSection testId="random-pods" title={t('mweb.home.randomPodsTitle')}>
-      <HomeRail testId="random-pods-rail">
+      <HomeRail testId="random-pods-rail" depth>
         {picks.map((pod) => (
           <PodCard
             key={pod.id}

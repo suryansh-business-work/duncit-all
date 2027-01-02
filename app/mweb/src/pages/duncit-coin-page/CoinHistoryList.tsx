@@ -9,6 +9,7 @@ import { coinGold } from '../../theme/coinGold';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { CoinTransaction } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** The row's icon: a 40px soft disc with the in/out arrow. */
 export const COIN_DISC_SX = {
@@ -92,7 +93,7 @@ export default function CoinHistoryList({ transactions }: Readonly<Props>) {
             {t('mweb.coin.historyEmpty')}
           </Typography>
         ) : (
-          <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
+          <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }}>
             {transactions.map((txn) => (
               <CoinRow key={txn.id} txn={txn} gold={gold} />
             ))}

@@ -11,6 +11,7 @@ import {
 import PersonOutlineIcon from '@mui/icons-material/PersonOutlined';
 import EmptyState from '../../components/EmptyState';
 import FollowButton from '../../components/FollowButton';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Host {
   id: string;
@@ -36,7 +37,7 @@ export default function HostList({ hosts, meId, statusFor, pendingUserId, onTogg
   }
 
   return (
-    <Grid container spacing={1.5}>
+    <Grid container spacing={1.5} sx={RISE_CHILDREN_SX}>
       {hosts.map((h) => (
         <Grid
           key={h.id}

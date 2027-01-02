@@ -3,6 +3,7 @@ import { podPriceText, priceLineParts, smartIncentiveFor } from '@duncit/utils';
 import { BarLabel } from './BarLabel';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { SmartIncentiveOffer } from './useSmartIncentiveOffer';
+import RollingNumber from '../../components/motion/RollingNumber';
 
 interface Props {
   pod: any;
@@ -44,7 +45,7 @@ export default function BookingPriceLabel({ pod, isFree, seats, priceFormat, off
       caption={t('mweb.podDetails.price')}
       value={
         <>
-          {ticket}
+          <RollingNumber value={ticket} />
           {atVenue && (
             <Box component="span" sx={{ display: 'block', fontSize: 12, fontWeight: 600, lineHeight: '16px' }}>
               {atVenue}

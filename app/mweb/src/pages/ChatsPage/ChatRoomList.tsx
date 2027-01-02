@@ -4,6 +4,7 @@ import GroupsIcon from '@mui/icons-material/Groups';
 import { podStatus, podStatusChip } from '../../utils/podStatus';
 import { formatDateTime } from '../../utils/dateFormat';
 import ChatRoomRowShell from './ChatRoomRowShell';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface RowProps {
   room: any;
@@ -48,7 +49,7 @@ function ChatRoomRow({ room, onOpen }: Readonly<RowProps>) {
 export default function ChatRoomList({ rooms }: Readonly<{ rooms: any[] }>) {
   const navigate = useNavigate();
   return (
-    <Stack spacing={1.75} data-testid="chats-list">
+    <Stack spacing={1.5} data-testid="chats-list" sx={RISE_CHILDREN_SX}>
       {rooms.map((room) => (
         <ChatRoomRow key={room.id} room={room} onOpen={(id) => navigate(`/chats/${id}`)} />
       ))}

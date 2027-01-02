@@ -3,6 +3,7 @@ import EmojiEventsIcon from '@mui/icons-material/EmojiEventsOutlined';
 import type { LeaderboardBoardData } from './queries';
 import IconDisc from '../account-page/IconDisc';
 import { useTranslation } from '../../i18n/useTranslation';
+import RollingNumber from '../../components/motion/RollingNumber';
 
 interface Props {
   board: LeaderboardBoardData | null;
@@ -44,7 +45,7 @@ export default function YourPointsCard({ board, loading }: Readonly<Props>) {
               data-testid="leaderboard-your-points-value"
               sx={{ fontSize: 34, fontWeight: 700, lineHeight: 1.15 }}
             >
-              {board?.my_points ?? 0}
+              <RollingNumber value={String(board?.my_points ?? 0)} />
             </Typography>
           )}
           <Typography variant="body2" data-testid="leaderboard-your-points-rank" sx={{ fontWeight: 500 }}>

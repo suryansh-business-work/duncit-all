@@ -8,6 +8,7 @@ import FeedPostCard from './FeedPostCard';
 import { FOLLOWING_FEED } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { FeedClub, FeedPost, FollowingFeedSource } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface FollowFeedListProps {
   source: FollowingFeedSource;
@@ -86,7 +87,7 @@ export default function FollowFeedList({
   }
 
   return (
-    <Stack data-testid="following-feed" spacing={2}>
+    <Stack data-testid="following-feed" spacing={2} sx={RISE_CHILDREN_SX}>
       {posts.map((post) => {
         const club = post.club_id ? (clubsById?.get(post.club_id) ?? null) : null;
         return (

@@ -1,6 +1,7 @@
 import { Text, XStack, YStack } from 'tamagui';
 import { formatFoodMoney, type FoodTaxLine } from '@duncit/utils';
 
+import { RollingNumber } from '@/animations/RollingNumber';
 import { useTranslation } from '@/hooks/useTranslation';
 
 interface Props {
@@ -27,15 +28,20 @@ function Row({
       <Text fontSize={14} fontWeight={strong ? '700' : '400'} color={strong ? '$color' : '$muted'}>
         {label}
       </Text>
-      <Text
-        testID={testID}
-        fontSize={14}
-        fontWeight={strong ? '700' : '600'}
-        color="$color"
-        textAlign="right"
-      >
-        {value}
-      </Text>
+      {strong ? (
+        <RollingNumber
+          testID={testID}
+          value={value}
+          fontSize={14}
+          lineHeight={20}
+          fontWeight="700"
+          color="$color"
+        />
+      ) : (
+        <Text testID={testID} fontSize={14} fontWeight="600" color="$color" textAlign="right">
+          {value}
+        </Text>
+      )}
     </XStack>
   );
 }

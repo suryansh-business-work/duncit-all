@@ -1,6 +1,7 @@
 import { Divider, Stack, Typography } from '@mui/material';
 import { formatFoodMoney, type FoodTaxLine } from '@duncit/utils';
 import { useTranslation } from '../../../i18n/useTranslation';
+import RollingNumber from '../../../components/motion/RollingNumber';
 
 interface Props {
   subtotal: number;
@@ -22,7 +23,7 @@ function Row({ label, value, strong, testId }: Readonly<{ label: string; value: 
         {label}
       </Typography>
       <Typography variant="body2" sx={{ fontWeight: strong ? 700 : 600, textAlign: 'right' }} data-testid={testId}>
-        {value}
+        {strong ? <RollingNumber value={value} /> : value}
       </Typography>
     </Stack>
   );
@@ -37,7 +38,7 @@ export default function FoodTotals({ subtotal, discount, discountPct, coupon, ta
   const { t } = useTranslation();
   const money = (amount: number) => formatFoodMoney(amount, currency);
   return (
-    <Stack spacing={0.75} aria-live="polite" data-testid={testId}>
+    <Stack spacing={1} aria-live="polite" data-testid={testId}>
       <Row label={t('mweb.venueFood.cart.subtotal')} value={money(subtotal)} testId={`${testId}-subtotal`} />
       {discount > 0 && (
         <Row

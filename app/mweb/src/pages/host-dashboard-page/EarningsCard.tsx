@@ -6,6 +6,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 import StatCard, { ICON_DISC_SX } from './StatCard';
+import RollingNumber from '../../components/motion/RollingNumber';
 
 /** myHostEarningsSummary — lifetime/pending/this-month totals for the host. */
 export interface HostEarningsSummary {
@@ -48,8 +49,7 @@ export default function EarningsCard({ balance, currency, nextPayoutAt, summary 
                 AVAILABLE BALANCE
               </Typography>
               <Typography noWrap sx={{ fontSize: '1.75rem', fontWeight: 700, lineHeight: 1.15 }}>
-                {currency}
-                {balance.toFixed(2)}
+                <RollingNumber value={`${currency}${balance.toFixed(2)}`} />
               </Typography>
             </Box>
             <DuncitButton

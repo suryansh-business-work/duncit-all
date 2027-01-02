@@ -1,6 +1,7 @@
 import { Stack } from '@mui/material';
 import { StatCard } from '@duncit/ui';
 import { useTranslation } from '../../i18n/useTranslation';
+import RollingNumber from '../../components/motion/RollingNumber';
 
 /** myVenueEarningsSummary — settled/pending venue earnings totals. */
 export interface VenueEarningsSummary {
@@ -24,7 +25,7 @@ export default function StatCards({ summary }: Readonly<{ summary: VenueEarnings
   ];
 
   return (
-    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25 }} data-testid="venue-earnings-stat-cards">
+    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.5 }} data-testid="venue-earnings-stat-cards">
       {stats.map((item) => (
         <StatCard
           key={item.label}
@@ -32,7 +33,7 @@ export default function StatCards({ summary }: Readonly<{ summary: VenueEarnings
           label={item.label}
           labelVariant="caption"
           labelWeight={600}
-          value={item.value}
+          value={<RollingNumber value={item.value} />}
           valueWeight={700}
           valueNoWrap
           valueSx={{ fontSize: '1.25rem', lineHeight: 1.2 }}

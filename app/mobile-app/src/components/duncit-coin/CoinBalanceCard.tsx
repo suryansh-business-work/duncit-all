@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { RollingNumber } from '@/animations/RollingNumber';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { COIN_GOLD_TINT } from '@/constants/coin-gold';
 import { useCoinGold } from '@/hooks/useCoins';
@@ -61,9 +62,14 @@ export function CoinBalanceCard({ balance, currencySymbol }: Readonly<Props>) {
           <Text fontSize={14} color="$muted">
             {t('mweb.coin.balanceLabel')}
           </Text>
-          <Text testID="coin-balance-value" fontSize={32} fontWeight="700" color={gold}>
-            {balance?.balance ?? 0}
-          </Text>
+          <RollingNumber
+            testID="coin-balance-value"
+            value={String(balance?.balance ?? 0)}
+            fontSize={32}
+            lineHeight={40}
+            fontWeight="700"
+            color={gold}
+          />
           {expiringCoins > 0 && nextExpiryAt ? (
             <CoinExpiryNote coins={expiringCoins} at={nextExpiryAt} />
           ) : null}

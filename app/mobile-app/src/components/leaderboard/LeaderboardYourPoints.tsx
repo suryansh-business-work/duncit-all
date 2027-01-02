@@ -1,5 +1,6 @@
 import { Text, XStack, YStack } from 'tamagui';
 
+import { RollingNumber } from '@/animations/RollingNumber';
 import { IconDisc } from '@/components/account/IconDisc';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -31,9 +32,13 @@ export function LeaderboardYourPoints({
           <Text fontSize={12} fontWeight="600" color="$muted">
             {t('mweb.leaderboard.yourPoints')}
           </Text>
-          <Text fontSize={34} fontWeight="700" lineHeight={40} color="$color">
-            {pointsLabel}
-          </Text>
+          <RollingNumber
+            value={pointsLabel}
+            fontSize={34}
+            fontWeight="700"
+            lineHeight={40}
+            color="$color"
+          />
           <Text fontSize={14} fontWeight="500" color="$color">
             {rankLine}
           </Text>

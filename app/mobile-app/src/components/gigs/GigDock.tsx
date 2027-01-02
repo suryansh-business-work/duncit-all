@@ -1,20 +1,17 @@
 import type { ReactNode } from 'react';
+import type { LayoutChangeEvent } from 'react-native';
 import { YStack } from 'tamagui';
 
-/** The bar held at the bottom of a gig screen. */
-export function GigDock({ children }: Readonly<{ children: ReactNode }>) {
+import { FloatingBar } from '@/components/FloatingBar';
+
+/** The bar floating at the foot of a gig screen. */
+export function GigDock({
+  children,
+  onLayout,
+}: Readonly<{ children: ReactNode; onLayout?: (event: LayoutChangeEvent) => void }>) {
   return (
-    <YStack
-      testID="gig-dock"
-      gap={8}
-      paddingHorizontal={16}
-      paddingTop={12}
-      paddingBottom={16}
-      backgroundColor="$surface"
-      borderTopLeftRadius={24}
-      borderTopRightRadius={24}
-    >
-      {children}
-    </YStack>
+    <FloatingBar testID="gig-dock" onLayout={onLayout}>
+      <YStack gap={8}>{children}</YStack>
+    </FloatingBar>
   );
 }

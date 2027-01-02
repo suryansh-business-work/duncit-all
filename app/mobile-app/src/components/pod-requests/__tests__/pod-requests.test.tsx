@@ -1,5 +1,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { radii } from '@duncit/auth-tokens';
 
+import { AppImage } from '@/components/AppImage';
 import { PartnerAvatar } from '@/components/pod-requests/PartnerAvatar';
 import { PodRequestRow } from '@/components/pod-requests/PodRequestRow';
 import { PodRequestStatusChip } from '@/components/pod-requests/PodRequestStatusChip';
@@ -77,6 +79,19 @@ describe('PartnerAvatar', () => {
       <PartnerAvatar kind="HOST" imageUrl="https://cdn/a.jpg" size={48} />,
     );
     expect(JSON.stringify(toJSON())).toContain('https://cdn/a.jpg');
+  });
+
+  it('cuts a venue photo at the photo corner and keeps a host’s photo round', () => {
+    const corner = (kind: 'HOST' | 'VENUE') => {
+      const view = renderWithProviders(
+        <PartnerAvatar kind={kind} imageUrl="https://cdn/a.jpg" size={48} />,
+      );
+      const radius = view.UNSAFE_getByType(AppImage).props.style.borderRadius as number;
+      view.unmount();
+      return radius;
+    };
+    expect(corner('VENUE')).toBe(radii.xs);
+    expect(corner('HOST')).toBe(24);
   });
 
   it('falls back to a venue or a person glyph', () => {

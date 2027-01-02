@@ -12,6 +12,7 @@ import type { ShopProduct } from '@/screens/ShopScreen';
 import { useCartControlNotice } from '@/hooks/useCartControlNotice';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE, withAlpha } from '@duncit/buttons-native';
 
 interface Props {
@@ -68,7 +69,7 @@ export function ShopProductCard({
       padding={8}
       pressStyle={PRESS_STYLE.surface}
     >
-      <YStack aspectRatio={1} borderRadius={18} overflow="hidden" backgroundColor="$soft">
+      <YStack aspectRatio={1} borderRadius={radii.xs} overflow="hidden" backgroundColor="$soft">
         {/* A soft brand-tinted well, so a cut-out product shot still reads as a tile. */}
         <LinearGradient
           colors={[withAlpha(primary, 0.14), withAlpha(brand, 0.08)]}

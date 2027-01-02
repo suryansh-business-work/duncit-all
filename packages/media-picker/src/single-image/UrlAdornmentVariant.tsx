@@ -11,6 +11,7 @@ import {
 } from '@mui/material';
 import ImageIcon from '@mui/icons-material/Image';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitIconButton } from '@duncit/buttons';
 import type { SingleImageState } from './types';
 
@@ -104,7 +105,7 @@ export default function UrlAdornmentVariant({
             component="img"
             src={value}
             alt="preview"
-            sx={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 1, bgcolor: 'action.hover' }}
+            sx={{ width: 64, height: 64, objectFit: 'cover', borderRadius: `${radii.xs}px`, bgcolor: 'action.hover' }}
           />
           <Typography
             variant="caption"

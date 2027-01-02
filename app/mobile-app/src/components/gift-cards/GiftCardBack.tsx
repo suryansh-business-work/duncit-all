@@ -21,6 +21,8 @@ interface Props {
   code?: string;
   /** What the foil says when there is no code to scratch for yet. */
   sealedLabel?: string;
+  /** How long the card lasts, when the screen knows it. */
+  validityMonths?: number;
   revealed: boolean;
   onReveal: () => void;
   minHeight: number;
@@ -34,6 +36,7 @@ export function GiftCardBack({
   amountLabel,
   code,
   sealedLabel,
+  validityMonths,
   revealed,
   onReveal,
   minHeight,
@@ -68,8 +71,10 @@ export function GiftCardBack({
       <View style={[StyleSheet.absoluteFill, SCRIM]} />
       <YStack
         testID="gift-card-back-content"
-        padding={spacing.card}
-        gap={spacing.sm}
+        paddingTop={14}
+        paddingHorizontal={20}
+        paddingBottom={spacing.md}
+        gap={spacing.xs}
         minHeight={minHeight}
         justifyContent="space-between"
       >
@@ -77,15 +82,15 @@ export function GiftCardBack({
           <Text color={INK} fontSize={17} fontWeight="700">
             {t('mweb.giftCards.wordmark')}
           </Text>
-          <Text color={INK} fontSize={16} fontWeight="700">
+          <Text color={INK} fontSize={17} fontWeight="700">
             {amountLabel}
           </Text>
         </XStack>
         <YStack gap={2}>
-          <Text color={INK} fontSize={15} fontWeight="700">
+          <Text color={INK} fontSize={15.5} fontWeight="700">
             {t('mweb.giftCards.podQuestion')}
           </Text>
-          <Text color={INK} fontSize={13} lineHeight={18}>
+          <Text color={INK} fontSize={12.5} lineHeight={17}>
             {t('mweb.giftCards.podDefinition')}
           </Text>
         </YStack>
@@ -97,7 +102,9 @@ export function GiftCardBack({
           onReveal={onReveal}
         />
         <Text color={INK} fontSize={12}>
-          {t('mweb.giftCards.coinsNote')}
+          {validityMonths
+            ? t('mweb.giftCards.coinsNoteValid', { vars: { months: validityMonths } })
+            : t('mweb.giftCards.coinsNote')}
         </Text>
       </YStack>
     </LinearGradient>
@@ -105,5 +112,5 @@ export function GiftCardBack({
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radii.xl, overflow: 'hidden' },
+  card: { borderRadius: radii.xs, overflow: 'hidden' },
 });

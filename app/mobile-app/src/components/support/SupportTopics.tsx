@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { isLineIcon } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
@@ -18,7 +19,7 @@ function TopicIcon({ icon, tint }: Readonly<{ icon?: string | null; tint: string
     return (
       <AppImage
         source={{ uri: icon }}
-        style={{ width: 22, height: 22, borderRadius: 6 }}
+        style={{ width: 22, height: 22, borderRadius: radii.xs }}
         tintColor={isLineIcon(icon) ? tint : undefined}
       />
     );

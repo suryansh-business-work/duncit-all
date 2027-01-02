@@ -13,6 +13,7 @@ import {
 } from '@mui/material';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlined';
 import { useNavigate } from 'react-router';
+import { radii } from '@duncit/auth-tokens';
 import PageHeader from '../components/PageHeader';
 import { useTranslation } from '../i18n/useTranslation';
 
@@ -50,7 +51,9 @@ export default function PodPlansPage() {
   );
 
   return (
-    <Container maxWidth="sm" sx={{ py: 2 }} data-testid="pod-plans-screen">
+    <Container maxWidth="sm"
+      disableGutters
+      sx={{ pb: 2 }} data-testid="pod-plans-screen">
       <Box sx={{ mb: 2.5 }}>
         <PageHeader testId="pod-plans-header" title={t('mweb.podPlans.podPlans')} onBack={() => navigate(-1)} />
       </Box>
@@ -82,7 +85,7 @@ export default function PodPlansPage() {
                     sx={{
                       width: 56,
                       height: 56,
-                      borderRadius: '12px',
+                      borderRadius: `${radii.xs}px`,
                       objectFit: 'cover',
                       flexShrink: 0,
                     }}

@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { AppImage } from '@/components/AppImage';
@@ -9,7 +10,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 export type ClubVenue = ClubDetail['matched_venues'][number];
 
-const PHOTO = { width: 72, height: 56, borderRadius: 14 } as const;
+const PHOTO = { width: 72, height: 56, borderRadius: radii.xs } as const;
 
 interface Props {
   venue: ClubVenue;

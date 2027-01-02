@@ -1,4 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '@duncit/app-settings';
 import type { RentalBookingRow } from '@duncit/utils';
 import { RentalStatusChip } from '../rental-chips';
@@ -15,7 +16,7 @@ function RentalItemHeader({ booking }: Readonly<{ booking: RentalBookingRow }>) 
           component="img"
           src={booking.image_url}
           alt={booking.name}
-          sx={{ width: 72, height: 72, objectFit: 'cover', borderRadius: 1, flexShrink: 0 }}
+          sx={{ width: 72, height: 72, objectFit: 'cover', borderRadius: `${radii.xs}px`, flexShrink: 0 }}
         />
       )}
       <Stack spacing={0.5} sx={{ minWidth: 0 }}>

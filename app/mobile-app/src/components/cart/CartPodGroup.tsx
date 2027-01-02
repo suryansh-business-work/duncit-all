@@ -10,6 +10,7 @@ import { lineQualifiesFreeDelivery } from '@/services/cart';
 import { cartLineKey, type CartLine } from '@/stores/cart.store';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 interface Props {
@@ -76,7 +77,7 @@ function CartLineRow({
       borderTopWidth={divided ? 1 : 0}
       borderColor="$borderColor"
     >
-      <YStack width={64} height={64} borderRadius={12} overflow="hidden" backgroundColor="$soft">
+      <YStack width={64} height={64} borderRadius={radii.xs} overflow="hidden" backgroundColor="$soft">
         {line.image_url ? (
           <AppImage source={{ uri: line.image_url }} style={THUMB_STYLE} resizeMode="cover" />
         ) : null}

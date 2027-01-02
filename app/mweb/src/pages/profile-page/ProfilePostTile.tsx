@@ -1,6 +1,7 @@
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import ChatBubbleIcon from '@mui/icons-material/ChatBubble';
 import FavoriteIcon from '@mui/icons-material/Favorite';
+import { radii } from '@duncit/auth-tokens';
 import { MEDIA_SCRIM } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -32,7 +33,7 @@ export default function ProfilePostTile({
         aspectRatio: String(ratio),
         position: 'relative',
         overflow: 'hidden',
-        borderRadius: 4,
+        borderRadius: `${radii.xs}px`,
         bgcolor: 'action.hover',
       }}
     >

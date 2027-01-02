@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Box, Stack, TextField, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { StatusChip, type StatusColorMap } from '@duncit/ui';
 import { useTranslation } from '@duncit/app-settings';
@@ -19,7 +20,7 @@ export function ListingProduct({ product }: Readonly<{ product: ProductListingRo
       component="img"
       src={product.image_url || product.images?.[0]}
       alt={product.product_name}
-      sx={{ width: 32, height: 32, borderRadius: 1, objectFit: 'cover', bgcolor: 'action.hover' }}
+      sx={{ width: 32, height: 32, borderRadius: `${radii.xs}px`, objectFit: 'cover', bgcolor: 'action.hover' }}
     />
     <Box sx={{ minWidth: 0, lineHeight: 1.2 }}>
       <Typography variant="body2" noWrap component="div" sx={{

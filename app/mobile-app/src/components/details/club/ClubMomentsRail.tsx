@@ -1,4 +1,5 @@
 import { useWindowDimensions } from 'react-native';
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 
 import { XStack, YStack } from 'tamagui';
@@ -30,7 +31,7 @@ export function ClubMomentsRail({ moments }: Readonly<{ moments: ClubMoment[] }>
             accessibilityLabel={t('mweb.a11y.imageOf', {
               vars: { current: i + 1, total: moments.length },
             })}
-            style={{ width: tile, height: tile, borderRadius: 18 }}
+            style={{ width: tile, height: tile, borderRadius: radii.xs }}
             resizeMode="cover"
           />
         ))}

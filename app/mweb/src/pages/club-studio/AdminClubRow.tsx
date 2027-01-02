@@ -10,6 +10,7 @@ import { formatCount } from '@duncit/utils';
 import FactLine from '../../components/club-admin/FactLine';
 import type { AdminClubRow } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 
 /**
  * One club the admin runs: cover, name (with the verified mark), category and
@@ -27,7 +28,7 @@ export default function AdminClubRowCard({ club }: Readonly<{ club: AdminClubRow
           variant="rounded"
           src={club.cover_image_url ?? undefined}
           alt={club.club_name}
-          sx={{ width: 56, height: 56, borderRadius: '12px', bgcolor: 'action.hover', color: 'secondary.main' }}
+          sx={{ width: 56, height: 56, borderRadius: `${radii.xs}px`, bgcolor: 'action.hover', color: 'secondary.main' }}
         >
           <GroupsRoundedIcon />
         </Avatar>

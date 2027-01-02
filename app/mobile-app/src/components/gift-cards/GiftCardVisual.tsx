@@ -3,7 +3,7 @@ import { Animated, Easing, Pressable, StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { XStack, YStack } from 'tamagui';
 import { motion, radii } from '@duncit/auth-tokens';
-import { GIFT_CARD_RATIO, giftCardArtwork } from '@duncit/utils';
+import { GIFT_CARD_RATIO, giftCardArtwork, MEDIA_SCRIM } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
@@ -26,6 +26,8 @@ export interface GiftCardVisualProps {
   code?: string;
   /** What the foil says on a card with no code to scratch for. */
   sealedLabel?: string;
+  /** How long the card lasts, named on the back when known. */
+  validityMonths?: number;
   /** Second line under the title (e.g. the Pod Shop caption on the picker). */
   caption?: string;
   minHeight?: number;
@@ -59,6 +61,7 @@ export function GiftCardVisual({
   amountLabel,
   code,
   sealedLabel,
+  validityMonths,
   caption,
   minHeight = 120,
   compact = false,
@@ -125,6 +128,7 @@ export function GiftCardVisual({
             amountLabel={amountLabel}
             code={code}
             sealedLabel={sealedLabel}
+            validityMonths={validityMonths}
             revealed={revealed}
             onReveal={() => setRevealed(true)}
             // Never shorter than the artwork's own shape, as on mWeb.
@@ -155,5 +159,9 @@ export function GiftCardVisual({
 }
 
 const styles = StyleSheet.create({
-  side: { backfaceVisibility: 'hidden', borderRadius: radii.xl },
+  side: {
+    backfaceVisibility: 'hidden',
+    borderRadius: radii.xs,
+    boxShadow: `0px 14px 30px ${MEDIA_SCRIM.control}`,
+  },
 });

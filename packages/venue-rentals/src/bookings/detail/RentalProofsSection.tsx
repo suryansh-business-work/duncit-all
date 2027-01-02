@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { rentalActorKey, type RentalProof } from '@duncit/utils';
@@ -35,7 +36,7 @@ function ProofItem({ proof, index, onOpen }: Readonly<{ proof: RentalProof; inde
                   key={url}
                   aria-label={label}
                   onClick={() => onOpen({ url, label })}
-                  sx={{ aspectRatio: '1 / 1', borderRadius: 1, overflow: 'hidden', border: 1, borderColor: 'divider' }}
+                  sx={{ aspectRatio: '1 / 1', borderRadius: `${radii.xs}px`, overflow: 'hidden', border: 1, borderColor: 'divider' }}
                 >
                   <Box component="img" src={url} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                 </ButtonBase>

@@ -1,6 +1,7 @@
 import { Avatar, Box, Rating, Stack, Typography } from '@mui/material';
 import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
 import ThumbDownOffAltIcon from '@mui/icons-material/ThumbDownOffAlt';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitIconButton } from '@duncit/buttons';
 import { ScrollRail } from '@duncit/ui';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -45,7 +46,7 @@ export default function ReviewCard({ r, vote }: Readonly<ReviewCardProps>) {
               component="img"
               src={url}
               alt={t('mweb.podDetails.review')}
-              sx={{ width: 64, height: 64, borderRadius: 1, objectFit: 'cover' }}
+              sx={{ width: 64, height: 64, borderRadius: `${radii.xs}px`, objectFit: 'cover' }}
             />
           ))}
         </ScrollRail>

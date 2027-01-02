@@ -5,6 +5,7 @@ import OpenInNewRounded from '@mui/icons-material/OpenInNewRounded';
 import PictureAsPdfRounded from '@mui/icons-material/PictureAsPdfRounded';
 import QrCode2Rounded from '@mui/icons-material/QrCode2Rounded';
 import TableRestaurantRounded from '@mui/icons-material/TableRestaurantRounded';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import type { PublicPageLink } from '@duncit/utils';
@@ -57,7 +58,7 @@ export function PublishedLinkPanel(props: Readonly<PublishedLinkProps>) {
         alignSelf: { xs: 'center', sm: 'flex-start' },
         border: 1,
         borderColor: 'divider',
-        borderRadius: 1,
+        borderRadius: `${radii.xs}px`,
         bgcolor: 'common.white',
         p: 1,
       }}

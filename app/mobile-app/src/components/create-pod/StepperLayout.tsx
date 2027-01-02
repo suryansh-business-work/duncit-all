@@ -3,7 +3,9 @@ import { View } from 'react-native';
 import { YStack } from 'tamagui';
 
 import type { FieldErrorRegistry } from '@/components/Field';
+import { FloatingBar } from '@/components/FloatingBar';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 
 interface Props {
   /** Above the steps, scrolling with them (the commission banner, a host-again notice). */
@@ -18,13 +20,13 @@ interface Props {
 }
 
 /**
- * The Create a Pod page: the steps scroll, and the action row stays pinned to
- * the bottom of the screen, so Next is always one tap away — as on mWeb. The
- * wizard is a stack screen with no bottom nav, so the row replaces it rather
- * than stacking a second bar on top of one. StackScreen keeps it clear of the
- * home indicator.
+ * The Create a Pod page: the steps scroll, and the action row floats over the
+ * foot of the screen, so Next is always one tap away — as on mWeb. The wizard
+ * is a stack screen with no bottom nav, so the row replaces it rather than
+ * stacking a second bar on top of one. The scroll keeps the bar's height free.
  */
 export function StepperLayout({ header, children, footer, errors }: Readonly<Props>) {
+  const bar = useMeasuredHeight();
   return (
     <YStack flex={1}>
       <RefreshScrollView
@@ -40,17 +42,12 @@ export function StepperLayout({ header, children, footer, errors }: Readonly<Pro
         <View ref={errors?.attachContent} collapsable={false}>
           {header}
           {children}
+          <YStack testID="create-pod-footer-room" height={bar.height} />
         </View>
       </RefreshScrollView>
-      <YStack
-        testID="create-pod-footer"
-        padding={16}
-        backgroundColor="$surface"
-        borderTopWidth={1}
-        borderTopColor="$borderColor"
-      >
+      <FloatingBar testID="create-pod-footer" onLayout={bar.onLayout}>
         {footer}
-      </YStack>
+      </FloatingBar>
     </YStack>
   );
 }

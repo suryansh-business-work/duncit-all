@@ -5,6 +5,7 @@ import { useConfigStore } from '@/stores/config.store';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { locationMapEmbedUrl } from '@/utils/location-tree';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 
 interface Props {
   query: string;
@@ -32,7 +33,7 @@ export function MapEmbed({ query, height = 220 }: Readonly<Props>) {
           width: '100%',
           height,
           border: 0,
-          borderRadius: 18,
+          borderRadius: radii.xs,
           display: 'block',
           backgroundColor: soft,
         }}

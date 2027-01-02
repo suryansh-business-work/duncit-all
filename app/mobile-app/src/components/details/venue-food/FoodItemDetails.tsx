@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ScrollView } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { FOOD_ORDER_LIMITS, type VenueFoodItem } from '@duncit/utils';
 
@@ -38,12 +39,11 @@ interface PhotoProps {
   uri: string;
   label: string;
   size: { width?: number; height: number };
-  radius: number;
   onPress: () => void;
 }
 
 /** One photo of the dish — a button into the image viewer. */
-function Photo({ uri, label, size, radius, onPress }: Readonly<PhotoProps>) {
+function Photo({ uri, label, size, onPress }: Readonly<PhotoProps>) {
   return (
     <XStack
       role="button"
@@ -51,7 +51,7 @@ function Photo({ uri, label, size, radius, onPress }: Readonly<PhotoProps>) {
       aria-label={label}
       onPress={onPress}
       {...size}
-      borderRadius={radius}
+      borderRadius={radii.xs}
       overflow="hidden"
       backgroundColor="$soft"
       pressStyle={PRESS_STYLE.surface}
@@ -95,13 +95,12 @@ export function FoodItemDetails({ venue, item }: Readonly<Props>) {
           uri={cover}
           label={viewLabel}
           size={{ height: PHOTO_HEIGHT }}
-          radius={16}
           onPress={() => setZoom(0)}
         />
       ) : (
         <YStack
           height={PHOTO_HEIGHT}
-          borderRadius={16}
+          borderRadius={radii.xs}
           backgroundColor="$soft"
           alignItems="center"
           justifyContent="center"
@@ -122,7 +121,6 @@ export function FoodItemDetails({ venue, item }: Readonly<Props>) {
               uri={src}
               label={viewLabel}
               size={{ width: THUMB_SIZE, height: THUMB_SIZE }}
-              radius={12}
               onPress={() => setZoom(index)}
             />
           ))}

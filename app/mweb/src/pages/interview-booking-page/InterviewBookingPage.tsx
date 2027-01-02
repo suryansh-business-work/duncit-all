@@ -6,7 +6,12 @@ import { useNavigate } from 'react-router';
 import { Alert, Container, Stack } from '@mui/material';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import AddBusinessIcon from '@mui/icons-material/AddBusiness';
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
+import {
+  FLOATING_BAR_BOTTOM,
+  floatingSurfaceSx,
+} from '@duncit/ui/floating-bar';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { CREATE_INTERVIEW } from './queries';
 import { Slot, slotKey } from './slotHelpers';
@@ -120,7 +125,9 @@ export default function InterviewBookingPage({ type }: Readonly<Props>) {
   if (submittedRef) return <InterviewSuccessCard submittedRef={submittedRef} />;
 
   return (
-    <Container data-testid="interview-booking-page" maxWidth="md" sx={{ pt: 3 }}>
+    <Container data-testid="interview-booking-page" maxWidth="md"
+      disableGutters
+    >
       <Stack spacing={2.5}>
         <StudioPageHeader
           icon={isHost ? <StorefrontIcon fontSize="small" /> : <AddBusinessIcon fontSize="small" />}
@@ -149,7 +156,12 @@ export default function InterviewBookingPage({ type }: Readonly<Props>) {
         <Stack
           direction="row"
           spacing={1.5}
-          sx={{ position: 'sticky', bottom: 0, zIndex: 1, py: 1.5, bgcolor: 'background.default' }}
+          sx={[
+            floatingSurfaceSx,
+            { position: 'sticky', bottom: FLOATING_BAR_BOTTOM, zIndex: 1,
+              p: `${spacing.md}px`,
+            },
+          ]}
         >
           <DuncitButton
             data-testid="interview-booking-cancel-button"

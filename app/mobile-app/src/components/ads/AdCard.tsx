@@ -4,6 +4,7 @@ import { Text, YStack } from 'tamagui';
 import type { ActiveAd } from '@/hooks/useActiveAds';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { MediaScrim } from '@/components/MediaScrim';
 import { StoryRing } from '@/components/status/StatusTile';
@@ -118,7 +119,7 @@ export function AdCard({
       tabIndex={onPress ? 0 : undefined}
       onPress={onPress}
       height={variant === 'card' ? CARD_HEIGHT : BANNER_HEIGHT}
-      borderRadius={24}
+      borderRadius={radii.xs}
       overflow="hidden"
       backgroundColor="$soft"
       pressStyle={onPress ? PRESS_STYLE.surface : undefined}

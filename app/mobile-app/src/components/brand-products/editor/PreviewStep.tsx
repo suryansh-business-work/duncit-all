@@ -1,4 +1,5 @@
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import {
   listingDeliveryLabel,
   variantParcelLine,
@@ -61,7 +62,7 @@ export function PreviewStep({ values, pickups }: Readonly<Props>) {
             {variant.image_urls[0] ? (
               <AppImage
                 source={{ uri: variant.image_urls[0] }}
-                style={{ width: THUMB, height: THUMB, borderRadius: 10 }}
+                style={{ width: THUMB, height: THUMB, borderRadius: radii.xs }}
               />
             ) : null}
             <YStack flex={1} minWidth={0} gap={2}>

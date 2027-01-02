@@ -1,5 +1,6 @@
 import { Avatar } from '@mui/material';
 import EventRoundedIcon from '@mui/icons-material/EventRounded';
+import { radii } from '@duncit/auth-tokens';
 
 /**
  * A pod's 16:9 cover thumbnail. A pod with no still — or one whose image fails
@@ -17,7 +18,7 @@ export default function PodThumb({ src }: Readonly<{ src?: string }>) {
         width: 96,
         height: 54,
         flexShrink: 0,
-        borderRadius: '12px',
+        borderRadius: `${radii.xs}px`,
         '& img': { objectFit: 'contain' },
         bgcolor: 'action.hover',
         color: 'secondary.main',

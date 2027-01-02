@@ -1,30 +1,23 @@
 import type { ReactNode } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { XStack, YStack } from 'tamagui';
+import type { LayoutChangeEvent } from 'react-native';
+import { XStack } from 'tamagui';
 
-import { AIRY_SPACE } from '@/components/ui-standard';
+import { FloatingBar } from '@/components/FloatingBar';
 
-const SHADOW_OFFSET = { width: 0, height: -4 };
-
-/** A page's main actions, pinned under the scroll. mWeb twin: PinnedBottomBar. */
+/** A page's main actions, floating over the foot of the scroll, which keeps
+ * room for them from `onLayout`. mWeb twin: PinnedBottomBar. */
 export function PinnedBottomBar({
   children,
   testID,
-}: Readonly<{ children: ReactNode; testID: string }>) {
+  onLayout,
+}: Readonly<{
+  children: ReactNode;
+  testID: string;
+  onLayout?: (event: LayoutChangeEvent) => void;
+}>) {
   return (
-    <YStack
-      testID={testID}
-      backgroundColor="$surface"
-      shadowColor="#000000"
-      shadowOpacity={0.06}
-      shadowRadius={16}
-      shadowOffset={SHADOW_OFFSET}
-    >
-      <SafeAreaView edges={['bottom']}>
-        <XStack gap={12} paddingVertical={12} paddingHorizontal={AIRY_SPACE.gutter}>
-          {children}
-        </XStack>
-      </SafeAreaView>
-    </YStack>
+    <FloatingBar testID={testID} onLayout={onLayout}>
+      <XStack gap={12}>{children}</XStack>
+    </FloatingBar>
   );
 }

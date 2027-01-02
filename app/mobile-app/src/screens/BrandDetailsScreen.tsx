@@ -4,6 +4,7 @@ import { useNavigation, useRoute, type RouteProp } from '@react-navigation/nativ
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { radii, spacing } from '@duncit/auth-tokens';
 import { BrandAnalytics } from '@/components/brand-list/BrandAnalytics';
 import { BrandStatusChips } from '@/components/brand-list/BrandChips';
 import { BrandLogs } from '@/components/brand-list/BrandLogs';
@@ -52,7 +53,11 @@ export function BrandDetailsScreen() {
     >
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <DeskBody
           isLoading={isLoading}
@@ -70,7 +75,7 @@ export function BrandDetailsScreen() {
                   {brand.logo_url ? (
                     <Image
                       source={{ uri: brand.logo_url }}
-                      style={{ width: LOGO, height: LOGO, borderRadius: 12 }}
+                      style={{ width: LOGO, height: LOGO, borderRadius: radii.xs }}
                       accessibilityIgnoresInvertColors
                     />
                   ) : null}

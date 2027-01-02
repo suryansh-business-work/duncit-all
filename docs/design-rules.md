@@ -8,8 +8,15 @@ screen follows these. Values live in `@duncit/auth-tokens`
 ## Spacing
 
 - Everything sits on a 4 px base with 8 px steps: use `spacing.*` only.
-- Screen side padding `spacing.screen`, inside a card `spacing.card`, between
-  cards `spacing.cardGap`, between sections `spacing.sectionGap`.
+- Screen side padding `spacing.screen` (15px): the one left and right gap of
+  the page, on mWeb and native alike, header included. It is never more than
+  15px and is added once: a page, section or list inside the page adds no side
+  padding of its own (a row that bleeds to the edge takes the same
+  `spacing.screen` back). Card and inner padding are not page padding.
+- Top gap: a page that is not a tab starts 8px under its header. A page adds no
+  top padding of its own above its title or back bar.
+- Inside a card `spacing.card`, between cards `spacing.cardGap`, between
+  sections `spacing.sectionGap`.
 - Label to field `spacing.labelField`, field to field `spacing.fieldField`.
 - Space inside a group is always smaller than the space around the group.
 - Touch targets are at least 44 × 44.
@@ -19,6 +26,11 @@ screen follows these. Values live in `@duncit/auth-tokens`
 ## Shape and colour
 
 - Radius from `radii.*`.
+- Photos: `radii.xs` (4px), no more. That is every photo, video, banner and
+  artwork, and a card whose top edge is a photo. Circular avatars, story rings
+  and icon discs stay circles; buttons, chips and cards without a photo keep
+  their own radius. In a MUI `sx` block write `` `${radii.xs}px` ``: a bare
+  number there is multiplied by `theme.shape.borderRadius`.
 - Clean flat surfaces with light depth. No gradient themes.
 - Category icons stay as they are drawn; only their colour follows the chosen
   theme. No 3D or multi-colour icon sets.

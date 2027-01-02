@@ -39,7 +39,7 @@ export default function ClubPodRow({
           {[text.timeText, text.priceText, detail?.trim()].filter(Boolean).join(' · ')}
         </Typography>
       </Box>
-      {!hideThumb && <PodThumb pod={pod} width={72} radius={8} />}
+      {!hideThumb && <PodThumb pod={pod} width={72} />}
     </ButtonBase>
   );
 }

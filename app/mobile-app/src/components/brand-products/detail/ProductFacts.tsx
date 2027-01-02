@@ -1,4 +1,5 @@
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { listingDeliveryLabel, variantParcelLine } from '@duncit/forms/schemas';
 import { formatINR } from '@duncit/utils';
 
@@ -51,7 +52,7 @@ function VariantFacts({ variant, product, index }: Readonly<VariantProps>) {
             key={url}
             source={{ uri: url }}
             accessibilityLabel={t('partners.listProductsPage.variant')}
-            style={{ width: THUMB, height: THUMB, borderRadius: 10 }}
+            style={{ width: THUMB, height: THUMB, borderRadius: radii.xs }}
           />
         ))}
       </XStack>

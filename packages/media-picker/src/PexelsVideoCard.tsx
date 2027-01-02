@@ -1,5 +1,6 @@
 import { Box, CircularProgress, ImageListItem, ImageListItemBar, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from './i18n/useTranslation';
 import { pickBestVideoFile } from './utils';
 import { activateOnKey } from './activateOnKey';
@@ -32,7 +33,7 @@ export default function PexelsVideoCard({
       data-testid="media-pexels-video"
       sx={{
         cursor: 'pointer',
-        borderRadius: 1,
+        borderRadius: `${radii.xs}px`,
         overflow: 'hidden',
         opacity: anyImporting && !importing ? 0.5 : 1,
         position: 'relative',

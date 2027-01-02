@@ -18,6 +18,7 @@
     "@duncit/ad-request-form": "workspace:*",
     "@duncit/ai-monitoring": "workspace:*",
     "@duncit/app-settings": "workspace:*",
+    "@duncit/auth-tokens": "workspace:*",
     "@duncit/buttons": "workspace:*",
     "@duncit/category": "workspace:*",
     "@duncit/dialogs": "workspace:*",

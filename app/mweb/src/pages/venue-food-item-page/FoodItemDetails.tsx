@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, ButtonBase, Chip, Stack, Typography } from '@mui/material';
 import RestaurantIcon from '@mui/icons-material/RestaurantRounded';
+import { radii } from '@duncit/auth-tokens';
 import { CartControlNoticeChip, CartQuantityControl, useCartControlNotice } from '@duncit/ui';
 import { FOOD_ORDER_LIMITS, type VenueFoodItem } from '@duncit/utils';
 import { useCartControlLabels } from '../../components/cart/useCartControlLabels';
@@ -8,7 +9,7 @@ import { useOwnPublicPage } from '../../components/public-page/useOwnPublicPage'
 import MomentLightbox from '../../components/moments/MomentLightbox';
 import { usePricing } from '../../hooks/usePricing';
 import { useTranslation } from '../../i18n/useTranslation';
-import { RADIUS, SURFACE_SX } from '../../theme';
+import { SURFACE_SX } from '../../theme';
 import DietMark from '../VenueDetailsPage/food/DietMark';
 import FoodItemPrice from '../VenueDetailsPage/food/FoodItemPrice';
 import FoodItemVideos from '../VenueDetailsPage/food/FoodItemVideos';
@@ -22,8 +23,8 @@ interface Props {
   item: VenueFoodItem;
 }
 
-const PHOTO_SX = { width: '100%', aspectRatio: '4 / 3', borderRadius: `${RADIUS.base}px`, overflow: 'hidden', bgcolor: 'action.hover' } as const;
-const THUMB_SX = { width: 64, height: 64, flex: '0 0 auto', borderRadius: `${RADIUS.base}px`, overflow: 'hidden' } as const;
+const PHOTO_SX = { width: '100%', aspectRatio: '4 / 3', borderRadius: `${radii.xs}px`, overflow: 'hidden', bgcolor: 'action.hover' } as const;
+const THUMB_SX = { width: 64, height: 64, flex: '0 0 auto', borderRadius: `${radii.xs}px`, overflow: 'hidden' } as const;
 
 /**
  * A dish's own page: its photos (each opens the viewer), diet and heat marks,

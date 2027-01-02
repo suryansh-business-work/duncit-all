@@ -1,6 +1,7 @@
 import { Box, IconButton, Paper, Slide, Stack, Typography, keyframes } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { RADIUS } from '../../../theme';
@@ -36,7 +37,7 @@ function Thumbs({ lines }: Readonly<{ lines: CartLine[] }>) {
           flex: '0 0 auto',
           display: 'grid',
           placeItems: 'center',
-          borderRadius: `${RADIUS.hairline}px`,
+          borderRadius: `${radii.xs}px`,
           bgcolor: 'primary.main',
           color: 'primary.contrastText',
         }}
@@ -57,7 +58,7 @@ function Thumbs({ lines }: Readonly<{ lines: CartLine[] }>) {
             width: THUMB,
             height: THUMB,
             objectFit: 'cover',
-            borderRadius: `${RADIUS.hairline}px`,
+            borderRadius: `${radii.xs}px`,
             border: 2,
             borderColor: 'background.paper',
             ml: index === 0 ? 0 : -1.5,

@@ -1,4 +1,5 @@
 import { Skeleton, Stack } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { AIRY } from '../../components/ui-standard';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -15,8 +16,8 @@ export default function HomeSkeleton() {
   // One busy region with a name instead of silent grey shapes (4.1.3) — the
   // native HomeSkeleton's useLoadingRegion twin.
   return (
-    <Stack data-testid="home-skeleton" role="progressbar" aria-busy aria-label={t('mweb.a11y.loading')} spacing={AIRY.section} sx={{ mx: -2, px: AIRY.gutter, overflow: 'hidden' }}>
-      <Stack spacing={AIRY.cluster}>
+    <Stack data-testid="home-skeleton" role="progressbar" aria-busy aria-label={t('mweb.a11y.loading')} spacing={AIRY.section} sx={{ mx: -AIRY.gutter, px: AIRY.gutter, overflow: 'hidden' }}>
+      <Stack spacing={AIRY.title}>
         <Skeleton variant="rounded" height={56} sx={{ borderRadius: 999 }} />
         {ROWS.map((radius) => (
           <Stack key={radius} direction="row" spacing={AIRY.title}>
@@ -34,7 +35,7 @@ export default function HomeSkeleton() {
           <Skeleton width="45%" height={24} />
           <Stack direction="row" spacing={AIRY.title}>
             {CARD_IDS.map((id) => (
-              <Skeleton key={id} variant="rounded" width={304} height={288} sx={{ borderRadius: '24px', flex: '0 0 auto' }} />
+              <Skeleton key={id} variant="rounded" width={304} height={288} sx={{ borderRadius: `${radii.xs}px`, flex: '0 0 auto' }} />
             ))}
           </Stack>
         </Stack>

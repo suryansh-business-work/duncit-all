@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { wishlistKey } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -31,7 +32,7 @@ function WishlistRow({ item, divided }: Readonly<{ item: CartLineMeta; divided: 
       borderTopWidth={divided ? 1 : 0}
       borderColor="$borderColor"
     >
-      <YStack width={64} height={64} borderRadius={12} overflow="hidden" backgroundColor="$soft">
+      <YStack width={64} height={64} borderRadius={radii.xs} overflow="hidden" backgroundColor="$soft">
         {item.image_url ? (
           <AppImage source={{ uri: item.image_url }} style={THUMB_STYLE} resizeMode="cover" />
         ) : null}

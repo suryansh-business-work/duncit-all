@@ -7,6 +7,7 @@ import { OrderStatusNotes } from '@/components/orders-history/OrderStatusNotes';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { OrderTrackingTimeline } from './OrderTrackingTimeline';
+import { radii } from '@duncit/auth-tokens';
 import {
   buildOrderTimeline,
   formatMoney,
@@ -66,13 +67,13 @@ export function PodProductOrderItem({ order }: Readonly<{ order: ProductOrder }>
           {li.image_url ? (
             <AppImage
               source={{ uri: li.image_url }}
-              style={{ width: 34, height: 34, borderRadius: 8 }}
+              style={{ width: 34, height: 34, borderRadius: radii.xs }}
             />
           ) : (
             <YStack
               width={34}
               height={34}
-              borderRadius={8}
+              borderRadius={radii.xs}
               backgroundColor="$surface"
               alignItems="center"
               justifyContent="center"

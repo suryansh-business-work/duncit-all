@@ -1,6 +1,7 @@
 import { Box, Chip, Stack, Typography } from '@mui/material';
 import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
 import DownloadIcon from '@mui/icons-material/Download';
+import { radii } from '@duncit/auth-tokens';
 import { describeAttachment, typeLabel, type AttachmentInfo } from '../utils/attachment';
 import { useTranslation } from '../i18n/useTranslation';
 
@@ -49,7 +50,7 @@ function VideoCard({ info }: Readonly<{ info: AttachmentInfo }>) {
         src={info.url}
         controls
         preload="metadata"
-        style={{ width: '100%', maxHeight: 160, borderRadius: '12px', background: '#000' }}
+        style={{ width: '100%', maxHeight: 160, borderRadius: `${radii.xs}px`, background: '#000' }}
       />
       <Typography variant="caption" noWrap sx={{ display: 'block', mt: 0.25 }}>
         {info.name}
@@ -80,7 +81,7 @@ export default function AttachmentList({ urls, size = 56 }: Readonly<Props>) {
                 component="img"
                 src={url}
                 alt={info.name}
-                sx={{ width: size, height: size, objectFit: 'cover', borderRadius: '12px', display: 'block' }}
+                sx={{ width: size, height: size, objectFit: 'cover', borderRadius: `${radii.xs}px`, display: 'block' }}
               />
             </a>
           );

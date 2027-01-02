@@ -4,6 +4,7 @@ import { useMutation, useQuery } from '@apollo/client/react';
 import { Box, Skeleton, Stack, Typography } from '@mui/material';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineRounded';
 import StorefrontIcon from '@mui/icons-material/StorefrontOutlined';
+import { radii } from '@duncit/auth-tokens';
 import type { VenueReviewTarget } from '@duncit/gql-types';
 import { logs } from '@duncit/logs';
 import { firstGraphQLError } from '@duncit/utils';
@@ -84,7 +85,7 @@ export default function VenueReviewLandingPage() {
             src={landing.cover_image_url}
             alt=""
             data-testid="review-landing-cover"
-            sx={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 2, display: 'block' }}
+            sx={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: `${radii.xs}px`, display: 'block' }}
           />
         )}
         <Stack spacing={1}>

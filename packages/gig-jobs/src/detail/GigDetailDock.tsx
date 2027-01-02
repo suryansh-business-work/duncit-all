@@ -1,8 +1,11 @@
 import { useState, type ReactNode } from 'react';
 import { Alert, Stack, Typography } from '@mui/material';
+import type { Theme } from '@mui/material/styles';
 import ContactPhoneOutlinedIcon from '@mui/icons-material/ContactPhoneOutlined';
 import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
+import { FLOATING_BAR_BOTTOM, floatingSurfaceSx } from '@duncit/ui/floating-bar';
 import { useTranslation } from '@duncit/app-settings';
 import type { GigJob, GigViewerAction } from '@duncit/utils';
 import { useGigSurface } from '../GigSurfaceProvider';
@@ -76,20 +79,14 @@ export default function GigDetailDock({ job, action, onReveal, revealing, reveal
     <Stack
       spacing={1}
       data-testid="gig-dock"
-      sx={{
+      sx={[floatingSurfaceSx, {
         position: 'sticky',
-        bottom: 'var(--duncit-bottom-nav-overlay-offset, 0px)',
+        bottom: FLOATING_BAR_BOTTOM,
         zIndex: 5,
-        mx: -2,
-        px: 2,
-        pt: 1.5,
-        pb: 2,
-        bgcolor: 'background.paper',
-        borderTopLeftRadius: 24,
-        borderTopRightRadius: 24,
+        p: `${spacing.md}px`,
         transform: 'translateY(var(--duncit-bottom-nav-shift, 0px))',
-        transition: (theme) => theme.transitions.create('transform', { duration: theme.transitions.duration.short }),
-      }}
+        transition: (theme: Theme) => theme.transitions.create('transform', { duration: theme.transitions.duration.short }),
+      }]}
     >
       {note && (
         <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>

@@ -1,7 +1,8 @@
 import type { LayoutChangeEvent } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, XStack, YStack } from 'tamagui';
 import { BUTTON_SIZES, PRESS_STYLE } from '@duncit/buttons-native';
+
+import { FloatingBar } from '@/components/FloatingBar';
 
 export interface SurveyFooterProps {
   count: number;
@@ -16,8 +17,7 @@ export interface SurveyFooterProps {
 }
 
 /**
- * Sticky bottom action bar. Rendered OUTSIDE the ScrollView and absolutely
- * positioned, with the scroll content padded to clear it: the count on the
+ * Sticky bottom action bar. Rendered OUTSIDE the ScrollView, floating over it, with the scroll content padded to clear it: the count on the
  * left, the green pill CTA on the right.
  */
 export function SurveyFooter({
@@ -28,22 +28,8 @@ export function SurveyFooter({
   onSubmit,
   onLayout,
 }: Readonly<SurveyFooterProps>) {
-  const insets = useSafeAreaInsets();
   return (
-    <YStack
-      testID="survey-footer"
-      position="absolute"
-      left={0}
-      right={0}
-      bottom={0}
-      onLayout={onLayout}
-      borderTopWidth={1}
-      borderColor="$borderColor"
-      backgroundColor="$surface"
-      paddingHorizontal={16}
-      paddingTop={12}
-      paddingBottom={insets.bottom + 12}
-    >
+    <FloatingBar testID="survey-footer" onLayout={onLayout}>
       <XStack alignItems="center" gap={16}>
         <YStack flex={1}>
           <Text fontSize={12} color="$muted">
@@ -82,6 +68,6 @@ export function SurveyFooter({
           </Text>
         </XStack>
       </XStack>
-    </YStack>
+    </FloatingBar>
   );
 }

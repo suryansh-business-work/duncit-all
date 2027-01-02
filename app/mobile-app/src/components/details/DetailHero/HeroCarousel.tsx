@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { FlatList } from 'react-native';
 import { XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { AppImage } from '@/components/AppImage';
@@ -10,7 +11,7 @@ import { heroSlides, type HeroMedia, type HeroSlide } from './heroSlides';
 import { SlideCounter } from './SlideCounter';
 import { WholePicture } from '@/components/WholePicture';
 
-const RADIUS = 24;
+const RADIUS = radii.xs;
 
 interface Props {
   media: readonly HeroMedia[];

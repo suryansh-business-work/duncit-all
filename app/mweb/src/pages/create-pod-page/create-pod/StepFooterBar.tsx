@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Box, Stack } from '@mui/material';
+import { dock, spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
+import { FLOATING_BAR_BOTTOM, floatingSurfaceSx } from '@duncit/ui/floating-bar';
 import { APP_SHELL_MAX_WIDTH } from '../../../app/appLayout';
 import { useTranslation } from '../../../i18n/useTranslation';
 
@@ -19,10 +21,9 @@ interface Props {
   onSubmit: () => void;
 }
 
-/** Pinned Back / Next (or Create Pod) action bar: a surface strip under a
- * hairline, sitting right on top of the app's bottom navigation
- * (--duncit-bottom-nav-height) so the actions are never hidden behind the
- * bottom menu. Back is a soft pill, the green pill is the step's action, and a
+/** Pinned Back / Next (or Create Pod) action bar: the bottom menu's floating,
+ * rounded surface, standing above the menu (--duncit-bottom-nav-height) so the
+ * actions are never hidden behind it. Back is a soft pill, the green pill is the step's action, and a
  * blocked step's notice sits right above them. Native twin: StepperActions. */
 export default function StepFooterBar({
   isFirst,
@@ -46,16 +47,18 @@ export default function StepFooterBar({
         position: 'fixed',
         left: 0,
         right: 0,
-        bottom: 'var(--duncit-bottom-nav-height, 0px)',
+        bottom: FLOATING_BAR_BOTTOM,
         zIndex: (theme) => theme.zIndex.appBar + 1,
-        px: 2,
-        py: 1.5,
-        bgcolor: 'background.paper',
-        borderTop: 1,
-        borderColor: 'divider',
+        px: `${dock.inset}px`,
+        pointerEvents: 'none',
       }}
     >
-      <Box sx={{ maxWidth: APP_SHELL_MAX_WIDTH, mx: 'auto' }}>
+      <Box
+        sx={[
+          floatingSurfaceSx,
+          { maxWidth: APP_SHELL_MAX_WIDTH, mx: 'auto', boxSizing: 'border-box', p: `${spacing.md}px`, pointerEvents: 'auto' },
+        ]}
+      >
         {notice}
         <Stack direction="row" spacing={1.25}>
           {/* Step 1 has nowhere to go back to, so it shows no Back at all. */}

@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 import { YStack } from 'tamagui';
+import { dock, spacing } from '@duncit/auth-tokens';
 
+import { FLOATING_SURFACE } from '@/components/FloatingBar';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 
@@ -33,23 +35,23 @@ export function PosScroll({ children }: Readonly<{ children: ReactNode }>) {
     <RefreshScrollView
       flex={1}
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
+      contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, paddingBottom: 32 }}
     >
       <YStack gap={16}>{children}</YStack>
     </RefreshScrollView>
   );
 }
 
-/** The one main action, pinned under the page. */
+/** The one main action, floating under the page. */
 export function PosFooter({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <YStack
-      paddingHorizontal={16}
-      paddingVertical={12}
+      testID="pos-footer"
+      marginHorizontal={dock.inset}
+      marginBottom={dock.gap}
+      padding={spacing.md}
       gap={8}
-      borderTopWidth={1}
-      borderColor="$cardBorder"
-      backgroundColor="$surface"
+      {...FLOATING_SURFACE}
     >
       {children}
     </YStack>

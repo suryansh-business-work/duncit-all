@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { FOOD_FEEDBACK_LIMITS } from '@duncit/utils';
 
@@ -52,7 +53,7 @@ export function FoodFeedbackPhotos({
               <AppImage
                 testID={`food-feedback-photo-${index + 1}`}
                 source={{ uri: url }}
-                style={{ width: THUMB_SIZE, height: THUMB_SIZE, borderRadius: 8 }}
+                style={{ width: THUMB_SIZE, height: THUMB_SIZE, borderRadius: radii.xs }}
                 accessibilityLabel={t('mweb.venueFood.feedback.photoAlt', {
                   vars: { number: String(index + 1) },
                 })}

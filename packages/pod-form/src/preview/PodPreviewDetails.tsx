@@ -13,6 +13,7 @@ import {
 } from './PodPreviewSections';
 import type { PodPreviewModel } from './pod-preview-model';
 import { useTranslation } from '../i18n/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 
 /** The two figures the apps put above the fold, side by side. */
 function StatBox({ caption, value }: Readonly<{ caption: string; value: string }>) {
@@ -54,7 +55,7 @@ export default function PodPreviewDetails({ model }: Readonly<{ model: PodPrevie
   const placeTitle = model.isVirtual ? 'Where you meet' : 'Venue';
 
   return (
-    <Paper variant="outlined" sx={{ borderRadius: '18px', overflow: 'hidden' }}>
+    <Paper variant="outlined" sx={{ borderRadius: `${radii.xs}px`, overflow: 'hidden' }}>
       <PreviewMedia media={model.media[0]} title={model.title} height={190} />
 
       <Stack spacing={2} sx={{ p: 2 }}>

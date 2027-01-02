@@ -5,7 +5,9 @@ import { Alert, Box, Stack } from '@mui/material';
 import TextFieldsIcon from '@mui/icons-material/TextFields';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import SaveIcon from '@mui/icons-material/Save';
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
+import { FLOATING_BAR_BOTTOM, floatingSurfaceSx } from '@duncit/ui/floating-bar';
 import { parseApiError } from '@duncit/utils';
 import PodAccordion from '../../../components/pod-details/PodAccordion';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -128,7 +130,7 @@ export default function BannerKitForm({ entity, name, kit, onSave }: Readonly<Ba
       </Box>
       <Stack
         spacing={1}
-        sx={{ position: 'sticky', bottom: 0, zIndex: 1, py: 1.5, bgcolor: 'background.default' }}
+        sx={[floatingSurfaceSx, { position: 'sticky', bottom: FLOATING_BAR_BOTTOM, zIndex: 1, p: `${spacing.md}px` }]}
       >
         {outcome && (
           <Alert

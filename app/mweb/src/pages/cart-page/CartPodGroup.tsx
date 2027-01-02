@@ -1,6 +1,7 @@
 import { Box, Card, Stack, Typography } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton, DuncitRoundButton } from '@duncit/buttons';
 import { CartQuantityControl } from '@duncit/ui';
 import {
@@ -51,7 +52,7 @@ function CartLineRow({
   const cartLabels = useCartControlLabels();
   return (
     <Stack direction="row" spacing={1.5} sx={{ py: 1.5, alignItems: 'flex-start' }}>
-      <Box sx={{ width: 64, height: 64, borderRadius: '12px', overflow: 'hidden', flex: '0 0 auto', bgcolor: 'action.hover' }}>
+      <Box sx={{ width: 64, height: 64, borderRadius: `${radii.xs}px`, overflow: 'hidden', flex: '0 0 auto', bgcolor: 'action.hover' }}>
         {line.image_url && (
           <Box
             component="img"

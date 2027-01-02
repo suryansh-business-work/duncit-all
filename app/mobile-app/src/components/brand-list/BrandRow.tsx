@@ -1,6 +1,7 @@
 import { Image } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import type { DeletionRequestRow } from '@/hooks/useBrandDeletionRequests';
@@ -44,7 +45,7 @@ export function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
         <YStack
           width={LOGO}
           height={LOGO}
-          borderRadius="$3"
+          borderRadius={radii.xs}
           overflow="hidden"
           backgroundColor="$soft"
           alignItems="center"

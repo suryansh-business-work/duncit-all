@@ -8,12 +8,6 @@ import { colorForId, emojiFromIcon, withAlpha } from '@/constants/survey-palette
 import type { SurveyCategory } from '@/hooks/useSurvey';
 import { renderWithProviders } from '@/utils/test-utils';
 
-// SurveyFooter reads safe-area insets; provide them without a SafeAreaProvider.
-jest.mock('react-native-safe-area-context', () => ({
-  ...jest.requireActual('react-native-safe-area-context'),
-  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
-}));
-
 describe('survey-palette', () => {
   it('hashes an id to a stable colour', () => {
     expect(colorForId('c1')).toBe(colorForId('c1'));

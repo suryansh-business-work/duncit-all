@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ScrollView, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { makeGigJobSchema } from '@duncit/forms/schemas';
 import {
   GIG_FORM_STEPS,
@@ -12,6 +13,7 @@ import {
   type GigPosterRole,
 } from '@duncit/utils';
 
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { GigContactFields } from './GigContactFields';
@@ -46,6 +48,7 @@ export function GigJobForm({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const [step, setStep] = useState(0);
+  const dockRoom = useMeasuredHeight();
   const schema = useMemo(() => makeGigJobSchema(t), [t]);
   const { control, handleSubmit, getValues, setValue, trigger } = useForm<GigJobFormValues>(
     gigJobFormOptions<Resolver<GigJobFormValues>>(initialValues, zodResolver(schema)),
@@ -59,7 +62,11 @@ export function GigJobForm({
       <ScrollView
         flex={1}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 24 + dockRoom.height,
+        }}
       >
         <YStack gap={18} testID="gig-job-form">
           <GigFormProgress step={step} />
@@ -88,6 +95,7 @@ export function GigJobForm({
         onForward={forward}
         onCancel={onCancel}
         onPrevious={() => setStep(step - 1)}
+        onLayout={dockRoom.onLayout}
       />
     </>
   );

@@ -1,6 +1,7 @@
 import { Box, Card, CardActionArea, CardMedia, Stack, Typography } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import LocationCityRoundedIcon from '@mui/icons-material/LocationCityRounded';
+import { radii } from '@duncit/auth-tokens';
 import type { ClubCityGroup } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -9,8 +10,8 @@ interface Props {
   onOpen: () => void;
 }
 
-/** 18px media corners inside the card's own 24px ones. */
-const COVER_SX = { height: 120, borderRadius: '18px' } as const;
+/** The cover takes a photo's corners inside the card's own rounder ones. */
+const COVER_SX = { height: 120, borderRadius: `${radii.xs}px` } as const;
 
 /** A city on the Clubs list: its cover, name and how many clubs operate there.
  * Opening it lists that city's clubs by locality. Native twin: home/ClubCityCard. */

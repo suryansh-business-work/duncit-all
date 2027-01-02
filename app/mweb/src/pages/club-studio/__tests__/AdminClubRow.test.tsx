@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
+import { radii } from '@duncit/auth-tokens';
 import AdminClubRowCard from '../AdminClubRow';
 import type { AdminClubRow } from '../queries';
 import { fallbackT } from '../../../i18n/fallback';
@@ -33,5 +34,16 @@ describe('AdminClubRowCard', () => {
     expect(hosts).toHaveTextContent(fallbackT('clubAdmin.hosts.hostsAction'));
     expect(screen.getByTestId('admin-club-row-c1-edit')).toHaveAttribute('href', '/clubs/c1/edit');
     expect(screen.getByText('Fitness · Gomti Nagar')).toBeInTheDocument();
+  });
+
+  it('cuts the club’s cover at the photo corner', () => {
+    render(
+      <MemoryRouter>
+        <AdminClubRowCard club={{ ...club, cover_image_url: 'https://cdn/cover.jpg' }} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('img', { name: 'Run Club' }).parentElement).toHaveStyle({
+      borderRadius: `${radii.xs}px`,
+    });
   });
 });

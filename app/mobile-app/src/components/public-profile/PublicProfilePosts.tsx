@@ -12,6 +12,7 @@ import { ProfileTabs, type ProfileTab } from '@/components/profile/ProfileTabs';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import type { PublicProfilePost, PublicProfileStory } from '@/hooks/usePublicProfile';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 /** Posts grid + active stories on a member's public profile. Shows a lock card
@@ -130,7 +131,7 @@ export function PublicProfilePosts({
               >
                 <AppImage
                   source={{ uri: post.image_url }}
-                  style={{ width: cell, height: cell, borderRadius: 12 }}
+                  style={{ width: cell, height: cell, borderRadius: radii.xs }}
                   resizeMode="cover"
                 />
               </XStack>

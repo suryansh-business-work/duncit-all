@@ -33,7 +33,7 @@ function Picture({
   width,
   height,
 }: Readonly<{ source?: AuthPicture; width: number; height: number }>) {
-  return <AppImage source={source} style={{ width, height, borderRadius: radii.lg }} />;
+  return <AppImage source={source} style={{ width, height, borderRadius: radii.xs }} />;
 }
 
 /** Three wide cards, stepped left and right. */
@@ -115,7 +115,7 @@ function Ticket({
       <YStack alignSelf="flex-start" marginLeft={-24} marginBottom={-16} zIndex={1}>
         <Chip icon="chat" label={t('mweb.podPending.whatsapp')} fill="$success" ink="onSuccess" />
       </YStack>
-      <YStack borderRadius={radii.lg} backgroundColor="$surface" overflow="hidden">
+      <YStack borderRadius={radii.xs} backgroundColor="$surface" overflow="hidden">
         <Picture source={pick(pictures, 0)} width={cardWidth} height={132} />
         <YStack padding={16} borderTopWidth={1} borderStyle="dashed" borderColor="$borderColor">
           <XStack height={48} gap={4} justifyContent="center" overflow="hidden">

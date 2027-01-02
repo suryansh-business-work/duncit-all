@@ -4,6 +4,7 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import {
   clampPodProductQty,
   podProductImage,
@@ -62,7 +63,7 @@ export function AttachedProductRow({
       <YStack
         width={56}
         height={56}
-        borderRadius={12}
+        borderRadius={radii.xs}
         overflow="hidden"
         backgroundColor="$soft"
         alignItems="center"

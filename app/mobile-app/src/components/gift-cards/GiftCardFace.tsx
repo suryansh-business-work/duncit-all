@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { radii } from '@duncit/auth-tokens';
 import { MEDIA_SCRIM } from '@duncit/utils';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -57,13 +58,15 @@ export function GiftCardFace({
   // Over artwork only full white reads at 4.5:1.
   const softInk = showArtwork ? INK : INK_SOFT;
   const showIcon = !showArtwork && !!imageUrl && !iconFailed;
+  // The two-sided card is drawn as approved: bigger words, and what a design buys.
+  const subtitle = caption ?? (fill && theme.design_name ? t('mweb.giftCards.forAnyPod') : '');
 
   return (
     <LinearGradient
       colors={[start, end]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
-      style={[{ borderRadius: 16, overflow: 'hidden' }, fill ? { flex: 1 } : null]}
+      style={[{ borderRadius: radii.xs, overflow: 'hidden' }, fill ? { flex: 1 } : null]}
     >
       {showArtwork ? (
         <>
@@ -80,25 +83,26 @@ export function GiftCardFace({
       <YStack
         testID={testID}
         flex={fill ? 1 : undefined}
-        padding={14}
+        paddingHorizontal={fill ? 20 : 14}
+        paddingVertical={fill ? 18 : 14}
         minHeight={minHeight}
         justifyContent="space-between"
       >
         <XStack alignItems="center" justifyContent="space-between" gap={10}>
           <YStack flex={1} gap={2}>
-            <Text color={INK} fontSize={14} fontWeight="700" numberOfLines={1}>
+            <Text color={INK} fontSize={fill ? 17 : 14} fontWeight="700" numberOfLines={1}>
               {title}
             </Text>
-            {caption ? (
-              <Text color={softInk} fontSize={11} numberOfLines={2}>
-                {caption}
+            {subtitle ? (
+              <Text color={softInk} fontSize={fill ? 12.5 : 11} numberOfLines={2}>
+                {subtitle}
               </Text>
             ) : null}
           </YStack>
           {showIcon ? (
             <Image
               source={{ uri: imageUrl }}
-              style={{ width: 34, height: 34, borderRadius: 8 }}
+              style={{ width: 34, height: 34, borderRadius: radii.xs }}
               accessible={false}
               contentFit="cover"
               onError={() => setIconFailed(true)}
@@ -106,7 +110,13 @@ export function GiftCardFace({
           ) : null}
         </XStack>
         {amountLabel ? (
-          <Text color={INK} fontSize={24} fontWeight="800" paddingTop={10}>
+          <Text
+            color={INK}
+            fontSize={fill ? 32 : 24}
+            lineHeight={fill ? 36 : undefined}
+            fontWeight="700"
+            paddingTop={10}
+          >
             {amountLabel}
           </Text>
         ) : null}

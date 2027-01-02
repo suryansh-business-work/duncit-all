@@ -2,6 +2,7 @@ import type { ChangeEvent, RefObject } from 'react';
 import { Alert, Box, Rating, Stack, TextField, Typography } from '@mui/material';
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
 import CloseIcon from '@mui/icons-material/Close';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton, DuncitRoundButton } from '@duncit/buttons';
 import { useTranslation } from '../../../i18n/useTranslation';
 
@@ -72,7 +73,7 @@ export default function ReviewWriteForm({
                 component="img"
                 src={url}
                 alt={t('mweb.podDetails.review')}
-                sx={{ width: 56, height: 56, borderRadius: 1, objectFit: 'cover' }}
+                sx={{ width: 56, height: 56, borderRadius: `${radii.xs}px`, objectFit: 'cover' }}
               />
               <DuncitRoundButton
                 size="small"

@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import type { AppPopupSize } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
@@ -21,8 +22,8 @@ export interface AppPopupCardProps {
   onImageLoad: (size: AppPopupSize) => void;
 }
 
-/** A dialog's corners — the same 28 as mWeb's themed Dialog paper. */
-const CARD_RADIUS = 28;
+/** The card is the artwork's frame, so it takes a photo's corners. */
+const CARD_RADIUS = radii.xs;
 const CLOSE_SIZE = 36;
 
 /**

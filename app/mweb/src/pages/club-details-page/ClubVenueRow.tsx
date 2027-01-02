@@ -3,6 +3,7 @@ import MapIcon from '@mui/icons-material/MapOutlined';
 import StoreIcon from '@mui/icons-material/StorefrontRounded';
 import { Avatar, Box, ButtonBase, Stack, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitIconButton } from '@duncit/buttons';
 import { useTranslation } from '../../i18n/useTranslation';
 import { venueUrl } from '../../utils/seoUrls';
@@ -34,7 +35,7 @@ export default function ClubVenueRow({ venue, distance, selected, onShowMap }: R
         to={venueUrl(venue.id)}
         sx={{ flex: 1, minWidth: 0, gap: 1.5, justifyContent: 'flex-start', textAlign: 'left', borderRadius: '16px' }}
       >
-        <Avatar variant="rounded" src={venue.cover_image_url || undefined} alt="" sx={{ width: 72, height: 56, borderRadius: '14px', bgcolor: 'action.hover', color: 'accent.main' }}>
+        <Avatar variant="rounded" src={venue.cover_image_url || undefined} alt="" sx={{ width: 72, height: 56, borderRadius: `${radii.xs}px`, bgcolor: 'action.hover', color: 'accent.main' }}>
           <StoreIcon />
         </Avatar>
         <Box sx={{ flex: 1, minWidth: 0 }}>

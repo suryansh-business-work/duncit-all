@@ -1,4 +1,5 @@
 import { Box, ButtonBase } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import type { ChatUser } from '@duncit/gql-types';
 import { useTranslation } from '../../i18n/useTranslation';
 import MessageText from './MessageText';
@@ -38,13 +39,13 @@ export default function BubbleContent({ message, mine, onOpenImage, onOpenProfil
       onClick={() => onOpenImage?.(message.id)}
       // A tap on the photo opens it; it is not the bubble's double-tap to react.
       onDoubleClick={(e) => e.stopPropagation()}
-      sx={{ borderRadius: '12px', overflow: 'hidden', cursor: 'zoom-in', display: 'block' }}
+      sx={{ borderRadius: `${radii.xs}px`, overflow: 'hidden', cursor: 'zoom-in', display: 'block' }}
     >
       <Box
         component="img"
         src={message.image_url ?? undefined}
         alt={t('mweb.chatRoom.image')}
-        sx={{ maxWidth: 240, maxHeight: 240, borderRadius: '12px', display: 'block' }}
+        sx={{ maxWidth: 240, maxHeight: 240, borderRadius: `${radii.xs}px`, display: 'block' }}
       />
     </ButtonBase>
   );

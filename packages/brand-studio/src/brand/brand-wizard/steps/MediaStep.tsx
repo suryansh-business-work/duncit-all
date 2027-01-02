@@ -1,5 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material';
 import UploadFileIcon from '@mui/icons-material/UploadFile';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import type { BrandStepProps } from './step.types';
@@ -27,7 +28,7 @@ function MediaSlot({ label, url, disabled, testId, onPick, onClear }: Readonly<M
           component="img"
           src={url}
           alt={label}
-          sx={{ display: 'block', width: '100%', maxHeight: 160, objectFit: 'cover', borderRadius: 1, my: 0.5 }}
+          sx={{ display: 'block', width: '100%', maxHeight: 160, objectFit: 'cover', borderRadius: `${radii.xs}px`, my: 0.5 }}
         />
       )}
       <Stack direction="row" spacing={1} sx={{ mt: 0.5 }}>

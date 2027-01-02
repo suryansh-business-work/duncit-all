@@ -1,4 +1,5 @@
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { rentalStatusKey } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
@@ -19,7 +20,7 @@ function ItemSection({ booking }: Readonly<{ booking: RentalDetail['booking'] }>
     <DetailSection title={t('venueRentals.detail.summary')} testID="rental-detail-item">
       <XStack gap={12} alignItems="center">
         {booking.image_url ? (
-          <YStack width={THUMB} height={THUMB} borderRadius="$4" overflow="hidden">
+          <YStack width={THUMB} height={THUMB} borderRadius={radii.xs} overflow="hidden">
             <AppImage
               source={{ uri: booking.image_url }}
               style={{ width: THUMB, height: THUMB }}

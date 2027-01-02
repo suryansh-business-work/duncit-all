@@ -7,6 +7,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { lineQualifiesFreeDelivery } from '@/services/cart';
 import { cartLineKey, type CartLine } from '@/stores/cart.store';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 /** The line's product photo as a tappable thumbnail that opens the product
@@ -28,7 +29,7 @@ function LineThumb({
       pressStyle={PRESS_STYLE.inline}
       width={40}
       height={40}
-      borderRadius={8}
+      borderRadius={radii.xs}
       overflow="hidden"
       backgroundColor="$surface"
       alignItems="center"

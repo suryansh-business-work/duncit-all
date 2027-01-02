@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
 import HandshakeIcon from '@mui/icons-material/HandshakeOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { CartQuantityControl } from '@duncit/ui';
 import { rentalMoney, rentalUnitKey, type PodRentalCatalogue, type PodRentalItem } from '@duncit/utils';
 import { useCartControlLabels } from '../../components/cart/useCartControlLabels';
@@ -37,7 +38,7 @@ export default function RentalItemRow({ item, catalogue, quantity, max, readOnly
   const capped = max > 0 && max < item.available;
   return (
     <Stack direction="row" spacing={1} data-testid={`pod-rent-row-${item.id}`} sx={rowSx(selected)}>
-      <Box sx={{ width: 54, height: 54, borderRadius: '12px', overflow: 'hidden', flex: '0 0 auto', bgcolor: 'background.paper', color: 'secondary.main', display: 'grid', placeItems: 'center' }}>
+      <Box sx={{ width: 54, height: 54, borderRadius: `${radii.xs}px`, overflow: 'hidden', flex: '0 0 auto', bgcolor: 'background.paper', color: 'secondary.main', display: 'grid', placeItems: 'center' }}>
         {image && !imageFailed ? (
           <Box component="img" src={image} alt={item.name} onError={() => setImageFailed(true)} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         ) : (

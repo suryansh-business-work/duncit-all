@@ -23,7 +23,7 @@ const BARS = [4, 2, 6, 2, 3, 5, 2, 4, 6, 2, 3, 2, 5, 4, 2, 6, 3, 2];
 const pick = (pictures: readonly string[], index: number) => pictures[index % pictures.length];
 
 function Picture({ src, width, height }: Readonly<{ src?: string; width: string; height: string }>) {
-  return <Box component="img" src={src} alt="" sx={{ width, height, objectFit: 'cover', borderRadius: `${radii.lg}px`, display: 'block' }} />;
+  return <Box component="img" src={src} alt="" sx={{ width, height, objectFit: 'cover', borderRadius: `${radii.xs}px`, display: 'block' }} />;
 }
 
 /** Three wide cards, stepped left and right. */
@@ -58,7 +58,7 @@ function Ticket({ pictures }: Readonly<{ pictures: readonly string[] }>) {
   return (
     <Stack sx={{ width: '66%' }}>
       <Chip icon={<WhatsAppIcon />} color="success" label={t('mweb.podPending.whatsapp')} sx={{ alignSelf: 'flex-start', ml: -3, mb: -2, zIndex: 1, fontWeight: 700 }} />
-      <Box sx={{ borderRadius: `${radii.lg}px`, bgcolor: 'background.paper', overflow: 'hidden' }}>
+      <Box sx={{ borderRadius: `${radii.xs}px`, bgcolor: 'background.paper', overflow: 'hidden' }}>
         <Picture src={pick(pictures, 0)} width="100%" height="18dvh" />
         <Stack direction="row" spacing={0.5} sx={{ justifyContent: 'center', p: 2, height: 80, borderTop: 1, borderStyle: 'dashed', borderColor: 'divider' }}>
           {BARS.map((bar, index) => (

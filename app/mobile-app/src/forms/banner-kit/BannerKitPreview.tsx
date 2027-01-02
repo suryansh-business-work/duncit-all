@@ -1,5 +1,6 @@
 import { useWatch, type Control } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { normalizeInstagramHandle, type BannerKitValues } from '@duncit/forms/schemas';
 
 import { AppImage } from '@/components/AppImage';
@@ -41,7 +42,7 @@ export function BannerKitPreview({ entity, name, control }: Readonly<Props>) {
         backgroundColor={background}
         aspectRatio={4 / 5}
         padding={14}
-        borderRadius={16}
+        borderRadius={radii.xs}
         overflow="hidden"
         gap={10}
       >
@@ -56,7 +57,7 @@ export function BannerKitPreview({ entity, name, control }: Readonly<Props>) {
             <AppImage
               testID="banner-kit-preview-logo"
               source={{ uri: logoUrl }}
-              style={{ width: LOGO, height: LOGO, borderRadius: entity === 'VENUE' ? 8 : LOGO / 2 }}
+              style={{ width: LOGO, height: LOGO, borderRadius: entity === 'VENUE' ? radii.xs : LOGO / 2 }}
             />
           ) : null}
           <YStack flex={1}>
@@ -68,7 +69,7 @@ export function BannerKitPreview({ entity, name, control }: Readonly<Props>) {
             </Text>
           </YStack>
         </XStack>
-        <YStack flex={1} borderRadius={12} overflow="hidden" backgroundColor="$soft">
+        <YStack flex={1} borderRadius={radii.xs} overflow="hidden" backgroundColor="$soft">
           {photo ? (
             <AppImage
               testID="banner-kit-preview-photo"

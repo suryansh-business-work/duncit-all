@@ -1,4 +1,5 @@
 import { MaterialIcons } from '@expo/vector-icons';
+import { radii } from '@duncit/auth-tokens';
 import { MEDIA_SCRIM } from '@duncit/utils';
 import { Spinner, YStack } from 'tamagui';
 
@@ -43,7 +44,7 @@ export function PexelsTile({
       onPress={frozen ? undefined : () => onOpen(photo)}
       width={TILE}
       height={TILE}
-      borderRadius={16}
+      borderRadius={radii.xs}
       overflow="hidden"
       borderWidth={picked ? 2 : 1}
       borderColor={picked ? '$primary' : '$borderColor'}

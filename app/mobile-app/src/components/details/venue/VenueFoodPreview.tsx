@@ -1,5 +1,6 @@
 import { ScrollView } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { AppImage } from '@/components/AppImage';
@@ -13,7 +14,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 /** How many dishes the rail shows; "Full menu" has the rest. */
 const PREVIEW = 6;
 const CARD_WIDTH = 150;
-const IMAGE_STYLE = { width: CARD_WIDTH, height: 102, borderRadius: 18 };
+const IMAGE_STYLE = { width: CARD_WIDTH, height: 102, borderRadius: radii.xs };
 
 /** A taste of the menu on the venue page — any order still running, then a
  * rail of dishes that opens the full menu. mWeb twin: VenueDetailsPage/VenueFoodPreview. */

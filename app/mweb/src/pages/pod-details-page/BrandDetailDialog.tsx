@@ -15,6 +15,7 @@ import PlaceIcon from '@mui/icons-material/Place';
 import EventIcon from '@mui/icons-material/Event';
 import Inventory2Icon from '@mui/icons-material/Inventory2';
 import StorefrontIcon from '@mui/icons-material/Storefront';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitIconButton } from '@duncit/buttons';
 import { PUBLIC_BRAND } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -41,7 +42,7 @@ export default function BrandDetailDialog({
           component="img"
           src={brand.cover_image_url}
           alt={brand.brand_name}
-          sx={{ width: '100%', height: 128, borderRadius: '16px', objectFit: 'cover' }}
+          sx={{ width: '100%', height: 128, borderRadius: `${radii.xs}px`, objectFit: 'cover' }}
         />
       )}
       <Stack direction="row" spacing={1.5} sx={{

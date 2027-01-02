@@ -1,16 +1,20 @@
 import { useMemo } from 'react';
 import { Box, Card, Stack, Typography } from '@mui/material';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
-import { alpha } from '@mui/material/styles';
 import { DuncitButton } from '@duncit/buttons';
 import { useNavigate } from 'react-router';
 import { useCart, cartLineKey, type CartLine } from '../../components/cart/CartContext';
 import { useWishlist } from '../../components/cart/WishlistContext';
 import EmptyState from '../../components/EmptyState';
 import { STICKY_BAR_SX } from '../../components/cart/stickyBarSx';
+import { spacing } from '@duncit/auth-tokens';
+import { FLOATING_BAR_BOTTOM, floatingSurfaceSx } from '@duncit/ui/floating-bar';
 import { usePricing } from '../../hooks/usePricing';
 import { useTranslation } from '../../i18n/useTranslation';
 import CartPodGroup from './CartPodGroup';
+import { canOrderAll } from '@duncit/utils';
+import { useShopOrdering } from '../../hooks/useShopOrdering';
+import RollingNumber from '../../components/motion/RollingNumber';
 
 /** The Cart tab — every product added from any Pod Shop, grouped by pod. The
  * WHOLE cart checks out as ONE standalone PRODUCT payment (separate from any
@@ -21,6 +25,8 @@ export default function CartTab() {
   const { moveFromCart } = useWishlist();
   const { format: priceFormat } = usePricing();
   const navigate = useNavigate();
+  const ordering = useShopOrdering();
+  const orderable = canOrderAll(ordering, lines.map((line) => line.product_id));
 
   const groups = useMemo(() => {
     const byPod = new Map<string, { title: string; lines: CartLine[] }>();
@@ -69,7 +75,7 @@ export default function CartTab() {
             {t('mweb.cart.total')}
           </Typography>
           <Typography sx={{ fontSize: '1.125rem', fontWeight: 700 }} data-testid="cart-total">
-            {priceFormat(grandTotal)}
+            <RollingNumber value={priceFormat(grandTotal)} />
           </Typography>
         </Stack>
       </Card>
@@ -85,16 +91,28 @@ export default function CartTab() {
       {/* The whole cart pays in ONE product payment — delivery is quoted per
           warehouse on the checkout, but there is a single Pay. The CTA stays
           pinned above the bottom nav while the lines scroll. */}
-      <Box sx={STICKY_BAR_SX}>
+      <Box
+        data-testid="cart-checkout-bar"
+        sx={[
+          STICKY_BAR_SX,
+          floatingSurfaceSx,
+          { bottom: `calc(${FLOATING_BAR_BOTTOM} + var(--duncit-app-banner-offset, 0px))`, p: `${spacing.md}px` },
+        ]}
+      >
+        {!orderable && (
+          <Typography variant="caption" data-testid="cart-soon-note" sx={{ display: 'block', mb: 1, textAlign: 'center', color: 'text.secondary' }}>
+            {t('mweb.shop.comingSoonNote')}
+          </Typography>
+        )}
         <DuncitButton
           variant="contained"
           size="large"
           fullWidth
           onClick={() => navigate('/product-checkout')}
-          sx={{ boxShadow: (theme) => `0 10px 28px ${alpha(theme.palette.common.black, 0.16)}` }}
+          disabled={!orderable}
           data-testid="cart-checkout"
         >
-          {t('mweb.cart.checkout')}
+          {orderable ? t('mweb.cart.checkout') : t('mweb.shop.comingSoon')}
         </DuncitButton>
       </Box>
     </Stack>

@@ -2,6 +2,7 @@ import { Linking } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { WebView } from 'react-native-webview';
 import { Text, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import type { FileVideo, VenueVideo, YoutubeVideo } from '@duncit/forms/schemas';
 
 import { useTranslation } from '@/hooks/useTranslation';
@@ -27,7 +28,7 @@ function YoutubePlayer({
     <YStack gap={6} testID={testID}>
       <YStack
         style={FRAME}
-        borderRadius={12}
+        borderRadius={radii.xs}
         overflow="hidden"
         backgroundColor="$color"
         aria-label={title}
@@ -64,7 +65,7 @@ function FilePlayer({
   return (
     <YStack
       style={FRAME}
-      borderRadius={12}
+      borderRadius={radii.xs}
       overflow="hidden"
       backgroundColor="$color"
       aria-label={title}

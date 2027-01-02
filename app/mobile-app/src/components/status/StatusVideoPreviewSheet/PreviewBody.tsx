@@ -3,6 +3,7 @@ import { useWindowDimensions } from 'react-native';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { DuncitDialog } from '@/components/DuncitDialog';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -81,7 +82,7 @@ export function PreviewBody({
       <YStack gap={12}>
         <YStack
           height={previewHeight}
-          borderRadius={18}
+          borderRadius={radii.xs}
           overflow="hidden"
           backgroundColor="#000000"
         >

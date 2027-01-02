@@ -9,6 +9,7 @@ import VenueChargesBox from './VenueChargesBox';
 import Row from './SummaryRow';
 import CoinSummaryRows from './CoinSummaryRows';
 import IncludedInTicket from './IncludedInTicket';
+import { radii } from '@duncit/auth-tokens';
 import { exclusiveOfGstBill, isVideoMedia, round2, videoSourceUrl, type CoinCheckoutSummary } from '@duncit/utils';
 import { formatDateTime } from '../../utils/dateFormat';
 
@@ -96,7 +97,7 @@ export default function OrderSummaryCard({
     <Card data-testid="order-summary" sx={{ flex: 1 }}>
       <CardContent sx={{ p: 2 }}>
         {media?.url && (
-          <Box sx={{ aspectRatio: '16 / 9', borderRadius: '18px', overflow: 'hidden', bgcolor: 'action.hover', mb: 1.5 }}>
+          <Box sx={{ aspectRatio: '16 / 9', borderRadius: `${radii.xs}px`, overflow: 'hidden', bgcolor: 'action.hover', mb: 1.5 }}>
             <Box component={mediaIsVideo ? 'video' : 'img'} src={mediaIsVideo ? videoSourceUrl(media.url) : media.url} alt="" autoPlay muted loop playsInline sx={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
           </Box>
         )}

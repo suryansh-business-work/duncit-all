@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { imageSourceUrl, isVideoUrl } from '@duncit/utils';
 
 import { PressScale } from '@/animations/PressScale';
@@ -43,7 +44,7 @@ export function ProfilePodCard({
         <YStack
           width="100%"
           aspectRatio={16 / 9}
-          borderRadius={16}
+          borderRadius={radii.xs}
           overflow="hidden"
           backgroundColor="$soft"
           marginBottom={8}

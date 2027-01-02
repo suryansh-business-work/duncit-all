@@ -16,6 +16,7 @@ import {
   type VenueRegistrationConfig,
 } from './register-venue.types';
 import { createLogger, fireAndForget } from '@duncit/logs';
+import { FLOATING_BAR_BOTTOM, floatingSurfaceSx } from '@duncit/ui/floating-bar';
 
 const logger = createLogger('portal');
 
@@ -108,19 +109,7 @@ export default function RegisterVenueForm({
             <Stack
               direction="row"
               spacing={1.25}
-              sx={{
-                mt: 3,
-                position: 'sticky',
-                bottom: 12,
-                zIndex: 2,
-                p: 1,
-                mx: -0.75,
-                borderRadius: 2,
-                bgcolor: 'background.paper',
-                border: 1,
-                borderColor: 'divider',
-                boxShadow: 4
-              }}>
+              sx={[floatingSurfaceSx, { mt: 3, position: 'sticky', bottom: FLOATING_BAR_BOTTOM, zIndex: 2, p: 1, mx: -0.75 }]}>
               <SaveBar
                 mode={mode}
                 active={active as EditableSectionKey | 'review'}

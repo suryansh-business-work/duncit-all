@@ -31,7 +31,7 @@ export function ApplySteps() {
         >
           <AppImage
             source={pictures[index % pictures.length]}
-            style={{ width: PICTURE_SIZE, height: PICTURE_SIZE, borderRadius: radii.md }}
+            style={{ width: PICTURE_SIZE, height: PICTURE_SIZE, borderRadius: radii.xs }}
           />
           <YStack flex={1} gap={4}>
             <Text fontSize={15} fontWeight="700" color="$color">

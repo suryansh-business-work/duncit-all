@@ -261,6 +261,8 @@ export interface Motion {
 }
 
 export interface Radii {
+  /** A photo's corners: nothing that shows a picture is rounder than this. */
+  xs: number;
   sm: number;
   md: number;
   lg: number;

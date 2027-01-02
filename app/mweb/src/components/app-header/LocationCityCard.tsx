@@ -1,6 +1,7 @@
 import { Box, Card, CardActionArea, Chip, Typography } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import LocationCityIcon from '@mui/icons-material/LocationCity';
+import { radii } from '@duncit/auth-tokens';
 import { showsWaitlist } from '@duncit/utils';
 import { clubCountLabel } from '../../utils/location-tree';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -44,7 +45,7 @@ export default function LocationCityCard({ location, active, onSelect }: Readonl
       data-testid={cardTestId}
       elevation={0}
       sx={{
-        borderRadius: '18px',
+        borderRadius: `${radii.xs}px`,
         border: '2px solid',
         borderColor: active ? 'primary.main' : 'transparent',
         boxShadow: 'none',

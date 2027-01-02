@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBagOutlined';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitIconButton } from '@duncit/buttons';
 import { CartControlNoticeChip, CartQuantityControl, useCartControlNotice } from '@duncit/ui';
 import { useCartControlLabels } from '../../../components/cart/useCartControlLabels';
@@ -28,6 +29,8 @@ interface Props {
   readOnly: boolean;
   /** The pod is over: the product and its price, with no stock left to report. */
   isExpired?: boolean;
+  /** View only until ordering opens: nothing more can be picked, what is picked can come out. */
+  comingSoon?: boolean;
   priceFormat: (amount: number) => string;
   onQuantity: (productId: string, quantity: number) => void;
   onInfo: (productId: string) => void;
@@ -36,7 +39,7 @@ interface Props {
 /** One product of the pod's shop: thumb, name, stock, the cart control under
  * the name, the way into its details and the line's price. The "Item added" /
  * "Item removed" notice lies on the row — the thumb is too small to hold it. */
-export default function PodShopRow({ item, quantity, readOnly, isExpired = false, priceFormat, onQuantity, onInfo }: Readonly<Props>) {
+export default function PodShopRow({ item, quantity, readOnly, isExpired = false, comingSoon = false, priceFormat, onQuantity, onInfo }: Readonly<Props>) {
   const { t } = useTranslation();
   const labels = useCartControlLabels()(item.product_name);
   const notice = useCartControlNotice(quantity);
@@ -52,7 +55,7 @@ export default function PodShopRow({ item, quantity, readOnly, isExpired = false
   return (
     <Stack direction="row" spacing={1} data-testid={`pod-shop-row-${item.product_id}`} sx={rowSx(selected)}>
       <CartControlNoticeChip notice={notice} labels={labels} testId={`pod-shop-${item.product_id}-notice`} />
-      <Box sx={{ width: 54, height: 54, borderRadius: '12px', overflow: 'hidden', flex: '0 0 auto', bgcolor: 'background.paper', color: 'secondary.main', display: 'grid', placeItems: 'center' }}>
+      <Box sx={{ width: 54, height: 54, borderRadius: `${radii.xs}px`, overflow: 'hidden', flex: '0 0 auto', bgcolor: 'background.paper', color: 'secondary.main', display: 'grid', placeItems: 'center' }}>
         {imageUrl && !imageFailed ? (
           <Box component="img" src={imageUrl} alt={item.product_name} onError={() => setImageFailed(true)} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         ) : (
@@ -65,12 +68,17 @@ export default function PodShopRow({ item, quantity, readOnly, isExpired = false
           <Typography variant="caption" sx={{ color: 'text.secondary' }} noWrap>{t('mweb.podDetails.shopAvailable', { vars: { count: maxQuantity } })}</Typography>
         )}
         {/* Sold out takes the "+" away, but what is already in the cart can still be taken out. */}
-        {!readOnly && (maxQuantity > 0 || quantity > 0) && (
+        {comingSoon && !readOnly && (
+          <Typography variant="caption" data-testid={`pod-shop-soon-${item.product_id}`} sx={{ display: 'block', fontWeight: 700 }}>
+            {t('mweb.shop.comingSoon')}
+          </Typography>
+        )}
+        {!readOnly && (comingSoon ? quantity > 0 : maxQuantity > 0 || quantity > 0) && (
           <Box sx={{ mt: 0.75 }}>
             <CartQuantityControl
               size="small"
               quantity={quantity}
-              max={maxQuantity}
+              max={comingSoon ? quantity : maxQuantity}
               labels={labels}
               onChange={(next) => onQuantity(item.product_id, next)}
               testIdPrefix={`pod-shop-${item.product_id}`}

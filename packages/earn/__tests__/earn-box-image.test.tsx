@@ -6,6 +6,7 @@
  */
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { radii } from '@duncit/auth-tokens';
 
 import EarnBox from '../src/EarnBox';
 import { settle, wrap } from './test-utils';
@@ -53,5 +54,18 @@ describe('EarnBox featured image', () => {
 
     expect(container.querySelector('img')).toBeNull();
     expect(screen.getByText('Run pods for your club.')).toBeInTheDocument();
+  });
+
+  it('takes a photo’s corners only when a picture is across its top', async () => {
+    const pictured = wrap(<EarnBox {...base} imageUrl="https://img.test/host.jpg" />);
+    await settle();
+    expect(imageIn(pictured.container).closest('.MuiCard-root')).toHaveStyle({
+      borderRadius: `${radii.xs}px`,
+    });
+    pictured.unmount();
+
+    const plain = wrap(<EarnBox {...base} />);
+    await settle();
+    expect(plain.container.querySelector('.MuiCard-root')).toHaveStyle({ borderRadius: '16px' });
   });
 });

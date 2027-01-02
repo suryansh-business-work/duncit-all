@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import Box from '@mui/material/Box';
 import ImageNotSupportedIcon from '@mui/icons-material/ImageNotSupported';
+import { radii } from '@duncit/auth-tokens';
 
-const SIZE = { width: 96, height: 54, borderRadius: 1.5, flexShrink: 0 };
+const SIZE = { width: 96, height: 54, borderRadius: `${radii.xs}px`, flexShrink: 0 };
 
 /**
  * The offer's 16:9 cover, whole. A template's URL is whatever was uploaded for

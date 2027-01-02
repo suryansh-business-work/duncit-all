@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box } from '@mui/material';
 import RestaurantIcon from '@mui/icons-material/Restaurant';
+import { radii } from '@duncit/auth-tokens';
 
 interface Props {
   /** The dish's first photo; none, or one that no longer loads, shows a plain mark. */
@@ -12,7 +13,7 @@ interface Props {
 export default function DishPhoto({ url, testId }: Readonly<Props>) {
   const [broken, setBroken] = useState(false);
   return (
-    <Box sx={{ aspectRatio: '16 / 9', mb: 1, borderRadius: 1, overflow: 'hidden', display: 'grid', placeItems: 'center', bgcolor: 'action.hover', color: 'text.secondary' }}>
+    <Box sx={{ aspectRatio: '16 / 9', mb: 1, borderRadius: `${radii.xs}px`, overflow: 'hidden', display: 'grid', placeItems: 'center', bgcolor: 'action.hover', color: 'text.secondary' }}>
       {url && !broken ? (
         <Box
           component="img"

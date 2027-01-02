@@ -1,4 +1,5 @@
 import { Box, Link, Rating, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '@duncit/app-settings';
 
 /** What a guest left after a served food order. */
@@ -47,7 +48,7 @@ export default function FoodFeedbackBody({ feedback, 'data-testid': testId = 'fo
                 rel="noopener noreferrer"
                 aria-label={t('venueFoodOwner.orders.feedbackPhotoOpen', { vars: { n: index + 1 } })}
                 data-testid={`${testId}-photo`}
-                sx={{ display: 'block', borderRadius: 1, lineHeight: 0 }}
+                sx={{ display: 'block', borderRadius: `${radii.xs}px`, lineHeight: 0 }}
               >
                 <Box
                   component="img"
@@ -58,7 +59,7 @@ export default function FoodFeedbackBody({ feedback, 'data-testid': testId = 'fo
                     width: (theme) => theme.spacing(THUMB_SIZE),
                     height: (theme) => theme.spacing(THUMB_SIZE),
                     objectFit: 'cover',
-                    borderRadius: 1,
+                    borderRadius: `${radii.xs}px`,
                     border: 1,
                     borderColor: 'divider',
                   }}

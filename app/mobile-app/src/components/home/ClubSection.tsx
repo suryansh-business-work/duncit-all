@@ -1,6 +1,7 @@
 import { StyleSheet, useWindowDimensions } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { AppImage } from '@/components/AppImage';
@@ -60,6 +61,7 @@ export function ClubSection({
       testID={sectionTestID}
       width={width}
       padding={0}
+      borderRadius={radii.xs}
       borderWidth={0}
       paddingBottom={8}
       overflow="hidden"

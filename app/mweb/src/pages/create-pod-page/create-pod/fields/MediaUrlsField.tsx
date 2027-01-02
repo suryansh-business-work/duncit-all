@@ -4,6 +4,7 @@ import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternate
 import AddIcon from '@mui/icons-material/Add';
 import CloseIcon from '@mui/icons-material/Close';
 import VideocamIcon from '@mui/icons-material/Videocam';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitRoundButton } from '@duncit/buttons';
 import { coverSearchTerm, isVideoUrl, pickerBatchSize } from '@duncit/utils';
 import MediaPickerDialog from '../../../../components/MediaPickerDialog';
@@ -104,7 +105,7 @@ export default function MediaUrlsField({
       ) : (
         <Stack direction="row" sx={{ mt: 1, flexWrap: 'wrap', gap: 1 }}>
           {urls.map((url) => (
-            <Box key={url} data-testid={`media-thumb-${url}`} sx={{ position: 'relative', width: 88, height: 88, borderRadius: '16px', overflow: 'hidden', bgcolor: 'action.hover', display: 'grid', placeItems: 'center' }}>
+            <Box key={url} data-testid={`media-thumb-${url}`} sx={{ position: 'relative', width: 88, height: 88, borderRadius: `${radii.xs}px`, overflow: 'hidden', bgcolor: 'action.hover', display: 'grid', placeItems: 'center' }}>
               {isVideoUrl(url) ? (
                 <VideocamIcon color="action" />
               ) : (
@@ -129,7 +130,7 @@ export default function MediaUrlsField({
             aria-label={t('mweb.createPod.addMedia')}
             onClick={full ? undefined : openPicker}
             onKeyDown={full ? undefined : openOnKey}
-            sx={{ cursor: 'pointer', width: 88, height: 88, borderRadius: '16px', border: '2px dashed', borderColor: 'divider', display: 'grid', placeItems: 'center', color: 'text.secondary', '&:hover': { borderColor: 'primary.main', color: 'primary.main' } }}
+            sx={{ cursor: 'pointer', width: 88, height: 88, borderRadius: `${radii.xs}px`, border: '2px dashed', borderColor: 'divider', display: 'grid', placeItems: 'center', color: 'text.secondary', '&:hover': { borderColor: 'primary.main', color: 'primary.main' } }}
           >
             <AddIcon />
           </Box>

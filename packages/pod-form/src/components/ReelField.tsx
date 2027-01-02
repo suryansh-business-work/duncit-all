@@ -1,6 +1,7 @@
 import { Box, Stack, TextField, Typography } from '@mui/material';
 import VideocamIcon from '@mui/icons-material/Videocam';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { splitAroundAction, useTranslation } from '../i18n/useTranslation';
 
@@ -24,7 +25,7 @@ function ReelBody({ value, onChange, error, onPickVideo }: Readonly<Props>) {
           component="video"
           src={value}
           controls
-          sx={{ width: '100%', maxHeight: 260, borderRadius: 1, bgcolor: 'common.black' }}
+          sx={{ width: '100%', maxHeight: 260, borderRadius: `${radii.xs}px`, bgcolor: 'common.black' }}
         />
         <DuncitButton
           size="small"

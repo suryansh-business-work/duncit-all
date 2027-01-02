@@ -8,6 +8,7 @@ import {
   Typography,
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
+import { radii } from '@duncit/auth-tokens';
 import type { CountryNode } from '../../utils/location-tree';
 import { countryFlagUrl } from '../../utils/location-tree';
 import LocationSectionLabel from './LocationSectionLabel';
@@ -65,7 +66,7 @@ export default function CountryStatePicker({ tree, country, state, onCountry, on
                 data-testid={`country-state-picker-country-${c.country}`}
                 onClick={() => onCountry(c.country)}
                 aria-pressed={c.country === activeCountry.country}
-                avatar={flag ? <Box component="img" src={flag} alt="" sx={{ width: 22, height: 16, borderRadius: '4px' }} /> : undefined}
+                avatar={flag ? <Box component="img" src={flag} alt="" sx={{ width: 22, height: 16, borderRadius: `${radii.xs}px` }} /> : undefined}
                 label={c.country}
                 sx={chipSx(c.country === activeCountry.country)}
               />

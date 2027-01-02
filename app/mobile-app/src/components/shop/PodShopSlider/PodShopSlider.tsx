@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, useWindowDimensions } from 'react-native';
 import { XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
 
 import { AppImage } from '@/components/AppImage';
@@ -68,7 +69,7 @@ export function PodShopSlider() {
       width={width}
       height={height}
       marginHorizontal={SIDE_INSET}
-      borderRadius={24}
+      borderRadius={radii.xs}
       overflow="hidden"
       backgroundColor="$soft"
     >

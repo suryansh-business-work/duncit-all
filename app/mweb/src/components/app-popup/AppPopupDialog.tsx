@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
 import { Dialog } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import {
   APP_POPUP_HEIGHT_FRACTION,
   APP_POPUP_MAX_WIDTH,
@@ -111,6 +112,7 @@ export default function AppPopupDialog() {
             m: `${APP_POPUP_VIEWPORT_GUTTER}px`,
             overflow: 'hidden',
             backgroundImage: 'none',
+            borderRadius: `${radii.xs}px`,
           },
         }
       }}

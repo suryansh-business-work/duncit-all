@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { formatMoney, MEDIA_SCRIM } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { giftCardGradient } from './giftCardTheme';
@@ -56,6 +57,9 @@ export default function GiftCardFace({
   const showArtwork = !!artworkUrl && !artworkFailed;
   const showIcon = !showArtwork && !!scopeImageUrl && !iconFailed;
   const iconSize = compact ? 28 : 38;
+  // A catalogue design is drawn as the approved card: its name, then what it buys.
+  const designed = !!designName && !compact;
+  const padding = compact ? 1.5 : '18px 20px';
 
   return (
     <Box
@@ -64,8 +68,8 @@ export default function GiftCardFace({
         position: 'absolute',
         inset: 0,
         overflow: 'hidden',
-        borderRadius: '16px',
-        p: compact ? 1.5 : 2.5,
+        borderRadius: `${radii.xs}px`,
+        p: padding,
         color: '#fff',
         background: `linear-gradient(135deg, ${gradient.from} 0%, ${gradient.to} 100%)`,
         display: 'flex',
@@ -95,14 +99,17 @@ export default function GiftCardFace({
           zIndex: 1
         }}>
         <Box sx={{ minWidth: 0 }}>
-          <Typography variant="overline" sx={{ opacity: showArtwork ? 1 : 0.85, letterSpacing: 1.2, lineHeight: 1.6, display: 'block' }}>
-            {t('mweb.giftCards.title')}
-          </Typography>
-          <Typography variant={compact ? 'body2' : 'subtitle1'} noWrap sx={{
-            fontWeight: 700
-          }}>
+          {!designed && (
+            <Typography variant="overline" sx={{ opacity: showArtwork ? 1 : 0.85, letterSpacing: 1.2, lineHeight: 1.6, display: 'block' }}>
+              {t('mweb.giftCards.title')}
+            </Typography>
+          )}
+          <Typography variant={compact ? 'body2' : 'subtitle1'} noWrap sx={{ fontWeight: 700, fontSize: compact ? undefined : 17 }}>
             {title}
           </Typography>
+          {designed && (
+            <Typography sx={{ fontSize: 12.5, mt: '2px' }}>{t('mweb.giftCards.forAnyPod')}</Typography>
+          )}
         </Box>
         {showIcon && (
           <Box
@@ -115,14 +122,14 @@ export default function GiftCardFace({
               height: iconSize,
               objectFit: 'contain',
               flexShrink: 0,
-              borderRadius: '8px',
+              borderRadius: `${radii.xs}px`,
               bgcolor: 'rgba(255,255,255,0.16)',
               p: 0.5,
             }}
           />
         )}
       </Stack>
-      <Typography variant={compact ? 'h6' : 'h4'} sx={{ zIndex: 1, fontWeight: 800, lineHeight: 1.1 }}>
+      <Typography variant={compact ? 'h6' : 'h4'} sx={{ zIndex: 1, fontWeight: 700, lineHeight: compact ? 1.1 : '36px', fontSize: compact ? undefined : 32 }}>
         {formatMoney(amount, { symbol: currencySymbol })}
       </Typography>
     </Box>

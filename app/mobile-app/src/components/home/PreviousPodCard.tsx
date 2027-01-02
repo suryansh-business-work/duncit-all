@@ -7,6 +7,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { podCardText } from '@/utils/pod-card-text';
 import { podImageUrl } from '@/utils/pod-format';
+import { radii } from '@duncit/auth-tokens';
 import { imageSourceUrl, isVideoUrl, podCoverHeight } from '@duncit/utils';
 import { WholePicture } from '@/components/WholePicture';
 
@@ -27,7 +28,7 @@ export function PreviousPodCard({ pod, onPress }: Readonly<{ pod: HomePod; onPre
       <YStack width={PREVIOUS_CARD.width} height={PREVIOUS_CARD.height} gap={8}>
         <YStack
           height={podCoverHeight(PREVIOUS_CARD.width)}
-          borderRadius={16}
+          borderRadius={radii.xs}
           overflow="hidden"
           alignItems="center"
           justifyContent="center"

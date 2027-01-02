@@ -1,4 +1,5 @@
 import { ButtonBase, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '../../i18n/useTranslation';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutlined';
 import type { HomeStatusViewerSlide } from './HomeStatusViewer';
@@ -81,7 +82,7 @@ export default function HomeStatusViewerDetails({
                 sx={{
                   width: 56,
                   height: 56,
-                  borderRadius: '12px',
+                  borderRadius: `${radii.xs}px`,
                   bgcolor: 'rgba(255,255,255,0.18)',
                   border: '1px solid rgba(255,255,255,0.32)',
                   backgroundImage:

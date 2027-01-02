@@ -1,4 +1,5 @@
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import type { PodMediaLabels } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
@@ -54,7 +55,7 @@ export function PodMediaGrid({ items, labels, onRemove, busy = false }: Readonly
     <XStack flexWrap="wrap" gap={8}>
       {items.map((item) => (
         <YStack key={item.url} width="48%" gap={6}>
-          <YStack borderRadius={16} overflow="hidden" backgroundColor="$soft">
+          <YStack borderRadius={radii.xs} overflow="hidden" backgroundColor="$soft">
             <AppImage
               source={{ uri: item.url }}
               style={TILE_IMAGE}

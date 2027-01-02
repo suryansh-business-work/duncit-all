@@ -1,5 +1,6 @@
 import type { SvgIconComponent } from '@mui/icons-material';
 import { Box, ButtonBase, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { MEDIA_SCRIM } from '@duncit/utils';
 import { AIRY } from './layout';
 
@@ -33,7 +34,7 @@ export default function PhotoTile({ label, icon: Icon, image, onClick, testId }:
         flexDirection: 'column',
         alignItems: 'flex-start',
         justifyContent: 'space-between',
-        borderRadius: AIRY.radius,
+        borderRadius: `${radii.xs}px`,
         overflow: 'hidden',
         color: 'common.white',
         bgcolor: 'action.hover',

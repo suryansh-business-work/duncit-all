@@ -3,6 +3,7 @@ import { Controller, type Control, type FieldValues, type Path } from 'react-hoo
 import { Box, FormHelperText, IconButton, Stack, Typography } from '@mui/material';
 import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import { VENUE_OFFER_IMAGES_MAX } from '@duncit/forms/schemas';
@@ -37,7 +38,7 @@ export default function OfferImagesField<T extends FieldValues & { images: strin
                     component="img"
                     src={url}
                     alt={t('availability.offers.images.alt', { vars: { n: index + 1 } })}
-                    sx={{ width: 72, height: 72, objectFit: 'cover', borderRadius: 1, display: 'block' }}
+                    sx={{ width: 72, height: 72, objectFit: 'cover', borderRadius: `${radii.xs}px`, display: 'block' }}
                   />
                   <IconButton
                     size="small"

@@ -1,5 +1,7 @@
 import { Skeleton, Stack } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '../../i18n/useTranslation';
+import { AIRY } from '../../components/ui-standard/layout';
 
 /** The pod page's shape while it loads: cover, title block, the ticket. */
 export default function PodDetailsSkeleton() {
@@ -9,7 +11,7 @@ export default function PodDetailsSkeleton() {
       <Skeleton
         variant="rectangular"
         height={344}
-        sx={{ mx: -2, mt: -2, borderRadius: '0 0 24px 24px' }}
+        sx={{ mx: -AIRY.gutter, mt: -2, borderRadius: `0 0 ${radii.xs}px ${radii.xs}px` }}
       />
       <Skeleton width="60%" height={36} />
       <Stack direction="row" spacing={1}>

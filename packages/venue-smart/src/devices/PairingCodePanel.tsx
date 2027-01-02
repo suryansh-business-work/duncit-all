@@ -1,4 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { spacedVenuePairingCode, spokenVenuePairingCode, venuePairingClock } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
 import type { PairingCode } from './devices.documents';
@@ -29,7 +30,7 @@ export default function PairingCodePanel({ pairing, waiting = false }: Readonly<
         component="img"
         src={pairing.qr_data_url}
         alt={t('venueSmartCameras.devices.pair.qrAlt')}
-        sx={{ width: QR_SIZE, height: QR_SIZE, borderRadius: 2, opacity: expired ? 0.2 : 1 }}
+        sx={{ width: QR_SIZE, height: QR_SIZE, borderRadius: `${radii.xs}px`, opacity: expired ? 0.2 : 1 }}
         data-testid="pairing-code-qr"
       />
       <Typography role="timer" sx={{ fontWeight: 600, color: expired ? 'error.main' : 'primary.main' }} data-testid="pairing-code-countdown">

@@ -3,6 +3,7 @@ import { useMutation, useQuery } from '@apollo/client/react';
 import { Alert, Box, Stack, Typography } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
 import VisibilityIcon from '@mui/icons-material/Visibility';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
@@ -43,7 +44,7 @@ export default function PreviewCard({ clubId, canTest }: Readonly<Props>) {
         </Typography>
         {error && <Alert severity="error">{parseApiError(error)}</Alert>}
         {!loading && preview && !preview.announcement && <Alert severity="info">{t('directory.clubs.whatsapp.noPod')}</Alert>}
-        {preview?.banner_url && <Box component="img" src={preview.banner_url} alt="" sx={{ maxWidth: 320, borderRadius: 2 }} />}
+        {preview?.banner_url && <Box component="img" src={preview.banner_url} alt="" sx={{ maxWidth: 320, borderRadius: `${radii.xs}px` }} />}
         {preview?.announcement && (
           <Box component="pre" sx={MESSAGE} data-testid="club-wa-preview-announcement">
             {preview.announcement}

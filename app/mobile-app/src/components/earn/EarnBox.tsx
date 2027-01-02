@@ -6,6 +6,7 @@ import { AppImage } from '@/components/AppImage/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
@@ -63,7 +64,7 @@ function EnabledStatus({
   );
 }
 
-const IMAGE_STYLE = { width: '100%', height: 140, borderRadius: 12 } as const;
+const IMAGE_STYLE = { width: '100%', height: 140, borderRadius: radii.xs } as const;
 
 /** A single "earn" path card on the Earn with Duncit screen — disabled when the
  * user already holds the matching role. Approved cards keep the "Already enabled"

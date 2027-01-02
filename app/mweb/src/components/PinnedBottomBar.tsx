@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import { Box, Stack } from '@mui/material';
-import { alpha } from '@mui/material/styles';
+import { dock, spacing } from '@duncit/auth-tokens';
+import { FLOATING_BAR_BOTTOM, floatingSurfaceSx } from '@duncit/ui/floating-bar';
 import { APP_SHELL_MAX_WIDTH } from '../app/appLayout';
-import { AIRY } from './ui-standard';
 
-/** A page's main actions, pinned above the bottom nav. The page keeps room for
- * it with its own bottom padding. */
+/** A page's main actions, floating above the bottom nav on the menu's own
+ * surface. The page keeps room for it with its own bottom padding. */
 export default function PinnedBottomBar({ children, testId }: Readonly<{ children: ReactNode; testId: string }>) {
   return (
     <Box
@@ -14,22 +14,20 @@ export default function PinnedBottomBar({ children, testId }: Readonly<{ childre
         position: 'fixed',
         left: 0,
         right: 0,
-        bottom: 'var(--duncit-bottom-nav-height, 72px)',
+        bottom: FLOATING_BAR_BOTTOM,
         zIndex: (theme) => theme.zIndex.appBar + 1,
+        px: `${dock.inset}px`,
+        // The gap round the bar belongs to the page under it.
+        pointerEvents: 'none',
       }}
     >
       <Stack
         direction="row"
         spacing={1.5}
-        sx={{
-          maxWidth: APP_SHELL_MAX_WIDTH,
-          mx: 'auto',
-          boxSizing: 'border-box',
-          py: 1.5,
-          px: AIRY.gutter,
-          bgcolor: 'background.paper',
-          boxShadow: (theme) => `0 -4px 16px ${alpha(theme.palette.common.black, 0.06)}`,
-        }}
+        sx={[
+          floatingSurfaceSx,
+          { maxWidth: APP_SHELL_MAX_WIDTH, mx: 'auto', boxSizing: 'border-box', p: `${spacing.md}px`, pointerEvents: 'auto' },
+        ]}
       >
         {children}
       </Stack>

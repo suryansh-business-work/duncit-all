@@ -10,6 +10,7 @@ import {
 } from './ClubPreviewSections';
 import type { ClubPreviewModel } from './club-preview-model';
 import { useTranslation } from '../i18n/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 
 /**
  * The club page as a member opens it: hero media, the name block with its
@@ -20,7 +21,7 @@ import { useTranslation } from '../i18n/useTranslation';
 export default function ClubPreviewDetails({ model }: Readonly<{ model: ClubPreviewModel }>) {
   const { t } = useTranslation();
   return (
-    <Paper variant="outlined" sx={{ borderRadius: '18px', overflow: 'hidden' }}>
+    <Paper variant="outlined" sx={{ borderRadius: `${radii.xs}px`, overflow: 'hidden' }}>
       <PreviewMedia media={model.media[0]} title={model.name} height={190} />
 
       <Stack spacing={2} sx={{ p: 2 }}>
@@ -87,7 +88,7 @@ export default function ClubPreviewDetails({ model }: Readonly<{ model: ClubPrev
               {model.moments.map((moment) => (
                 <Box
                   key={moment.url}
-                  sx={{ width: 96, flex: '0 0 auto', borderRadius: '12px', overflow: 'hidden' }}
+                  sx={{ width: 96, flex: '0 0 auto', borderRadius: `${radii.xs}px`, overflow: 'hidden' }}
                 >
                   <PreviewMedia media={moment} title={model.name} height={96} />
                 </Box>

@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { ScrollView, Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { imageSourceUrl, isVideoUrl, podCoverHeight, type NearbyPodRow } from '@duncit/utils';
 
 import { PressScale } from '@/animations/PressScale';
@@ -40,7 +41,7 @@ function StripCard({ pod, distanceKm }: Readonly<{ pod: NearbyPod; distanceKm: n
         <YStack
           width={THUMB_WIDTH}
           height={podCoverHeight(THUMB_WIDTH)}
-          borderRadius={10}
+          borderRadius={radii.xs}
           overflow="hidden"
           alignItems="center"
           justifyContent="center"

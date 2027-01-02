@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { formatMoney, shipToLines } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
@@ -23,13 +24,13 @@ export function BrandOrderItems({ order }: Readonly<{ order: BrandOrder }>) {
           {line.image_url ? (
             <AppImage
               source={{ uri: line.image_url }}
-              style={{ width: 36, height: 36, borderRadius: 8 }}
+              style={{ width: 36, height: 36, borderRadius: radii.xs }}
             />
           ) : (
             <YStack
               width={36}
               height={36}
-              borderRadius={8}
+              borderRadius={radii.xs}
               backgroundColor="$soft"
               alignItems="center"
               justifyContent="center"

@@ -3,6 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { Stars } from '@/components/details/ProductReviews/Stars';
 import { DuncitButton } from '@/components/DuncitButton';
@@ -55,7 +56,7 @@ export function ReviewReplyRow({ review, onReply }: Readonly<Props>) {
             key={url}
             source={{ uri: url }}
             accessibilityLabel={t('partners.listProductsPage.review')}
-            style={{ width: THUMB, height: THUMB, borderRadius: 10 }}
+            style={{ width: THUMB, height: THUMB, borderRadius: radii.xs }}
           />
         ))}
       </XStack>

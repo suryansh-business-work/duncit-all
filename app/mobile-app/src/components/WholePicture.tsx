@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { radii } from '@duncit/auth-tokens';
 import { POD_COVER_RATIO } from '@duncit/utils';
 import { YStack } from 'tamagui';
 
@@ -39,13 +40,12 @@ export function WholePicture({ uri, accessibilityLabel, testID, onError }: Reado
 export function PodCoverBox({
   uri,
   testID,
-  radius = 18,
   marginBottom,
-}: Readonly<{ uri: string; testID?: string; radius?: number; marginBottom?: number }>) {
+}: Readonly<{ uri: string; testID?: string; marginBottom?: number }>) {
   return (
     <YStack
       aspectRatio={POD_COVER_RATIO}
-      borderRadius={radius}
+      borderRadius={radii.xs}
       overflow="hidden"
       marginBottom={marginBottom}
     >

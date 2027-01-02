@@ -1,5 +1,6 @@
 import { Box, Chip, Paper, Typography } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import AdMedia from './AdMedia';
 import { adClickProps, sponsoredLabel } from './adClick';
 import type { PublicAd } from './useActiveAds';
@@ -31,6 +32,7 @@ export default function AdCard({ ad, variant = 'banner', sx }: Readonly<AdCardPr
       sx={[
         {
           ...SURFACE_SX,
+          borderRadius: `${radii.xs}px`,
           position: 'relative',
           width: '100%',
           overflow: 'hidden',

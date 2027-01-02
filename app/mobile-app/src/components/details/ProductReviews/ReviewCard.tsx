@@ -3,6 +3,7 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { AppImage } from '@/components/AppImage';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { Stars } from './Stars';
@@ -52,7 +53,7 @@ export function ReviewCard({
               key={u}
               source={{ uri: u }}
               accessibilityLabel={t('mweb.podDetails.review')}
-              style={{ width: 56, height: 56, borderRadius: 8 }}
+              style={{ width: 56, height: 56, borderRadius: radii.xs }}
             />
           ))}
         </XStack>

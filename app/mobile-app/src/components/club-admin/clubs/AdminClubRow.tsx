@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { formatCount } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
@@ -9,7 +10,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { MetricCell } from '../MetricCell';
 
-const COVER_STYLE = { width: 56, height: 56, borderRadius: 12 } as const;
+const COVER_STYLE = { width: 56, height: 56, borderRadius: radii.xs } as const;
 
 interface Props {
   club: AdminClubRowData;
@@ -41,7 +42,7 @@ export function AdminClubRow({ club, testID, onOpenPods, onEdit, onOpenHosts }: 
           <YStack
             width={56}
             height={56}
-            borderRadius={12}
+            borderRadius={radii.xs}
             alignItems="center"
             justifyContent="center"
             backgroundColor="$soft"

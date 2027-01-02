@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import {
   canWatchVenueCameraAgain,
   isVenueLiveWaiting,
@@ -64,7 +65,7 @@ export function LiveStage({ cameraId, name }: Readonly<{ cameraId: string; name:
         style={{
           width: '100%',
           aspectRatio: aspect,
-          borderRadius: 16,
+          borderRadius: radii.xs,
           overflow: 'hidden',
           backgroundColor: soft,
         }}

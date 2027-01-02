@@ -1,9 +1,12 @@
+import { ScrollView } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { CartScreen } from '@/screens/CartScreen';
 import { useCartStore, type CartLine } from '@/stores/cart.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
+const mockOrdering = { open: true, closed_product_ids: [] as string[] };
+jest.mock('@/hooks/useShopOrdering', () => ({ useShopOrdering: () => mockOrdering }));
 jest.mock('@/services/cart', () => ({
   ...jest.requireActual('@/services/cart'),
   getCartLines: jest.fn().mockResolvedValue([]),
@@ -163,5 +166,44 @@ describe('CartPodGroup line rendering', () => {
     useCartStore.setState({ lines: [line({ image_url: '' })], hydrated: true });
     renderWithProviders(<CartScreen />);
     expect(screen.getByText('Alpha Tee')).toBeOnTheScreen();
+  });
+});
+
+describe('the floating checkout bar', () => {
+  // The page's own scroll is the one that reserves room at its foot.
+  const room = () =>
+    screen
+      .UNSAFE_getAllByType(ScrollView)
+      .map((view) => view.props.contentContainerStyle?.paddingBottom)
+      .find((padding) => padding !== undefined) as number;
+
+  it('makes the scroll keep exactly its height clear, and only on the cart tab', () => {
+    useCartStore.setState({ lines: [line()], hydrated: true });
+    renderWithProviders(<CartScreen />);
+    const navOnly = room();
+    fireEvent(screen.getByTestId('cart-checkout-bar'), 'layout', {
+      nativeEvent: { layout: { height: 72 } },
+    });
+    expect(room()).toBe(navOnly + 72);
+    // The bar leaves with the cart tab, and so does the room kept for it.
+    fireEvent.press(screen.getByTestId('cart-tab-wishlist'));
+    expect(screen.queryByTestId('cart-checkout-bar')).toBeNull();
+    expect(room()).toBe(navOnly);
+  });
+});
+
+describe('CartScreen while ordering is not open', () => {
+  afterEach(() => {
+    mockOrdering.closed_product_ids = [];
+  });
+
+  it('holds the checkout while one line is view only', () => {
+    mockOrdering.closed_product_ids = ['a'];
+    useCartStore.setState({ lines: [line()], hydrated: true });
+    renderWithProviders(<CartScreen />);
+    expect(screen.getByTestId('cart-soon-note')).toBeOnTheScreen();
+    expect(screen.getByTestId('cart-checkout')).toHaveTextContent('Coming soon');
+    fireEvent.press(screen.getByTestId('cart-checkout'));
+    expect(mockNavigate).not.toHaveBeenCalledWith('ProductCheckout');
   });
 });

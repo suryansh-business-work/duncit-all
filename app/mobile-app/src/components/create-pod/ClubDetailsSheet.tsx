@@ -9,6 +9,7 @@ import { SHEET_SAFE_AREA } from '@/components/DuncitDialog/sheet-body';
 import { ClubSocialLinks } from '@/components/details/club/ClubSocialLinks';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { ClubAdminContactRow } from './ClubAdminContactRow';
 import type { CreatePodClub } from './create-pod.types';
@@ -153,7 +154,7 @@ export function ClubDetailsSheet({ club, open, onClose }: Readonly<Props>) {
                           <AppImage
                             key={item.url}
                             source={{ uri: item.url }}
-                            style={{ width: 88, height: 66, borderRadius: 16 }}
+                            style={{ width: 88, height: 66, borderRadius: radii.xs }}
                           />
                         ))}
                       </XStack>

@@ -2,6 +2,7 @@ import { Box, Card, CardActionArea, CardMedia, Chip, Stack, Typography } from '@
 import EventIcon from '@mui/icons-material/EventRounded';
 import PlaceIcon from '@mui/icons-material/PlaceOutlined';
 import SellIcon from '@mui/icons-material/SellOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { isVideoMedia, videoSourceUrl } from '@duncit/utils';
 import type { SavedPod } from './queries';
 import { usePricing } from '../../hooks/usePricing';
@@ -14,8 +15,8 @@ function formatDate(value?: string | null) {
   return formatDateTime(value);
 }
 
-/** Media sits inside the card's padding with its own 18px corners. */
-const MEDIA_SX = { width: 112, height: 63, borderRadius: '12px', flex: '0 0 auto' } as const;
+/** Media sits inside the card's padding with a photo's corners. */
+const MEDIA_SX = { width: 112, height: 63, borderRadius: `${radii.xs}px`, flex: '0 0 auto' } as const;
 
 interface Props {
   pod: SavedPod;

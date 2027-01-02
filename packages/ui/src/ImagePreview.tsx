@@ -3,6 +3,7 @@ import { Box, ButtonBase, Dialog, Link, Stack, Typography } from '@mui/material'
 import CloseIcon from '@mui/icons-material/Close';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import ZoomOutMapIcon from '@mui/icons-material/ZoomOutMap';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitRoundButton } from '@duncit/buttons';
 
 export interface ImagePreviewProps {
@@ -59,7 +60,7 @@ export function ImagePreview({ src, label, size = DEFAULT_SIZE, testId }: Readon
         sx={{
           width: size,
           height: size,
-          borderRadius: 1.5,
+          borderRadius: `${radii.xs}px`,
           overflow: 'hidden',
           border: 1,
           borderColor: 'divider',

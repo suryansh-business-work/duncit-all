@@ -4,6 +4,7 @@ import VerifiedIcon from '@mui/icons-material/Verified';
 import { DuncitButton } from '@duncit/buttons';
 import PreviewMedia from './PreviewMedia';
 import type { ClubPreviewModel } from './club-preview-model';
+import { radii } from '@duncit/auth-tokens';
 
 /**
  * The club exactly as it lands in the clubs grid — the card mWeb and the native
@@ -18,13 +19,13 @@ export default function ClubPreviewCard({ model }: Readonly<{ model: ClubPreview
       variant="outlined"
       sx={{
         width: 300,
-        borderRadius: '16px',
+        borderRadius: `${radii.xs}px`,
         overflow: 'hidden',
         boxShadow: '0 18px 42px rgba(9,7,18,0.18)',
       }}
     >
       <Box sx={{ p: 1 }}>
-        <Box sx={{ borderRadius: '16px', overflow: 'hidden' }}>
+        <Box sx={{ borderRadius: `${radii.xs}px`, overflow: 'hidden' }}>
           <PreviewMedia media={model.media[0]} title={model.name} height={154} />
         </Box>
       </Box>

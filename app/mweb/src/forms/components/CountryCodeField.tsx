@@ -1,5 +1,6 @@
 import { Controller, type Control, type FieldValues, type Path } from 'react-hook-form';
 import { Autocomplete, Box, TextField } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { COUNTRY_CODES, countryByDial, type CountryCode } from './country-codes';
 import { countryFlagUrl } from '../../utils/location-tree';
 
@@ -63,7 +64,7 @@ export default function CountryCodeField<T extends FieldValues>({
                 component="img"
                 src={countryFlagUrl(option.iso2)}
                 alt=""
-                sx={{ width: 22, height: 16, borderRadius: '4px' }}
+                sx={{ width: 22, height: 16, borderRadius: `${radii.xs}px` }}
               />
               {option.name}
               <Box component="span" sx={{ ml: 'auto', color: 'text.secondary' }}>

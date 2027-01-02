@@ -11,6 +11,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { podCardText } from '@/utils/pod-card-text';
 import { podImageUrl } from '@/utils/pod-format';
+import { radii } from '@duncit/auth-tokens';
 import { imageSourceUrl, isVideoUrl, podCoverHeight } from '@duncit/utils';
 
 /** A card's widest render in device pixels — mWeb's twin asks for the same. */
@@ -71,6 +72,7 @@ export function PodCard({
         width={width}
         height={podCoverHeight(width) + INFO_HEIGHT}
         padding={0}
+        borderRadius={radii.xs}
         borderWidth={0}
         overflow="hidden"
       >

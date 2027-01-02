@@ -30,7 +30,7 @@ function StripCard({ pod, distanceKm }: Readonly<{ pod: NearbyPodData; distanceK
         '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: -2 },
       })}
     >
-      <PodThumb pod={pod} width={THUMB_WIDTH} radius={10} />
+      <PodThumb pod={pod} width={THUMB_WIDTH} />
       <Box sx={{ minWidth: 0 }}>
         <Typography variant="body2" noWrap sx={{ fontWeight: 700 }}>
           {pod.pod_title}

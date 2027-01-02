@@ -33,7 +33,7 @@ export function PairingCodeView({
       <Text fontSize={15} color="$color" textAlign="center">
         {t('venueSmartCameras.devices.pair.qrHowTo')}
       </Text>
-      <YStack borderRadius={radii.md} overflow="hidden" opacity={expired ? 0.2 : 1}>
+      <YStack borderRadius={radii.xs} overflow="hidden" opacity={expired ? 0.2 : 1}>
         <Image
           testID="venue-smart-pair-qr"
           source={{ uri: qr }}

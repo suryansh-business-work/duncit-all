@@ -7,6 +7,7 @@ import { canWatchVenueCameraAgain, isVenueLiveWaiting, VENUE_LIVE_PATH_KEY, VENU
 import { useFloorCopy } from '../../common/copy';
 import { useWatchedCamera } from './LiveCameraProvider';
 import { frameMaxWidth, LivePicture } from './LivePicture';
+import { radii } from '@duncit/auth-tokens';
 
 /** One camera's live picture, or the one line on why there is none yet. Nothing is recorded. */
 export default function LiveStage({ name, aspect: firstAspect }: Readonly<{ name: string; aspect: number }>) {
@@ -18,7 +19,7 @@ export default function LiveStage({ name, aspect: firstAspect }: Readonly<{ name
       <Box
         role="group"
         aria-label={t('venueSmartCameras.live.picture', { vars: { name } })}
-        sx={{ position: 'relative', width: '100%', maxWidth: frameMaxWidth(aspect), aspectRatio: String(aspect), bgcolor: 'action.hover', borderRadius: 2, overflow: 'hidden' }}
+        sx={{ position: 'relative', width: '100%', maxWidth: frameMaxWidth(aspect), aspectRatio: String(aspect), bgcolor: 'action.hover', borderRadius: `${radii.xs}px`, overflow: 'hidden' }}
         data-testid="live-stage"
       >
         {view.path && picture ? <LivePicture src={picture} onAspect={setAspect} /> : null}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { XStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { AppImage } from '@/components/AppImage';
@@ -37,7 +38,7 @@ export function OfferImages({ images, testID = 'offer-images' }: Readonly<Props>
           onPress={() => setOpen(index)}
           width={THUMB}
           height={THUMB}
-          borderRadius={12}
+          borderRadius={radii.xs}
           overflow="hidden"
           backgroundColor="$soft"
           pressStyle={PRESS_STYLE.control}

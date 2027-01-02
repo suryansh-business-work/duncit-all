@@ -7,6 +7,7 @@ import PersonIcon from '@mui/icons-material/PersonOutlined';
 import PlaceIcon from '@mui/icons-material/PlaceOutlined';
 import PreviewMedia from './PreviewMedia';
 import type { PodPreviewModel } from './pod-preview-model';
+import { radii } from '@duncit/auth-tokens';
 
 /** One caption line inside the card's floating info panel. */
 function CardLine({ icon, text }: Readonly<{ icon: JSX.Element; text: string }>) {
@@ -55,7 +56,7 @@ export default function PodPreviewCard({ model }: Readonly<{ model: PodPreviewMo
         width: 268,
         height: 250,
         position: 'relative',
-        borderRadius: '20px',
+        borderRadius: `${radii.xs}px`,
         overflow: 'hidden',
         boxShadow: '0 18px 42px rgba(9,7,18,0.22)',
       }}

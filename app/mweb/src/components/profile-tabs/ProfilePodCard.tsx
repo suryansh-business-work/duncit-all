@@ -19,11 +19,11 @@ export default function ProfilePodCard({
       onClick={onOpen}
       sx={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', textAlign: 'left', minWidth: 0 }}
     >
-      <ProfilePodPhoto pod={pod} width="100%" radius={16} />
+      <ProfilePodPhoto pod={pod} width="100%" />
       <Typography noWrap sx={{ mt: 1.5, fontSize: 16, fontWeight: 700, color: 'text.primary' }}>
         {pod.pod_title}
       </Typography>
-      <Typography noWrap data-testid={`${testId}-when`} sx={MUTED_LINE}>
+      <Typography noWrap data-testid={`${testId}-when`} sx={{ ...MUTED_LINE, mt: 0.5 }}>
         {text.when}
       </Typography>
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mt: 1 }}>

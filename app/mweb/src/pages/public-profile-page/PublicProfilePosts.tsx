@@ -11,6 +11,7 @@ import {
   Typography,
 } from '@mui/material';
 import LockIcon from '@mui/icons-material/LockOutlined';
+import { radii } from '@duncit/auth-tokens';
 import PostDialog from '../profile-page/post-dialog/PostDialog';
 import PublicProfileStories, { type ProfileStory } from './PublicProfileStories';
 import { ProfilePodsPanel, ProfileTabs, useProfileTabs } from '../../components/profile-tabs';
@@ -99,7 +100,7 @@ export default function PublicProfilePosts({
     <ImageList cols={3} gap={4} sx={{ m: 0 }} data-testid="public-posts-loading">
       {['a', 'b', 'c', 'd', 'e', 'f'].map((slot) => (
         <ImageListItem key={slot}>
-          <Skeleton variant="rectangular" sx={{ width: '100%', aspectRatio: '1 / 1', borderRadius: '12px' }} />
+          <Skeleton variant="rectangular" sx={{ width: '100%', aspectRatio: '1 / 1', borderRadius: `${radii.xs}px` }} />
         </ImageListItem>
       ))}
     </ImageList>
@@ -112,7 +113,7 @@ export default function PublicProfilePosts({
       {posts.map((post: any) => (
         <ImageListItem
           key={post.id}
-          sx={{ aspectRatio: '1 / 1', overflow: 'hidden', borderRadius: '12px' }}
+          sx={{ aspectRatio: '1 / 1', overflow: 'hidden', borderRadius: `${radii.xs}px` }}
         >
           {/* A real button, so a keyboard can open the post too (2.1.1). */}
           <ButtonBase

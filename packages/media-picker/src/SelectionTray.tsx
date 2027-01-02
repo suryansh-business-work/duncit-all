@@ -2,6 +2,7 @@ import { Box, Chip, Stack, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { useTranslation } from './i18n/useTranslation';
 import CloseIcon from '@mui/icons-material/Close';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitRoundButton } from '@duncit/buttons';
 
 interface Props {
@@ -60,7 +61,7 @@ export default function SelectionTray({ urls, max, onRemove, deviceOnly }: Reado
                 flex: '0 0 auto',
                 width: 84,
                 height: 84,
-                borderRadius: '12px',
+                borderRadius: `${radii.xs}px`,
                 overflow: 'hidden',
                 border: 1,
                 borderColor: index === 0 ? 'primary.main' : 'divider',

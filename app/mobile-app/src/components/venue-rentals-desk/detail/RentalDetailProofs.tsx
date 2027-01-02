@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { rentalActorKey, type RentalProofValues } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
@@ -59,7 +60,7 @@ export function RentalDetailProofs({ detail, onAddProof }: Readonly<Props>) {
                   key={url}
                   width={THUMB}
                   height={THUMB}
-                  borderRadius="$4"
+                  borderRadius={radii.xs}
                   overflow="hidden"
                   backgroundColor="$soft"
                 >

@@ -1,4 +1,5 @@
 import { Box, Stack } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import type { Moment } from './types';
 import { usePinchZoom } from './usePinchZoom';
 
@@ -30,7 +31,7 @@ export default function MomentLightboxMedia({ moment, current, total, onSwipe }:
           src={moment.url}
           controls
           autoPlay
-          sx={{ maxWidth: '100%', maxHeight: '100%', borderRadius: '12px' }}
+          sx={{ maxWidth: '100%', maxHeight: '100%', borderRadius: `${radii.xs}px` }}
         />
       ) : (
         <Box
@@ -59,7 +60,7 @@ export default function MomentLightboxMedia({ moment, current, total, onSwipe }:
               maxWidth: '100%',
               maxHeight: '100%',
               objectFit: 'contain',
-              borderRadius: '12px',
+              borderRadius: `${radii.xs}px`,
               userSelect: 'none',
               transform: zoom.transform,
               transition: 'transform 80ms ease-out',

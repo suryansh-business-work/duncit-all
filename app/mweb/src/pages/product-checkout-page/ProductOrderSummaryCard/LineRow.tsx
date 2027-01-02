@@ -1,5 +1,6 @@
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { lineQualifiesFreeDelivery, type CartLine } from '../../../components/cart/CartContext';
 import FreeDeliveryChip from '../../../components/cart/FreeDeliveryChip';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -20,7 +21,7 @@ function LineThumb({
         width: 48,
         height: 48,
         flexShrink: 0,
-        borderRadius: '12px',
+        borderRadius: `${radii.xs}px`,
         overflow: 'hidden',
         bgcolor: 'action.hover',
         display: 'grid',

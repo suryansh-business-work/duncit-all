@@ -1,13 +1,19 @@
-import { Box, Chip, Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { radii, spacing } from '@duncit/auth-tokens';
+import { isPodPast } from '@duncit/utils';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { SURFACE_SX } from '../../../theme';
 import PodHistoryCover from '../PodHistoryCover';
-import { STATUS_CHIP } from '../statusChip';
-import type { PodHistoryItem } from '../queries';
+import StatusPill from '../StatusPill';
+import { statusTone } from '../statusTone';
+import type { BookingPayment, BookingTicket, PodHistoryItem } from '../queries';
+import BookingFacts from './BookingFacts';
+import BookingTicketStub from './BookingTicketStub';
 
 interface Props {
   item: PodHistoryItem;
+  ticket: BookingTicket | null;
+  payment: BookingPayment | null;
   imageUrl: string | undefined;
   statusLabel: string;
   refundText: string;
@@ -17,9 +23,12 @@ interface Props {
   priceCaption: string;
 }
 
-/** The booking's photo with its status, then title, date, price and chips. */
+/** The booking drawn as its ticket: photo and state, the facts, then the code
+ * for the door while the pod is still to come. */
 export default function PodHistorySummaryCard({
   item,
+  ticket,
+  payment,
   imageUrl,
   statusLabel,
   refundText,
@@ -29,8 +38,8 @@ export default function PodHistorySummaryCard({
   priceCaption,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const pod = item.pod;
-  const seats = item.seats ?? 1;
+  const past = isPodPast(item.pod?.pod_date_time);
+  const qr = item.status === 'JOINED' && !past ? ticket?.qr_token_image : undefined;
   return (
     /* The tour's first step. It lives here and not on the history LIST
         because the ticket and back-out controls only exist on this page — and
@@ -39,56 +48,56 @@ export default function PodHistorySummaryCard({
     <Box
       data-tour="booking-summary"
       data-testid="ph-summary-card"
-      sx={{ ...SURFACE_SX, borderRadius: `${radii.xl}px`, overflow: 'hidden' }}
+      sx={{ ...SURFACE_SX, borderRadius: `${radii.xs}px`, overflow: 'hidden' }}
     >
       {/* "Visited" once the pod has happened — "Joined" is a promise about
           something still ahead. */}
       <PodHistoryCover src={imageUrl} testId="ph-cover">
-        <Chip size="small" color={STATUS_CHIP[item.status].color} label={statusLabel} data-testid="ph-status-chip" />
+        <StatusPill onPhoto testId="ph-status-chip" tone={statusTone(item.status, past)} label={statusLabel} />
       </PodHistoryCover>
-      <Stack spacing={0.5} sx={{ p: `${spacing.card}px` }}>
-        <Typography component="h1" data-testid="ph-summary-title" sx={{ fontSize: 20, fontWeight: 700, lineHeight: 1.3 }}>
-          {pod?.pod_title ?? t('mweb.podHistory.podDetailsTitle')}
+      <Box sx={{ p: `${spacing.card}px` }}>
+        <Typography
+          component="h2"
+          data-testid="ph-summary-title"
+          sx={{ fontSize: 21, lineHeight: '28px', fontWeight: 700 }}
+        >
+          {item.pod?.pod_title ?? t('mweb.podHistory.podDetailsTitle')}
         </Typography>
-        <Typography variant="body2" data-testid="ph-summary-date" sx={{ color: 'text.secondary' }}>
-          {dateText}
-        </Typography>
-        <Typography variant="body2" data-testid="ph-summary-price" sx={{ color: 'text.secondary' }}>
-          {priceCaption}
-        </Typography>
+        <BookingFacts
+          item={item}
+          ticket={ticket}
+          payment={payment}
+          dateText={dateText}
+          priceCaption={priceCaption}
+          past={past}
+        />
         {/* No refund state at all unless one is actually in play, and the word
             comes from the request rather than the booking — the booking's own
             copy is never written for a partial. */}
-        {(showRefundState || coinsRefunded > 0 || seats > 1) && (
-          <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, pt: 0.5 }}>
+        {(showRefundState || coinsRefunded > 0) && (
+          <Stack
+            direction="row"
+            sx={{
+              flexWrap: 'wrap',
+              gap: `${spacing.sm}px`,
+              mt: `${spacing.md}px`,
+            }}
+          >
             {showRefundState && (
-              <Chip
-                size="small"
-                variant="outlined"
-                label={t('mweb.podHistory.refundChip', { vars: { status: refundText } })}
-                data-testid="ph-refund-chip"
+              <StatusPill
+                testId="ph-refund-chip"
+                label={t('mweb.podHistory.refundChip', {
+                  vars: { status: refundText },
+                })}
               />
             )}
             {coinsRefunded > 0 && (
-              <Chip
-                size="small"
-                variant="outlined"
-                label={`${t('mweb.coin.refundCoins')}: ${coinsRefunded}`}
-                data-testid="ph-coins-chip"
-              />
-            )}
-            {seats > 1 && (
-              <Chip
-                size="small"
-                color="primary"
-                variant="outlined"
-                label={t('mweb.podHistory.seatsChip', { vars: { count: seats } })}
-                data-testid="ph-seats-chip"
-              />
+              <StatusPill testId="ph-coins-chip" label={`${t('mweb.coin.refundCoins')}: ${coinsRefunded}`} />
             )}
           </Stack>
         )}
-      </Stack>
+        {qr && <BookingTicketStub qr={qr} seats={item.seats ?? 1} />}
+      </Box>
     </Box>
   );
 }

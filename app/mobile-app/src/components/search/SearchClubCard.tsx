@@ -10,6 +10,7 @@ import { ScrollRail } from '@/components/ScrollRail';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useClubFollow } from '@/hooks/useFollow';
 import type { SearchClubResult } from '@/hooks/useSearch';
+import { radii } from '@duncit/auth-tokens';
 import { coverImageUrl } from '@duncit/utils';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -71,7 +72,7 @@ export function SearchClubCard({ result, categoryName, onOpenClub, onOpenPod }: 
             <YStack
               width={52}
               height={52}
-              borderRadius={12}
+              borderRadius={radii.xs}
               overflow="hidden"
               backgroundColor="$soft"
               alignItems="center"

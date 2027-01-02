@@ -5,6 +5,7 @@ import { AppImage } from '@/components/AppImage';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { ProductSpec } from '@/utils/product-specs';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { variantLabel, type Variant } from './types';
 
@@ -85,7 +86,7 @@ export function ProductGallery({
             onPress={() => onZoom(imageIndex)}
             width={slide}
             height={slide}
-            borderRadius={24}
+            borderRadius={radii.xs}
             overflow="hidden"
             backgroundColor="$soft"
           >

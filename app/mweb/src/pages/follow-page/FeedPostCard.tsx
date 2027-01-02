@@ -4,6 +4,7 @@ import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutlineRounded'
 import FavoriteIcon from '@mui/icons-material/FavoriteRounded';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorderRounded';
 import GroupsIcon from '@mui/icons-material/Groups';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitIconButton } from '@duncit/buttons';
 import ContentActionsMenu from '../../components/content-report/ContentActionsMenu';
 import { formatDistanceToNow } from 'date-fns';
@@ -19,12 +20,12 @@ interface FeedPostCardProps {
   onReport?: (postId: string) => void;
 }
 
-/** The media sits inset in the card with its own 18px corners. */
+/** The media sits inset in the card with a photo's corners. */
 const MEDIA_SX = {
   width: 'calc(100% - 24px)',
   mx: 1.5,
   maxHeight: 440,
-  borderRadius: '18px',
+  borderRadius: `${radii.xs}px`,
   display: 'block',
 } as const;
 

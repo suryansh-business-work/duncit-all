@@ -3,6 +3,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlined';
 import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
 import PeopleOutlineIcon from '@mui/icons-material/PeopleOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { venueCardFacts, venueImages, type VenueCardFact, type VenueHostTerms } from '@duncit/utils';
 import CategoryPill from '../../components/CategoryPill';
 import VenueCardMedia from './VenueCardMedia';
@@ -24,6 +25,7 @@ export interface ExploreVenue {
   gallery?: string[] | null;
   city?: string | null;
   locality?: string | null;
+  state?: string | null;
   amenities?: string[] | null;
   pod_count?: number | null;
 }
@@ -37,13 +39,13 @@ export default function VenueExploreCard({
   terms,
 }: Readonly<{ venue: ExploreVenue; onOpen: () => void; terms?: VenueHostTerms }>) {
   const { t } = useTranslation();
-  const location = [venue.locality, venue.city].filter(Boolean).join(' · ');
+  const location = [venue.locality, venue.city, venue.state].filter(Boolean).join(' · ');
   const facts = venueCardFacts(venue, t);
   const label = [venue.venue_name, venue.venue_type, location, ...facts.map((fact) => fact.text)]
     .filter(Boolean)
     .join(', ');
   return (
-    <Card sx={{ p: 0, border: 0, overflow: 'hidden' }}>
+    <Card sx={{ p: 0, border: 0, overflow: 'hidden', borderRadius: `${radii.xs}px` }}>
       {/* The slider owns its own taps (arrows must not navigate), so it sits
           outside the action area rather than inside it. */}
       <Box sx={{ position: 'relative' }}>

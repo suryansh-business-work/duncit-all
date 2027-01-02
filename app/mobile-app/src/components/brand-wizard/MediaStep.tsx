@@ -1,6 +1,7 @@
 import { useWatch } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
 import { FieldLabel } from '@/components/Field';
@@ -49,7 +50,7 @@ function MediaSlot({ slot, form, locked }: Readonly<SlotProps>) {
       <FieldLabel label={label} required={slot.id === 'logo'} testID={testID} />
       {url ? (
         <YStack
-          borderRadius={16}
+          borderRadius={radii.xs}
           overflow="hidden"
           backgroundColor="$soft"
           width={slot.id === 'logo' ? 120 : '100%'}

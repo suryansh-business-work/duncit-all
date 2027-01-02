@@ -2,6 +2,7 @@ import { useWindowDimensions } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { coverImageUrl, POD_COVER_RATIO } from '@duncit/utils';
 
@@ -45,7 +46,7 @@ export function ClubCard({
   const verified = club.is_verified ? t('mweb.explore.verifiedClub') : '';
 
   return (
-    <SurfaceCard padding={0} borderWidth={0} overflow="hidden">
+    <SurfaceCard borderRadius={radii.xs} padding={0} borderWidth={0} overflow="hidden">
       <PressScale
         testID={`club-card-${club.club_id}`}
         accessibilityLabel={[club.club_name, verified, meta].filter(Boolean).join(', ')}

@@ -2,6 +2,7 @@ import { Box, Card, Stack, Typography } from '@mui/material';
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton, DuncitRoundButton } from '@duncit/buttons';
 import { wishlistKey } from '@duncit/utils';
 import { useNavigate } from 'react-router';
@@ -30,7 +31,7 @@ function WishlistRow({ item, priceFormat, onMoveToCart, onRemove }: Readonly<Row
       sx={{ py: 1.5, alignItems: 'flex-start' }}
       data-testid={`wishlist-item-${key}`}
     >
-      <Box sx={{ width: 64, height: 64, borderRadius: '12px', overflow: 'hidden', flex: '0 0 auto', bgcolor: 'action.hover' }}>
+      <Box sx={{ width: 64, height: 64, borderRadius: `${radii.xs}px`, overflow: 'hidden', flex: '0 0 auto', bgcolor: 'action.hover' }}>
         {item.image_url && (
           <Box component="img" src={item.image_url} alt={item.product_name} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         )}

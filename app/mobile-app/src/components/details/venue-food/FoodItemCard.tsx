@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { DISABLED_OPACITY, PRESS_STYLE } from '@duncit/buttons-native';
 import { FOOD_ORDER_LIMITS, type VenueFoodItem } from '@duncit/utils';
 
@@ -47,7 +48,7 @@ function Thumb({ item }: Readonly<Pick<Props, 'item'>>) {
       <YStack
         width={THUMB_SIZE}
         height={THUMB_SIZE}
-        borderRadius={16}
+        borderRadius={radii.xs}
         backgroundColor="$soft"
         alignItems="center"
         justifyContent="center"
@@ -61,7 +62,7 @@ function Thumb({ item }: Readonly<Pick<Props, 'item'>>) {
       testID={`food-item-image-${item.id}`}
       width={THUMB_SIZE}
       height={THUMB_SIZE}
-      borderRadius={16}
+      borderRadius={radii.xs}
       backgroundColor="$soft"
       overflow="hidden"
     >

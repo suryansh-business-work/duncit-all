@@ -1,6 +1,7 @@
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ImageNotSupportedIcon from '@mui/icons-material/ImageNotSupported';
 import { Box, Card, CardActionArea, Chip, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import {
   podProductBlurb,
   podProductImage,
@@ -51,7 +52,7 @@ export default function ProductCard({ product, selected, added, onSelect, t }: R
             sx={{
               position: 'relative',
               height: 132,
-              borderRadius: 2,
+              borderRadius: `${radii.xs}px`,
               bgcolor: 'action.hover',
               display: 'flex',
               alignItems: 'center',

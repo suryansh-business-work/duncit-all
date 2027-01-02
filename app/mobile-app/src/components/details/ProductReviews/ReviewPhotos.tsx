@@ -8,6 +8,7 @@ import type { useMediaUpload } from '@/hooks/useMediaUpload';
 import type { MobileUploadSettings } from '@/hooks/useUploadSettings';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 type ReviewUpload = ReturnType<typeof useMediaUpload>;
@@ -36,7 +37,7 @@ export function ReviewPhotos({
               key={u}
               source={{ uri: u }}
               accessibilityLabel={t('mweb.podDetails.review')}
-              style={{ width: 56, height: 56, borderRadius: 8 }}
+              style={{ width: 56, height: 56, borderRadius: radii.xs }}
             />
           ))}
         </XStack>

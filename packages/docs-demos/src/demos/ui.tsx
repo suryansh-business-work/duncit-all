@@ -28,6 +28,7 @@ import { MuiIconPickerDemo, type MuiIconPickerMock } from './ui/MuiIconPickerDem
 import { CHRISTMAS_MOCK, OccasionDemo, type OccasionMock } from './ui/OccasionDemo';
 import { guideKitDemo } from './ui/GuideKitDemo';
 import { brandSocialDemo } from './ui/BrandSocialDemo';
+import { floatingBarDemo } from './ui/FloatingBarDemo';
 import { actionsMenuDemo } from './ui/ActionsMenuDemo';
 import { DictationDemo, type DictationMock } from './ui/DictationDemo';
 
@@ -256,4 +257,5 @@ export default defineDemos('ui', [
   }),
   guideKitDemo,
   brandSocialDemo,
+  floatingBarDemo,
 ]);

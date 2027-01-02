@@ -2,6 +2,7 @@ import AddIcon from '@mui/icons-material/Add';
 import ImageNotSupportedIcon from '@mui/icons-material/ImageNotSupported';
 import RemoveIcon from '@mui/icons-material/Remove';
 import { Alert, Box, Chip, Divider, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import {
   clampPodProductQty,
@@ -53,7 +54,7 @@ export default function SelectionPanel({
           <Box
             sx={{
               height: 160,
-              borderRadius: 2,
+              borderRadius: `${radii.xs}px`,
               bgcolor: 'action.hover',
               display: 'flex',
               alignItems: 'center',

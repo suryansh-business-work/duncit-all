@@ -12,6 +12,7 @@ import { PublicEcommBrandDocument } from '@/graphql/details';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { useLoadingRegion } from '@/components/Skeleton';
 
@@ -50,7 +51,7 @@ export function BrandDetailSheet({
         {brand.cover_image_url ? (
           <AppImage
             source={{ uri: brand.cover_image_url }}
-            style={{ width: '100%', height: 128, borderRadius: 14 }}
+            style={{ width: '100%', height: 128, borderRadius: radii.xs }}
             resizeMode="cover"
           />
         ) : null}
@@ -58,7 +59,7 @@ export function BrandDetailSheet({
           <YStack
             width={54}
             height={54}
-            borderRadius={14}
+            borderRadius={radii.xs}
             overflow="hidden"
             backgroundColor="$soft"
             alignItems="center"

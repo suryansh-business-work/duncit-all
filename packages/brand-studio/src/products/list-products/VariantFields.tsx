@@ -2,6 +2,7 @@ import { Box, Chip, Stack } from '@mui/material';
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { type Control, type Path, type UseFormSetValue, type UseFormWatch } from 'react-hook-form';
 import { RhfTextField } from '@duncit/forms';
@@ -23,7 +24,7 @@ function VariantImages({ images, onAdd, onRemove }: Readonly<VariantImagesProps>
       {images.length > 0 && (
         <Box sx={{ display: 'grid', gap: 1, gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(4, 1fr)' } }}>
           {images.map((url) => (
-            <Box key={url} sx={{ position: 'relative', borderRadius: 2, overflow: 'hidden', border: 1, borderColor: 'divider' }}>
+            <Box key={url} sx={{ position: 'relative', borderRadius: `${radii.xs}px`, overflow: 'hidden', border: 1, borderColor: 'divider' }}>
               <Box component="img" src={url} alt={t('partners.listProductsPage.variant')} sx={{ width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block' }} />
               <DuncitIconButton
                 size="small"

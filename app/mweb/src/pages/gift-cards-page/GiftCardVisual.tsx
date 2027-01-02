@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Box, Stack } from '@mui/material';
 import ReplayIcon from '@mui/icons-material/Replay';
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import { motion } from '@duncit/auth-tokens';
+import { motion, radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
-import { formatMoney, GIFT_CARD_RATIO, giftCardArtwork } from '@duncit/utils';
+import { formatMoney, GIFT_CARD_RATIO, giftCardArtwork, MEDIA_SCRIM } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { REDUCED_MOTION, transformEase } from '../../theme/motion';
 import GiftCardBack from './GiftCardBack';
@@ -28,6 +28,8 @@ interface GiftCardVisualProps {
   code?: string;
   /** What the foil says on a card with no code to scratch for. */
   sealedLabel?: string;
+  /** How long the card lasts, named on the back when known. */
+  validityMonths?: number;
   /** Dense variant for option tiles. Never flips: the tile is itself a button,
    * so a second control inside it would fight the tap. */
   compact?: boolean;
@@ -49,6 +51,8 @@ const faceSx = (shown: boolean) => ({
   minWidth: 0,
   minHeight: CARD_MIN_HEIGHT,
   backfaceVisibility: 'hidden',
+  borderRadius: `${radii.xs}px`,
+  boxShadow: `0 14px 30px ${MEDIA_SCRIM.control}`,
   visibility: shown ? 'visible' : 'hidden',
   transition: `visibility 0s linear ${HALF_FLIP}ms`,
   [REDUCED_MOTION]: { transition: 'none' },
@@ -64,6 +68,7 @@ export default function GiftCardVisual({
   artworkBackUrl,
   code,
   sealedLabel,
+  validityMonths,
   compact = false,
   testId,
   ...face
@@ -104,6 +109,7 @@ export default function GiftCardVisual({
               amountLabel={formatMoney(face.amount, { symbol: face.currencySymbol })}
               code={code}
               sealedLabel={sealedLabel}
+              validityMonths={validityMonths}
               revealed={revealed}
               onReveal={() => setRevealed(true)}
             />

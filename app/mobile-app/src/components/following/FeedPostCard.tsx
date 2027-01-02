@@ -9,6 +9,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import type { FeedPost } from '@/hooks/useFollowingFeed';
 import { formatDateTime } from '@/utils/date-format';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { REPORT_COPY } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -112,7 +113,7 @@ export function FeedPostCard({
       ) : null}
 
       {post.image_url ? (
-        <YStack marginHorizontal={12} borderRadius={18} overflow="hidden" backgroundColor="$soft">
+        <YStack marginHorizontal={12} borderRadius={radii.xs} overflow="hidden" backgroundColor="$soft">
           <AppImage
             testID={`feed-media-${post.id}`}
             source={{ uri: post.image_url }}

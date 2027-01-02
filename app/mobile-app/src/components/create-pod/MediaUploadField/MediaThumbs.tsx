@@ -1,6 +1,7 @@
 import { AppImage } from '@/components/AppImage';
 import { MaterialIcons } from '@expo/vector-icons';
 import { XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { isVideoUrl } from '@duncit/utils';
 
 import { useTranslation } from '@/hooks/useTranslation';
@@ -21,7 +22,7 @@ export function MediaThumbs({
           testID={`media-thumb-${url}`}
           width={84}
           height={84}
-          borderRadius={16}
+          borderRadius={radii.xs}
           overflow="hidden"
           backgroundColor="$soft"
           alignItems="center"

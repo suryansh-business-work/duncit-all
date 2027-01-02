@@ -3,6 +3,7 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { AppImage } from '@/components/AppImage';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 interface Props {
@@ -56,7 +57,7 @@ export function SelectionTray({ urls, max, onRemove, deviceOnly = false }: Reado
               key={url}
               width={72}
               height={72}
-              borderRadius={12}
+              borderRadius={radii.xs}
               overflow="hidden"
               borderWidth={index === 0 ? 2 : 1}
               borderColor={index === 0 ? '$primary' : '$borderColor'}

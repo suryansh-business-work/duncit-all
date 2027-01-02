@@ -1,5 +1,6 @@
 import { Linking } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import type { ChallengeEntry } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
@@ -38,7 +39,7 @@ export function EntryGallery({ entries, names, canRemove, onRemove, busy }: Read
               <AppImage
                 accessibilityLabel={t('mweb.challenge.tools.entryBy', { vars: { name } })}
                 source={{ uri: entry.media_url }}
-                style={{ width: '100%', height: 220, borderRadius: 12 }}
+                style={{ width: '100%', height: 220, borderRadius: radii.xs }}
                 resizeMode="cover"
               />
             ) : (

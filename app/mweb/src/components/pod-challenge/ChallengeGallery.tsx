@@ -1,6 +1,7 @@
 import { Box, Stack, Typography } from '@mui/material';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { videoSourceUrl, type ChallengeEntry } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -16,7 +17,7 @@ interface Props {
   busy: boolean;
 }
 
-const IMAGE_SX = { width: '100%', maxHeight: 280, borderRadius: 1, display: 'block', bgcolor: 'action.hover', objectFit: 'contain' } as const;
+const IMAGE_SX = { width: '100%', maxHeight: 280, borderRadius: `${radii.xs}px`, display: 'block', bgcolor: 'action.hover', objectFit: 'contain' } as const;
 
 /**
  * A photo shows inline. A video or audio piece is a competitor's own upload

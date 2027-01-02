@@ -1,5 +1,6 @@
 import { Box, CircularProgress, ImageListItem, ImageListItemBar, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from './i18n/useTranslation';
 import { activateOnKey } from './activateOnKey';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
@@ -35,7 +36,7 @@ export default function PexelsPhotoCard({
       data-testid="media-pexels-photo"
       sx={{
         cursor: 'pointer',
-        borderRadius: 1,
+        borderRadius: `${radii.xs}px`,
         overflow: 'hidden',
         opacity: anyImporting && !importing ? 0.5 : 1,
         position: 'relative',

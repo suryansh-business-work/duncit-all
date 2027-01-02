@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Box, Rating, Stack, TextField, Typography } from '@mui/material';
 import ThumbUpAltIcon from '@mui/icons-material/ThumbUpAlt';
 import ThumbDownAltIcon from '@mui/icons-material/ThumbDownAlt';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import type { Review } from './queries';
@@ -44,7 +45,7 @@ export default function ReviewRow({
               component="img"
               src={u}
               alt={t('partners.listProductsPage.review')}
-              sx={{ width: 56, height: 56, borderRadius: 1, objectFit: 'cover' }}
+              sx={{ width: 56, height: 56, borderRadius: `${radii.xs}px`, objectFit: 'cover' }}
             />
           ))}
         </Stack>

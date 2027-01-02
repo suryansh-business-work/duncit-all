@@ -3,6 +3,7 @@ import { useMutation } from '@apollo/client/react';
 import { Alert, Box, Link, Stack, Typography } from '@mui/material';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import DownloadIcon from '@mui/icons-material/Download';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
 import { parseApiError } from '@duncit/utils';
@@ -77,7 +78,7 @@ export default function PodBannerRow({ pod }: Readonly<{ pod: BannerPod }>) {
                 alt={t('shell.podBanners.slideAlt', {
                   vars: { n: index + 1, title: pod.pod_title },
                 })}
-                sx={{ width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', borderRadius: 1.5 }}
+                sx={{ width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', borderRadius: `${radii.xs}px` }}
               />
               <Link
                 href={slide.url}

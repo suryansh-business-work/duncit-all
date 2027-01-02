@@ -8,6 +8,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { LocationItem } from '@/stores/location.store';
 import { clubCountLabel } from '@/utils/location-tree';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { showsWaitlist } from '@duncit/utils';
 
@@ -51,7 +52,7 @@ function CityTile({
       width={132}
       height={124}
       justifyContent="flex-end"
-      borderRadius={18}
+      borderRadius={radii.xs}
       borderWidth={2}
       borderColor={active ? '$primary' : 'transparent'}
       backgroundColor="$surface"

@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { Text, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { coverImageUrl } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -31,7 +32,7 @@ export function PodClubCard({
         aria-label={[club.club_name, t('mweb.podDetails.viewClub')].filter(Boolean).join(', ')}
         onPress={onOpenClub}
         height={144}
-        borderRadius={24}
+        borderRadius={radii.xs}
         overflow="hidden"
         justifyContent="flex-end"
         backgroundColor="$primary"

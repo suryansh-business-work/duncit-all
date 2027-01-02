@@ -1,4 +1,5 @@
 import { Box } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import PodCardMedia from '../../pages/home-page/PodCardMedia';
 import type { ProfilePod } from './profilePodText';
 
@@ -6,8 +7,7 @@ import type { ProfilePod } from './profilePodText';
 export default function ProfilePodPhoto({
   pod,
   width,
-  radius,
-}: Readonly<{ pod: ProfilePod; width: number | string; radius: number }>) {
+}: Readonly<{ pod: ProfilePod; width: number | string }>) {
   const first = pod.pod_images_and_videos?.[0];
   const media = first ? { url: first.url, type: first.type ?? '' } : null;
   return (
@@ -17,7 +17,7 @@ export default function ProfilePodPhoto({
         flex: '0 0 auto',
         width,
         aspectRatio: '16 / 9',
-        borderRadius: `${radius}px`,
+        borderRadius: `${radii.xs}px`,
         overflow: 'hidden',
         bgcolor: 'action.hover',
       }}

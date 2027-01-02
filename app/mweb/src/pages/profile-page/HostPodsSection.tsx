@@ -13,6 +13,7 @@ import {
 } from '@mui/material';
 import EventIcon from '@mui/icons-material/Event';
 import { useNavigate } from 'react-router';
+import { radii } from '@duncit/auth-tokens';
 import { formatDateTime } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -68,7 +69,7 @@ export default function HostPodsSection({ pods, loading }: Readonly<HostPodsSect
               }
             >
               <ListItemAvatar>
-                <Avatar src={cover || undefined} alt="" variant="rounded" sx={{ width: 72, height: 40, mr: 1.5, borderRadius: '8px', '& img': { objectFit: 'contain' } }}>
+                <Avatar src={cover || undefined} alt="" variant="rounded" sx={{ width: 72, height: 40, mr: 1.5, borderRadius: `${radii.xs}px`, '& img': { objectFit: 'contain' } }}>
                   <EventIcon fontSize="small" />
                 </Avatar>
               </ListItemAvatar>

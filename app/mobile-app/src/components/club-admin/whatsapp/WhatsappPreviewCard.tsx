@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
 import { NoticeCard } from '@/components/attendance/NoticeCard';
@@ -15,7 +16,7 @@ interface Props {
   canTest: boolean;
 }
 
-const BANNER_STYLE = { width: '100%', aspectRatio: 16 / 9, borderRadius: 16 } as const;
+const BANNER_STYLE = { width: '100%', aspectRatio: 16 / 9, borderRadius: radii.xs } as const;
 
 /** A message as it would be posted, line breaks kept. */
 function MessageBox({ text, testID }: Readonly<{ text: string; testID: string }>) {

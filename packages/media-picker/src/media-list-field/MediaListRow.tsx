@@ -3,6 +3,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ImageIcon from '@mui/icons-material/Image';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitIconButton } from '@duncit/buttons';
 import { useTranslation } from '../i18n/useTranslation';
 
@@ -73,7 +74,7 @@ export default function MediaListRow({
             width: 56,
             height: 56,
             objectFit: 'cover',
-            borderRadius: 0.5,
+            borderRadius: `${radii.xs}px`,
             bgcolor: 'common.black',
           }}
         />
@@ -86,7 +87,7 @@ export default function MediaListRow({
             width: 56,
             height: 56,
             objectFit: 'cover',
-            borderRadius: 0.5,
+            borderRadius: `${radii.xs}px`,
             bgcolor: 'action.hover',
           }}
         />

@@ -1,3 +1,5 @@
+import { radii } from '@duncit/auth-tokens';
+
 export const addressParts = (venue: any) => [
   venue.address_line1,
   venue.address_line2,
@@ -19,4 +21,4 @@ export const ROUND_BTN_SX = {
 } as const;
 
 /** Hero inside the page padding with the calm 24px corners (native twin). */
-export const HERO_SX = { width: '100%', height: { xs: 240, sm: 360 }, borderRadius: '24px', overflow: 'hidden' } as const;
+export const HERO_SX = { width: '100%', height: { xs: 240, sm: 360 }, borderRadius: `${radii.xs}px`, overflow: 'hidden' } as const;

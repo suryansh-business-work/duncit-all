@@ -84,6 +84,8 @@ const CONFIRM_FIELDS = new Set([
   'setLearningVideosStatus',
   // Approving puts a pod at a host's own venue on sale; rejecting sends it back to the host.
   'decideHostVenueReview',
+  // Mints a discount code and pushes it to members' phones at once; the console asks first too.
+  'sendTimedOffer',
   // Sends ₹1 to a partner's saved bank account or UPI ID through Razorpay: real money leaves Duncit.
   'startRecordBankCheck',
   // Not accepting gives up the caller's own paid booking: the seat, the ticket and its unsent products go.
@@ -659,6 +661,10 @@ const OUTWARD_FIELDS = new Set([
   'retryNotetakerDelivery',
   // Mints a discount code and pushes it to members' phones at once: it cannot be unsent.
   'sendTimedOffer',
+  // The host is told the decision on their external venue.
+  'decideHostVenueReview',
+  // Asks Google and the AI about the place again.
+  'recheckHostVenueReview',
 ]);
 
 export function riskOf(kind: OperationKind, fieldName: string): ToolRisk {

@@ -16,10 +16,18 @@ export const TIMED_OFFER_DOCS: FieldDocs = {
       'Loyalty: create a coupon that ends after the given minutes and push it to members at once, with a countdown. It reaches real phones and cannot be unsent: confirm the audience, the code, the discount and the duration with the user first.',
     args: {
       input: 'The whole offer.',
-      'input.request_key': 'A new random id for this send (8 to 64 characters). Reuse it only to retry the same send.',
+      'input.request_key': {
+        text: 'A new random id for this send. Reuse it only to retry the same send.',
+        minLength: TIMED_OFFER_LIMITS.requestKeyMin,
+        maxLength: TIMED_OFFER_LIMITS.requestKeyMax,
+      },
       'input.title': { text: 'The notification title members read.', maxLength: TIMED_OFFER_LIMITS.titleMax },
       'input.message': { text: 'The notification text. The code and the expiry are added after it.', maxLength: TIMED_OFFER_LIMITS.messageMax },
-      'input.code': 'A new coupon code, 3 to 30 characters of A-Z, 0-9, - or _.',
+      'input.code': {
+        text: 'A new coupon code, 3 to 30 characters of A-Z, 0-9, - or _, starting with a letter or digit.',
+        minLength: 3,
+        maxLength: 30,
+      },
       'input.discount_pct': { text: 'Percent off the order.', minimum: 1, maximum: 100 },
       'input.duration_minutes': {
         text: 'How long the offer runs from now, in minutes.',
@@ -29,9 +37,9 @@ export const TIMED_OFFER_DOCS: FieldDocs = {
       'input.audience': 'ALL active members, one CITY (give location_id), or chosen MEMBERS (give member_ids). Only they can use the code unless ALL.',
       'input.location_id': 'With audience CITY: a location id from the locations tool.',
       'input.member_ids': `With audience MEMBERS: user ids, at most ${TIMED_OFFER_LIMITS.membersMax}.`,
-      'input.per_user_limit': 'Uses per member. No limit when left out.',
-      'input.max_uses': 'Uses across everyone. No limit when left out.',
-      'input.min_order_amount': 'The smallest order the code applies to, in rupees.',
+      'input.per_user_limit': { text: 'Uses per member. No limit when left out.', minimum: 1 },
+      'input.max_uses': { text: 'Uses across everyone. No limit when left out.', minimum: 1 },
+      'input.min_order_amount': { text: 'The smallest order the code applies to, in rupees.', minimum: 0 },
     },
   },
 };

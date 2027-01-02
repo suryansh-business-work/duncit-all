@@ -498,3 +498,25 @@ describe('MCP coverage audit against the CA tax review pack: settings that decid
     }
   });
 });
+
+describe('external venues and timed offers', () => {
+  it('asks the person before an offer is pushed to phones or a venue is decided', () => {
+    for (const field of ['sendTimedOffer', 'decideHostVenueReview']) {
+      expect(needsConfirmation('MUTATION', field)).toBe(true);
+      expect(reachesOutside('MUTATION', field)).toBe(true);
+      expect(riskOf('MUTATION', field)).toBe('WRITE');
+    }
+  });
+
+  it('says running the venue checks again reaches outside, without a confirmation the console does not ask for', () => {
+    expect(reachesOutside('MUTATION', 'recheckHostVenueReview')).toBe(true);
+    expect(needsConfirmation('MUTATION', 'recheckHostVenueReview')).toBe(false);
+  });
+
+  it('leaves the reads of both unconfirmed', () => {
+    for (const field of ['timedOffersTable', 'hostVenueReview', 'externalVenuesTable']) {
+      expect(needsConfirmation('QUERY', field)).toBe(false);
+      expect(reachesOutside('QUERY', field)).toBe(false);
+    }
+  });
+});

@@ -337,7 +337,7 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
     summary:
       'Super Admin or Finance Manager (not a City Admin): change the platform-wide finance settings: fees, GST, default commissions, payout cycle, refund days, invoice identity and templates. Only the fields sent change. They apply from the next checkout, settlement or payout; settled pods keep theirs.',
     args: {
-      input: 'Only the fields sent change; null is ignored.',
+      input: 'Only the fields sent change; null is ignored, except on default_own_venue_commission_pct.',
       'input.platform_fee_pct': pct("Duncit's platform fee percent on every ticket, 0 to 50.", 50),
       'input.gst_pct': pct(
         'GST percent on tickets, 0 to 50. Government tax, never Duncit revenue. Charged only while GST registration is on (updateGstRegistration). A kind of payment switched on in updateGstSetup is charged at its own rate instead.',

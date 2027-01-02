@@ -9,6 +9,10 @@ import { resolvers, typeDefsByModule } from '@modules/index';
 import { OFFER_LIMITS } from '@modules/engagement/commissionOffer/commissionOffer.validator';
 import { OFFER_TABLE } from '@modules/engagement/commissionOffer/commissionOffer.tables';
 import { MAX_CHUNKS } from '@modules/platform/uploadedFile/uploadSession.service';
+import { createCouponSchema } from '@modules/finance/coupon/coupon.validator';
+import { sendTimedOfferSchema } from '@modules/finance/coupon/timedOffer.validator';
+import { cleanDecision } from '@modules/venues/hostVenue/hostVenue.decision';
+import { cleanHostVenue } from '@modules/venues/hostVenue/hostVenue.input';
 import { getCatalog, registerCatalogSource } from '../../catalog/catalog';
 import { FIELD_DOCS, fieldDocOf, missingPaths, withFieldDoc } from '../../catalog/field-docs';
 import type { JsonSchema, ToolInputSchema } from '../../catalog/json-schema';
@@ -235,5 +239,108 @@ describe('tools touched by the GST setup, the store without coins and the door Q
     const tan = tool(key).inputSchema.properties.input.properties?.tan;
     expect(tan?.description).toContain('4 letters, 5 digits, 1 letter');
     expect(tan?.maxLength).toBeGreaterThan(10);
+  });
+});
+
+/** The problems schema-check finds with a write to this tool, as `kind:path`. */
+const refused = (key: string, args: Record<string, unknown>) =>
+  checkArguments(tool(key).inputSchema, args, true).map((problem) => `${problem.kind}:${problem.path}`);
+
+describe('a timed offer', () => {
+  const offer = {
+    request_key: 'offer-2027-01-02',
+    title: 'Weekend offer',
+    message: 'Twenty percent off every pod',
+    code: 'WEEKEND20',
+    discount_pct: 20,
+    duration_minutes: 120,
+    audience: 'ALL',
+    per_user_limit: 1,
+    max_uses: 100,
+    min_order_amount: 0,
+  };
+  const send = (over: Record<string, unknown>) => refused('MUTATION:sendTimedOffer', { input: { ...offer, ...over } });
+  const serverTakes = (over: Record<string, unknown>) => {
+    const input = { ...offer, ...over };
+    return (
+      sendTimedOfferSchema.safeParse(input).success &&
+      createCouponSchema.safeParse({ ...input, description: input.title, scope: 'GLOBAL' }).success
+    );
+  };
+
+  it('is accepted when the server accepts it', () => {
+    expect(send({})).toEqual([]);
+    expect(serverTakes({})).toBe(true);
+  });
+
+  it.each([
+    ['request_key', 'short', 'length'],
+    ['request_key', 'k'.repeat(65), 'length'],
+    ['code', 'AB', 'length'],
+    ['code', 'A'.repeat(31), 'length'],
+    ['per_user_limit', 0, 'range'],
+    ['max_uses', 0, 'range'],
+    ['min_order_amount', -1, 'range'],
+  ])('refuses a %s of %p before anything runs, as the server would', (field, value, kind) => {
+    expect(send({ [field]: value })).toEqual([`${kind}:input.${field}`]);
+    expect(serverTakes({ [field]: value })).toBe(false);
+  });
+});
+
+describe('an external venue', () => {
+  const venue = { name: 'The Terrace', address: '12 MG Road, Lucknow' };
+  const decide = (over: Record<string, unknown>) =>
+    refused('MUTATION:decideHostVenueReview', { pod_doc_id: 'p1', approve: false, reasons: ['OTHER'], ...over });
+
+  it('holds the reviewer’s words to the length the server takes', () => {
+    const longest = 'a'.repeat(500);
+    expect(decide({ reason: longest })).toEqual([]);
+    expect(cleanDecision({ approve: false, reasons: ['OTHER'], reason: longest }).note).toBe(longest);
+    expect(decide({ reason: `${longest}a` })).toEqual(['length:reason']);
+    expect(() => cleanDecision({ approve: false, reasons: ['OTHER'], reason: `${longest}a` })).toThrow('within 500');
+  });
+
+  it.each(['MUTATION:createPod', 'MUTATION:createPartnerPod', 'MUTATION:publishPodDraft', 'MUTATION:hostResubmitPod'])(
+    '%s holds the venue a host describes to the server’s lengths',
+    (key) => {
+      const schema = tool(key).inputSchema.properties.input.properties?.host_venue;
+      expect(schema?.properties?.name).toMatchObject({ minLength: 2, maxLength: 120 });
+      expect(schema?.properties?.address?.maxLength).toBe(300);
+      expect(schema?.properties?.landmark?.maxLength).toBe(120);
+      expect(schema?.properties?.google_place_id?.maxLength).toBe(300);
+      expect(schema?.properties?.image_urls?.description).toContain('At most 6');
+    }
+  );
+
+  it.each([
+    ['name', 'A'],
+    ['name', 'a'.repeat(121)],
+    ['address', 'a'.repeat(301)],
+    ['landmark', 'a'.repeat(121)],
+    ['google_place_id', 'a'.repeat(301)],
+  ])('a %s the schema refuses is one the server refuses too', (field, value) => {
+    const schema = tool('MUTATION:createPartnerPod').inputSchema.properties.input.properties?.host_venue as ToolInputSchema;
+    const details = { ...venue, [field]: value };
+    expect(checkArguments(schema, details, true).map((problem) => `${problem.kind}:${problem.path}`)).toEqual([`length:${field}`]);
+    expect(() => cleanHostVenue(details)).toThrow();
+  });
+
+  it('tells a staff and a club admin create that only a host adds one', () => {
+    for (const key of ['MUTATION:createPod', 'MUTATION:clubAdminCreatePod']) {
+      expect(tool(key).inputSchema.properties.input.properties?.host_venue?.description).toMatch(/refused/i);
+    }
+  });
+});
+
+describe('the studio splash', () => {
+  const splash = { splash_url: '', splash_type: 'IMAGE', splash_fold_url: '', splash_fold_type: 'VIDEO' };
+  const save = (over: Record<string, unknown>) => refused('MUTATION:updateStudioSplash', { app: 'HOST', input: { ...splash, ...over } });
+
+  it('can be saved with no art, which is how it is cleared', () => {
+    expect(save({})).toEqual([]);
+  });
+
+  it('takes only an image or a video', () => {
+    expect(save({ splash_type: 'GIF', splash_fold_type: '' })).toEqual(['blank:input.splash_fold_type', 'enum:input.splash_type']);
   });
 });

@@ -10,6 +10,8 @@ export const TIMED_OFFER_LIMITS = {
   minMinutes: 1,
   maxMinutes: 30 * 24 * 60,
   membersMax: 500,
+  requestKeyMin: 8,
+  requestKeyMax: 64,
 } as const;
 
 const objectId = z.string().refine((id) => isValidObjectId(id), 'Pick from the list');
@@ -20,7 +22,7 @@ const text = (label: string, max: number) =>
  * checked by `createCouponSchema`, the same rules the Coupons console uses. */
 export const sendTimedOfferSchema = z
   .object({
-    request_key: z.string().min(8).max(64),
+    request_key: z.string().min(TIMED_OFFER_LIMITS.requestKeyMin).max(TIMED_OFFER_LIMITS.requestKeyMax),
     title: text('Title', TIMED_OFFER_LIMITS.titleMax),
     message: text('Message', TIMED_OFFER_LIMITS.messageMax),
     duration_minutes: z

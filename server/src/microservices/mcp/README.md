@@ -145,7 +145,7 @@ ask the user for. Nothing is ever saved half-filled.
 | Where | What it checks | Code |
 |---|---|---|
 | `execute/validate.ts` | arguments are an object, size/depth, unknown parameters, meta parameters, missing top-level arguments | `INVALID_ARGUMENTS`, `CONFIRMATION_REQUIRED` |
-| `execute/schema-check.ts` | the whole GraphQL input tree: required fields present and (on writes) not blank, types, enums, lengths, ranges, unknown nested fields; on writes, formats by field name from `utils/field-formats.ts` (email, phone, IFSC, UPI ID, GSTIN, PIN code, website — the server twins of `@duncit/regex`) | `VALIDATION_FAILED` |
+| `execute/schema-check.ts` | the whole GraphQL input tree: required fields present and (on writes) not blank unless the schema says `minLength: 0` (an empty value clears it), types, enums, lengths, ranges, unknown nested fields; on writes, formats by field name from `utils/field-formats.ts` (email, phone, IFSC, UPI ID, GSTIN, PIN code, website — the server twins of `@duncit/regex`) | `VALIDATION_FAILED` |
 | the resolver | the module's business rules (`validate()` → `BAD_USER_INPUT` with `extensions.errors`) — the same rules a console or app request meets | `BAD_USER_INPUT` |
 
 `BAD_USER_INPUT` from a resolver is passed on as an `INVALID` call listing

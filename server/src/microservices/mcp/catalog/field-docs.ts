@@ -1,6 +1,7 @@
 import { AI_LIMIT_DOCS } from './docs/ai-limits.docs';
 import { AUDIENCE_CONTACT_DOCS } from './docs/audience-contacts.docs';
 import { CLICKSTREAM_DOCS } from './docs/clickstream.docs';
+import { BRANDING_DOCS } from './docs/branding.docs';
 import { CAMPAIGN_APP_DOCS } from './docs/campaigns-app.docs';
 import { CAMPAIGN_SOCIAL_DOCS } from './docs/campaigns-social.docs';
 import { CAMPAIGN_WHATSAPP_DOCS } from './docs/campaigns-whatsapp.docs';
@@ -12,6 +13,7 @@ import { COMPETITOR_DOCS } from './docs/competitors.docs';
 import { CRM_LEAD_FUNNEL_DOCS } from './docs/crm-lead-funnel.docs';
 import { CRM_LEADS_DASHBOARD_DOCS } from './docs/crm-leads-dashboard.docs';
 import { HOST_MONEY_DOCS } from './docs/host-money.docs';
+import { HOST_VENUE_DOCS } from './docs/host-venue.docs';
 import { MARKETING_ALERT_DOCS } from './docs/marketing-alerts.docs';
 import { MOBILE_APP_DOCS } from './docs/mobile-apps.docs';
 import { OPENAI_MODEL_DOCS } from './docs/openai-models.docs';
@@ -67,8 +69,11 @@ export interface ArgDoc {
   text?: string;
   minimum?: number;
   maximum?: number;
+  /** 0 on a required text means an empty string is a value: it is not refused as blank. */
   minLength?: number;
   maxLength?: number;
+  /** The values the server accepts, where GraphQL types the argument as plain text. */
+  enum?: string[];
 }
 
 export interface FieldDoc {
@@ -85,6 +90,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
   Object.entries({
     ...AI_LIMIT_DOCS,
     ...AUDIENCE_CONTACT_DOCS,
+    ...BRANDING_DOCS,
     ...CAMPAIGN_DOCS,
     ...CAMPAIGN_WHATSAPP_DOCS,
     ...CAMPAIGN_APP_DOCS,
@@ -96,6 +102,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...CRM_LEAD_FUNNEL_DOCS,
     ...CRM_LEADS_DASHBOARD_DOCS,
     ...HOST_MONEY_DOCS,
+    ...HOST_VENUE_DOCS,
     ...MARKETING_ALERT_DOCS,
     ...MARKETING_CONSENT_DOCS,
     ...MOBILE_APP_DOCS,

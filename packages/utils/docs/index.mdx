@@ -6822,3 +6822,32 @@ tickCountdown(Date.now() + 90_000, (left) => formatCountdown(left)); // "0:01:30
 `auto_cancel_in_seconds`). A request leaves the moment its time ends.
 `VENUE_REQUEST_URGENT_MS` (one hour) is where the countdown turns from the
 warning colour to the error colour.
+
+## A problem with a bought item — `order-item-issue`
+
+The rules behind "Report a problem with this item" on a pod-shop order: the
+issue types and their bundle keys, the description and photo limits, which
+orders can be reported (`canReportItemIssue`), the ticket still open for a line
+(`openItemTicket`) and the mutation input (`toOrderItemTicketInput`). The Zod
+rules are `makeOrderItemIssueSchema` from `@duncit/forms/schemas`.
+
+```ts
+import { canReportItemIssue, openItemTicket } from '@duncit/utils';
+
+canReportItemIssue({ fulfilment_status: 'DELIVERED', cancelled_at: null }); // true
+openItemTicket(tickets, { product_id: 'p1', variant_id: '' }); // the OPEN or PENDING one, else null
+```
+
+## Sign-up survey interests first — `interest-order`
+
+The server marks a pod, club or category `matches_interests` when it is on
+something the member picked at sign-up. mWeb and the app order by that mark with
+these, so both lead with the same things. Nothing is filtered out.
+
+```ts
+import { compareByInterest, matchingFirst, preferMatching } from '@duncit/utils';
+
+matchingFirst(nearbyPods); // marked first, each half in the order it had
+clubs.sort((a, b) => compareByInterest(a, b) || a.club_name.localeCompare(b.club_name));
+preferMatching(unfollowedClubs); // what a suggestion is drawn from
+```

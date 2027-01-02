@@ -1295,3 +1295,5 @@ export {
   type HostVenueFixValues,
   type HostVenueStored,
 } from './host-venue-fix';
+
+export { makeOrderItemIssueSchema } from './order-item-issue';

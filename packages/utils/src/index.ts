@@ -2338,6 +2338,22 @@ export {
   type OrderTranslate,
 } from './order-tracking';
 export {
+  ORDER_ITEM_ISSUE_DESCRIPTION_MAX,
+  ORDER_ITEM_ISSUE_DESCRIPTION_MIN,
+  ORDER_ITEM_ISSUE_KEYS,
+  ORDER_ITEM_ISSUE_PHOTOS_MAX,
+  ORDER_ITEM_ISSUE_TYPES,
+  canReportItemIssue,
+  openItemTicket,
+  orderItemIssueDefaults,
+  toOrderItemTicketInput,
+  type OrderItemIssueFormValues,
+  type OrderItemIssueType,
+  type OrderItemTicketInput,
+  type OrderItemTicketRef,
+  type ReportableLine,
+} from './order-item-issue';
+export {
   STATEMENT_FORMATS,
   STATEMENT_MAX_DAYS,
   STATEMENT_PRESETS,
@@ -4410,3 +4426,5 @@ export {
   type PendingBannerIcon,
   type PendingBannerState,
 } from './pod-pending-state';
+
+export { compareByInterest, matchingFirst, preferMatching, type InterestMarked } from './interest-order';

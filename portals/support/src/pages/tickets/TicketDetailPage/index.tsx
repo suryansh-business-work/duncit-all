@@ -18,7 +18,7 @@ import TicketInfoPanel from './TicketInfoPanel';
 import { useTicketActions } from './useTicketActions';
 import { useTranslation } from '@duncit/shell';
 
-export default function TicketDetailPage() {
+export default function TicketDetailPage({ backTo = '/tickets' }: Readonly<{ backTo?: string }>) {
   const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -109,7 +109,7 @@ export default function TicketDetailPage() {
       {ticket ? (
         <TicketHeader
           ticket={ticket}
-          onBack={() => navigate('/tickets')}
+          onBack={() => navigate(backTo)}
           onStatus={actions.setStatus}
           onPriority={actions.setPriority}
           onResolve={actions.resolve}
@@ -118,7 +118,7 @@ export default function TicketDetailPage() {
           onEmail={actions.email}
         />
       ) : (
-        <BackHeader onBack={() => navigate('/tickets')} title={t('support.tickets.detailTitle')} titleWeight={800} />
+        <BackHeader onBack={() => navigate(backTo)} title={t('support.tickets.detailTitle')} titleWeight={800} />
       )}
       {renderBody()}
       <Snackbar open={Boolean(actions.notice)} autoHideDuration={4000} onClose={actions.clearNotice} message={actions.notice} data-testid="ticket-notice" />

@@ -12,6 +12,8 @@ import ReportedProblemDetailPage from './pages/reported-problems/ReportedProblem
 import ReportProblemSettingsPage from './pages/reported-problems/ReportProblemSettingsPage';
 import TicketsListPage from './pages/tickets/TicketsListPage';
 import TicketDetailPage from './pages/tickets/TicketDetailPage';
+import EcommerceOverviewPage from './pages/ecommerce/EcommerceOverviewPage';
+import ItemIssuesPage from './pages/ecommerce/ItemIssuesPage';
 import LiveChatPage from './pages/live-chat/LiveChatPage';
 import MailAutomationPage from './pages/mail-automation';
 import FaqsPage from './pages/faqs/FaqsPage';
@@ -45,6 +47,10 @@ export default function App() {
       <Route path="/tickets" element={authed(<TicketsListPage />)} />
       <Route path="/tickets/:id" element={authed(<TicketDetailPage />)} />
       <Route path="/live-chat" element={authed(<LiveChatPage />)} />
+      {/* Problems buyers report with pod-shop items — the same tickets, with the item beside them. */}
+      <Route path="/ecommerce" element={authed(<EcommerceOverviewPage />)} />
+      <Route path="/ecommerce/issues" element={authed(<ItemIssuesPage />)} />
+      <Route path="/ecommerce/issues/:id" element={authed(<TicketDetailPage backTo="/ecommerce/issues" />)} />
       {/* The reply and the queue. Connecting a mailbox is the Tech portal's. */}
         <Route path="/mail-automation" element={authed(<MailAutomationPage />)} />
         {/* The three FAQ screens: the app's answers, the partner surfaces'

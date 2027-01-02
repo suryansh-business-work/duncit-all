@@ -90,6 +90,8 @@ export const clubTypeDefs = /* GraphQL */ `
     followers_count: Int!
     category_id: ID
     super_category_id: ID
+    "True when the club is on something the caller picked in the sign-up survey."
+    matches_interests: Boolean!
     "Verified badge for official clubs (explore item 15)."
     is_verified: Boolean!
     is_active: Boolean!

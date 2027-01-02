@@ -797,6 +797,7 @@ directly.
 | `makeProfileLinksSchema` | profile links / social accounts | ≤ `PROFILE_LINKS_MAX` (5) rows of label (≤ 40) + URL; a fully blank row passes, a half-filled one does not. Save through `cleanProfileLinks`, which drops the blank rows |
 | `makeContactValueSchema` | email/phone/WhatsApp change | built PER CHANNEL — see below |
 | `makeContactOtpSchema` | the code proving it | six digits, nothing else |
+| `makeOrderItemIssueSchema` | a problem with a bought item | issue type picked, description 10–2000, 1–5 photos — mWeb's order page dialog and the native sheet |
 | `makeAddressSchema` | one saved address | recipient name, number and postal code from @duncit/regex |
 | `makeShipToSchema` | a brand correcting an order's courier ship-to | the address contract without `label`; name required, Indian mobile (last ten digits) and a six-digit PIN — see below |
 | `makeWithdrawSchema` | wallet withdrawal | balance ceiling, role-wise floor, one ₹1-verified account picked |

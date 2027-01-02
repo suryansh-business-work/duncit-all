@@ -222,6 +222,8 @@ export const podTypeDefs = /* GraphQL */ `
     pod_attendees: [ID!]!
     "Seats taken — attendees plus every extra seat a multi-seat booking holds."
     seats_taken: Int!
+    "True for a pod not over yet whose club is on something the caller picked in the sign-up survey."
+    matches_interests: Boolean!
     """
     Seats a host has scanned in at the door, out of the seats booked.
 

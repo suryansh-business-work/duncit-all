@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import type { TicketOrderItem } from './ecommerce';
 
 export type { TranscriptFormat } from './supportChat';
 
@@ -78,6 +79,31 @@ export const TICKET = gql`
     ticket(id: $id) {
       ...TicketFields
       payment_id
+      order_item {
+        order_id
+        order_no
+        product_id
+        variant_id
+        name
+        variant_label
+        image_url
+        qty
+        unit_cost
+        currency_symbol
+        brand_name
+        issue_type
+        order {
+          fulfilment_status
+          fulfilment_method
+          currency_symbol
+          total
+          payment_ref
+          courier_name
+          awb
+          placed_at
+          delivered_at
+        }
+      }
       messages {
         id
         author_id
@@ -242,6 +268,8 @@ export interface Ticket {
   messages?: TicketMessage[];
   /** The payment a deduction claim is about (Payment.id). Only the detail query reads it. */
   payment_id?: string | null;
+  /** The bought item the ticket is about. Only the detail query reads it. */
+  order_item?: TicketOrderItem | null;
 }
 
 export interface TicketPage {

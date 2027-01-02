@@ -7886,6 +7886,8 @@ export type Category = {
    * @deprecated Use icon (light mode) and icon_dark (dark mode).
    */
   line_icon_url: Scalars['String']['output'];
+  /** True when this category is on the branch of something the caller picked in the sign-up survey. */
+  matches_interests: Scalars['Boolean']['output'];
   /** SUB level only: how many co-hosts one pod may carry (1-5). */
   max_co_hosts: Scalars['Int']['output'];
   media: Array<CategoryMedia>;
@@ -9935,6 +9937,8 @@ export type Club = {
   matched_venues: Array<Venue>;
   /** How many venues auto-match this club (location + category). */
   matched_venues_count: Scalars['Int']['output'];
+  /** True when the club is on something the caller picked in the sign-up survey. */
+  matches_interests: Scalars['Boolean']['output'];
   /** Deprecated hand-picked venue links; venues now auto-match by location + category. */
   meetup_venues_id: Array<Scalars['String']['output']>;
   perks: Array<Scalars['String']['output']>;
@@ -13815,6 +13819,20 @@ export type CreateNotificationInput = {
   target_user_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   title: Scalars['String']['input'];
   zone_name?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type CreateOrderItemTicketInput = {
+  /** What is wrong, 10 to 2000 characters. */
+  description: Scalars['String']['input'];
+  issue_type: OrderItemIssueType;
+  /** One of your own pod-shop orders (myProductOrders id). */
+  order_id: Scalars['ID']['input'];
+  /** 1 to 5 https links to photos of the item, already uploaded. */
+  photos: Array<Scalars['String']['input']>;
+  /** The product_id of the order line with the problem. */
+  product_id: Scalars['ID']['input'];
+  /** The variant_id of that line; empty for a product without variants. */
+  variant_id?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type CreatePaymentReleaseInput = {
@@ -31446,6 +31464,8 @@ export type Mutation = {
   /** Creates a partner API client and its key. The key is returned once. */
   createOnboardingApiClient: OnboardingIntegrationWithKey;
   createOnboardingQuestion: OnboardingQuestion;
+  /** Report a broken, faulty or wrong item from one of your own pod-shop orders, with photos. Refused while a ticket for that item is still open. */
+  createOrderItemTicket: Ticket;
   createPartnerPod: Pod;
   createPaymentReleaseRequest: PaymentReleaseRequest;
   createPod: Pod;
@@ -37174,6 +37194,11 @@ export type MutationCreateOnboardingApiClientArgs = {
 
 export type MutationCreateOnboardingQuestionArgs = {
   input: OnboardingQuestionInput;
+};
+
+
+export type MutationCreateOrderItemTicketArgs = {
+  input: CreateOrderItemTicketInput;
 };
 
 
@@ -49476,6 +49501,14 @@ export type OrderChannel =
   | 'PET_STORE'
   | 'POD_SHOP';
 
+/** What is wrong with a bought item. */
+export type OrderItemIssueType =
+  | 'DAMAGED'
+  | 'DEFECTIVE'
+  | 'MISSING_PARTS'
+  | 'OTHER'
+  | 'WRONG_ITEM';
+
 export type OrderLineItem = {
   __typename?: 'OrderLineItem';
   brand_id?: Maybe<Scalars['ID']['output']>;
@@ -51465,6 +51498,8 @@ export type Pod = {
   location_id?: Maybe<Scalars['ID']['output']>;
   /** Sum of the place charges marked mandatory: what everyone pays at the venue on top of the ticket. */
   mandatory_charges_total?: Maybe<Scalars['Float']['output']>;
+  /** True for a pod not over yet whose club is on something the caller picked in the sign-up survey. */
+  matches_interests: Scalars['Boolean']['output'];
   meeting_notes?: Maybe<Scalars['String']['output']>;
   meeting_platform?: Maybe<Scalars['String']['output']>;
   meeting_url?: Maybe<Scalars['String']['output']>;
@@ -58653,6 +58688,8 @@ export type Query = {
    * instead of the form.
    */
   myOpenReport?: Maybe<ContentReportReceipt>;
+  /** The signed-in buyer's own tickets about items of one order, newest first. */
+  myOrderItemTickets: Array<Ticket>;
   /** Partner: the Razorpay / ShipRocket connections they saved on the Integrations page, newest first. */
   myPartnerIntegrations: Array<PartnerIntegration>;
   /** The four partner studio connectors (Venue, Host, Club Admin and Brand Studio) with their URLs, and for each whether the signed-in person can connect an AI app to it and why not. Needs a sign-in, not an MCP role. */
@@ -64855,6 +64892,11 @@ export type QueryMyOpenReportArgs = {
 };
 
 
+export type QueryMyOrderItemTicketsArgs = {
+  order_id: Scalars['ID']['input'];
+};
+
+
 export type QueryMyPartnerIntegrationsArgs = {
   provider?: InputMaybe<BrandIntegrationProvider>;
 };
@@ -67815,6 +67857,7 @@ export type QueryTicketTranscriptArgs = {
 export type QueryTicketsArgs = {
   assignee_id?: InputMaybe<Scalars['ID']['input']>;
   filters?: InputMaybe<Array<TableFilterInput>>;
+  order_items_only?: InputMaybe<Scalars['Boolean']['input']>;
   page?: InputMaybe<Scalars['Int']['input']>;
   page_size?: InputMaybe<Scalars['Int']['input']>;
   priority_first?: InputMaybe<TicketPriority>;
@@ -85611,6 +85654,8 @@ export type Ticket = {
   last_message_at: Scalars['String']['output'];
   message_count: Scalars['Int']['output'];
   messages: Array<TicketMessage>;
+  /** The bought item this ticket is about; null for every other ticket. */
+  order_item?: Maybe<TicketOrderItem>;
   /** The payment (Payment.id) this ticket is about, when it was raised from a checkout. */
   payment_id?: Maybe<Scalars['ID']['output']>;
   /** The pod this ticket is about, if it was raised from a pod. */
@@ -85675,6 +85720,40 @@ export type TicketMessage = {
   body_text: Scalars['String']['output'];
   created_at: Scalars['String']['output'];
   id: Scalars['ID']['output'];
+};
+
+/** The bought item a ticket is about, as it was when the ticket was raised. */
+export type TicketOrderItem = {
+  __typename?: 'TicketOrderItem';
+  brand_id?: Maybe<Scalars['ID']['output']>;
+  brand_name: Scalars['String']['output'];
+  currency_symbol: Scalars['String']['output'];
+  image_url: Scalars['String']['output'];
+  issue_type: OrderItemIssueType;
+  name: Scalars['String']['output'];
+  /** The order as it stands now; null once the order record is gone. */
+  order?: Maybe<TicketOrderSummary>;
+  order_id: Scalars['ID']['output'];
+  order_no: Scalars['String']['output'];
+  product_id: Scalars['ID']['output'];
+  qty: Scalars['Int']['output'];
+  unit_cost: Scalars['Float']['output'];
+  variant_id: Scalars['String']['output'];
+  variant_label: Scalars['String']['output'];
+};
+
+/** Where the order of an item ticket stands now. */
+export type TicketOrderSummary = {
+  __typename?: 'TicketOrderSummary';
+  awb: Scalars['String']['output'];
+  courier_name: Scalars['String']['output'];
+  currency_symbol: Scalars['String']['output'];
+  delivered_at?: Maybe<Scalars['String']['output']>;
+  fulfilment_method: FulfilmentMethod;
+  fulfilment_status: FulfilmentStatus;
+  payment_ref: Scalars['String']['output'];
+  placed_at: Scalars['String']['output'];
+  total: Scalars['Float']['output'];
 };
 
 /** A page of tickets for the agent list (server-side pagination + sort + search). */

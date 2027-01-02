@@ -2,6 +2,7 @@ import { GraphQLError } from 'graphql';
 import type { GraphQLContext } from '@context';
 import { requireAuth, requireRole, hasRole } from '@middleware/rbac';
 import { ticketService } from './ticket.service';
+import { ticketOrderSummary, type OrderItemTicketInput } from './ticket.orderItem';
 import { assertFeatureEnabled } from '@modules/platform/settings/featureFlag.gate';
 import { SUPPORT_FLAG } from '@modules/platform/settings/featureFlagKeys';
 import type { TranscriptFormat } from '@modules/support/transcript';
@@ -21,6 +22,10 @@ async function requireTicketAccess(ctx: GraphQLContext, ticketId: string) {
 }
 
 export const ticketResolvers = {
+  // Reached only through a Ticket the caller was already allowed to read.
+  TicketOrderItem: {
+    order: (parent: { order_id: string }) => ticketOrderSummary(parent.order_id),
+  },
   Query: {
     tickets: (
       _p: unknown,
@@ -34,6 +39,7 @@ export const ticketResolvers = {
         sort_dir?: string;
         priority_first?: any;
         filters?: TableFilterInput[];
+        order_items_only?: boolean | null;
       },
       ctx: GraphQLContext
     ) => {
@@ -48,6 +54,7 @@ export const ticketResolvers = {
         sort_dir: args.sort_dir,
         priority_first: args.priority_first,
         filters: args.filters,
+        orderItemsOnly: args.order_items_only,
       });
     },
     ticket: async (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
@@ -64,6 +71,8 @@ export const ticketResolvers = {
       const user = requireAuth(ctx);
       return ticketService.listMine(user.id);
     },
+    myOrderItemTickets: (_p: unknown, args: { order_id: string }, ctx: GraphQLContext) =>
+      ticketService.listMineForOrder(requireAuth(ctx).id, args.order_id),
     ticketTranscript: async (
       _p: unknown,
       args: { ticket_id: string; format?: TranscriptFormat },
@@ -81,6 +90,11 @@ export const ticketResolvers = {
       const exempt = hasRole(user, SUPPORT_ROLES) || args.input?.category === 'PAYMENT';
       await assertFeatureEnabled(SUPPORT_FLAG.TICKET_OPEN, exempt);
       return ticketService.createTicket(user.id, args.input);
+    },
+    createOrderItemTicket: async (_p: unknown, args: { input: OrderItemTicketInput }, ctx: GraphQLContext) => {
+      const user = requireAuth(ctx);
+      await assertFeatureEnabled(SUPPORT_FLAG.TICKET_OPEN, hasRole(user, SUPPORT_ROLES));
+      return ticketService.createOrderItemTicket(user.id, args.input);
     },
     replyToTicket: (
       _p: unknown,

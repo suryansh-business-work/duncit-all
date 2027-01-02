@@ -32,6 +32,16 @@ export const appConfig = {
     { label: 'Tickets', labelKey: 'shell.nav.tickets', to: '/tickets', icon: 'ticket' },
     { label: 'Chat with Us', labelKey: 'shell.nav.chatWithUs', to: '/live-chat', icon: 'chat' },
     {
+      // A group header, not a link: problems buyers report with pod-shop items.
+      // The pet store's own tickets are answered in the Ecomm portal.
+      label: 'E-commerce', labelKey: 'shell.nav.supportCommerce',
+      icon: 'marketplace',
+      children: [
+        { label: 'Overview', labelKey: 'shell.nav.overview', to: '/ecommerce', icon: 'dashboard' },
+        { label: 'Item issues', labelKey: 'shell.nav.itemIssues', to: '/ecommerce/issues', icon: 'inventory' },
+      ],
+    },
+    {
       // A group header, not a link. One FAQ collection is authored here for
       // three audiences — the app's members, the partner surfaces, and the
       // questions duncit.com visitors asked that nothing answers yet. The

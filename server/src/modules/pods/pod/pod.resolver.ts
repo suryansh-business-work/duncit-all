@@ -18,6 +18,7 @@ import { userService } from '@modules/access/user/user.service';
 import { resolvePodPlace } from './pod.place';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { PodMemberModel } from '@modules/pods/podMember/podMember.model';
+import { podMatchesViewer, rankPodsForViewer, type InterestPod } from './pod.interests';
 import { primePodRelations } from './pod.loaders';
 import { findNearbyPods, type NearbyPodsInput } from './pod.nearby';
 import { throwIfClientGone } from '@utils/clientPresence';
@@ -91,6 +92,7 @@ export const podResolvers = {
     is_hidden: (parent: HiddenPodParent): boolean => !!parent.is_hidden,
     hidden_by_club: (parent: HiddenPodParent): boolean => !!parent.hidden_by_club,
     is_test: (parent: { is_test?: boolean | null }): boolean => !!parent.is_test,
+    matches_interests: (parent: InterestPod, _a: unknown, ctx: GraphQLContext) => podMatchesViewer(ctx, parent),
     mandatory_charges_total: (parent: { place_charges?: StoredCharge[] | null }): number => mandatoryChargesTotal(parent.place_charges),
     // The multi-ticket discount was removed. App versions already in the stores
     // still select these non-null fields, so they always answer "off".
@@ -308,7 +310,8 @@ export const podResolvers = {
       // to outlive its caller. Stop here rather than resolving a field per row
       // for a socket that has already closed.
       throwIfClientGone(ctx);
-      return rows;
+      // A member's picks lead the discovery feed (pod.interests.ts).
+      return rankPodsForViewer(ctx, args.filter, rows);
     },
     userJoinedPods: async (_p: unknown, args: { user_id: string }, ctx: GraphQLContext) => {
       // The same gate posts and stories answer through: a private account's

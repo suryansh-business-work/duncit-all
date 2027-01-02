@@ -6,6 +6,7 @@ import { ClubFollowerModel } from '@modules/access/user/relations';
 import { mapClubToPublic } from '@modules/clubs/club/club.service';
 import { mapPodToPublic, loadPodClubSlugMap } from '@modules/pods/pod/pod.service';
 import { CLUB_VISIBLE_FILTER, POD_VISIBLE_FILTER } from '@utils/hidden';
+import { matchedFirst, type ViewerInterests } from '@modules/pods/category/category.interests';
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 const SUGGESTION_CAP = 20;
@@ -193,7 +194,7 @@ function rankSuggestions(
 }
 
 export const searchService = {
-  async discovery(input: DiscoveryInput, viewerId: string | null) {
+  async discovery(input: DiscoveryInput, viewerId: string | null, interests?: ViewerInterests | null) {
     const query = (input.query ?? '').trim();
     const candidates = await findCandidateClubs(input);
     if (candidates.length === 0) {
@@ -221,8 +222,10 @@ export const searchService = {
 
     const withPods = results.filter((result) => result.upcoming_pods.length > 0);
     const withoutPods = results.filter((result) => result.upcoming_pods.length === 0);
-    const happening = [...withPods].sort(compareHappening).map(stripInternal);
-    const more = [...withoutPods].sort(compareMore).map(stripInternal);
+    // Within each group the member's picks lead; popularity orders the rest.
+    const picked = (result: ClubResult) => !!interests?.matchesClub(result.club);
+    const happening = matchedFirst([...withPods].sort(compareHappening), picked).map(stripInternal);
+    const more = matchedFirst([...withoutPods].sort(compareMore), picked).map(stripInternal);
     return { query, happening, more_clubs: more };
   },
 

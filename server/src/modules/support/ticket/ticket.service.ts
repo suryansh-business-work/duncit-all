@@ -20,6 +20,8 @@ import { emitToSupportAgents, emitToSupportUser } from '@microservices/chat/supp
 import { reopenDeadline, reopenExpired } from '@modules/support/reopenWindow';
 import { ticketNo } from '@microservices/chat/support/unifiedTickets.service';
 import { announceTicket } from './ticket.slack';
+import type { ITicketOrderItem } from './ticket.orderItem.model';
+import { assertNoOpenItemTicket, checkedIssue, ownOrderItem, type OrderItemTicketInput } from './ticket.orderItem';
 import { sendEmail, sendHtmlEmail } from '@services/email/email.service';
 import {
   buildTranscriptArtifact,
@@ -59,6 +61,10 @@ const TICKET_FILTERABLE: Record<string, TableFieldConfig> = {
   priority: { type: 'enum' },
   last_message_at: { type: 'date' },
   created_at: { type: 'date' },
+  order_no: { type: 'string', path: 'order_item.order_no' },
+  item_name: { type: 'string', path: 'order_item.name' },
+  brand_name: { type: 'string', path: 'order_item.brand_name' },
+  issue_type: { type: 'enum', path: 'order_item.issue_type' },
 };
 
 /** Display order for the agent list's priority-first sort: the selected
@@ -242,6 +248,26 @@ function authorRoleOf(doc: ITicket, m: ITicketMessage): TicketAuthorRole {
   return m.author_role;
 }
 
+/** The item snapshot with its ids as strings; null for every other ticket. */
+function orderItemPub(item: ITicketOrderItem | null | undefined) {
+  if (!item) return null;
+  return {
+    order_id: String(item.order_id),
+    order_no: item.order_no,
+    product_id: String(item.product_id),
+    variant_id: item.variant_id,
+    name: item.name,
+    variant_label: item.variant_label,
+    image_url: item.image_url,
+    qty: item.qty,
+    unit_cost: item.unit_cost,
+    currency_symbol: item.currency_symbol,
+    brand_id: item.brand_id ? String(item.brand_id) : null,
+    brand_name: item.brand_name,
+    issue_type: item.issue_type,
+  };
+}
+
 async function toPub(doc: ITicket) {
   const [user, assignee, authors] = await Promise.all([
     doc.user_id ? buildActor(doc.user_id) : null,
@@ -268,6 +294,7 @@ async function toPub(doc: ITicket) {
     pod_id: doc.pod_id ? String(doc.pod_id) : null,
     pod_title: doc.pod_title ?? '',
     payment_id: doc.payment_id ? String(doc.payment_id) : null,
+    order_item: orderItemPub(doc.order_item),
     status: doc.status,
     priority: doc.priority,
     assignee_id: doc.assignee_id ? String(doc.assignee_id) : null,
@@ -399,7 +426,9 @@ export const ticketService = {
       pod_id?: string | null;
       pod_title?: string | null;
       payment_id?: string | null;
-    }
+    },
+    /** Resolved by the server from the caller's own order — never client input. */
+    orderItem: ITicketOrderItem | null = null
   ) {
     const subject = (input.subject || '').trim();
     const bodyText = (input.body_text || '').trim();
@@ -417,6 +446,7 @@ export const ticketService = {
       pod_id: podId,
       pod_title: (input.pod_title || '').trim(),
       payment_id: paymentId,
+      order_item: orderItem,
       status: 'OPEN',
       priority: 'MEDIUM',
       last_message_at: now,
@@ -435,6 +465,18 @@ export const ticketService = {
     announceTicket(doc, { name: pub.user.name, phone: pub.user.phone });
     await notifyTicketRaiser('SUPPORT_TICKET_CREATED', doc);
     return pub;
+  },
+
+  /** A buyer's problem with one item of their own order, opened as an ordinary support ticket. */
+  async createOrderItemTicket(userId: string, input: OrderItemTicketInput) {
+    const { description, photos } = checkedIssue(input);
+    const item = await ownOrderItem(userId, input);
+    await assertNoOpenItemTicket(userId, item);
+    return this.createTicket(
+      userId,
+      { subject: `${item.order_no}: ${item.name}`.slice(0, 200), body_text: description, attachments: photos },
+      item
+    );
   },
 
   async replyToTicket(
@@ -758,6 +800,7 @@ export const ticketService = {
       assigneeId?: string;
       search?: string;
       priority_first?: TicketPriority | null;
+      orderItemsOnly?: boolean | null;
     } & SupportPageOpts
   ) {
     const base: any = {};
@@ -765,6 +808,7 @@ export const ticketService = {
     if (opts.assigneeId && Types.ObjectId.isValid(opts.assigneeId)) {
       base.assignee_id = new Types.ObjectId(opts.assigneeId);
     }
+    if (opts.orderItemsOnly) base['order_item.order_id'] = { $exists: true };
     if (opts.search) base.subject = supportSearchRegex(opts.search);
     const q = withColumnFilters(base, opts, TICKET_FILTERABLE);
     const rankOrder = opts.priority_first ? PRIORITY_FIRST_ORDER[opts.priority_first] : null;
@@ -779,6 +823,16 @@ export const ticketService = {
     if (!Types.ObjectId.isValid(id)) return null;
     const doc = await TicketModel.findById(id);
     return doc ? toPub(doc) : null;
+  },
+
+  /** The buyer's own item tickets on one order. */
+  async listMineForOrder(userId: string, orderId: string) {
+    if (!Types.ObjectId.isValid(orderId)) return [];
+    const docs = await TicketModel.find({
+      'order_item.order_id': new Types.ObjectId(orderId),
+      user_id: new Types.ObjectId(userId),
+    }).sort({ created_at: -1 });
+    return Promise.all(docs.map(toPub));
   },
 
   async listMine(userId: string) {

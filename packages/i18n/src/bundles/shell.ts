@@ -1388,6 +1388,9 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       healthAppeals: 'Account Health Appeals',
       blocked: 'Blocked',
       reportedProblems: 'Reported Problems',
+      // Support's E-commerce section.
+      supportCommerce: 'E-commerce',
+      itemIssues: 'Item issues',
       roles: 'Roles',
       rules: 'Rules',
       runs: 'Runs',

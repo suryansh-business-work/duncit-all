@@ -75,6 +75,9 @@ const ROUTES = [
   '/tickets',
   '/tickets/smoke-id',
   '/live-chat',
+  '/ecommerce',
+  '/ecommerce/issues',
+  '/ecommerce/issues/smoke-id',
   '/mail-automation',
 ];
 

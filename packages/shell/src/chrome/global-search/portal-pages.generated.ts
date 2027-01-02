@@ -455,6 +455,8 @@ export const PORTAL_PAGES: readonly ManifestPage[] = [
   {"portal":"support","path":"/callbacks","label":"Callback Requests","labelKey":"shell.nav.callbackRequests"},
   {"portal":"support","path":"/tickets","label":"Tickets","labelKey":"shell.nav.tickets"},
   {"portal":"support","path":"/live-chat","label":"Chat with Us","labelKey":"shell.nav.chatWithUs"},
+  {"portal":"support","path":"/ecommerce","label":"Overview","labelKey":"shell.nav.overview","section":"E-commerce"},
+  {"portal":"support","path":"/ecommerce/issues","label":"Item issues","labelKey":"shell.nav.itemIssues","section":"E-commerce"},
   {"portal":"support","path":"/faqs","label":"App FAQs","labelKey":"shell.nav.appFaqs","section":"FAQs"},
   {"portal":"support","path":"/partners/faqs","label":"Partner FAQs","labelKey":"shell.nav.partnerFaqs","section":"FAQs"},
   {"portal":"support","path":"/faqs/submissions","label":"FAQ Submissions","labelKey":"shell.nav.faqSubmissions","section":"FAQs"},

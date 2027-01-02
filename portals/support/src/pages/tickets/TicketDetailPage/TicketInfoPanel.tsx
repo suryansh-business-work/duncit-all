@@ -6,6 +6,7 @@ import { InfoRow, StatusChip } from '@duncit/ui';
 import { useTranslation } from '@duncit/shell';
 import type { Ticket } from '../../../graphql/tickets';
 import { TICKET_PRIORITY_COLORS, TICKET_STATUS_COLORS } from '../../../lib/statusMaps';
+import TicketOrderItemCard from './TicketOrderItemCard';
 import TicketUserDetails from './TicketUserDetails';
 
 /** Width of the desktop sidebar — wide enough for a user id, narrow enough to
@@ -54,6 +55,7 @@ export default function TicketInfoPanel({ ticket }: Readonly<{ ticket: Ticket }>
           valueSx={{ fontFamily: 'monospace', wordBreak: 'break-all' }}
         />
       )}
+      {ticket.order_item && <TicketOrderItemCard item={ticket.order_item} />}
       <TicketUserDetails user={ticket.user} guestEmail={ticket.guest_email} />
     </Stack>
   );

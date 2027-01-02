@@ -25,6 +25,13 @@ describe('parseInline', () => {
     expect(parseInline('[x](/pods)')).toEqual([{ text: '[x](/pods)' }]);
   });
 
+  it('leaves underscores inside a word alone: ids and emails are not italics', () => {
+    expect(parseInline('Write to john_doe_99@x.in about pod_booking_id')).toEqual([{ text: 'Write to john_doe_99@x.in about pod_booking_id' }]);
+    expect(parseInline('a_b_ and foo_bar_')).toEqual([{ text: 'a_b_ and foo_bar_' }]);
+    expect(parseInline('snake_case and _really_ so')).toEqual([{ text: 'snake_case and ' }, { text: 'really', italic: true }, { text: ' so' }]);
+    expect(parseInline('_now_')).toEqual([{ text: 'now', italic: true }]);
+  });
+
   it('leaves HTML as text — nothing is ever rendered as markup', () => {
     expect(parseInline('<img src=x onerror=alert(1)>')).toEqual([{ text: '<img src=x onerror=alert(1)>' }]);
   });

@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery } from '@apollo/client/react';
 import {
@@ -55,6 +55,17 @@ export function useAskDuncit() {
   const [rollbackMutation] = useMutation<{ rollbackAskDuncitAction: Action }>(ROLLBACK_ASK_DUNCIT_ACTION);
   const [rateMutation] = useMutation(RATE_ASK_DUNCIT);
   const [handoverMutation, handoverState] = useMutation<{ handOverAskDuncitConversation: { ticket_no: string } }>(HANDOVER_ASK_DUNCIT);
+  // Moves on when the page shows another conversation or closes, so a reply
+  // that arrives afterwards does not pull the person back.
+  const shown = useRef(0);
+  useEffect(
+    () => () => {
+      shown.current += 1;
+    },
+    [conversationId]
+  );
+  // Proposals being decided or undone: a second click waits for the first.
+  const deciding = useRef(new Set<string>());
 
   const report = useCallback(
     (where: string, error: unknown) => {
@@ -67,6 +78,7 @@ export function useAskDuncit() {
   const send = useCallback(
     async (text: string, attachments: AskDuncitAttachmentView[] = []) => {
       const temp = tempMessageId();
+      const askedFrom = shown.current;
       setThread((prev) => addOptimisticQuestion(prev, temp, text, attachments));
       try {
         const { data } = await sendMutation({
@@ -85,7 +97,7 @@ export function useAskDuncit() {
         const result = data?.sendAskDuncitMessage;
         if (!result) throw new TypeError('EMPTY');
         setThread((prev) => acceptTurn(prev, temp, result));
-        if (!thread.conversationId) navigate(`/ask-duncit/${result.conversation_id}${location.search}`, { replace: true });
+        if (!thread.conversationId && shown.current === askedFrom) navigate(`/ask-duncit/${result.conversation_id}${location.search}`, { replace: true });
       } catch (error) {
         setThread((prev) => rejectTurn(prev, temp));
         report('send', error);
@@ -100,11 +112,15 @@ export function useAskDuncit() {
 
   const decide = useCallback(
     async (actionId: string, approve: boolean) => {
+      if (deciding.current.has(actionId)) return;
+      deciding.current.add(actionId);
       try {
         const { data } = await decideMutation({ variables: { id: actionId, approve } });
         if (data?.decideAskDuncitAction) setThread((prev) => applyActionEvent(prev, data.decideAskDuncitAction));
       } catch (error) {
         report('decide', error);
+      } finally {
+        deciding.current.delete(actionId);
       }
     },
     [decideMutation, setThread, report]
@@ -112,11 +128,15 @@ export function useAskDuncit() {
 
   const rollback = useCallback(
     async (actionId: string) => {
+      if (deciding.current.has(actionId)) return;
+      deciding.current.add(actionId);
       try {
         const { data } = await rollbackMutation({ variables: { id: actionId } });
         if (data?.rollbackAskDuncitAction) setThread((prev) => applyActionEvent(prev, data.rollbackAskDuncitAction));
       } catch (error) {
         report('rollback', error);
+      } finally {
+        deciding.current.delete(actionId);
       }
     },
     [rollbackMutation, setThread, report]

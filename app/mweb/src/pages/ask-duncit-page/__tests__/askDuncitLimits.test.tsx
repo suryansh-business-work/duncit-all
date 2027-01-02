@@ -1,11 +1,14 @@
 import '@testing-library/jest-dom/vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { listenForAiLimit } from '@duncit/utils';
+import { fallbackT } from '../../../i18n/fallback';
 
 /** Ask Duncit's stream and voice pass no Apollo link, so each raises the AI limit dialog itself. */
 const socket = vi.hoisted(() => ({ handlers: new Map<string, (event: unknown) => void>(), on: vi.fn(), disconnect: vi.fn() }));
 vi.mock('socket.io-client', () => ({ io: () => socket }));
+const notified = vi.hoisted(() => ({ notifyError: vi.fn() }));
+vi.mock('../../../components/notify', () => notified);
 /** The recorder is the shared one: what this app adds is how the words are read. */
 const recorder = vi.hoisted(() => ({ transcribe: null as null | ((audio: Blob) => Promise<string | null>), options: null as null | { lang: string } }));
 vi.mock('@duncit/ui', () => ({
@@ -23,6 +26,7 @@ const heard = vi.fn();
 
 beforeEach(() => {
   heard.mockReset();
+  notified.notifyError.mockReset();
   socket.handlers.clear();
   socket.on.mockImplementation((event: string, handler: (payload: unknown) => void) => {
     socket.handlers.set(event, handler);
@@ -114,5 +118,91 @@ describe('reading an answer aloud', () => {
     expect(fetched.mock.calls[0][1]?.headers).not.toHaveProperty('Authorization');
     stop();
     fetched.mockRestore();
+  });
+});
+
+describe('reading an answer aloud that is no longer wanted', () => {
+  const clip = { ok: true, blob: async () => new Blob(['mp3']) } as unknown as Response;
+  const played = vi.fn(async () => undefined);
+  const paused = vi.fn();
+
+  beforeEach(() => {
+    played.mockClear();
+    paused.mockClear();
+    vi.stubGlobal('Audio', class { play = played; pause = paused; onended = null; });
+    URL.createObjectURL = vi.fn(() => 'blob:clip');
+    URL.revokeObjectURL = vi.fn();
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  /** A voice reply the test releases when it chooses. */
+  const holdReply = () => {
+    let resolve: (value: Response) => void = () => undefined;
+    let reject: (error: Error) => void = () => undefined;
+    vi.spyOn(globalThis, 'fetch').mockImplementationOnce(
+      () =>
+        new Promise<Response>((ok, no) => {
+          resolve = ok;
+          reject = no;
+        })
+    );
+    return { ok: () => resolve(clip), fail: () => reject(new TypeError('offline')) };
+  };
+
+  it('plays only the answer asked for last', async () => {
+    const first = holdReply();
+    const { result } = renderHook(() => useVoice('MEMBER'));
+    let slow: Promise<boolean> = Promise.resolve(false);
+    act(() => {
+      slow = result.current.speak('m1', 'One');
+    });
+    vi.mocked(globalThis.fetch).mockResolvedValueOnce(clip);
+    await act(async () => {
+      await result.current.speak('m2', 'Two');
+    });
+    await act(async () => {
+      first.ok();
+      expect(await slow).toBe(true);
+    });
+    expect(played).toHaveBeenCalledTimes(1);
+    expect(result.current.speakingId).toBe('m2');
+  });
+
+  it('plays nothing once the page is left', async () => {
+    const pending = holdReply();
+    const { result, unmount } = renderHook(() => useVoice('MEMBER'));
+    let slow: Promise<boolean> = Promise.resolve(false);
+    act(() => {
+      slow = result.current.speak('m1', 'One');
+    });
+    unmount();
+    pending.ok();
+    await act(async () => {
+      await slow;
+    });
+    expect(played).not.toHaveBeenCalled();
+  });
+
+  it('says so when it cannot be read, but not for one already stopped', async () => {
+    const pending = holdReply();
+    const { result } = renderHook(() => useVoice('MEMBER'));
+    let slow: Promise<boolean> = Promise.resolve(false);
+    act(() => {
+      slow = result.current.speak('m1', 'One');
+    });
+    act(() => result.current.stopSpeaking());
+    await act(async () => {
+      pending.fail();
+      expect(await slow).toBe(true);
+    });
+    expect(notified.notifyError).not.toHaveBeenCalled();
+    vi.mocked(globalThis.fetch).mockRejectedValueOnce(new TypeError('offline'));
+    await act(async () => {
+      expect(await result.current.speak('m2', 'Two')).toBe(false);
+    });
+    expect(notified.notifyError).toHaveBeenCalledWith(fallbackT('askDuncit.errors.INTERNAL'));
   });
 });

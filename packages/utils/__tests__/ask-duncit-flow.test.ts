@@ -74,6 +74,15 @@ describe('openAskDuncitThread', () => {
     expect(h.thread()).toBe(shown);
   });
 
+  it('empties the conversation left behind before the next one has loaded, and leaves it empty when that fails', async () => {
+    const h = harness({ ...emptyThread('c1'), messages: [msg('m1')], streamingId: 'm1', hasMore: true });
+    openAskDuncitThread('c2', h.thread(), () => Promise.reject(new Error('offline')), h.io);
+    expect(h.thread()).toEqual(emptyThread('c2'));
+    await settle();
+    expect(h.thread()).toEqual(emptyThread('c2'));
+    expect(h.loadError).toEqual([false, true]);
+  });
+
   it('reports a failed load and flags the error', async () => {
     const h = harness(emptyThread(null));
     const boom = new Error('offline');
@@ -90,7 +99,8 @@ describe('openAskDuncitThread', () => {
     const bad = harness(emptyThread(null));
     openAskDuncitThread('c2', bad.thread(), () => Promise.reject(new Error('x')), bad.io)();
     await settle();
-    expect(ok.thread()).toEqual(emptyThread(null));
+    // Emptied for the conversation being opened, and left so: the late page is dropped.
+    expect(ok.thread()).toEqual(emptyThread('c1'));
     expect(ok.loading).toEqual([true]);
     expect(bad.loadError).toEqual([false]);
     expect(bad.onError).toHaveBeenCalled();
@@ -107,6 +117,16 @@ describe('loadOlderAskDuncit', () => {
     expect(fetchPage).toHaveBeenCalledWith('c1', 'm5');
     expect(h.thread().messages.map((m) => m.id)).toEqual(['m3', 'm4', 'temp-1', 'm5', 'm6']);
     expect(h.thread().hasMore).toBe(false);
+    expect(h.loading).toEqual([true, false]);
+  });
+
+  it('drops the page when another conversation was opened while it was on its way', async () => {
+    const h = harness(shown());
+    const loading = loadOlderAskDuncit(h.thread(), false, async () => ({ items: [msg('m3')], hasMore: false }), h.io);
+    h.io.setThread({ ...emptyThread('c2'), messages: [msg('z1')], hasMore: true });
+    await loading;
+    expect(h.thread().messages.map((m) => m.id)).toEqual(['z1']);
+    expect(h.thread().hasMore).toBe(true);
     expect(h.loading).toEqual([true, false]);
   });
 

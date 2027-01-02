@@ -52,6 +52,11 @@ export function AskDuncitScreen() {
   const voiceOff = useAiSwitchedOff();
   const me = useMe().data?.me;
   const { bootstrap, thread } = ai;
+  const errorText = ai.errorText ?? voice.speakError;
+  const clearError = () => {
+    ai.clearError();
+    voice.clearSpeakError();
+  };
 
   const send = useCallback(
     (text: string, attachments: AskDuncitAttachmentView[] = []) =>
@@ -126,16 +131,16 @@ export function AskDuncitScreen() {
                 onRate={(id, rating) => fireAndForget(ai.rate(id, rating))}
                 onSpeak={speak}
               />
-              {ai.errorText ? (
+              {errorText ? (
                 <Text
                   color="$danger"
                   fontSize={13}
                   paddingHorizontal={16}
                   paddingBottom={8}
                   role="alert"
-                  onPress={ai.clearError}
+                  onPress={clearError}
                 >
-                  {t(ai.errorText)}
+                  {t(errorText)}
                 </Text>
               ) : null}
               {started && !streaming && (

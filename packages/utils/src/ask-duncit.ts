@@ -60,6 +60,8 @@ export interface AskDuncitAttachmentView {
 
 export interface AskDuncitMessageView {
   id: string;
+  /** Sent with a streamed final message; a page read of one conversation leaves it out. */
+  conversation_id?: string;
   role: 'user' | 'assistant';
   content: string;
   status: string;
@@ -102,12 +104,17 @@ export function addOptimisticQuestion(
   return { ...state, messages: [...state.messages, message] };
 }
 
-/** The server accepted the turn: give the question its real id and add the answer placeholder. */
+/**
+ * The server accepted the turn: give the question its real id and add the answer
+ * placeholder. A turn of a conversation no longer on screen (New chat, or another
+ * one opened, while the question was on its way) changes nothing.
+ */
 export function acceptTurn(
   state: AskDuncitThreadState,
   tempId: string,
   result: { conversation_id: string; user_message_id: string; message_id: string; status: string }
 ): AskDuncitThreadState {
+  if (state.conversationId !== result.conversation_id && !state.messages.some((m) => m.id === tempId)) return state;
   const blocked = result.status === 'BLOCKED';
   const messages = state.messages.map((m) => (m.id === tempId ? { ...m, id: result.user_message_id } : m));
   const answer: AskDuncitMessageView = {
@@ -121,11 +128,14 @@ export function acceptTurn(
     error_code: blocked ? 'INJECTION_BLOCKED' : null,
     created_at: nowIso(),
   };
+  // The answer may already be here, finished, when its last frame beat this reply.
+  const known = messages.find((m) => m.id === answer.id);
+  const over = blocked || (known !== undefined && known.status !== 'STREAMING');
   return {
     ...state,
     conversationId: result.conversation_id,
-    messages: messages.some((m) => m.id === answer.id) ? messages : [...messages, answer],
-    streamingId: blocked ? null : result.message_id,
+    messages: known ? messages : [...messages, answer],
+    streamingId: over ? null : result.message_id,
   };
 }
 
@@ -161,9 +171,14 @@ export function applyActionEvent(state: AskDuncitThreadState, action: AskDuncitA
   });
 }
 
-/** The stored message is the truth: replace the streamed copy with it. */
+/**
+ * The stored message is the truth: replace the streamed copy with it. One not on
+ * screen is added only when it belongs to this conversation, so the last frame of
+ * a conversation left behind never lands in the one opened after it.
+ */
 export function applyFinal(state: AskDuncitThreadState, message: AskDuncitMessageView): AskDuncitThreadState {
   const exists = state.messages.some((m) => m.id === message.id);
+  if (!exists && (!message.conversation_id || message.conversation_id !== state.conversationId)) return state;
   return {
     ...state,
     messages: exists ? state.messages.map((m) => (m.id === message.id ? message : m)) : [...state.messages, message],
@@ -242,13 +257,22 @@ const ENTITY_ROUTES: ReadonlyArray<{ pattern: RegExp; type: string }> = [
   { pattern: /^\/(?:u|hosts)\/([^/?#]+)/, type: 'PROFILE' },
 ];
 
+/** A path segment as typed when its percent escapes are broken (`?from=` is whatever a link says). */
+const decodeSegment = (segment: string): string => {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+};
+
 /** The entity on screen, from the app path (mWeb routes; native deep links mirror them). */
 export function pageContextFromPath(path: string | null | undefined): AskDuncitPageContext {
   /* v8 ignore next -- defensive: split() always returns at least one element */
   const route = (String(path ?? '').split(/[?#]/)[0] ?? '').slice(0, 300);
   for (const { pattern, type } of ENTITY_ROUTES) {
     const match = pattern.exec(route);
-    if (match) return { route, entity_type: type, entity_id: match.slice(1).map(decodeURIComponent).join('/') };
+    if (match) return { route, entity_type: type, entity_id: match.slice(1).map(decodeSegment).join('/') };
   }
   if (route.startsWith('/profile')) return { route, entity_type: 'PROFILE', entity_id: '' };
   if (route.startsWith('/wallet')) return { route, entity_type: 'WALLET', entity_id: '' };

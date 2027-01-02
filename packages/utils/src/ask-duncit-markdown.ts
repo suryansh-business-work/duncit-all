@@ -24,7 +24,7 @@ export type MdBlock =
   | { type: 'numbered'; start: number; items: MdSpan[][] };
 
 const SAFE_URL = /^https?:\/\/[^\s)]+$/i;
-const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\)|\*[^*\s][^*]*\*|_[^_\s][^_]*_)/g;
+const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\)|\*[^*\s][^*]*\*|_[^_\s][^_]*_(?!\w))/g;
 
 /** One line's inline markup → spans. Unknown or unsafe markup stays literal text. */
 export function parseInline(line: string): MdSpan[] {
@@ -34,6 +34,8 @@ export function parseInline(line: string): MdSpan[] {
     const token = match[0];
     /* v8 ignore next -- defensive: matchAll always sets index */
     const index = match.index ?? 0;
+    // An underscore inside a word (`john_doe`, `pod_id`) is part of it, not italics.
+    if (token.startsWith('_') && /\w/.test(line.charAt(index - 1))) continue;
     if (index > last) spans.push({ text: line.slice(last, index) });
     if (token.startsWith('**')) spans.push({ text: token.slice(2, -2), bold: true });
     else if (token.startsWith('`')) spans.push({ text: token.slice(1, -1), code: true });

@@ -315,6 +315,25 @@ describe('AskHistorySheet', () => {
     expect(screen.queryByText('Diwali pods')).toBeNull();
   });
 
+  it('says so when a fact could not be forgotten, and starts the next visit clean', async () => {
+    history({ forget: jest.fn().mockRejectedValue(new Error('offline')) });
+    const props = {
+      open: true,
+      activeId: 'c1',
+      showMemory: true,
+      onClose: jest.fn(),
+      onOpenConversation: jest.fn(),
+      onDeletedActive: jest.fn(),
+    };
+    const view = renderWithProviders(<AskHistorySheet {...props} />);
+    fireEvent.press(screen.getByTestId('ask-duncit-history-tab-memory'));
+    await act(async () => fireEvent.press(screen.getByLabelText('Forget this')));
+    expect(screen.getByRole('alert')).toBeTruthy();
+    view.rerender(<AskHistorySheet {...props} open={false} />);
+    view.rerender(<AskHistorySheet {...props} />);
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
   it('has no memory tab without memory, and says when there is nothing or it failed', () => {
     history({ items: [], facts: [], hasMore: false, failed: true });
     sheet({ showMemory: false });

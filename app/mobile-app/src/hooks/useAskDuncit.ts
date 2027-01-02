@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   acceptTurn,
   addOptimisticQuestion,
@@ -52,6 +52,17 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
   const [handingOver, setHandingOver] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
   const { thread, setThread, loading, loadError, loadOlder } = useAskDuncitThread(conversationId);
+  // Moves on when the screen shows another conversation or closes, so a reply
+  // that arrives afterwards does not pull the person back.
+  const shown = useRef(0);
+  useEffect(
+    () => () => {
+      shown.current += 1;
+    },
+    [conversationId],
+  );
+  // Proposals being decided or undone: a second tap waits for the first.
+  const deciding = useRef(new Set<string>());
 
   const report = useCallback((where: string, error: unknown) => {
     logs.mobileApp.warn('ask-duncit', where, { error });
@@ -80,6 +91,7 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
   const send = useCallback(
     async (text: string, attachments: AskDuncitAttachmentView[] = []) => {
       const temp = tempMessageId();
+      const askedFrom = shown.current;
       setErrorText(null);
       setThread((prev) => addOptimisticQuestion(prev, temp, text, attachments));
       setSending(true);
@@ -107,7 +119,8 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
         );
         const result = data.sendAskDuncitMessage;
         setThread((prev) => acceptTurn(prev, temp, result));
-        if (!thread.conversationId) onConversationCreated(result.conversation_id);
+        if (!thread.conversationId && shown.current === askedFrom)
+          onConversationCreated(result.conversation_id);
       } catch (error) {
         setThread((prev) => rejectTurn(prev, temp));
         report('send', error);
@@ -132,6 +145,8 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
 
   const decide = useCallback(
     async (id: string, approve: boolean) => {
+      if (deciding.current.has(id)) return;
+      deciding.current.add(id);
       try {
         const data = await graphqlRequest(
           DecideAskDuncitActionDocument,
@@ -141,6 +156,8 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
         applyAction(data.decideAskDuncitAction);
       } catch (error) {
         report('decide', error);
+      } finally {
+        deciding.current.delete(id);
       }
     },
     [applyAction, report],
@@ -148,11 +165,15 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
 
   const rollback = useCallback(
     async (id: string) => {
+      if (deciding.current.has(id)) return;
+      deciding.current.add(id);
       try {
         const data = await graphqlRequest(RollbackAskDuncitActionDocument, { id }, { auth: true });
         applyAction(data.rollbackAskDuncitAction);
       } catch (error) {
         report('rollback', error);
+      } finally {
+        deciding.current.delete(id);
       }
     },
     [applyAction, report],

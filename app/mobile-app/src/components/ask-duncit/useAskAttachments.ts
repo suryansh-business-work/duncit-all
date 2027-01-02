@@ -27,21 +27,22 @@ export function useAskAttachments(max: number, onError: (message: string | null)
   const [uploading, setUploading] = useState(false);
 
   const pick = useCallback(async () => {
-    const result = await DocumentPicker.getDocumentAsync({
-      type: TYPES,
-      copyToCacheDirectory: true,
-    });
-    const doc = result.canceled ? undefined : result.assets[0];
-    if (!doc) return;
-    const mime = doc.mimeType ?? 'application/octet-stream';
-    const overCap = limits.tooLarge({ mimeType: mime, size: doc.size });
-    if (overCap) {
-      onError(overCap);
-      return;
-    }
-    onError(null);
-    setUploading(true);
     try {
+      // The system picker can fail too (no files app, one already open): that is said as well.
+      const result = await DocumentPicker.getDocumentAsync({
+        type: TYPES,
+        copyToCacheDirectory: true,
+      });
+      const doc = result.canceled ? undefined : result.assets[0];
+      if (!doc) return;
+      const mime = doc.mimeType ?? 'application/octet-stream';
+      const overCap = limits.tooLarge({ mimeType: mime, size: doc.size });
+      if (overCap) {
+        onError(overCap);
+        return;
+      }
+      onError(null);
+      setUploading(true);
       const url = await uploadToImagekitDirect(
         { uri: doc.uri, name: doc.name, type: mime },
         '/ask-duncit',

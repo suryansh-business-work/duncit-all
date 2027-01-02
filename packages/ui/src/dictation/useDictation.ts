@@ -81,15 +81,17 @@ export function useDictation(transcribe: (audio: Blob) => Promise<string | null>
   const [mode, setMode] = useDictationMode();
   const [liveSupported] = useState(() => speechEngineClass() !== null);
   const open = useRef<Open | null>(null);
+  const mounted = useRef(true);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
       open.current?.live?.abort();
       if (open.current) release(open.current);
       open.current = null;
-    },
-    []
-  );
+    };
+  }, []);
 
   /** Resolves to why it could not listen, or null once it is listening. */
   const start = useCallback(async (): Promise<DictationRefusal | null> => {
@@ -99,6 +101,11 @@ export function useDictation(transcribe: (audio: Blob) => Promise<string | null>
       stream = await globalThis.navigator.mediaDevices.getUserMedia({ audio: true });
     } catch {
       return 'PERMISSION';
+    }
+    // The screen was left while the permission question was up: let the microphone go.
+    if (!mounted.current) {
+      stream.getTracks().forEach((track) => track.stop());
+      return null;
     }
     let recorder: MediaRecorder;
     try {

@@ -29,7 +29,8 @@ export interface AskDuncitThreadSetters {
 }
 
 /**
- * Open a conversation: its newest page replaces the thread. The conversation
+ * Open a conversation: its newest page replaces the thread, which is emptied
+ * first so the one left behind is neither shown nor written to meanwhile. The conversation
  * already on screen (the one the first send just created) is kept as it is.
  * Returns the cancel function for the effect's cleanup.
  */
@@ -48,6 +49,7 @@ export function openAskDuncitThread(
     return cancel;
   }
   if (current.conversationId === conversationId && current.messages.length) return cancel;
+  if (current.conversationId !== conversationId) io.setThread(emptyThread(conversationId));
   io.setLoading(true);
   io.setLoadError(false);
   fetchPage(conversationId)
@@ -76,7 +78,8 @@ export async function loadOlderAskDuncit(
   io.setLoading(true);
   try {
     const page = await fetchPage(current.conversationId, first?.id);
-    io.setThread((prev) => prependOlder(prev, page.items, page.hasMore));
+    // Another conversation may have been opened while this page was on its way.
+    io.setThread((prev) => (prev.conversationId === current.conversationId ? prependOlder(prev, page.items, page.hasMore) : prev));
   } catch (error) {
     io.onError(error);
   } finally {

@@ -14,6 +14,7 @@ import {
   DICTATION_TICK_MS,
   bytesToBase64,
   dictationLanguage,
+  errorKey,
   levelFromDecibels,
   markdownToPlainText,
   pushLevel,
@@ -49,6 +50,19 @@ function useDictationRecorder(query: string): DictationControls {
   const status = useAudioRecorderState(recorder, DICTATION_TICK_MS);
   const [phase, setPhase] = useState<DictationPhase>('IDLE');
   const [levels, setLevels] = useState<number[]>(silentLevels);
+  const listening = useRef(false);
+  listening.current = phase === 'LISTENING';
+
+  // Leaving while it records: expo-audio frees the recorder, the audio session goes back to playback.
+  useEffect(
+    () => () => {
+      if (listening.current)
+        setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }).catch(
+          (error: unknown) => logs.mobileApp.warn('ask-duncit', 'release', { error }),
+        );
+    },
+    [],
+  );
 
   // One bar per reading of the meter, only while it listens.
   useEffect(() => {
@@ -130,11 +144,21 @@ export function useAskDuncitVoice(role: string) {
   const query = `?role=${encodeURIComponent(role)}`;
   const dictation = useVoiceDictation(query);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const [speakError, setSpeakError] = useState<string | null>(null);
   const player = useRef<AudioPlayer | null>(null);
+  // The newest read-aloud: an older one still on its way plays nothing.
+  const reading = useRef(0);
 
-  useEffect(() => () => player.current?.remove(), []);
+  useEffect(
+    () => () => {
+      reading.current += 1;
+      player.current?.remove();
+    },
+    [],
+  );
 
   const stopSpeaking = useCallback(() => {
+    reading.current += 1;
     player.current?.remove();
     player.current = null;
     setSpeakingId(null);
@@ -147,6 +171,8 @@ export function useAskDuncitVoice(role: string) {
         return true;
       }
       stopSpeaking();
+      const mine = reading.current;
+      setSpeakError(null);
       setSpeakingId(messageId);
       try {
         const res = await fetch(`${config.apiUrl}${ASK_DUNCIT_SPEAK_PATH}${query}`, {
@@ -156,9 +182,12 @@ export function useAskDuncitVoice(role: string) {
         });
         if (!res.ok) return await refused('speak', res);
         const bytes = new Uint8Array(await res.arrayBuffer());
+        // Stopped, replaced by another answer, or the screen was left meanwhile.
+        if (mine !== reading.current) return true;
         await FileSystem.writeAsStringAsync(SPEECH_FILE, bytesToBase64(bytes), {
           encoding: FileSystem.EncodingType.Base64,
         });
+        if (mine !== reading.current) return true;
         const next = createAudioPlayer({ uri: SPEECH_FILE });
         player.current = next;
         next.addListener('playbackStatusUpdate', (status) => {
@@ -168,12 +197,16 @@ export function useAskDuncitVoice(role: string) {
         return true;
       } catch (error) {
         logs.mobileApp.warn('ask-duncit', 'speak', { error });
+        if (mine !== reading.current) return true;
         setSpeakingId(null);
+        setSpeakError(errorKey('INTERNAL'));
         return false;
       }
     },
     [query, speakingId, stopSpeaking],
   );
 
-  return { dictation, speakingId, speak, stopSpeaking };
+  const clearSpeakError = useCallback(() => setSpeakError(null), []);
+
+  return { dictation, speakingId, speak, stopSpeaking, speakError, clearSpeakError };
 }

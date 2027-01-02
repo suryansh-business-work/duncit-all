@@ -3,6 +3,11 @@ import { render, screen } from '@testing-library/react';
 import HostReviewDialog from './index';
 import type { HostRow } from '../queries';
 
+// The dialog reads the admin's date format from the server; there is no Apollo provider here.
+vi.mock('@duncit/app-settings', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/app-settings')>()),
+  useDateFormat: () => ({ formatDateTime: (value: string) => value }),
+}));
 vi.mock('../../../components/survey-answers', () => ({ SurveyAnswers: () => null }));
 vi.mock('./HostReviewCategories', () => ({ default: () => null }));
 vi.mock('./HostReviewDetails', () => ({ default: () => null }));

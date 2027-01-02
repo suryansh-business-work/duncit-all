@@ -92,7 +92,7 @@ describe('a product row that is not told about ordering', () => {
     const onUpdate = jest.fn();
     renderWithProviders(
       <PodShopProductRow
-        product={request('a') as ComponentProps<typeof PodShopProductRow>['product']}
+        product={request('a') as unknown as ComponentProps<typeof PodShopProductRow>['product']}
         quantity={0}
         onUpdate={onUpdate}
         onInfo={jest.fn()}

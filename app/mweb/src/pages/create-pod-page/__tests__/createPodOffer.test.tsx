@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { useForm } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { useEffect, type ReactNode } from 'react';
 
 import VenueOfferPicker from '../create-pod/steps/VenueOfferPicker';
@@ -95,6 +95,28 @@ describe('VenueOfferPicker', () => {
     fireEvent.click(screen.getByTestId('pick-tile'));
     await waitFor(() => expect(JSON.parse(screen.getByTestId('state').textContent ?? '[]')[0]).toBe(''));
     expect(JSON.parse(screen.getByTestId('state').textContent ?? '[]').slice(1)).toEqual(['2030-01-01T10:00:00.000Z', '2030-01-01T11:00:00.000Z']);
+  });
+
+  it('leaves no time error once one tap has picked both ends of the window', async () => {
+    h.calendar.endsFor = vi.fn().mockReturnValue(['2030-01-01T11:00:00.000Z']);
+    // The schema's rule: a start with no end is not a booked time.
+    const resolver: Resolver<CreatePodFormValues> = (values) =>
+      values.pod_date_time && !values.pod_end_date_time
+        ? { values: {}, errors: { pod_date_time: { type: 'custom', message: 'Pick a time' } } }
+        : { values, errors: {} };
+    const Picker = () => {
+      const form = useForm<CreatePodFormValues>({ defaultValues: { ...blankCreatePodForm, pod_mode: 'PHYSICAL' }, resolver });
+      return (
+        <>
+          <VenueOfferPicker form={form} venueId="v1" spaceLabel="Court A" spots={{ min: 1, max: 10, slidable: true }} />
+          <output data-testid="state">{JSON.stringify(form.watch('pod_end_date_time'))}</output>
+        </>
+      );
+    };
+    render(<Picker />);
+    fireEvent.click(screen.getByTestId('pick-tile'));
+    await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent('2030-01-01T11:00:00.000Z'));
+    await waitFor(() => expect(screen.getByTestId('slot-calendar')).toHaveAttribute('data-error', ''));
   });
 
   it('leaves the end empty when the calendar offers none', async () => {

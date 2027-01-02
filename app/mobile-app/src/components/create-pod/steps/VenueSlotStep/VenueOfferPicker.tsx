@@ -71,12 +71,14 @@ export function VenueOfferPicker({
   const setWindow = (from: string, to: string | null) => {
     // A slot id an older draft carried no longer applies once a window is picked.
     form.setValue('venue_slot_id', '', { shouldDirty: true });
-    form.setValue('pod_date_time_text', format(new Date(from), fmt.dateTimeInputFormat), DIRTY);
+    // End first: each write validates, and a start checked before its end is
+    // stored keeps a "pick a time" error on a window that is already picked.
     form.setValue(
       'pod_end_date_time_text',
       to ? format(new Date(to), fmt.dateTimeInputFormat) : '',
       DIRTY,
     );
+    form.setValue('pod_date_time_text', format(new Date(from), fmt.dateTimeInputFormat), DIRTY);
   };
   const pick = (tile: BookingTile) =>
     setWindow(tile.start_at, calendar.endsFor(tile.start_at)[0] ?? null);

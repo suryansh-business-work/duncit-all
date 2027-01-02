@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Text, YStack } from 'tamagui';
-import { isFreeVenueOfferModel } from '@duncit/utils';
+import { isFreePod, isFreeVenueOfferModel } from '@duncit/utils';
 
 import { MinPaidGuestsField } from '@/components/venue-offer/MinPaidGuestsField';
 import { OfferPayoutAnswer } from '@/components/venue-offer/OfferPayoutAnswer';
@@ -96,7 +96,12 @@ export function VenueOfferStep({ form, venues, quote, currencySymbol }: Readonly
         offeringsName="venue_offer_offerings"
         noteName="venue_offer_note"
       />
-      <VenueQuoteCard {...quote} currencySymbol={currencySymbol} free={freeVenue} />
+      <VenueQuoteCard
+        {...quote}
+        currencySymbol={currencySymbol}
+        free={freeVenue}
+        podFree={isFreePod(form.watch('pod_type'))}
+      />
       {asksMin ? (
         <YStack gap={10}>
           <MinPaidGuestsField

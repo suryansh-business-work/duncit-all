@@ -25,6 +25,8 @@ interface Props extends VenueQuoteState {
   currencySymbol: string;
   /** A free venue: the venue is paid nothing, so no money is quoted — only that it still answers. */
   free?: boolean;
+  /** The pod sells no ticket, so nothing is said about paying the venue from ticket money. */
+  podFree?: boolean;
 }
 
 function Row({
@@ -69,6 +71,7 @@ export function VenueQuoteCard({
   error,
   currencySymbol,
   free = false,
+  podFree = false,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const money = (value: number) => formatStatementMoney(value, currencySymbol);
@@ -124,9 +127,12 @@ export function VenueQuoteCard({
           {t('mweb.createPod.quote.deposit', { vars: { amount: money(deposit) } })}
         </Text>
       ) : null}
-      <Text fontSize={12} color="$muted">
-        {t('mweb.createPod.quoteHint')}
-      </Text>
+      {/* A free pod has no ticket money to settle the venue from. */}
+      {podFree ? null : (
+        <Text fontSize={12} color="$muted">
+          {t('mweb.createPod.quoteHint')}
+        </Text>
+      )}
     </SurfaceCard>
   );
 }

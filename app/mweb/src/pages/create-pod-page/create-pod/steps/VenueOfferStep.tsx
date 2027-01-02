@@ -8,6 +8,7 @@ import { usePricing } from '../../../../hooks/usePricing';
 import { useTranslation } from '../../../../i18n/useTranslation';
 import { useUserInfo } from '../../../../user-info/useUserInfo';
 import { asksMinPaidGuests } from '../create-pod.min-paid-guests';
+import { isFreePodType } from '../create-pod.types';
 import { FREE_JUSTIFICATION_NAMES, type CreatePodForm, type CreatePodVenue } from '../create-pod.types';
 import { useOfferQuote } from '../useOfferQuote';
 import OfferMinPaidGuests from './OfferMinPaidGuests';
@@ -89,6 +90,7 @@ export default function VenueOfferStep({ form, venues }: Readonly<Props>) {
         loading={quote.loading}
         error={quote.error}
         free={freeVenue}
+        podFree={isFreePodType(form.watch('pod_type'))}
       />
       {asksMin && <OfferMinPaidGuests form={form} />}
     </Stack>

@@ -15,6 +15,8 @@ interface Props {
   error: unknown;
   /** The host asks for the venue free: once the server has checked the offer, it says so instead of a price. */
   free?: boolean;
+  /** The pod sells no ticket, so nothing is said about paying the venue from ticket money. */
+  podFree?: boolean;
 }
 
 /**
@@ -28,7 +30,7 @@ interface Props {
  * Read-only: the host changes the offer, not the price. Native twin:
  * VenueQuoteCard.
  */
-export default function VenueQuoteCard({ quote, quoteMin = null, message, loading, error, free = false }: Readonly<Props>) {
+export default function VenueQuoteCard({ quote, quoteMin = null, message, loading, error, free = false, podFree = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const { currency } = usePricing();
   const money = (value: number) => formatStatementMoney(value, currency);
@@ -91,7 +93,10 @@ export default function VenueQuoteCard({ quote, quoteMin = null, message, loadin
           {t('mweb.createPod.quote.deposit', { vars: { amount: money(deposit) } })}
         </Typography>
       )}
-      <Typography variant="caption" sx={{ color: 'text.secondary' }}>{t('mweb.createPod.quoteHint')}</Typography>
+      {/* A free pod has no ticket money to settle the venue from. */}
+      {!podFree && (
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>{t('mweb.createPod.quoteHint')}</Typography>
+      )}
     </Stack>
   );
 }

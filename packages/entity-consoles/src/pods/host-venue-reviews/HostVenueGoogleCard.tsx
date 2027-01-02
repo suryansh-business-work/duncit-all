@@ -4,6 +4,7 @@ import { useTranslation } from '@duncit/shell';
 import SectionCard from '../../venues/detail/SectionCard';
 import type { HostVenueGooglePlace } from './queries';
 import { CLOSED_KEYS, PHOTO_SX } from './values';
+import { GOOGLE_MAPS_ATTRIBUTION } from '@duncit/utils';
 
 /**
  * Google's record of the place, read live on every visit: Google's terms let
@@ -52,7 +53,7 @@ export default function HostVenueGoogleCard({ place }: Readonly<{ place: HostVen
             ))}
           </Grid>
           <Typography variant="caption" translate="no" sx={{ color: 'text.secondary' }}>
-            Google Maps
+            {GOOGLE_MAPS_ATTRIBUTION}
           </Typography>
         </Stack>
       )}

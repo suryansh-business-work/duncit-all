@@ -19,7 +19,7 @@ export default function LiveDot() {
         borderRadius: '50%',
         bgcolor: 'success.main',
         '@keyframes duncit-live-dot': { '50%': { opacity: FAINT } },
-        animation: `duncit-live-dot ${motion.slide * 2}ms ease-in-out infinite`,
+        animation: ['duncit-live-dot', `${motion.slide * 2}ms`, 'ease-in-out infinite'].join(' '),
         [REDUCED_MOTION]: { animation: 'none' },
       }}
     />

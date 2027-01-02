@@ -1643,6 +1643,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       sendFailed: 'Could not send the venue. Please try again.',
     },
     podDetails: {
+      shopClosed: 'The shop is currently closed.',
       spotFilled: 'Spot filled',
       spotFilledBy: 'Spot filled by {name}',
       formerAttendee: 'Former attendee',

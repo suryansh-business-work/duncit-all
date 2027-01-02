@@ -9,6 +9,7 @@ import { useSettledQuery } from '@/hooks/useSettledQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { GOOGLE_MAPS_ATTRIBUTION } from '@duncit/utils';
 
 const PHOTO_STYLE = { width: 112, height: 84, borderRadius: 8 } as const;
 
@@ -68,7 +69,7 @@ export function OwnVenuePlacePreview({ placeId, sessionToken, onRemove }: Readon
           </ScrollView>
           {/* Google's attribution: its own name, never translated. */}
           <Text fontSize={11} color="$muted">
-            Google Maps
+            {GOOGLE_MAPS_ATTRIBUTION}
           </Text>
         </>
       ) : null}

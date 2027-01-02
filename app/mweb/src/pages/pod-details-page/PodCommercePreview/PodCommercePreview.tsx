@@ -34,10 +34,11 @@ function productCountLabel(count: number): string {
 
 /** Under the products: a closed note, else the running total of what is selected. */
 function ShopFooter({ closed, label, total }: Readonly<{ closed: boolean; label: string; total: string }>) {
+  const { t } = useTranslation();
   if (closed) {
     return (
       <Typography variant="caption" data-testid="pod-shop-closed-note" sx={{ color: 'text.secondary' }}>
-        The shop is currently closed.
+        {t('mweb.podDetails.shopClosed')}
       </Typography>
     );
   }

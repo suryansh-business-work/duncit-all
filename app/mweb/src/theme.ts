@@ -244,7 +244,7 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
             backgroundColor: SURFACE,
             boxShadow: CARD_SHADOW,
             // A card that is tapped as a whole gives a little under the finger.
-            '&:has(> .MuiCardActionArea-root)': { transition: `transform ${motion.press}ms ${EASE_STANDARD}` },
+            '&:has(> .MuiCardActionArea-root)': { transition: ['transform', `${motion.press}ms`, EASE_STANDARD].join(' ') },
             '&:has(> .MuiCardActionArea-root:active)': { transform: `scale(${motion.pressScale})` },
           },
         },

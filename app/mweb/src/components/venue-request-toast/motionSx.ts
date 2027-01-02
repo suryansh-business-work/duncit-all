@@ -5,7 +5,10 @@ import { EASE_SPRING, EASE_STANDARD, REDUCED_MOTION } from '../../theme/motion';
 const enter = keyframes`from { opacity: 0; transform: translateY(calc(100% + 24px)); } to { opacity: 1; transform: none; }`;
 const ring = keyframes`from { opacity: 0.6; transform: scale(1); } to { opacity: 0; transform: scale(1.9); }`;
 const hop = keyframes`0%, 60%, 100% { transform: none; } 30% { transform: translateY(-6px) scale(1.08); }`;
-const rise = keyframes`from { opacity: 0; transform: translateY(${motion.rise}px); } to { opacity: 1; transform: none; }`;
+const rise = keyframes({
+  from: { opacity: 0, transform: `translateY(${motion.rise}px)` },
+  to: { opacity: 1, transform: 'none' },
+});
 
 /** One beat of the icon's attention loop; three of them stay under five seconds (WCAG 2.2.2). */
 const BEAT_MS = 1400;

@@ -6,6 +6,9 @@
 
 export type PodVenueSource = 'DUNCIT' | 'OWN';
 
+/** Google requires this line beside its place data, word for word — never translated. */
+export const GOOGLE_MAPS_ATTRIBUTION = 'Google Maps';
+
 export const OWN_VENUE_LIMITS = {
   nameMin: 2,
   nameMax: 120,

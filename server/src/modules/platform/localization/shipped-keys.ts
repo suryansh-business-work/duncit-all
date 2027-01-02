@@ -36692,6 +36692,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "mweb.podDetails.sendComment": "Send comment",
   "mweb.podDetails.share": "Share",
   "mweb.podDetails.shopAvailable": "Available {count}",
+  "mweb.podDetails.shopClosed": "The shop is currently closed.",
   "mweb.podDetails.showLess": "Show less",
   "mweb.podDetails.signInToComment": "Sign in to comment",
   "mweb.podDetails.spotCancelledSnack": "Your spot is cancelled. You can join again any time while the pod is open.",

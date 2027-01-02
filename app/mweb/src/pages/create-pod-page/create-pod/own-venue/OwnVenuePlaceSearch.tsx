@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
-import { OWN_VENUE_LIMITS, newPlaceSessionToken } from '@duncit/utils';
+import { OWN_VENUE_LIMITS, newPlaceSessionToken, GOOGLE_MAPS_ATTRIBUTION } from '@duncit/utils';
 import { useDebouncedValue } from '../../../../hooks/useDebouncedValue';
 import { useTranslation } from '../../../../i18n/useTranslation';
 import { HOST_VENUE_PLACE_SEARCH, type HostVenuePlaceSuggestion } from './queries';
@@ -51,7 +51,7 @@ export default function OwnVenuePlaceSearch({ locationId, sessionToken, onPick }
         renderInput={(params) => <TextField {...params} label={t('mweb.createPod.ownVenue.search')} />}
       />
       <Typography variant="caption" translate="no" sx={{ color: 'text.secondary', textAlign: 'right' }}>
-        Google Maps
+        {GOOGLE_MAPS_ATTRIBUTION}
       </Typography>
       {error ? (
         <Typography variant="caption" role="status" sx={{ color: 'text.secondary' }}>

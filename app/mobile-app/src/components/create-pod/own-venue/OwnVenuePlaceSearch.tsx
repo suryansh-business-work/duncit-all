@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Input, Text, YStack } from 'tamagui';
-import { OWN_VENUE_LIMITS } from '@duncit/utils';
+import { OWN_VENUE_LIMITS, GOOGLE_MAPS_ATTRIBUTION } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { FieldLabel } from '@/components/Field';
@@ -82,7 +82,7 @@ export function OwnVenuePlaceSearch({ locationId, sessionToken, onPick }: Readon
       ) : null}
       {/* Google's attribution: its own name, never translated. */}
       <Text fontSize={11} color="$muted" textAlign="right">
-        Google Maps
+        {GOOGLE_MAPS_ATTRIBUTION}
       </Text>
       {error ? (
         <Text role="status" fontSize={12} color="$muted">

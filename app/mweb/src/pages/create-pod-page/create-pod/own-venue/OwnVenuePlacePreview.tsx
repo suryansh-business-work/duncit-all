@@ -4,6 +4,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '../../../../i18n/useTranslation';
 import { SURFACE_SX } from '../../../../theme';
 import { HOST_VENUE_PLACE } from './queries';
+import { GOOGLE_MAPS_ATTRIBUTION } from '@duncit/utils';
 
 const PHOTO_SX = { width: 112, height: 84, objectFit: 'cover', borderRadius: 1, display: 'block' } as const;
 
@@ -41,7 +42,7 @@ export default function OwnVenuePlacePreview({ placeId, sessionToken, onRemove }
             ))}
           </Stack>
           <Typography variant="caption" translate="no" sx={{ color: 'text.secondary' }}>
-            Google Maps
+            {GOOGLE_MAPS_ATTRIBUTION}
           </Typography>
         </>
       ) : null}

@@ -48,10 +48,11 @@ interface PodShopFooterProps {
 
 /** Under the products: a closed note when read-only, else the running selected total. */
 export function PodShopFooter({ readOnly, selectedCount, total }: Readonly<PodShopFooterProps>) {
+  const { t } = useTranslation();
   if (readOnly) {
     return (
       <Text testID="pod-shop-closed-note" fontSize={12.5} color="$muted">
-        The shop is currently closed.
+        {t('mweb.podDetails.shopClosed')}
       </Text>
     );
   }

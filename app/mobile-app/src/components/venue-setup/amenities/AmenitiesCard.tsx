@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { ownOptionLimitsOf } from '@duncit/forms/schemas';
 
 import { StudioSearchField } from '@/components/studio-options/StudioSearchField';
@@ -66,7 +67,7 @@ export function AmenitiesCard({ venue, config, save }: Readonly<LoadedSetup>) {
   };
 
   return (
-    <SurfaceCard gap={20} testID="venue-amenities">
+    <SurfaceCard gap={spacing.lg} testID="venue-amenities">
       <StudioSearchField
         value={search}
         onChange={setSearch}

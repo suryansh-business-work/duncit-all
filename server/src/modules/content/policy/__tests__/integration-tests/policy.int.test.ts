@@ -156,6 +156,20 @@ describe('policyService integration', () => {
       expect((await policyService.getBySlug('terms-and-conditions'))?.version_count).toBe(2);
     });
 
+    it('adds rented items and food orders to the earlier correction already stored', async () => {
+      const stored = readFileSync(join(__dirname, '../fixtures', 'refund-cancellation-policy.2026-12-27.html'), 'utf8');
+      await policyService.create(null, { title: 'Refunds', slug: 'refund-cancellation-policy', content: stored });
+
+      expect(await policyService.applyRewordings()).toEqual({ reworded: ['refund-cancellation-policy'] });
+      const refund = await policyService.getBySlug('refund-cancellation-policy');
+      expect(refund?.content).toContain('Items you rent with a booking');
+      expect(refund?.content).toContain('Food you order at a venue');
+      expect(refund?.content).toContain('You cannot cancel an order once you have paid.');
+      expect(refund?.content).not.toMatch(/\d+%/);
+      expect(refund?.version_count).toBe(2);
+      expect(await policyService.applyRewordings()).toEqual({ reworded: [] });
+    });
+
     it('leaves a policy Legal has edited, and one that does not exist, alone', async () => {
       await policyService.create(null, { title: 'Terms', slug: 'terms-and-conditions', content: '<p>Ours</p>' });
       expect(await policyService.applyRewordings()).toEqual({ reworded: [] });

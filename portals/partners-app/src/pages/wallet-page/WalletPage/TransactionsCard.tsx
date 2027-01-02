@@ -4,6 +4,7 @@ import { WalletLedgerRow } from '@duncit/ui';
 import { walletTransactionView } from '@duncit/utils';
 import { useLedgerFormat, type WalletTransaction } from './helpers';
 import PayoutStatementDownload from './PayoutStatementDownload';
+import CommissionInvoiceDownload from './CommissionInvoiceDownload';
 
 interface Props {
   transactions: WalletTransaction[];
@@ -28,6 +29,9 @@ export default function TransactionsCard({ transactions, currency }: Readonly<Pr
           transactions.map((txn) => (
             <WalletLedgerRow key={txn.id} testId={`wallet-transaction-${txn.id}`} view={walletTransactionView(txn, format)}>
               {txn.has_payout_statement ? <PayoutStatementDownload transactionId={txn.id} /> : null}
+              {txn.commission_invoice_release_id ? (
+                <CommissionInvoiceDownload transactionId={txn.id} releaseDocId={txn.commission_invoice_release_id} />
+              ) : null}
             </WalletLedgerRow>
           ))
         )}

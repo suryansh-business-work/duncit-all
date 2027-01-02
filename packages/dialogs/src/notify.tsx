@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Alert, Snackbar } from '@mui/material';
+import { useNoticeEvent } from './useNoticeEvent';
 
 export type NotifySeverity = 'info' | 'success' | 'warning' | 'error';
 const EVENT = 'duncit:notify';
@@ -41,21 +41,7 @@ export function useNotify(): NotifyApi {
 
 /** Mount once near the app root to render queued notifications. */
 export function NotifyHost() {
-  // The text is kept after closing: the Snackbar still draws it while it fades
-  // out, and clearing it there leaves the close button with no message.
-  const [item, setItem] = useState<Payload | null>(null);
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<Payload>).detail;
-      if (!detail?.message?.trim()) return;
-      setItem(detail);
-      setOpen(true);
-    };
-    globalThis.window.addEventListener(EVENT, handler);
-    return () => globalThis.window.removeEventListener(EVENT, handler);
-  }, []);
+  const { item, open, close } = useNoticeEvent<Payload>(EVENT);
 
   return (
     <Snackbar
@@ -64,7 +50,7 @@ export function NotifyHost() {
       onClose={(_, reason) => {
         /* v8 ignore next -- MUI clickaway path, not reproducible in jsdom */
         if (reason === 'clickaway') return;
-        setOpen(false);
+        close();
       }}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       // Clear of the console's taskbar, where there is one.
@@ -73,7 +59,7 @@ export function NotifyHost() {
       <Alert
         severity={item?.severity ?? 'info'}
         data-testid={`notify-${item?.severity ?? 'info'}`}
-        onClose={() => setOpen(false)}
+        onClose={close}
         variant="filled"
         sx={{ width: '100%' }}
       >

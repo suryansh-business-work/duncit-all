@@ -2,6 +2,7 @@ import { commissionOverride } from '@modules/finance/finance/commissionOverride'
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
+import { PodShopReturnModel } from '@modules/commerce/podShopReturn/podShopReturn.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { sendEmail } from '@services/email/email.service';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
@@ -42,9 +43,10 @@ interface SoldTotals {
 // paid: the pod's product orders carry the exact line items (variant pricing
 // included). The request's own quantity/total_cost is the STOCKED snapshot —
 // billing it paid sellers for units that never sold and went straight back
-// into their own sellable inventory.
+// into their own sellable inventory. A cancelled order and a refunded return
+// went back to the buyer, so neither is a sale.
 async function collectSoldByProduct(podId: any) {
-  const orders = await ProductOrderModel.find({ pod_id: podId }).select('line_items').lean();
+  const orders = await ProductOrderModel.find({ pod_id: podId, cancelled_at: null }).select('line_items').lean();
   const soldByProduct = new Map<string, SoldTotals>();
   for (const order of orders) {
     for (const item of order.line_items ?? []) {
@@ -54,6 +56,15 @@ async function collectSoldByProduct(podId: any) {
       prev.gross += Number(item.gross) || 0;
       soldByProduct.set(key, prev);
     }
+  }
+  const returns = await PodShopReturnModel.find({ order_id: { $in: orders.map((order) => order._id) }, status: 'REFUNDED' })
+    .select('items')
+    .lean();
+  for (const item of returns.flatMap((ret) => ret.items)) {
+    const sold = soldByProduct.get(String(item.product_id));
+    if (!sold) continue;
+    sold.qty -= item.qty;
+    sold.gross -= item.unit_cost * item.qty;
   }
   return soldByProduct;
 }

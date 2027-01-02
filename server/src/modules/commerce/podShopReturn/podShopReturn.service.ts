@@ -126,6 +126,9 @@ function move(ret: IPodShopReturn, status: PodShopReturnStatus, note: string, by
   ret.events.push({ status, note, by, at: new Date() });
 }
 
+/** Read through a call: booking a pickup moves the status behind the type checker's back. */
+const isPickupScheduled = (ret: IPodShopReturn) => ret.status === 'PICKUP_SCHEDULED';
+
 async function tellBuyer(ret: IPodShopReturn, note = '') {
   const order = await ProductOrderModel.findById(ret.order_id);
   if (!order) return;
@@ -161,9 +164,16 @@ async function bookPickup(ret: IPodShopReturn, order: IProductOrder) {
 /**
  * Decide a requested return in one atomic write: of two concurrent decisions
  * only the first finds it REQUESTED, so a return is never approved twice (two
- * courier pickups) nor approved and rejected at once. Null when it was not.
+ * courier pickups), approved and rejected at once, nor withdrawn by the buyer
+ * after the courier was booked. Null when it was not.
  */
-function claimDecision(ret: IPodShopReturn, status: 'APPROVED' | 'REJECTED', note: string, decisionNote: string, by: string) {
+function claimDecision(
+  ret: IPodShopReturn,
+  status: 'APPROVED' | 'REJECTED' | 'CANCELLED',
+  note: string,
+  decisionNote: string,
+  by: string
+) {
   return PodShopReturnModel.findOneAndUpdate(
     { _id: ret._id, status: 'REQUESTED' },
     {
@@ -288,10 +298,10 @@ export const podShopReturnService = {
   async cancelMine(userId: string, id: string) {
     const ret = Types.ObjectId.isValid(id) ? await PodShopReturnModel.findById(id) : null;
     if (!ret || String(ret.buyer_id) !== userId) return notFound();
-    if (ret.status !== 'REQUESTED') bad('This return is already being processed — contact support to stop it');
-    move(ret, 'CANCELLED', 'Withdrawn by the buyer', 'Buyer');
-    await ret.save();
-    return toReturnPub(ret);
+    const withdrawn = await claimDecision(ret, 'CANCELLED', 'Withdrawn by the buyer', '', 'Buyer');
+    if (!withdrawn) return bad('This return is already being processed — contact support to stop it');
+    await tellBuyer(withdrawn);
+    return toReturnPub(withdrawn);
   },
 
   /** The Products team's table (every return) or a partner's (their brands' returns). */
@@ -342,6 +352,8 @@ export const podShopReturnService = {
     const order = await ProductOrderModel.findById(ret.order_id);
     if (!order) return bad('The order behind this return is gone');
     await bookPickup(ret, order);
+    // Told only when the courier is now booked: a retry that failed again changed nothing for the buyer.
+    if (isPickupScheduled(ret)) await tellBuyer(ret);
     return toReturnPub(ret);
   },
 

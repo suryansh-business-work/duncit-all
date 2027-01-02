@@ -58,6 +58,8 @@ export interface GstSetupInput {
   /** Hold the pod shop as view only until GSTIN and TAN are on file (finance/podShopOrdering). */
   shop_needs_tax_ids?: boolean | null;
   specified_premises?: IGstSpecifiedPremises | null;
+  /** The SAC on Duncit's commission invoices; empty to clear it. */
+  commission_sac?: string | null;
 }
 
 const bad = (message: string, field: string): never => {
@@ -163,6 +165,13 @@ function specifiedPremisesSet(input: IGstSpecifiedPremises): IGstSpecifiedPremis
   return { tariff_threshold: threshold, restaurant_rate: typeRate('restaurant_order', rate) };
 }
 
+/** The commission SAC: 6 digits starting 99, or empty. */
+function commissionSacOf(value: string): string {
+  const sac = value.trim();
+  if (sac && !SAC_PATTERN.test(sac)) bad('A SAC is 6 digits starting 99', 'commission_sac');
+  return sac;
+}
+
 /** The `$set` for the tax identity fields that were sent. */
 function identitySet(input: GstSetupInput, current: IFinanceSettings): Record<string, unknown> {
   const set: Record<string, unknown> = {};
@@ -190,6 +199,7 @@ export function gstSetupPublic(doc: IFinanceSettings) {
     shop_rates: setup.shop_rates,
     valid_slabs: setup.valid_slabs,
     specified_premises: specifiedPremisesOf(doc),
+    commission_sac: doc.gst_setup?.commission_sac || '',
     shop_needs_tax_ids: doc.pod_shop_needs_tax_ids === true,
     shop_open: isPodShopOpen(doc),
     updated_at: doc.updated_at.toISOString(),
@@ -212,6 +222,7 @@ export async function updateGstSetup(input: GstSetupInput, actorId: string | nul
   if (input.valid_slabs) set['gst_setup.valid_slabs'] = slabsOf(input.valid_slabs);
   if (typeof input.shop_needs_tax_ids === 'boolean') set.pod_shop_needs_tax_ids = input.shop_needs_tax_ids;
   if (input.specified_premises) set['gst_setup.specified_premises'] = specifiedPremisesSet(input.specified_premises);
+  if (typeof input.commission_sac === 'string') set['gst_setup.commission_sac'] = commissionSacOf(input.commission_sac);
   await FinanceSettingsModel.updateOne({ singleton_key: 'finance' }, { $set: set });
   const after = await getGstSetup();
   const { updated_at: _before, ...was } = before;

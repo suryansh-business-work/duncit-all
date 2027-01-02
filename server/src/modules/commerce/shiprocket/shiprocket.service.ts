@@ -123,7 +123,7 @@ function productParcelLines(product: any, lines: CartLineSelection[]): ParcelLin
 
 /** What one unit costs at checkout: the chosen variant's live unit_cost, else
  * the pod snapshot's (live product price only when no snapshot exists). */
-function lineUnitCost(product: any, line: CartLineSelection, snapshotUnitCost: number | undefined): number {
+function lineUnitCost(product: { unit_cost?: unknown; variants?: unknown }, line: CartLineSelection, snapshotUnitCost: number | undefined): number {
   const variant = findVariant(product, line.variant_id);
   return Number(variant ? variant.unit_cost : (snapshotUnitCost ?? product.unit_cost));
 }

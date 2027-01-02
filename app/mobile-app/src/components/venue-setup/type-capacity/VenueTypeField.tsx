@@ -1,5 +1,6 @@
 import { Controller, type Control } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { VenueTypeValues } from '@duncit/forms/schemas';
 
 import { FieldLabel } from '@/components/Field';
@@ -24,7 +25,7 @@ export function VenueTypeField({ control, types, locked }: Readonly<Props>) {
       control={control}
       name="venue_type"
       render={({ field, fieldState }) => (
-        <YStack gap={6}>
+        <YStack gap={spacing.labelField}>
           <FieldLabel label={label} required testID="venue-type" />
           {locked ? (
             <Text testID="venue-type-locked" fontSize={15} fontWeight="600" color="$color">

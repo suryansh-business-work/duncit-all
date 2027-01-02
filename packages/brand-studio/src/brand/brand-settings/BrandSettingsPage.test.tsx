@@ -502,5 +502,10 @@ describe('BrandSettingsPage delete and primary', () => {
     );
     expect(await screen.findByText('Enable this pickup address before making it the primary one')).toBeTruthy();
     expect(screen.getByText('Delhi warehouse')).toBeTruthy();
+
+    // The refusal stays written while its toast fades out, not a bare close button.
+    const toast = screen.getByText('Enable this pickup address before making it the primary one').closest<HTMLElement>('[role="alert"]')!;
+    fireEvent.click(within(toast).getByRole('button', { name: 'Close' }));
+    expect(screen.getByText('Enable this pickup address before making it the primary one')).toBeTruthy();
   });
 });

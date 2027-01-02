@@ -235,6 +235,23 @@ describe('mine and cancelMine', () => {
     expect(pub.status).toBe('CANCELLED');
     expect(pub.events.at(-1)).toMatchObject({ status: 'CANCELLED', by: 'Buyer' });
     await expect(svc.cancelMine(String(ret.buyer_id), String(ret._id))).rejects.toThrow('already being processed');
+    // Told once, for the withdrawal that happened.
+    expect(mockNotify).toHaveBeenCalledTimes(1);
+    expect(mockNotify.mock.calls[0][1]).toMatchObject({ status: 'CANCELLED', status_label: 'cancelled' });
+  });
+
+  it('never lets a withdrawal overwrite an approval that booked the courier', async () => {
+    const ret = await seedReturn();
+
+    const results = await Promise.allSettled([
+      svc.approve(staff, String(ret._id), 'Fine'),
+      svc.cancelMine(String(ret.buyer_id), String(ret._id)),
+    ]);
+
+    expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+    const saved = await PodShopReturnModel.findById(ret._id);
+    expect(mockPickup).toHaveBeenCalledTimes(saved?.status === 'APPROVED' ? 1 : 0);
+    expect(saved?.events).toHaveLength(1);
   });
 });
 
@@ -383,6 +400,21 @@ describe('decide', () => {
 });
 
 describe('pickup and receipt', () => {
+  it('tells the buyer when a retried pickup is booked, and not while it still fails', async () => {
+    const ret = await seedReturn({ status: 'APPROVED' });
+    await svc.retryPickup(staff, String(ret._id));
+    expect(mockNotify).not.toHaveBeenCalled();
+
+    mockPickup.mockImplementationOnce(async (target: { status: string }) => {
+      target.status = 'PICKUP_SCHEDULED';
+    });
+    const pub = await svc.retryPickup(staff, String(ret._id));
+
+    expect(pub.status).toBe('PICKUP_SCHEDULED');
+    expect(mockNotify).toHaveBeenCalledTimes(1);
+    expect(mockNotify.mock.calls[0][1]).toMatchObject({ status: 'PICKUP_SCHEDULED' });
+  });
+
   it('retries the pickup only for an approved return', async () => {
     const ret = await seedReturn();
     await expect(svc.retryPickup(staff, String(ret._id))).rejects.toThrow('Only an approved return still waiting');

@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
 
 import { HostPodsList } from '@/components/host-manage/HostPodsList';
 import { VenueRequestsSection } from '@/components/host-manage/HostPodsSection/VenueRequestsSection';
@@ -62,5 +62,64 @@ describe('a rejected external venue in the host’s pod lists', () => {
     renderWithProviders(<YourPodRow pod={pod as unknown as HostPodsPageRow} {...handlers} />);
     expect(screen.getByText('Venue not approved')).toBeOnTheScreen();
     expect(screen.getByText(NEXT)).toBeOnTheScreen();
+  });
+});
+
+describe('a pod a Duncit venue turned down', () => {
+  const booked = { ...pod, host_venue: null, venue_decline_reason: null, place_label: 'Hall A' };
+  const NOTE = /Venue rejected your slot request/;
+
+  it('shows the venue note on Your Pods and on the pods list', () => {
+    renderWithProviders(<YourPodRow pod={booked as unknown as HostPodsPageRow} {...handlers} />);
+    expect(screen.getByTestId('host-pod-rejected-note-p1')).toHaveTextContent(NOTE);
+    screen.unmount();
+
+    renderWithProviders(
+      <HostPodsList
+        pods={[booked] as unknown as HostPod[]}
+        visible={[booked] as unknown as HostPod[]}
+        isLoading={false}
+        {...handlers}
+      />,
+    );
+    expect(screen.getByTestId('host-pod-rejected-note-p1')).toHaveTextContent(NOTE);
+  });
+
+  it('names the place label, then the zone, then a dash on Requested Pods', () => {
+    renderWithProviders(<RequestedPodRow pod={booked as unknown as HostPodsPageRow} {...handlers} />);
+    expect(screen.getByText('Hall A')).toBeOnTheScreen();
+    expect(screen.getByTestId('venue-request-note-p1')).toHaveTextContent(NOTE);
+    expect(screen.queryByText(/Reason:/)).toBeNull();
+    screen.unmount();
+
+    const zoned = { ...booked, place_label: null, zone_name: 'Gomti Nagar' };
+    renderWithProviders(<RequestedPodRow pod={zoned as unknown as HostPodsPageRow} {...handlers} />);
+    expect(screen.getByText('Gomti Nagar')).toBeOnTheScreen();
+    screen.unmount();
+
+    const placeless = { ...booked, place_label: null, zone_name: null };
+    renderWithProviders(
+      <RequestedPodRow pod={placeless as unknown as HostPodsPageRow} {...handlers} />,
+    );
+    expect(screen.getByText('—')).toBeOnTheScreen();
+  });
+
+  it('shows the note in the requests section and opens the pressed pod', () => {
+    const onOpen = jest.fn();
+    renderWithProviders(
+      <VenueRequestsSection
+        testID="rejected"
+        title="Rejected"
+        emptyText={null}
+        pods={[booked] as unknown as HostPod[]}
+        isLoading={false}
+        onOpen={onOpen}
+        onActions={jest.fn()}
+      />,
+    );
+    expect(screen.getByText('Hall A')).toBeOnTheScreen();
+    expect(screen.getByTestId('venue-request-note-p1')).toHaveTextContent(NOTE);
+    fireEvent.press(screen.getByTestId('venue-request-open-p1'));
+    expect(onOpen).toHaveBeenCalledWith(booked);
   });
 });

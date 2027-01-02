@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { ScreenFooterProvider } from '@/components/ScreenFooter';
@@ -43,9 +44,11 @@ export function VenueSetupFrame({ title, hint, info, testID, children }: Readonl
             paddingHorizontal={spacing.screen}
             paddingBottom={48}
           >
-            <Text fontSize={13} color="$muted">
-              {hint}
-            </Text>
+            <RiseItem index={0}>
+              <Text fontSize={13} color="$muted">
+                {hint}
+              </Text>
+            </RiseItem>
             {isLoading ? (
               <Spinner
                 role="progressbar"
@@ -63,7 +66,11 @@ export function VenueSetupFrame({ title, hint, info, testID, children }: Readonl
                 {t('mweb.venueSettingsPage.noVenues')}
               </Text>
             ) : null}
-            {venue ? <YStack key={venue.id}>{children(venue, refetch)}</YStack> : null}
+            {venue ? (
+              <RiseItem key={venue.id} index={1}>
+                {children(venue, refetch)}
+              </RiseItem>
+            ) : null}
           </YStack>
         </RefreshScrollView>
       </ScreenFooterProvider>

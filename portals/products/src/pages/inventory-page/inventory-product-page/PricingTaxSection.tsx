@@ -81,7 +81,7 @@ export default function PricingTaxSection() {
           required
           name="tax_percent"
           label={t('products.pricing.taxGst')}
-          hint="0, 5, 12, 18 or 28"
+          hint={t('products.pricing.taxGstHint')}
           slotProps={{ input: { endAdornment: percent } }}
         />
       </Grid>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { startOfDay } from 'date-fns';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
 import { toggleDayKey } from '@duncit/utils';
 
@@ -78,7 +79,7 @@ export function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly<Props>)
   };
 
   return (
-    <SurfaceCard gap={14} testID="venue-leaves-card">
+    <SurfaceCard gap={spacing.lg} testID="venue-leaves-card">
       <SectionHeader title={t('partners.registerVenuePage.leavesAndHolidays')} />
       <Text fontSize={12} color="$muted">
         {t('partners.venueSetup.leavesIntro')}

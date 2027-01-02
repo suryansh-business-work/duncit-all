@@ -12,6 +12,7 @@ import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { getFinanceSettings } from './finance.model';
 import { payoutStatementPdf, releasePayout } from './payoutStatement';
 import { withholdTax } from './taxDeduction.service';
+import { isSellerPayoutHeld } from './sellerPayoutHold.error';
 import {
   venueUsageOf,
   computePodSettlement,
@@ -114,6 +115,7 @@ export function toPub(doc: IPaymentRelease) {
     tax: doc.tax
       ? { tds_amount: doc.tax.tds_amount, tcs_amount: doc.tax.tcs_amount, total_amount: doc.tax.total_amount }
       : null,
+    commission_invoice_no: doc.commission_invoice?.invoice_no ?? null,
     created_at: doc.created_at.toISOString(),
     updated_at: doc.updated_at.toISOString(),
   };
@@ -204,7 +206,7 @@ async function ecommReleaseRows(
 
   const rows: ReleaseRow[] = [];
   for (const [sellerId, bucket] of bySeller) {
-    const { gross_total, net_total } = sellerTotals(bucket);
+    const { gross_total, commission_total, net_total } = sellerTotals(bucket);
     if (net_total <= 0) continue;
     const seller: any = sellerById.get(sellerId);
     if (!seller) {
@@ -231,6 +233,7 @@ async function ecommReleaseRows(
       beneficiary_email: email,
       amount_requested: net_total,
       sale_gross_amount: gross_total,
+      sale_commission_amount: commission_total,
       bill_url: '',
       evidence_media: [],
       notes,
@@ -791,6 +794,26 @@ async function creditBeneficiary(doc: IPaymentRelease, session: ClientSession | 
 }
 
 /**
+ * A product seller's money waits for the buyers' return windows (see
+ * sellerPayoutHold). Checked before anything is written, so a held release stays
+ * PENDING on a database with or without transactions.
+ */
+async function assertPayoutNotHeld(id: unknown, approvedAmount: number, session: ClientSession | undefined) {
+  const pending = await PaymentReleaseModel.findOne({ _id: id, status: 'PENDING', kind: 'ECOMM_PAYMENT' }, null, {
+    session,
+  });
+  if (!pending) return;
+  // Dynamic for the same reason as the product invoices below: it loads the order and inventory models.
+  const { assertSellerPayoutDue } = await import('./sellerPayoutHold');
+  const keptCommission = await assertSellerPayoutDue(pending, approvedAmount, session);
+  // Goods went back after the request was raised: the commission invoice is for the sales that stayed.
+  if (keptCommission !== undefined) {
+    const recorded = { $set: { sale_commission_amount: keptCommission } };
+    await PaymentReleaseModel.updateOne({ _id: id, status: 'PENDING' }, recorded, { session });
+  }
+}
+
+/**
  * Records the decision on a waiting release and, when it approves, fills the
  * wallet and stamps the pod — in ONE transaction. A release can therefore never
  * read APPROVED without its money, and of two people deciding at once only one
@@ -798,13 +821,17 @@ async function creditBeneficiary(doc: IPaymentRelease, session: ClientSession | 
  */
 async function decideRelease(id: unknown, decision: AnyKeys<IPaymentRelease>): Promise<IPaymentRelease | null> {
   const { doc, completedPod } = await withTransaction(async (session) => {
+    if (decision.status === 'APPROVED') await assertPayoutNotHeld(id, Number(decision.approved_amount), session);
     const decided = await PaymentReleaseModel.findOneAndUpdate(
       { _id: id, status: 'PENDING' },
       { $set: { ...decision, reviewed_at: new Date() } },
       { new: true, runValidators: true, session }
     );
     if (decided?.status !== 'APPROVED') return { doc: decided, completedPod: false };
-    const paid = await creditBeneficiary(decided, session);
+    // A seller's commission invoice is numbered in the approval's own transaction, once.
+    // Dynamic like the hold above: it loads the order, inventory and brand models.
+    const { issueCommissionInvoice } = await import('./commissionInvoice.service');
+    const paid = await issueCommissionInvoice(await creditBeneficiary(decided, session), session);
     // Rental money is raised by the rentals sweep, not by a completion, so
     // approving it must never stamp the pod complete.
     const completes = decided.kind !== 'VENUE_RENTAL';
@@ -834,10 +861,16 @@ const fullApproval = (doc: IPaymentRelease, reviewerId: string) => ({
  * Finance portal history reads exactly like a manual approval.
  */
 async function autoApprove(doc: IPaymentRelease, actorId: string) {
-  await decideRelease(doc._id, {
-    ...fullApproval(doc, actorId),
-    approval_reason: 'Auto-approved on pod completion',
-  });
+  try {
+    await decideRelease(doc._id, {
+      ...fullApproval(doc, actorId),
+      approval_reason: 'Auto-approved on pod completion',
+    });
+  } catch (error) {
+    // A held seller payout waits for Finance; the other sellers are still paid.
+    if (!isSellerPayoutHeld(error)) throw error;
+    logs.server.info('paymentRelease', 'autoApprove', { release_id: doc.release_id, msg: error.message });
+  }
 }
 
 /**
@@ -1364,6 +1397,7 @@ export const paymentReleaseService = {
     const shortfall = Math.max(0, ...pending.map((row) => Number(row.breakdown?.funding_shortfall) || 0));
     const note = shortfallFundingNote(shortfall, fundingNote);
     const failed: string[] = [];
+    const held: string[] = [];
     for (const row of pending) {
       try {
         // Null when somebody else reviewed it meanwhile — then there is nothing to pay here.
@@ -1373,6 +1407,10 @@ export const paymentReleaseService = {
           shortfall_funding_note: note,
         });
       } catch (error) {
+        if (isSellerPayoutHeld(error)) {
+          held.push(`${row.release_id}: ${error.message}`);
+          continue;
+        }
         logs.server.error('paymentRelease', 'approveGroup', {
           error,
           release_id: row.release_id,
@@ -1387,6 +1425,7 @@ export const paymentReleaseService = {
         { extensions: { code: 'INTERNAL_SERVER_ERROR' } }
       );
     }
+    if (held.length > 0) throw conflict(held.join(' '));
   },
 
   /** A host's own completion payouts (their "Host Share" history). */

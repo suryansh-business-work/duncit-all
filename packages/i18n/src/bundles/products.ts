@@ -339,6 +339,7 @@ export const PRODUCTS_BUNDLE: NestedCatalogue = {
       purchasePrice: 'Purchase price',
       sellingPrice: 'Selling price',
       taxGst: 'Tax / GST %',
+      taxGstHint: '0, 0.25, 1.5, 3, 5, 18 or 40',
       discount: 'Discount %',
       weightVolume: 'Weight / Volume',
       mrp: 'MRP',
@@ -358,6 +359,7 @@ export const PRODUCTS_BUNDLE: NestedCatalogue = {
       hsnFormat: 'HSN code is 4 to 8 digits (pet food 2309, toys 9503)',
       shelfLife: "Shelf life is a whole number of days — leave it blank if it doesn't expire",
       mrpBelowPrice: "MRP can't be below the price",
+      maxLength: 'Keep it to {max} characters or fewer',
     },
 
     stock: {

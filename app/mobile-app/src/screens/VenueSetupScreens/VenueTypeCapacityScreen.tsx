@@ -1,4 +1,5 @@
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SpacesCard } from '@/components/venue-setup/spaces/SpacesCard';
 import { VenueTypeCard } from '@/components/venue-setup/type-capacity/VenueTypeCard';
@@ -22,7 +23,7 @@ export function VenueTypeCapacityScreen() {
       {(venue) => (
         <VenueSetupBody venueId={venue.id} testID="venue-type-capacity">
           {(setup) => (
-            <YStack gap={20}>
+            <YStack gap={spacing.cardGap}>
               <VenueTypeCard {...setup} />
               <SpacesCard {...setup} />
             </YStack>

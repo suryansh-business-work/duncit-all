@@ -5,6 +5,7 @@ import DocumentsSection from '../sections/DocumentsSection';
 import OwnerSection from '../sections/OwnerSection';
 import PayoutMethodSection from '../sections/PayoutMethodSection';
 import ReviewSection from '../sections/ReviewSection';
+import { PANEL_RISE_SX } from '../sections/panelRise';
 import { APPROVED_EDIT_SECTIONS, type EditableSectionKey } from '@duncit/forms/schemas';
 import { useRegisterVenueForm } from './useRegisterVenueForm';
 import SaveBar from './register-venue.save-bar';
@@ -59,7 +60,7 @@ export default function RegisterVenueForm({
   return (
     <Box sx={{ display: { md: 'flex' }, alignItems: 'flex-start', gap: 3 }}>
       <SectionRail active={active} sectionState={sectionState} onSelect={setActive} mode={mode} />
-      <Card variant="outlined" sx={{ borderRadius: 2, flex: 1, minWidth: 0 }}>
+      <Card variant="outlined" sx={{ flex: 1, minWidth: 0 }}>
         <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
           <fieldset
             disabled={viewOnly}
@@ -74,26 +75,29 @@ export default function RegisterVenueForm({
               pointerEvents: viewOnly ? 'none' : undefined,
             }}
           >
-            {active === 'details' && (
-              <VenueDetailsSection
-                form={form}
-                mode={mode}
-                categoryLimit={categoryLimitOf(config)}
-                venueId={venueId ?? undefined}
-                videoLimit={config.venue_video_limit}
-              />
-            )}
-            {active === 'documents' && (
-              <DocumentsSection
-                form={form}
-                config={config}
-                mode={mode}
-                lockedDocCount={venue?.documents?.length ?? 0}
-              />
-            )}
-            {active === 'owner' && <OwnerSection form={form} accountEmail={account.email} />}
-            {active === 'payout' && <PayoutMethodSection form={form} disabled={mode === 'edit-approved'} />}
-            {active === 'review' && <ReviewSection form={form} />}
+            {/* Each section arrives as its own entry. */}
+            <Box key={active} sx={PANEL_RISE_SX}>
+              {active === 'details' && (
+                <VenueDetailsSection
+                  form={form}
+                  mode={mode}
+                  categoryLimit={categoryLimitOf(config)}
+                  venueId={venueId ?? undefined}
+                  videoLimit={config.venue_video_limit}
+                />
+              )}
+              {active === 'documents' && (
+                <DocumentsSection
+                  form={form}
+                  config={config}
+                  mode={mode}
+                  lockedDocCount={venue?.documents?.length ?? 0}
+                />
+              )}
+              {active === 'owner' && <OwnerSection form={form} accountEmail={account.email} />}
+              {active === 'payout' && <PayoutMethodSection form={form} disabled={mode === 'edit-approved'} />}
+              {active === 'review' && <ReviewSection form={form} />}
+            </Box>
           </fieldset>
           {error && (
             <Alert severity="error" sx={{ mt: 2 }} data-testid="register-venue-error">

@@ -24,7 +24,7 @@ export interface WalletDeduction {
 
 type ReleaseRecord = Pick<
   IPaymentRelease,
-  'release_id' | 'kind' | 'status' | 'pod_title' | 'amount_requested' | 'breakdown' | 'tax'
+  '_id' | 'release_id' | 'kind' | 'status' | 'pod_title' | 'amount_requested' | 'breakdown' | 'tax' | 'commission_invoice'
 >;
 
 const line = (type: WalletDeductionType, amount: number | undefined, pct?: number): WalletDeduction => ({
@@ -89,7 +89,7 @@ async function releasesById(ids: string[]): Promise<Map<string, ReleaseRecord>> 
   if (ids.length === 0) return new Map();
   const { PaymentReleaseModel } = await import('@modules/finance/finance/paymentRelease.model');
   const rows = await PaymentReleaseModel.find({ release_id: { $in: ids } })
-    .select('release_id kind status pod_title amount_requested breakdown tax')
+    .select('release_id kind status pod_title amount_requested breakdown tax commission_invoice')
     .lean<ReleaseRecord[]>();
   return new Map(rows.map((row) => [row.release_id, row]));
 }
@@ -118,6 +118,7 @@ export async function ledgerEntryDetails(userId: Types.ObjectId, docs: readonly 
       payout_kind: earning?.kind ?? null,
       ...payoutFigures(earning, doc.amount),
       has_payout_statement: hasStatement(earning),
+      commission_invoice_release_id: earning?.commission_invoice ? String(earning._id) : null,
     };
   });
 }

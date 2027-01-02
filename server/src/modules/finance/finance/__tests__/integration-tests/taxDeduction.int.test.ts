@@ -1,7 +1,7 @@
 jest.mock('@services/email/email.service', () => ({ sendEmail: jest.fn().mockResolvedValue(undefined) }));
 
 import { formatInTimeZone } from 'date-fns-tz';
-import { Types } from 'mongoose';
+import { Types, mongo } from 'mongoose';
 import type { GraphQLContext } from '@context';
 import { logs } from '@observability/log';
 import { useReplicaSet } from '@test/replica-set';
@@ -17,6 +17,7 @@ import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
 import { FinanceSettingsModel } from '../../finance.model';
 import { PaymentReleaseModel } from '../../paymentRelease.model';
 import { paymentReleaseService as svc } from '../../paymentRelease.service';
+import { TaxWithholdingLockModel } from '../../taxDeduction.model';
 import { taxDeductionResolvers } from '../../taxDeduction.resolver';
 import type { TaxDeductionSettingsInput } from '../../taxDeduction.settings';
 
@@ -216,6 +217,35 @@ describe('withholding at approval', () => {
     const amounts = await Promise.all(ids.map(async (id) => (await releaseOf(id)).tax?.tds_amount));
     expect(amounts.sort()).toEqual([0, 2]);
     expect(await balanceOf(host._id)).toBe(1998);
+  });
+
+  it("runs the approval again when another one inserted the payee's row first", async () => {
+    await switchOn();
+    const host = await seedUser();
+    const lock = jest.spyOn(TaxWithholdingLockModel, 'updateOne').mockImplementationOnce(() => {
+      throw new mongo.MongoServerError({ message: 'E11000 duplicate key error', code: 11000 });
+    });
+
+    const { tax } = await payHost(host._id, 1000);
+
+    expect(lock).toHaveBeenCalledTimes(2);
+    expect(tax).toMatchObject({ tds_status: 'DEDUCTED', tds_amount: 50 });
+    expect(await balanceOf(host._id)).toBe(950);
+    expect(await WalletTransactionModel.countDocuments({ user_id: host._id })).toBe(1);
+  });
+
+  it('leaves the payout pending when the payee row cannot be written for another reason', async () => {
+    await switchOn();
+    const host = await seedUser();
+    jest.spyOn(TaxWithholdingLockModel, 'updateOne').mockImplementationOnce(() => {
+      throw new mongo.MongoServerError({ message: 'not primary', code: 10107 });
+    });
+    const id = await seedRelease({ host_user_id: host._id });
+
+    await expect(svc.review(id, APPROVE, reviewer)).rejects.toThrow('not primary');
+
+    expect((await releaseOf(id)).status).toBe('PENDING');
+    expect(await balanceOf(host._id)).toBe(0);
   });
 
   it('charges a registered venue on its sale without its own GST, both taxes', async () => {

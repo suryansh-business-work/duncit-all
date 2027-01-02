@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii, spacing } from '@duncit/auth-tokens';
 import {
   makeVenueSpaceSchema,
   SPACE_OTHER,
@@ -119,9 +120,9 @@ export function SpaceSheet({
               render={({ field }) => (
                 <YStack
                   testID="space-ai"
-                  padding={12}
-                  gap={4}
-                  borderRadius={14}
+                  padding={spacing.md}
+                  gap={spacing.xs}
+                  borderRadius={radii.md}
                   backgroundColor="$soft"
                 >
                   <ToggleRow

@@ -274,7 +274,7 @@ async function buildLineItem(line: any, petStore: boolean, session?: ClientSessi
     // The return policy the buyer bought under (the brand's rule, else the product's); the pet store runs its own returns.
     return_window_days: petStore
       ? 0
-      : effectiveReturnDays(product?.get?.('return_window_days'), await brandPolicyOf((product as any)?.brand_id, session)),
+      : effectiveReturnDays(product?.get?.('return_window_days'), await brandPolicyOf((product as { brand_id?: unknown } | null)?.brand_id, session)),
   };
 }
 

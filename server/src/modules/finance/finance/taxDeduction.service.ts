@@ -1,4 +1,4 @@
-import { Types, type ClientSession } from 'mongoose';
+import { Types, mongo, type ClientSession } from 'mongoose';
 import { logs } from '@observability/log';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { toPaise } from '@utils/money';
@@ -17,6 +17,25 @@ import { payeeGstPaise, taxPayeeOf } from './taxDeduction.payee';
 
 const inScope = (kinds: readonly TaxPayoutKind[], kind: IPaymentRelease['kind']) =>
   (kinds as readonly string[]).includes(kind);
+
+const DUPLICATE_KEY = 11000;
+
+/**
+ * Write the payee's row before reading their year. Two first-ever approvals both
+ * try to insert it, and the loser can be answered with a duplicate key, which
+ * MongoDB does not retry inside a transaction: marked transient, so that
+ * `withTransaction` runs the whole approval again and finds the row there.
+ */
+async function lockPayee(userId: string, session: ClientSession | undefined): Promise<void> {
+  try {
+    await TaxWithholdingLockModel.updateOne({ owner_user_id: userId }, { $inc: { seq: 1 } }, { upsert: true, session });
+  } catch (error) {
+    if (error instanceof mongo.MongoServerError && error.code === DUPLICATE_KEY) {
+      error.addErrorLabel('TransientTransactionError');
+    }
+    throw error;
+  }
+}
 
 interface YearSoFar {
   priorPaise: number;
@@ -132,7 +151,7 @@ export async function withholdTax(
   };
   const possible = (TAX_PAYOUT_KINDS as readonly string[]).includes(release.kind);
   if (!possible || (!takes.tds && !takes.tcs) || release.tax) return release;
-  await TaxWithholdingLockModel.updateOne({ owner_user_id: userId }, { $inc: { seq: 1 } }, { upsert: true, session });
+  await lockPayee(userId, session);
   const tax = await taxOn(release, userId, rules, takes, session);
   const saved = await PaymentReleaseModel.findOneAndUpdate(
     { _id: release._id },

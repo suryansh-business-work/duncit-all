@@ -39,6 +39,12 @@ beforeEach(() => {
 });
 
 describe('VenueFeedbackForm', () => {
+  it('draws every category star a full touch target tall', () => {
+    renderForm();
+    const icon = document.querySelector('[data-testid="venue-feedback-category-SERVICE"] .MuiRating-icon');
+    expect(icon).toHaveStyle({ minHeight: '44px' });
+  });
+
   it('needs the overall stars before it sends, and says so', async () => {
     const props = renderForm();
     fireEvent.click(screen.getByTestId('venue-feedback-submit'));

@@ -218,6 +218,8 @@ export const financeTypeDefs = /* GraphQL */ `
     shop_open: Boolean!
     "When a hotel venue's restaurant is billed at its own rate (specified premises)."
     specified_premises: GstSpecifiedPremises!
+    "The SAC printed on Duncit's commission invoices to sellers; empty until entered, and none is issued until then."
+    commission_sac: String!
     updated_at: String!
   }
 
@@ -248,6 +250,8 @@ export const financeTypeDefs = /* GraphQL */ `
     "true: the pod shop is view only until GSTIN and TAN are on file."
     shop_needs_tax_ids: Boolean
     specified_premises: GstSpecifiedPremisesInput
+    "SAC for Duncit's commission invoices (6 digits starting 99), or empty."
+    commission_sac: String
   }
 
   "What buyer apps read to show Coming soon in the pod shop."
@@ -678,8 +682,17 @@ export const financeTypeDefs = /* GraphQL */ `
     breakdown: PaymentReleaseBreakdown
     "TDS and TCS withheld from this payout at approval. Null while neither applied."
     tax: PayoutTax
+    "The number of Duncit's commission tax invoice on this seller payout. Null when none was issued."
+    commission_invoice_no: String
     created_at: String!
     updated_at: String!
+  }
+
+  "A commission invoice PDF, base64 encoded."
+  type CommissionInvoiceFile {
+    filename: String!
+    mime: String!
+    content_base64: String!
   }
 
   type PayoutTax {
@@ -999,6 +1012,11 @@ export const financeTypeDefs = /* GraphQL */ `
     defaultProductCommissionPct: Float!
     paymentReleaseRequests(filter: PaymentReleaseFilterInput): [PaymentReleaseRequest!]!
     paymentReleaseRequestsTable(query: TableQueryInput): PaymentReleaseRequestTablePage!
+    """
+    Duncit's commission tax invoice on a seller payout (see commission_invoice_no).
+    Finance roles, or the seller the payout belongs to.
+    """
+    commissionInvoiceFile(release_doc_id: ID!): CommissionInvoiceFile!
     "Payment Release, one row per pod request (finance roles only)."
     podPaymentReleasesTable(query: TableQueryInput): PodPaymentReleaseTablePage!
     "One pod request with every payout on it (finance roles only)."

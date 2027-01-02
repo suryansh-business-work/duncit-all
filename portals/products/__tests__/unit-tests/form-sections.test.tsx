@@ -55,6 +55,12 @@ describe('BasicInfoSection', () => {
 });
 
 describe('PricingTaxSection', () => {
+  it('names the current GST slabs under the tax box', () => {
+    renderSection(<PricingTaxSection />);
+    expect(screen.getByText('0, 0.25, 1.5, 3, 5, 18 or 40')).toBeInTheDocument();
+    expect(screen.queryByText(/12, 18 or 28/)).not.toBeInTheDocument();
+  });
+
   it('computes the effective price from selling price, discount and tax', () => {
     renderSection(<PricingTaxSection />);
     expect(screen.getByText(/Effective price/i)).toBeInTheDocument();

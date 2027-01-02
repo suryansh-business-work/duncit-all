@@ -54,10 +54,10 @@ export function VenueFoodItemScreen() {
       <RefreshScrollView
         flex={1}
         contentContainerStyle={{
-          padding: 16,
+          paddingTop: spacing.sm,
           paddingHorizontal: spacing.screen,
-          gap: 16,
-          paddingBottom: 32,
+          gap: spacing.lg,
+          paddingBottom: spacing.xxl,
         }}
       >
         <FoodItemDetails venue={venue} item={item} />
@@ -76,7 +76,7 @@ export function VenueFoodItemScreen() {
     );
   } else {
     body = (
-      <YStack flex={1} paddingVertical={16} paddingHorizontal={spacing.screen} gap={16}>
+      <YStack flex={1} paddingTop={spacing.sm} paddingHorizontal={spacing.screen} gap={spacing.lg}>
         <EmptyState
           testID="food-item-missing"
           icon="restaurant-menu"

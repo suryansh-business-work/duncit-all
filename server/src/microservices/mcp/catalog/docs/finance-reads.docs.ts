@@ -79,7 +79,7 @@ export const FINANCE_READ_DOCS: FieldDocs = {
     summary: `Every finance setting: platform fee, default shares and commissions, GST and whether Duncit is registered, payout modes and day, refund days, invoice details and test mode. ${FINANCE_ONLY}`,
   },
   'QUERY:gstSetup': {
-    summary: `Duncit's legal name, GSTIN, TAN and address, whether it is GST-registered, the GST rate and switch of each kind of payment, the event and shop category rates, the valid slabs and whether the pod shop is held as view only. ${FINANCE_ONLY}`,
+    summary: `Duncit's legal name, GSTIN, TAN and address, whether it is GST-registered, the GST rate and switch of each kind of payment, the event and shop category rates, the valid slabs, the commission invoice SAC and whether the pod shop is held as view only. ${FINANCE_ONLY}`,
   },
   'QUERY:taxDeductionSettings': {
     summary: `TDS on e-commerce participants and GST TCS: whether each is on, the rates, threshold, which payouts they apply to, what a host is taxed on, the CA confirmation and whether Duncit's TAN and GSTIN are on file. ${FINANCE_ONLY}`,
@@ -161,7 +161,7 @@ export const FINANCE_READ_DOCS: FieldDocs = {
 
   // ---------------------------------------------------------------- payouts & earnings
   'QUERY:paymentReleaseRequests': {
-    summary: `Payout requests raised when pods complete (host, venue, club admin and seller payouts), with their approval status. ${FINANCE_ONLY}`,
+    summary: `Payout requests raised when pods complete (host, venue, club admin and seller payouts), with their approval status and, on seller payouts, the commission invoice number (download with uploads_download_file commissionInvoiceFile). ${FINANCE_ONLY}`,
     args: {
       'filter.status': 'PENDING, APPROVED or REJECTED.',
       'filter.kind': 'Whose payout: VENUE_BILLING, HOST_PAYMENT, CLUB_ADMIN or ECOMM_PAYMENT (a brand\'s product sales).',

@@ -3,6 +3,7 @@ import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import MeetingRoomOutlinedIcon from '@mui/icons-material/MeetingRoomOutlined';
 import TableRestaurantOutlinedIcon from '@mui/icons-material/TableRestaurantOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitIconButton } from '@duncit/buttons';
 import { SPACE_TABLE, spaceSummary, type VenueSpaceValues } from '@duncit/forms/schemas';
@@ -23,7 +24,7 @@ export default function SpaceRow({ space, index, busy, onEdit, onRemove, onAi }:
   const table = space.kind === SPACE_TABLE;
   const vars = { name: space.label };
   return (
-    <Box component="li" sx={{ border: 1, borderColor: 'divider', borderRadius: 1, p: 1.5 }} data-testid={`space-${index}`}>
+    <Box component="li" sx={{ border: 1, borderColor: 'divider', borderRadius: `${radii.md}px`, p: 1.5 }} data-testid={`space-${index}`}>
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <Avatar
           variant="rounded"

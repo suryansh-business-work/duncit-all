@@ -45,7 +45,7 @@ export default function VenueTypeSpaces({ venueId, surface }: Readonly<Props>) {
 
   if (venue && config) {
     return (
-      <Stack spacing={2.5} data-testid="venue-type-capacity">
+      <Stack spacing={1.5} data-testid="venue-type-capacity">
         <Card variant="outlined">
           <CardContent>
             <VenueTypeForm

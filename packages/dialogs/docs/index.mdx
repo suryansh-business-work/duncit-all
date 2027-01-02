@@ -30,6 +30,7 @@ exports:
   - 'NotifyHost'
   - 'NotifyProvider'
   - 'useNotify'
+  - 'useNoticeEvent'
 ---
 
 import Preview from '@docs/components/Preview.astro';
@@ -258,6 +259,7 @@ The Cancel + Save footer of a form dialog. Save is `type="submit"`, so render it
 | `NotifyHost` | `() => JSX.Element` | Mount **once**; renders the bottom-centre `Snackbar` + filled `Alert`. Holds one item, not a queue. |
 | `NotifyProvider` | `({ children }: { children: ReactNode })` | `children` plus a `NotifyHost` — use whichever fits the root's shape. |
 | `useNotify` | `() => NotifyApi` | Frozen `{ notify, notifyError, notifySuccess }`, stable across renders. |
+| `useNoticeEvent` | `<T>(event: string) => { item, open, close }` | The state behind a host: the latest non-blank notice from a window event, kept while it fades out. |
 | `NotifySeverity` | `'info' \| 'success' \| 'warning' \| 'error'` | Maps straight to the MUI `Alert` severity. |
 
 ## Live preview

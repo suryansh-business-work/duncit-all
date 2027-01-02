@@ -208,5 +208,26 @@ describe('PodPendingPage (native PodPendingScreen twin, rule 27)', () => {
     renderPage([viewMock({ ...view, venue: null, pod: { ...view.pod, host_venue } })]);
     expect(await screen.findByTestId('own-venue-review')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Venue review' })).toBeInTheDocument();
+    expect(screen.getByTestId('pod-pending-status')).toHaveTextContent('With Duncit for review');
+  });
+
+  it.each([
+    ['REJECTED', 'Venue not approved'],
+    // Once the venue is approved the card goes back to the pod's own status.
+    ['APPROVED', 'Awaiting venue approval'],
+  ] as const)('reads the status of a pod whose external venue is %s', async (review_status, status) => {
+    const host_venue = {
+      __typename: 'PodHostVenue',
+      name: 'Chai Courtyard',
+      address: '7 Vibhuti Khand',
+      landmark: '',
+      google_place_id: null,
+      image_urls: [],
+      review_status,
+      rejection_reason: null,
+      closed: false,
+    };
+    renderPage([viewMock({ ...view, venue: null, pod: { ...view.pod, host_venue } })]);
+    expect(await screen.findByTestId('pod-pending-status')).toHaveTextContent(status);
   });
 });

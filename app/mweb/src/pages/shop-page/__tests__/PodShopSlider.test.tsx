@@ -97,4 +97,14 @@ describe('PodShopSlider', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Shop Now' }));
     expect(mockNavigate).toHaveBeenCalledWith('/shop');
   });
+
+  it('lets the shopper stop the slideshow and start it again', async () => {
+    renderSlider([
+      slide({ url: 'https://cdn/a.jpg', type: 'IMAGE', order: 0 }),
+      slide({ url: 'https://cdn/b.jpg', type: 'IMAGE', order: 1 }),
+    ]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Pause slideshow' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Play slideshow' }));
+    expect(screen.getByRole('button', { name: 'Pause slideshow' })).toBeInTheDocument();
+  });
 });

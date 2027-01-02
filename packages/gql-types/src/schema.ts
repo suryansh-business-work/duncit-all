@@ -11578,6 +11578,14 @@ export type CommissionComponent =
   /** Duncit's commission on what the venue is paid. */
   | 'VENUE_COMMISSION';
 
+/** A commission invoice PDF, base64 encoded. */
+export type CommissionInvoiceFile = {
+  __typename?: 'CommissionInvoiceFile';
+  content_base64: Scalars['String']['output'];
+  filename: Scalars['String']['output'];
+  mime: Scalars['String']['output'];
+};
+
 export type CommissionOffer = {
   __typename?: 'CommissionOffer';
   components: Array<CommissionComponent>;
@@ -23376,6 +23384,8 @@ export type GstRegistrationInput = {
 export type GstSetup = {
   __typename?: 'GstSetup';
   address: Scalars['String']['output'];
+  /** The SAC printed on Duncit's commission invoices to sellers; empty until entered, and none is issued until then. */
+  commission_sac: Scalars['String']['output'];
   event_rates: Array<GstCategoryRate>;
   gstin: Scalars['String']['output'];
   legal_name: Scalars['String']['output'];
@@ -23398,6 +23408,8 @@ export type GstSetup = {
 /** Only the fields sent change. A list sent replaces the stored list; a type sent replaces that type. */
 export type GstSetupInput = {
   address?: InputMaybe<Scalars['String']['input']>;
+  /** SAC for Duncit's commission invoices (6 digits starting 99), or empty. */
+  commission_sac?: InputMaybe<Scalars['String']['input']>;
   event_rates?: InputMaybe<Array<GstCategoryRateInput>>;
   /** Duncit's 15-character GSTIN, or empty. */
   gstin?: InputMaybe<Scalars['String']['input']>;
@@ -50697,6 +50709,8 @@ export type PaymentReleaseRequest = {
   beneficiary_name: Scalars['String']['output'];
   bill_url: Scalars['String']['output'];
   breakdown?: Maybe<PaymentReleaseBreakdown>;
+  /** The number of Duncit's commission tax invoice on this seller payout. Null when none was issued. */
+  commission_invoice_no?: Maybe<Scalars['String']['output']>;
   created_at: Scalars['String']['output'];
   evidence_media: Array<PaymentReleaseMedia>;
   host_user_id?: Maybe<Scalars['ID']['output']>;
@@ -57453,6 +57467,11 @@ export type Query = {
   coinTransactionsTable: CoinAdminTransactionTablePage;
   /** Name, email or phone search for the member pickers. Under two characters returns nothing. */
   coinUserSearch: Array<CoinUserOption>;
+  /**
+   * Duncit's commission tax invoice on a seller payout (see commission_invoice_no).
+   * Finance roles, or the seller the payout belongs to.
+   */
+  commissionInvoiceFile: CommissionInvoiceFile;
   /** Loyalty: one commission offer campaign. */
   commissionOffer: CommissionOffer;
   /** Loyalty: who adding these would reach, without adding anybody: how many match, are on it already, would be new, and whether they would be messaged at once. */
@@ -62273,6 +62292,11 @@ export type QueryCoinTransactionsTableArgs = {
 
 export type QueryCoinUserSearchArgs = {
   term: Scalars['String']['input'];
+};
+
+
+export type QueryCommissionInvoiceFileArgs = {
+  release_doc_id: Scalars['ID']['input'];
 };
 
 
@@ -95641,6 +95665,8 @@ export type WalletTransaction = {
   __typename?: 'WalletTransaction';
   amount: Scalars['Float']['output'];
   balance_after: Scalars['Float']['output'];
+  /** The payout whose Duncit commission invoice commissionInvoiceFile answers; null when there is none. */
+  commission_invoice_release_id?: Maybe<Scalars['ID']['output']>;
   created_at: Scalars['String']['output'];
   /** Each recorded deduction between gross_amount and amount. */
   deductions: Array<WalletDeduction>;

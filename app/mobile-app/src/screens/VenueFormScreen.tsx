@@ -1,7 +1,7 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
-import { spacing } from '@duncit/auth-tokens';
+import { spacing, radii } from '@duncit/auth-tokens';
 import type { RegisterVenueMode } from '@duncit/forms/schemas';
 
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
@@ -34,7 +34,7 @@ function StatusNote({ venue }: Readonly<{ venue: RegistrationVenue }>) {
   };
   if (!text[venue.status]) return null;
   return (
-    <YStack padding={14} borderRadius={14} backgroundColor="$soft">
+    <YStack padding={spacing.card} borderRadius={radii.md} backgroundColor="$soft">
       <Text
         role="status"
         testID="venue-form-status"
@@ -65,7 +65,12 @@ export function VenueFormScreen() {
   return (
     <StackScreen title={title} testID="venue-form-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
+        <YStack
+          gap={spacing.lg}
+          paddingTop={spacing.sm}
+          paddingHorizontal={spacing.screen}
+          paddingBottom={48}
+        >
           <Text fontSize={13} color="$muted">
             {t('partners.registerVenuePage.completeEachSection')}
           </Text>

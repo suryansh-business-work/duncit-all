@@ -46,6 +46,7 @@ export function CheckoutPaymentSummary({
   const loadingRegion = useLoadingRegion();
   const money = (amount: number) => formatMoney(amount, { symbol: payment?.currency_symbol });
   const refunds = checkoutRefunds<OrderRefundView>(orders, returns);
+  const firstOrder = orders[0];
 
   return (
     <YStack gap={6} testID="checkout-payment">
@@ -114,8 +115,8 @@ export function CheckoutPaymentSummary({
           )}
         </YStack>
       ) : null}
-      {withInvoice && payment?.invoice_no && orders.length > 0 ? (
-        <CheckoutInvoiceButton paymentId={payment.id} orderNo={orders[0].order_no} />
+      {withInvoice && payment?.invoice_no && firstOrder ? (
+        <CheckoutInvoiceButton paymentId={payment.id} orderNo={firstOrder.order_no} />
       ) : null}
     </YStack>
   );

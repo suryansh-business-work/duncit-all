@@ -211,6 +211,7 @@ export const makeDetailRelease = (over: Partial<DetailReleaseMock> = {}): Detail
   approval_reason: null,
   reviewed_at: null,
   shortfall_funding_note: '',
+  commission_invoice_no: null,
   breakdown: makeDetailBreakdown(),
   ...over,
 });

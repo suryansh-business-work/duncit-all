@@ -222,9 +222,24 @@ describe('GstTaxPage — rates', () => {
     fireEvent.click(screen.getByRole('switch', { name: 'Use this rate for Pod and event booking' }));
     type(textbox(/Pod and event booking GST/), '5');
     type(textbox(/Valid GST slabs/), '0,5');
+    type(textbox(/SAC on commission invoices/), ' 998599 ');
     fireEvent.click(saveButton());
     await waitFor(() => expect(update.sent).toHaveLength(1));
-    expect(update.sent[0]).toEqual({ types: [{ type: 'POD_BOOKING', enabled: true, rate: 5 }], valid_slabs: [0, 5] });
+    expect(update.sent[0]).toEqual({
+      types: [{ type: 'POD_BOOKING', enabled: true, rate: 5 }],
+      valid_slabs: [0, 5],
+      commission_sac: '998599',
+    });
+  });
+
+  it('refuses a malformed commission SAC without sending anything', async () => {
+    const update = updateGstSetupMock();
+    open('rates', [gstSetupMock(), update.mock]);
+    await screen.findByRole('form', { name: 'GST rates by payment type' });
+    type(textbox(/SAC on commission invoices/), '2309');
+    fireEvent.click(saveButton());
+    expect(await screen.findByText('A SAC is 6 digits starting 99')).toBeInTheDocument();
+    expect(update.sent).toEqual([]);
   });
 });
 

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { makeRentalItemsSchema } from '@duncit/forms/schemas';
 import {
   emptyRentalItem,
@@ -77,7 +78,7 @@ export function RentalItemsForm({ venue, config, onSave }: Readonly<Props>) {
   });
 
   return (
-    <YStack gap={14} testID="rental-items-form">
+    <YStack gap={spacing.lg} testID="rental-items-form">
       <Text fontSize={13} color="$muted">
         {t('venueRentals.items.subtitle')}
       </Text>

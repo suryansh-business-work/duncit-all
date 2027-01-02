@@ -42,6 +42,7 @@ import {
 } from '../financeScope';
 import { financeTargets } from '../financeScope.targets';
 import { commissionSet, commissionWrite } from './commissionOverride';
+import { commissionInvoiceFile } from './commissionInvoice.service';
 
 const ADMIN_RW = ['SUPER_ADMIN', 'CITY_ADMIN', 'FINANCE_MANAGER'];
 const ADMIN_POD = ['SUPER_ADMIN', 'CITY_ADMIN', 'ZONAL_ADMIN', 'FINANCE_MANAGER'];
@@ -218,6 +219,21 @@ function validatePayoutInputs(input: any) {
   }
 }
 
+/** CGST Rules rule 46(b): an invoice number is at most 16 characters, and `/2627/000001` is 12 of them. */
+const INVOICE_PREFIX_MAX = 4;
+/** `@duncit/regex` INVOICE_SERIAL_CHARS: what rule 46(b) lets an invoice number hold. */
+const INVOICE_SERIAL_CHARS = /^[A-Za-z0-9/-]*$/;
+
+/** A NEW prefix must keep invoice numbers within the rule; the one already saved stays usable. */
+async function assertInvoicePrefix(prefix: string): Promise<void> {
+  if (prefix.length <= INVOICE_PREFIX_MAX && INVOICE_SERIAL_CHARS.test(prefix)) return;
+  if (prefix === (await getFinanceSettings()).invoice_prefix) return;
+  throw new GraphQLError(
+    `Use at most ${INVOICE_PREFIX_MAX} letters, numbers, hyphens or slashes for the invoice prefix (CGST Rules rule 46(b))`,
+    { extensions: { code: 'BAD_USER_INPUT', field: 'invoice_prefix' } }
+  );
+}
+
 /**
  * A GST rate sent through the general settings form, saved through the
  * registration's own checked and logged path. Registration stays as it is, and
@@ -312,6 +328,10 @@ export const financeResolvers = {
     paymentReleaseRequestsTable: async (_p: unknown, args: { query?: any }, ctx: GraphQLContext) => {
       requireRole(ctx, FINANCE_READ);
       return paymentReleaseService.table(args.query);
+    },
+    commissionInvoiceFile: async (_p: unknown, args: { release_doc_id: string }, ctx: GraphQLContext) => {
+      const user = requireAuth(ctx);
+      return commissionInvoiceFile(args.release_doc_id, { id: user.id, isFinance: hasRole(user, FINANCE_READ) });
     },
     podPaymentReleasesTable: async (
       _p: unknown,
@@ -497,6 +517,7 @@ export const financeResolvers = {
       if (args.input.default_own_venue_commission_pct === null) input.default_own_venue_commission_pct = null;
       validatePctInputs(input);
       validatePayoutInputs(input);
+      if (input.invoice_prefix !== undefined) await assertInvoicePrefix(input.invoice_prefix);
       if (input.business_gstin !== undefined) {
         input.business_gstin = assertBusinessGstin(input.business_gstin, await getFinanceSettings());
       }

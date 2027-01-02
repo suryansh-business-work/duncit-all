@@ -1,10 +1,12 @@
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   APPROVED_EDIT_SECTIONS,
   type EditableSectionKey,
   type RegisterVenueMode,
 } from '@duncit/forms/schemas';
 
+import { Reveal } from '@/animations/Reveal';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { RegistrationRecord } from '@/hooks/useVenueRegistration';
@@ -79,44 +81,47 @@ export function VenueRegistrationForm({ record, mode, onSubmitted }: Readonly<Pr
   const viewOnly = mode === 'view';
 
   return (
-    <YStack gap={16}>
+    <YStack gap={spacing.lg}>
       <SectionTabs
         mode={mode}
         active={active}
         sectionState={state.sectionState}
         onSelect={state.open}
       />
-      <SurfaceCard gap={20} testID={`register-venue-panel-${active}`}>
-        {/* Under review nothing can be changed: the answers are shown, not offered. */}
-        <YStack
-          pointerEvents={viewOnly ? 'none' : 'auto'}
-          aria-disabled={viewOnly}
-          testID="register-venue-fields"
-        >
-          {active === 'details' ? (
-            <DetailsSection
-              form={form}
-              locations={record.locations}
-              config={record.config}
-              locked={mode !== 'register'}
-            />
-          ) : null}
-          {active === 'documents' ? (
-            <DocumentsSection
-              form={form}
-              config={record.config}
-              approved={approved}
-              lockedDocs={state.lockedDocs}
-            />
-          ) : null}
-          {active === 'owner' ? (
-            <OwnerSection control={control} accountEmail={record.account.email} />
-          ) : null}
-          {active === 'payout' ? (
-            <PayoutSection control={control} locked={mode !== 'register'} />
-          ) : null}
-          {active === 'review' ? <ReviewSection values={form.getValues()} /> : null}
-        </YStack>
+      <SurfaceCard gap={spacing.lg} testID={`register-venue-panel-${active}`}>
+        {/* Each section arrives as its own entry. */}
+        <Reveal key={active} enter={0}>
+          {/* Under review nothing can be changed: the answers are shown, not offered. */}
+          <YStack
+            pointerEvents={viewOnly ? 'none' : 'auto'}
+            aria-disabled={viewOnly}
+            testID="register-venue-fields"
+          >
+            {active === 'details' ? (
+              <DetailsSection
+                form={form}
+                locations={record.locations}
+                config={record.config}
+                locked={mode !== 'register'}
+              />
+            ) : null}
+            {active === 'documents' ? (
+              <DocumentsSection
+                form={form}
+                config={record.config}
+                approved={approved}
+                lockedDocs={state.lockedDocs}
+              />
+            ) : null}
+            {active === 'owner' ? (
+              <OwnerSection control={control} accountEmail={record.account.email} />
+            ) : null}
+            {active === 'payout' ? (
+              <PayoutSection control={control} locked={mode !== 'register'} />
+            ) : null}
+            {active === 'review' ? <ReviewSection values={form.getValues()} /> : null}
+          </YStack>
+        </Reveal>
         {error ? (
           <Text role="alert" testID="register-venue-error" fontSize={13} color="$danger">
             {error}

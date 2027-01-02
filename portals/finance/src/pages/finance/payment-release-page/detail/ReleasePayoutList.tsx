@@ -6,6 +6,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { ReleaseKindChip } from '../ReleaseStatusChip';
 import { money } from '../../pod-finance-page/queries';
 import type { PaymentReleaseRow } from '../queries';
+import CommissionInvoiceDownload from './CommissionInvoiceDownload';
 
 interface Props {
   releases: readonly PaymentReleaseRow[];
@@ -52,6 +53,9 @@ export default function ReleasePayoutList({ releases, symbol, onReview }: Readon
               >
                 {t('finance.paymentRelease.fundingNoteRecorded', { vars: { note: release.shortfall_funding_note } })}
               </Typography>
+            )}
+            {release.commission_invoice_no && (
+              <CommissionInvoiceDownload releaseDocId={release.id} invoiceNo={release.commission_invoice_no} />
             )}
           </Stack>
           <Stack sx={{ alignItems: { sm: 'flex-end' } }}>

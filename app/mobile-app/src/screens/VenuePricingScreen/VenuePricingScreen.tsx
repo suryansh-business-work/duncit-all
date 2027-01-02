@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { StackScreen } from '@/components/StackScreen';
 import { VenueSwitcher } from '@/components/studio';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -84,24 +85,26 @@ export function VenuePricingScreen() {
           ) : null}
           {venue && venueId && pricing ? (
             <>
-              <VenuePricingForm
-                key={venueId}
-                venueId={venueId}
-                saved={pricing}
-                regular={venue.settings.operating_hours}
-                saving={saving}
-                savedOk={savedOk}
-                error={saveError}
-                onSubmit={submit}
-              />
-              <PricingCalendarSection
-                key={`calendar-${venueId}`}
-                venueId={venueId}
-                pricing={pricing}
-                holidays={venue.settings.holidays}
-                savePricing={save}
-                onVenueChanged={refetch}
-              />
+              <RiseItem key={venueId} index={0}>
+                <VenuePricingForm
+                  venueId={venueId}
+                  saved={pricing}
+                  regular={venue.settings.operating_hours}
+                  saving={saving}
+                  savedOk={savedOk}
+                  error={saveError}
+                  onSubmit={submit}
+                />
+              </RiseItem>
+              <RiseItem key={`calendar-${venueId}`} index={1}>
+                <PricingCalendarSection
+                  venueId={venueId}
+                  pricing={pricing}
+                  holidays={venue.settings.holidays}
+                  savePricing={save}
+                  onVenueChanged={refetch}
+                />
+              </RiseItem>
             </>
           ) : null}
         </YStack>

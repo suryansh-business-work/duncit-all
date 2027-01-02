@@ -111,7 +111,7 @@ export default function VenueRegistration({ venueId, current = false, header, on
     : t('partners.common.registerYourVenue');
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }}>
+    <Stack spacing={2} sx={{ width: '100%' }}>
       {header({ title, status })}
       <StatusAlerts status={status} notes={venue?.reviewer_notes} />
       {venue && status === 'APPROVED' && <PublishPageCard kind="VENUE" refId={venue.id} title={venue.venue_name ?? ''} />}

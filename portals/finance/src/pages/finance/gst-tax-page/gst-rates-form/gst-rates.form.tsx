@@ -35,6 +35,13 @@ export default function GstRatesForm({ values, notApplied, busy, errorMessage, o
         {values.types.map((row, index) => (
           <RateRow key={row.type} control={control} index={index} type={row.type} applied={!notApplied.includes(row.type)} />
         ))}
+        <RhfTextField
+          control={control}
+          name="commission_sac"
+          label={t('finance.gstSetup.rates.commissionSac')}
+          hint={t('finance.gstSetup.rates.commissionSacHint')}
+          slotProps={{ htmlInput: { inputMode: 'numeric' } }}
+        />
         <WithInfo info={t('finance.gstSetup.rates.slabsInfo')} label={t('finance.gstSetup.infoLabel', { vars: { field: slabs } })}>
           <RhfTextField control={control} name="valid_slabs" label={slabs} hint={t('finance.gstSetup.rates.slabsHint')} />
         </WithInfo>

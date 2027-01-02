@@ -17,6 +17,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import { DuncitIconButton } from '@duncit/buttons';
 import { parseApiError } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
+import { useHeldValue } from '@duncit/ui';
 import { MY_BRANDS, type EcommBrand } from '../../queries';
 import {
   WarehouseForm, toSaveWarehouseVariables, warehouseToValues, type WarehouseFormValues,
@@ -60,6 +61,7 @@ export default function BrandSettingsPage({
   const [saveWarehouse, saveState] = useMutation<any>(SAVE_MY_WAREHOUSE);
   const actions = usePickupActions(brandId, refetch);
   const { notice, setNotice } = actions;
+  const shownNotice = useHeldValue(notice);
   const [editing, setEditing] = useState<Editing>(null);
   const [apiError, setApiError] = useState<string | null>(null);
 
@@ -153,14 +155,14 @@ export default function BrandSettingsPage({
       />
       <Snackbar
         open={!!notice}
-        autoHideDuration={notice?.severity === 'error' ? null : NOTICE_MS}
+        autoHideDuration={shownNotice?.severity === 'error' ? null : NOTICE_MS}
         onClose={(_event, reason) => {
           // A refusal is not dismissed by a stray click elsewhere on the page.
           if (reason !== 'clickaway' || notice?.severity !== 'error') setNotice(null);
         }}
       >
-        <Alert severity={notice?.severity ?? 'success'} variant="filled" onClose={() => setNotice(null)} sx={{ width: '100%' }}>
-          {notice?.text}
+        <Alert severity={shownNotice?.severity ?? 'success'} variant="filled" onClose={() => setNotice(null)} sx={{ width: '100%' }}>
+          {shownNotice?.text}
         </Alert>
       </Snackbar>
     </Stack>

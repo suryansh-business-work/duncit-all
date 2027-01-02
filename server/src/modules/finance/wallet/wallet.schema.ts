@@ -88,6 +88,8 @@ export const walletTypeDefs = /* GraphQL */ `
     deductions: [WalletDeduction!]!
     "myPayoutStatementFile answers a PDF for this entry."
     has_payout_statement: Boolean!
+    "The payout whose Duncit commission invoice commissionInvoiceFile answers; null when there is none."
+    commission_invoice_release_id: ID
   }
 
   "What was taken from a payout. NOT_APPROVED is the part Finance did not approve."

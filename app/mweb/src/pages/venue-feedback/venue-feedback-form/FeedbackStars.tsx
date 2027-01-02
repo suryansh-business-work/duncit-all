@@ -1,3 +1,4 @@
+import { TOUCH_TARGET } from '@duncit/buttons';
 import { FormHelperText, Rating, Stack, Typography } from '@mui/material';
 import { useTranslation } from '../../../i18n/useTranslation';
 
@@ -34,6 +35,8 @@ export default function FeedbackStars({ id, label, value, onChange, disabled, er
         onChange={(_event, next) => onChange(next ?? 0)}
         getLabelText={(stars) => t('venueFeedback.form.star', { vars: { count: String(stars) } })}
         disabled={disabled}
+        // Each star is a full touch target tall, however small its glyph.
+        sx={{ '& .MuiRating-icon': { minHeight: TOUCH_TARGET, alignItems: 'center' } }}
       />
       {error && (
         <FormHelperText error role="alert" data-testid={`${id}-error`}>

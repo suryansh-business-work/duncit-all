@@ -1,5 +1,6 @@
 import { useFieldArray, useFormState, useWatch, type UseFormReturn } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   TAX_TOGGLES,
   taxDocTypesOf,
@@ -53,7 +54,7 @@ export function DocumentsSection({ form, config, approved, lockedDocs }: Readonl
     const row = plan.taxRows[toggle];
     const error = errors[toggle]?.message;
     return (
-      <YStack gap={6}>
+      <YStack gap={spacing.labelField}>
         <FieldLabel label={type} required testID={`venue-${toggle}-document`} />
         <DocumentFileControl
           testID={`venue-${toggle}-document`}
@@ -75,7 +76,7 @@ export function DocumentsSection({ form, config, approved, lockedDocs }: Readonl
   };
 
   return (
-    <YStack gap={20}>
+    <YStack gap={spacing.fieldField}>
       {TAX_TOGGLES.map((toggle) => (
         <TaxIdField
           key={toggle}

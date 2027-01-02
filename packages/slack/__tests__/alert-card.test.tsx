@@ -137,6 +137,8 @@ describe('SlackAlertRouteCard', () => {
 
     expect(await screen.findByText('A test alert was posted to #support.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /close/i }));
+    // Still written while it fades out, not a bare close button.
+    expect(screen.getByText('A test alert was posted to #support.')).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByText('A test alert was posted to #support.')).not.toBeInTheDocument());
   });
 

@@ -1,6 +1,8 @@
 import { useQuery } from '@apollo/client/react';
+import { Box } from '@mui/material';
 import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
 import { VenueCalendar } from '@duncit/availability-calendar';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
 import { MY_VENUES_CALENDAR } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -32,7 +34,9 @@ export default function VenueCalendarPage() {
       noVenuesMessage={t('mweb.venueSettingsPage.noVenues')}
     >
       {venue && (
-        <VenueCalendar key={venue.id} venueId={venue.id} holidays={venue.settings?.holidays ?? []} onVenueChanged={refetch} />
+        <Box key={venue.id} sx={RISE_CHILDREN_SX}>
+          <VenueCalendar venueId={venue.id} holidays={venue.settings?.holidays ?? []} onVenueChanged={refetch} />
+        </Box>
       )}
     </VenuePageFrame>
   );

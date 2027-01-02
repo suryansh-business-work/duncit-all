@@ -5,7 +5,14 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { GraphQLError } from 'graphql';
 import { MemoryRouter } from 'react-router';
 import WalletPage from './WalletPage';
-import { MY_PAYOUT_ACCOUNTS, MY_WALLET, PAYOUT_STATEMENT_FILE, REQUEST_WITHDRAWAL, SET_MY_PAYOUT_CYCLE } from './queries';
+import {
+  COMMISSION_INVOICE_FILE,
+  MY_PAYOUT_ACCOUNTS,
+  MY_WALLET,
+  PAYOUT_STATEMENT_FILE,
+  REQUEST_WITHDRAWAL,
+  SET_MY_PAYOUT_CYCLE,
+} from './queries';
 
 // Apollo + MUI transitions are slow on a loaded CI box.
 configure({ asyncUtilTimeout: 5000 });
@@ -45,6 +52,7 @@ const transaction = (over: Record<string, unknown> = {}) => ({
   gross_amount: null,
   deductions: [],
   has_payout_statement: false,
+  commission_invoice_release_id: null,
   ...over,
 });
 
@@ -310,6 +318,41 @@ describe('WalletPage', () => {
     ]);
     fireEvent.click(await screen.findByTestId('wallet-transaction-t1-statement'));
     expect(await screen.findByTestId('wallet-transaction-t1-statement-error')).toBeTruthy();
+  });
+
+  const invoiceRequest = { query: COMMISSION_INVOICE_FILE, variables: { release_doc_id: 'r9' } };
+
+  it('downloads the commission invoice of a product sales earning', async () => {
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    renderWallet([
+      walletMock({}, [transaction({ payout_kind: 'ECOMM_PAYMENT', commission_invoice_release_id: 'r9' })]),
+      {
+        request: invoiceRequest,
+        result: {
+          data: {
+            commissionInvoiceFile: {
+              __typename: 'CommissionInvoiceFile',
+              filename: 'commission-invoice-DUN-2627-000001.pdf',
+              mime: 'application/pdf',
+              content_base64: 'JVBERg==',
+            },
+          },
+        },
+      },
+    ]);
+    fireEvent.click(await screen.findByTestId('wallet-transaction-t1-commission-invoice'));
+    await waitFor(() => expect(click).toHaveBeenCalledTimes(1));
+    expect(screen.queryByTestId('wallet-transaction-t1-commission-invoice-error')).toBeNull();
+    click.mockRestore();
+  });
+
+  it('says so when the commission invoice cannot be prepared', async () => {
+    renderWallet([
+      walletMock({}, [transaction({ commission_invoice_release_id: 'r9' })]),
+      { request: invoiceRequest, result: { errors: [new GraphQLError('There is no commission invoice for this payout')] } },
+    ]);
+    fireEvent.click(await screen.findByTestId('wallet-transaction-t1-commission-invoice'));
+    expect(await screen.findByTestId('wallet-transaction-t1-commission-invoice-error')).toBeTruthy();
   });
 
   it('surfaces a query failure as an error alert', async () => {

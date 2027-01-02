@@ -29,12 +29,13 @@ const category = (name: string) =>
   CategoryModel.collection.insertOne({ name, slug: name.toLowerCase() }).then((r) => String(r.insertedId));
 
 describe('GST & tax setup', () => {
-  it('opens empty, with every switch off and commission marked as not billed', async () => {
+  it('opens empty, with every switch off and no commission SAC', async () => {
     const setup = await read();
     expect(setup).toMatchObject({ legal_name: '', gstin: '', tan: '', address: '', event_rates: [] });
     expect(setup.types).toHaveLength(6);
     expect(setup.types.every((t) => !t.enabled)).toBe(true);
-    expect(typeOf(setup, 'PLATFORM_COMMISSION')?.applied).toBe(false);
+    expect(typeOf(setup, 'PLATFORM_COMMISSION')?.applied).toBe(true);
+    expect(setup.commission_sac).toBe('');
     expect(typeOf(setup, 'POD_BOOKING')).toMatchObject({ rate: 18, applied: true });
     expect(setup.shop_rates).toContainEqual({ category_id: '', label: 'Toys (not electronic)', code: '9503', rate: 5 });
   });
@@ -171,6 +172,14 @@ describe('GST & tax setup', () => {
     await expect(update({ valid_slabs: [] })).rejects.toThrow('Enter 1 to 20 GST slabs');
     await expect(update({ valid_slabs: Array.from({ length: 21 }, (_, i) => i) })).rejects.toThrow('Enter 1 to 20 GST slabs');
     await expect(update({ valid_slabs: [-5] })).rejects.toThrow('GST must be a percent from 0 to 50');
+  });
+
+  it('saves the commission SAC, keeps it through other saves, and clears it when sent empty', async () => {
+    expect((await update({ commission_sac: ' 998599 ' })).commission_sac).toBe('998599');
+    expect((await update({ legal_name: 'Duncit' })).commission_sac).toBe('998599');
+    await expect(update({ commission_sac: '2309' })).rejects.toThrow('A SAC is 6 digits starting 99');
+    expect((await read()).commission_sac).toBe('998599');
+    expect((await update({ commission_sac: '' })).commission_sac).toBe('');
   });
 
   it('leaves the rest of the finance settings alone', async () => {

@@ -77,6 +77,8 @@ export const WITHDRAW_BUNDLE: NestedCatalogue = {
       rate: '{label} ({pct}%)',
       downloadPayout: 'Download payout statement',
       downloadFailed: 'We could not prepare the payout statement. Please try again.',
+      downloadCommissionInvoice: 'Download commission invoice',
+      commissionInvoiceFailed: 'We could not prepare the commission invoice. Please try again.',
       kind: {
         HOST_PAYMENT: 'Host payout',
         VENUE_BILLING: 'Venue payout',

@@ -9,6 +9,7 @@ import PaymentReleaseDetailPage from '../../src/pages/finance/payment-release-pa
 import ReleaseMediaGallery from '../../src/pages/finance/payment-release-page/detail/ReleaseMediaGallery';
 import { usePodPaymentRelease } from '../../src/pages/finance/payment-release-page/detail/usePodPaymentRelease';
 import { POD_FINANCE_BREAKDOWN } from '../../src/pages/finance/pod-finance-page/queries';
+import { COMMISSION_INVOICE_FILE } from '../../src/pages/finance/payment-release-page/queries';
 import { notifyError, notifySuccess } from './mocks/dialogs';
 import { renderWithProviders } from '../testkit';
 import { makePodBreakdown } from '../mocks/pod-finance.mock';
@@ -600,5 +601,53 @@ describe('usePodPaymentRelease', () => {
     expect(notifySuccess).not.toHaveBeenCalled();
     expect(result.current.reviewError).toBeNull();
     expect(read.state.reads).toBe(1);
+  });
+});
+
+describe('PaymentReleaseDetailPage commission invoice', () => {
+  const seller = makeClubAdminDetailRelease({
+    id: 'rel-shop',
+    release_id: 'REL-4',
+    kind: 'ECOMM_PAYMENT',
+    commission_invoice_no: 'DUN/2627/000001',
+  });
+  const request = { query: COMMISSION_INVOICE_FILE, variables: { release_doc_id: 'rel-shop' } };
+  const button = () => within(payout('ECOMM_PAYMENT')).getByRole('button', { name: 'Commission invoice DUN/2627/000001' });
+
+  it('offers the download only on a payout that has an invoice, and saves the file', async () => {
+    const saved: string[] = [];
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+      saved.push(this.download);
+    });
+    await mountDetail(makeReleaseDetail([makeHostDetailRelease(), seller]), [
+      {
+        request,
+        result: {
+          data: {
+            commissionInvoiceFile: {
+              __typename: 'CommissionInvoiceFile',
+              filename: 'commission-invoice-DUN-2627-000001.pdf',
+              mime: 'application/pdf',
+              content_base64: 'JVBERg==',
+            },
+          },
+        },
+      },
+    ]);
+    expect(within(payout('HOST_PAYMENT')).queryByRole('button', { name: /Commission invoice/ })).not.toBeInTheDocument();
+
+    fireEvent.click(button());
+
+    await waitFor(() => expect(saved).toEqual(['commission-invoice-DUN-2627-000001.pdf']));
+    expect(screen.queryByTestId('release-commission-invoice-rel-shop-error')).not.toBeInTheDocument();
+    click.mockRestore();
+  });
+
+  it('says so when the invoice cannot be prepared', async () => {
+    await mountDetail(makeReleaseDetail([seller]), [{ request, error: new Error('network down') }]);
+
+    fireEvent.click(button());
+
+    expect(await screen.findByTestId('release-commission-invoice-rel-shop-error')).toBeInTheDocument();
   });
 });

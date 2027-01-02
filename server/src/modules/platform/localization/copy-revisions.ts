@@ -996,4 +996,9 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "partners.productSettings.returnWindowHint": [
     "Buyers can ask to return this product within this many days of delivery, and the return pickup is booked through ShipRocket. 0 means the product cannot be returned.",
   ],
+  // The commission rate is now stated on commission invoices to sellers.
+  "finance.gstSetup.types.PLATFORM_COMMISSION.hint": ["Your CA should decide how commission GST is billed before it is applied."],
+  "finance.gstSetup.types.PLATFORM_COMMISSION.info": [
+    "Platform and intermediary services are generally 18% (Notification 11/2017-Central Tax (Rate)). Ticket GST is already taken on the full price, so adding it again could tax the same money twice.",
+  ],
 };

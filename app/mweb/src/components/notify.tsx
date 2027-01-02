@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
 import { Alert, Snackbar } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { useNoticeEvent } from '@duncit/dialogs';
 import { VENUE_TOAST_LIST_VAR, VENUE_TOAST_ROOM } from './venue-request-toast/toastRoom';
 
 type Severity = 'info' | 'success' | 'warning' | 'error';
@@ -39,19 +39,7 @@ export const notifyError = (msg: string) => notify(msg, 'error');
 export const notifySuccess = (msg: string) => notify(msg, 'success');
 
 export function NotifyHost() {
-  const [item, setItem] = useState<Payload | null>(null);
-  // Closing only hides it: the words and the colour stay while it fades out.
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<Payload>).detail;
-      if (!detail?.message?.trim()) return;
-      setItem(detail);
-      setOpen(true);
-    };
-    globalThis.addEventListener(EVENT, handler);
-    return () => globalThis.removeEventListener(EVENT, handler);
-  }, []);
+  const { item, open, close } = useNoticeEvent<Payload>(EVENT);
   const action = item?.action;
   return (
     <Snackbar
@@ -60,7 +48,7 @@ export function NotifyHost() {
       autoHideDuration={item?.duration ?? 4000}
       onClose={(_, reason) => {
         if (reason === 'clickaway') return;
-        setOpen(false);
+        close();
       }}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       // Above the bottom menu and the venue's waiting-requests card, its open list included.
@@ -69,7 +57,7 @@ export function NotifyHost() {
       <Alert
         data-testid="notify-host-alert"
         severity={item?.severity ?? 'info'}
-        onClose={() => setOpen(false)}
+        onClose={close}
         variant="filled"
         sx={{ width: '100%' }}
         // MUI draws `action` in place of the close icon; the snackbar still
@@ -81,7 +69,7 @@ export function NotifyHost() {
               color="inherit"
               size="small"
               onClick={() => {
-                setOpen(false);
+                close();
                 action.onClick();
               }}
             >

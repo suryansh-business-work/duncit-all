@@ -64,7 +64,7 @@ export default function RentedItemsPage() {
         />
       )}
       {rows.length > 0 && (
-        <Stack spacing={2} sx={RISE_CHILDREN_SX}>
+        <Stack spacing={1.5} sx={RISE_CHILDREN_SX}>
           {rows.map((row) => (
             <RentalBookingCard key={row.id} row={row} />
           ))}

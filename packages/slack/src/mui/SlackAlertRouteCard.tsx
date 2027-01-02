@@ -83,7 +83,7 @@ export function SlackAlertRouteCard({ portal, events, canEdit = true, title }: R
         </Stack>
       </CardContent>
       <Snackbar
-        open={state.notice !== ''}
+        open={state.noticeOpen}
         autoHideDuration={4000}
         onClose={state.clearNotice}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}

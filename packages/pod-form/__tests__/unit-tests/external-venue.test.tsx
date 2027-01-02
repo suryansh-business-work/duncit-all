@@ -10,6 +10,10 @@ import { Harness, makeData } from './helpers';
 
 vi.mock('@apollo/client', () => ({ gql: (s: TemplateStringsArray) => s.join('') }));
 vi.mock('@apollo/client/react', () => ({ useQuery: () => ({ data: undefined, loading: false }) }));
+// The picker itself needs the console's date localisation, which is not what this spec is about.
+vi.mock('@mui/x-date-pickers/DateTimePicker', () => ({
+  DateTimePicker: ({ label }: { label?: string }) => <span>{label}</span>,
+}));
 
 const config: PodFormConfig = {
   showHosts: false,

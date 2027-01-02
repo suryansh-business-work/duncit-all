@@ -79,10 +79,10 @@ export function MyRentedItemsScreen() {
       <RefreshScrollView
         flex={1}
         contentContainerStyle={{
-          padding: 16,
+          paddingTop: spacing.sm,
           paddingHorizontal: spacing.screen,
-          gap: 12,
-          paddingBottom: 32,
+          gap: spacing.cardGap,
+          paddingBottom: spacing.xxl,
         }}
       >
         {failed && !rows ? (

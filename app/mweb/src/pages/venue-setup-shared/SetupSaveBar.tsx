@@ -18,7 +18,7 @@ interface Props {
 export default function SetupSaveBar({ testId, saving, saved, error, dirty, onSave }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1}>
       {error && (
         <Alert severity="error" data-testid={`${testId}-error`}>
           {error}

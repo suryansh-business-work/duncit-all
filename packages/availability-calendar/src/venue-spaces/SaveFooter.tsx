@@ -15,7 +15,7 @@ interface Props {
 export default function SaveFooter({ testId, status, dirty }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1}>
       {status.error && (
         <Alert severity="error" data-testid={`${testId}-error`}>
           {status.error}

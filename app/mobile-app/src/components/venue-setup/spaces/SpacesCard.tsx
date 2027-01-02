@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   BLANK_VENUE_SPACE,
   spacesTotal,
@@ -56,7 +57,7 @@ export function SpacesCard({ venue, config, save }: Readonly<LoadedSetup>) {
     });
 
   return (
-    <SurfaceCard gap={14} testID="venue-spaces">
+    <SurfaceCard gap={spacing.md} testID="venue-spaces">
       <YStack gap={4}>
         <SectionHeader title={t('partners.venueSpaces.title')} />
         <Text fontSize={13} color="$muted">

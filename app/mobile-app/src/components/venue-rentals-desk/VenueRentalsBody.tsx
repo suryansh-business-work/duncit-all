@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { isRentalListEditable } from '@duncit/utils';
 
+import { Reveal } from '@/animations/Reveal';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { PillTabs, type PillTab } from '@/components/PillTabs';
 import { useVenueRentalItems } from '@/hooks/useVenueRentalDesk';
@@ -52,7 +54,7 @@ export function VenueRentalsBody({ venueId }: Readonly<{ venueId: string }>) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<DeskTab>('dashboard');
   return (
-    <YStack gap={16} testID="venue-rentals-desk">
+    <YStack gap={spacing.lg} testID="venue-rentals-desk">
       <Text role="note" fontSize={13} color="$muted" testID="venue-rentals-deposit-notice">
         {t('venueRentals.desk.depositNotice')}
       </Text>
@@ -63,9 +65,12 @@ export function VenueRentalsBody({ venueId }: Readonly<{ venueId: string }>) {
         ariaLabel={t('venueRentals.items.pageTitle')}
         testIDPrefix="venue-rentals-tab"
       />
-      {tab === 'items' ? <ItemsTab venueId={venueId} /> : null}
-      {tab === 'dashboard' ? <RentalBookingsPanel venueId={venueId} withStats /> : null}
-      {tab === 'bookings' ? <RentalBookingsPanel venueId={venueId} withStats={false} /> : null}
+      {/* Each tab's page arrives as its own entry. */}
+      <Reveal key={tab} enter={0}>
+        {tab === 'items' ? <ItemsTab venueId={venueId} /> : null}
+        {tab === 'dashboard' ? <RentalBookingsPanel venueId={venueId} withStats /> : null}
+        {tab === 'bookings' ? <RentalBookingsPanel venueId={venueId} withStats={false} /> : null}
+      </Reveal>
     </YStack>
   );
 }

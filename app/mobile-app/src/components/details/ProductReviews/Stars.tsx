@@ -3,9 +3,11 @@ import { XStack, YStack } from 'tamagui';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
-const STAR_HIT_SLOP = { top: 8, bottom: 8, left: 1, right: 1 } as const;
+/** The least a star reaches above and below itself; a small one reaches further, to 44. */
+const STAR_REACH = 8;
 
 interface Props {
   value: number;
@@ -32,6 +34,7 @@ export function Stars({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const { warning } = useThemeColors();
+  const reach = Math.max(STAR_REACH, hitSlopFor(size));
   if (!onChange) {
     return (
       <XStack
@@ -64,7 +67,7 @@ export function Stars({
           tabIndex={0}
           // Stars sit 2px apart: the extra reach is vertical, so a tap on a
           // star never counts as its neighbour.
-          hitSlop={STAR_HIT_SLOP}
+          hitSlop={{ top: reach, bottom: reach, left: 1, right: 1 }}
           onPress={disabled ? undefined : () => onChange(n)}
         >
           <MaterialIcons name={n <= value ? 'star' : 'star-border'} size={size} color={warning} />

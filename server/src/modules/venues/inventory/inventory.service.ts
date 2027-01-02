@@ -1784,7 +1784,8 @@ export const inventoryService = {
       if (brand && brand.live !== true) return [];
     }
     // The brand's own free-delivery minimum, when it has set one, is what checkout reads.
-    const freeDeliveryAbove = freeDeliveryFrom((product as any)?.free_delivery_above, await brandPolicyOf((product as any)?.brand_id));
+    const policyFields = product as { free_delivery_above?: number | null; brand_id?: unknown };
+    const freeDeliveryAbove = freeDeliveryFrom(policyFields.free_delivery_above, await brandPolicyOf(policyFields.brand_id));
 
     const pods = await PodModel.find({
       'product_requests.product_id': productId,

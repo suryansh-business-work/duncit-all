@@ -33,12 +33,11 @@ export const GST_TYPE_DEFAULT_RATES: Readonly<Record<GstTypeKey, number>> = {
 };
 
 /**
- * Types whose rate reaches a bill. Commission is recorded for the CA only: GST on
- * it would change every payout, and is not wired until the CA decides how.
+ * Types whose rate reaches a bill. Commission's rate is the one its tax invoice
+ * to a seller states (finance/commissionInvoice.service): the GST is inside the
+ * commission already taken, so no payout changes.
  */
-export const GST_APPLIED_TYPES: ReadonlySet<GstTypeKey> = new Set(
-  GST_TYPE_KEYS.filter((key) => key !== 'platform_commission')
-);
+export const GST_APPLIED_TYPES: ReadonlySet<GstTypeKey> = new Set(GST_TYPE_KEYS);
 
 /** A rate for one category: `code` is its SAC (events) or HSN (shop goods). */
 export interface IGstCategoryRate {
@@ -74,6 +73,8 @@ export const GST_DEFAULT_SPECIFIED_PREMISES: Readonly<IGstSpecifiedPremises> = {
 export interface IGstSetup {
   /** Absent on a record saved before it existed: the defaults above. */
   specified_premises?: IGstSpecifiedPremises;
+  /** The SAC on Duncit's commission invoices; none is issued while it is empty. */
+  commission_sac?: string;
   types: Record<GstTypeKey, IGstTypeRate>;
   event_rates: IGstCategoryRate[];
   shop_rates: IGstCategoryRate[];

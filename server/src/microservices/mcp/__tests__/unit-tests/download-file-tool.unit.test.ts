@@ -50,11 +50,11 @@ describe('the tool', () => {
   });
 });
 
-describe('the 17 queries', () => {
+describe('the 18 queries', () => {
   const names = Object.keys(DOWNLOAD_OPERATIONS);
 
   it('are every query that answers a whole file, each kept out as a tool of its own and served by this one', () => {
-    expect(names).toHaveLength(17);
+    expect(names).toHaveLength(18);
     for (const name of names) {
       const reason = deniedReason(name);
       expect(reason).toBe('served by uploads_download_file as a private link that saves the file for 10 minutes');
@@ -133,6 +133,13 @@ describe('running one', () => {
     await run({ operation: 'myWalletStatementFile', arguments: { from: '2026-04-01', to: '2026-04-30', format: 'CSV' } });
     expect(sent()[1]).toEqual({ input: { from: '2026-04-01', to: '2026-04-30' }, format: 'CSV' });
     expect(storeDownload).toHaveBeenCalledWith({ fileName: 'statement-2026-04.csv', mime: 'text/csv', base64: 'YSxi' });
+  });
+
+  it('saves a commission invoice under the name the server gave it', async () => {
+    respond('commissionInvoiceFile', { filename: 'commission-invoice-DUN-2627-000007.pdf', mime: 'application/pdf', content_base64: 'JVBERg==' });
+    await run({ operation: 'commissionInvoiceFile', arguments: { release_doc_id: 'r1' } });
+    expect(sent()[1]).toEqual({ release_doc_id: 'r1' });
+    expect(storeDownload).toHaveBeenCalledWith({ fileName: 'commission-invoice-DUN-2627-000007.pdf', mime: 'application/pdf', base64: 'JVBERg==' });
   });
 
   it('saves a payout statement under the name the server gave it', async () => {

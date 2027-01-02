@@ -1,14 +1,13 @@
 import { Link as RouterLink } from 'react-router';
 import { Alert, Box, Chip, Stack, Typography } from '@mui/material';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import { coverImageUrl, ownVenueRowCopy } from '@duncit/utils';
+import { coverImageUrl } from '@duncit/utils';
 import {
   HostPodActionsMenu,
   VENUE_REJECTED_NOTE,
-  isVenueRejected,
-  venueApprovalChip,
 } from '@duncit/host-pod-actions';
 import PodThumb from './PodThumb';
+import { podRowFacts } from './podRowFacts';
 import VenueCounteredChip from './VenueCounteredChip';
 import type { HostPodRowActions } from './hostPodRowActions';
 import { formatDateTime } from '../../utils/dateFormat';
@@ -38,12 +37,7 @@ export default function HostPodRow({
   chatWithVenueLabel,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  // A pod at the host's own venue waits on Duncit, not on a venue.
-  const own = ownVenueRowCopy(pod, t);
-  const approvalChip = venueApprovalChip(pod.venue_approval_status);
-  const rejected = isVenueRejected(pod.venue_approval_status);
-  const free = pod.pod_type === 'FREE';
-  const podPath = pod.club_slug && pod.pod_id ? `/club/${pod.club_slug}/pod/${pod.pod_id}` : '#';
+  const { own, approvalChip, rejected, free, podPath } = podRowFacts(pod, t);
   return (
     <Stack data-testid={`host-pod-row-${pod.id}`} spacing={1} sx={{ px: 2, py: 1.5 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>

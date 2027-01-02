@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Alert, Stack } from '@mui/material';
+import { Alert, Box, Stack } from '@mui/material';
 import {
   OfferChatCard,
   SeenFaces,
@@ -11,6 +11,7 @@ import {
 } from '@duncit/availability-calendar';
 import type { VenueChatRoom } from '@duncit/gql-types';
 import { venueChatCounterpart, type VenueChatLine, type VenueChatOfferMove } from '@duncit/utils';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useUserInfo } from '../../user-info/useUserInfo';
 import ChatMessageList from '../chat-room-page/ChatRoomPage/ChatMessageList';
@@ -83,7 +84,10 @@ export default function VenueChatRoomView({ room, thread, error, onError, onBack
         parties={{ host: room.host, venue: room.venue }}
         onBack={onBack}
       />
-      <VenueOfferPinnedBar offer={offers.offer} side={side} />
+      {/* display: contents keeps the pin a direct flex child, so it stays sticky. */}
+      <Box sx={{ display: 'contents', ...RISE_CHILDREN_SX }}>
+        <VenueOfferPinnedBar offer={offers.offer} side={side} />
+      </Box>
       {error && (
         <Alert severity="error" data-testid="venue-chat-error" onClose={() => onError(null)}>
           {error}

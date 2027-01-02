@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Stack, Typography } from '@mui/material';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
@@ -42,7 +43,7 @@ export default function VenueSetupFrame({ icon, title, hint, testId, children }:
       noVenuesMessage={t('mweb.venueSettingsPage.noVenues')}
     >
       {venue && (
-        <Stack spacing={3} key={venue.id} data-testid={testId}>
+        <Stack spacing={3} key={venue.id} sx={RISE_CHILDREN_SX} data-testid={testId}>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {hint}
           </Typography>

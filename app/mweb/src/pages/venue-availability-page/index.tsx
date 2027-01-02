@@ -1,7 +1,8 @@
 import { useQuery } from '@apollo/client/react';
-import { Alert } from '@mui/material';
+import { Alert, Box } from '@mui/material';
 import SellRoundedIcon from '@mui/icons-material/SellRounded';
 import { VenuePricingModule } from '@duncit/availability-calendar';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
 import { MY_VENUES_AVAILABILITY, type AvailabilityVenue } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -23,7 +24,12 @@ function AvailabilityEditor({ venue, onVenueChanged }: Readonly<EditorProps>) {
       </Alert>
     );
   }
-  return <VenuePricingModule key={venue.id} venue={venue} onVenueChanged={onVenueChanged} />;
+  // The module's alert, form and calendar rise in turn once they have loaded.
+  return (
+    <Box key={venue.id} sx={{ '& [data-testid="venue-pricing-module"]': RISE_CHILDREN_SX }}>
+      <VenuePricingModule venue={venue} onVenueChanged={onVenueChanged} />
+    </Box>
+  );
 }
 
 /**

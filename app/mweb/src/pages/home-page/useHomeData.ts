@@ -268,7 +268,7 @@ export function useHomeData({
   // running longest leads its half — the same reading the other rails give.
   const ongoingPods = useMemo(
     () =>
-      matchingFirst<any>(
+      matchingFirst(
         phases.ongoing
           .slice()
           .sort(
@@ -325,7 +325,7 @@ export function useHomeData({
   // Within that window the member's picks lead, each half still by date. The
   // rail is the head of this one list, so "See all" continues where it stopped.
   const nearbyPods = useMemo(
-    () => matchingFirst<any>(withinHappeningNearbyWindow<any>(activePods, nearbyDays)),
+    () => matchingFirst(withinHappeningNearbyWindow<any>(activePods, nearbyDays)),
     [activePods, nearbyDays]
   );
 
@@ -441,7 +441,7 @@ export function useHomeData({
     // When the admin toggle is on, show every category/sub (with its icon) even
     // ones with no pods yet; otherwise only those that currently have pods.
     const isVisible = (c: any) => isActiveCategory(c) && (showAllVibes || chipHasPods(c.id));
-    const categories = matchingFirst<any>(
+    const categories = matchingFirst(
       cats
         .filter((c: any) => c.level === 'CATEGORY' && inScope(c) && isVisible(c))
         .sort((a: any, b: any) => a.name.localeCompare(b.name))
@@ -465,7 +465,7 @@ export function useHomeData({
       name: c.name,
       icon: c.icon ?? null,
       iconLayout: c.icon_layout_mweb ?? null,
-      subs: matchingFirst<any>(subsByParent.get(c.id) ?? []).map((s: any) => ({ id: s.id, name: s.name, icon: s.icon ?? null })),
+      subs: matchingFirst(subsByParent.get(c.id) ?? []).map((s: any) => ({ id: s.id, name: s.name, icon: s.icon ?? null })),
     }));
   }, [data, selectedSuperId, isDescendantOf, podCategoryIds, showAllVibes, isActiveCategory]);
 

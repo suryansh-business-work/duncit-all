@@ -191,6 +191,17 @@ describe('ProductCheckoutScreen', () => {
     expect(screen.getByTestId('summary-info-p2:b')).toBeOnTheScreen();
   });
 
+  it('names the Grievance Officer, with a way to complain, before Pay', async () => {
+    (graphqlRequest as jest.Mock).mockResolvedValue({
+      myAddresses: [],
+      grievanceOfficer: { name: 'Officer A', designation: '', email: 'o@example.test', phone: '' },
+    });
+    renderWithProviders(<ProductCheckoutScreen />);
+    expect(await screen.findByText('Officer A, o@example.test')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('pay-grievance-link'));
+    expect(mockNavigate).toHaveBeenCalledWith('Grievance');
+  });
+
   it('offers no Duncit Coins on the shop bill', () => {
     renderWithProviders(<ProductCheckoutScreen />);
     expect(screen.queryByText(/Duncit Coin/i)).toBeNull();

@@ -25,7 +25,7 @@ export default function PayoutMethodSection({ form, disabled = false }: Readonly
     : t('partners.registerVenuePage.bankAccountDetails');
 
   return (
-    <Stack spacing={2.5}>
+    <Stack spacing={2}>
       {disabled && <Alert severity="info">{t('partners.registerVenuePage.payoutLockedAfterApproval')}</Alert>}
       <Alert severity="info" icon={<AccountBalanceIcon />}>
         <AlertTitle sx={{ fontWeight: 800 }}>{t('partners.registerVenuePage.payoutMethod')}</AlertTitle>

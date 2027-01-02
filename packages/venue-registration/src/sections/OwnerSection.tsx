@@ -15,7 +15,7 @@ export default function OwnerSection({ form, accountEmail }: Readonly<Props>) {
   const { control } = form;
 
   return (
-    <Stack spacing={2.5}>
+    <Stack spacing={2}>
       <Alert severity="info" icon={<EventAvailableIcon />}>
         <AlertTitle sx={{ fontWeight: 800 }}>{t('partners.registerVenuePage.whereSlotRequestsArrive')}</AlertTitle>
         {t('partners.registerVenuePage.hints.slotRequests')}

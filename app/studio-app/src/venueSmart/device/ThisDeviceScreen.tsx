@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Text } from 'tamagui';
+import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { Reveal } from '@/animations/Reveal';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
@@ -33,18 +34,22 @@ export function ThisDeviceScreen() {
       <Reveal enter={0}>
         <DeviceFacts session={session} />
       </Reveal>
-      <DuncitButton
-        testID="device-unpair"
-        label={t('venueSmart.device.info.unpair')}
-        variant="outline"
-        tone="danger"
-        size="lg"
-        fullWidth
-        onPress={() => setAsking(true)}
-      />
-      <Text fontSize={14} color="$muted">
-        {t('venueSmart.device.info.unpairHint')}
-      </Text>
+      <Reveal enter={1}>
+        <YStack gap={spacing.md}>
+          <DuncitButton
+            testID="device-unpair"
+            label={t('venueSmart.device.info.unpair')}
+            variant="outline"
+            tone="danger"
+            size="lg"
+            fullWidth
+            onPress={() => setAsking(true)}
+          />
+          <Text fontSize={14} color="$muted">
+            {t('venueSmart.device.info.unpairHint')}
+          </Text>
+        </YStack>
+      </Reveal>
       <ConfirmDialog
         testID="device-unpair-dialog"
         open={asking}

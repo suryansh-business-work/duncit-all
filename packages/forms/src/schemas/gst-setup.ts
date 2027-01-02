@@ -78,6 +78,12 @@ export function makeGstRatesSchema(t: Translate) {
         return parts.length > 0 && parts.length <= MAX_SLABS && parts.every(isRate);
       }, slabsMessage)
       .transform((value) => slabsFrom(value).map(Number)),
+    // Printed on commission invoices to sellers; none is issued while it is empty.
+    commission_sac: z
+      .string()
+      .trim()
+      .refine((value) => value === '' || SAC_CODE.test(value), t('finance.gstSetup.validation.sac'))
+      .optional(),
   });
 }
 

@@ -20,6 +20,8 @@ import {
   PUBLIC_FINANCE,
 } from '../../checkout-page/queries';
 import { POD_SHOP_ORDERING } from '../../../hooks/useShopOrdering';
+import { gql } from '@apollo/client';
+import { GRIEVANCE_OFFICER_SDL } from '@duncit/utils';
 
 const meta = (over: Partial<CartLineMeta> = {}): CartLineMeta => ({
   pod_id: 'POD1',
@@ -210,6 +212,20 @@ describe('ProductCheckoutPage', () => {
     expect(screen.getAllByRole('button', { name: /^pay/i })).toHaveLength(1);
     // Product summary — never a pod ticket line.
     expect(screen.queryByText(/Ticket/)).not.toBeInTheDocument();
+  });
+
+  it('names the Grievance Officer, with a way to complain, before Pay', async () => {
+    const officer: MockedResponse = {
+      request: { query: gql(GRIEVANCE_OFFICER_SDL) },
+      result: {
+        data: {
+          grievanceOfficer: { name: 'Officer A', designation: 'Grievance Officer', email: 'o@example.test', phone: '', address: '' },
+        },
+      },
+    };
+    renderPage([financeMock(), meMock(), couponsMock(), shippingMock(), officer], [{ meta: meta(), qty: 2 }]);
+    expect(await screen.findByTestId('pay-grievance')).toHaveTextContent('Officer A, Grievance Officer, o@example.test');
+    expect(screen.getByTestId('pay-grievance-link')).toHaveAttribute('href', '/support/grievance');
   });
 
   it('offers no Duncit Coins on the shop bill', async () => {

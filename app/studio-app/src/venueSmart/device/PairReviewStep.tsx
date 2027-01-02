@@ -1,4 +1,5 @@
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -19,8 +20,8 @@ export function PairReviewStep({
   const role = DEVICE_ROLE_COPY[preview.role];
   const busy = pairing.busy !== null;
   return (
-    <SurfaceCard testID="pair-review-step" gap={16}>
-      <YStack gap={4}>
+    <SurfaceCard testID="pair-review-step" gap={spacing.lg}>
+      <YStack gap={spacing.xs}>
         <Text role="heading" fontSize={22} fontWeight="700" color="$color">
           {t('venueSmart.device.pair.reviewTitle')}
         </Text>

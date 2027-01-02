@@ -1,4 +1,5 @@
 import { useQuery } from '@apollo/client/react';
+import { Box } from '@mui/material';
 import { STUDIO_OPTION_LIST } from '@duncit/utils';
 import { FOOD_OWNER_VENUES } from '@duncit/venue-food';
 import { VenueRentalDesk, type RentalDetailLinks } from '@duncit/venue-rentals';
@@ -6,6 +7,7 @@ import { STUDIO_OPTION_ICON } from '../../components/app-header/profile-drawer/s
 import { profileIcon } from '../../components/app-header/profile-drawer/profileIcons';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
 
 /** On mWeb a rental's pod page is this site's own: an empty origin links relative. */
@@ -36,9 +38,9 @@ export default function VenueRentedItemsPage() {
       info={t('studioMenu.info.rentedItems')}
     >
       {venue && (
-        <div key={venue.id} data-testid="venue-rented-items">
+        <Box key={venue.id} sx={{ '& [role="tabpanel"]': RISE_CHILDREN_SX }} data-testid="venue-rented-items">
           <VenueRentalDesk venueId={venue.id} surface="mweb" mode="owner" uploadSurface="MWEB" links={RENTAL_LINKS} />
-        </div>
+        </Box>
       )}
     </VenuePageFrame>
   );

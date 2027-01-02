@@ -1,9 +1,27 @@
 import { cartLineKey, useCart } from '../../components/cart/CartContext';
-import { variantName } from '../ProductDetailPage/VariantPills';
+import { variantName, type VariantChoice } from '../ProductDetailPage/VariantPills';
+
+/** The pod listing the product is sold through. */
+export interface SellingPod {
+  pod_id: string;
+  pod_title: string;
+  club_slug: string;
+  product_name: string;
+  image_url: string;
+  unit_cost: number;
+  available_count: number;
+  free_delivery_above?: number | null;
+}
+
+/** The variant on screen, when the product has variants. */
+export interface ShownVariant extends VariantChoice {
+  images?: string[] | null;
+  unit_cost?: number | null;
+}
 
 /** The cart line for the shown variant of a product in the pod that sells it:
  * its key, the quantity already in the cart, and the way to set it. */
-export function useProductCartLine(productId: string, pod: any, variant: any) {
+export function useProductCartLine(productId: string, pod: SellingPod | null, variant: ShownVariant | null) {
   const { lines, setLine } = useCart();
   const variantId: string = variant?.id ?? '';
   const lineKey = cartLineKey({ product_id: productId, variant_id: variantId });

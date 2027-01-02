@@ -61,7 +61,7 @@ export default function DocumentsSection({ form, config, mode, lockedDocCount = 
     remove(taxDocumentRows(documents, taxDocTypes[toggle]));
 
   return (
-    <Stack spacing={2.5}>
+    <Stack spacing={2}>
       <TaxIdField
         form={form}
         toggleName="has_gstin"

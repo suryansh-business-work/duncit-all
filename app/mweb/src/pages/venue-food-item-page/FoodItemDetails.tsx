@@ -6,6 +6,7 @@ import { CartControlNoticeChip, CartQuantityControl, useCartControlNotice } from
 import { FOOD_ORDER_LIMITS, type VenueFoodItem } from '@duncit/utils';
 import { useCartControlLabels } from '../../components/cart/useCartControlLabels';
 import { useOwnPublicPage } from '../../components/public-page/useOwnPublicPage';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import MomentLightbox from '../../components/moments/MomentLightbox';
 import { usePricing } from '../../hooks/usePricing';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -47,7 +48,7 @@ export default function FoodItemDetails({ venue, item }: Readonly<Props>) {
   const [cover] = item.images;
 
   return (
-    <Stack spacing={2} data-testid={`food-item-details-${item.id}`}>
+    <Stack spacing={2} sx={RISE_CHILDREN_SX} data-testid={`food-item-details-${item.id}`}>
       {cover ? (
         <ButtonBase focusRipple onClick={() => setZoom(0)} aria-label={t('mweb.venueFood.viewImage', { vars: { name: item.name } })} sx={PHOTO_SX}>
           <Box component="img" src={cover} alt={item.name} sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />

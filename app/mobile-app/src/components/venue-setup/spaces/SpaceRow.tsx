@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii, spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { SPACE_TABLE, spaceSummary, type VenueSpaceValues } from '@duncit/forms/schemas';
 
@@ -56,9 +57,9 @@ export function SpaceRow({ space, index, busy, onEdit, onRemove, onAi }: Readonl
   return (
     <YStack
       testID={`space-${index}`}
-      padding={12}
-      gap={4}
-      borderRadius={14}
+      padding={spacing.md}
+      gap={spacing.xs}
+      borderRadius={radii.md}
       borderWidth={1}
       borderColor="$borderColor"
     >

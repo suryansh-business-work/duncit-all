@@ -84,6 +84,20 @@ describe('GST rates', () => {
   );
 });
 
+describe('the commission SAC', () => {
+  const withSac = (commission_sac: string) => rates.safeParse({ types: [], valid_slabs: '18', commission_sac });
+
+  it('takes a 6-digit SAC starting 99, trimmed, or nothing', () => {
+    expect(withSac(' 998599 ').data?.commission_sac).toBe('998599');
+    expect(withSac('').data?.commission_sac).toBe('');
+    expect(rates.parse({ types: [], valid_slabs: '18' }).commission_sac).toBeUndefined();
+  });
+
+  it.each(['9985', '123456', '99859a', '9985990'])('refuses the SAC %s', (value) => {
+    expect(errorsOf(withSac(value))).toEqual([`commission_sac=${key('sac')}`]);
+  });
+});
+
 describe('GST category rates', () => {
   const event = (category_id: string, code = '', rate = '18') => ({ category_id, code, rate });
   const shop = (code: string, label = 'Toys', rate = '5') => ({ label, code, rate });

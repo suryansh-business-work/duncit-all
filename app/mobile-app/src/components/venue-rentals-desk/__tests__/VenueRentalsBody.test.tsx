@@ -1,10 +1,13 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import { Animated } from 'react-native';
+import { motion } from '@duncit/auth-tokens';
 
 import { VenueRentalsBody } from '@/components/venue-rentals-desk/VenueRentalsBody';
 import { useVenueRentalBookings, useVenueRentalItems } from '@/hooks/useVenueRentalDesk';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/hooks/useUploadSettings', () => ({ useUploadSettings: () => null }));
+jest.mock('@/hooks/useReduceMotion', () => ({ useReduceMotion: () => false }));
 jest.mock('@/hooks/useVenueRentalDesk', () => ({
   useVenueRentalBookings: jest.fn(),
   useVenueRentalItems: jest.fn(),
@@ -76,6 +79,23 @@ describe('VenueRentalsBody', () => {
     expect(screen.getByTestId('venue-rental-stats')).toBeOnTheScreen();
     expect(mockBookings).toHaveBeenCalledWith('v1');
     expect(screen.queryByTestId('rental-items-form')).toBeNull();
+  });
+
+  it('lets each tab’s page arrive as its own entry', () => {
+    items();
+    const timing = jest.spyOn(Animated, 'timing');
+    // The entrance is the only native-driven run of this length on the desk.
+    const entries = () =>
+      timing.mock.calls.filter(
+        ([, config]) => config.duration === motion.base && config.useNativeDriver,
+      ).length;
+    renderWithProviders(<VenueRentalsBody venueId="v1" />);
+    const opened = entries();
+    expect(opened).toBeGreaterThan(0);
+
+    fireEvent.press(screen.getByTestId('venue-rentals-tab-bookings'));
+    expect(entries()).toBeGreaterThan(opened);
+    timing.mockRestore();
   });
 
   it('the Bookings tab lists the bookings without the numbers', () => {

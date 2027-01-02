@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { GraphQLError } from 'graphql';
 import type { MockedResponse } from '@apollo/client/testing';
@@ -189,6 +189,30 @@ describe('HostVenueReviewPage', () => {
     click('Check again');
 
     await waitFor(() => expect(screen.getByTestId('ai-confidence')).toHaveTextContent('40/100'));
+  });
+
+  it('keeps the loaded record on screen when a check or a decision answers with nothing', async () => {
+    const checked = vi.fn(() => ({ data: { recheckHostVenueReview: null } }));
+    const decided = vi.fn(() => ({ data: { decideHostVenueReview: null } }));
+    open([
+      load(),
+      { request: { query: RECHECK_HOST_VENUE_REVIEW, variables: { pod_doc_id: POD_ID } }, result: checked },
+      {
+        request: { query: DECIDE_HOST_VENUE_REVIEW, variables: { pod_doc_id: POD_ID, approve: true, reasons: [], reason: null } },
+        result: decided,
+      },
+    ]);
+
+    await screen.findByRole('button', { name: 'Check again' });
+    click('Check again');
+    await waitFor(() => expect(checked).toHaveBeenCalled());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Approve venue' })).toBeEnabled());
+    click('Approve venue');
+    await waitFor(() => expect(decided).toHaveBeenCalled());
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Approve venue' })).toBeEnabled());
+    expect(screen.getByTestId('ai-confidence')).toHaveTextContent('82/100');
+    expect(screen.queryByText(/Approved by/)).not.toBeInTheDocument();
   });
 
   it('shows why the request could not be loaded', async () => {

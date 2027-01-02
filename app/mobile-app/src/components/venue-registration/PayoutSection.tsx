@@ -1,5 +1,6 @@
 import { Controller, useWatch, type Control } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { BANK_PAYOUT_METHODS, type RegisterVenueValues } from '@duncit/forms/schemas';
 
 import { FieldLabel } from '@/components/Field';
@@ -23,7 +24,7 @@ export function PayoutSection({ control, locked }: Readonly<Props>) {
   const label = t('partners.registerVenuePage.payoutMethod');
   const text = { control, editable: !locked, required: true } as const;
   return (
-    <YStack gap={20}>
+    <YStack gap={spacing.fieldField}>
       {locked ? (
         <Text role="status" testID="venue-payout-locked" fontSize={13} color="$muted">
           {t('partners.registerVenuePage.payoutLockedAfterApproval')}
@@ -33,7 +34,7 @@ export function PayoutSection({ control, locked }: Readonly<Props>) {
         control={control}
         name="payout_method"
         render={({ field, fieldState }) => (
-          <YStack gap={6}>
+          <YStack gap={spacing.labelField}>
             <FieldLabel label={label} required testID="venue-payout-method" />
             <XStack gap={8} flexWrap="wrap" role="radiogroup" aria-label={label}>
               {(locked ? [field.value].filter(Boolean) : BANK_PAYOUT_METHODS).map((option) => (

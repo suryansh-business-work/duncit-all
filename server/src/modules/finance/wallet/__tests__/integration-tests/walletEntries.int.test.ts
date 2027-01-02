@@ -80,6 +80,7 @@ describe('myWalletTransactions', () => {
       gross_amount: 1000,
       deductions: [{ type: 'COMMISSION', pct: 10, amount: 100 }],
       has_payout_statement: true,
+      commission_invoice_release_id: null,
     });
     expect(debit).toMatchObject({
       reference: request.withdrawal_id,
@@ -91,6 +92,32 @@ describe('myWalletTransactions', () => {
       has_payout_statement: false,
     });
     expect(noRelease).toMatchObject({ reference: String(loose._id), status: 'CREDITED', has_payout_statement: false });
+  });
+
+  it('names the payout whose commission invoice an earning can download', async () => {
+    const user = await seedUser();
+    const party = { name: 'Duncit', address: '', gstin: '' };
+    const invoiced = await release({
+      kind: 'ECOMM_PAYMENT',
+      host_user_id: user._id,
+      commission_invoice: {
+        invoice_no: 'DUN/2627/000001',
+        issued_at: new Date('2026-04-02'),
+        supplier: { ...party, gstin: '27AAAAA0000A1Z5' },
+        recipient: { ...party, name: 'Acme' },
+        sac: '998599',
+        gst_pct: 18,
+        place_of_supply: '27',
+        total_amount: 118,
+        taxable_amount: 100,
+        gst_amount: 18,
+      },
+    });
+    await credit(user._id, { release_id: invoiced.release_id });
+
+    const [earning] = await walletService.listTransactions(String(user._id));
+
+    expect(earning.commission_invoice_release_id).toBe(String(invoiced._id));
   });
 
   it('answers an empty ledger with no rows', async () => {

@@ -47,7 +47,7 @@ export default function AmenitiesCard({ venue, config, save }: Readonly<LoadedSe
   return (
     <Card variant="outlined" data-testid="venue-amenities">
       <CardContent>
-        <Stack spacing={2.5}>
+        <Stack spacing={2}>
           <StudioSearchField
             value={search}
             onChange={setSearch}

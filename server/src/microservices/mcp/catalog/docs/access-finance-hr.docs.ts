@@ -298,7 +298,7 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
       'input.tan': "Duncit's 10-character TAN (4 letters, 5 digits, 1 letter), or empty.",
       'input.address': 'Registered address, at most 500 characters. The same address invoices print.',
       'input.types': 'Payment types to change: each one sent replaces that type.',
-      'input.types[].type': 'POD_BOOKING, VENUE_RENT, RESTAURANT_ORDER, SHOP_PRODUCT, PLATFORM_COMMISSION (recorded only, not yet billed) or DELIVERY_FEE.',
+      'input.types[].type': 'POD_BOOKING, VENUE_RENT, RESTAURANT_ORDER, SHOP_PRODUCT, PLATFORM_COMMISSION (the rate stated on commission invoices to sellers; the GST is inside the commission) or DELIVERY_FEE.',
       'input.types[].enabled': 'true: bill this payment at the rate below. false: bill it as before this setup.',
       'input.types[].rate': pct('GST percent, 0 to 50. RESTAURANT_ORDER takes a whole number up to 28.', 50),
       'input.event_rates': 'The event categories with their own rate. The list sent replaces the stored one.',
@@ -314,6 +314,8 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
       'input.valid_slabs': 'The GST slabs a rate is checked against, 1 to 20 percents. The list sent replaces the stored one.',
       'input.shop_needs_tax_ids':
         'true: the pod shop is view only (no orders) until Duncit is GST-registered with a GSTIN and holds a TAN. false: the shop sells as normal.',
+      'input.commission_sac':
+        'SAC printed on Duncit’s commission invoices to sellers: 6 digits starting 99, or empty. No invoice is issued while it is empty. Use only a code the user or their CA gave.',
       'input.specified_premises':
         'When the restaurant of a venue that declares itself a hotel is billed at its own rate. Both numbers are sent together.',
       'input.specified_premises.tariff_threshold': 'Rupees per room per day; a hotel above it is specified premises.',
@@ -391,7 +393,7 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
         maximum: REFUND_PROCESSING_DAYS_RANGE.max,
       },
       'input.currency_symbol': 'Currency symbol shown on screens and invoices.',
-      'input.invoice_prefix': 'Prefix of new invoice numbers.',
+      'input.invoice_prefix': 'Prefix of new invoice numbers: a new one is at most 4 letters, numbers, hyphens or slashes (16-character limit on an invoice number).',
       'input.dummy_mode': 'true lets members check out through the test gateway WITHOUT paying. Change it only when the user explicitly asks.',
       'input.business_name': 'Legal business name on invoices.',
       'input.business_address': 'Business address on invoices.',
@@ -426,7 +428,7 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
   },
   'MUTATION:reviewPaymentReleaseRequest': {
     summary:
-      "Finance (Super Admin, City Admin in their city, Finance Manager): approve or reject one pending payout release. Approving credits the beneficiary's Duncit wallet at once (venue owner, host, club admin or seller), marks the pod complete, and emails and WhatsApps them their statement; it cannot be undone. Show the request and get a yes first.",
+      "Finance (Super Admin, City Admin in their city, Finance Manager): approve or reject one pending payout release. Approving credits the beneficiary's Duncit wallet at once (venue owner, host, club admin or seller), marks the pod complete, and emails and WhatsApps them their statement; it cannot be undone. A seller release cannot be approved (CONFLICT, it stays PENDING) while a return window on the pod's goods is open, a return is open or the goods are not yet delivered; cancelled and refunded goods are never paid, so approve it partly. Show the request and get a yes first.",
     args: {
       request_id: 'The release: its id from finance_payment_release_requests_table. It must be PENDING.',
       input: 'The decision.',

@@ -1,4 +1,5 @@
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -17,7 +18,7 @@ interface Props {
 export function SetupSaveBar({ testID, saving, saved, error, dirty, onSave }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={10}>
+    <YStack gap={spacing.sm}>
       {error ? (
         <Text role="alert" testID={`${testID}-error`} fontSize={13} color="$danger">
           {error}

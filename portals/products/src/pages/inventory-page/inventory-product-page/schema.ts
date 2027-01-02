@@ -59,8 +59,8 @@ export const productSchema = z
 
     category_id: z.string(),
     brand_name: z.string().max(120),
-    country_of_origin: z.string().trim().max(80, 'Keep under 80 chars').default(''),
-    importer_details: z.string().trim().max(500, 'Keep under 500 chars').default(''),
+    country_of_origin: z.string().trim().default(''),
+    importer_details: z.string().trim().default(''),
     product_type: z.enum(['CONSUMABLE', 'MERCHANDISE', 'EQUIPMENT']),
     unit_type: z.enum(['BOTTLE', 'PIECE', 'PACKET', 'BOX', 'KG', 'LITRE', 'METER', 'OTHER']),
 

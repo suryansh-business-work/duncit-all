@@ -1,6 +1,6 @@
 import { Text, XStack, YStack } from 'tamagui';
 
-import { radii } from '@duncit/auth-tokens';
+import { radii, spacing } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
 import { FieldLabel } from '@/components/Field';
@@ -44,8 +44,8 @@ export function VenueImages({
   const upload = coverUpload.pending ? coverUpload : galleryUpload;
 
   return (
-    <YStack gap={20}>
-      <YStack gap={8}>
+    <YStack gap={spacing.fieldField}>
+      <YStack gap={spacing.labelField}>
         <FieldLabel
           label={t('partners.registerVenuePage.coverImage')}
           required
@@ -76,7 +76,7 @@ export function VenueImages({
         />
         <FieldError message={coverUpload.error ?? coverError} testID="venue-cover-error" />
       </YStack>
-      <YStack gap={8}>
+      <YStack gap={spacing.labelField}>
         <FieldLabel label={t('partners.registerVenuePage.otherImages')} testID="venue-gallery" />
         <XStack gap={10} flexWrap="wrap">
           {gallery.map((url, index) => (

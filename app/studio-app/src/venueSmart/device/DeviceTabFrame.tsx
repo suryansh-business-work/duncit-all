@@ -25,12 +25,12 @@ export function DeviceTabFrame({
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{
-            padding: 16,
+            padding: spacing.lg,
             paddingHorizontal: spacing.screen,
             paddingBottom: bottom,
           }}
         >
-          <YStack gap={16}>
+          <YStack gap={spacing.lg}>
             <Text role="heading" fontSize={24} fontWeight="700" color="$color">
               {title}
             </Text>

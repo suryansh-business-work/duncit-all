@@ -26,7 +26,7 @@ export default function RentalItemFields({ control, index, config, upload, idPre
   const field = (key: string) => `${idPrefix}-item-${index}-${key}`;
 
   return (
-    <Card variant="outlined" sx={{ borderRadius: 2 }} data-testid={field('card')}>
+    <Card variant="outlined" data-testid={field('card')}>
       <CardContent>
         <Stack spacing={2}>
           <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>

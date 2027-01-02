@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { MaterialIcons } from '@expo/vector-icons';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { spacing } from '@duncit/auth-tokens';
 import { Text } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -40,7 +41,7 @@ export function PairCodeStep({
   };
 
   return (
-    <SurfaceCard testID="pair-code-step" gap={16}>
+    <SurfaceCard testID="pair-code-step" gap={spacing.fieldField}>
       <Text fontSize={16} color="$color">
         {t('venueSmart.device.pair.lead')}
       </Text>

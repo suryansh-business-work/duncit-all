@@ -1076,6 +1076,8 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
         switchLabel: 'Use this rate for {type}',
         rateLabel: '{type} GST (%)',
         notApplied: 'Recorded only. This rate is not yet added to any bill.',
+        commissionSac: 'SAC on commission invoices',
+        commissionSacHint: '6 digits starting 99, confirmed by your CA. No commission invoice is issued while this is empty.',
         slabs: 'Valid GST slabs (%)',
         slabsHint: 'Separate with commas, for example 0, 5, 18, 40. A rate outside this list is flagged.',
         slabsInfo:
@@ -1104,8 +1106,8 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
         },
         PLATFORM_COMMISSION: {
           name: 'Platform commission',
-          hint: 'Your CA should decide how commission GST is billed before it is applied.',
-          info: 'Platform and intermediary services are generally 18% (Notification 11/2017-Central Tax (Rate)). Ticket GST is already taken on the full price, so adding it again could tax the same money twice.',
+          hint: 'Stated on commission invoices to sellers, as GST inside the commission taken. Have your CA confirm it.',
+          info: 'Platform and intermediary services are generally 18% (Notification 11/2017-Central Tax (Rate)). With this on and a SAC entered, each approved seller payout gets a tax invoice for the commission. No payout changes.',
         },
         DELIVERY_FEE: {
           name: 'Delivery fee',
@@ -1615,6 +1617,8 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
       fundingNoteTooShort: 'Say who funds the shortfall in at least {min} characters.',
       fundingNoteTooLong: 'Keep the funding note to {max} characters or fewer.',
       fundingNoteRecorded: 'Shortfall funding: {note}',
+      commissionInvoice: 'Commission invoice {number}',
+      commissionInvoiceFailed: 'The commission invoice could not be prepared. Please try again.',
       // The typed bill did not set the venue's money — the booked price was paid.
       billEvidenceOnly: 'Final bill uploaded (recorded as evidence only, not paid)',
     },

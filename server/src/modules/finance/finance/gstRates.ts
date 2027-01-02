@@ -37,6 +37,7 @@ export function gstSetupOf(doc: Pick<IFinanceSettings, 'gst_setup'>): IGstSetup 
     shop_rates: rows(stored?.shop_rates ?? GST_DEFAULT_SHOP_RATES),
     valid_slabs: [...(stored?.valid_slabs ?? GST_DEFAULT_SLABS)],
     specified_premises: specifiedPremisesOf(doc),
+    commission_sac: stored?.commission_sac ?? '',
   };
 }
 

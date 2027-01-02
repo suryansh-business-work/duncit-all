@@ -244,7 +244,7 @@ describe('Single pod tab — a saved calculation', () => {
 
 describe('Single pod tab — own venue pricing', () => {
   const button = () =>
-    screen.queryByRole('button', { name: "Price it as a host's own venue (18% commission, no venue charge)" });
+    screen.queryByRole('button', { name: 'Price it as an external venue (18% commission, no venue charge)' });
   const number = (label: string) => screen.getByRole<HTMLInputElement>('spinbutton', { name: label }).value;
 
   it('applies the configured own-venue rate and drops the venue charge', async () => {

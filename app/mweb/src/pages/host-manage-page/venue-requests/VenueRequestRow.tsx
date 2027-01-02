@@ -1,14 +1,13 @@
 import { Link as RouterLink } from 'react-router';
 import { Alert, Box, Chip, Stack, Typography } from '@mui/material';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import { coverImageUrl, hasVenueChat, ownVenueRowCopy } from '@duncit/utils';
+import { coverImageUrl, hasVenueChat } from '@duncit/utils';
 import {
   HostPodActionsMenu,
   VENUE_REJECTED_NOTE,
-  isVenueRejected,
-  venueApprovalChip,
 } from '@duncit/host-pod-actions';
 import PodThumb from '../PodThumb';
+import { podRowFacts } from '../podRowFacts';
 import type { HostPodRowActions } from '../hostPodRowActions';
 import VenueCounteredChip from '../VenueCounteredChip';
 import VenueRequestReach from './VenueRequestReach';
@@ -37,12 +36,7 @@ export default function VenueRequestRow({
   chatWithVenueLabel,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  // A pod at the host's own venue waits on Duncit, not on a venue.
-  const own = ownVenueRowCopy(pod, t);
-  const approvalChip = venueApprovalChip(pod.venue_approval_status);
-  const rejected = isVenueRejected(pod.venue_approval_status);
-  const free = pod.pod_type === 'FREE';
-  const podPath = pod.club_slug && pod.pod_id ? `/club/${pod.club_slug}/pod/${pod.pod_id}` : '#';
+  const { own, approvalChip, rejected, free, podPath } = podRowFacts(pod, t);
   const venueName = own?.venueName ?? (pod.place_label || pod.zone_name || '—');
   const declineReason = pod.venue_decline_reason
     ? t('studioMenu.pods.declineReason', { vars: { reason: pod.venue_decline_reason } })

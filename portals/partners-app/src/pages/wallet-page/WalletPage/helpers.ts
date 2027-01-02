@@ -29,4 +29,6 @@ export interface WalletWithdrawal extends LedgerWithdrawal {
 export interface WalletTransaction extends LedgerTransaction {
   id: string;
   has_payout_statement?: boolean;
+  /** Set on a product sales earning that has Duncit's commission invoice. */
+  commission_invoice_release_id?: string | null;
 }

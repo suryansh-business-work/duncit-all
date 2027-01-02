@@ -240,6 +240,7 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // The statement's rows are myWalletStatement; this is the file a person saves.
   ['myWalletStatementFile', 'served by uploads_download_file as a private link that saves the file for 10 minutes'],
   ['myPayoutStatementFile', 'served by uploads_download_file as a private link that saves the file for 10 minutes'],
+  ['commissionInvoiceFile', 'served by uploads_download_file as a private link that saves the file for 10 minutes'],
   // Reel Studio's browser tab keeps the record of an export it is rendering in
   // these four steps. An agent renders nothing in a browser, so it could only
   // write a record of a render that never happened; it exports with

@@ -78,7 +78,8 @@ export async function retryMessage(id: string, actor: Actor): Promise<RetryResul
   // billed twice. `null` also matches rows written before the field existed. A crash frees it after the lease.
   const now = new Date();
   const claimed = await WaMessageLogModel.updateOne(
-    { _id: row._id, $or: [{ retrying_at: null }, { retrying_at: { $lt: new Date(now.getTime() - RETRY_LEASE_MS) } }] },
+    // The count read above must still stand: a press that read the row before another finished is late.
+    { _id: row._id, retry_count: row.retry_count ?? null, $or: [{ retrying_at: null }, { retrying_at: { $lt: new Date(now.getTime() - RETRY_LEASE_MS) } }] },
     { $set: { retrying_at: now }, $inc: { retry_count: 1 } }
   );
   if (claimed.modifiedCount !== 1) refuse('ALREADY_RETRYING', 'Someone is already sending this message again');

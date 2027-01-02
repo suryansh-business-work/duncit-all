@@ -134,7 +134,13 @@ function SummaryRow({
         {label}
       </Text>
       {strong ? (
-        <RollingNumber value={amount} fontSize={15} lineHeight={20} fontWeight="700" color="$color" />
+        <RollingNumber
+          value={amount}
+          fontSize={15}
+          lineHeight={20}
+          fontWeight="700"
+          color="$color"
+        />
       ) : (
         <Text fontSize={12} fontWeight="600" color="$color">
           {amount}

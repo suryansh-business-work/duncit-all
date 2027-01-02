@@ -15,12 +15,23 @@ export function CouponCountdown({ endsAt }: Readonly<{ endsAt: number }>) {
   const time = formatCountdown(left);
   const urgent = isVenueRequestUrgent(left);
   return (
-    <XStack testID="coupon-countdown" role="timer" aria-label={`${t('mweb.coupons.endsIn')} ${time}`} alignItems="center" gap={4}>
+    <XStack
+      testID="coupon-countdown"
+      role="timer"
+      aria-label={`${t('mweb.coupons.endsIn')} ${time}`}
+      alignItems="center"
+      gap={4}
+    >
       <MaterialIcons name="timer" size={18} color={urgent ? danger : warning} />
       <Text fontSize={14} color={urgent ? '$danger' : '$warning'}>
         {t('mweb.coupons.endsIn')}
       </Text>
-      <Text fontSize={16} fontWeight="700" fontVariant={['tabular-nums']} color={urgent ? '$danger' : '$warning'}>
+      <Text
+        fontSize={16}
+        fontWeight="700"
+        fontVariant={['tabular-nums']}
+        color={urgent ? '$danger' : '$warning'}
+      >
         {time}
       </Text>
     </XStack>

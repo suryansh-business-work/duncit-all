@@ -134,21 +134,21 @@ export function VenueSlotStep({
         <Controller
           control={control}
           name="venue_id"
-        render={({ field, fieldState }) => (
-          <VenuePicker
-            venues={clubVenues}
-            selectedId={field.value}
-            onSelect={(next) => {
-              field.onChange(next);
-              clearTime();
-              setValue('venue_space_label', '', { shouldDirty: true });
-              setValue('no_of_spots_text', '0', { shouldDirty: true });
-            }}
-            error={fieldState.error?.message}
-            required
-          />
-        )}
-      />
+          render={({ field, fieldState }) => (
+            <VenuePicker
+              venues={clubVenues}
+              selectedId={field.value}
+              onSelect={(next) => {
+                field.onChange(next);
+                clearTime();
+                setValue('venue_space_label', '', { shouldDirty: true });
+                setValue('no_of_spots_text', '0', { shouldDirty: true });
+              }}
+              error={fieldState.error?.message}
+              required
+            />
+          )}
+        />
         {selectedVenue ? (
           <VenueSpaceCard
             venue={selectedVenue}
@@ -162,32 +162,32 @@ export function VenueSlotStep({
       </OnScreen>
       <OnScreen name="time">
         {selectedVenue && selectedSpace ? <MinAdvanceNote /> : null}
-      {selectedVenue && selectedSpace && !bookBySlot ? (
-        <VenueOfferPicker
-          form={form}
-          venueId={selectedVenue.id}
-          spaceLabel={selectedSpace.label}
-          currencySymbol={currencySymbol}
-          spots={spots}
-          minGuests={offerMinGuests}
-        />
-      ) : null}
-      {selectedVenue && selectedSpace && bookBySlot ? (
-        <Controller
-          control={control}
-          name="venue_slot_id"
-          render={({ fieldState }) => (
-            <SlotPicker
-              slots={slotsForSpace}
-              loading={isLoading}
-              selectedSlotId={slotId}
-              onPick={pickSlot}
-              error={fieldState.error?.message}
-              required
-            />
-          )}
-        />
-      ) : null}
+        {selectedVenue && selectedSpace && !bookBySlot ? (
+          <VenueOfferPicker
+            form={form}
+            venueId={selectedVenue.id}
+            spaceLabel={selectedSpace.label}
+            currencySymbol={currencySymbol}
+            spots={spots}
+            minGuests={offerMinGuests}
+          />
+        ) : null}
+        {selectedVenue && selectedSpace && bookBySlot ? (
+          <Controller
+            control={control}
+            name="venue_slot_id"
+            render={({ fieldState }) => (
+              <SlotPicker
+                slots={slotsForSpace}
+                loading={isLoading}
+                selectedSlotId={slotId}
+                onPick={pickSlot}
+                error={fieldState.error?.message}
+                required
+              />
+            )}
+          />
+        ) : null}
         <FreeVenueNote notice={venueNotice} forClubAdmin={forClubAdmin} />
         {duration ? (
           <Text testID="pod-duration" fontSize={14} fontWeight="600" color="$muted">

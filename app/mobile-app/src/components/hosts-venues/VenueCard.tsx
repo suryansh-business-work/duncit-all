@@ -51,7 +51,12 @@ export function VenueCard({ venue, onOpen, terms }: Readonly<VenueCardProps>) {
     .join(', ');
 
   return (
-    <SurfaceCard testID={`venue-card-${venue.id}`} padding={0} borderRadius={radii.xs} overflow="hidden">
+    <SurfaceCard
+      testID={`venue-card-${venue.id}`}
+      padding={0}
+      borderRadius={radii.xs}
+      overflow="hidden"
+    >
       {/* The slider owns its own taps (the arrows must not navigate), so the
           card is not one big pressable any more — the photo and the name block
           each open the venue themselves. mWeb twin does the same. */}

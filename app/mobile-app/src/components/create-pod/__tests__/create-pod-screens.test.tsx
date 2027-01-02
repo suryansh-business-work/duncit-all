@@ -244,9 +244,7 @@ describe('PodSummaryCard', () => {
   const summary = (values: Values) => {
     renderWithProviders(
       <Harness values={{ pod_date_time_text: typedTomorrow(), ...values }}>
-        {(form) => (
-          <PodSummaryCard form={form} venues={[]} currencySymbol="₹" onEdit={jest.fn()} />
-        )}
+        {(form) => <PodSummaryCard form={form} venues={[]} currencySymbol="₹" onEdit={jest.fn()} />}
       </Harness>,
     );
     return screen.getByTestId('create-pod-summary');

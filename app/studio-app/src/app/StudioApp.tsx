@@ -70,12 +70,12 @@ export function StudioApp() {
                     <StudioRootNavigator />
                     <ChatNewBanner />
                     {/* Venue Studio: its booking requests. Host Studio: news of its own requests. */}
-                  {['venue', 'host'].includes(currentStudio().id) ? (
-                    <VenueRequestToast
-                      venue={currentStudio().id === 'venue'}
-                      host={currentStudio().id === 'host'}
-                    />
-                  ) : null}
+                    {['venue', 'host'].includes(currentStudio().id) ? (
+                      <VenueRequestToast
+                        venue={currentStudio().id === 'venue'}
+                        host={currentStudio().id === 'host'}
+                      />
+                    ) : null}
                   </NavigationContainer>
                   <ConsentHost />
                   <AiLimitGate />

@@ -91,7 +91,11 @@ export function PodShop({
       {...(embedded ? EMBEDDED_CARD : {})}
     >
       {embedded ? null : (
-        <PodShopHeader isExpired={isExpired} open={!!pod.products_enabled} comingSoon={comingSoon} />
+        <PodShopHeader
+          isExpired={isExpired}
+          open={!!pod.products_enabled}
+          comingSoon={comingSoon}
+        />
       )}
 
       {products.length === 0 ? (

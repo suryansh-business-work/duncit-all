@@ -14,7 +14,10 @@ const BEAT_MS = 1400;
 const BEATS = 3;
 
 /** The card's icon: it hops while a ring spreads from it, then holds still. */
-export function RequestIcon({ tone, icon }: Readonly<{ tone: ToastTone; icon: ToastLook['icon'] }>) {
+export function RequestIcon({
+  tone,
+  icon,
+}: Readonly<{ tone: ToastTone; icon: ToastLook['icon'] }>) {
   const colors = useThemeColors();
   const fill = colors[tone];
   // The ink on a status fill is the on-semantic colour; the brand fill has its own.
@@ -52,10 +55,23 @@ export function RequestIcon({ tone, icon }: Readonly<{ tone: ToastTone; icon: To
       <Animated.View
         style={[
           StyleSheet.absoluteFill,
-          { borderWidth: 2, borderColor: fill, borderRadius: radii.pill, opacity, transform: [{ scale }] },
+          {
+            borderWidth: 2,
+            borderColor: fill,
+            borderRadius: radii.pill,
+            opacity,
+            transform: [{ scale }],
+          },
         ]}
       />
-      <YStack width={40} height={40} borderRadius={radii.pill} alignItems="center" justifyContent="center" backgroundColor={`$${tone}`}>
+      <YStack
+        width={40}
+        height={40}
+        borderRadius={radii.pill}
+        alignItems="center"
+        justifyContent="center"
+        backgroundColor={`$${tone}`}
+      >
         <MaterialIcons name={icon} size={20} color={ink} />
       </YStack>
     </Animated.View>

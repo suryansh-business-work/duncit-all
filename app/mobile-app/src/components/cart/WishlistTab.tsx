@@ -32,7 +32,13 @@ function WishlistRow({ item, divided }: Readonly<{ item: CartLineMeta; divided: 
       borderTopWidth={divided ? 1 : 0}
       borderColor="$borderColor"
     >
-      <YStack width={64} height={64} borderRadius={radii.xs} overflow="hidden" backgroundColor="$soft">
+      <YStack
+        width={64}
+        height={64}
+        borderRadius={radii.xs}
+        overflow="hidden"
+        backgroundColor="$soft"
+      >
         {item.image_url ? (
           <AppImage source={{ uri: item.image_url }} style={THUMB_STYLE} resizeMode="cover" />
         ) : null}

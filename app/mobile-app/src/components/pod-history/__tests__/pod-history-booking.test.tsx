@@ -237,7 +237,9 @@ describe('the sections of Pod History', () => {
 
   it('draws the next pod with its day, venue and directions', () => {
     mockFacts = { ticket: TICKET, payment: null };
-    renderWithProviders(<PodHistoryNextCard item={items[0] as (typeof items)[number]} onPress={jest.fn()} />);
+    renderWithProviders(
+      <PodHistoryNextCard item={items[0] as (typeof items)[number]} onPress={jest.fn()} />,
+    );
     const next = screen.getByTestId('pod-history-next');
     expect(next).toHaveTextContent(/Tomorrow/);
     expect(next).toHaveTextContent(/Green Hall/);

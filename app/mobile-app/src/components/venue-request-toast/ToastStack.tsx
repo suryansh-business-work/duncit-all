@@ -7,7 +7,10 @@ import { useBarSlide } from '@/components/BottomNav';
 import { BOTTOM_NAV_BASE_HEIGHT } from '@/hooks/useBottomNavSpace';
 
 /** Where the waiting cards stand: just above the menu, one over the other. mWeb twin: ToastStack. */
-export function ToastStack({ onTabs, children }: Readonly<{ onTabs: boolean; children: ReactNode }>) {
+export function ToastStack({
+  onTabs,
+  children,
+}: Readonly<{ onTabs: boolean; children: ReactNode }>) {
   const insets = useSafeAreaInsets();
   const slide = useBarSlide(BOTTOM_NAV_BASE_HEIGHT);
   return (

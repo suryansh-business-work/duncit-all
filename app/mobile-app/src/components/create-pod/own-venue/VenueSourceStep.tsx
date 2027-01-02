@@ -18,12 +18,7 @@ interface Props {
 
 /** Where a physical pod happens: the Duncit venue step, or the host's own venue
  * in its place. mWeb does the same inside VenueSlotStep. */
-export function VenueSourceStep({
-  form,
-  venueSettled,
-  forClubAdmin,
-  children,
-}: Readonly<Props>) {
+export function VenueSourceStep({ form, venueSettled, forClubAdmin, children }: Readonly<Props>) {
   const physical = form.watch('pod_mode') === 'PHYSICAL';
   const offers = physical && !venueSettled && !forClubAdmin;
   const options = useHostVenueOptions(offers);

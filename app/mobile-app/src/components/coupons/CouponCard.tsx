@@ -28,7 +28,12 @@ export function CouponCard({ coupon, onCopy }: Readonly<Props>) {
         <Text role="heading" flex={1} fontSize={16} fontWeight="600" color="$color">
           {title}
         </Text>
-        <YStack backgroundColor="$primary" borderRadius={999} paddingHorizontal={10} paddingVertical={4}>
+        <YStack
+          backgroundColor="$primary"
+          borderRadius={999}
+          paddingHorizontal={10}
+          paddingVertical={4}
+        >
           <Text fontSize={12} fontWeight="600" color={onPrimary}>
             {t('mweb.coupons.off', { vars: { pct: coupon.discount_pct } })}
           </Text>

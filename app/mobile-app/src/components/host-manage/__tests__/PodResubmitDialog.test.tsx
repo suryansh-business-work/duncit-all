@@ -140,7 +140,9 @@ describe('PodResubmitDialog fast mode', () => {
     await pickOther();
 
     expect(screen.getByText('Pick another venue')).toBeOnTheScreen();
-    expect(screen.getByTestId('pod-resubmit-hint')).toHaveTextContent('Your last terms are filled in');
+    expect(screen.getByTestId('pod-resubmit-hint')).toHaveTextContent(
+      'Your last terms are filled in',
+    );
     // The venue that said no is not offered again; the pod's details and pets stay folded.
     expect(screen.queryByTestId('resubmit-venue-v1')).toBeNull();
     expect(screen.queryByTestId('field-pod_title')).toBeNull();
@@ -152,7 +154,12 @@ describe('PodResubmitDialog fast mode', () => {
     expect(beforeSend).toHaveBeenCalledWith(
       expect.objectContaining({
         venue_id: 'v2',
-        venue_offer: expect.objectContaining({ start_at: START, end_at: END, model: 'FLAT', rate: 5000 }),
+        venue_offer: expect.objectContaining({
+          start_at: START,
+          end_at: END,
+          model: 'FLAT',
+          rate: 5000,
+        }),
       }),
     );
     expect(resubmitCalls()).toHaveLength(1);

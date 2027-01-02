@@ -1087,7 +1087,10 @@ describe('CreatePodStepper', () => {
   it('blocks Next while the current screen is invalid', async () => {
     // Two venues for the club, so neither is chosen for the host.
     setup({
-      venues: [...venues, { id: 'v2', owner_user_id: 'owner-2', venue_name: 'Loft', location_id: 'l1' }],
+      venues: [
+        ...venues,
+        { id: 'v2', owner_user_id: 'owner-2', venue_name: 'Loft', location_id: 'l1' },
+      ],
       clubs: [{ ...clubs[0], matched_venues: [{ id: 'v1' }, { id: 'v2' }] }, clubs[1]],
     });
     await toWhere();

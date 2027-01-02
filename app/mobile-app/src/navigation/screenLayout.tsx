@@ -37,7 +37,8 @@ const layout = ({ children, route }: Readonly<LayoutArgs>, pushed: boolean) => (
 );
 
 /** A root stack route. The one that draws the tabs leaves the room to them. */
-export const screenLayout = (args: Readonly<LayoutArgs>) => layout(args, args.route.name !== 'Home');
+export const screenLayout = (args: Readonly<LayoutArgs>) =>
+  layout(args, args.route.name !== 'Home');
 
 /**
  * A bottom tab: `screenLayout`, plus opening at the top when the user switches

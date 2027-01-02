@@ -87,7 +87,11 @@ export function PodBannerRow({ pod }: Readonly<{ pod: BannerPod }>) {
                 accessibilityLabel={t('shell.podBanners.slideAlt', {
                   vars: { n: index + 1, title: pod.pod_title },
                 })}
-                style={{ width: SLIDE_WIDTH, height: (SLIDE_WIDTH * 5) / 4, borderRadius: radii.xs }}
+                style={{
+                  width: SLIDE_WIDTH,
+                  height: (SLIDE_WIDTH * 5) / 4,
+                  borderRadius: radii.xs,
+                }}
               />
               <XStack
                 testID={`pod-banners-download-${pod.id}-${index}`}

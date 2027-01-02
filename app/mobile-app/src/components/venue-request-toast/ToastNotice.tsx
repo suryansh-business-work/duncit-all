@@ -42,7 +42,11 @@ export function ToastNotice() {
       backgroundColor={success ? '$success' : '$warning'}
       pressStyle={PRESS_STYLE.control}
     >
-      <MaterialIcons name={success ? 'check-circle-outline' : 'warning-amber'} size={20} color={ink} />
+      <MaterialIcons
+        name={success ? 'check-circle-outline' : 'warning-amber'}
+        size={20}
+        color={ink}
+      />
       <Text flex={1} fontSize={14} color={success ? '$onSuccess' : '$onDanger'}>
         {notice.text}
       </Text>

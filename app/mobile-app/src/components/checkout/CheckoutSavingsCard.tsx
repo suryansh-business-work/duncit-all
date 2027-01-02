@@ -22,12 +22,7 @@ type Props = ComponentProps<typeof CouponField> & {
  * Coupon, coins and what is left to pay — one card, split by a hairline.
  * Shared by the pod and product checkouts so both read the same.
  */
-export function CheckoutSavingsCard({
-  coins,
-  payable,
-  originalTotal,
-  ...coupon
-}: Readonly<Props>) {
+export function CheckoutSavingsCard({ coins, payable, originalTotal, ...coupon }: Readonly<Props>) {
   return (
     <SurfaceCard testID="checkout-savings-card" gap={14}>
       <CouponField {...coupon} />

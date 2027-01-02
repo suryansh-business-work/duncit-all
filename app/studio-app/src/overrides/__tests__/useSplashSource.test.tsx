@@ -15,7 +15,12 @@ jest.mock('@/services/graphql.client', () => ({
   graphqlRequest: (...args: unknown[]) => mockRequest(...args),
 }));
 
-const NONE = { splash_url: '', splash_type: 'IMAGE', splash_fold_url: '', splash_fold_type: 'IMAGE' };
+const NONE = {
+  splash_url: '',
+  splash_type: 'IMAGE',
+  splash_fold_url: '',
+  splash_fold_type: 'IMAGE',
+};
 const ART = {
   splash_url: 'https://cdn.duncit.com/splash/host.jpg',
   splash_type: 'IMAGE',

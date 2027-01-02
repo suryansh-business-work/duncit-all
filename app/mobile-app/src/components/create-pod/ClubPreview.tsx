@@ -41,7 +41,10 @@ export function ClubPreview({ club }: Readonly<Props>) {
       backgroundColor="$soft"
     >
       {cover ? (
-        <AppImage source={{ uri: cover }} style={{ width: 56, height: 56, borderRadius: radii.xs }} />
+        <AppImage
+          source={{ uri: cover }}
+          style={{ width: 56, height: 56, borderRadius: radii.xs }}
+        />
       ) : (
         <YStack
           width={56}

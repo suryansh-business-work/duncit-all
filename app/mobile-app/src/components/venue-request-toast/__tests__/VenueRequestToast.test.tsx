@@ -159,7 +159,11 @@ describe('VenueRequestToast', () => {
   });
 
   it('lists several with a timer each, urgent ones marked apart, and folds on a pick', async () => {
-    answer(row('a'), row('b', { auto_cancel_in_seconds: 90 }), row('n', { auto_cancel_in_seconds: null }));
+    answer(
+      row('a'),
+      row('b', { auto_cancel_in_seconds: 90 }),
+      row('n', { auto_cancel_in_seconds: null }),
+    );
     await mount();
     expect(screen.getByText('3 new booking requests')).toBeOnTheScreen();
     expect(screen.getByText('Venue b, Venue a, Venue n')).toBeOnTheScreen();
@@ -203,7 +207,9 @@ describe('VenueRequestToast', () => {
     await act(async () => onChange('active'));
     await flush();
     expect(mockRequest).toHaveBeenCalledTimes(calls + 1);
-    expect(mockWarn).toHaveBeenCalledWith('venueRequestToast', 'load', { error: expect.any(Error) });
+    expect(mockWarn).toHaveBeenCalledWith('venueRequestToast', 'load', {
+      error: expect.any(Error),
+    });
   });
 
   it('waits for the navigator before naming the screen', async () => {
@@ -227,7 +233,10 @@ describe('openVenueRequest', () => {
     mockRoute = 'VenueChat';
     openVenueRequest(request);
     expect(mockDispatch).toHaveBeenCalledWith(
-      expect.objectContaining({ type: 'REPLACE', payload: { name: 'VenueChat', params: { podId: 'pod-a' } } }),
+      expect.objectContaining({
+        type: 'REPLACE',
+        payload: { name: 'VenueChat', params: { podId: 'pod-a' } },
+      }),
     );
   });
 

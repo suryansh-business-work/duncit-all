@@ -96,7 +96,11 @@ interface HarnessProps {
   forClubAdmin?: boolean;
 }
 
-function Harness({ values = {}, venueSettled = false, forClubAdmin = false }: Readonly<HarnessProps>) {
+function Harness({
+  values = {},
+  venueSettled = false,
+  forClubAdmin = false,
+}: Readonly<HarnessProps>) {
   form = useForm<CreatePodFormValues>({
     defaultValues: { ...blankCreatePodForm, ...values },
   });
@@ -118,9 +122,7 @@ describe('the venue choice', () => {
     expect(await screen.findByTestId('create-pod-venue-source-own')).toHaveTextContent(
       /External venue.*12% commission/,
     );
-    expect(screen.getByTestId('create-pod-venue-source-duncit')).toHaveTextContent(
-      /8% commission/,
-    );
+    expect(screen.getByTestId('create-pod-venue-source-duncit')).toHaveTextContent(/8% commission/);
     expect(screen.getByTestId('duncit-venue-step')).toBeOnTheScreen();
 
     press('create-pod-venue-source-own');
@@ -163,9 +165,7 @@ describe('the venue choice', () => {
     renderWithProviders(
       <Harness values={{ ...external, own_venue_name: 'Rooftop' }} forClubAdmin />,
     );
-    expect(screen.getByTestId('host-venue-edit-note')).toHaveTextContent(
-      /external venue: Rooftop/,
-    );
+    expect(screen.getByTestId('host-venue-edit-note')).toHaveTextContent(/external venue: Rooftop/);
     expect(screen.queryByTestId('field-own_venue_name')).toBeNull();
     press('host-venue-edit-move');
     expect(form.getValues('venue_source')).toBe('DUNCIT');
@@ -303,9 +303,7 @@ describe('finding the venue on Google', () => {
     renderWithProviders(<Harness values={external} />);
     // The rate on the card says the options have arrived.
     await waitFor(() =>
-      expect(screen.getByTestId('create-pod-venue-source-own')).toHaveTextContent(
-        /12% commission/,
-      ),
+      expect(screen.getByTestId('create-pod-venue-source-own')).toHaveTextContent(/12% commission/),
     );
     expect(screen.queryByTestId('own-venue-search')).toBeNull();
   });

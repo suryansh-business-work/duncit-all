@@ -31,11 +31,16 @@ const request = (id: string) => ({
   total_cost: 500,
 });
 
-const pod = { products_enabled: true, product_requests: [request('a'), request('b')] } as unknown as PodDetail;
+const pod = {
+  products_enabled: true,
+  product_requests: [request('a'), request('b')],
+} as unknown as PodDetail;
 
 const render = (selected: Record<string, number> = {}) => {
   const onSelectionChange = jest.fn();
-  renderWithProviders(<PodShop pod={pod} selectedProducts={selected} onSelectionChange={onSelectionChange} />);
+  renderWithProviders(
+    <PodShop pod={pod} selectedProducts={selected} onSelectionChange={onSelectionChange} />,
+  );
   return onSelectionChange;
 };
 

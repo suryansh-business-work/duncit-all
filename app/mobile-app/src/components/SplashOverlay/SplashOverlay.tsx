@@ -35,8 +35,7 @@ function Splash({ ready = true, onDone }: Readonly<SplashProps>) {
   const reduceMotion = useReduceMotion();
   const [shownUrl, setShownUrl] = useState('');
   // Is what the splash is going to show on screen yet?
-  const settled =
-    source.failed || (source.answered && (url === '' || isVideo || shownUrl === url));
+  const settled = source.failed || (source.answered && (url === '' || isVideo || shownUrl === url));
   const { gone, opacity } = useSplashGate({ ready, settled, isVideo, reduceMotion, onDone });
   const logoSize = Math.min(Math.round(Math.min(width, height) * LOGO_RATIO), LOGO_MAX);
   // The boot splash covers every screen for a beat; a screen reader hears

@@ -31,6 +31,7 @@ const fullView: PodPendingView = {
   category_name: 'Music',
   expected_earnings: 1234.5,
   currency_symbol: '₹',
+  request_update: null,
   venue: {
     venue_id: 'v1',
     venue_name: 'The Loft',

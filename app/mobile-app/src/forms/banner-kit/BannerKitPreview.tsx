@@ -57,7 +57,11 @@ export function BannerKitPreview({ entity, name, control }: Readonly<Props>) {
             <AppImage
               testID="banner-kit-preview-logo"
               source={{ uri: logoUrl }}
-              style={{ width: LOGO, height: LOGO, borderRadius: entity === 'VENUE' ? radii.xs : LOGO / 2 }}
+              style={{
+                width: LOGO,
+                height: LOGO,
+                borderRadius: entity === 'VENUE' ? radii.xs : LOGO / 2,
+              }}
             />
           ) : null}
           <YStack flex={1}>

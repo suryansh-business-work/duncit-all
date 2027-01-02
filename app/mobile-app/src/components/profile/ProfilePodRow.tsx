@@ -17,7 +17,13 @@ export function ProfilePodRow({
   return (
     <PressScale testID={testID} accessibilityLabel={text.label} onPress={onPress}>
       <XStack alignItems="center" gap={16}>
-        <YStack width={112} height={63} borderRadius={radii.xs} overflow="hidden" backgroundColor="$soft">
+        <YStack
+          width={112}
+          height={63}
+          borderRadius={radii.xs}
+          overflow="hidden"
+          backgroundColor="$soft"
+        >
           <ProfilePodPhoto pod={pod} iconSize={24} />
         </YStack>
         <YStack flex={1} gap={2}>

@@ -113,7 +113,12 @@ export function FeedPostCard({
       ) : null}
 
       {post.image_url ? (
-        <YStack marginHorizontal={12} borderRadius={radii.xs} overflow="hidden" backgroundColor="$soft">
+        <YStack
+          marginHorizontal={12}
+          borderRadius={radii.xs}
+          overflow="hidden"
+          backgroundColor="$soft"
+        >
           <AppImage
             testID={`feed-media-${post.id}`}
             source={{ uri: post.image_url }}

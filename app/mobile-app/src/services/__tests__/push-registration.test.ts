@@ -43,7 +43,13 @@ describe('syncExpoPushToken', () => {
     expect(mockSet).toHaveBeenCalledWith('duncit.push.token', 'ExpoToken[abc]');
     expect(mockRequest).toHaveBeenCalledWith(
       MobileSaveExpoPushTokenDocument,
-      { token: 'ExpoToken[abc]', deviceToken: 'device-1', liveStartToken: null, platform: 'ios', countdown: false },
+      {
+        token: 'ExpoToken[abc]',
+        deviceToken: 'device-1',
+        liveStartToken: null,
+        platform: 'ios',
+        countdown: false,
+      },
       { auth: true },
     );
   });
@@ -65,7 +71,13 @@ describe('syncExpoPushToken', () => {
     await syncExpoPushToken();
     expect(mockRequest).toHaveBeenCalledWith(
       MobileSaveExpoPushTokenDocument,
-      { token: 'ExpoToken[abc]', deviceToken: 'device-1', liveStartToken: null, platform: 'android', countdown: true },
+      {
+        token: 'ExpoToken[abc]',
+        deviceToken: 'device-1',
+        liveStartToken: null,
+        platform: 'android',
+        countdown: true,
+      },
       { auth: true },
     );
   });

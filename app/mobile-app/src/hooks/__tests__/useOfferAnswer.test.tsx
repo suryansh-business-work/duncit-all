@@ -26,7 +26,9 @@ describe('useOfferAnswer', () => {
   it("tells the venue's waiting-requests card to read again once answered", async () => {
     const listener = jest.fn();
     const leave = onVenueRequestsChanged(listener);
-    const { result } = renderHook(() => useOfferAnswer(jest.fn().mockResolvedValue(undefined), 'test'));
+    const { result } = renderHook(() =>
+      useOfferAnswer(jest.fn().mockResolvedValue(undefined), 'test'),
+    );
     await act(async () => {
       await result.current.run(jest.fn().mockResolvedValue({}), 'done');
     });

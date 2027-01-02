@@ -35,35 +35,35 @@ export function VirtualMeetingFields({
     <YStack gap={16}>
       <OnScreen name="venue">
         <SurfaceCard gap={14}>
-        {/* Picked, not typed: the pod page decodes codes, so hand-typed text came
+          {/* Picked, not typed: the pod page decodes codes, so hand-typed text came
             back as "Google meet". mWeb renders the same list as a MUI select. */}
-        <Controller
-          control={control}
-          name="meeting_platform"
-          render={({ field, fieldState }) => (
-            <ChipSelectField
-              label={t('mweb.createPod.meetingPlatform')}
-              required
-              options={[...platformOptions]}
-              value={field.value ?? ''}
-              onChange={field.onChange}
-              error={fieldState.error?.message}
-              testID="meeting_platform"
-            />
-          )}
-        />
-        <FormTextField
-          control={control}
-          name="meeting_url"
-          label={t('mweb.createPod.meetingLink')}
-          required
-        />
-        <FormTextField
-          control={control}
-          name="meeting_notes"
-          label={t('mweb.createPod.meetingNotes')}
-          multiline
-        />
+          <Controller
+            control={control}
+            name="meeting_platform"
+            render={({ field, fieldState }) => (
+              <ChipSelectField
+                label={t('mweb.createPod.meetingPlatform')}
+                required
+                options={[...platformOptions]}
+                value={field.value ?? ''}
+                onChange={field.onChange}
+                error={fieldState.error?.message}
+                testID="meeting_platform"
+              />
+            )}
+          />
+          <FormTextField
+            control={control}
+            name="meeting_url"
+            label={t('mweb.createPod.meetingLink')}
+            required
+          />
+          <FormTextField
+            control={control}
+            name="meeting_notes"
+            label={t('mweb.createPod.meetingNotes')}
+            multiline
+          />
         </SurfaceCard>
       </OnScreen>
       <OnScreen name="time">

@@ -2,7 +2,11 @@ import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
-import { SAVED_HOST_VENUES_PREVIEW, savedHostVenueStatusKey, type SavedHostVenue } from '@duncit/utils';
+import {
+  SAVED_HOST_VENUES_PREVIEW,
+  savedHostVenueStatusKey,
+  type SavedHostVenue,
+} from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';

@@ -43,5 +43,10 @@ export function useMyCoupons(focusCode?: string) {
     if (missing) refetch();
   }, [missing, refetch]);
 
-  return { ...splitCoupons(coupons, Math.max(now, Date.now()), focusCode), loading, error, refetch };
+  return {
+    ...splitCoupons(coupons, Math.max(now, Date.now()), focusCode),
+    loading,
+    error,
+    refetch,
+  };
 }

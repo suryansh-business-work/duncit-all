@@ -416,7 +416,9 @@ describe('the venue and club admin cards', () => {
     await show();
     await press('live-card-venue');
     // Once on the card behind the page, once as the page's own heading.
-    expect(screen.getByTestId('live-page')).toHaveTextContent('Live at your venue', { exact: false });
+    expect(screen.getByTestId('live-page')).toHaveTextContent('Live at your venue', {
+      exact: false,
+    });
   });
 
   it('draws an empty line for a pod nobody has booked', async () => {

@@ -31,7 +31,13 @@ export async function syncExpoPushToken(): Promise<void> {
       MobileSaveExpoPushTokenDocument,
       // Android draws the countdown on a notification, an iPhone as a Live Activity
       // (both from modules/request-countdown).
-      { token, deviceToken, liveStartToken, platform: Platform.OS, countdown: Platform.OS === 'android' },
+      {
+        token,
+        deviceToken,
+        liveStartToken,
+        platform: Platform.OS,
+        countdown: Platform.OS === 'android',
+      },
       { auth: true },
     );
   } catch {

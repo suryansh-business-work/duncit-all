@@ -60,7 +60,12 @@ export function PodShopProductRow({
           </Text>
         )}
         {comingSoon && !readOnly ? (
-          <Text testID={`pod-shop-soon-${product.product_id}`} fontSize={12} fontWeight="700" color="$color">
+          <Text
+            testID={`pod-shop-soon-${product.product_id}`}
+            fontSize={12}
+            fontWeight="700"
+            color="$color"
+          >
             {t('mweb.shop.comingSoon')}
           </Text>
         ) : null}

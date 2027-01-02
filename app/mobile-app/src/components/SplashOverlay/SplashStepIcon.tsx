@@ -22,7 +22,11 @@ export function SplashStepIcon({ name, index, phase, still }: Readonly<SplashSte
   const at = (rest: number, lit: number) =>
     still
       ? rest
-      : phase.interpolate({ inputRange: turn, outputRange: [rest, lit, rest], extrapolate: 'clamp' });
+      : phase.interpolate({
+          inputRange: turn,
+          outputRange: [rest, lit, rest],
+          extrapolate: 'clamp',
+        });
 
   return (
     <Animated.View

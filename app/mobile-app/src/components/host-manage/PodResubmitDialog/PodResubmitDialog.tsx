@@ -60,13 +60,7 @@ const prefillKeyOf = (prefill: VenueOfferPrefill | null | undefined): string =>
  * what the host needs from it, update the details and send the offer again —
  * the same pod is reused, no new pod is created. RN twin of mWeb's
  * PodResubmitDialog. */
-export function PodResubmitDialog({
-  pod,
-  onClose,
-  onSaved,
-  offerPrefill,
-  quick,
-}: Readonly<Props>) {
+export function PodResubmitDialog({ pod, onClose, onSaved, offerPrefill, quick }: Readonly<Props>) {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

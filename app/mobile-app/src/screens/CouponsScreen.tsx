@@ -58,8 +58,15 @@ export function CouponsScreen() {
   return (
     <StackScreen title={t('mweb.coupons.title')} testID="coupons-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={spacing.sectionGap} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
-          {loading ? <Spinner testID="coupons-loading" color="$primary" {...loadingRegion} /> : null}
+        <YStack
+          gap={spacing.sectionGap}
+          paddingVertical={16}
+          paddingHorizontal={spacing.screen}
+          paddingBottom={48}
+        >
+          {loading ? (
+            <Spinner testID="coupons-loading" color="$primary" {...loadingRegion} />
+          ) : null}
           {error ? (
             <YStack testID="coupons-error" gap={8} alignItems="center">
               <Text role="alert" fontSize={14} color="$danger" textAlign="center">
@@ -75,12 +82,26 @@ export function CouponsScreen() {
             </YStack>
           ) : null}
           {notice ? (
-            <Text testID="coupons-notice" role="status" aria-live="polite" fontSize={13} fontWeight="600" color="$accent" textAlign="center">
+            <Text
+              testID="coupons-notice"
+              role="status"
+              aria-live="polite"
+              fontSize={13}
+              fontWeight="600"
+              color="$accent"
+              textAlign="center"
+            >
               {notice}
             </Text>
           ) : null}
           {!loading && !error && count === 0 ? (
-            <Text testID="coupons-empty" fontSize={14} color="$muted" textAlign="center" paddingVertical={16}>
+            <Text
+              testID="coupons-empty"
+              fontSize={14}
+              color="$muted"
+              textAlign="center"
+              paddingVertical={16}
+            >
               {t('mweb.coupons.empty')}
             </Text>
           ) : null}

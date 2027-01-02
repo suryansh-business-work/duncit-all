@@ -1,10 +1,17 @@
 import { AccessibilityInfo } from 'react-native';
 import { act, fireEvent, screen } from '@testing-library/react-native';
-import { STUDIO_OPTIONS_ENTRY, type HostVenueRequestUpdate, type QuickResubmit } from '@duncit/utils';
+import {
+  STUDIO_OPTIONS_ENTRY,
+  type HostVenueRequestUpdate,
+  type QuickResubmit,
+} from '@duncit/utils';
 
 import { VenueRequestToast } from '@/components/venue-request-toast';
 import { TOAST_NOTICE_MS } from '@/components/venue-request-toast/ToastNotice';
-import { HostRerequestCheckDocument, HostVenueRequestUpdatesDocument } from '@/graphql/host-request-toast';
+import {
+  HostRerequestCheckDocument,
+  HostVenueRequestUpdatesDocument,
+} from '@/graphql/host-request-toast';
 import { VenueChatResubmitPodDocument } from '@/graphql/venue-chat';
 import { RejectVenueCounterOfferDocument } from '@/graphql/venue-offer';
 import { useVenueToastStore } from '@/stores/venue-toast.store';
@@ -73,7 +80,9 @@ jest.mock('@/components/venue-offer/HostOfferActions', () => {
 });
 jest.mock('@/components/host-manage/HostPodsSection/VenueRequestReach', () => {
   const { View } = jest.requireActual('react-native');
-  return { VenueRequestReach: ({ podId }: { podId: string }) => <View testID={`reach-${podId}`} /> };
+  return {
+    VenueRequestReach: ({ podId }: { podId: string }) => <View testID={`reach-${podId}`} />,
+  };
 });
 jest.mock('@/components/host-manage/PodResubmitDialog', () => {
   const { Text, View } = jest.requireActual('react-native');
@@ -139,10 +148,12 @@ let quote: { ok: boolean; message: string | null };
 
 const route = () =>
   mockRequest.mockImplementation((doc: unknown) => {
-    if (doc === HostVenueRequestUpdatesDocument) return Promise.resolve({ hostVenueRequestUpdates: updates });
+    if (doc === HostVenueRequestUpdatesDocument)
+      return Promise.resolve({ hostVenueRequestUpdates: updates });
     if (doc === VenueChatResubmitPodDocument) return readPod();
     if (doc === HostRerequestCheckDocument) return Promise.resolve({ venueOfferQuote: quote });
-    if (doc === RejectVenueCounterOfferDocument) return Promise.resolve({ rejectVenueCounterOffer: true });
+    if (doc === RejectVenueCounterOfferDocument)
+      return Promise.resolve({ rejectVenueCounterOffer: true });
     return Promise.resolve({ venueSlotRequests: [waiting] });
   });
 const callsFor = (doc: unknown) => mockRequest.mock.calls.filter(([sent]) => sent === doc);
@@ -215,18 +226,36 @@ describe('HostRequestToast card', () => {
   });
 
   it.each([
-    ['COUNTERED', 'The venue sent a counter offer', 'Reply before the time ends', 'Reply or change venue'],
-    ['REJECTED', 'The venue rejected your request', 'Pick another venue and send it again', 'Choose another venue'],
-    ['EXPIRED', 'Request auto-cancelled: time ran out', 'No reply came in time. Send it again', 'Choose another venue'],
-  ] as const)('words a %s update for what happened and announces it', async (kind, title, caption, action) => {
-    updates = [update({ kind })];
-    await mount();
-    expect(screen.getByText(title)).toBeOnTheScreen();
-    expect(screen.getByText(caption)).toBeOnTheScreen();
-    expect(screen.getByText(action)).toBeOnTheScreen();
-    expect(screen.getByText('Sky Deck · Rooftop Jam')).toBeOnTheScreen();
-    expect(announce).toHaveBeenCalledWith(title);
-  });
+    [
+      'COUNTERED',
+      'The venue sent a counter offer',
+      'Reply before the time ends',
+      'Reply or change venue',
+    ],
+    [
+      'REJECTED',
+      'The venue rejected your request',
+      'Pick another venue and send it again',
+      'Choose another venue',
+    ],
+    [
+      'EXPIRED',
+      'Request auto-cancelled: time ran out',
+      'No reply came in time. Send it again',
+      'Choose another venue',
+    ],
+  ] as const)(
+    'words a %s update for what happened and announces it',
+    async (kind, title, caption, action) => {
+      updates = [update({ kind })];
+      await mount();
+      expect(screen.getByText(title)).toBeOnTheScreen();
+      expect(screen.getByText(caption)).toBeOnTheScreen();
+      expect(screen.getByText(action)).toBeOnTheScreen();
+      expect(screen.getByText('Sky Deck · Rooftop Jam')).toBeOnTheScreen();
+      expect(announce).toHaveBeenCalledWith(title);
+    },
+  );
 
   it('logs a failed read under its own name', async () => {
     mockRequest.mockRejectedValue(new Error('offline'));
@@ -235,7 +264,10 @@ describe('HostRequestToast card', () => {
   });
 
   it('counts several, lists each with what happened and opens the one picked', async () => {
-    updates = [countered(), update({ pod_id: 'pod-2', pod_title: 'Chess night', venue_name: 'Cafe Nine' })];
+    updates = [
+      countered(),
+      update({ pod_id: 'pod-2', pod_title: 'Chess night', venue_name: 'Cafe Nine' }),
+    ];
     await mount();
     expect(screen.getByText('2 updates on your venue requests')).toBeOnTheScreen();
     await openSheet();
@@ -312,7 +344,13 @@ describe('the sheet', () => {
       rate: 500,
       quote: priced,
       quote_min: least,
-      counter: { model: 'PER_GUEST', rate: 650, note: 'Weekend rate', quote: priced, quote_min: least },
+      counter: {
+        model: 'PER_GUEST',
+        rate: 650,
+        note: 'Weekend rate',
+        quote: priced,
+        quote_min: least,
+      },
     };
     mockNotice = { tone: 'success', text: 'Accepted — your pod is live.' };
     updates = [countered()];
@@ -359,14 +397,26 @@ describe('the sheet', () => {
 
 describe('choosing a different venue', () => {
   it('opens the fast form filled from the last request, and reports what was sent', async () => {
-    const terms = { model: 'PER_GUEST', rate: 500, pets: false, offerings: ['Projector'], note: '', space_label: '' };
+    const terms = {
+      model: 'PER_GUEST',
+      rate: 500,
+      pets: false,
+      offerings: ['Projector'],
+      note: '',
+      space_label: '',
+    };
     updates = [update({ terms })];
     await mount();
     await pick();
 
     expect(screen.getByTestId('quick-pod')).toHaveTextContent('Rooftop Jam');
-    expect(screen.getByTestId('quick-hint')).toHaveTextContent('Your last offer is filled in. Pick a venue and a time.');
-    expect(mockDialog?.offerPrefill).toMatchObject({ rate: 500, start_at: '2027-01-05T12:30:00.000Z' });
+    expect(screen.getByTestId('quick-hint')).toHaveTextContent(
+      'Your last offer is filled in. Pick a venue and a time.',
+    );
+    expect(mockDialog?.offerPrefill).toMatchObject({
+      rate: 500,
+      start_at: '2027-01-05T12:30:00.000Z',
+    });
     expect(mockDialog?.quick).toMatchObject({
       title: 'Send to another venue',
       cta: 'Send request',
@@ -398,7 +448,11 @@ describe('choosing a different venue', () => {
   });
 
   it.each([
-    ['there is no pod', () => Promise.resolve({ pod: null }), 'Could not load this request. Try again.'],
+    [
+      'there is no pod',
+      () => Promise.resolve({ pod: null }),
+      'Could not load this request. Try again.',
+    ],
     ['the read is refused', () => Promise.reject(new Error('Forbidden')), 'Forbidden'],
   ])('says so and closes when %s', async (_name, result, words) => {
     readPod = result;
@@ -431,12 +485,21 @@ describe('choosing a different venue', () => {
     updates = [countered()];
     await mount();
     await pick();
-    expect(screen.getByTestId('quick-hint')).toHaveTextContent('Sending this declines the counter offer from Sky Deck.');
+    expect(screen.getByTestId('quick-hint')).toHaveTextContent(
+      'Sending this declines the counter offer from Sky Deck.',
+    );
 
     await act(async () => mockDialog?.quick.beforeSend?.(NEXT));
 
-    expect(callsFor(HostRerequestCheckDocument)[0][1]).toEqual({ venue_id: 'venue-2', offer: NEXT.venue_offer });
-    expect(callsFor(RejectVenueCounterOfferDocument)[0][1]).toEqual({ pod_id: 'pod-1', reason: null, round: null });
+    expect(callsFor(HostRerequestCheckDocument)[0][1]).toEqual({
+      venue_id: 'venue-2',
+      offer: NEXT.venue_offer,
+    });
+    expect(callsFor(RejectVenueCounterOfferDocument)[0][1]).toEqual({
+      pod_id: 'pod-1',
+      reason: null,
+      round: null,
+    });
     expect(screen.getByTestId('quick-hint')).toHaveTextContent('The counter offer is declined');
     // A retry after a failed send declines nothing again.
     await act(async () => mockDialog?.quick.beforeSend?.(NEXT));
@@ -459,7 +522,9 @@ describe('choosing a different venue', () => {
 
 describe('a rejected external venue', () => {
   beforeEach(() => {
-    updates = [update({ own_venue: true, venue_id: '', venue_name: 'Chai Courtyard', reason: 'No photos' })];
+    updates = [
+      update({ own_venue: true, venue_id: '', venue_name: 'Chai Courtyard', reason: 'No photos' }),
+    ];
   });
 
   it('says Duncit did not approve it and leads to the fix', async () => {
@@ -479,7 +544,9 @@ describe('a rejected external venue', () => {
     await openSheet();
     await press('own-venue-use-duncit');
     expect(screen.getByTestId('quick-pod')).toHaveTextContent('Rooftop Jam');
-    expect(screen.getByTestId('quick-hint')).toHaveTextContent('Pick a Duncit venue, a time and your price.');
+    expect(screen.getByTestId('quick-hint')).toHaveTextContent(
+      'Pick a Duncit venue, a time and your price.',
+    );
     await press('quick-save');
     expect(sheet()).toBeNull();
   });

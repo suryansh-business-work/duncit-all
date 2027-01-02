@@ -122,7 +122,11 @@ export function VenueRequestCard<Row extends WaitingVenueRequest>({
               <Text fontSize={13} fontWeight="700" color="$accent">
                 {look.action}
               </Text>
-              <MaterialIcons name={expanded ? 'expand-less' : 'chevron-right'} size={20} color={accent} />
+              <MaterialIcons
+                name={expanded ? 'expand-less' : 'chevron-right'}
+                size={20}
+                color={accent}
+              />
             </XStack>
           </YStack>
         </XStack>

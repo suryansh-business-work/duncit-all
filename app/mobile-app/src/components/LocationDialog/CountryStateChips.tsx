@@ -56,7 +56,10 @@ function Chip({
       pressStyle={PRESS_STYLE.control}
     >
       {flag ? (
-        <AppImage source={{ uri: flag }} style={{ width: 22, height: 16, borderRadius: radii.xs }} />
+        <AppImage
+          source={{ uri: flag }}
+          style={{ width: 22, height: 16, borderRadius: radii.xs }}
+        />
       ) : null}
       <Text fontSize={13} fontWeight="600" color={active ? '$onPrimary' : '$color'}>
         {label}

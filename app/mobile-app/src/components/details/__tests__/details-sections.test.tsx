@@ -119,7 +119,13 @@ describe('PodSchedule', () => {
       },
     } as never;
     renderWithProviders(
-      <PodSchedule pod={pod} venue={null} location={null} onOpenVenue={jest.fn()} onJoinMeeting={neverJoined} />,
+      <PodSchedule
+        pod={pod}
+        venue={null}
+        location={null}
+        onOpenVenue={jest.fn()}
+        onJoinMeeting={neverJoined}
+      />,
     );
     expect(screen.getByTestId('external-venue-notice')).toBeOnTheScreen();
     expect(screen.getByText('Chai Courtyard')).toBeOnTheScreen();

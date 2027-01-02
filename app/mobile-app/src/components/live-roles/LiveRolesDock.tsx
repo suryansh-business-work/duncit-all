@@ -68,7 +68,11 @@ function LiveRolesBar({ navShown }: Readonly<Props>) {
             position: 'absolute',
             left: 0,
             right: 0,
-            bottom: insets.bottom + (navShown ? BOTTOM_NAV_BASE_HEIGHT : dock.gap) + spacing.sm + venueToast,
+            bottom:
+              insets.bottom +
+              (navShown ? BOTTOM_NAV_BASE_HEIGHT : dock.gap) +
+              spacing.sm +
+              venueToast,
           },
           navShown ? slide.style : undefined,
         ]}

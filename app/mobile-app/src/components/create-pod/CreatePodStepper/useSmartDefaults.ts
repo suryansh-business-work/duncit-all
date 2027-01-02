@@ -47,8 +47,7 @@ export function useSmartDefaults(
   const clubsOpen = zones.length === 0 || Boolean(locality);
   const onlyClub = clubId || !clubsOpen ? '' : (soleOf(clubs)?.id ?? '');
   const clubVenues = venues.filter(
-    (venue) =>
-      clubVenueIds.has(venue.id) && (!locationId || venue.location_id === locationId),
+    (venue) => clubVenueIds.has(venue.id) && (!locationId || venue.location_id === locationId),
   );
   const ownVenue = form.watch('venue_source') === 'OWN';
   const onlyVenue =

@@ -17,6 +17,8 @@ interface Props {
   noOfSpots: number;
   venueId: string | null;
   venueAmount: number | null;
+  /** Priced at the host's own-venue commission. */
+  ownVenue?: boolean;
   symbol: string;
 }
 
@@ -32,6 +34,7 @@ export function SuggestedPricesModal({
   noOfSpots,
   venueId,
   venueAmount,
+  ownVenue,
   symbol,
 }: Readonly<Props>) {
   const { color } = useThemeColors();
@@ -42,6 +45,7 @@ export function SuggestedPricesModal({
     noOfSpots,
     venueId,
     venueAmount,
+    ownVenue,
   );
 
   let body = <SuggestedPricesTable prices={prices} symbol={symbol} />;

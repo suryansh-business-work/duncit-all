@@ -13,6 +13,7 @@ export const HOST_MONEY_DOCS: FieldDocs = {
       venue_amount: "What the venue is paid in rupees: the slot's price, or an offer quote's venue_payout.",
       venue_offer_model: 'How an offer pays the venue, when the booking is an offer.',
       venue_hours: 'How many hours the venue is booked for.',
+      own_venue: "true for a pod at the host's own venue: their own-venue commission and no venue money. Send no venue_id.",
     },
   },
   'QUERY:suggestedTicketPrices': {
@@ -21,6 +22,7 @@ export const HOST_MONEY_DOCS: FieldDocs = {
       no_of_spots: "Every spot, the host's own free one included.",
       venue_id: 'The venue, when there is one.',
       venue_amount: "What the venue is paid in rupees.",
+      own_venue: "true for a pod at the host's own venue: priced at their own-venue commission.",
     },
   },
   'QUERY:podFinanceBreakdown': {

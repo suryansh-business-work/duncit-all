@@ -28,6 +28,7 @@ export const HOSTS_TABLE = gql`
         is_active
         host_commission_pct
         host_commission_override
+        own_venue_commission_override
         host_categories {
           super_category_name
           category_name
@@ -88,6 +89,7 @@ export const HOST_DETAIL = gql`
       reviewer_notes
       host_commission_pct
       host_commission_override
+      own_venue_commission_override
       venue_gst_inclusive
       venue_commission_inclusive
       venue_requests_limit_override
@@ -184,8 +186,18 @@ export const SET_HOST_ACTIVE = gql`
 
 /** The commission lives on the host's USER account, not on the host record. */
 export const SET_HOST_DEDUCTIONS = gql`
-  mutation HostConsoleDeductions($user_id: ID!, $host_commission_pct: Float, $exact: Boolean) {
-    setHostDeductions(user_id: $user_id, host_commission_pct: $host_commission_pct, exact: $exact)
+  mutation HostConsoleDeductions(
+    $user_id: ID!
+    $host_commission_pct: Float
+    $exact: Boolean
+    $own_venue_commission_pct: Float
+  ) {
+    setHostDeductions(
+      user_id: $user_id
+      host_commission_pct: $host_commission_pct
+      exact: $exact
+      own_venue_commission_pct: $own_venue_commission_pct
+    )
   }
 `;
 
@@ -247,6 +259,8 @@ export interface HostRow {
   host_commission_pct?: number | null;
   /** The host's own commission; null when they follow the default. */
   host_commission_override?: number | null;
+  /** Their own-venue commission; null when they follow the default. */
+  own_venue_commission_override?: number | null;
   host_categories: HostCategory[];
   submitted_at?: string | null;
   approved_at?: string | null;

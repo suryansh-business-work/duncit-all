@@ -14,6 +14,7 @@ import PodClubCard from '../PodClubCard';
 import PodClubAdminsCard from '../PodClubAdminsCard';
 import PodFinanceSection from '../PodFinanceSection';
 import PodFeedbackSection from '../PodFeedbackSection';
+import PodHostVenueCard from '../PodHostVenueCard';
 import PodDetailsHeader from './PodDetailsHeader';
 import type { PodDetailsViewProps } from './types';
 
@@ -85,6 +86,9 @@ function PodDetailsView({
           {/* The portal's own block, above the columns: what a reader must
               see before anything else about this pod. */}
           {banner(pod)}
+
+          {/* A venue the host chose is said before anything else is read. */}
+          <PodHostVenueCard pod={pod} />
 
           {/* Two columns that end at roughly the same line. The old layout
               paired each tall card with a short one, which is what left the

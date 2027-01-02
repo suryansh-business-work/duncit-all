@@ -241,3 +241,31 @@ describe('Single pod tab — a saved calculation', () => {
     expect(screen.getByRole('button', { name: 'Download PDF' })).toBeDisabled();
   });
 });
+
+describe('Single pod tab — own venue pricing', () => {
+  const button = () =>
+    screen.queryByRole('button', { name: "Price it as a host's own venue (18% commission, no venue charge)" });
+  const number = (label: string) => screen.getByRole<HTMLInputElement>('spinbutton', { name: label }).value;
+
+  it('applies the configured own-venue rate and drops the venue charge', async () => {
+    renderWithProviders(
+      <ConfirmProvider>
+        <SinglePodTab />
+      </ConfirmProvider>,
+      { mocks: [calculatorDefaultsMock(18), podCalculatorsMock('SINGLE', [])], path: '/', entry: '/' },
+    );
+
+    await waitFor(() => expect(button()).toBeInTheDocument());
+    fireEvent.click(button() as HTMLElement);
+
+    expect(number('Host commission — Duncit income')).toBe('18');
+    expect(screen.getByLabelText<HTMLInputElement>('Venue fixed cost').value).toBe('0');
+  });
+
+  it('offers nothing while Finance has no own-venue rate', async () => {
+    renderTab([podCalculatorsMock('SINGLE', [])]);
+
+    await waitFor(() => expect(number('Host commission — Duncit income')).toBe('10'));
+    expect(button()).not.toBeInTheDocument();
+  });
+});

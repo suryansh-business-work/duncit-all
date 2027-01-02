@@ -22,6 +22,7 @@ export default function WhenWhereSection() {
   const clubId = useWatch({ control, name: 'club_id' });
   const venueId = useWatch({ control, name: 'venue_id' });
   const slotId = useWatch({ control, name: 'venue_slot_id' });
+  const hostVenueName = useWatch({ control, name: 'host_venue_name' });
   const startDateTime = useWatch({ control, name: 'pod_date_time' });
   const endDateTime = useWatch({ control, name: 'pod_end_date_time' });
 
@@ -59,13 +60,18 @@ export default function WhenWhereSection() {
 
   return (
     <Stack spacing={2}>
+      {hostVenueName && !venueId ? (
+        <Alert severity="warning" data-testid="pod-form-host-venue">
+          {t('podForm.whenWhereSection.hostVenue', { vars: { name: hostVenueName } })}
+        </Alert>
+      ) : null}
       <TextField
         select
         label={t('podForm.whenWhereSection.venue')}
         value={venueId}
         onChange={(event) => handleVenueChange(event.target.value)}
         fullWidth
-        required
+        required={!hostVenueName}
         disabled={!clubId}
         error={!!errors.venue_id}
         helperText={errors.venue_id?.message || (clubId ? venueHint : 'Pick a club in Basic Information first.')}

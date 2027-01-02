@@ -375,6 +375,8 @@ export const POD_FORM_BUNDLE: NestedCatalogue = {
       freePodVenueNote:
         'This pod is free, so Duncit will not pay the venue for this slot. The host settles the venue’s charges with the venue directly.',
       venue: 'Venue',
+      hostVenue:
+        'This pod is at an external venue: {name}. Duncit has not onboarded it. Picking a venue below moves the pod there.',
     },
   },
 };

@@ -17,7 +17,7 @@ import type { HostFormValues } from '../types';
  * The commission sits beside the status because it is the figure settlement
  * reads at the end of a pod, and the person changing a host's status is the
  * person who should see it. 0 inherits the platform default — it is not "no
- * commission". The monthly venue Pod Request limit beside it is admin-only
+ * commission". The second rate applies to pods at the host's own venue. The monthly venue Pod Request limit beside it is admin-only
  * governance too: empty = the default of 10. Below them, the host's own
  * venue-offer pricing switches (GST and Duncit's commission inside the offered
  * price or on top), which win over the venue's for the offers this host sends.
@@ -57,6 +57,18 @@ export default function StatusSection({
                   disabled={!canGovern}
                   hint={t('directory.hostEditor.commissionHint')}
                   data-testid="host-editor-commission"
+                />
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <RhfTextField
+                  control={control}
+                  name="own_venue_commission_pct"
+                  label={t('directory.hostEditor.ownVenueRate')}
+                  size="small"
+                  type="number"
+                  disabled={!canGovern}
+                  hint={t('directory.hostEditor.ownVenueRateHint')}
+                  data-testid="host-editor-own-commission"
                 />
               </Grid>
               <Grid size={{ xs: 12, md: 4 }}>

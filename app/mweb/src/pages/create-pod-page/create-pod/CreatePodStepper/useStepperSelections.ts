@@ -173,6 +173,7 @@ export function useStepperSelections(
     venueId: venue.venueId || null,
     isPhysical: podMode === 'PHYSICAL',
     isFree: podType === 'FREE',
+    ownVenue: podMode === 'PHYSICAL' && form.watch('venue_source') === 'OWN',
   });
 
   // A free pod pays the venue nothing through Duncit, so a slot that costs

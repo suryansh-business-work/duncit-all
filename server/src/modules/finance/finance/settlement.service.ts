@@ -12,6 +12,7 @@ import { getFinanceSettings } from './finance.model';
 import { podTicketPayments, ticketMoneyOfPayment } from './podTicketMoney';
 import { podBookingGstPct } from './gstRates';
 import { commissionOverride } from './commissionOverride';
+import { ownVenueCommissionOf } from '@modules/venues/hostVenue/hostVenue.model';
 import { podCompleteDeadline } from '@modules/pods/ticket/attendance.service';
 import {
   computePodFinanceBreakdown,
@@ -354,6 +355,9 @@ export async function resolveEffectiveRates(options: {
   hostUserId?: string | Types.ObjectId | null;
   venueId?: string | Types.ObjectId | null;
   discount?: Readonly<CommissionDiscount> | null;
+  /** The standard commission of a pod at the host's own venue, frozen on it
+   * (venues/hostVenue): replaces the host's usual percent. */
+  hostCommissionPct?: number | null;
 }): Promise<BreakdownRates> {
   const fs = await getFinanceSettings();
   const hostUser = options.hostUserId
@@ -369,7 +373,8 @@ export async function resolveEffectiveRates(options: {
     gst_percent: clampPct(podBookingGstPct(fs)),
     platform_fee_percent: clampPct(fs.platform_fee_pct),
     host_commission_percent: clampPct(
-      commissionOverride(hostUser?.finance?.host_commission_pct, hostUser?.finance?.host_commission_zero) ??
+      options.hostCommissionPct ??
+        commissionOverride(hostUser?.finance?.host_commission_pct, hostUser?.finance?.host_commission_zero) ??
         fs.default_host_commission_pct
     ),
     venue_commission_percent: options.venueId
@@ -385,12 +390,16 @@ export async function resolveEffectiveRates(options: {
 
 /** The offers a pod settles under, and its rates with and without them. A free pod has none. */
 async function settlementRates(
-  pod: Parameters<typeof applicableOffers>[0],
+  pod: Parameters<typeof applicableOffers>[0] & Parameters<typeof ownVenueCommissionOf>[0],
   party: { free: boolean; hostUserId?: string | Types.ObjectId | null; venueId?: string | Types.ObjectId | null }
 ) {
   const commissionOffers = party.free ? [] : applicableOffers(pod);
   const discount = discountOf(commissionOffers);
-  const standardRates = await resolveEffectiveRates({ hostUserId: party.hostUserId, venueId: party.venueId });
+  const standardRates = await resolveEffectiveRates({
+    hostUserId: party.hostUserId,
+    venueId: party.venueId,
+    hostCommissionPct: ownVenueCommissionOf(pod),
+  });
   return { commissionOffers, discount, standardRates, rates: applyDiscount(standardRates, discount) };
 }
 

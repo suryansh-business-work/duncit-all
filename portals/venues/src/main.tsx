@@ -1,5 +1,7 @@
 import { Route } from 'react-router';
 import {
+  ExternalVenuePage,
+  ExternalVenuesPage,
   mountDirectoryPortal,
   VenueEditorPage,
   VenuesPage,
@@ -33,6 +35,8 @@ mountDirectoryPortal({
     listPath: '/venues',
     nav: [
       { label: 'Venues', labelKey: 'shell.nav.venues', to: '/venues', icon: 'storefront' },
+      // Places hosts run pods at that are not onboarded, so the team can bring them on board.
+      { label: 'External venues', labelKey: 'shell.nav.externalVenues', to: '/external-venues', icon: 'location' },
       { label: 'Event Requests', labelKey: 'shell.nav.eventRequests', to: '/event-requests', icon: 'calendar' },
       { label: 'Plans', labelKey: 'shell.nav.venuePlans', to: '/plans', icon: 'inventory' },
       // Contact for purchase requests from duncit.com/solutions/plans, and their Slack channel.
@@ -45,6 +49,8 @@ mountDirectoryPortal({
         {/* Static before dynamic so /venues/new is never read as a venue id. */}
         <Route path="/venues/new" element={authed(<VenueEditorPage />)} />
         <Route path="/venues" element={authed(<VenuesPage />)} />
+        <Route path="/external-venues" element={authed(<ExternalVenuesPage />)} />
+        <Route path="/external-venues/:id" element={authed(<ExternalVenuePage />)} />
         <Route path="/plans" element={authed(<VenuePlansPage />)} />
         <Route path="/plan-requests" element={authed(<PlanRequestsPage />)} />
         {/* The page's first address, when the kit was sold on its own. */}

@@ -571,6 +571,10 @@ export const DIRECTORY_BUNDLE: NestedCatalogue = {
       statusApproved: 'Approved',
       statusRejected: 'Rejected',
       commissionHint: "What Duncit takes from this host's payout. Leave empty to use the platform default; 0 means no commission.",
+      colOwnVenueRate: 'External venue commission',
+      ownVenueRate: 'External venue commission %',
+      ownVenueRateHint:
+        'What Duncit takes on pods at an external venue, one that is not Duncit approved. Leave empty to use the platform default; 0 means no commission.',
       minAdvanceDaysLabel: 'Minimum Advance Days for Pod Creation',
       minAdvanceDaysHint: 'Leave empty to use the Pod Settings value. Takes priority over it when set.',
       minAdvanceDaysInvalid: 'Enter a whole number from 1 to 30, or leave it empty.',

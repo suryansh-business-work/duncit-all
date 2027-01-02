@@ -26,6 +26,10 @@ export interface IFinanceSettings extends Document {
   // the *_share_pct fields are legacy/dormant (kept for stored data only).
   default_host_share_pct: number;
   default_host_commission_pct: number;
+  /** Commission on a pod at the host's own venue (venues/hostVenue). Null = own-venue pods are not offered. */
+  default_own_venue_commission_pct?: number | null;
+  /** When already-onboarded hosts were given their own-venue rate; see hostVenue.rates.migration. */
+  own_venue_rates_backfilled_at?: Date | null;
   default_venue_share_pct: number;
   default_venue_commission_pct: number;
   // Venue-offer pricing defaults (finance/pricingInclusion): an amount offered
@@ -67,6 +71,8 @@ export interface IFinanceSettings extends Document {
   /** Duncit's registered legal name and TAN (Finance › GST & tax). Empty until entered. */
   business_legal_name: string;
   business_tan: string;
+  /** Hold the pod shop as view only until GSTIN and TAN are on file (finance/podShopOrdering). Off by default. */
+  pod_shop_needs_tax_ids?: boolean;
   /** The per-payment-type GST rates (finance/gstRates); every switch off by default. */
   gst_setup?: IGstSetup;
   // Whether Duncit is GST-registered (finance/gstRegistration). Off = no GST is
@@ -265,6 +271,8 @@ const financeSettingsSchema = new Schema<IFinanceSettings>(
     gst_pct: { type: Number, default: 18, min: 0, max: 50 },
     default_host_share_pct: { type: Number, default: 60, min: 0, max: 100 },
     default_host_commission_pct: { type: Number, default: 10, min: 0, max: 100 },
+    default_own_venue_commission_pct: { type: Number, default: null, min: 0, max: 100 },
+    own_venue_rates_backfilled_at: { type: Date, default: null },
     default_venue_share_pct: { type: Number, default: 90, min: 0, max: 100 },
     default_venue_commission_pct: { type: Number, default: 10, min: 0, max: 100 },
     venue_gst_inclusive: { type: Boolean, default: true },
@@ -292,6 +300,7 @@ const financeSettingsSchema = new Schema<IFinanceSettings>(
     gst_registered: { type: Boolean, default: null },
     business_legal_name: { type: String, default: '', trim: true, maxlength: 200 },
     business_tan: { type: String, default: '' },
+    pod_shop_needs_tax_ids: { type: Boolean, default: false },
     gst_setup: { type: gstSetupSchema, default: () => ({}) },
     invoice_label: { type: String, default: 'TAX INVOICE' },
     invoice_support_email: { type: String, default: '' },

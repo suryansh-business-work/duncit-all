@@ -59,6 +59,14 @@ export const POD_DETAILS = gql`
       }
       location_id
       venue_id
+      # Set for a pod at its host's own venue; carries the member-facing warning.
+      host_venue {
+        name
+        address
+        landmark
+        image_urls
+        maps_url
+      }
       # The venue's own label + detail. Selected for the SHARE message: without
       # them buildPodShareMessage silently drops both the "Where" and the map
       # link, which is why the shared text used to arrive as a bare URL. Native

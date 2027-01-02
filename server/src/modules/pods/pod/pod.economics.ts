@@ -119,6 +119,8 @@ export interface EditedPod {
   source_auto_pod_id?: Types.ObjectId | null;
   /** The commission offers the pod was created with. */
   commission_offers?: readonly PodCommissionOffer[] | null;
+  /** At the host's own venue: priced at the commission frozen on it. */
+  host_venue?: { commission_pct?: number | null } | null;
 }
 
 /** What a stored pod would read after `input` is applied — the money fields,
@@ -151,6 +153,7 @@ export function editedPodView(
     pod_end_date_time: pick('pod_end_date_time', doc.pod_end_date_time ?? null),
     source_auto_pod_id: doc.source_auto_pod_id ?? null,
     commission_offers: doc.commission_offers,
+    host_venue: virtual || venueId ? null : doc.host_venue ?? null,
   };
 }
 
@@ -184,6 +187,7 @@ export async function assertPortalEditEconomics(
     podAmount: isFreePod({ pod_type: pod.pod_type }) ? 0 : Number(pod.pod_amount) || 0,
     noOfSpots: spots,
     venueId: pod.venue_id ? String(pod.venue_id) : null,
+    hostCommissionPct: pod.host_venue?.commission_pct,
   };
   const window = { start: pod.pod_date_time, end: pod.pod_end_date_time };
   if (reroute?.offer) {

@@ -12,10 +12,12 @@ const settle = async (fire: () => void) => {
   });
 };
 
+const ownField = () => screen.getByLabelText('External venue commission percentage');
+
 const renderField = (props?: Partial<Parameters<typeof HostReviewCommission>[0]>) => {
   const onSave = vi.fn().mockResolvedValue(true);
   render(
-    <HostReviewCommission value={null} defaultPct={12} saving={false} onSave={onSave} {...props} />,
+    <HostReviewCommission value={null} ownValue={null} defaultPct={12} defaultOwnPct={null} saving={false} onSave={onSave} onSaveOwn={vi.fn()} {...props} />,
   );
   return onSave;
 };
@@ -108,7 +110,7 @@ describe('HostReviewCommission', () => {
   // the value that is not in the database.
   it('retries the same value after a failed save', async () => {
     const onSave = vi.fn().mockResolvedValue(false);
-    render(<HostReviewCommission value={null} defaultPct={12} saving={false} onSave={onSave} />);
+    render(<HostReviewCommission value={null} ownValue={null} defaultPct={12} defaultOwnPct={null} saving={false} onSave={onSave} onSaveOwn={vi.fn()} />);
     fireEvent.change(field(), { target: { value: '20' } });
     await settle(() => fireEvent.blur(field()));
     expect(onSave).toHaveBeenCalledTimes(1);
@@ -132,5 +134,26 @@ describe('HostReviewCommission', () => {
     renderField({ saving: true });
     expect(field()).toBeDisabled();
     expect(screen.getByTestId('commission-saving')).toBeInTheDocument();
+  });
+
+  it('saves the own-venue commission on its own, leaving the Duncit venue one alone', async () => {
+    const onSaveOwn = vi.fn().mockResolvedValue(true);
+    const onSave = renderField({ defaultOwnPct: 25, onSaveOwn });
+    expect(ownField()).toHaveAttribute('placeholder', '25');
+    expect(screen.getByText('Finance default is 25%. Leave empty to follow it; 0 means no commission.')).toBeInTheDocument();
+    fireEvent.change(ownField(), { target: { value: '30' } });
+    await settle(() => fireEvent.blur(ownField()));
+    expect(onSaveOwn).toHaveBeenCalledWith(30);
+    expect(onSave).not.toHaveBeenCalled();
+  });
+
+  it('says the host cannot use their own venue until a rate exists, and saves an emptied one as null', async () => {
+    const onSaveOwn = vi.fn().mockResolvedValue(true);
+    renderField({ ownValue: 20, onSaveOwn });
+    expect(ownField()).toHaveValue(20);
+    expect(screen.getByText(/Finance has no default yet/)).toBeInTheDocument();
+    fireEvent.change(ownField(), { target: { value: '' } });
+    await settle(() => fireEvent.blur(ownField()));
+    expect(onSaveOwn).toHaveBeenCalledWith(null);
   });
 });

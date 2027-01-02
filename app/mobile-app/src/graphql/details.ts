@@ -76,6 +76,14 @@ export const PodDetailsDocument = gql(`
       }
       location_id
       venue_id
+      # Set for a pod at its host's own venue; carries the member-facing warning.
+      host_venue {
+        name
+        address
+        landmark
+        image_urls
+        maps_url
+      }
       place_label
       place_detail
       what_this_pod_offers

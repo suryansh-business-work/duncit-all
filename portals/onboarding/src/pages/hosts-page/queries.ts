@@ -36,6 +36,7 @@ export const HOSTS = gql`
       reviewer_notes
       host_commission_pct
       host_commission_override
+      own_venue_commission_override
       venue_gst_inclusive
       venue_commission_inclusive
       host_categories {
@@ -62,6 +63,7 @@ export type HostCategoryRow = HostCategoryValue;
 export const DEFAULT_HOST_COMMISSION = gql`
   query DefaultHostCommission {
     defaultHostCommissionPct
+    defaultOwnVenueCommissionPct
   }
 `;
 
@@ -131,6 +133,8 @@ export interface HostRow {
   host_commission_pct?: number | null;
   /** The host's own commission; null when they follow the default. */
   host_commission_override?: number | null;
+  /** The same for pods at the host's own venue. */
+  own_venue_commission_override?: number | null;
   /** The host's own venue-offer pricing switches; null = follow the venue's setting. */
   venue_gst_inclusive?: boolean | null;
   venue_commission_inclusive?: boolean | null;
@@ -205,6 +209,7 @@ const HOST_ROW_FIELDS = gql`
     reviewer_notes
     host_commission_pct
     host_commission_override
+    own_venue_commission_override
     venue_gst_inclusive
     venue_commission_inclusive
     venue_requests_limit_override
@@ -271,8 +276,13 @@ export const UPDATE_HOST = gql`
 `;
 
 export const SET_HOST_DEDUCTIONS = gql`
-  mutation SetHostDeductions($user_id: ID!, $host_commission_pct: Float, $exact: Boolean) {
-    setHostDeductions(user_id: $user_id, host_commission_pct: $host_commission_pct, exact: $exact)
+  mutation SetHostDeductions($user_id: ID!, $host_commission_pct: Float, $exact: Boolean, $own_venue_commission_pct: Float) {
+    setHostDeductions(
+      user_id: $user_id
+      host_commission_pct: $host_commission_pct
+      exact: $exact
+      own_venue_commission_pct: $own_venue_commission_pct
+    )
   }
 `;
 
@@ -318,6 +328,7 @@ export const HOST_DETAILS = gql`
       is_active
       host_commission_pct
       host_commission_override
+      own_venue_commission_override
       host_categories {
         super_category_name
         category_name

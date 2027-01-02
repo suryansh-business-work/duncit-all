@@ -21,6 +21,7 @@ export const POD_CALCULATOR_DEFAULTS = gql`
       gst_pct
       platform_fee_pct
       default_host_commission_pct
+      default_own_venue_commission_pct
       default_venue_commission_pct
       default_club_admin_pct
     }

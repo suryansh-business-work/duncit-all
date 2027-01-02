@@ -8,11 +8,13 @@ import { DEDUCTION_SETTINGS, UPDATE_DEDUCTIONS } from './queries';
 import DeductionSlider from './DeductionSlider';
 import VenuePricingDefaultsCard from './VenuePricingDefaultsCard';
 import GstRegistrationCard from './GstRegistrationCard';
+import OwnVenueCommissionCard from './OwnVenueCommissionCard';
 import { useTranslation } from '@duncit/app-settings';
 
 interface Deductions {
   platform_fee_pct: number;
   default_host_commission_pct: number;
+  default_own_venue_commission_pct: number | null;
   default_venue_commission_pct: number;
   default_product_commission_pct: number;
   default_club_admin_pct: number;
@@ -22,6 +24,7 @@ interface Deductions {
 const BLANK: Deductions = {
   platform_fee_pct: 0,
   default_host_commission_pct: 0,
+  default_own_venue_commission_pct: null,
   default_venue_commission_pct: 0,
   default_product_commission_pct: 0,
   default_club_admin_pct: 0,
@@ -71,6 +74,7 @@ export default function DefaultDeductionsPage() {
     setForm({
       platform_fee_pct: fs.platform_fee_pct ?? 0,
       default_host_commission_pct: fs.default_host_commission_pct ?? 0,
+      default_own_venue_commission_pct: fs.default_own_venue_commission_pct ?? null,
       default_venue_commission_pct: fs.default_venue_commission_pct ?? 0,
       default_product_commission_pct: fs.default_product_commission_pct ?? 0,
       default_club_admin_pct: fs.default_club_admin_pct ?? 0,
@@ -78,7 +82,7 @@ export default function DefaultDeductionsPage() {
     });
   }, [data]);
 
-  const set = (key: keyof Deductions) => (value: number) => setForm((prev) => ({ ...prev, [key]: value }));
+  const set = (key: keyof Deductions) => (value: number | null) => setForm((prev) => ({ ...prev, [key]: value }));
 
   const save = async () => {
     setError(null);
@@ -135,6 +139,12 @@ export default function DefaultDeductionsPage() {
         <DeductionCard title={t('finance.defaultDeductions.host')} subtitle="The commission Duncit takes from the host's pool remainder.">
           <DeductionSlider testId="deduction-default_host_commission_pct" label={t('finance.defaultDeductions.commissionFromHost')} value={form.default_host_commission_pct} onChange={set('default_host_commission_pct')} />
         </DeductionCard>
+
+        <OwnVenueCommissionCard
+          value={form.default_own_venue_commission_pct}
+          duncitVenuePct={form.default_host_commission_pct}
+          onChange={set('default_own_venue_commission_pct')}
+        />
 
         <DeductionCard title={t('finance.common.venue')} subtitle={t('finance.defaultDeductions.venueCommissionSubtitle')}>
           <DeductionSlider testId="deduction-default_venue_commission_pct" label={t('finance.defaultDeductions.commissionFromVenue')} value={form.default_venue_commission_pct} onChange={set('default_venue_commission_pct')} />

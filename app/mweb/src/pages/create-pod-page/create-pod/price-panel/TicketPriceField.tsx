@@ -87,6 +87,7 @@ export default function TicketPriceField({ form, preview }: Readonly<Props>) {
         venueId={preview.hasVenue ? preview.venueId : null}
         venueAmount={preview.hasVenue ? preview.slotPrice : null}
         symbol={currency}
+        ownVenue={preview.ownVenue}
       />
     </Stack>
   );

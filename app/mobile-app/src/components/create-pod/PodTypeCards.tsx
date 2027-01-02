@@ -28,7 +28,7 @@ interface CardProps {
   onPress: () => void;
 }
 
-function TypeCard({ testID, label, caption, icon, selected, onPress }: Readonly<CardProps>) {
+export function TypeCard({ testID, label, caption, icon, selected, onPress }: Readonly<CardProps>) {
   const { primary, color } = useThemeColors();
   return (
     <YStack

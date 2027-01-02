@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { notifyError } from '@duncit/dialogs';
 import { parseApiError } from '@duncit/utils';
+import { useTranslation } from '@duncit/app-settings';
 import {
   ADMIN_SET_HOST_CATEGORIES,
   APPROVE,
@@ -30,6 +31,7 @@ const toCategoryInput = (c: HostCategoryValue) => ({
  * never sees a rejected promise.
  */
 export function useHostReview(refresh: () => void) {
+  const { t } = useTranslation();
   const [approve, { loading: approving }] = useMutation<any>(APPROVE);
   const [reject, { loading: rejecting }] = useMutation<any>(REJECT);
   const [setHostDeductions, { loading: savingCommission }] = useMutation<any>(SET_HOST_DEDUCTIONS);
@@ -45,6 +47,7 @@ export function useHostReview(refresh: () => void) {
 
   const { data: defaultsData } = useQuery<any>(DEFAULT_HOST_COMMISSION, { fetchPolicy: 'cache-first' });
   const defaultCommissionPct: number | undefined = defaultsData?.defaultHostCommissionPct;
+  const defaultOwnVenuePct: number | null = defaultsData?.defaultOwnVenueCommissionPct ?? null;
 
   const { data: surveyData } = useQuery<any>(HOST_SURVEY_CATEGORY, {
     variables: { host_doc_id: active?.id ?? '' },
@@ -90,6 +93,22 @@ export function useHostReview(refresh: () => void) {
       return true;
     },
     [active, fail, setHostDeductions],
+  );
+
+  const saveOwnCommission = useCallback(
+    async (pct: number | null) => {
+      if (!active) return false;
+      try {
+        await setHostDeductions({ variables: { user_id: active.user_id, own_venue_commission_pct: pct } });
+      } catch (e) {
+        return fail(e, t('onboarding.hosts.commissionSaveFailed'));
+      }
+      setSaveError(null);
+      dirtyRef.current = true;
+      setActive((current) => (current ? { ...current, own_venue_commission_override: pct } : current));
+      return true;
+    },
+    [active, fail, setHostDeductions, t],
   );
 
   const saveCategories = useCallback(
@@ -164,10 +183,12 @@ export function useHostReview(refresh: () => void) {
     saveError,
     dismissError: () => setSaveError(null),
     defaultCommissionPct,
+    defaultOwnVenuePct,
     surveyCategory,
     openReview,
     closeReview,
     saveCommission,
+    saveOwnCommission,
     saveCategories,
     doApprove,
     doReject,

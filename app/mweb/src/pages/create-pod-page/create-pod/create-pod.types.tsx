@@ -1,7 +1,7 @@
 /** Shared option lists + form value shape for the host Create Pod stepper. */
 import type { UseFormReturn } from 'react-hook-form';
 import { freeJustificationDefaults, type FreeJustificationValues } from '@duncit/forms/schemas';
-import { createPodOffersFreeVenue, type PodPickerProduct } from '@duncit/utils';
+import { createPodOffersFreeVenue, ownVenueDefaults, type OwnVenueFields, type PodPickerProduct } from '@duncit/utils';
 import type { Translate } from '../../../i18n/fallback';
 export type {
   CreatePodClub,
@@ -27,7 +27,8 @@ export const POD_TYPE_VALUES = new Set<string>(['FREE', 'PAID']);
 export const isFreePodType = (podType?: string | null) => podType === 'FREE';
 
 /** The values the free rules read: the pod's type and, for its venue, the offer that applies. */
-type FreeSource = Pick<CreatePodFormValues, 'pod_type' | 'pod_mode' | 'venue_slot_id' | 'partner_request_id' | 'venue_offer_model'>;
+type FreeSource = Pick<CreatePodFormValues, 'pod_type' | 'pod_mode' | 'venue_slot_id' | 'partner_request_id' | 'venue_offer_model'> &
+  Partial<Pick<CreatePodFormValues, 'venue_source'>>;
 
 /** The pod sends its venue an offer (physical, not a held slot) and asks for the venue free — which locks the ticket to Free. */
 export const offersFreeVenue = (values: Readonly<FreeSource>) => createPodOffersFreeVenue(values);
@@ -59,7 +60,7 @@ export interface PodPlaceCharge {
 /** `free_reason` / `free_details` / `free_accepted`: why the pod or its venue is
  * free and the host's acceptance of the free policy — asked on the step that
  * makes it free (the venue offer or Pricing), the same three fields for both. */
-export interface CreatePodFormValues extends FreeJustificationValues {
+export interface CreatePodFormValues extends FreeJustificationValues, OwnVenueFields {
   /** Pod location — defaults to the host's selected location; filters clubs + venues. */
   location_id: string;
   /** Optional locality within the city — narrows clubs to that zone. */
@@ -159,6 +160,7 @@ export const blankCreatePodForm: CreatePodFormValues = {
   agreed_to_terms: false,
   partner_request_id: '',
   ...freeJustificationDefaults,
+  ...ownVenueDefaults,
 };
 
 /** The catalogue row Step 4's product picker renders. Aliased to the shared

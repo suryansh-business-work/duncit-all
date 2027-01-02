@@ -58,7 +58,8 @@ export const renderStatus = (p: PodRow, t: Translate) => {
     return <Chip size="small" label={t('admin.pods.cancellationRisk')} color="error" variant="filled" />;
   }
   if (p.venue_approval_status === 'PENDING') {
-    return <Chip size="small" label={t('admin.podsDashboard.awaitingVenue')} color="warning" />;
+    const key = p.host_venue ? 'admin.podsDashboard.awaitingVenueReview' : 'admin.podsDashboard.awaitingVenue';
+    return <Chip size="small" label={t(key)} color="warning" />;
   }
   if (p.venue_approval_status === 'DECLINED') {
     return <Chip size="small" label={t('admin.pods.venueRejected')} color="error" variant="outlined" />;

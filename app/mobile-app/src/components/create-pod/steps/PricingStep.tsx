@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Text, YStack } from 'tamagui';
 import { createPodSendsOffer, isFreeVenueOfferModel, type FreePodVenueNotice } from '@duncit/utils';
 
@@ -17,6 +17,8 @@ import {
 } from '../price-panel';
 import type { CreatePodFinance, CreatePodForm, CreatePodProduct } from '../create-pod.types';
 import { MoneyMoreOptions } from './MoneyMoreOptions';
+import { MoreOptionsSection } from '../MoreOptionsSection';
+import { OnScreen } from '../ScreenGate';
 
 interface Props {
   form: CreatePodForm;
@@ -29,6 +31,9 @@ interface Props {
   venueNotice: FreePodVenueNotice;
   /** A club admin is creating the pod for a host — the venue note speaks of the host. */
   forClubAdmin?: boolean;
+  /** The venue offer, when the pod sends one: its terms sit on Offer, its
+   * minimum paid guests right under the ticket. */
+  offer?: ReactNode;
 }
 
 /** Money's ticket — Free/Paid cards and the price (with its suggested-price
@@ -44,6 +49,7 @@ export function PricingStep({
   pricing,
   venueNotice,
   forClubAdmin = false,
+  offer = null,
 }: Readonly<Props>) {
   const { control, watch } = form;
   const { t } = useTranslation();
@@ -59,44 +65,57 @@ export function PricingStep({
 
   return (
     <YStack testID="pricing-step" gap={16}>
-      <SurfaceCard testID="pricing-step-price-card" gap={16}>
-        <Text fontSize={14} fontWeight="700" color="$color">
-          {t('mweb.createPod.ticketTitle')}
-        </Text>
-        <PodTypeCards form={form} />
-        {isFree ? null : (
-          <FormTextField
-            control={control}
-            name="pod_amount_text"
-            label={t('mweb.createPod.ticketPriceLabel')}
-            keyboardType="numeric"
-            placeholder={t('mweb.createPod.ticketPricePlaceholder')}
-            hint={t('mweb.createPod.ticketPriceHint')}
-            labelAction={<SuggestedPriceLink onPress={() => setSuggestionsOpen(true)} />}
-          />
+      <OnScreen name="ticket">
+        <SurfaceCard testID="pricing-step-price-card" gap={16}>
+          <Text fontSize={14} fontWeight="700" color="$color">
+            {t('mweb.createPod.ticketTitle')}
+          </Text>
+          <PodTypeCards form={form} />
+          {isFree ? null : (
+            <FormTextField
+              control={control}
+              name="pod_amount_text"
+              label={t('mweb.createPod.ticketPriceLabel')}
+              keyboardType="numeric"
+              placeholder={t('mweb.createPod.ticketPricePlaceholder')}
+              hint={t('mweb.createPod.ticketPriceHint')}
+              labelAction={<SuggestedPriceLink onPress={() => setSuggestionsOpen(true)} />}
+            />
+          )}
+          {isFree ? null : (
+            <ViabilityNotice pricing={pricing} currencySymbol={finance.currency_symbol} />
+          )}
+          {isFree && !askedWithOffer ? (
+            <FreeArrangementFields
+              control={control}
+              names={FREE_JUSTIFICATION_NAMES}
+              testIDPrefix="create-pod-pod"
+            />
+          ) : null}
+        </SurfaceCard>
+      </OnScreen>
+      {offer}
+      <OnScreen name="ticket">
+        {isFree ? (
+          <FreePodNote venueNotice={venueNotice} forClubAdmin={forClubAdmin} />
+        ) : (
+          <MoreOptionsSection
+            testID="create-pod-earnings-fold"
+            title={t('mweb.createPod.potentialEarnings')}
+            hint={t('mweb.createPod.earningsDetailHint')}
+            // A price that does not cover the costs is read with its split.
+            forceOpen={pricing.notViable || pricing.venueShortfall}
+          >
+            <PricePanel finance={finance} pricing={pricing} />
+          </MoreOptionsSection>
         )}
-        {isFree ? null : (
-          <ViabilityNotice pricing={pricing} currencySymbol={finance.currency_symbol} />
-        )}
-        {isFree && !askedWithOffer ? (
-          <FreeArrangementFields
-            control={control}
-            names={FREE_JUSTIFICATION_NAMES}
-            testIDPrefix="create-pod-pod"
-          />
-        ) : null}
-      </SurfaceCard>
-      {isFree ? (
-        <FreePodNote venueNotice={venueNotice} forClubAdmin={forClubAdmin} />
-      ) : (
-        <PricePanel finance={finance} pricing={pricing} />
-      )}
-      <MoneyMoreOptions
-        form={form}
-        products={products}
-        showProducts={showProducts}
-        currencySymbol={finance.currency_symbol}
-      />
+        <MoneyMoreOptions
+          form={form}
+          products={products}
+          showProducts={showProducts}
+          currencySymbol={finance.currency_symbol}
+        />
+      </OnScreen>
       {isFree ? null : (
         <SuggestedPricesModal
           open={suggestionsOpen}
@@ -104,6 +123,7 @@ export function PricingStep({
           noOfSpots={pricing.noOfSpots}
           venueId={pricing.venuePicked ? pricing.venueId : null}
           venueAmount={pricing.venuePicked ? pricing.slotPrice : null}
+          ownVenue={pricing.ownVenue}
           symbol={finance.currency_symbol}
         />
       )}

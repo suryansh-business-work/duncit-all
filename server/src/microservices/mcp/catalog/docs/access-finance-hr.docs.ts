@@ -312,7 +312,13 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
       'input.shop_rates[].code': 'HSN code, 4 to 8 digits; a product takes the longest row its HSN starts with.',
       'input.shop_rates[].rate': pct('GST percent for these goods, 0 to 50.', 50),
       'input.valid_slabs': 'The GST slabs a rate is checked against, 1 to 20 percents. The list sent replaces the stored one.',
+      'input.shop_needs_tax_ids':
+        'true: the pod shop is view only (no orders) until Duncit is GST-registered with a GSTIN and holds a TAN. false: the shop sells as normal.',
     },
+  },
+  'MUTATION:updateFoodTaxDefaults': {
+    summary:
+      'Finance roles: set the default tax mode and GST percent on venue food orders; venues that override it keep their own. While the RESTAURANT_ORDER type is switched on in updateGstSetup, its rate is charged instead of the percent saved here.',
   },
   'MUTATION:updateGstRegistration': {
     summary:
@@ -321,7 +327,10 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
       input: 'The switch and, to turn it on, the GSTIN.',
       'input.registered': 'true once Duncit has a GSTIN; false while it is not GST-registered.',
       'input.gstin': 'The 15-character GSTIN. Required to turn registration on; left out, the stored one is kept.',
-      'input.gst_pct': pct('GST percent on tickets, 0 to 50, charged while registered. Left out, the stored rate is kept.', 50),
+      'input.gst_pct': pct(
+        'GST percent on tickets, 0 to 50, charged while registered. Left out, the stored rate is kept. A kind of payment switched on in updateGstSetup is charged at its own rate instead.',
+        50
+      ),
     },
   },
   'MUTATION:updateFinanceSettings': {
@@ -331,11 +340,14 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
       input: 'Only the fields sent change; null is ignored.',
       'input.platform_fee_pct': pct("Duncit's platform fee percent on every ticket, 0 to 50.", 50),
       'input.gst_pct': pct(
-        'GST percent on tickets, 0 to 50. Government tax, never Duncit revenue. Charged only while GST registration is on (updateGstRegistration).',
+        'GST percent on tickets, 0 to 50. Government tax, never Duncit revenue. Charged only while GST registration is on (updateGstRegistration). A kind of payment switched on in updateGstSetup is charged at its own rate instead.',
         50
       ),
       'input.default_host_share_pct': pct('Legacy, unused by settlement. 0 to 100.'),
       'input.default_host_commission_pct': pct("Duncit's commission percent on a host who has none of their own, 0 to 100."),
+      'input.default_own_venue_commission_pct': pct(
+        "Duncit's commission percent on a pod at the host's own venue, 0 to 100. null stops offering own-venue pods."
+      ),
       'input.default_venue_share_pct': pct('Legacy, unused by settlement. 0 to 100.'),
       'input.default_venue_commission_pct': pct("Duncit's commission percent on a venue that has none of its own, 0 to 100."),
       'input.venue_gst_inclusive': "Default for venue offers: the offered price already holds the venue's GST. A venue's or host's own switch wins.",
@@ -405,6 +417,9 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
     args: {
       user_id: "The host's user_id from users_users_table.",
       host_commission_pct: pct('Commission percent, 0 to 100. 0 = use the Finance default.'),
+      own_venue_commission_pct: pct(
+        "Commission percent on this host's own-venue pods, 0 to 100. null = the Finance default; left out = unchanged."
+      ),
     },
   },
 

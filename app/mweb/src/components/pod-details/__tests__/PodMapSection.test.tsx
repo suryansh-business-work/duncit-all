@@ -254,3 +254,28 @@ describe('PodMapSection', () => {
     expect(container.innerHTML).not.toBe('');
   });
 });
+
+describe('PodMapSection for a pod at an external venue', () => {
+  const host_venue = {
+    name: 'Chai Courtyard',
+    address: '7 Vibhuti Khand',
+    landmark: 'By the mall',
+    image_urls: [],
+    maps_url: 'https://maps.test/chai',
+  };
+
+  it('warns first, then shows what the host entered and a way to the map', () => {
+    const { getByTestId, queryByTestId, container } = section({ pod: pod({ host_venue }), venue: null });
+
+    expect(getByTestId('external-venue-notice')).toBeTruthy();
+    expect(container.textContent).toContain('Chai Courtyard');
+    expect(container.textContent).toContain('7 Vibhuti Khand, By the mall');
+    expect(getByTestId('pod-host-venue-maps').getAttribute('href')).toBe('https://maps.test/chai');
+    expect(queryByTestId('pod-map-toggle')).toBeNull();
+  });
+
+  it('says nothing of it for an online pod', () => {
+    const { queryByTestId } = section({ pod: pod({ host_venue, pod_mode: 'VIRTUAL' }), venue: null });
+    expect(queryByTestId('external-venue-notice')).toBeNull();
+  });
+});

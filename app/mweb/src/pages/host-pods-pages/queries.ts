@@ -41,6 +41,9 @@ export const MWEB_HOST_PODS_PAGE = gql`
         venue_approval_status
         venue_offer_status
         venue_decline_reason
+        host_venue {
+          name
+        }
         is_active
         completed_at
         created_at
@@ -90,6 +93,8 @@ export interface HostPodsPageRow extends HostPodTarget {
   place_label?: string | null;
   venue_offer_status?: string | null;
   venue_decline_reason?: string | null;
+  /** Set when the pod is at the host's own venue, which Duncit reviews. */
+  host_venue?: { name: string } | null;
   is_active?: boolean | null;
   completed_at?: string | null;
   created_at?: string | null;

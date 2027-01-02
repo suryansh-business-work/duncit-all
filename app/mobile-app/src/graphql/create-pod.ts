@@ -160,6 +160,7 @@ export const PotentialPodEarningsDocument = gql(`
     $venue_commission_on_top_at_min: Float
     $venue_offer_model: VenueOfferModel
     $venue_hours: Float
+    $own_venue: Boolean
   ) {
     potentialPodEarnings(
       pod_amount: $pod_amount
@@ -172,6 +173,7 @@ export const PotentialPodEarningsDocument = gql(`
       venue_commission_on_top_at_min: $venue_commission_on_top_at_min
       venue_offer_model: $venue_offer_model
       venue_hours: $venue_hours
+      own_venue: $own_venue
     ) {
       total_spots
       payable_spots
@@ -217,11 +219,17 @@ export const PotentialPodEarningsDocument = gql(`
 /** The ₹x99 ticket-price ladder behind Step 4's "Suggested Ticket Prices"
  * modal — same inputs as the earnings preview, minus the price itself. */
 export const SuggestedTicketPricesDocument = gql(`
-  query MobileSuggestedTicketPrices($no_of_spots: Int!, $venue_id: ID, $venue_amount: Float) {
+  query MobileSuggestedTicketPrices(
+    $no_of_spots: Int!
+    $venue_id: ID
+    $venue_amount: Float
+    $own_venue: Boolean
+  ) {
     suggestedTicketPrices(
       no_of_spots: $no_of_spots
       venue_id: $venue_id
       venue_amount: $venue_amount
+      own_venue: $own_venue
     ) {
       price
       host_receives

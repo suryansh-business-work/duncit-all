@@ -6,10 +6,12 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import PlaceIcon from '@mui/icons-material/Place';
 import VideocamIcon from '@mui/icons-material/Videocam';
 import { DuncitButton } from '@duncit/buttons';
+import { hostVenueAddress } from '@duncit/utils';
 import { Link as RouterLink } from 'react-router';
 import PodLocationMap from '../../pages/pod-details-page/PodLocationMap';
 import VenueMapPreview from '../VenueMapPreview';
 import { AIRY, DateBlock, TicketEdge } from '../ui-standard';
+import ExternalVenueNotice from './ExternalVenueNotice';
 import JoinMeetingButton from './JoinMeetingButton';
 import PodMetaRow from './PodMetaRow';
 import { SURFACE_SX } from '../../theme';
@@ -53,12 +55,15 @@ export default function PodMapSection({ pod, location, venue, onJoinMeeting, chi
   const { formatPattern, formatDate, formatTime } = useDateFormat();
   const [mapOpen, setMapOpen] = useState(false);
   const isVirtual = pod.pod_mode === 'VIRTUAL';
-  const locationName = venue?.venue_name ?? location?.location_name ?? null;
+  // The host's own venue, not onboarded on Duncit: what they entered, and a warning.
+  const hostVenue = isVirtual ? null : pod.host_venue;
+  const locationName = hostVenue?.name ?? venue?.venue_name ?? location?.location_name ?? null;
   const zone = (location?.location_zones ?? []).find(
     (item: any) => item.zone_name === pod.zone_name
   );
   const pincode = zone?.pincode || location?.location_pincode || null;
-  const address = venue ? venueParts(venue).slice(1).filter(Boolean).join(', ') : '';
+  const venueAddress = venue ? venueParts(venue).slice(1).filter(Boolean).join(', ') : '';
+  const address = hostVenue ? hostVenueAddress(hostVenue) : venueAddress;
   const start = pod.pod_date_time;
   const ends = pod.pod_end_date_time ? formatTime(pod.pod_end_date_time) : '';
 
@@ -99,36 +104,44 @@ export default function PodMapSection({ pod, location, venue, onJoinMeeting, chi
             </Stack>
           </PodMetaRow>
         ) : (
-          <PodMetaRow testId="pod-schedule-place" icon={<PlaceIcon />}>
-            <Typography sx={mainSx}>{locationName ?? '—'}</Typography>
-            {address && <Typography sx={quietSx}>{address}</Typography>}
-            <Stack direction="row" spacing={3}>
-              {locationName && (
-                <DuncitButton
-                  data-testid="pod-map-toggle"
-                  size="small"
-                  aria-expanded={mapOpen}
-                  endIcon={mapOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-                  onClick={() => setMapOpen((open) => !open)}
-                  sx={linkSx}
-                >
-                  {t('mweb.podDetails.map')}
-                </DuncitButton>
-              )}
-              {venue && (
-                <DuncitButton
-                  data-testid="pod-venue-details"
-                  component={RouterLink}
-                  to={venueUrl(venue.id)}
-                  size="small"
-                  endIcon={<ChevronRightIcon />}
-                  sx={linkSx}
-                >
-                  {t('mweb.podDetails.venueDetails')}
-                </DuncitButton>
-              )}
-            </Stack>
-          </PodMetaRow>
+          <>
+          {hostVenue && <ExternalVenueNotice venue={hostVenue} />}
+            <PodMetaRow testId="pod-schedule-place" icon={<PlaceIcon />}>
+              <Typography sx={mainSx}>{locationName ?? '—'}</Typography>
+              {address && <Typography sx={quietSx}>{address}</Typography>}
+              <Stack direction="row" spacing={3}>
+                {hostVenue && (
+                  <DuncitButton data-testid="pod-host-venue-maps" href={hostVenue.maps_url} target="_blank" rel="noreferrer" size="small" endIcon={<ChevronRightIcon />} sx={linkSx}>
+                    {t('mweb.podDetails.openInMaps')}
+                  </DuncitButton>
+                )}
+                {locationName && !hostVenue && (
+                  <DuncitButton
+                    data-testid="pod-map-toggle"
+                    size="small"
+                    aria-expanded={mapOpen}
+                    endIcon={mapOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                    onClick={() => setMapOpen((open) => !open)}
+                    sx={linkSx}
+                  >
+                    {t('mweb.podDetails.map')}
+                  </DuncitButton>
+                )}
+                {venue && (
+                  <DuncitButton
+                    data-testid="pod-venue-details"
+                    component={RouterLink}
+                    to={venueUrl(venue.id)}
+                    size="small"
+                    endIcon={<ChevronRightIcon />}
+                    sx={linkSx}
+                  >
+                    {t('mweb.podDetails.venueDetails')}
+                  </DuncitButton>
+                )}
+              </Stack>
+            </PodMetaRow>
+          </>
         )}
         {mapOpen &&
           (venue ? (

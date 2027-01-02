@@ -28,6 +28,8 @@ export type {
 
 // ---- the venues console (from the ADMIN portal) --------------------------
 export { default as VenuesPage } from './venues/list/VenuesPage';
+export { default as ExternalVenuesPage } from './venues/external/ExternalVenuesPage';
+export { default as ExternalVenuePage } from './venues/external/ExternalVenuePage';
 export {
   default as VenueDetailsPage,
   type VenueDetailsExtraTab,
@@ -104,6 +106,8 @@ export { default as FreeArrangementsPage } from './pods/free-arrangements/FreeAr
 export { default as EventTicketsPage } from './pods/event-tickets/EventTicketsPage';
 export { default as PodIdeasPage } from './pods/ideas/PodIdeasPage';
 export { default as PodPlansPage } from './pods/plans/PodPlansPage';
+export { default as HostVenueReviewsPage } from './pods/host-venue-reviews/HostVenueReviewsPage';
+export { default as HostVenueReviewPage } from './pods/host-venue-reviews/HostVenueReviewPage';
 
 // ---- shared console internals -------------------------------------------
 // All from the admin portal, and each used by more than one console here.

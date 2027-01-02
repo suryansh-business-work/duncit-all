@@ -460,6 +460,8 @@ export const podTypeDefs = /* GraphQL */ `
     "Offer to book the venue (instead of venue_slot_id): the host's window, guests and terms. The server prices and checks it; another partner's venue then accepts, rejects or counters."
     venue_offer: VenueOfferInput
     venue_booking: InstantBookingInput @deprecated(reason: "Venues are booked with an offer now (venue_offer). Refused with a message to update the app.")
+    "An external venue, for a pod at a place Duncit has not onboarded: send no venue_id, slot or offer. The pod waits for Duncit's review."
+    host_venue: HostVenueInput
     "The Pod Request whose confirmed slot this pod books (host only; the slot is adopted, no second venue approval)."
     partner_request_id: ID
     club_id: ID!
@@ -611,6 +613,8 @@ export const podTypeDefs = /* GraphQL */ `
     venue_slot_id: ID
     "A fresh offer to a venue: another partner's venue accepts, rejects or counters it."
     venue_offer: VenueOfferInput
+    "Send the pod to Duncit's review again at an external venue (corrected details, or a switch to one)."
+    host_venue: HostVenueInput
     zone_name: String
     pod_mode: PodMode
     meeting_platform: String

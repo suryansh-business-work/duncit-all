@@ -246,6 +246,8 @@ export {
   GST_SETUP_RATE_MAX,
   GST_SETUP_RESTAURANT_MAX,
   makeGstBusinessSchema,
+  makeShopOrderingSchema,
+  type ShopOrderingValues,
   makeGstCategoriesSchema,
   makeGstRatesSchema,
   type GstBusinessOutput,
@@ -1285,3 +1287,11 @@ export {
   type AdTranslate,
   type SubmitAdRequestInput,
 } from './ad-request';
+
+export {
+  hostVenueFixDefaults,
+  hostVenueFixInput,
+  makeHostVenueFixSchema,
+  type HostVenueFixValues,
+  type HostVenueStored,
+} from './host-venue-fix';

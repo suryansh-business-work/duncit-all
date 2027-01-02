@@ -183,7 +183,10 @@ async function buildRows(): Promise<PodCancellationRow[]> {
     const audit = deleted ? deleteAudit.get(key) : declineAudit.get(key);
     const kind: PodCancelKind = deleted
       ? KIND_BY_DELETE_SOURCE[audit?.source ?? ''] ?? 'SYSTEM'
-      : 'VENUE';
+      // A host's own venue is refused by Duncit; there is no venue to name.
+      : pod.host_venue
+        ? 'ADMIN'
+        : 'VENUE';
     rows.push({
       pod_id: key,
       pod_slug: pod.pod_id,
@@ -229,10 +232,12 @@ export const podCancellationService = {
         .setOptions({ includeDeleted: true })
         .select('_id')
         .lean(),
-      PodModel.find({ deleted_at: null, venue_approval_status: 'DECLINED' }).select('_id').lean(),
+      PodModel.find({ deleted_at: null, venue_approval_status: 'DECLINED' }).select('_id host_venue.name').lean(),
       getFinanceSettings(),
     ]);
     const cancelledIds = [...deletedIds, ...declinedIds].map((p) => p._id);
+    // Own-venue pods Duncit refused count with admin cancellations, as in the list.
+    const refusedByDuncit = declinedIds.filter((p) => p.host_venue).length;
     const [kindRows, refundRows] = await Promise.all([
       // The latest DELETE audit per deleted pod decides who cancelled it.
       PodAuditLogModel.aggregate([
@@ -254,8 +259,8 @@ export const podCancellationService = {
     return {
       total_cancelled: deletedIds.length + declinedIds.length,
       cancelled_by_host: sourceCount('HOST'),
-      cancelled_by_venue: declinedIds.length + sourceCount('VENUE_OWNER'),
-      cancelled_by_admin: sourceCount('ADMIN') + sourceCount('SYSTEM') + unaudited,
+      cancelled_by_venue: declinedIds.length - refusedByDuncit + sourceCount('VENUE_OWNER'),
+      cancelled_by_admin: sourceCount('ADMIN') + sourceCount('SYSTEM') + unaudited + refusedByDuncit,
       cancelled_by_club_admin: sourceCount('CLUB_ADMIN'),
       total_refund_amount: refundRows[0]?.total ?? 0,
       refunded_payment_count: refundRows[0]?.count ?? 0,

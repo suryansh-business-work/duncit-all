@@ -58,6 +58,8 @@ export const financeTypeDefs = /* GraphQL */ `
     gst_pct: Float!
     default_host_share_pct: Float!
     default_host_commission_pct: Float!
+    "Duncit's commission on a pod at an external venue; null = external venues are not offered."
+    default_own_venue_commission_pct: Float
     default_venue_share_pct: Float!
     default_venue_commission_pct: Float!
     "Default for venue offers: true = an offered price already includes the venue's GST (extracted), false = GST is added on top. A venue's or host's own switch wins."
@@ -210,6 +212,10 @@ export const financeTypeDefs = /* GraphQL */ `
     shop_rates: [GstCategoryRate!]!
     "The GST slabs a rate is checked against."
     valid_slabs: [Float!]!
+    "The pod shop is held as view only until Duncit holds a GSTIN and a TAN."
+    shop_needs_tax_ids: Boolean!
+    "The pod shop takes orders now."
+    shop_open: Boolean!
     updated_at: String!
   }
 
@@ -225,6 +231,15 @@ export const financeTypeDefs = /* GraphQL */ `
     event_rates: [GstCategoryRateInput!]
     shop_rates: [GstCategoryRateInput!]
     valid_slabs: [Float!]
+    "true: the pod shop is view only until GSTIN and TAN are on file."
+    shop_needs_tax_ids: Boolean
+  }
+
+  "What buyer apps read to show Coming soon in the pod shop."
+  type PodShopOrdering {
+    open: Boolean!
+    "Brands that are still view only while the shop is open."
+    closed_product_ids: [ID!]!
   }
 
   type PublicFinanceSettings {
@@ -247,6 +262,8 @@ export const financeTypeDefs = /* GraphQL */ `
     gst_pct: Float
     default_host_share_pct: Float
     default_host_commission_pct: Float
+    "Commission on a pod at an external venue. null stops offering external venues; omitted = unchanged."
+    default_own_venue_commission_pct: Float
     default_venue_share_pct: Float
     default_venue_commission_pct: Float
     "Venue-offer default: the offered price includes the venue's GST (true) or GST is added on top (false)."
@@ -912,6 +929,8 @@ export const financeTypeDefs = /* GraphQL */ `
   extend type Query {
     financeSettings: FinanceSettings!
     publicFinanceSettings: PublicFinanceSettings!
+    "Public: whether the pod shop takes orders."
+    podShopOrdering: PodShopOrdering!
     "Finance roles: the default GST on venue food orders (Finance → Food Menu Defaults)."
     foodTaxDefaults: FoodTaxDefaults!
     "Finance roles: whether Duncit is GST-registered, its GSTIN and the GST rate bills are charged at."
@@ -926,6 +945,8 @@ export const financeTypeDefs = /* GraphQL */ `
     onboarding staff have no business reading.
     """
     defaultHostCommissionPct: Float!
+    "Finance's default commission on a pod at an external venue; null while external venues are not offered."
+    defaultOwnVenueCommissionPct: Float
     """
     The same, for venues — the Onboarding console's Review Venue dialog seeds
     its commission field from this so a reviewer sees the number settlement
@@ -1018,6 +1039,8 @@ export const financeTypeDefs = /* GraphQL */ `
       venue_offer_model: VenueOfferModel
       "Hours the venue is booked for; a per-hour minimum business is multiplied by it."
       venue_hours: Float
+      "The pod is at an external venue: priced at the host's external-venue commission, with no venue charge."
+      own_venue: Boolean
     ): PodEarningsProjection!
     """
     The admin consoles' projection for a pod they are writing. Prices at the
@@ -1055,7 +1078,13 @@ export const financeTypeDefs = /* GraphQL */ `
     positive: up to 5 rows, fewer near the ₹99,999 cap, empty when no candidate
     earns the host anything. A ₹0-or-negative payout is never suggested.
     """
-    suggestedTicketPrices(no_of_spots: Int!, venue_id: ID, venue_amount: Float): [SuggestedTicketPrice!]!
+    suggestedTicketPrices(
+      no_of_spots: Int!
+      venue_id: ID
+      venue_amount: Float
+      "Priced at the host's external-venue commission."
+      own_venue: Boolean
+    ): [SuggestedTicketPrice!]!
     # Host Studio dashboard earnings summary (signed-in host).
     myHostEarningsSummary: EarningsSummary!
     # Host Studio insights charts (signed-in host): status distribution
@@ -1096,7 +1125,13 @@ export const financeTypeDefs = /* GraphQL */ `
     completePodSettlement(input: CompletePodInput!): PodSettlementResult!
     # Per-host commission override (0 = inherit the global default).
     "Commission % on one host. null puts them back on Finance's default. exact: true makes 0 a real 0%; without it 0 means the default."
-    setHostDeductions(user_id: ID!, host_commission_pct: Float, exact: Boolean): Boolean!
+    setHostDeductions(
+      user_id: ID!
+      host_commission_pct: Float
+      exact: Boolean
+      "Commission on this host's external-venue pods. A number (0 included) is theirs; null follows Finance's default; omitted = unchanged."
+      own_venue_commission_pct: Float
+    ): Boolean!
     """
     A host's venue-offer pricing switches, set by staff (Finance and the
     Onboarding / Hosts consoles, in their city). Each field sent is written —

@@ -1,5 +1,7 @@
 import {
   freeJustificationInput,
+  hostVenueInput,
+  isOwnVenuePod,
   isVideoUrl,
   mediaTypeForUrl,
   smartIncentiveInput,
@@ -52,16 +54,20 @@ export const venueOfferOf = (values: CreatePodFormValues) =>
  */
 export function buildCreatePodInput(values: CreatePodFormValues, { smartIncentiveOn = true } = {}) {
   const virtual = values.pod_mode === 'VIRTUAL';
+  const ownVenue = isOwnVenuePod(values);
+  const noBooking = virtual || ownVenue;
   return {
     pod_title: values.pod_title.trim(),
     club_id: values.club_id,
     pod_mode: values.pod_mode,
-    venue_id: virtual ? null : values.venue_id,
+    venue_id: noBooking ? null : values.venue_id,
     // A Pod Request's pod books the slot that request holds; every other
     // physical pod sends the venue an offer for its window, which the venue
     // accepts, rejects or counters (the pod waits for it).
-    venue_slot_id: virtual ? null : values.venue_slot_id || null,
-    venue_offer: virtual || values.venue_slot_id ? null : venueOfferOf(values),
+    venue_slot_id: noBooking ? null : values.venue_slot_id || null,
+    venue_offer: noBooking || values.venue_slot_id ? null : venueOfferOf(values),
+    // Sent only for the host's own venue: the pod waits for Duncit's review.
+    ...(ownVenue ? { host_venue: hostVenueInput(values) } : {}),
     // The fewest paid guests a paid pod's offer goes ahead with — sent only when typed.
     ...minPaidGuestsInput(values),
     location_id: values.location_id || null,

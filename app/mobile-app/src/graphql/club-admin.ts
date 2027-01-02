@@ -205,6 +205,13 @@ export const ClubAdminPodForEditDocument = gql(`
       club_id
       venue_id
       venue_slot_id
+      host_venue {
+        name
+        address
+        landmark
+        google_place_id
+        image_urls
+      }
       location_id
       zone_name
       pod_mode

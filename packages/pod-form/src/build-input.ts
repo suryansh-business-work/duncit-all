@@ -66,6 +66,8 @@ export interface BuildPodInputOptions {
 export function buildPodInput(values: PodFormValues, { draft, config }: BuildPodInputOptions) {
   const isVirtual = values.pod_mode === 'VIRTUAL';
   const isPhysical = !isVirtual;
+  // The host's own venue stays as it is: the edit names no venue and books none.
+  const keepsHostVenue = isPhysical && !values.venue_id && !!values.host_venue_name;
   const tags = hashtagsOf(values.pod_hashtag_text);
   // `products_enabled` is DERIVED, not chosen: the "Attach products" switch is
   // gone and attaching a product IS enabling them. A pod with rows has its shop
@@ -111,7 +113,8 @@ export function buildPodInput(values: PodFormValues, { draft, config }: BuildPod
   const podJustification = isFreePodType(values.pod_type) ? freeJustificationInput(freeJustificationOf(values)) : null;
   if (podJustification) input.free_justification = podJustification;
 
-  if (config.showVenueSlot) Object.assign(input, venueBookingOf(values, isPhysical));
+  if (keepsHostVenue) delete input.venue_id;
+  else if (config.showVenueSlot) Object.assign(input, venueBookingOf(values, isPhysical));
 
   return input;
 }
@@ -279,6 +282,7 @@ export function podToFormValues(pod: any): PodFormValues {
     pod_mode: isVirtual ? 'VIRTUAL' : 'PHYSICAL',
     venue_id: pod.venue_id ?? '',
     venue_slot_id: pod.venue_slot_id ?? '',
+    host_venue_name: pod.host_venue?.name ?? '',
     location_id: pod.location_id ?? '',
     zone_name: pod.zone_name ?? '',
     meeting_platform: pod.meeting_platform ?? '',

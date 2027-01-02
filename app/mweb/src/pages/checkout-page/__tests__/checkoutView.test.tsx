@@ -311,6 +311,14 @@ describe('CheckoutView', () => {
     expect(screen.queryByTestId('issue')).not.toBeInTheDocument();
   });
 
+  it('warns before payment that the pod is at an external venue', () => {
+    const { props } = baseProps();
+    const pod = { ...(props as { pod?: object }).pod, host_venue: { name: 'Chai Courtyard', image_urls: ['https://img/a.jpg'] } };
+    inRouter(<CheckoutView {...props} pod={pod as never} />);
+    expect(screen.getByTestId('external-venue-notice')).toHaveTextContent('Duncit does not own or manage it.');
+    expect(screen.queryByRole('img', { name: 'Photo of Chai Courtyard' })).not.toBeInTheDocument();
+  });
+
   it('shows a pod load error and a server issue the buyer can dismiss', () => {
     const { props } = baseProps();
     const clear = vi.fn();

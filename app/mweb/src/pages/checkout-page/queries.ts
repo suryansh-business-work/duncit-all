@@ -97,6 +97,13 @@ export const CHECKOUT_POD = gql`
       club_id
       location_id
       venue_id
+      host_venue {
+        name
+        address
+        landmark
+        image_urls
+        maps_url
+      }
     }
   }
 `;

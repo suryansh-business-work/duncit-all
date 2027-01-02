@@ -133,6 +133,15 @@ export const hostColumns = (t: Translate): DuncitColumn<HostRow>[] => {
       valueGetter: (row) => commissionCell(row, platformDefault),
     },
     {
+      field: 'own_venue_commission_pct',
+      headerName: t('directory.hostEditor.colOwnVenueRate'),
+      type: 'number',
+      sortable: false,
+      filterable: false,
+      width: 170,
+      valueGetter: (row) => commissionLabel(row.own_venue_commission_override, platformDefault),
+    },
+    {
       field: 'created_at',
       headerName: t('directory.hostEditor.colApplied'),
       type: 'date',

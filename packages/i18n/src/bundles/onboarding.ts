@@ -228,6 +228,15 @@ export const ONBOARDING_BUNDLE: NestedCatalogue = {
       reviewHistory: 'Review history',
       userId: 'User ID',
       noHostsFound: 'No hosts found.',
+      commissionTitle: 'Host commission',
+      commissionByVenueIntro:
+        'The commission Duncit takes from this host’s payouts. Which rate applies depends on the venue the host picks for a pod. Each field saves when you leave it.',
+      commissionDuncitVenue: 'Commission at a Duncit approved venue',
+      commissionOwnVenue: 'Commission at an external venue',
+      commissionOwnVenueNoDefault: 'Finance has no default yet. This host can publish at an external venue only once a rate is set here.',
+      commissionSaving: 'Saving…',
+      commissionSaveFailed: 'Could not save the host commission',
+      colOwnVenueCommission: 'External venue commission',
     },
     lifecycleActions: {
       deletePermanentlyDeveloper: 'Delete permanently (developer)',

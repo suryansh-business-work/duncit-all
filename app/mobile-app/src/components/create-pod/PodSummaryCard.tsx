@@ -1,6 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
-import { formatMoney } from '@duncit/utils';
+import { formatMoney, isOwnVenuePod } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -34,8 +34,15 @@ export function PodSummaryCard({ form, venues, currencySymbol, onEdit }: Readonl
       ? t('mweb.createPod.summaryFree')
       : formatMoney(amount, { symbol: currencySymbol });
   const when = [formatDateTime(start), end ? formatTime(end) : ''].filter(Boolean).join(' – ');
+  const ownVenue = isOwnVenuePod({
+    pod_mode: form.watch('pod_mode'),
+    venue_source: form.watch('venue_source'),
+  });
+  const place = ownVenue
+    ? form.watch('own_venue_name').trim()
+    : (venue?.venue_name ?? form.watch('meeting_platform'));
   const what = [
-    venue?.venue_name ?? form.watch('meeting_platform'),
+    place,
     t('mweb.createPod.summaryGuests', {
       vars: { count: Number(form.watch('no_of_spots_text')) || 0 },
     }),
@@ -58,10 +65,10 @@ export function PodSummaryCard({ form, venues, currencySymbol, onEdit }: Readonl
           <MaterialIcons name="event" size={20} color={primary} />
         </YStack>
         <YStack flex={1} gap={2}>
-          <Text fontSize={14} fontWeight="600" color="$color" numberOfLines={1}>
+          <Text fontSize={14} fontWeight="600" color="$color">
             {when}
           </Text>
-          <Text fontSize={12} color="$muted" numberOfLines={1}>
+          <Text fontSize={12} color="$muted">
             {what}
           </Text>
         </YStack>

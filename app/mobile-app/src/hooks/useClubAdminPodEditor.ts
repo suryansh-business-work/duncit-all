@@ -128,7 +128,12 @@ export function useClubAdminPodEditor(clubId: string, podId?: string) {
    * release and re-book it.
    */
   const editInput = (payload: CreatePodInput, heldSlotId: string | null) => {
-    const { venue_slot_id, venue_offer, ...rest } = payload;
+    // The edit mutation takes no own venue, and one the pod keeps is left as it is.
+    const { venue_slot_id, venue_offer, host_venue, ...rest } = payload;
+    if (host_venue) {
+      const { venue_id: _kept, ...unchanged } = rest;
+      return unchanged;
+    }
     if (venue_offer) return { ...rest, venue_offer };
     return (venue_slot_id ?? null) === heldSlotId ? rest : { ...rest, venue_slot_id };
   };

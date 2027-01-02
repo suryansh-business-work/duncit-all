@@ -1,6 +1,7 @@
 import type { ParsedIssue } from '@duncit/errors';
 
 import { BookingTermsCard } from '@/components/booking-terms/BookingTermsCard';
+import { ExternalVenueNotice } from '@/components/details/ExternalVenueNotice';
 import { CheckoutSavingsCard, OrderSummary } from '@/components/checkout';
 import { RentalCheckoutCard } from '@/components/checkout/RentalCheckoutCard';
 import { RentalTermsConsent } from '@/components/checkout/RentalTermsConsent';
@@ -76,6 +77,7 @@ export function CheckoutPayForm({ s, actions, breakup }: Readonly<CheckoutPayFor
         })}
         beforePay={
           <>
+            {pod?.host_venue ? <ExternalVenueNotice venue={pod.host_venue} compact /> : null}
             <BookingTermsCard
               podId={pod?.id}
               spotPrice={Number(pod?.pod_amount) || 0}

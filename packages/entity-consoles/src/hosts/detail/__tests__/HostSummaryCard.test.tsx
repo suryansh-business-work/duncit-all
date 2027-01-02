@@ -25,6 +25,14 @@ describe('HostSummaryCard', () => {
     expect(factValue('Duncit commission')).toHaveTextContent('Follows the venue’s setting');
   });
 
+  it('reads the own-venue commission, or the default while none is set', () => {
+    const { unmount } = render(<HostSummaryCard host={{ ...hostRecord, own_venue_commission_override: 18 }} />);
+    expect(factValue('External venue commission')).toHaveTextContent('18%');
+    unmount();
+    render(<HostSummaryCard host={hostRecord} />);
+    expect(factValue('External venue commission')).toHaveTextContent('Platform default');
+  });
+
   it('reads a host who put the commission on top', () => {
     render(<HostSummaryCard host={{ ...hostRecord, venue_gst_inclusive: undefined, venue_commission_inclusive: false }} />);
     expect(factValue('Venue GST')).toHaveTextContent('Follows the venue’s setting');

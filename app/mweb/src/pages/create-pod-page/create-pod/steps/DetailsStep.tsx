@@ -1,28 +1,41 @@
 import { Stack } from '@mui/material';
+import type { CreatePodScreen } from '@duncit/utils';
 import PodSummaryCard from '../PodSummaryCard';
 import ReviewPayout from '../ReviewPayout';
+import ReviewRows from '../ReviewRows';
 import TermsAgreement from '../TermsAgreement';
+import OnScreen from '../ScreenGate';
 import BasicsStep from './BasicsStep';
-import type { CreatePodForm, CreatePodHostCategory, CreatePodVenue } from '../create-pod.types';
+import OwnVenueReviewNote from '../own-venue/OwnVenueReviewNote';
+import type { CreatePodClub, CreatePodForm, CreatePodHostCategory, CreatePodVenue } from '../create-pod.types';
 
 interface Props {
   form: CreatePodForm;
   hostCategories: CreatePodHostCategory[];
+  clubs: CreatePodClub[];
   venues: CreatePodVenue[];
-  /** Back to Where & when from the summary's Edit. */
-  onEditWhen: () => void;
+  /** Back to the screen an answer on Review came from. */
+  onEdit: (screen: CreatePodScreen) => void;
 }
 
-/** Step 4 — Details: a summary of what is settled and the host's payout, then
- * what the pod is about, and the Organizer Terms that gate Create Pod. Native
- * twin: DetailsStep. */
-export default function DetailsStep({ form, hostCategories, venues, onEditWhen }: Readonly<Props>) {
+/** Step 4 — Details: the pod page (what the pod is about), then Review — what
+ * is settled, the host's payout and the Organizer Terms that gate Create Pod.
+ * Native twin: DetailsStep. */
+export default function DetailsStep({ form, hostCategories, clubs, venues, onEdit }: Readonly<Props>) {
   return (
     <Stack data-testid="create-pod-details-step" spacing={2}>
-      <PodSummaryCard form={form} venues={venues} onEdit={onEditWhen} />
-      <ReviewPayout form={form} venues={venues} />
-      <BasicsStep form={form} hostCategories={hostCategories} />
-      <TermsAgreement form={form} />
+      <OnScreen name="review">
+        <PodSummaryCard form={form} venues={venues} onEdit={() => onEdit('time')} />
+        <ReviewRows form={form} clubs={clubs} venues={venues} onEdit={onEdit} />
+        <ReviewPayout form={form} venues={venues} />
+        <OwnVenueReviewNote form={form} />
+      </OnScreen>
+      <OnScreen name="page">
+        <BasicsStep form={form} hostCategories={hostCategories} />
+      </OnScreen>
+      <OnScreen name="review">
+        <TermsAgreement form={form} />
+      </OnScreen>
     </Stack>
   );
 }

@@ -75,6 +75,13 @@ export const MobileCheckoutPodDocument = gql(`
       pod_amount
       pod_mode
       venue_id
+      host_venue {
+        name
+        address
+        landmark
+        image_urls
+        maps_url
+      }
       # Whether to ask podSmartIncentive for the buyer's unlocked offer at all.
       smart_incentive_enabled
       place_charges {

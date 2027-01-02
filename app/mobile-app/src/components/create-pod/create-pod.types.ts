@@ -1,6 +1,7 @@
 /** Option lists + form value shape for the host Create Pod stepper. */
 import type { UseFormReturn } from 'react-hook-form';
 import { freeJustificationDefaults, type FreeJustificationValues } from '@duncit/forms/schemas';
+import { ownVenueDefaults, type OwnVenueFields } from '@duncit/utils';
 import type {
   CreatePodCategoryIconSource,
   CreatePodCategorySource,
@@ -33,7 +34,7 @@ export interface PodPlaceCharge {
 /** RN inputs are strings; numbers/dates are parsed by the schema + mapper.
  * `free_reason` / `free_details` / `free_accepted` are the one justification a
  * host gives when the venue offer or the pod itself is FREE. */
-export interface CreatePodFormValues extends FreeJustificationValues {
+export interface CreatePodFormValues extends FreeJustificationValues, OwnVenueFields {
   /** Pod location — defaults to the host's selected location; filters clubs + venues. */
   location_id: string;
   /** Optional locality within the city — narrows clubs to that zone. */
@@ -138,6 +139,7 @@ export const blankCreatePodForm: CreatePodFormValues = {
   payment_terms: '',
   agreed_to_terms: false,
   ...freeJustificationDefaults,
+  ...ownVenueDefaults,
 };
 
 /** One shape for mWeb and the native app (@duncit/utils). */

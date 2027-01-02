@@ -80,6 +80,21 @@ export const POD_DETAILS_BUNDLE: NestedCatalogue = {
       noHosts: 'No hosts on this pod.',
       noContact: 'No contact on file',
     },
+    hostVenue: {
+      title: 'External venue',
+      warning:
+        'This is not a Duncit approved venue. The host chose it and manages it: venue arrangements and any venue cancellation are the host’s. Duncit does not own or manage the venue.',
+      name: 'Venue name',
+      address: 'Address',
+      landmark: 'Landmark',
+      review: 'Duncit review',
+      pending: 'Waiting for review',
+      approved: 'Approved',
+      rejected: 'Rejected',
+      commission: 'Duncit commission',
+      openInMaps: 'Open in Maps',
+      photoAlt: 'Host photo {n} of the venue',
+    },
     podOverviewCard: {
       ends: 'Ends',
       likesComments: 'Likes · Comments',

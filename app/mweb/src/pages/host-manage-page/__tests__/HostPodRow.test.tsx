@@ -83,3 +83,11 @@ describe('HostPodRow actions', () => {
     expect(screen.getByTestId('host-pod-countered-p1')).toBeInTheDocument();
   });
 });
+
+describe('HostPodRow for a rejected external venue', () => {
+  it('says the venue was not approved by Duncit and what to do next', () => {
+    renderRow({ venue_approval_status: 'DECLINED', host_venue: { name: 'Chai Courtyard' } });
+    expect(screen.getByTestId('host-pod-approval-p1')).toHaveTextContent('Venue not approved');
+    expect(screen.getByText(/Fix this venue, pick another one, or use a Duncit venue/)).toBeInTheDocument();
+  });
+});

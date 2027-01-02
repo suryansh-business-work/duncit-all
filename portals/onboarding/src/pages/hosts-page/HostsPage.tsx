@@ -83,11 +83,13 @@ export default function HostsPage() {
         saveError={review.saveError}
         dismissError={review.dismissError}
         defaultCommissionPct={review.defaultCommissionPct}
+        defaultOwnVenuePct={review.defaultOwnVenuePct}
         surveyCategory={review.surveyCategory}
         onClose={review.closeReview}
         onApprove={review.doApprove}
         onReject={review.doReject}
         onSaveCommission={review.saveCommission}
+        onSaveOwnCommission={review.saveOwnCommission}
         onSaveCategories={review.saveCategories}
         onLimitSaved={refresh}
         savingCategories={review.savingCategories}

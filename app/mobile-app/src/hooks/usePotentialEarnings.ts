@@ -40,7 +40,7 @@ interface Answer {
  * panel. The SERVER bills payable spots (total − 1, because the host's own seat
  * is free), so nothing is multiplied here. Skips pods with nothing billable — a
  * free pod, or a 1-spot pod that is only the host's own free seat. `venue` null
- * prices the pod with no venue.
+ * prices the pod with no venue; `ownVenue` at the host's own-venue commission.
  *
  * A projection only counts while it answers the inputs on screen: a new price,
  * spot count or venue term hides the old one at once (`isLoading` until the new
@@ -51,6 +51,7 @@ export function usePotentialEarnings(
   noOfSpots: number,
   venueId: string | null,
   venue: EarningsVenueArgs | null,
+  ownVenue = false,
 ) {
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -75,6 +76,7 @@ export function usePotentialEarnings(
     commissionAtMin,
     offerModel,
     hours,
+    ownVenue,
     attempt,
   ]);
 
@@ -103,6 +105,8 @@ export function usePotentialEarnings(
           venue_commission_on_top: commissionOnTop,
           ...atMinimum,
           ...booking,
+          // Priced at the host's own-venue commission, with no venue to pay.
+          ...(ownVenue ? { own_venue: true } : {}),
         },
         { auth: true },
       )
@@ -131,6 +135,7 @@ export function usePotentialEarnings(
     commissionAtMin,
     offerModel,
     hours,
+    ownVenue,
   ]);
 
   const current = !idle && answer?.key === key ? answer : null;

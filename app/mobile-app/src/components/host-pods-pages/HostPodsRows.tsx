@@ -1,4 +1,4 @@
-import { coverImageUrl, hasVenueChat } from '@duncit/utils';
+import { coverImageUrl, hasVenueChat, ownVenueRowCopy } from '@duncit/utils';
 
 import { HostPodRow } from '@/components/host-manage/HostPodRow';
 import { VenueRequestReach } from '@/components/host-manage/HostPodsSection/VenueRequestReach';
@@ -20,6 +20,13 @@ interface RowProps extends PodRowHandlers {
 /** One pod on Your Pods or Draft Pods — the row the old Hosts Management list drew. */
 export function YourPodRow({ pod, onOpen, onActions }: Readonly<RowProps>) {
   const { t } = useTranslation();
+  // A pod at the host's own venue waits on Duncit, not on a venue.
+  const own = ownVenueRowCopy(pod, t);
+  const chip = venueOfferChip(
+    pod.venue_approval_status,
+    pod.venue_offer_status,
+    t('mweb.venueOffer.status.countered'),
+  );
   return (
     <HostPodRow
       id={pod.id}
@@ -29,12 +36,10 @@ export function YourPodRow({ pod, onOpen, onActions }: Readonly<RowProps>) {
       typeLabel={podTypeLabel(pod.pod_type)}
       free={pod.pod_type === 'FREE'}
       cover={coverImageUrl(pod.pod_images_and_videos)}
-      approval={venueOfferChip(
-        pod.venue_approval_status,
-        pod.venue_offer_status,
-        t('mweb.venueOffer.status.countered'),
-      )}
-      rejectedNote={isVenueRejected(pod.venue_approval_status) ? VENUE_REJECTED_NOTE : null}
+      approval={own && chip ? { ...chip, label: own.status } : chip}
+      rejectedNote={
+        isVenueRejected(pod.venue_approval_status) ? (own?.note ?? VENUE_REJECTED_NOTE) : null
+      }
       onOpen={() => onOpen(pod)}
       onActions={() => onActions(pod)}
     />
@@ -49,9 +54,16 @@ export function YourPodRow({ pod, onOpen, onActions }: Readonly<RowProps>) {
 export function RequestedPodRow({ pod, onOpen, onActions }: Readonly<RowProps>) {
   const { t } = useTranslation();
   const rejected = isVenueRejected(pod.venue_approval_status);
-  const reason = pod.venue_decline_reason
+  const declineReason = pod.venue_decline_reason
     ? t('studioMenu.pods.declineReason', { vars: { reason: pod.venue_decline_reason } })
     : null;
+  const own = ownVenueRowCopy(pod, t);
+  const reason = own ? own.reason : declineReason;
+  const chip = venueOfferChip(
+    pod.venue_approval_status,
+    pod.venue_offer_status,
+    t('mweb.venueOffer.status.countered'),
+  );
   return (
     <VenueRequestRow
       id={pod.id}
@@ -59,15 +71,13 @@ export function RequestedPodRow({ pod, onOpen, onActions }: Readonly<RowProps>) 
       typeLabel={podTypeLabel(pod.pod_type)}
       free={pod.pod_type === 'FREE'}
       cover={coverImageUrl(pod.pod_images_and_videos)}
-      venueName={pod.place_label ?? pod.zone_name ?? '—'}
+      venueName={own?.venueName ?? pod.place_label ?? pod.zone_name ?? '—'}
       requestedOn={formatWhen(pod.created_at)}
       eventDate={formatWhen(pod.pod_date_time)}
-      approval={venueOfferChip(
-        pod.venue_approval_status,
-        pod.venue_offer_status,
-        t('mweb.venueOffer.status.countered'),
-      )}
-      rejectedNote={rejected ? [reason, VENUE_REJECTED_NOTE].filter(Boolean).join('\n') : null}
+      approval={own && chip ? { ...chip, label: own.status } : chip}
+      rejectedNote={
+        rejected ? [reason, own?.note ?? VENUE_REJECTED_NOTE].filter(Boolean).join('\n') : null
+      }
       footer={hasVenueChat(pod) ? <VenueRequestReach podId={pod.id} /> : null}
       onOpen={() => onOpen(pod)}
       onActions={() => onActions(pod)}

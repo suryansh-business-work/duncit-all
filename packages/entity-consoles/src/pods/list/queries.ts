@@ -95,6 +95,8 @@ export interface PodRow extends PodVisibilityFields {
   is_deleted?: boolean | null;
   venue_approval_status?: string | null;
   venue_slot_id?: string | null;
+  /** Set when the pod is at the host's own venue, reviewed by Duncit rather than a venue. */
+  host_venue?: { name: string } | null;
   /** The auto-cancel sweep's standing verdict; null is "no risk". Tints the row red. */
   cancellation_risk?: { at_risk: boolean; shortfall: number; spots_needed?: number | null } | null;
 }
@@ -111,6 +113,7 @@ const POD_ROW_FIELDS = gql`
     venue_id
     venue_slot_id
     venue_approval_status
+    host_venue { name }
     is_deleted
     is_hidden
     hidden_by_club

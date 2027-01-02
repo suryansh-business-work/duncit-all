@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from '@mui/material';
 import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
 import { DuncitButton } from '@duncit/buttons';
-import { formatStatementMoney } from '@duncit/utils';
+import { formatStatementMoney, isOwnVenuePod } from '@duncit/utils';
 import { usePricing } from '../../../hooks/usePricing';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { useDateFormat } from '../../../utils/dateFormat';
@@ -27,9 +27,11 @@ export default function PodSummaryCard({ form, venues, onEdit }: Readonly<Props>
   const venue = venues.find((entry) => entry.id === form.watch('venue_id'));
   const amount = Number(form.watch('pod_amount')) || 0;
   const price = form.watch('pod_type') === 'FREE' ? t('mweb.createPod.summaryFree') : formatStatementMoney(amount, currency);
+  const ownVenue = isOwnVenuePod({ pod_mode: form.watch('pod_mode'), venue_source: form.watch('venue_source') });
+  const place = ownVenue ? form.watch('own_venue_name').trim() : (venue?.venue_name ?? form.watch('meeting_platform'));
   const when = [formatDateTime(start), end ? formatTime(end) : ''].filter(Boolean).join(' – ');
   const what = [
-    venue?.venue_name ?? form.watch('meeting_platform'),
+    place,
     t('mweb.createPod.summaryGuests', { vars: { count: Number(form.watch('no_of_spots')) || 0 } }),
     price,
   ]
@@ -45,8 +47,8 @@ export default function PodSummaryCard({ form, venues, onEdit }: Readonly<Props>
         <EventOutlinedIcon fontSize="small" />
       </Box>
       <Stack sx={{ flex: 1, minWidth: 0 }}>
-        <Typography noWrap sx={{ fontSize: '0.875rem', fontWeight: 600 }}>{when}</Typography>
-        <Typography noWrap variant="caption" sx={{ color: 'text.secondary' }}>{what}</Typography>
+        <Typography sx={{ fontSize: '0.875rem', fontWeight: 600 }}>{when}</Typography>
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>{what}</Typography>
       </Stack>
       <DuncitButton data-testid="create-pod-summary-edit" variant="text" size="small" onClick={onEdit}>
         {t('mweb.createPod.summaryEdit')}

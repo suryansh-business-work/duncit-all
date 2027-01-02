@@ -129,3 +129,20 @@ describe('VenueRequestRow', () => {
     expect(handlers.onRequestChange).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('VenueRequestRow for an external venue', () => {
+  const external = { host_venue: { name: 'Chai Courtyard' } };
+
+  it('names the venue and says Duncit has it', () => {
+    renderRow(pod(external));
+    const row = screen.getByTestId('venue-request-row-p1');
+    expect(row).toHaveTextContent('Chai Courtyard');
+    expect(screen.getByTestId('venue-request-approval-p1')).toHaveTextContent('With Duncit for review');
+  });
+
+  it('gives Duncit’s reason once rejected', () => {
+    renderRow(pod({ ...external, venue_approval_status: 'DECLINED', venue_decline_reason: 'No photos' }));
+    expect(screen.getByTestId('venue-request-reason-p1')).toHaveTextContent('Reason: No photos');
+    expect(screen.getByTestId('venue-request-approval-p1')).toHaveTextContent('Venue not approved');
+  });
+});

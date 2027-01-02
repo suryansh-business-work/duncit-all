@@ -1,7 +1,7 @@
 import { Link as RouterLink } from 'react-router';
 import { Alert, Box, Chip, Stack, Typography } from '@mui/material';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import { coverImageUrl, hasVenueChat } from '@duncit/utils';
+import { coverImageUrl, hasVenueChat, ownVenueRowCopy } from '@duncit/utils';
 import {
   HostPodActionsMenu,
   VENUE_REJECTED_NOTE,
@@ -37,11 +37,17 @@ export default function VenueRequestRow({
   chatWithVenueLabel,
 }: Readonly<Props>) {
   const { t } = useTranslation();
+  // A pod at the host's own venue waits on Duncit, not on a venue.
+  const own = ownVenueRowCopy(pod, t);
   const approvalChip = venueApprovalChip(pod.venue_approval_status);
   const rejected = isVenueRejected(pod.venue_approval_status);
   const free = pod.pod_type === 'FREE';
   const podPath = pod.club_slug && pod.pod_id ? `/club/${pod.club_slug}/pod/${pod.pod_id}` : '#';
-  const venueName = pod.place_label || pod.zone_name || '—';
+  const venueName = own?.venueName ?? (pod.place_label || pod.zone_name || '—');
+  const declineReason = pod.venue_decline_reason
+    ? t('studioMenu.pods.declineReason', { vars: { reason: pod.venue_decline_reason } })
+    : null;
+  const reason = own ? own.reason : declineReason;
 
   return (
     <Stack data-testid={`venue-request-row-${pod.id}`} spacing={1.5} sx={{ px: 2, py: 2 }}>
@@ -78,7 +84,7 @@ export default function VenueRequestRow({
               {approvalChip && (
                 <Chip
                   data-testid={`venue-request-approval-${pod.id}`}
-                  label={approvalChip.label}
+                  label={own?.status ?? approvalChip.label}
                   color={approvalChip.color}
                   sx={{ height: 24 }}
                 />
@@ -112,13 +118,13 @@ export default function VenueRequestRow({
           icon={<InfoOutlinedIcon fontSize="small" />}
           sx={{ py: 0.25 }}
         >
-          {/* The venue's own words first, when it gave any, then what to do next. */}
-          {pod.venue_decline_reason ? (
+          {/* The reason first, when one was given, then what to do next. */}
+          {reason ? (
             <Box component="span" sx={{ display: 'block', fontWeight: 600 }} data-testid={`venue-request-reason-${pod.id}`}>
-              {t('studioMenu.pods.declineReason', { vars: { reason: pod.venue_decline_reason } })}
+              {reason}
             </Box>
           ) : null}
-          {VENUE_REJECTED_NOTE}
+          {own?.note ?? VENUE_REJECTED_NOTE}
         </Alert>
       )}
       {hasVenueChat(pod) && <VenueRequestReach podId={pod.id} />}

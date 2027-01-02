@@ -41,6 +41,9 @@ export interface PodFormValues extends FreeJustificationValues {
   pod_mode: PodMode;
   venue_id: string;
   venue_slot_id: string;
+  /** An edited pod at its host's own venue: that venue's name, else ''. Such a
+   * pod books no Duncit venue unless one is picked. */
+  host_venue_name: string;
   /** Venue offer: how the host pays the venue (a VenueOfferModel), '' until picked. */
   venue_offer_model: string;
   /** Venue offer: the amount typed for that option, in rupees ('' until typed). */
@@ -321,6 +324,7 @@ export const blankPodFormValues: PodFormValues = {
   pod_mode: 'PHYSICAL',
   venue_id: '',
   venue_slot_id: '',
+  host_venue_name: '',
   venue_offer_model: '',
   venue_offer_rate: '',
   venue_offer_offerings: '',

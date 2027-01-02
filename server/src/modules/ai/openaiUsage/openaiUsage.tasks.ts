@@ -656,6 +656,12 @@ export const OPENAI_TASKS = {
     description: 'Lists improvement ideas from a venue\'s last 90 days of Duncit feedback, when the venue asks. The same feedback answers from the saved result.',
     when_off: 'The dashboard shows the categories to improve, worked out without AI.',
   },
+  'host_venue.existence_check': {
+    label: 'External venue existence check',
+    module: 'Pods',
+    description: "Scores how likely it is that an external venue exists, from what the host typed and web search results. A person still decides.",
+    when_off: 'External venue reviews show no AI confidence; the Google check and the manual review keep working.',
+  },
   'table.ai_search': {
     label: 'Table search: understand the words',
     module: 'Platform',

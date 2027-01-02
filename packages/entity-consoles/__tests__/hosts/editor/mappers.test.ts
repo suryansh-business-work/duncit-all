@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  hostRateChanges,
   hostToValues,
   valuesToHostCategories,
   valuesToHostStep1,
@@ -71,6 +72,30 @@ describe('hostToValues', () => {
     expect(values.categories[0].sub_id).toBe('');
     // The names survive so the row still says what it was approved under.
     expect(values.categories[0].sub_name).toBe('Catan Night');
+  });
+
+  it('reads the own-venue commission apart from the Duncit venue one', () => {
+    expect(hostToValues({ ...hostRecord, own_venue_commission_override: 18 }).own_venue_commission_pct).toBe('18');
+    expect(hostToValues({ ...hostRecord, own_venue_commission_override: 0 }).own_venue_commission_pct).toBe('0');
+    expect(hostToValues(hostRecord).own_venue_commission_pct).toBe('');
+  });
+
+  it('reports only the commissions that moved', () => {
+    const stored = hostToValues(hostRecord);
+    const user_id = hostRecord.user_id;
+    expect(hostRateChanges(stored, hostRecord)).toBeNull();
+    expect(hostRateChanges({ ...stored, own_venue_commission_pct: '18' }, hostRecord)).toEqual({
+      user_id,
+      own_venue_commission_pct: 18,
+    });
+    expect(hostRateChanges({ ...stored, host_commission_pct: '', own_venue_commission_pct: '20' }, hostRecord)).toEqual({
+      user_id,
+      host_commission_pct: null,
+      exact: true,
+      own_venue_commission_pct: 20,
+    });
+    // A new host has nothing stored: empty fields follow the default, so nothing is sent.
+    expect(hostRateChanges({ ...stored, host_commission_pct: '' }, null)).toBeNull();
   });
 
   it('reads an explicit 0 commission as 0, apart from an unset one', () => {

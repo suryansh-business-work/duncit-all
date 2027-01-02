@@ -567,6 +567,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:clubAdminProfilesTable',
       'QUERY:defaultClubAdminCommissionPct',
       'QUERY:defaultHostCommissionPct',
+      'QUERY:defaultOwnVenueCommissionPct',
       'QUERY:defaultProductCommissionPct',
       'QUERY:defaultVenueCommissionPct',
       'QUERY:ecommBrands',

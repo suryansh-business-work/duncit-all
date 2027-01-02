@@ -20,6 +20,8 @@ export interface EarningsPreviewInput {
   isPhysical: boolean;
   /** A FREE pod is the only pod allowed to carry no ticket price. */
   isFree: boolean;
+  /** At the host's own venue: nothing is paid to a venue and Duncit takes the own-venue rate. */
+  ownVenue?: boolean;
 }
 
 export interface EarningsPreview extends EarningsPreviewInput {
@@ -95,7 +97,7 @@ function venueArgsOf(hasVenue: boolean, slotPrice: number | null, offerEarnings:
  * never a block. mWeb + native apply the identical rule (rule 27).
  */
 export function useEarningsPreview(input: Readonly<EarningsPreviewInput>): EarningsPreview {
-  const { slotPrice, offerEarnings, podAmount, noOfSpots, venueId, isPhysical, isFree } = input;
+  const { slotPrice, offerEarnings, podAmount, noOfSpots, venueId, isPhysical, isFree, ownVenue } = input;
   const sent = useDebouncedInputs(podAmount, noOfSpots);
   const hasVenue = isPhysical && slotPrice !== null;
   const { data, loading, error, refetch } = useQuery<{ potentialPodEarnings: EarningsProjection }>(POTENTIAL_POD_EARNINGS, {
@@ -104,6 +106,7 @@ export function useEarningsPreview(input: Readonly<EarningsPreviewInput>): Earni
       no_of_spots: sent.noOfSpots,
       venue_id: hasVenue ? venueId : null,
       ...venueArgsOf(hasVenue, slotPrice, offerEarnings),
+      ...(ownVenue ? { own_venue: true } : {}),
     },
     // A free pod has no calculation at all — its ₹0 would skip the query
     // anyway, but the debounced copy still holds the old price for 400ms after
@@ -121,9 +124,10 @@ export function useEarningsPreview(input: Readonly<EarningsPreviewInput>): Earni
   // types a price — ₹0 is never assumed on their behalf.
   const priceMissing = !isFree && podAmount <= 0;
   const settled = ready && noOfSpots > 1 && !stale && !loading;
-  // A physical pod always books a venue: until its cost is known (the offer's
-  // quote, the held slot's price) an answer without it is not this pod's.
-  const venueKnown = !isPhysical || hasVenue;
+  // A physical pod books a venue: until its cost is known (the offer's quote,
+  // the held slot's price) an answer without it is not this pod's. The host's
+  // own venue costs the pod nothing.
+  const venueKnown = !isPhysical || hasVenue || Boolean(ownVenue);
   const fresh = settled && venueKnown && !error && projection !== undefined;
 
   return {

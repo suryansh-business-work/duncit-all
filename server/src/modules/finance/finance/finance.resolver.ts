@@ -18,6 +18,9 @@ import {
   updateGstRegistration,
 } from './gstRegistration';
 import { getGstSetup, updateGstSetup, type GstSetupInput } from './gstSetup';
+import { logs } from '@observability/log';
+import { requireOwnVenueCommission } from '@modules/venues/hostVenue/hostVenue.rates';
+import { getPodShopOrdering } from './podShopOrdering';
 import { paymentReleaseService } from './paymentRelease.service';
 import { paymentReleaseGroupService } from './paymentReleaseGroup.service';
 import { computePodSettlement, venueUsageOf } from './settlement.service';
@@ -87,6 +90,7 @@ const toPub = (d: IFinanceSettings) => ({
   gst_pct: d.gst_pct,
   default_host_share_pct: d.default_host_share_pct,
   default_host_commission_pct: d.default_host_commission_pct,
+  default_own_venue_commission_pct: d.default_own_venue_commission_pct ?? null,
   default_venue_share_pct: d.default_venue_share_pct,
   default_venue_commission_pct: d.default_venue_commission_pct,
   // A settings document written before the switches reads Inclusive.
@@ -122,6 +126,19 @@ const toPub = (d: IFinanceSettings) => ({
   updated_at: d.updated_at.toISOString(),
 });
 
+const HOST_RATE_FIELDS = ['default_host_commission_pct', 'default_own_venue_commission_pct'] as const;
+
+/** Who moved what Duncit takes from hosts, and from what to what. */
+function logHostRateChange(actorUserId: string, before: IFinanceSettings, after: IFinanceSettings): void {
+  const rates = (settings: IFinanceSettings) =>
+    Object.fromEntries(HOST_RATE_FIELDS.map((field) => [field, settings[field] ?? null]));
+  logs.server.info('finance', 'hostCommissionRates', {
+    actor_user_id: actorUserId,
+    before: rates(before),
+    after: rates(after),
+  });
+}
+
 function validatePctInputs(input: any) {
   if (input.platform_fee_pct !== undefined && (input.platform_fee_pct < 0 || input.platform_fee_pct > 50))
     throw new GraphQLError('platform_fee_pct must be between 0 and 50', { extensions: { code: 'BAD_USER_INPUT' } });
@@ -130,6 +147,7 @@ function validatePctInputs(input: any) {
   const pctFields = [
     'default_host_share_pct',
     'default_host_commission_pct',
+    'default_own_venue_commission_pct',
     'default_venue_share_pct',
     'default_venue_commission_pct',
     'default_product_commission_pct',
@@ -149,6 +167,21 @@ function validatePctInputs(input: any) {
       throw new GraphQLError(`${field} must be between 0 and 100`, { extensions: { code: 'BAD_USER_INPUT' } });
     }
   }
+}
+
+function assertHostRate(field: string, pct: number | null | undefined): void {
+  if (pct != null && (!Number.isFinite(pct) || pct < 0 || pct > 100)) {
+    throw new GraphQLError(`${field} must be between 0 and 100`, { extensions: { code: 'BAD_USER_INPUT' } });
+  }
+}
+
+/** The own-venue commission a preview is priced at; null for a Duncit venue. */
+async function ownVenuePreviewRate(userId: string, ownVenue?: boolean | null, venueId?: string | null) {
+  if (!ownVenue) return null;
+  if (venueId) {
+    throw new GraphQLError('A pod at an external venue has no Duncit venue', { extensions: { code: 'BAD_USER_INPUT' } });
+  }
+  return requireOwnVenueCommission(userId);
 }
 
 /**
@@ -213,6 +246,11 @@ export const financeResolvers = {
       const doc = await getFinanceSettings();
       return doc.default_host_commission_pct;
     },
+    defaultOwnVenueCommissionPct: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      requireRole(ctx, COMMISSION_DEFAULT_READ);
+      const doc = await getFinanceSettings();
+      return doc.default_own_venue_commission_pct ?? null;
+    },
     defaultVenueCommissionPct: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       requireRole(ctx, COMMISSION_DEFAULT_READ);
       const doc = await getFinanceSettings();
@@ -251,6 +289,7 @@ export const financeResolvers = {
       requireRole(ctx, FINANCE_READ);
       return getGstSetup();
     },
+    podShopOrdering: async () => getPodShopOrdering(),
     publicFinanceSettings: async () => {
       const doc = await getFinanceSettings();
       return {
@@ -340,6 +379,7 @@ export const financeResolvers = {
         venue_commission_on_top_at_min?: number | null;
         venue_offer_model?: string | null;
         venue_hours?: number | null;
+        own_venue?: boolean | null;
       },
       ctx: GraphQLContext
     ) => {
@@ -363,7 +403,11 @@ export const financeResolvers = {
               commissionOnTop: args.venue_commission_on_top_at_min ?? null,
             }
           : null,
-        { model: args.venue_offer_model ?? null, hours: args.venue_hours ?? null }
+        {
+          model: args.venue_offer_model ?? null,
+          hours: args.venue_hours ?? null,
+          hostCommissionPct: await ownVenuePreviewRate(user.id, args.own_venue, args.venue_id),
+        }
       );
     },
     adminPotentialPodEarnings: async (
@@ -401,7 +445,7 @@ export const financeResolvers = {
       ),
     suggestedTicketPrices: async (
       _p: unknown,
-      args: { no_of_spots: number; venue_id?: string | null; venue_amount?: number | null },
+      args: { no_of_spots: number; venue_id?: string | null; venue_amount?: number | null; own_venue?: boolean | null },
       ctx: GraphQLContext
     ) => {
       const user = requireAuth(ctx);
@@ -410,7 +454,8 @@ export const financeResolvers = {
         user.id,
         args.no_of_spots,
         args.venue_id ?? null,
-        args.venue_amount ?? null
+        args.venue_amount ?? null,
+        await ownVenuePreviewRate(user.id, args.own_venue, args.venue_id)
       );
     },
     myHostEarningsSummary: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
@@ -448,6 +493,8 @@ export const financeResolvers = {
       // Fees, shares and payout rules apply to every city at once.
       assertPlatformFinanceWrite(ctx, ADMIN_RW);
       const input = withoutNulls(args.input);
+      // The one field where null means something: it stops offering own-venue pods.
+      if (args.input.default_own_venue_commission_pct === null) input.default_own_venue_commission_pct = null;
       validatePctInputs(input);
       validatePayoutInputs(input);
       if (input.business_gstin !== undefined) {
@@ -473,11 +520,14 @@ export const financeResolvers = {
           }
         }
       }
+      const ratesChanged = HOST_RATE_FIELDS.some((field) => set[field] !== undefined);
+      const previous = ratesChanged ? await getFinanceSettings() : null;
       const doc = await FinanceSettingsModel.findOneAndUpdate(
         { singleton_key: 'finance' },
         { $set: set },
         { new: true, upsert: true, setDefaultsOnInsert: true }
       );
+      if (previous) logHostRateChange(actor.id, previous, doc);
       return toPub(doc);
     },
     updateFoodTaxDefaults: async (
@@ -533,7 +583,12 @@ export const financeResolvers = {
     },
     setHostDeductions: async (
       _p: unknown,
-      args: { user_id: string; host_commission_pct?: number | null; exact?: boolean | null },
+      args: {
+        user_id: string;
+        host_commission_pct?: number | null;
+        exact?: boolean | null;
+        own_venue_commission_pct?: number | null;
+      },
       ctx: GraphQLContext
     ) => {
       // Finance + the Onboarding console (Onboarded Hosts) manage host commission.
@@ -545,15 +600,16 @@ export const financeResolvers = {
       // A city admin sets the commission of their own city's hosts only.
       await assertUserFinanceScope(ctx, allowed, args.user_id);
       const pct = args.host_commission_pct;
-      if (pct != null && (!Number.isFinite(pct) || pct < 0 || pct > 100)) {
-        throw new GraphQLError('host_commission_pct must be between 0 and 100', {
-          extensions: { code: 'BAD_USER_INPUT' },
-        });
-      }
+      assertHostRate('host_commission_pct', pct);
+      const ownPct = args.own_venue_commission_pct;
+      assertHostRate('own_venue_commission_pct', ownPct);
       // Without `{ new: true }` this answers with the PRE-update document,
       // which is exactly the before-image the user change log diffs against.
       const before = await UserModel.findByIdAndUpdate(args.user_id, {
-        $set: commissionSet('finance.host_commission_pct', 'finance.host_commission_zero', commissionWrite(pct, args.exact)),
+        $set: {
+          ...commissionSet('finance.host_commission_pct', 'finance.host_commission_zero', commissionWrite(pct, args.exact)),
+          ...(ownPct === undefined ? {} : { 'finance.own_venue_commission_pct': ownPct }),
+        },
       });
       if (!before) throw new GraphQLError('User not found', { extensions: { code: 'NOT_FOUND' } });
       await userAuditService.record({

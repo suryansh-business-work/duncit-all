@@ -181,7 +181,7 @@ export async function cancellationForPod(podId: string) {
   if (!Types.ObjectId.isValid(podId)) return none;
   const pod = await PodModel.findById(podId)
     .setOptions({ includeDeleted: true })
-    .select('deleted_at venue_approval_status updated_at')
+    .select('deleted_at venue_approval_status updated_at host_venue.name')
     .lean();
   if (!pod) return none;
 
@@ -199,9 +199,11 @@ export async function cancellationForPod(podId: string) {
     .select('source created_at')
     .lean();
 
+  // A host's own venue is refused by Duncit; there is no venue to name.
+  const refusedBy: PodCancelActorKind = (pod as { host_venue?: unknown }).host_venue ? 'ADMIN' : 'VENUE';
   const cancelledBy: PodCancelActorKind = deleted
     ? KIND_BY_DELETE_SOURCE[(audit as { source?: string })?.source ?? ''] ?? 'SYSTEM'
-    : 'VENUE';
+    : refusedBy;
 
   return {
     cancelled_by: cancelledBy,

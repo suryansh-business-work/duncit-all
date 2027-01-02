@@ -1,5 +1,6 @@
 import { useLocation, useParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
+import type { HostVenueView } from '@duncit/utils';
 import { CHECKOUT_POD, type CheckoutState } from '../queries';
 import { useCheckoutSession } from '../useCheckoutSession';
 import { useCheckoutRentals } from '../../pod-rent/useCheckoutRentals';
@@ -11,6 +12,8 @@ export interface CheckoutPodRecord {
   pod_amount?: number | null;
   pod_mode?: string | null;
   venue_id?: string | null;
+  /** Set for a pod at its host's own venue: checkout warns before payment. */
+  host_venue?: HostVenueView | null;
   pod_date_time?: string | null;
   /** Whether to read the member's Smart Incentive at all (usePodCheckoutBill). */
   smart_incentive_enabled?: boolean | null;

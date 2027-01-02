@@ -64,6 +64,13 @@ const renderCell = (field: string, pod: PodRow, deps: Partial<PodsColumnDeps> = 
   return render(<>{col.cellRenderer(pod)}</>);
 };
 
+describe('buildPodsColumns / place', () => {
+  it("names a pod at the host's own venue by what the host entered, not by its city", () => {
+    expect(valueOf('place', makePod({ host_venue: { name: 'The Terrace Room' } }))).toBe('The Terrace Room');
+    expect(valueOf('place', makePod())).toBe('Loc<loc1>');
+  });
+});
+
 describe('buildPodsColumns / column set', () => {
   it('builds the default column set in order, without the products column', () => {
     const fields = buildPodsColumns(makeDeps()).map((c) => c.field);
@@ -168,6 +175,11 @@ describe('buildPodsColumns / value getters', () => {
   it('falls back to the location name when a physical pod has no venue', () => {
     expect(valueOf('place', makePod({ venue_id: null, location_id: 'loc7' }))).toBe('Loc<loc7>');
     expect(valueOf('place', makePod({ venue_id: null, location_id: null }))).toBe('Loc<>');
+  });
+
+  it('names the external venue of a pod that books none on Duncit', () => {
+    const pod = makePod({ venue_id: null, location_id: 'loc1', host_venue: { name: 'Chai Courtyard' } } as never);
+    expect(valueOf('place', pod)).toBe('Chai Courtyard');
   });
 
   it('formats the pod date and dashes an empty one', () => {
@@ -443,6 +455,9 @@ describe('buildPodsColumns / status chips', () => {
       statusText(makePod({ cancellation_risk: { at_risk: true, shortfall: 100 }, is_active: true })),
     ).toBe('admin.pods.cancellationRisk');
     expect(statusText(makePod({ venue_approval_status: 'PENDING' }))).toBe('admin.podsDashboard.awaitingVenue');
+    expect(statusText(makePod({ venue_approval_status: 'PENDING', host_venue: { name: 'The Terrace Room' } }))).toBe(
+      'admin.podsDashboard.awaitingVenueReview',
+    );
     expect(statusText(makePod({ venue_approval_status: 'DECLINED' }))).toBe('admin.pods.venueRejected');
     expect(statusText(makePod({ is_active: false }))).toBe('admin.pods.draft');
   });

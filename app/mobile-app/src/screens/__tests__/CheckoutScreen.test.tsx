@@ -152,6 +152,14 @@ describe('CheckoutScreen', () => {
     expect(screen.getByText('+91 9000000000')).toBeOnTheScreen();
   });
 
+  it('warns before payment that the pod is at an external venue', () => {
+    const host_venue = { name: 'Chai Courtyard', image_urls: ['https://img/a.jpg'] };
+    mockedCheckout.mockReturnValue(baseHook({ pod: { ...pod, host_venue } }));
+    renderWithProviders(<CheckoutScreen />);
+    expect(screen.getByTestId('external-venue-notice')).toBeOnTheScreen();
+    expect(screen.queryByLabelText('Photo of Chai Courtyard')).toBeNull();
+  });
+
   it('shows a spinner in the contact card while the profile is still loading', () => {
     mockedCheckout.mockReturnValue(baseHook({ me: null, isLoading: true }));
     renderWithProviders(<CheckoutScreen />);

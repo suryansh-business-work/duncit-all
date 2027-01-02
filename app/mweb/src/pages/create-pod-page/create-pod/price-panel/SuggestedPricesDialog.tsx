@@ -24,6 +24,8 @@ interface Props {
   venueId: string | null;
   venueAmount: number | null;
   symbol: string;
+  /** Priced at the host's own venue. */
+  ownVenue?: boolean;
 }
 
 /**
@@ -39,12 +41,13 @@ export default function SuggestedPricesDialog({
   venueId,
   venueAmount,
   symbol,
+  ownVenue,
 }: Readonly<Props>) {
   const theme = useTheme();
   const { t } = useTranslation();
   const fullScreen = useMediaQuery(theme.breakpoints.down('sm'));
   const { data, loading, error } = useQuery<any>(SUGGESTED_TICKET_PRICES, {
-    variables: { no_of_spots: noOfSpots, venue_id: venueId, venue_amount: venueAmount },
+    variables: { no_of_spots: noOfSpots, venue_id: venueId, venue_amount: venueAmount, ...(ownVenue ? { own_venue: true } : {}) },
     skip: !open,
     fetchPolicy: 'cache-and-network',
   });

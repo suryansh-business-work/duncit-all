@@ -1,7 +1,7 @@
 import { Link as RouterLink } from 'react-router';
 import { Alert, Box, Chip, Stack, Typography } from '@mui/material';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import { coverImageUrl } from '@duncit/utils';
+import { coverImageUrl, ownVenueRowCopy } from '@duncit/utils';
 import {
   HostPodActionsMenu,
   VENUE_REJECTED_NOTE,
@@ -38,6 +38,8 @@ export default function HostPodRow({
   chatWithVenueLabel,
 }: Readonly<Props>) {
   const { t } = useTranslation();
+  // A pod at the host's own venue waits on Duncit, not on a venue.
+  const own = ownVenueRowCopy(pod, t);
   const approvalChip = venueApprovalChip(pod.venue_approval_status);
   const rejected = isVenueRejected(pod.venue_approval_status);
   const free = pod.pod_type === 'FREE';
@@ -80,7 +82,7 @@ export default function HostPodRow({
               {approvalChip && (
                 <Chip
                   data-testid={`host-pod-approval-${pod.id}`}
-                  label={approvalChip.label}
+                  label={own?.status ?? approvalChip.label}
                   color={approvalChip.color}
                   sx={{ height: 24 }}
                 />
@@ -110,7 +112,7 @@ export default function HostPodRow({
           icon={<InfoOutlinedIcon fontSize="small" />}
           sx={{ py: 0.25 }}
         >
-          {VENUE_REJECTED_NOTE}
+          {own?.note ?? VENUE_REJECTED_NOTE}
         </Alert>
       )}
     </Stack>

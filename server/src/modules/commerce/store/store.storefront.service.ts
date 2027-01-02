@@ -118,6 +118,7 @@ export async function publicSettingsOut(s: IStoreSettings) {
     about_html: s.about_html,
     social_links: s.social_links.map((l) => ({ label: l.label, url: l.url })),
     payment_badges: (s.payment_badges ?? []).map((b) => ({ label: b.label, image_url: b.image_url })),
+    meta_pixel_id: s.meta_pixel_id ?? '',
     home_greeting: s.home_greeting ?? '',
     nav_links: (s.nav_links ?? []).map((l) => ({ label: l.label, link: l.link })),
     footer_links: (s.footer_links ?? []).map((l) => ({ label: l.label, link: l.link })),
@@ -315,6 +316,7 @@ async function resolveSection(section: Doc) {
       };
     }
     case 'PRODUCT_FEATURE':
+    case 'PACK_VALUE':
       return { ...base, products: await storeCatalogService.productsByIds((section.product_ids ?? []).slice(0, 1).map(String)) };
     case 'HERO_SLIDER':
     case 'PROMO_BANNERS':

@@ -239,6 +239,12 @@ export const PHYSICAL_GIFT_CARD_PASSCODE = /^\d{16}$/;
 export const GA_MEASUREMENT_ID = /^G-[A-Z\d]{6,16}$/;
 
 /**
+ * A Meta Pixel (dataset) ID — the digits Meta Events Manager shows for it. The
+ * pet store's console and server check it before the store loads the pixel.
+ */
+export const META_PIXEL_ID = /^\d{8,20}$/;
+
+/**
  * One DNS label — letters, digits and inner hyphens, 1–63 characters, never
  * starting or ending on a hyphen. The hyphen rules sit in a lookahead and a
  * lookbehind so the body is one character class and the pattern can never
@@ -728,3 +734,6 @@ export const isDatabaseCopyName = (v) => DATABASE_COPY_NAME.test(v);
  * a combining mark or a digit. For `split`, so a slug keeps Hindi and accented words whole.
  */
 export const WORD_SEPARATORS = /[^\p{L}\p{M}\p{N}]+/u;
+
+/** The weight written in a pack size's label — `400 g`, `1.5 kg`, `Maroon 3KG`. Group 1 is the number, group 2 the unit. Bounded — linear. */
+export const PACK_WEIGHT = /(\d{1,5}(?:\.\d{1,3})?) ?(kg|g)\b/i;

@@ -59,6 +59,14 @@ function installGtag(measurementId: string): void {
 }
 
 /**
+ * Installs a tag whose ID the page already has (a server that wrote it into the
+ * page), once the visitor allows analytics.
+ */
+export function loadGoogleTag(measurementId: string): void {
+  whenWebConsentAllows('analytics', () => installGtag(measurementId));
+}
+
+/**
  * Asks which tag this website loads and installs it — but only once the
  * visitor has allowed analytics on the consent banner (GDPR / ePrivacy): GA
  * sets cookies and sends the visitor's address to Google, so nothing of it is

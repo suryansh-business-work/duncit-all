@@ -98,10 +98,21 @@ function sendVideo(req: IncomingMessage, res: ServerResponse, file: Buffer, type
   return sendBody(req, res, file.subarray(from, to + 1), type, cache, { 'Accept-Ranges': 'bytes', 'Content-Range': ['bytes', `${from}-${to}/${file.length}`].join(' ') }, 206);
 }
 
-/** A built asset: hashed /assets/* never change under their name; everything else revalidates. */
+/**
+ * How long a browser keeps a file. Hashed /assets/* never change under their
+ * name; the store's own pictures a day, then used while they are checked again;
+ * everything else an hour.
+ */
+function cacheOf(urlPath: string): string {
+  if (urlPath.startsWith('/assets/')) return 'public, max-age=31536000, immutable';
+  if (urlPath.startsWith('/store-art/')) return 'public, max-age=86400, stale-while-revalidate=604800';
+  return 'public, max-age=3600';
+}
+
+/** A built asset. */
 export function sendStatic(req: IncomingMessage, res: ServerResponse, file: string, urlPath: string): void {
   const type = TYPES.get(extname(file).slice(1).toLowerCase()) ?? 'application/octet-stream';
-  const cache = urlPath.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'public, max-age=3600';
+  const cache = cacheOf(urlPath);
   const body = readFileSync(file);
   if (type.startsWith('video/')) return sendVideo(req, res, body, type, cache);
   return sendBody(req, res, body, type, cache);

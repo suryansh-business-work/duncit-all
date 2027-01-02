@@ -8,6 +8,7 @@ export {
   type StoreSettings,
   type TextRow,
 } from './settings.types';
+export { ANALYTICS_TAB } from './tabs/analytics';
 export { AUTOSHIP_TAB } from './tabs/autoship';
 export { CHECKOUT_TAB } from './tabs/checkout';
 export { GENERAL_TAB } from './tabs/general';

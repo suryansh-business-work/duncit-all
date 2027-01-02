@@ -64,6 +64,7 @@ function CategoryIconFields({ control, categoryOptions }: Readonly<{ control: Se
 export default function SectionKindFields({ kind, control, collectionOptions, categoryOptions }: Readonly<SectionKindFieldsProps>) {
   const { t } = useTranslation();
   if (kind === 'PRODUCT_FEATURE') return <ProductFeatureFields control={control} />;
+  if (kind === 'PACK_VALUE') return <ProductPicker control={control} name="product_ids" max={1} />;
   if (kind === 'CATEGORY_ICONS') return <CategoryIconFields control={control} categoryOptions={categoryOptions} />;
   if (ITEM_KINDS.has(kind)) return <SectionItemsEditor kind={kind} control={control} />;
   if (kind === 'FLASH_SALE') return <FlashSaleFields control={control} collectionOptions={collectionOptions} />;

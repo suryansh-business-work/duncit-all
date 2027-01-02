@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { makeConsent, writeWebConsent } from '@duncit/utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadGoogleAnalytics } from '../src/google-analytics';
+import { loadGoogleAnalytics, loadGoogleTag } from '../src/google-analytics';
 
 const allowAnalytics = () => writeWebConsent(makeConsent({ analytics: true, marketing: false }));
 
@@ -106,5 +106,17 @@ describe('loadGoogleAnalytics', () => {
     allowAnalytics();
     await settle();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('loadGoogleTag', () => {
+  it('installs the given id only once analytics is allowed, asking the API nothing', () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    loadGoogleTag('G-ABC123');
+    expect(document.head.querySelector('script')).toBeNull();
+    allowAnalytics();
+    expect(document.head.querySelector('script')?.src).toBe('https://www.googletagmanager.com/gtag/js?id=G-ABC123');
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

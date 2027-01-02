@@ -11,6 +11,7 @@ export const SECTION_KIND_KEYS: Record<SectionKind, string> = {
   FLASH_SALE: 'ecommPortal.homePage.kindFlashSale',
   PROMO_BANNERS: 'ecommPortal.homePage.kindPromoBanners',
   PRODUCT_FEATURE: 'ecommPortal.homePage.kindProductFeature',
+  PACK_VALUE: 'ecommPortal.homePage.kindPackValue',
   PET_PODS: 'ecommPortal.homePage.kindPetPods',
   RANGE_SHOWCASE: 'ecommPortal.homePage.kindRangeShowcase',
   BRANDS: 'ecommPortal.homePage.kindBrands',
@@ -40,6 +41,7 @@ export const SECTION_KIND_HINT_KEYS: Record<SectionKind, string> = {
   FLASH_SALE: 'ecommPortal.homePage.hintFlashSale',
   PROMO_BANNERS: 'ecommPortal.homePage.hintPromoBanners',
   PRODUCT_FEATURE: 'ecommPortal.homePage.hintProductFeature',
+  PACK_VALUE: 'ecommPortal.homePage.hintPackValue',
   PET_PODS: 'ecommPortal.homePage.hintPetPods',
   RANGE_SHOWCASE: 'ecommPortal.homePage.hintRangeShowcase',
   BRANDS: 'ecommPortal.homePage.hintBrands',
@@ -126,6 +128,7 @@ export const ITEM_HINT_KEYS: Partial<Record<SectionKind, string>> = {
 export const TITLE_HINT_KEYS: Partial<Record<SectionKind, string>> = {
   FREE_DELIVERY: 'ecommPortal.homePage.freeDeliveryTitleHint',
   PRODUCT_FEATURE: 'ecommPortal.homePage.productFeatureTitleHint',
+  PACK_VALUE: 'ecommPortal.homePage.packValueTitleHint',
 };
 
 /** Kinds that show a chosen set of categories (none chosen = the top level). */

@@ -13,6 +13,7 @@
  * An applied entry matches nothing on the next boot, so entries never need pruning.
  */
 export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
+  'ecommPortal.sections.headerLinksHint': ['Up to {max}. Empty: the menu aisles show automatically.'],
   // Revoke cancellation became Reopen pod: refunded bookings are removed and everyone is told.
   "admin.pods.revokeCancellation": ["Revoke cancellation"],
   "admin.pods.revokeCancellationTitle": ["Revoke this cancellation?"],
@@ -983,4 +984,6 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "mweb.meta.podOrdering.title": ["How pods are ordered"],
   "mweb.podOrdering.intro": ["This is what decides what you see first. In each list, the main reason comes first."],
   "mweb.podOrdering.ads": ["Ads"],
+  // The header search is a slim pill, so its hint is short.
+  "ecommStore.search.placeholder": ["Search food, toys, brands…"],
 };

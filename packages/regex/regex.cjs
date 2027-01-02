@@ -184,6 +184,12 @@ const PHYSICAL_GIFT_CARD_PASSCODE = /^\d{16}$/;
  */
 const GA_MEASUREMENT_ID = /^G-[A-Z\d]{6,16}$/;
 
+/**
+ * A Meta Pixel (dataset) ID — the digits Meta Events Manager shows for it. The
+ * pet store's console and server check it before the store loads the pixel.
+ */
+const META_PIXEL_ID = /^\d{8,20}$/;
+
 /** One DNS label: letters, digits and inner hyphens, 1–63 characters. See regex.mjs for the full note. */
 const HOSTNAME_LABEL = /^(?!-)[a-z\d-]{1,63}(?<!-)$/i;
 
@@ -204,6 +210,8 @@ const URL_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
  * a combining mark or a digit. For `split`, so a slug keeps Hindi and accented words whole.
  */
 const WORD_SEPARATORS = /[^\p{L}\p{M}\p{N}]+/u;
+/** The weight written in a pack size's label — `400 g`, `1.5 kg`, `Maroon 3KG`. Group 1 is the number, group 2 the unit. Bounded — linear. */
+const PACK_WEIGHT = /(\d{1,5}(?:\.\d{1,3})?) ?(kg|g)\b/i;
 /** A Vobiz voice application's name. See regex.mjs for the full note. */
 const VOBIZ_APP_NAME = /^[A-Za-z0-9_-]{1,64}$/;
 const ISO_COUNTRY_CODE = /^[A-Z]{2}$/;
@@ -357,10 +365,12 @@ module.exports = {
   PHYSICAL_GIFT_CARD_NUMBER,
   PHYSICAL_GIFT_CARD_PASSCODE,
   GA_MEASUREMENT_ID,
+  META_PIXEL_ID,
   HOSTNAME_LABEL,
   USERNAME,
   URL_SLUG,
   WORD_SEPARATORS,
+  PACK_WEIGHT,
   VOBIZ_APP_NAME,
   ISO_COUNTRY_CODE,
   ISO_CURRENCY_CODE,

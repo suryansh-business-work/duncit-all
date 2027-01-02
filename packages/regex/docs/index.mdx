@@ -50,6 +50,7 @@ exports:
   - 'PHYSICAL_GIFT_CARD_NUMBER'
   - 'PHYSICAL_GIFT_CARD_PASSCODE'
   - 'GA_MEASUREMENT_ID'
+  - 'META_PIXEL_ID'
   - 'HOSTNAME_LABEL'
   - 'USERNAME'
   - 'URL_SLUG'
@@ -282,9 +283,11 @@ above holds for everything you can import.
 | `PHYSICAL_GIFT_CARD_NUMBER` | `/^[1-9]\d{8}$/` | `isPhysicalGiftCardNumber` | a printed gift card's number — `123456789`; 9 digits, first 1–9. The pattern tests the digits-only value; the validator drops every non-digit first |
 | `PHYSICAL_GIFT_CARD_PASSCODE` | `/^\d{16}$/` | `isPhysicalGiftCardPasscode` | the passcode under a printed card's scratch panel — `1234-5678-9012-3456` as printed; 16 digits. Digits-only value, like the card number |
 | `GA_MEASUREMENT_ID` | `/^G-[A-Z\d]{6,16}$/` | — | a GA4 measurement id — `G-V0CTVZFGM0` |
+| `META_PIXEL_ID` | `/^\d{8,20}$/` | — | a Meta Pixel (dataset) ID — `123456789012345`; digits only |
 | `USERNAME` | `/^(?=.{3,30}$)[a-z0-9]+(?:-[a-z0-9]+)*$/` | `isUsername` | a Duncit @handle — `suryansh-srivastava-7k2f` |
 | `URL_SLUG` | `/^[a-z0-9]+(?:-[a-z0-9]+)*$/` | `isUrlSlug` | a page or post slug — `summer-meetups-2026` |
 | `WORD_SEPARATORS` | `/[^\p{L}\p{M}\p{N}]+/u` | — | what sits between two words in any script — spaces, punctuation, symbols; `split` on it to cut typed text into words. A combining mark stays with its letter, so `लखनऊ में` is two words. The `/search/<words>` address of duncit.com is built with it |
+| `PACK_WEIGHT` | `/(\d{1,5}(?:\.\d{1,3})?) ?(kg\|g)\b/i` | — | the weight in a pack size's label — `400 g`, `1.5 kg`; the pet store's per-kg chart reads it |
 | `VOBIZ_APP_NAME` | `/^[A-Za-z0-9_-]{1,64}$/` | `isVobizAppName` | a Vobiz voice application name — `duncit-prod_crm-calls` |
 | `ISO_COUNTRY_CODE` | `/^[A-Z]{2}$/` | `isIsoCountryCode` | an ISO 3166-1 country — `IN` (Website → Careers → Settings) |
 | `ISO_CURRENCY_CODE` | `/^[A-Z]{3}$/` | `isIsoCurrencyCode` | an ISO 4217 currency — `INR` (Website → Careers, salary) |

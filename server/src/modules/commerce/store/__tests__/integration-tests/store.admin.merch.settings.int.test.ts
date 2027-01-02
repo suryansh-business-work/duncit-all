@@ -1,7 +1,9 @@
 import { Types } from 'mongoose';
 import type { GraphQLContext } from '@context';
 import { EnvEntryModel } from '@modules/platform/envEntry/envEntry.model';
+import { googleAnalyticsService } from '@modules/platform/googleAnalytics/googleAnalytics.service';
 import { storeAdminMerchService as svc } from '../../store.admin.merch.service';
+import { storeAdminResolvers } from '../../store.admin.resolver';
 
 /**
  * The store's settings as the Ecomm portal saves them: every write is
@@ -150,5 +152,51 @@ describe('saveSettings — festive occasions', () => {
     const many = Array.from({ length: 30 }, (_, i) => occasion({ label: `Sale ${i}` }));
     const saved = await svc.saveSettings(operator, { occasions: many });
     expect(saved?.occasions).toHaveLength(24);
+  });
+});
+
+describe('saveSettings — the store analytics tags', () => {
+  const gaField = storeAdminResolvers.StoreSettings.ga_measurement_id;
+  const pixelField = storeAdminResolvers.StoreSettings.meta_pixel_id;
+
+  it('saves a Meta Pixel ID, trims it, and takes it away when blank', async () => {
+    expect((await svc.saveSettings(operator, { meta_pixel_id: ' 123456789012345 ' }))?.meta_pixel_id).toBe('123456789012345');
+    expect(pixelField({ meta_pixel_id: '123456789012345' })).toBe('123456789012345');
+    expect((await svc.saveSettings(operator, { meta_pixel_id: '' }))?.meta_pixel_id).toBe('');
+    expect(pixelField({})).toBe('');
+  });
+
+  it('writes the GA tag to the ECOMM website tag, and blank switches it off keeping the ID', async () => {
+    await svc.saveSettings(operator, { ga_measurement_id: ' g-abc1234567 ' });
+    expect(await googleAnalyticsService.tag('ECOMM')).toBe('G-ABC1234567');
+    await expect(gaField()).resolves.toBe('G-ABC1234567');
+
+    await svc.saveSettings(operator, { ga_measurement_id: '' });
+    await expect(gaField()).resolves.toBe('');
+    const row = (await googleAnalyticsService.list()).find((site) => site.site === 'ECOMM');
+    expect(row).toMatchObject({ measurement_id: 'G-ABC1234567', enabled: false });
+  });
+
+  it('leaves the GA tag alone when the save does not send one, or sends the live one', async () => {
+    await googleAnalyticsService.save({ site: 'ECOMM', measurement_id: 'G-KEEP123456', enabled: true }, 'someone');
+    const before = (await googleAnalyticsService.list()).find((site) => site.site === 'ECOMM')?.updated_at;
+    await svc.saveSettings(operator, { store_name: 'Pets' });
+    await svc.saveSettings(anonymous, { ga_measurement_id: 'G-KEEP123456' });
+    expect((await googleAnalyticsService.list()).find((site) => site.site === 'ECOMM')?.updated_at).toBe(before);
+  });
+
+  it('does nothing for a blank tag when there is none', async () => {
+    await svc.saveSettings(operator, { ga_measurement_id: '' });
+    expect((await googleAnalyticsService.list()).find((site) => site.site === 'ECOMM')?.measurement_id).toBeNull();
+  });
+
+  it.each([
+    [{ ga_measurement_id: 'UA-12345' }, 'GA4 measurement ID'],
+    [{ meta_pixel_id: '12ab' }, 'Meta Pixel ID'],
+  ])('refuses %j and saves nothing', async (bad, message) => {
+    await svc.saveSettings(operator, { store_name: 'Before' });
+    await expect(svc.saveSettings(operator, { ...bad, store_name: 'After' })).rejects.toThrow(message);
+    expect((await svc.settings())?.store_name).toBe('Before');
+    expect(await googleAnalyticsService.tag('ECOMM')).toBeNull();
   });
 });

@@ -7,6 +7,7 @@ import { PageHeader, QueryGuard } from '@duncit/ui';
 import { runAction } from '../../lib/actions';
 import { SAVE_SETTINGS, STORE_SETTINGS } from './queries';
 import SettingsTabForm, {
+  ANALYTICS_TAB,
   AUTOSHIP_TAB,
   CHECKOUT_TAB,
   GENERAL_TAB,
@@ -25,6 +26,7 @@ const TAB_KEYS: Record<SettingsTab, string> = {
   returns: 'ecommPortal.settings.tabReturns',
   autoship: 'ecommPortal.settings.tabAutoship',
   seo: 'ecommPortal.common.seo',
+  analytics: 'ecommPortal.settings.tabAnalytics',
   pages: 'ecommPortal.settings.tabPages',
 };
 
@@ -49,6 +51,8 @@ function SettingsPanel({ tab, ...props }: Readonly<PanelProps & { tab: SettingsT
       return <SettingsTabForm key={tab} spec={AUTOSHIP_TAB} {...props} />;
     case 'seo':
       return <SettingsTabForm key={tab} spec={SEO_TAB} {...props} />;
+    case 'analytics':
+      return <SettingsTabForm key={tab} spec={ANALYTICS_TAB} {...props} />;
     case 'pages':
       return <SettingsTabForm key={tab} spec={PAGES_TAB} {...props} />;
     default:

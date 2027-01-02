@@ -117,6 +117,8 @@ export const PHYSICAL_GIFT_CARD_NUMBER: RegExp;
 export const PHYSICAL_GIFT_CARD_PASSCODE: RegExp;
 /** A GA4 measurement id — `G-` and the stream's alphanumeric suffix (G-XXXXXXXXXX). */
 export const GA_MEASUREMENT_ID: RegExp;
+/** A Meta Pixel (dataset) ID: digits only. */
+export const META_PIXEL_ID: RegExp;
 /** One DNS label: letters, digits and inner hyphens, 1–63 characters, no leading or trailing hyphen. */
 export const HOSTNAME_LABEL: RegExp;
 
@@ -361,3 +363,6 @@ export function isDatabaseCopyName(value: string): boolean;
  * a combining mark or a digit. For `split`, so a slug keeps Hindi and accented words whole.
  */
 export const WORD_SEPARATORS: RegExp;
+
+/** The weight written in a pack size's label — `400 g`, `1.5 kg`, `Maroon 3KG`. Group 1 is the number, group 2 the unit. Bounded — linear. */
+export const PACK_WEIGHT: RegExp;

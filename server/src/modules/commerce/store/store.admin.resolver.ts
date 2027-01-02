@@ -20,6 +20,7 @@ import { storeDashboardService } from './store.dashboard.service';
 import { storeAutoshipService } from './store.autoship.service';
 import { requireRole } from '@middleware/rbac';
 import { requireStoreAdmin, iso, STORE_ADMIN_ROLES } from './store.shared';
+import { googleAnalyticsService } from '@modules/platform/googleAnalytics/googleAnalytics.service';
 
 /**
  * The ecomm portal's resolvers. Every field is gated here, before it reaches a
@@ -67,6 +68,10 @@ const settingsOut = (s: IStoreSettings | null) => {
 };
 
 export const storeAdminResolvers = {
+  StoreSettings: {
+    ga_measurement_id: async () => (await googleAnalyticsService.tag('ECOMM')) ?? '',
+    meta_pixel_id: (s: { meta_pixel_id?: string }) => s.meta_pixel_id ?? '',
+  },
   Query: {
     storeOccasions: occasions(async () => (await storeAdminMerchService.occasions()).map(occasionOut)),
     storeAdminSettings: admin(async () => settingsOut(await storeAdminMerchService.settings())),

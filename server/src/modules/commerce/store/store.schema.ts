@@ -59,6 +59,8 @@ export const storeTypeDefs = /* GraphQL */ `
     social_links: [StoreSocialLink!]!
     "The payment methods the footer shows as accepted, with the marks the operator uploaded."
     payment_badges: [StorePaymentBadge!]!
+    "The Meta Pixel every store page loads once marketing cookies are allowed; empty loads none."
+    meta_pixel_id: String!
     "The phone home page's greeting line; blank shows the built-in one."
     home_greeting: String!
     "The desktop header's links after Shop by pet; empty lists the menu aisles."
@@ -569,6 +571,8 @@ export const storeTypeDefs = /* GraphQL */ `
     COMBOS
     "Round breed photos shoppers tap to say which one they have, in breeds."
     BREEDS
+    "What a kilo costs in each pack of the first product_ids product."
+    PACK_VALUE
   }
 
   "One tab of a PRODUCT_TABS section."

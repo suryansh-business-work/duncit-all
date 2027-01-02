@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Modal } from 'react-native';
 import { ModalSafeArea } from '@/components/ModalSafeArea';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
@@ -8,20 +8,11 @@ import { ModalThemeScope } from '@/components/ModalThemeScope';
 import { BrandDetailSheet } from '@/components/details/BrandDetailSheet';
 import { HeroButton } from '@/components/details/DetailHero/HeroButton';
 import { ZoomableImageModal } from '@/components/details/ZoomableImageModal';
-import {
-  PublicInventoryProductDocument,
-  RecordProductClickDocument,
-  RecordProductViewDocument,
-} from '@/graphql/details';
-import { graphqlRequest } from '@/services/graphql.client';
-import { fireAndForget } from '@/utils/fire-and-forget';
-import { logs } from '@duncit/logs';
-import { struckMrp } from '@duncit/utils';
+import { useProductDetail } from '@/hooks/useProductDetail';
 import { selectionKey } from '@/utils/product-selection';
 import { useTranslation } from '@/hooks/useTranslation';
-import { useRefreshRegistration } from '@/components/PullToRefresh';
 import { ProductBody } from './ProductBody';
-import { productImages, variantLabel, type Product, type VariantPick } from './types';
+import { lineStock, variantLabel, type VariantPick } from './types';
 import { useLoadingRegion } from '@/components/Skeleton';
 
 interface Props {
@@ -54,71 +45,13 @@ export function ProductDetailSheet({
 }: Readonly<Props>) {
   const loadingRegion = useLoadingRegion();
   const { t } = useTranslation();
-  const [product, setProduct] = useState<Product | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(false);
   const [zoomIndex, setZoomIndex] = useState<number | null>(null);
   const [brandOpen, setBrandOpen] = useState<string | null>(null);
-  const [variantId, setVariantId] = useState<string | null>(null);
-  const [attempt, setAttempt] = useState(0);
-  const refetch = useCallback(() => setAttempt((value) => value + 1), []);
-
-  useEffect(() => {
-    if (!productId) return;
-    let active = true;
-    setIsLoading(true);
-    setError(false);
-    setProduct(null);
-    setVariantId(null);
-    graphqlRequest(PublicInventoryProductDocument, { productDocId: productId }, { auth: true })
-      .then((data) => active && setProduct(data.publicInventoryProduct ?? null))
-      .catch((e: unknown) => {
-        logs.mobileApp.error('ProductDetailSheet', 'loadProduct', { error: e, productId });
-        if (active) setError(true);
-      })
-      .finally(() => active && setIsLoading(false));
-    // Forward-only engagement tracking: a view + product click each time the
-    // detail opens (mirrors the mWeb pod-shop product dialog, rule 27).
-    fireAndForget(
-      graphqlRequest(RecordProductViewDocument, { productDocId: productId }, { auth: true }),
-    );
-    fireAndForget(
-      graphqlRequest(
-        RecordProductClickDocument,
-        { productDocId: productId, variantId: null },
-        { auth: true },
-      ),
-    );
-    return () => {
-      active = false;
-    };
-  }, [productId, attempt]);
-
-  useRefreshRegistration(refetch);
-
-  const pickVariant = (id: string) => {
-    setVariantId(id);
-    fireAndForget(
-      graphqlRequest(
-        RecordProductClickDocument,
-        { productDocId: productId as string, variantId: id },
-        { auth: true },
-      ),
-    );
-  };
-
-  const variants = product?.variants ?? [];
-  const selectedVariant = variants.find((v) => v.id === variantId) ?? variants[0] ?? null;
-  const images = productImages(product, selectedVariant);
-  const price = selectedVariant?.unit_cost ?? product?.unit_cost ?? 0;
-  const mrp = struckMrp(product, selectedVariant, price);
+  const { product, isLoading, error, variants, selectedVariant, images, price, mrp, pickVariant } =
+    useProductDetail(productId, 'ProductDetailSheet');
   // Non-empty only when the product carries a brand link → the brand is tappable.
   const brandId = product?.brand_id ?? null;
-  // The pod cap (stocked − sold) bounds every purchase; a variant is further
-  // bounded by its own stock.
-  const stock = selectedVariant
-    ? Math.min(Number(selectedVariant.inventory_count ?? 0), maxQuantity)
-    : maxQuantity;
+  const stock = lineStock(selectedVariant, maxQuantity);
   const activePick: VariantPick | null = selectedVariant
     ? {
         id: selectedVariant.id,

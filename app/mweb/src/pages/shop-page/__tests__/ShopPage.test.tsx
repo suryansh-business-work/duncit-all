@@ -9,6 +9,8 @@ import { SHOP_PRODUCTS } from '../queries';
 import { PODS_FOR_PRODUCT } from '../../ProductDetailPage';
 import { SEARCH_CATEGORIES } from '../../search-page/queries';
 import { CartProvider } from '../../../components/cart/CartContext';
+import { POD_SHOP_ORDERING } from '../../../hooks/useShopOrdering';
+import { fallbackT } from '../../../i18n/fallback';
 
 const navigateMock = vi.fn();
 vi.mock('react-router', async () => {
@@ -72,7 +74,8 @@ function renderPage(mocks: MockedResponse[] = [productsMock, categoriesMock]) {
   );
 }
 
-const grid = () => screen.getByText('Banana').closest('.MuiCard-root')!.parentElement!;
+const grid = () => screen.getByTestId('shop-product-grid');
+const search = () => screen.getByPlaceholderText('Search products or brands');
 
 beforeEach(() => navigateMock.mockClear());
 
@@ -88,7 +91,7 @@ describe('ShopPage', () => {
     expect(screen.getByText('Apple')).toBeInTheDocument();
     expect(screen.getByText('Cherry')).toBeInTheDocument();
     // Header + brand names render
-    expect(screen.getByText('Pod Shop')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Pod Shop' })).toBeInTheDocument();
     expect(screen.getByText('Acme')).toBeInTheDocument();
     // A–Z order: Apple before Banana in the grid
     const apple = screen.getByText('Apple');
@@ -99,7 +102,7 @@ describe('ShopPage', () => {
   it('filters by the debounced search term', async () => {
     renderPage();
     await screen.findByText('Banana');
-    fireEvent.change(screen.getByPlaceholderText('Search products or brands…'), { target: { value: 'apple' } });
+    fireEvent.change(search(), { target: { value: 'apple' } });
     await waitFor(() => expect(screen.queryByText('Banana')).not.toBeInTheDocument());
     expect(screen.getByText('Apple')).toBeInTheDocument();
   });
@@ -107,7 +110,7 @@ describe('ShopPage', () => {
   it('matches the brand name in search too', async () => {
     renderPage();
     await screen.findByText('Banana');
-    fireEvent.change(screen.getByPlaceholderText('Search products or brands…'), { target: { value: 'zeta' } });
+    fireEvent.change(search(), { target: { value: 'zeta' } });
     await waitFor(() => expect(screen.queryByText('Cherry')).not.toBeInTheDocument());
     expect(screen.getByText('Apple')).toBeInTheDocument();
   });
@@ -115,44 +118,163 @@ describe('ShopPage', () => {
   it('shows the empty state when nothing matches', async () => {
     renderPage();
     await screen.findByText('Banana');
-    fireEvent.change(screen.getByPlaceholderText('Search products or brands…'), { target: { value: 'zzzznope' } });
+    fireEvent.change(search(), { target: { value: 'zzzznope' } });
     expect(await screen.findByText('No products match your filters.')).toBeInTheDocument();
   });
 
   it('filters by category chip selection', async () => {
     renderPage();
     await screen.findByText('Banana');
-    fireEvent.click(screen.getByLabelText('Filters'));
     fireEvent.click(screen.getByRole('button', { name: 'Sports' }));
     await waitFor(() => expect(screen.queryByText('Apple')).not.toBeInTheDocument());
     expect(screen.getByText('Banana')).toBeInTheDocument();
     expect(screen.getByText('Cherry')).toBeInTheDocument();
   });
 
-  it('re-sorts by price ascending and descending', async () => {
+  it('re-sorts by price from the Sort sheet and names the choice on the row', async () => {
     renderPage();
     await screen.findByText('Banana');
-    fireEvent.click(screen.getByLabelText('Filters'));
-    const combo = screen.getByRole('combobox');
-    fireEvent.mouseDown(combo);
-    fireEvent.click(await screen.findByText('Price: low to high'));
-    await waitFor(() => {
-      const cards = within(grid()).getAllByText(/Apple|Banana|Cherry/);
-      expect(cards[0]).toHaveTextContent('Apple'); // 30 cheapest
-    });
+    fireEvent.click(screen.getByTestId('shop-sort-open'));
+    fireEvent.click(await screen.findByTestId('shop-sort-PRICE_ASC'));
+    await waitFor(() => expect(within(grid()).getAllByTestId(/^shop-product-name-/)[0]).toHaveTextContent('Apple'));
+    await waitFor(() => expect(screen.queryByTestId('shop-sort-sheet')).not.toBeInTheDocument());
+    expect(screen.getByTestId('shop-sort-open')).toHaveTextContent('Price: low');
 
-    fireEvent.mouseDown(screen.getByRole('combobox'));
-    fireEvent.click(await screen.findByText('Price: high to low'));
-    await waitFor(() => {
-      const cards = within(grid()).getAllByText(/Apple|Banana|Cherry/);
-      expect(cards[0]).toHaveTextContent('Cherry'); // 70 dearest
-    });
+    fireEvent.click(screen.getByTestId('shop-sort-open'));
+    fireEvent.click(await screen.findByTestId('shop-sort-PRICE_DESC'));
+    await waitFor(() => expect(within(grid()).getAllByTestId(/^shop-product-name-/)[0]).toHaveTextContent('Cherry'));
+    expect(screen.getByTestId('shop-sort-open')).toHaveTextContent('Price: high');
+  });
+
+  it('closes the Sort sheet without a change on Escape', async () => {
+    renderPage();
+    await screen.findByText('Banana');
+    fireEvent.click(screen.getByTestId('shop-sort-open'));
+    fireEvent.keyDown(await screen.findByTestId('shop-sort-sheet'), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByTestId('shop-sort-sheet')).not.toBeInTheDocument());
+    expect(screen.getByTestId('shop-sort-open')).toHaveTextContent('Sort');
+  });
+
+  it('narrows from the Filter screen and offers each choice back as a chip', async () => {
+    renderPage();
+    await screen.findByText('Banana');
+    expect(screen.getByTestId('shop-count')).toHaveTextContent('3 products');
+    fireEvent.click(screen.getByTestId('shop-filter-toggle'));
+    fireEvent.click(await screen.findByTestId('shop-filter-rail-sub'));
+    expect(screen.getByTestId('shop-filter-pick-category')).toHaveTextContent('Choose a category first.');
+    fireEvent.click(screen.getByTestId('shop-filter-rail-category'));
+    fireEvent.click(within(screen.getByTestId('shop-filter-super-sup-sports')).getByRole('radio'));
+    expect(screen.getByTestId('shop-filter-dot-category')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('shop-filter-rail-sub'));
+    fireEvent.click(within(screen.getByTestId('shop-cat-cat-1')).getByRole('radio'));
+    expect(screen.getByTestId('shop-filter-dot-sub')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId('shop-filter-apply')).toHaveTextContent('Show 2 products'));
+    fireEvent.click(screen.getByTestId('shop-filter-apply'));
+    await waitFor(() => expect(screen.queryByTestId('shop-filters')).not.toBeInTheDocument());
+    expect(screen.getByTestId('shop-filter-count')).toHaveTextContent('1');
+
+    fireEvent.click(screen.getByTestId('shop-applied-sub'));
+    expect(screen.queryByTestId('shop-applied-sub')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('shop-filter-toggle'));
+    fireEvent.click(await screen.findByTestId('shop-filter-close'));
+  });
+
+  it('filters by rating and availability, and clears them all', async () => {
+    renderPage();
+    await screen.findByText('Banana');
+    fireEvent.click(screen.getByTestId('shop-filter-toggle'));
+    fireEvent.click(await screen.findByTestId('shop-filter-rail-rating'));
+    fireEvent.click(within(screen.getByTestId('shop-rating-4')).getByRole('radio'));
+    fireEvent.click(screen.getByTestId('shop-filter-rail-availability'));
+    fireEvent.click(within(screen.getByTestId('shop-stock-all')).getByRole('radio'));
+    expect(screen.getByTestId('shop-filter-dot-availability')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('shop-filter-apply'));
+    await waitFor(() => expect(screen.queryByTestId('shop-filters')).not.toBeInTheDocument());
+    expect(screen.getByTestId('shop-empty')).toBeInTheDocument();
+    expect(screen.getByTestId('shop-applied-rating')).toHaveTextContent('4★ and up');
+
+    fireEvent.click(screen.getByTestId('shop-applied-stock'));
+    expect(screen.queryByTestId('shop-applied-stock')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('shop-applied-rating'));
+    expect(await screen.findByText('Banana')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('shop-filter-toggle'));
+    fireEvent.click(await screen.findByTestId('shop-filter-rail-rating'));
+    fireEvent.click(within(screen.getByTestId('shop-rating-3')).getByRole('radio'));
+    fireEvent.click(screen.getByTestId('shop-filter-clear'));
+    expect(screen.queryByTestId('shop-filter-dot-rating')).not.toBeInTheDocument();
+  });
+
+  it('starts the results at the top while searching, and clears back to browsing', async () => {
+    renderPage();
+    await screen.findByText('Banana');
+    fireEvent.click(screen.getByRole('button', { name: 'Sports' }));
+    fireEvent.change(search(), { target: { value: 'banana' } });
+    expect(screen.queryByTestId('shop-category-pills')).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId('shop-count')).toHaveTextContent('1 result'));
+    fireEvent.click(screen.getByTestId('shop-filter-toggle'));
+    expect(await screen.findByTestId('shop-filter-apply')).toHaveTextContent('Show 1 product');
+    fireEvent.click(screen.getByTestId('shop-filter-apply'));
+    await waitFor(() => expect(screen.queryByTestId('shop-filters')).not.toBeInTheDocument());
+    fireEvent.click(screen.getByTestId('shop-applied-category'));
+    fireEvent.click(screen.getByTestId('shop-search-clear'));
+    expect(screen.getByTestId('shop-category-pills')).toBeInTheDocument();
+    expect(screen.queryByTestId('shop-applied')).not.toBeInTheDocument();
+  });
+
+  it('offers sub categories under a chosen category, and clears every choice from the chip row', async () => {
+    const withSub: MockedResponse = {
+      request: { query: SEARCH_CATEGORIES },
+      result: {
+        data: {
+          categories: [
+            { __typename: 'Category', id: 'sup-sports', name: 'Sports', slug: 'sports', icon: null, level: 'SUPER', parent_id: null },
+            { __typename: 'Category', id: 'cat-1', name: 'Rackets', slug: 'rackets', icon: null, level: 'CATEGORY', parent_id: 'sup-sports' },
+            { __typename: 'Category', id: 'sub-1', name: 'Tennis', slug: 'tennis', icon: null, level: 'SUB', parent_id: 'cat-1' },
+          ],
+        },
+      },
+    };
+    renderPage([productsMock, withSub]);
+    await screen.findByText('Banana');
+    fireEvent.click(screen.getByRole('button', { name: 'Sports' }));
+    fireEvent.click(screen.getByTestId('shop-filter-toggle'));
+    fireEvent.click(await screen.findByTestId('shop-filter-rail-sub'));
+    fireEvent.click(within(screen.getByTestId('shop-cat-cat-1')).getByRole('radio'));
+    fireEvent.click(within(screen.getByTestId('shop-sub-sub-1')).getByRole('radio'));
+    fireEvent.click(screen.getByTestId('shop-filter-apply'));
+    await waitFor(() => expect(screen.queryByTestId('shop-filters')).not.toBeInTheDocument());
+    expect(screen.getByTestId('shop-applied-sub')).toHaveTextContent('Tennis');
+
+    fireEvent.click(screen.getByTestId('shop-applied-clear'));
+    expect(screen.queryByTestId('shop-applied')).not.toBeInTheDocument();
+    expect(await screen.findByText('Apple')).toBeInTheDocument();
+  });
+
+  it('is view only while ordering is not open: a banner, and no add buttons', async () => {
+    const closed: MockedResponse = {
+      request: { query: POD_SHOP_ORDERING },
+      result: { data: { podShopOrdering: { __typename: 'PodShopOrdering', open: false, closed_product_ids: [] } } },
+    };
+    renderPage([productsMock, categoriesMock, closed]);
+    expect(await screen.findByTestId('shop-soon-banner')).toHaveTextContent('Coming soon');
+    expect(screen.getByTestId('shop-product-soon-p1')).toBeInTheDocument();
+    expect(screen.queryByTestId('shop-product-p1-add')).not.toBeInTheDocument();
+  });
+
+  it('goes back and opens the cart from its own header', async () => {
+    renderPage();
+    await screen.findByText('Banana');
+    fireEvent.click(screen.getByTestId('shop-page-header-back'));
+    expect(navigateMock).toHaveBeenCalledWith(-1);
+    fireEvent.click(screen.getByTestId('shop-header-cart'));
+    expect(navigateMock).toHaveBeenCalledWith('/cart');
   });
 
   it('navigates to the product detail page on tap', async () => {
     renderPage();
     await screen.findByText('Banana');
-    fireEvent.click(screen.getByRole('button', { name: 'View Banana' }));
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('mweb.checkout.viewProduct', { vars: { name: 'Banana' } }) }));
     expect(navigateMock).toHaveBeenCalledWith('/product/p1');
   });
 

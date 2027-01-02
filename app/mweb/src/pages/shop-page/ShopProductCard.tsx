@@ -1,6 +1,7 @@
-import { Box, Card, CardActionArea, Chip, Stack, Typography } from '@mui/material';
-import { alpha, type Theme } from '@mui/material/styles';
+import { Box, ButtonBase, Chip, Typography } from '@mui/material';
+import type { Theme } from '@mui/material/styles';
 import StarRoundedIcon from '@mui/icons-material/StarRounded';
+import { radii } from '@duncit/auth-tokens';
 import { CartControlNoticeChip, CartQuantityControl, useCartControlNotice } from '@duncit/ui';
 import type { ShopProduct } from './queries';
 import { useCartControlLabels } from '../../components/cart/useCartControlLabels';
@@ -15,78 +16,58 @@ interface Props {
   max: number;
   /** The quick-add is looking the pod up: taps wait. */
   busy: boolean;
+  /** View only until ordering opens: nothing goes into the cart. */
+  comingSoon?: boolean;
   onOpen: (id: string) => void;
   /** The quantity one step away; 0 takes the product out of the cart. */
   onQuantity: (product: ShopProduct, next: number) => void;
 }
 
-const NAME_SX = {
-  fontSize: '0.875rem',
-  fontWeight: 600,
-  lineHeight: 1.3,
-  display: '-webkit-box',
-  WebkitLineClamp: 2,
-  WebkitBoxOrient: 'vertical',
+const ONE_LINE_SX = { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } as const;
+
+const PHOTO_SX = {
+  aspectRatio: '4 / 5',
+  borderRadius: `${radii.xs}px`,
   overflow: 'hidden',
+  bgcolor: 'action.hover',
 } as const;
-
-/** The photo sits on a soft brand-tinted well, so a cut-out product shot on a
- * transparent or white ground still reads as a tile. */
-const PHOTO_WELL_SX = {
-  aspectRatio: '1 / 1',
-  borderRadius: '18px',
-  overflow: 'hidden',
-  background: (theme: Theme) =>
-    `linear-gradient(155deg, ${alpha(theme.palette.primary.main, 0.14)} 0%, ${alpha(theme.palette.secondary.main, 0.08)} 100%)`,
-} as const;
-
-/** The price as a dark tag — the ink colour as the fill, so it inverts in dark mode. */
-const PRICE_TAG_SX = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  mt: 0.25,
-  px: 1.25,
-  py: 0.375,
-  borderRadius: 999,
-  bgcolor: 'text.primary',
-  color: 'background.paper',
-  fontSize: '0.875rem',
-  fontWeight: 700,
-  lineHeight: 1.4,
-} as const;
-
-/** The card's padding, which is also how far the photo sits from its edges. */
-const inset = (theme: Theme) => theme.spacing(1);
 
 /** Lies exactly over the photo without being inside the tappable area, so the
  * cart control never sits inside a button. Only the control takes taps. */
 const PHOTO_OVERLAY_SX = {
   position: 'absolute',
-  top: inset,
-  left: inset,
-  right: inset,
-  aspectRatio: '1 / 1',
+  top: 0,
+  left: 0,
+  right: 0,
+  aspectRatio: '4 / 5',
   pointerEvents: 'none',
 } as const;
 
-/** The photo's bottom-right corner: the pill opens leftwards from the "+". */
+/** The photo's bottom-right corner: a white "+" that opens into the stepper. */
 const CONTROL_SX = {
   position: 'absolute',
-  right: inset,
-  bottom: inset,
+  right: 8,
+  bottom: 8,
   pointerEvents: 'auto',
+  borderRadius: 999,
+  boxShadow: (theme: Theme) => theme.shadows[3],
+  bgcolor: 'background.paper',
+  '& button[data-testid$="-add"]': { bgcolor: 'background.paper', color: 'text.primary' },
 } as const;
 
-/** One product tile in the Pod Shop browse grid — image, name, price and (when
- * reviewed) an average-rating chip. Tapping opens the full product detail page;
- * the control on the photo quick-adds via the cheapest pod (with a light
- * haptic where supported), then steps or removes that same cart line. */
+const CHIP_SX = { position: 'absolute', top: 8, right: 8, height: 24, fontWeight: 700, fontSize: 11 } as const;
+
+/** One product tile in the Pod Shop grid — a tall photo, then brand, name and
+ * price. Tapping opens the product page; the control on the photo quick-adds
+ * via the cheapest pod (with a light haptic where supported), then steps or
+ * removes that same cart line. */
 export default function ShopProductCard({
   product,
   priceFormat,
   quantity,
   max,
   busy,
+  comingSoon = false,
   onOpen,
   onQuantity,
 }: Readonly<Props>) {
@@ -97,21 +78,20 @@ export default function ShopProductCard({
   const summary = product.review_summary;
   const hasRating = !!summary && summary.total > 0;
   const outOfStock = product.pod_available_count <= 0;
+  // Nothing more goes in while it is view only or sold out; what is in can come out.
+  const canAdd = !comingSoon && !outOfStock;
   const change = (next: number) => {
     if (next > quantity) globalThis.navigator?.vibrate?.(8);
     onQuantity(product, next);
   };
   return (
-    <Card
-      data-testid={`shop-product-${product.id}`}
-      sx={{ position: 'relative', overflow: 'hidden' }}
-    >
-      <CardActionArea
+    <Box data-testid={`shop-product-${product.id}`} sx={{ position: 'relative', minWidth: 0 }}>
+      <ButtonBase
         onClick={() => onOpen(product.id)}
-        aria-label={`View ${product.product_name}`}
-        sx={{ p: 1 }}
+        aria-label={t('mweb.checkout.viewProduct', { vars: { name: product.product_name } })}
+        sx={{ display: 'block', width: '100%', textAlign: 'left', fontFamily: 'inherit' }}
       >
-        <Box sx={PHOTO_WELL_SX}>
+        <Box sx={PHOTO_SX}>
           {imageUrl && (
             <Box
               component="img"
@@ -122,74 +102,69 @@ export default function ShopProductCard({
             />
           )}
         </Box>
-        <Stack spacing={0.5} sx={{ pt: 1.25, px: 0.5, pb: 0.5 }}>
-          <Typography data-testid={`shop-product-name-${product.id}`} sx={NAME_SX}>
+        <Box sx={{ pt: 1 }}>
+          {product.brand_name && (
+            <Typography
+              sx={{
+                ...ONE_LINE_SX,
+                fontSize: 11,
+                textTransform: 'uppercase',
+                letterSpacing: '0.06em',
+                color: 'text.secondary',
+              }}
+            >
+              {product.brand_name}
+            </Typography>
+          )}
+          <Typography
+            data-testid={`shop-product-name-${product.id}`}
+            sx={{ ...ONE_LINE_SX, fontSize: 14, lineHeight: '19px' }}
+          >
             {product.product_name}
           </Typography>
-          {(product.brand_name || hasRating) && (
-            <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', minWidth: 0 }}>
-              {product.brand_name && (
-                <Typography variant="caption" noWrap sx={{ color: 'text.secondary', minWidth: 0 }}>
-                  {product.brand_name}
-                </Typography>
-              )}
-              {hasRating && (
-                <Stack
-                  data-testid={`shop-product-rating-${product.id}`}
-                  direction="row"
-                  spacing={0.25}
-                  sx={{ alignItems: 'center', flex: '0 0 auto' }}
-                >
-                  <StarRoundedIcon sx={{ fontSize: 14, color: 'warning.main' }} />
-                  <Typography variant="caption" sx={{ fontWeight: 600 }}>
-                    {summary.average_rating.toFixed(1)}
-                  </Typography>
-                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                    ({summary.total})
-                  </Typography>
-                </Stack>
-              )}
-            </Stack>
-          )}
-          <Box>
-            <Typography
-              component="span"
-              data-testid={`shop-product-price-${product.id}`}
-              sx={PRICE_TAG_SX}
-            >
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 0.75, mt: 0.25 }}>
+            <Typography data-testid={`shop-product-price-${product.id}`} sx={{ fontSize: 15, fontWeight: 700 }}>
               {priceFormat(product.unit_cost)}
             </Typography>
+            {hasRating && (
+              <Box
+                data-testid={`shop-product-rating-${product.id}`}
+                sx={{ display: 'flex', alignItems: 'center', gap: 0.25 }}
+              >
+                <StarRoundedIcon sx={{ fontSize: 14, color: 'warning.main' }} />
+                <Typography variant="caption" sx={{ fontWeight: 700 }}>
+                  {summary.average_rating.toFixed(1)}
+                </Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                  ({summary.total})
+                </Typography>
+              </Box>
+            )}
           </Box>
-        </Stack>
-      </CardActionArea>
+        </Box>
+      </ButtonBase>
       {outOfStock && (
         <Chip
           data-testid={`shop-product-oos-${product.id}`}
           label={t('mweb.shop.outOfStock')}
           size="small"
-          sx={{
-            position: 'absolute',
-            top: 16,
-            right: 16,
-            height: 24,
-            fontWeight: 600,
-            fontSize: 11,
-            bgcolor: 'grey.800',
-            color: 'common.white',
-          }}
+          sx={{ ...CHIP_SX, bgcolor: 'grey.800', color: 'common.white' }}
+        />
+      )}
+      {comingSoon && !outOfStock && (
+        <Chip
+          data-testid={`shop-product-soon-${product.id}`}
+          label={t('mweb.shop.comingSoon')}
+          size="small"
+          sx={{ ...CHIP_SX, bgcolor: 'background.paper', color: 'text.primary' }}
         />
       )}
       <Box sx={PHOTO_OVERLAY_SX}>
-        <CartControlNoticeChip
-          notice={notice}
-          labels={labels}
-          testId={`shop-product-${product.id}-notice`}
-        />
-        {/* Sold out takes the "+" away, but what is already in the cart can still be taken out. */}
-        {(!outOfStock || quantity > 0) && (
+        <CartControlNoticeChip notice={notice} labels={labels} testId={`shop-product-${product.id}-notice`} />
+        {(canAdd || quantity > 0) && (
           <CartQuantityControl
             quantity={quantity}
-            max={max}
+            max={canAdd ? max : quantity}
             labels={labels}
             onChange={change}
             busy={busy}
@@ -198,6 +173,6 @@ export default function ShopProductCard({
           />
         )}
       </Box>
-    </Card>
+    </Box>
   );
 }

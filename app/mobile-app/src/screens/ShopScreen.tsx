@@ -1,34 +1,27 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Spinner, XStack, YStack } from 'tamagui';
-import { spacing } from '@duncit/auth-tokens';
+import { useCallback, useEffect, useState } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { YStack } from 'tamagui';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 import { logs } from '@duncit/logs';
 
-import { EmptyState } from '@/components/EmptyState';
-import { SectionHeader } from '@/components/SectionHeader';
-import { NoticeCard } from '@/components/attendance/NoticeCard';
-import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
-import { OptionChipRow } from '@/components/home/HomeFilterParts';
-import { DeliveryAddressBar } from '@/components/shop/DeliveryAddressBar';
-import { PodShopSlider } from '@/components/shop/PodShopSlider';
-import { ShopFilterBar } from '@/components/shop/ShopFilterBar';
-import { ShopProductCard } from '@/components/shop/ShopProductCard';
-import { PodOrderingInfo } from '@/components/pod-ordering/PodOrderingInfo';
-import { StackScreen } from '@/components/StackScreen';
+import { KeyboardScreen } from '@/components/KeyboardScreen';
 import { PillTabs, type PillTab } from '@/components/PillTabs';
+import { RefreshScrollView, useRefreshRegistration } from '@/components/PullToRefresh';
+import { AppliedFilterChips } from '@/components/shop/AppliedFilterChips';
+import { PodShopSlider } from '@/components/shop/PodShopSlider';
 import { RentablePodsList } from '@/components/shop/RentablePodsList';
+import { ShopCategorySlider } from '@/components/shop/ShopCategorySlider';
+import { ShopFilterScreen } from '@/components/shop/ShopFilterScreen';
+import { ShopHeader } from '@/components/shop/ShopHeader';
+import { ShopResults } from '@/components/shop/ShopResults';
+import { ShopSearch } from '@/components/shop/ShopSearch';
+import { ShopSortSheet } from '@/components/shop/ShopSortSheet';
+import { ShopToolsRow } from '@/components/shop/ShopToolsRow';
 import { ShopProductsDocument } from '@/graphql/shop';
 import { useHomeData } from '@/hooks/useHomeFeed';
-import { useQuickAddToCart } from '@/hooks/useQuickAddToCart';
 import { useShopFilters } from '@/hooks/useShopFilters';
-import { useThemeColors } from '@/hooks/useThemeColors';
-import { graphqlRequest } from '@/services/graphql.client';
-import type { RootStackParamList } from '@/navigation/types';
 import { useTranslation } from '@/hooks/useTranslation';
-import { RefreshScrollView, useRefreshRegistration } from '@/components/PullToRefresh';
-import { useLoadingRegion } from '@/components/Skeleton';
+import { graphqlRequest } from '@/services/graphql.client';
 
 export type ShopProduct = ResultOf<typeof ShopProductsDocument>['availablePodProducts'][number];
 
@@ -49,35 +42,23 @@ export function sortShopProducts(products: ShopProduct[], sort: ShopSort): ShopP
 }
 
 /** Pod Shop — the platform-wide browse catalogue of approved, pod-available
- * products: the "Deliver to" bar, debounced search with a filter button, the
- * promo slider, then the super-category pills over the product grid. Tapping a
- * product opens its detail screen. RN twin of mWeb's ShopPage. */
+ * products: search, the promo hero, the category slider, then sort and filter
+ * over the product grid. Typing a search drops the tabs, hero and slider so the
+ * results start at the top. RN twin of mWeb's ShopPage / ShopTabsPage. */
 export function ShopScreen() {
-  const loadingRegion = useLoadingRegion();
   const { t } = useTranslation();
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { muted } = useThemeColors();
   const { categories } = useHomeData();
-  const { addingId, notice, cartReady, lineOf, setQuantity } = useQuickAddToCart();
   const [products, setProducts] = useState<ShopProduct[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const reload = useCallback(() => setAttempt((value) => value + 1), []);
   const filters = useShopFilters(categories, products);
-  const visible = filters.visible;
-  // The same three sort choices (and copy) as mWeb's SHOP_SORT_OPTIONS.
-  const sortOptions = useMemo(
-    () =>
-      [
-        ['NAME', t('mweb.shop.sortName')],
-        ['PRICE_ASC', t('mweb.shop.sortPriceAsc')],
-        ['PRICE_DESC', t('mweb.shop.sortPriceDesc')],
-      ] as const,
-    [t],
-  );
+  const [sheet, setSheet] = useState<'sort' | 'filter' | null>(null);
+  const closeSheet = () => setSheet(null);
+  const searching = filters.query.trim() !== '';
 
-  // The "Deliver to" pincode, once the bar knows it (null until then) — the
+  // The "Deliver to" pincode, once the header knows it (null until then) — the
   // list leaves out brands that do not deliver there.
   const [pincode, setPincode] = useState<string | null>(null);
   // Pod Shop | Pod Rent — the same switch as mWeb's /shop.
@@ -105,101 +86,81 @@ export function ShopScreen() {
   // Pull-to-refresh reloads the catalogue.
   useRefreshRegistration(reload);
 
-  let body;
-  if (isLoading) {
-    body = (
-      <YStack alignItems="center" paddingVertical={48} testID="shop-loading">
-        <Spinner {...loadingRegion} size="large" />
-      </YStack>
-    );
-  } else if (failed) {
-    body = (
-      <YStack padding={24} paddingHorizontal={spacing.screen}>
-        <LoadErrorNotice
-          testID="shop-error"
-          message={t('mweb.shop.loadError')}
-          retryLabel={t('mweb.shop.retry')}
-          onRetry={reload}
-        />
-      </YStack>
-    );
-  } else if (visible.length === 0) {
-    body = <EmptyState testID="shop-empty" icon="search-off" title={t('mweb.shop.emptyState')} />;
-  } else {
-    body = (
-      <YStack gap={12} paddingHorizontal={spacing.screen} paddingTop={4}>
-        <SectionHeader testID="shop-featured-heading" title={t('mweb.shop.featured')} />
-        {notice ? (
-          <NoticeCard testID="shop-quick-add-notice" tone={notice.tone} title={notice.message} />
-        ) : null}
-        <XStack flexWrap="wrap" gap={12} justifyContent="space-between">
-          {visible.map((product) => {
-            const line = lineOf(product.id);
-            return (
-              <ShopProductCard
-                key={product.id}
-                product={product}
-                quantity={line?.quantity ?? 0}
-                max={line?.max_quantity ?? product.pod_available_count}
-                adding={addingId === product.id}
-                cartReady={cartReady}
-                onOpen={(productId) => navigation.navigate('ProductDetail', { productId })}
-                onQuantity={setQuantity}
-              />
-            );
-          })}
-        </XStack>
-      </YStack>
-    );
-  }
+  const strip = (
+    <PillTabs
+      underline
+      ink
+      tabs={SHOP_TABS}
+      value={tab}
+      onChange={setTab}
+      ariaLabel={t('mweb.shop.title')}
+      testIDPrefix="shop-tab"
+    />
+  );
 
-  // The cart entry point comes from the StackScreen back-bar now — it is the
-  // same header cart every other screen shows.
   return (
-    <StackScreen
-      title={t('mweb.shop.title')}
-      titleAfter={<PodOrderingInfo list="shop" />}
-      testID="shop-screen"
-    >
-      {/* Where the shop's orders ship to — the shop's stand-in for the city pill. */}
-      <DeliveryAddressBar onPincodeChange={setPincode} />
-      <YStack paddingHorizontal={spacing.screen} paddingTop={8}>
-        <PillTabs
-          tabs={SHOP_TABS}
-          value={tab}
-          onChange={setTab}
-          ariaLabel={t('mweb.shop.title')}
-          testIDPrefix="shop-tab"
-        />
-      </YStack>
-      <RefreshScrollView
-        flex={1}
-        contentContainerStyle={{ gap: 20, paddingTop: 4, paddingBottom: 32 }}
-      >
-        {tab === 'rent' ? <RentablePodsList /> : null}
-        {tab === 'shop' ? (
-          <>
-            <ShopFilterBar filters={filters} sortOptions={sortOptions} muted={muted} />
-            <PodShopSlider />
-            {filters.superOptions.length > 0 ? (
-              <YStack
-                paddingHorizontal={spacing.screen}
-                testID="shop-category-pills"
-                aria-label={t('mweb.common.category')}
-              >
-                <OptionChipRow
-                  testIDPrefix="shop-super"
-                  options={[['', t('mweb.common.all')], ...filters.superOptions]}
-                  value={filters.superId}
-                  onSelect={filters.selectSuper}
-                  layout="scroll"
-                />
+    <YStack flex={1} testID="shop-screen" backgroundColor="$surface">
+      <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
+        <ShopHeader onPincodeChange={setPincode} />
+        {tab === 'shop' ? <ShopSearch query={filters.query} onChange={filters.setQuery} /> : null}
+        <KeyboardScreen>
+          {tab === 'rent' ? (
+            <>
+              {strip}
+              <RefreshScrollView flex={1} contentContainerStyle={{ paddingBottom: 32 }}>
+                <RentablePodsList />
+              </RefreshScrollView>
+            </>
+          ) : (
+            <RefreshScrollView
+              flex={1}
+              stickyHeaderIndices={[1]}
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={{ paddingBottom: 32 }}
+            >
+              {/* Three children always, so the sticky one stays the second. */}
+              <YStack>
+                {searching ? null : strip}
+                {searching ? null : <PodShopSlider />}
               </YStack>
-            ) : null}
-            {body}
-          </>
-        ) : null}
-      </RefreshScrollView>
-    </StackScreen>
+              <YStack backgroundColor="$surface">
+                {!searching && filters.superOptions.length > 0 ? (
+                  <ShopCategorySlider
+                    label={t('mweb.common.category')}
+                    options={[['', t('mweb.common.all')], ...filters.superOptions]}
+                    value={filters.superId}
+                    onSelect={filters.selectSuper}
+                  />
+                ) : null}
+                <ShopToolsRow
+                  count={filters.visible.length}
+                  searching={searching}
+                  sort={filters.sort}
+                  filterCount={filters.activeCount}
+                  onSort={() => setSheet('sort')}
+                  onFilter={() => setSheet('filter')}
+                />
+                {searching || filters.activeCount > (filters.superId ? 1 : 0) ? (
+                  <AppliedFilterChips filters={filters} />
+                ) : null}
+              </YStack>
+              <ShopResults
+                loading={isLoading}
+                failed={failed}
+                onRetry={reload}
+                products={filters.visible}
+              />
+            </RefreshScrollView>
+          )}
+        </KeyboardScreen>
+      </SafeAreaView>
+      <ShopSortSheet
+        open={sheet === 'sort'}
+        sort={filters.sort}
+        onPick={filters.setSort}
+        onClose={closeSheet}
+      />
+      <ShopFilterScreen open={sheet === 'filter'} filters={filters} onClose={closeSheet} />
+    </YStack>
   );
 }

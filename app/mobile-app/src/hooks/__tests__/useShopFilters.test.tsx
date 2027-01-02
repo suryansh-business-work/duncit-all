@@ -109,11 +109,34 @@ describe('useShopFilters', () => {
     expect(result.current.activeCount).toBe(1);
   });
 
+  it('clears every filter at once and leaves the sort and the search alone', () => {
+    const { result } = renderHook(() => useShopFilters(categories, products));
+    act(() => result.current.setSort('PRICE_DESC'));
+    act(() => result.current.setQuery('a'));
+    act(() => result.current.selectSuper('sup1'));
+    act(() => result.current.selectCategory('cat1'));
+    act(() => result.current.setSubId('sub1'));
+    act(() => result.current.setMinRating('4'));
+    act(() => result.current.setIncludeOutOfStock(true));
+    expect(result.current.activeCount).toBe(3);
+
+    act(() => result.current.clearFilters());
+    expect(result.current.activeCount).toBe(0);
+    expect(result.current.superId).toBe('');
+    expect(result.current.categoryId).toBe('');
+    expect(result.current.subId).toBe('');
+    expect(result.current.minRating).toBe('0');
+    expect(result.current.includeOutOfStock).toBe(false);
+    expect(result.current.sort).toBe('PRICE_DESC');
+    expect(result.current.query).toBe('a');
+  });
+
   it('filters by debounced search across name and brand, and re-sorts', () => {
     const { result } = renderHook(() => useShopFilters(categories, products));
     act(() => result.current.setSort('PRICE_ASC'));
     expect(ids(result.current.visible)).toEqual(['p2', 'p1']); // 50 before 100
-    expect(result.current.activeCount).toBe(1);
+    // A sort reorders; it is not one of the filters the badge counts.
+    expect(result.current.activeCount).toBe(0);
 
     act(() => result.current.setQuery('acme'));
     act(() => jest.advanceTimersByTime(500));

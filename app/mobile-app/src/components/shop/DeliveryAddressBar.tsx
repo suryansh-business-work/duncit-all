@@ -4,24 +4,25 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
-import { deliveryAddressLine } from '@duncit/utils';
+import { deliveryAreaLine } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { AddressSheet } from '@/components/checkout/AddressSheet';
 import { DuncitButton } from '@/components/DuncitButton';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
+import { Skeleton } from '@/components/Skeleton';
 import { useDeliveryAddress } from '@/hooks/useDeliveryAddress';
 import { useSession } from '@/hooks/useSession';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 
-/** The Pod Shop's "Deliver to" bar under the back bar — the address the shop's
- * orders ship to, from the buyer's address book, in place of a city. Tapping
- * lists every saved address to switch between, with a way into the address
- * book. Reports the chosen pincode ('' for none) once the address book has
- * loaded, so the shop can leave out brands that do not deliver there. RN twin
- * of mWeb's HeaderDeliveryAddress. */
+/** The one line under the Pod Shop title: a pin, the place, a chevron. The
+ * shop ships to an address rather than a city, so tapping lists every saved
+ * address to switch between, with a way into the address book. Reports the
+ * chosen pincode ('' for none) once the address book has loaded, so the shop can
+ * leave out brands that do not deliver there. RN twin of mWeb's
+ * HeaderDeliveryAddress. */
 export function DeliveryAddressBar({
   onPincodeChange,
 }: Readonly<{ onPincodeChange?: (pincode: string) => void }>) {
@@ -40,10 +41,7 @@ export function DeliveryAddressBar({
     setOpen(false);
     navigation.navigate('AddressBook');
   };
-  const line = selected ? deliveryAddressLine(selected) : t('mweb.shop.addDeliveryAddress');
-  const caption = selected
-    ? `${t('mweb.checkout.deliverTo')} · ${selected.label}`
-    : t('mweb.checkout.deliverTo');
+  const line = selected ? deliveryAreaLine(selected) : t('mweb.shop.addDeliveryAddress');
 
   let status;
   if (loading) {
@@ -78,43 +76,36 @@ export function DeliveryAddressBar({
   }
 
   return (
-    <YStack paddingHorizontal={spacing.screen} paddingBottom={4}>
+    <>
       <XStack
         testID="shop-delivery-address"
         role="button"
         tabIndex={0}
-        aria-label={t('mweb.shop.changeDeliveryAddress')}
-        accessibilityHint={line}
+        aria-label={`${t('mweb.shop.changeDeliveryAddress')}: ${line}`}
         onPress={isAuthenticated ? () => setOpen(true) : manage}
         alignSelf="flex-start"
         maxWidth="100%"
         alignItems="center"
-        gap={8}
-        minHeight={44}
-        paddingHorizontal={12}
-        paddingVertical={6}
-        borderRadius={999}
-        borderWidth={1}
-        borderColor="$cardBorder"
-        backgroundColor="$surface"
-        pressStyle={PRESS_STYLE.surface}
+        gap={2}
+        minHeight={24}
+        hitSlop={10}
+        pressStyle={PRESS_STYLE.inline}
       >
-        <MaterialIcons name="location-on" size={18} color={accent} />
-        <YStack flexShrink={1}>
-          <Text fontSize={10} fontWeight="600" color="$muted" numberOfLines={1}>
-            {caption}
-          </Text>
+        <MaterialIcons name="location-on" size={14} color={accent} />
+        {loading ? (
+          <Skeleton testID="shop-delivery-address-loading" width={120} height={12} />
+        ) : (
           <Text
             testID="shop-delivery-address-line"
-            fontSize={13}
-            fontWeight="600"
-            color="$color"
+            flexShrink={1}
+            fontSize={12}
+            color="$muted"
             numberOfLines={1}
           >
             {line}
           </Text>
-        </YStack>
-        <MaterialIcons name="keyboard-arrow-down" size={18} color={muted} />
+        )}
+        <MaterialIcons name="keyboard-arrow-down" size={16} color={muted} />
       </XStack>
 
       <AddressSheet
@@ -140,6 +131,6 @@ export function DeliveryAddressBar({
           />
         }
       />
-    </YStack>
+    </>
   );
 }

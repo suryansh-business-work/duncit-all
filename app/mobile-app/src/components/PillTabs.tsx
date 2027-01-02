@@ -1,4 +1,5 @@
 import { Text, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useTranslation } from '@/hooks/useTranslation';
@@ -20,6 +21,8 @@ interface Props<T extends string> {
   testIDPrefix: string;
   /** Text tabs over a hairline, for a strip inside an already padded page. */
   underline?: boolean;
+  /** With `underline`: the Pod Shop's edge-to-edge strip, ink on the picked tab. */
+  ink?: boolean;
 }
 
 /**
@@ -34,14 +37,17 @@ export function PillTabs<T extends string>({
   ariaLabel,
   testIDPrefix,
   underline = false,
+  ink = false,
 }: Readonly<Props<T>>) {
   const { t } = useTranslation();
   const labelOf = (tab: PillTab<T>) =>
     tab.suffix ? `${t(tab.labelKey)} ${tab.suffix}` : t(tab.labelKey);
   if (underline) {
+    const indicator = ink ? '$color' : '$primary';
     return (
       <XStack
-        gap={24}
+        gap={ink ? 28 : 24}
+        paddingHorizontal={ink ? spacing.screen : 0}
         borderBottomWidth={1}
         borderColor="$borderColor"
         role="tablist"
@@ -57,13 +63,17 @@ export function PillTabs<T extends string>({
               aria-selected={selected}
               tabIndex={0}
               onPress={() => onChange(tab.key)}
-              minHeight={48}
+              minHeight={ink ? 44 : 48}
               alignItems="center"
-              borderBottomWidth={3}
-              borderColor={selected ? '$primary' : 'transparent'}
+              borderBottomWidth={ink ? 2.5 : 3}
+              borderColor={selected ? indicator : 'transparent'}
               pressStyle={PRESS_STYLE.inline}
             >
-              <Text fontSize={15} fontWeight="600" color={selected ? '$color' : '$muted'}>
+              <Text
+                fontSize={ink ? 16 : 15}
+                fontWeight={ink ? '700' : '600'}
+                color={selected ? '$color' : '$muted'}
+              >
                 {labelOf(tab)}
               </Text>
             </XStack>

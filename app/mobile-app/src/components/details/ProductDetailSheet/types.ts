@@ -22,6 +22,11 @@ export interface VariantPick {
 export const variantLabel = (v: Variant): string =>
   [v.option_label, v.color, v.size_label].find(Boolean) ?? 'Variant';
 
+/** How many of the shown item the pod can sell: the pod cap (stocked − sold)
+ * bounds every purchase, and a variant is further bounded by its own stock. */
+export const lineStock = (variant: Variant | null, podStock: number): number =>
+  variant ? Math.min(Number(variant.inventory_count ?? 0), podStock) : podStock;
+
 /** The gallery: the selected variant's images, else the product's image list,
  * falling back to its single cover image. Shared with the pinch-zoom viewer. */
 export function productImages(product: Product | null, variant: Variant | null): string[] {

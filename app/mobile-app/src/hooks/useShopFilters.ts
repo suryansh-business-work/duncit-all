@@ -13,13 +13,6 @@ interface Category {
 
 type Option = readonly [string, string];
 
-/** Minimum-average-rating buckets for the rating filter ('0' = any). */
-export const SHOP_RATING_OPTIONS = [
-  ['0', 'Any'],
-  ['3', '3★+'],
-  ['4', '4★+'],
-] as const;
-
 const toOptions = (categories: Category[], level: string, parentId: string): Option[] =>
   categories
     .filter((c) => c.level === level && (parentId === '' || c.parent_id === parentId))
@@ -44,7 +37,9 @@ export interface ShopFilters {
   superOptions: Option[];
   categoryOptions: Option[];
   subOptions: Option[];
+  /** How many filter choices narrow the list (sort is not one). */
   activeCount: number;
+  clearFilters: () => void;
   visible: ShopProduct[];
 }
 
@@ -73,6 +68,11 @@ export function useShopFilters(categories: Category[], products: ShopProduct[]):
     setCategoryId(id);
     setSubId('');
   };
+  const clearFilters = () => {
+    selectSuper('');
+    setMinRating('0');
+    setIncludeOutOfStock(false);
+  };
 
   const superOptions = useMemo(() => toOptions(categories, 'SUPER', ''), [categories]);
   const categoryOptions = useMemo(
@@ -86,10 +86,7 @@ export function useShopFilters(categories: Category[], products: ShopProduct[]):
 
   const effectiveCategoryId = subId || categoryId || superId;
   const activeCount =
-    (effectiveCategoryId ? 1 : 0) +
-    (minRating === '0' ? 0 : 1) +
-    (includeOutOfStock ? 1 : 0) +
-    (sort === 'NAME' ? 0 : 1);
+    (effectiveCategoryId ? 1 : 0) + (minRating === '0' ? 0 : 1) + (includeOutOfStock ? 1 : 0);
 
   const visible = useMemo(() => {
     const matches = makeCategoryMatcher(categories);
@@ -126,6 +123,7 @@ export function useShopFilters(categories: Category[], products: ShopProduct[]):
     categoryOptions,
     subOptions,
     activeCount,
+    clearFilters,
     visible,
   };
 }

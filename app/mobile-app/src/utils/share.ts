@@ -32,6 +32,17 @@ export async function sharePost(postId: string, title: string) {
   }
 }
 
+/** Opens the OS share sheet for a Pod Shop product — the same address mWeb's
+ * product page shares; swallows the user-cancelled rejection. */
+export async function shareProduct(productId: string, name: string) {
+  const url = `${POD_WEB_BASE}/product/${productId}`;
+  try {
+    await Share.share({ message: `${name}\n${url}`, url, title: name });
+  } catch {
+    /* user cancelled */
+  }
+}
+
 /**
  * Opens the OS share sheet for a profile; swallows the user-cancelled
  * rejection.

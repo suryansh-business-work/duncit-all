@@ -28,6 +28,8 @@ interface Props {
   /** A change is on its way (a lookup, a save): shown as a spinner, and inert. */
   busy?: boolean;
   size?: CartControlSize;
+  /** The lone "+" as a bare ink glyph, for a photo that puts its own surface behind it. */
+  plain?: boolean;
   testIdPrefix?: string;
   testIds?: Partial<CartControlTestIds>;
 }
@@ -108,6 +110,7 @@ export function CartQuantityControl({
   disabled = false,
   busy = false,
   size = 'md',
+  plain = false,
   testIdPrefix = 'cart-control',
   testIds,
 }: Readonly<Props>) {
@@ -131,7 +134,7 @@ export function CartQuantityControl({
         label={labels.add}
         inert={inert || !state.canIncrease}
         busy={busy}
-        filled
+        filled={!plain}
         size={size}
         onPress={() => step(1)}
       />

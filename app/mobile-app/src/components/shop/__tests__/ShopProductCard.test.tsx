@@ -27,6 +27,7 @@ type CardProps = Parameters<typeof ShopProductCard>[0];
 const card = (over: Partial<CardProps> = {}) => (
   <ShopProductCard
     product={product()}
+    priceFormat={(amount) => `Rs ${amount}`}
     quantity={0}
     max={5}
     adding={false}
@@ -38,6 +39,40 @@ const card = (over: Partial<CardProps> = {}) => (
 );
 
 describe('ShopProductCard', () => {
+  it('shows the photo, brand, name and formatted price, named for the product', () => {
+    renderWithProviders(card());
+    expect(screen.getByText('Acme')).toBeOnTheScreen();
+    expect(screen.getByTestId('shop-product-name-p1')).toHaveTextContent('Alpha Tee');
+    expect(screen.getByTestId('shop-product-price-p1')).toHaveTextContent('Rs 100');
+    expect(screen.getByTestId('shop-product-p1').props['aria-label']).toBe(
+      'View Alpha Tee details',
+    );
+    expect(screen.queryByTestId('shop-product-soon-p1')).toBeNull();
+  });
+
+  it('says "Coming soon" and takes nothing in while the shop is view only', () => {
+    renderWithProviders(card({ comingSoon: true }));
+    expect(screen.getByTestId('shop-product-soon-p1')).toHaveTextContent('Coming soon');
+    expect(screen.queryByTestId('shop-product-add-p1')).toBeNull();
+  });
+
+  it('lets what is already in the cart come out while view only, but not grow', () => {
+    const onQuantity = jest.fn();
+    renderWithProviders(card({ comingSoon: true, quantity: 1, max: 5, onQuantity }));
+    fireEvent.press(screen.getByTestId('shop-product-cart-p1-increase'));
+    expect(onQuantity).not.toHaveBeenCalled();
+    fireEvent.press(screen.getByTestId('shop-product-cart-p1-decrease'));
+    expect(onQuantity).toHaveBeenCalledWith(expect.objectContaining({ id: 'p1' }), 0);
+  });
+
+  it('says only "Out of stock" for a sold-out product in a view-only shop', () => {
+    renderWithProviders(
+      card({ comingSoon: true, product: product({ pod_available_count: 0 }), max: 0 }),
+    );
+    expect(screen.getByTestId('shop-product-oos-p1')).toBeOnTheScreen();
+    expect(screen.queryByTestId('shop-product-soon-p1')).toBeNull();
+  });
+
   it('quick-adds via the corner button without opening the product', () => {
     const onOpen = jest.fn();
     const onQuantity = jest.fn();

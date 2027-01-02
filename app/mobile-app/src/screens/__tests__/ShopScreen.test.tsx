@@ -17,8 +17,15 @@ jest.mock('@/hooks/useHomeFeed', () => ({
 }));
 
 const mockNavigate = jest.fn();
+const mockGoBack = jest.fn();
 jest.mock('@react-navigation/native', () => ({
-  useNavigation: () => ({ canGoBack: () => true, goBack: jest.fn(), navigate: mockNavigate }),
+  ...jest.requireActual('@react-navigation/native'),
+  useNavigation: () => ({
+    canGoBack: () => true,
+    goBack: mockGoBack,
+    navigate: mockNavigate,
+    addListener: () => () => undefined,
+  }),
 }));
 const mockRequest = graphqlRequest as jest.Mock;
 
@@ -42,6 +49,7 @@ const product = (over: Partial<ShopProduct> = {}): ShopProduct =>
 beforeEach(() => {
   jest.useFakeTimers();
   mockNavigate.mockClear();
+  mockGoBack.mockClear();
   mockRequest.mockReset();
   useCartStore.setState({ lines: [], hydrated: true });
   // The product system flag is on, so the cart is live — yet the shop's
@@ -62,6 +70,30 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
+/** Lets the debounced search settle. */
+const settle = () =>
+  act(() => {
+    jest.advanceTimersByTime(400);
+  });
+
+const beta = () =>
+  product({
+    id: 'p2',
+    product_name: 'Beta Mug',
+    brand_name: 'Rival',
+    category_id: 'cat2',
+    super_category_id: 'sup2',
+    unit_cost: 60,
+  });
+
+async function renderShop(products: ShopProduct[]) {
+  mockRequest.mockResolvedValue({ availablePodProducts: products });
+  renderWithProviders(<ShopScreen />);
+  await waitFor(() =>
+    expect(screen.getByTestId(`shop-product-${products[0]!.id}`)).toBeOnTheScreen(),
+  );
+}
+
 describe('sortShopProducts', () => {
   const items = [
     product({ id: 'a', product_name: 'Zebra', unit_cost: 50 }),
@@ -75,7 +107,7 @@ describe('sortShopProducts', () => {
 });
 
 describe('ShopScreen', () => {
-  it('shows the grid with ratings, and opens a product', async () => {
+  it('shows the grid with its count, price and ratings, and opens a product', async () => {
     mockRequest.mockResolvedValue({
       availablePodProducts: [
         product({ review_summary: { average_rating: 4.6, total: 128 } }), // p1 has a rating
@@ -85,63 +117,176 @@ describe('ShopScreen', () => {
           brand_name: '',
           image_url: '',
           images: ['http://x/b.jpg'], // image_url fallback → images[0]
-          unit_cost: 60,
+          unit_cost: 60.5,
         }), // p2 has no rating (default summary total 0)
       ],
     });
     renderWithProviders(<ShopScreen />);
     expect(screen.getByTestId('shop-loading')).toBeOnTheScreen();
     await waitFor(() => expect(screen.getByTestId('shop-product-p1')).toBeOnTheScreen());
-    expect(screen.getByText('Featured Products')).toBeOnTheScreen();
+    expect(screen.getByTestId('shop-count')).toHaveTextContent('2 products');
+    expect(screen.getByTestId('shop-product-price-p1')).toHaveTextContent('₹100');
+    expect(screen.getByTestId('shop-product-price-p2')).toHaveTextContent('₹60.50');
     expect(screen.getByTestId('shop-product-rating-p1')).toBeOnTheScreen();
     expect(screen.queryByTestId('shop-product-rating-p2')).toBeNull();
+    expect(screen.queryByTestId('shop-soon-banner')).toBeNull();
     fireEvent.press(screen.getByTestId('shop-product-p1'));
     expect(mockNavigate).toHaveBeenCalledWith('ProductDetail', { productId: 'p1' });
   });
 
-  it('filters by super-category chip and debounced search, and sorts by price', async () => {
-    mockRequest.mockResolvedValue({
-      availablePodProducts: [
-        product(),
-        product({
-          id: 'p2',
-          product_name: 'Beta Mug',
-          brand_name: 'Rival',
-          category_id: 'cat2',
-          super_category_id: 'sup2',
-          unit_cost: 60,
-        }),
-      ],
-    });
-    renderWithProviders(<ShopScreen />);
-    await waitFor(() => expect(screen.getByTestId('shop-product-p1')).toBeOnTheScreen());
+  it('is view only with "Coming soon" until shop ordering opens', async () => {
+    mockOrdering.open = false;
+    try {
+      await renderShop([product()]);
+      expect(screen.getByTestId('shop-soon-banner')).toHaveTextContent(
+        'Coming soon. Ordering opens soon. You can look around for now.',
+        { exact: false },
+      );
+      expect(screen.getByTestId('shop-product-soon-p1')).toHaveTextContent('Coming soon');
+      expect(screen.queryByTestId('shop-product-add-p1')).toBeNull();
+    } finally {
+      mockOrdering.open = true;
+    }
+  });
 
-    // Filters live behind the filter button — reveal them first.
-    fireEvent.press(screen.getByTestId('shop-filter-toggle'));
+  it('narrows from the category slider, and a search drops the tabs and slider', async () => {
+    await renderShop([product(), beta()]);
 
-    // Super-category chip narrows to Lifestyle (p1 only; p2 is under Food).
     fireEvent.press(screen.getByTestId('shop-super-sup1'));
     expect(screen.queryByTestId('shop-product-p2')).toBeNull();
+    expect(screen.getByTestId('shop-count')).toHaveTextContent('1 product');
+    // A super category alone is shown by the slider itself, not as a chip.
+    expect(screen.queryByTestId('shop-applied')).toBeNull();
     fireEvent.press(screen.getByTestId('shop-super-all'));
 
-    // Sort by price ascending puts the ₹60 mug first.
-    fireEvent.press(screen.getByTestId('shop-sort-PRICE_ASC'));
-    expect(screen.getByTestId('shop-product-p2')).toBeOnTheScreen();
-
-    // Debounced search: nothing filters until the pause elapses.
+    // Debounced search: the count names results at once, the list filters after the pause.
     fireEvent.changeText(screen.getByTestId('shop-search-input'), 'acme');
-    act(() => {
-      jest.advanceTimersByTime(400);
-    });
-    expect(screen.getByTestId('shop-product-p1')).toBeOnTheScreen();
+    expect(screen.getByTestId('shop-count')).toHaveTextContent('2 results');
+    expect(screen.queryByTestId('shop-tab-rent')).toBeNull();
+    expect(screen.queryByTestId('shop-category-pills')).toBeNull();
+    settle();
+    expect(screen.getByTestId('shop-count')).toHaveTextContent('1 result');
     expect(screen.queryByTestId('shop-product-p2')).toBeNull();
 
     // A term matching nothing shows the empty state.
     fireEvent.changeText(screen.getByTestId('shop-search-input'), 'zzz');
-    act(() => {
-      jest.advanceTimersByTime(400);
-    });
+    settle();
     expect(screen.getByTestId('shop-empty')).toBeOnTheScreen();
+
+    // The X clears the search and the browsing chrome comes back.
+    fireEvent.press(screen.getByTestId('shop-search-clear'));
+    settle();
+    expect(screen.getByTestId('shop-tab-rent')).toBeOnTheScreen();
+    expect(screen.getByTestId('shop-category-pills')).toBeOnTheScreen();
+    expect(screen.queryByTestId('shop-search-clear')).toBeNull();
+  });
+
+  it('sorts from the bottom sheet and names the picked order on the button', async () => {
+    await renderShop([product(), beta()]);
+    expect(screen.queryByTestId('shop-sort-PRICE_ASC')).toBeNull();
+    fireEvent.press(screen.getByTestId('shop-sort-open'));
+    expect(screen.getByTestId('shop-sort-NAME').props['aria-checked']).toBe(true);
+    fireEvent.press(screen.getByTestId('shop-sort-PRICE_ASC'));
+
+    expect(screen.queryByTestId('shop-sort-PRICE_ASC')).toBeNull();
+    expect(screen.getByText('Price: low')).toBeOnTheScreen();
+    const cards = screen.getAllByTestId(/^shop-product-name-/).map((node) => node.props.testID);
+    expect(cards).toEqual(['shop-product-name-p2', 'shop-product-name-p1']);
+  });
+
+  it('filters from the full screen, lists what is applied and clears it', async () => {
+    await renderShop([
+      product({ review_summary: { average_rating: 4.5, total: 3 } }),
+      beta(),
+      product({ id: 'p3', product_name: 'Gone', pod_available_count: 0 }),
+    ]);
+    fireEvent.press(screen.getByTestId('shop-filter-toggle'));
+
+    // Sub-category waits for a category.
+    fireEvent.press(screen.getByTestId('shop-filter-rail-sub'));
+    expect(screen.getByTestId('shop-filter-pick-category')).toBeOnTheScreen();
+
+    fireEvent.press(screen.getByTestId('shop-filter-rail-category'));
+    fireEvent.press(screen.getByTestId('shop-filter-super-sup1'));
+    expect(screen.getByTestId('shop-filter-dot-category')).toBeOnTheScreen();
+
+    fireEvent.press(screen.getByTestId('shop-filter-rail-sub'));
+    fireEvent.press(screen.getByTestId('shop-cat-cat1'));
+    fireEvent.press(screen.getByTestId('shop-sub-sub1'));
+    expect(screen.getByTestId('shop-filter-apply')).toHaveTextContent('Show 0 products');
+    fireEvent.press(screen.getByTestId('shop-sub-all'));
+
+    fireEvent.press(screen.getByTestId('shop-filter-rail-rating'));
+    fireEvent.press(screen.getByTestId('shop-rating-4'));
+    fireEvent.press(screen.getByTestId('shop-filter-rail-availability'));
+    fireEvent.press(screen.getByTestId('shop-stock-all'));
+    expect(screen.getByTestId('shop-filter-dot-sub')).toBeOnTheScreen();
+    expect(screen.getByTestId('shop-filter-dot-rating')).toBeOnTheScreen();
+    expect(screen.getByTestId('shop-filter-dot-availability')).toBeOnTheScreen();
+    expect(screen.getByTestId('shop-filter-apply')).toHaveTextContent('Show 1 product');
+    fireEvent.press(screen.getByTestId('shop-filter-apply'));
+    expect(screen.queryByTestId('shop-filters')).toBeNull();
+
+    expect(screen.getByTestId('shop-filter-count')).toHaveTextContent('3');
+    expect(screen.getByTestId('shop-applied-category')).toHaveTextContent('Lifestyle');
+    expect(screen.getByTestId('shop-applied-sub')).toHaveTextContent('Apparel');
+    expect(screen.getByTestId('shop-applied-rating')).toHaveTextContent('4★ and up');
+    expect(screen.getByTestId('shop-applied-stock')).toHaveTextContent('Include out of stock');
+
+    // Each chip takes only its own filter off.
+    fireEvent.press(screen.getByTestId('shop-applied-rating'));
+    expect(screen.queryByTestId('shop-applied-rating')).toBeNull();
+    fireEvent.press(screen.getByTestId('shop-applied-stock'));
+    expect(screen.queryByTestId('shop-applied-stock')).toBeNull();
+    fireEvent.press(screen.getByTestId('shop-applied-sub'));
+    expect(screen.queryByTestId('shop-applied')).toBeNull();
+
+    // Back on the full screen: Clear all empties it, and the X closes it.
+    fireEvent.press(screen.getByTestId('shop-filter-toggle'));
+    fireEvent.press(screen.getByTestId('shop-filter-rail-rating'));
+    fireEvent.press(screen.getByTestId('shop-rating-3'));
+    fireEvent.press(screen.getByTestId('shop-filter-clear'));
+    expect(screen.getByTestId('shop-filter-apply')).toHaveTextContent('Show 2 products');
+    fireEvent.press(screen.getByTestId('shop-filter-close'));
+    expect(screen.queryByTestId('shop-filters')).toBeNull();
+    expect(screen.queryByTestId('shop-filter-count')).toBeNull();
+  });
+
+  it('clears the applied chips at once, and the category chip takes the super off', async () => {
+    await renderShop([product(), beta()]);
+    const addRating = () => {
+      fireEvent.press(screen.getByTestId('shop-filter-toggle'));
+      fireEvent.press(screen.getByTestId('shop-filter-rail-category'));
+      fireEvent.press(screen.getByTestId('shop-filter-super-sup1'));
+      fireEvent.press(screen.getByTestId('shop-filter-rail-availability'));
+      fireEvent.press(screen.getByTestId('shop-stock-all'));
+      fireEvent.press(screen.getByTestId('shop-filter-apply'));
+    };
+    addRating();
+    fireEvent.press(screen.getByTestId('shop-applied-category'));
+    expect(screen.getByTestId('shop-product-p2')).toBeOnTheScreen();
+    addRating();
+    fireEvent.press(screen.getByTestId('shop-applied-clear'));
+    expect(screen.queryByTestId('shop-applied')).toBeNull();
+    expect(screen.getByTestId('shop-count')).toHaveTextContent('2 products');
+
+    // While searching the chips row shows only when something is applied.
+    fireEvent.changeText(screen.getByTestId('shop-search-input'), 'a');
+    settle();
+    expect(screen.queryByTestId('shop-applied')).toBeNull();
+  });
+
+  it('switches to Pod Rent, which has no search', async () => {
+    await renderShop([product()]);
+    mockRequest.mockResolvedValue({ rentablePods: [] });
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('shop-tab-rent'));
+    });
+    await waitFor(() => expect(screen.getByTestId('shop-rent-empty')).toBeOnTheScreen());
+    expect(screen.queryByTestId('shop-search')).toBeNull();
+    expect(screen.queryByTestId('shop-tools')).toBeNull();
+    fireEvent.press(screen.getByTestId('shop-tab-shop'));
+    expect(screen.getByTestId('shop-search')).toBeOnTheScreen();
   });
 
   it('surfaces a load error in plain words, and Retry reloads the catalogue', async () => {
@@ -236,20 +381,13 @@ describe('ShopScreen', () => {
     expect(lookups).toHaveLength(1);
   });
 
-  it('hides the super-category rail when no categories exist and covers image fallbacks', async () => {
+  it('hides the category slider when no categories exist and covers image fallbacks', async () => {
     mockCategories = [];
-    mockRequest.mockResolvedValue({
-      availablePodProducts: [
-        product({ id: 'p3', product_name: 'Bare', image_url: '', images: [] }),
-      ],
-    });
-    renderWithProviders(<ShopScreen />);
-    await waitFor(() => expect(screen.getByTestId('shop-product-p3')).toBeOnTheScreen());
-    fireEvent.press(screen.getByTestId('shop-filter-toggle'));
-    expect(screen.queryByTestId('shop-super-all')).toBeNull();
+    await renderShop([product({ id: 'p3', product_name: 'Bare', image_url: '', images: [] })]);
+    expect(screen.queryByTestId('shop-category-pills')).toBeNull();
   });
 
-  it('shows no header cart even with items in the cart — the cart is a bottom-bar tab', async () => {
+  it('has its own header: back, title, and a cart with its count', async () => {
     useCartStore.setState({
       lines: [
         {
@@ -268,18 +406,18 @@ describe('ShopScreen', () => {
       ],
       hydrated: true,
     });
-    mockRequest.mockResolvedValue({ availablePodProducts: [product()] });
-    renderWithProviders(<ShopScreen />);
-    await waitFor(() => expect(screen.getByTestId('shop-product-p1')).toBeOnTheScreen());
-    expect(screen.getByTestId('shop-screen-title')).toBeOnTheScreen();
-    expect(screen.queryByTestId('header-cart')).toBeNull();
-    expect(screen.queryByTestId('header-cart-count')).toBeNull();
+    await renderShop([product()]);
+    expect(screen.getByTestId('shop-screen-title')).toHaveTextContent('Pod Shop');
+    expect(screen.getByTestId('shop-header-cart').props['aria-label']).toBe('Open cart, 2 items');
+    expect(screen.getByTestId('shop-header-cart-count')).toHaveTextContent('2');
+    fireEvent.press(screen.getByTestId('shop-header-cart'));
+    expect(mockNavigate).toHaveBeenCalledWith('Home', { screen: 'Cart' });
+    fireEvent.press(screen.getByTestId('shop-screen-back'));
+    expect(mockGoBack).toHaveBeenCalled();
   });
 
-  it('shows no cart entry point on the shop while the cart is empty', async () => {
-    mockRequest.mockResolvedValue({ availablePodProducts: [product()] });
-    renderWithProviders(<ShopScreen />);
-    await waitFor(() => expect(screen.getByTestId('shop-product-p1')).toBeOnTheScreen());
-    expect(screen.queryByTestId('header-cart')).toBeNull();
+  it('badges no count on an empty cart', async () => {
+    await renderShop([product()]);
+    expect(screen.queryByTestId('shop-header-cart-count')).toBeNull();
   });
 });

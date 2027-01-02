@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 import { walletTransactionView, walletWithdrawalView } from '@duncit/utils';
 
 import { SectionHeader } from '@/components/SectionHeader';

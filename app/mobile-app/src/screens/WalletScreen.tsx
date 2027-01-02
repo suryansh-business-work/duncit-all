@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { Spinner, Text, XStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import { walletHoldView } from '@duncit/utils';
 

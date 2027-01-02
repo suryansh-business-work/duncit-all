@@ -17,7 +17,7 @@ import { CheckoutInvoiceButton } from './CheckoutInvoiceButton';
 
 interface Props {
   /** The checkout's shipments whose refunds to list. */
-  orders: ReadonlyArray<{ id: string; order_no: string; refund: OrderRefundView }>;
+  orders: readonly { id: string; order_no: string; refund: OrderRefundView }[];
   returns: readonly PodShopReturn[];
   payment: CheckoutPayment | null | undefined;
   loading: boolean;

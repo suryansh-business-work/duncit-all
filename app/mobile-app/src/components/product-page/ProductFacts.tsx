@@ -69,9 +69,7 @@ export function ProductFacts({ line, returnDays, terms, brand, onBrand }: Readon
           })
         : t('mweb.productDetailPage.deliveryFreeTo', { vars: { pincode } });
   }
-  const deliveryTerms = terms
-    ? podShopDeliveryText(terms, { t, formatPrice: formatRupees })
-    : '';
+  const deliveryTerms = terms ? podShopDeliveryText(terms, { t, formatPrice: formatRupees }) : '';
   const returns = returnDays
     ? t('mweb.productDetailPage.returnDays', { vars: { days: returnDays } })
     : t('mweb.productDetailPage.noReturn');

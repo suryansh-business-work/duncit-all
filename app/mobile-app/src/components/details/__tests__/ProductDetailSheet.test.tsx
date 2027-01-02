@@ -329,7 +329,13 @@ describe('Pod Shop terms', () => {
     const pod = {
       products_enabled: true,
       product_requests: [
-        { product_id: 'pr1', product_name: 'Drum sticks', available_count: 5, unit_cost: 200, pod_shop_terms: terms },
+        {
+          product_id: 'pr1',
+          product_name: 'Drum sticks',
+          available_count: 5,
+          unit_cost: 200,
+          pod_shop_terms: terms,
+        },
       ],
     } as never;
     renderWithProviders(<PodShop pod={pod} selectedProducts={{}} onSelectionChange={jest.fn()} />);
@@ -342,7 +348,14 @@ describe('Pod Shop terms', () => {
         pod_shop_terms: {
           ...terms,
           country_of_origin: 'India',
-          seller: { business_name: 'Acme Goods LLP', address: '', gstin: '', phone: '', email: '', website: '' },
+          seller: {
+            business_name: 'Acme Goods LLP',
+            address: '',
+            gstin: '',
+            phone: '',
+            email: '',
+            website: '',
+          },
         },
       }),
     });

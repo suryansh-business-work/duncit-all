@@ -1,4 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
+import { markdownToPlainText } from '@duncit/utils';
 
 import { RatingSummary } from '../../components/RatingSummary';
 import { WishlistButton } from '../../components/product-card/WishlistButton';
@@ -17,7 +18,7 @@ export function ProductTitleBlock({ product }: Readonly<{ product: StoreProduct 
       </Stack>
       {product.weight_volume && !product.has_variants ? <Typography sx={{ mt: '8px', color: T.subtle }}>{product.weight_volume}</Typography> : null}
       <RatingSummary rating={product.rating} count={product.rating_count} size="medium" />
-      {product.short_description ? <Typography sx={{ mt: '18px', color: T.muted, fontSize: { md: '1.125rem' } }}>{product.short_description}</Typography> : null}
+      {product.short_description ? <Typography sx={{ mt: '18px', color: T.muted, fontSize: { md: '1.125rem' } }}>{markdownToPlainText(product.short_description)}</Typography> : null}
     </Box>
   );
 }

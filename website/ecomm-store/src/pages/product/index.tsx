@@ -78,7 +78,7 @@ export function ProductPage() {
   const [recordView] = useMutation(RECORD_VIEW);
   const product = data?.storeProduct;
   const recorded = useRef('');
-  usePageSeo(firstFilled(product?.seo_title, product?.title), firstFilled(product?.seo_description, product?.short_description));
+  usePageSeo(firstFilled(product?.seo_title, product?.title), firstFilled(product?.seo_description, markdownToPlainText(product?.short_description)));
 
   useEffect(() => {
     if (!product || recorded.current === product.id) return;

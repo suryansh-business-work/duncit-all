@@ -1,6 +1,6 @@
 {
   "name": "duncit-studio-apps",
-  "version": "1.9.91",
+  "version": "1.9.92",
   "private": true,
   "main": "index.js",
   "packageManager": "npm@12.2.0",
@@ -26,7 +26,9 @@
   },
   "expo": {
     "autolinking": {
-      "searchPaths": ["../mobile-app/modules"]
+      "searchPaths": [
+        "../mobile-app/modules"
+      ]
     }
   },
   "dependencies": {

@@ -32,7 +32,7 @@ describe('splitFacts', () => {
 describe('a product page', () => {
   it('says what the product is made of, line by line', async () => {
     const { user } = await openProduct({
-      short_description: 'Real chicken first.',
+      short_description: '**Real chicken** first.',
       weight_volume: '1 kg',
       description: 'Real chicken – for muscle\nEgg – for growth\nMade in India.',
       ingredients: 'Chicken, egg, milk',
@@ -43,6 +43,7 @@ describe('a product page', () => {
       facets: [{ name: 'Life stage', values: ['Puppy', 'Junior'] }],
       faqs: [{ question: 'Is it safe?', answer: 'Yes.' }],
     });
+    expect(await screen.findByText('Real chicken first.')).toBeTruthy();
     const details = screen.getByRole('region', { name: 'What’s in it, and why' });
     expect(within(details).getAllByRole('term')[0].textContent).toBe('Real chicken');
     expect(within(details).getByText('Made in India.')).toBeTruthy();

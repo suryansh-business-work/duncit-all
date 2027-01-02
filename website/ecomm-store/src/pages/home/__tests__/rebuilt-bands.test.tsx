@@ -90,7 +90,7 @@ describe('RANGE_SHOWCASE', () => {
 
 describe('the corner words and line under a card', () => {
   it('says what it is down by and that it sells well', async () => {
-    const hit = card('hit', { is_bestseller: true, short_description: 'Soft and washable' });
+    const hit = card('hit', { is_bestseller: true, short_description: '**Soft** and washable' });
     const few = card('few', { low_stock: true, lowest_price_30d: null });
     const gone = card('gone', { low_stock: true, in_stock: false, discount_pct: 0 });
     await openHome([section('PRODUCT_SLIDER', { title: 'Gear', products: [hit, few, gone] })]);

@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { ButtonBase, Menu, MenuItem, Typography } from '@mui/material';
 import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
 import { PACK_WEIGHT } from '@duncit/regex';
+import { markdownToPlainText } from '@duncit/utils';
 
 import type { StoreCardOption, StoreProductCard } from '../../graphql/catalog';
 import { useMoney } from '../../lib/money';
@@ -41,9 +42,10 @@ export function CardSubtitle({ product, options, chosen, onPick }: Readonly<Card
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
 
   if (options.length === 0) {
-    return product.short_description ? (
+    const summary = markdownToPlainText(product.short_description);
+    return summary ? (
       <Typography noWrap sx={LINE_SX}>
-        {product.short_description}
+        {summary}
       </Typography>
     ) : null;
   }

@@ -28668,6 +28668,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "marketing.dmAutomation.schedule": "When the AI answers",
   "marketing.dmAutomation.scheduleAlways": "At any hour",
   "marketing.dmAutomation.scheduleBetween": "Only between these times",
+  "marketing.dmAutomation.scheduleHint": "Pick whether the AI answers all day, only between two times, or only outside them.",
   "marketing.dmAutomation.scheduleOutside": "Only outside these times",
   "marketing.dmAutomation.scheduleSection": "Hours",
   "marketing.dmAutomation.scheduleSectionBody": "Outside these hours chats wait, and are answered when they open if the messaging window still is.",

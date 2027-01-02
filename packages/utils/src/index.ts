@@ -538,12 +538,6 @@ export {
   type CheckoutDetailValues,
 } from './checkout-detail-lines';
 export {
-  checkoutDetailLines,
-  type CheckoutContactSummary,
-  type CheckoutDetailFlags,
-  type CheckoutDetailValues,
-} from './checkout-detail-lines';
-export {
   buildVenueBillLines,
   firstMediaUrl,
   mwebVenueBillLabels,

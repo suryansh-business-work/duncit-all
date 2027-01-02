@@ -322,6 +322,7 @@ export const MARKETING_CHATS_BUNDLE: NestedCatalogue = {
       scheduleSection: 'Hours',
       scheduleSectionBody: 'Outside these hours chats wait, and are answered when they open if the messaging window still is.',
       schedule: 'When the AI answers',
+      scheduleHint: 'Pick whether the AI answers all day, only between two times, or only outside them.',
       scheduleAlways: 'At any hour',
       scheduleBetween: 'Only between these times',
       scheduleOutside: 'Only outside these times',

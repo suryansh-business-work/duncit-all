@@ -4,8 +4,8 @@ import {
   type ClubAdminCategoryRow,
   type ClubAdminClubRow,
   type ClubAdminKpiCardKey,
-  ClubAdminKpiGroupKey,
-  ClubAdminRange,
+  type ClubAdminKpiGroupKey,
+  type ClubAdminRange,
   type ClubAdminTrendKey,
 } from './club-admin-dashboard';
 import { formatMoney } from './format-money';

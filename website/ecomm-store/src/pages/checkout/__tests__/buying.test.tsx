@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
 
-import { SETTINGS, cartLine, cartOf, order, quoteOf } from '../../../__tests__/support/fixtures';
+import { SETTINGS, card, cartLine, cartOf, order, quoteOf } from '../../../__tests__/support/fixtures';
 import { openStore, setUpStoreApp, signInAs, type Answers } from '../../../__tests__/support/store-app';
 import type { StoreCart } from '../../../graphql/cart';
 import { addressLine, contactLine } from '../stepLines';
@@ -33,13 +33,14 @@ const main = () => within(screen.getByRole('main'));
 
 describe('/cart', () => {
   it('says delivery is free once, above the lines, when the basket has earned it', async () => {
-    await openStore('/cart', keptCart(cartOf([cartLine('bed', { variant_label: 'Large' })], { savings: 250 })));
+    await openStore('/cart', { ...keptCart(cartOf([cartLine('bed', { variant_label: 'Large' })], { savings: 250 })), EcommStoreCartSuggestions: { storeCartSuggestions: [card('mat', { title: 'Soft mat' })] } });
     expect(await main().findByText('You have unlocked free delivery!')).toBeTruthy();
     const summary = main().getByRole('complementary', { name: 'Order summary' });
     expect(within(summary).getByText('Free')).toBeTruthy();
     expect(within(summary).getByText('You save')).toBeTruthy();
     expect(within(summary).queryByText('Delivery charges are worked out at checkout.')).toBeNull();
     expect(main().getByText('Large')).toBeTruthy();
+    expect(await main().findByRole('region', { name: 'Goes well with it' })).toBeTruthy();
   });
 
   it('shows how far free delivery is, and that charges come later, until then', async () => {

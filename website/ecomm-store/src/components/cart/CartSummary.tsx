@@ -14,15 +14,19 @@ import { CouponForm } from './coupon-form';
 import { FreeShippingBar } from './FreeShippingBar';
 import { hasFreeDelivery } from './freeDelivery';
 
-/** Free-delivery progress, the coupon, and every line under the goods. `freeDeliveryTold`: the page says it already. */
-export function CartSums({ cart, freeDeliveryTold = false }: Readonly<{ cart: StoreCart; freeDeliveryTold?: boolean }>) {
+/** Free-delivery progress, the coupon, and every line under the goods. `rowsOnly`: the page shows the first two itself. */
+export function CartSums({ cart, rowsOnly = false }: Readonly<{ cart: StoreCart; rowsOnly?: boolean }>) {
   const { t } = useStoreT();
   const money = useMoney();
   const freeDelivery = hasFreeDelivery(cart);
   return (
     <Stack spacing={1.75}>
-      {freeDelivery && freeDeliveryTold ? null : <FreeShippingBar cart={cart} />}
-      <CouponForm cart={cart} />
+      {rowsOnly ? null : (
+        <>
+          <FreeShippingBar cart={cart} />
+          <CouponForm cart={cart} />
+        </>
+      )}
       <SummaryRow label={t('ecommStore.cart.itemsTotal')} value={money(cart.items_total)} />
       {cart.savings > 0 ? <SummaryRow label={t('ecommStore.cart.savings')} value={money(cart.savings)} /> : null}
       <ComboSavings combos={cart.combos} />
@@ -73,17 +77,11 @@ export function CartCheckout({ cart, onCheckout }: Readonly<{ cart: StoreCart; o
   );
 }
 
-interface CartSummaryProps {
-  cart: StoreCart;
-  /** The page already says delivery is free, so the panel does not repeat it. */
-  freeDeliveryTold?: boolean;
-}
-
 /** The /cart page's panel: the sums, then the checkout. */
-export function CartSummary({ cart, freeDeliveryTold }: Readonly<CartSummaryProps>) {
+export function CartSummary({ cart }: Readonly<{ cart: StoreCart }>) {
   return (
     <Stack spacing={1.75}>
-      <CartSums cart={cart} freeDeliveryTold={freeDeliveryTold} />
+      <CartSums cart={cart} rowsOnly />
       <Divider />
       <CartCheckout cart={cart} />
     </Stack>

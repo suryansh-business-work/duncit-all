@@ -20,12 +20,12 @@ const ISSUE_KEYS: Record<StoreLineIssue, string> = {
   QTY_REDUCED: 'ecommStore.cart.issue.qtyReduced',
 };
 
-/** The /cart page's row on a desktop: photo, words, quantity and total in one line. */
+/** The /cart page's row: on a desktop the quantity sits under the words and the total stands at the end. */
 const ROOMY_SX = {
-  gridTemplateColumns: { xs: '88px minmax(0, 1fr) auto', md: '120px minmax(0, 1fr) auto minmax(72px, auto)' },
-  gridTemplateAreas: { xs: '"photo words words" "photo qty total" "issue issue issue"', md: '"photo words qty total" "issue issue issue issue"' },
-  columnGap: { xs: '14px', md: '24px' },
-  py: '24px',
+  gridTemplateColumns: { xs: '88px minmax(0, 1fr) auto', md: '110px minmax(0, 1fr) auto' },
+  gridTemplateAreas: { xs: '"photo words words" "photo qty total" "issue issue issue"', md: '"photo words total" "photo qty total" "issue issue issue"' },
+  columnGap: { xs: '14px', md: '16px' },
+  py: '14px',
 } as const;
 
 /** The drawer's row, and a phone's: the quantity and total under the words. */
@@ -36,9 +36,7 @@ const COMPACT_SX = {
   py: '18px',
 } as const;
 
-const ROOMY_QUANTITY_SX = { width: { xs: 120, md: 140 }, height: { xs: 44, md: 52 } } as const;
-
-const QUANTITY_SX = { bgcolor: T.surface, border: 1, borderColor: T.inputBorder, borderRadius: T.radius.pill, justifyContent: 'space-between', width: 120, height: 44 } as const;
+const QUANTITY_SX = { bgcolor: T.brandTint, color: T.ctaInk, borderRadius: T.radius.pill, justifyContent: 'space-between', width: 120, height: 44 } as const;
 
 interface CartLineRowProps {
   line: StoreCartLine;
@@ -68,7 +66,7 @@ export function CartLineRow({ line, own = 0, elsewhere = 0, roomy = false }: Rea
   };
   const remove = () => setQty(line.product_id, line.variant_id, 0);
   const canStep = line.issue !== 'UNAVAILABLE' && line.issue !== 'VARIANT_GONE' && line.max_qty > 0;
-  const photo = roomy ? { width: 120, height: 140 } : { width: 88, height: 104 };
+  const photo = roomy ? { width: 110, height: 110 } : { width: 88, height: 104 };
   return (
     <Box component="li" sx={{ display: 'grid', alignItems: 'center', rowGap: '8px', borderTop: 1, borderColor: T.border, ...(roomy ? ROOMY_SX : COMPACT_SX) }}>
       <Box sx={{ gridArea: 'photo', alignSelf: 'start', bgcolor: T.brandTint, borderRadius: `${T.radius.control}px`, overflow: 'hidden' }}>
@@ -93,9 +91,9 @@ export function CartLineRow({ line, own = 0, elsewhere = 0, roomy = false }: Rea
         )}
       </Box>
       <Box sx={{ gridArea: 'qty' }}>
-        {canStep ? <CartQuantityControl quantity={line.quantity} min={own} max={line.max_qty - elsewhere} labels={labels} onChange={change} busy={busy} testIdPrefix="cart-line" sx={{ ...QUANTITY_SX, ...(roomy ? ROOMY_QUANTITY_SX : {}) }} /> : null}
+        {canStep ? <CartQuantityControl quantity={line.quantity} min={own} max={line.max_qty - elsewhere} labels={labels} onChange={change} busy={busy} testIdPrefix="cart-line" sx={QUANTITY_SX} /> : null}
       </Box>
-      <Typography sx={{ gridArea: 'total', textAlign: 'right', fontWeight: 600, fontSize: '1.25rem' }}>{money(line.line_total)}</Typography>
+      <Typography sx={{ gridArea: 'total', textAlign: 'right', fontWeight: 700 }}>{money(line.line_total)}</Typography>
       {line.issue ? (
         <Alert severity="warning" sx={{ gridArea: 'issue' }}>
           {t(ISSUE_KEYS[line.issue], { vars: { qty: line.quantity, requested: line.requested_qty } })}

@@ -157,6 +157,9 @@ const EMAIL_SPREAD_FILES = {
   SURVEY_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.surveys.ts",
   VENUE_AGREEMENT_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.agreements.ts",
   VENUE_PLAN_REQUEST_EMAIL_FALLBACK: "server/src/services/email/catalogue/catalogue.venuePlanRequests.ts",
+  VENUE_REQUEST_FALLBACK: "server/src/services/email/catalogue/catalogue.venueRequest.ts",
+  HOST_VENUE_FALLBACK: "server/src/services/email/catalogue/catalogue.hostVenue.ts",
+  TIMED_OFFER_FALLBACK: "server/src/services/email/catalogue/catalogue.timedOffers.ts",
 };
 
 /** Turns a backslash escape into the character it stands for. */

@@ -23,6 +23,10 @@ describe('notifications.service', () => {
     jest.clearAllMocks();
     Platform.OS = 'ios';
     mockStore.clear();
+    mockedNotifications.getDevicePushTokenAsync.mockResolvedValue({
+      type: 'ios',
+      data: 'device-1',
+    } as never);
   });
 
   it('returns the push token when permission is granted', async () => {
@@ -31,7 +35,10 @@ describe('notifications.service', () => {
       data: 'ExpoToken[abc]',
     } as never);
 
-    await expect(registerForPushNotifications()).resolves.toBe('ExpoToken[abc]');
+    await expect(registerForPushNotifications()).resolves.toEqual({
+      token: 'ExpoToken[abc]',
+      deviceToken: 'device-1',
+    });
   });
 
   it('requests permission when not already granted', async () => {
@@ -41,7 +48,10 @@ describe('notifications.service', () => {
       data: 'ExpoToken[xyz]',
     } as never);
 
-    await expect(registerForPushNotifications()).resolves.toBe('ExpoToken[xyz]');
+    await expect(registerForPushNotifications()).resolves.toEqual({
+      token: 'ExpoToken[xyz]',
+      deviceToken: 'device-1',
+    });
     expect(mockedNotifications.requestPermissionsAsync).toHaveBeenCalled();
   });
 
@@ -64,9 +74,24 @@ describe('notifications.service', () => {
     mockStore.set('duncit.push.asked', '1');
     mockedNotifications.getPermissionsAsync.mockResolvedValue({ status: 'granted' } as never);
     mockedNotifications.getExpoPushTokenAsync.mockResolvedValue({ data: 'later' } as never);
-    await expect(registerForPushNotifications()).resolves.toBe('later');
+    await expect(registerForPushNotifications()).resolves.toEqual({
+      token: 'later',
+      deviceToken: 'device-1',
+    });
     expect(mockedNotifications.requestPermissionsAsync).not.toHaveBeenCalled();
     await expect(pushAllowed()).resolves.toBe(true);
+  });
+
+  it('asks Expo about the same device token, and files under that token when Expo has none', async () => {
+    mockedNotifications.getPermissionsAsync.mockResolvedValue({ status: 'granted' } as never);
+    mockedNotifications.getExpoPushTokenAsync.mockRejectedValue(new Error('no Expo project'));
+    await expect(registerForPushNotifications()).resolves.toEqual({
+      token: 'device-1',
+      deviceToken: 'device-1',
+    });
+    expect(mockedNotifications.getExpoPushTokenAsync).toHaveBeenCalledWith({
+      devicePushToken: { type: 'ios', data: 'device-1' },
+    });
   });
 
   it('configures an Android channel', async () => {

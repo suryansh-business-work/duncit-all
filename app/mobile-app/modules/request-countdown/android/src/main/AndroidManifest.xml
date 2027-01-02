@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <!--
+      Takes over from expo-notifications' receiver, whose filter has priority -1: the library
+      sends each notification event to the highest-priority receiver of this action, and this
+      one (priority 0) is a subclass of it that does everything it did.
+    -->
+    <receiver
+      android:name="com.duncit.countdown.CountdownNotificationsService"
+      android:enabled="true"
+      android:exported="false">
+      <intent-filter>
+        <action android:name="expo.modules.notifications.NOTIFICATION_EVENT" />
+      </intent-filter>
+    </receiver>
+
+    <receiver
+      android:name="com.duncit.countdown.CountdownAlarmReceiver"
+      android:exported="false" />
+  </application>
+</manifest>

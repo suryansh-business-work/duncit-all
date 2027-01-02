@@ -158,6 +158,10 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['iosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
   ['crmIosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
   ['appIosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
+  // The iOS workflows' profile for the countdown widget; asking also registers its App ID at Apple.
+  ['iosWidgetSigning', 'called by CI, not a person: signs the countdown widget of an iOS build'],
+  // The iPhone a push started a countdown card on, proving it with the ticket inside that card.
+  ['registerLiveActivity', 'reported by an iPhone about the countdown card it was sent'],
   // App builds: a build row is what a runner produced, and its artifact is what a
   // release sends. An agent that could write either could pass any file off as
   // a checked build of an application.

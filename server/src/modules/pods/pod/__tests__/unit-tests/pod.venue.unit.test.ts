@@ -42,6 +42,7 @@ jest.mock('@config/url-configs', () => ({ getUrlConfigs: jest.fn() }));
 jest.mock('@modules/engagement/notification/notification.service', () => ({
   notificationService: { create: jest.fn() },
 }));
+jest.mock('@modules/venues/venueOffer/venueRequestPush', () => ({ startVenueRequestPush: jest.fn() }));
 // pod.venue reaches venue.offerSettings for its pure minimum-business check;
 // that module also imports the settings service, whose model cannot build
 // beside the model mocks above. Nothing here reads platform settings.
@@ -75,6 +76,7 @@ import { notificationService } from '@modules/engagement/notification/notificati
 import { logs } from '@observability/log';
 import { appDate, appDateTime, appTime } from '@utils/app-time';
 import { emailTranslationVars, recipientLocale } from '@services/email/email-i18n';
+import { startVenueRequestPush } from '@modules/venues/venueOffer/venueRequestPush';
 
 const users = UserModel as unknown as Record<string, jest.Mock>;
 const clubs = ClubModel as unknown as Record<string, jest.Mock>;
@@ -90,6 +92,7 @@ const notifCreate = notificationService.create as jest.Mock;
 const logError = logs.server.error as jest.Mock;
 const instantNotice = notifyInstantBooking as jest.Mock;
 const freezePrice = venuePricingService.freezeSlotPrice as jest.Mock;
+const requestPush = startVenueRequestPush as jest.Mock;
 
 /** A mongoose query stand-in: awaitable, `.select()`-able and `.lean()`-able. */
 const q = (value: unknown) => {
@@ -141,17 +144,19 @@ describe('assertOwnedVenue', () => {
 describe('notifyVenueSlotRequested', () => {
   const start = new Date('2026-11-01T12:30:00.000Z');
 
-  it('drops an in-app note on the venue owner with the slot time', async () => {
+  it('drops a silent in-app note on the venue owner and sends the countdown push in its place', async () => {
     notifCreate.mockResolvedValue({});
-    await notifyVenueSlotRequested({ pod_title: 'Sunrise Yoga' }, { start_at: start, owner_user_id: new Types.ObjectId(OTHER) });
+    const held = { start_at: start, owner_user_id: new Types.ObjectId(OTHER) };
+    await notifyVenueSlotRequested({ pod_title: 'Sunrise Yoga' }, held);
 
     expect(notifCreate).toHaveBeenCalledWith({
       title: 'New slot booking request',
       body: `"Sunrise Yoga" requested your venue slot on ${appDateTime(start)}. Review it in the Partners portal.`,
       scope: 'USER',
       target_user_ids: [OTHER],
-      silent: false,
+      silent: true,
     });
+    expect(requestPush).toHaveBeenCalledWith(held, { podTitle: 'Sunrise Yoga' });
   });
 
   it('logs and swallows a failed note — it is best-effort', async () => {
@@ -219,10 +224,10 @@ describe('the free-pod notice on a slot request', () => {
     expect(translations).toHaveBeenCalledWith('hi');
     expect(sendEmail).toHaveBeenCalledWith(
       expect.objectContaining({
-        extra_vars: { free_pod_notice: NOTICE, 't:email.venueSlotRequest.earningsNote': NOTICE },
+        extra_vars: expect.objectContaining({ free_pod_notice: NOTICE, 't:email.venueSlotRequest.earningsNote': NOTICE }),
       })
     );
-    // The WhatsApp template carries no amount, so its params are unchanged.
+    // The WhatsApp template carries no amount, so the notice adds no param.
     expect(waSend.mock.calls[0][0].params).toHaveLength(6);
   });
 });
@@ -232,10 +237,26 @@ describe('emailVenueSlotRequested', () => {
   const slot = { _id: SLOT, venue_id: VENUE, start_at: start };
   const pod = { pod_title: 'Sunrise Yoga', pod_hosts_id: [USER], pod_images_and_videos: [] };
 
+  // Two hours and 54 minutes before the slot starts, which is when this request runs out.
+  const asked = new Date('2026-11-01T09:36:00.000Z');
+  const answerBy = `Decide by ${appDateTime(start)} (2 h 54 min left)`;
+  const slotTime = `${appTime(start)} | ${appDateTime(start)} | 2 h 54 min`;
+
   beforeEach(() => {
+    jest.useFakeTimers({ now: asked });
     urlConfigs.mockResolvedValue({ partnersUrl: 'https://partners.example.test//' });
     sendEmail.mockResolvedValue(undefined);
     waSend.mockResolvedValue(undefined);
+    (emailTranslationVars as jest.Mock).mockResolvedValue({
+      't:email.venueSlotRequest.hold': 'The slot is held.',
+      't:email.venueRequest.slotDeadline': 'Decide by {answerBy} ({left} left)',
+      't:email.venueRequest.slotTimeWhatsapp': '{time} | {answerBy} | {left}',
+      't:email.venueRequest.hoursMinutes': '{hours} h {minutes} min',
+    });
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
   });
 
   it('does nothing for a venue that no longer exists', async () => {
@@ -270,6 +291,7 @@ describe('emailVenueSlotRequested', () => {
       review_url: 'https://partners.example.test/venues/requests',
       approve_url: `https://partners.example.test/venues/requests/${SLOT}?action=approve`,
       decline_url: `https://partners.example.test/venues/requests/${SLOT}?action=decline`,
+      extra_vars: { answer_by: answerBy, 't:email.venueSlotRequest.hold': `The slot is held. ${answerBy}` },
     });
     expect(waSend).toHaveBeenCalledWith({
       event: 'VENUE_SLOT_REQUESTED',
@@ -281,7 +303,7 @@ describe('emailVenueSlotRequested', () => {
         'Olu Ade',
         'Sunrise Yoga',
         appDate(start),
-        appTime(start),
+        slotTime,
         'Hari P',
         'https://partners.example.test/venues/requests',
       ],

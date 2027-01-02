@@ -22,7 +22,6 @@ import { CONTACT_FIELDS, contactName } from '@modules/pods/podChangeRequest/podC
 import { podImageAssets } from '@modules/platform/whatsapp/whatsapp.assets';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
-import { emailTranslationVars, recipientLocale } from '@services/email/email-i18n';
 import { notifyEvent, notifyLater } from '@services/notify/notify.service';
 import { getUrlConfigs } from '@config/url-configs';
 import { trimTrailingSlash } from '@utils/url';
@@ -30,14 +29,7 @@ import { escapeHtml } from '@utils/html';
 import { appDate, appDateTime, appTime } from '@utils/app-time';
 import { logs } from '@observability/log';
 import { FREE_OFFER_MODEL, type VenueOfferProposal } from './venueOffer.types';
-
-type Translate = (key: string) => string;
-
-/** The reader's own wording for a key, the English fallback beneath it. */
-async function translatorFor(email: string): Promise<Translate> {
-  const vars = await emailTranslationVars(await recipientLocale(email));
-  return (key) => vars[`t:${key}`] ?? key;
-}
+import { deadlineText, requestDeadline, translatorFor, type Translate } from './venueRequest.text';
 
 const money = (symbol: string, value: number) =>
   `${symbol}${(Math.round(value * 100) / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
@@ -144,7 +136,10 @@ export async function tellVenueOfOffer(args: { slot: IVenueSlot; podId: string; 
     const { partnersUrl } = await getUrlConfigs();
     const chatUrl = `${trimTrailingSlash(partnersUrl)}/venues/pods/${facts.podId}/chat`;
     const receives = span(facts.symbol, (args.terms.quote_min ?? args.terms.quote).venue_payout, args.terms.quote.venue_payout);
-    const params = [name, facts.podTitle, facts.date, facts.time, hostName, words.terms, words.guests, receives, ask.offeringsLine, ask.requestLine, facts.replyBy, chatUrl];
+    // WhatsApp and email go once, so each says how long is left and what silence does.
+    const deadline = requestDeadline(args.slot);
+    const replyBy = deadlineText(t, 'replyByWhatsapp', deadline);
+    const params = [name, facts.podTitle, facts.date, facts.time, hostName, words.terms, words.guests, receives, ask.offeringsLine, ask.requestLine, replyBy, chatUrl];
     const entityId = `${String(args.slot._id)}:r${args.round}`;
     const outcome = await notifyEvent({
       event: 'VENUE_OFFER_RECEIVED',
@@ -155,6 +150,7 @@ export async function tellVenueOfOffer(args: { slot: IVenueSlot; podId: string; 
       assets: facts.assets,
       params,
       vars: {
+        reply_by: deadlineText(t, 'replyBy', deadline),
         pod: escapeHtml(facts.podTitle),
         host: escapeHtml(hostName),
         offerings: escapeHtml(ask.offeringsLine),
@@ -175,7 +171,14 @@ export async function tellVenueOfOffer(args: { slot: IVenueSlot; podId: string; 
         user: owner,
         name,
         assets: facts.assets,
-        params: [name, facts.podTitle, facts.date, appTime(args.slot.start_at), hostName, chatUrl],
+        params: [
+          name,
+          facts.podTitle,
+          facts.date,
+          deadlineText(t, 'slotTimeWhatsapp', deadline, { time: appTime(args.slot.start_at) }),
+          hostName,
+          chatUrl,
+        ],
       });
     }
   } catch (error) {
@@ -228,8 +231,18 @@ export async function tellHostsOfCounter(args: { slot: IVenueSlot; podId: string
   }
 }
 
-/** The in-app note beside the messages, opening the venue chat. */
-export async function inAppOfferNote(targetUserIds: readonly unknown[], title: string, body: string, podId: string) {
+/**
+ * The in-app note beside the messages, opening the venue chat. `silent` writes
+ * it to the inbox without a push, for a venue whose push is the request's own
+ * countdown notification.
+ */
+export async function inAppOfferNote(
+  targetUserIds: readonly unknown[],
+  title: string,
+  body: string,
+  podId: string,
+  { silent = false }: { silent?: boolean } = {}
+) {
   try {
     const { notificationService } = await import('@modules/engagement/notification/notification.service');
     await notificationService.create({
@@ -238,7 +251,7 @@ export async function inAppOfferNote(targetUserIds: readonly unknown[], title: s
       scope: 'USER',
       target_user_ids: targetUserIds.map(String),
       link_url: `/venue-chat/${podId}`,
-      silent: false,
+      silent,
     });
   } catch (error) {
     logs.server.error('venueOffer', 'inAppOfferNote', { error, pod_id: podId });

@@ -1,0 +1,29 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.duncit.countdown'
+version = '1.0.0'
+
+android {
+  namespace "com.duncit.countdown"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+dependencies {
+  // This module extends expo-notifications' receiver and builder. Autolinking links that library
+  // either as its prebuilt artifact or, when built from source, as a project.
+  def notifications = findProject(':expo-notifications')
+  if (notifications != null) {
+    implementation notifications
+  } else {
+    def manifest = new File(rootDir.parentFile, 'node_modules/expo-notifications/package.json')
+    def notificationsVersion = new groovy.json.JsonSlurper().parse(manifest).version
+    implementation "host.exp.exponent:expo.modules.notifications:${notificationsVersion}"
+  }
+  implementation 'androidx.core:core:1.17.0'
+}

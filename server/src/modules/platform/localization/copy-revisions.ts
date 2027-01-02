@@ -988,4 +988,8 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "mweb.podOrdering.ads": ["Ads"],
   // The header search is a slim pill, so its hint is short.
   "ecommStore.search.placeholder": ["Search food, toys, brands…"],
+  // The offer emails now say what happens to an unanswered request.
+  "email.venueOffer.help": [
+    "Unanswered offers expire at the time above. Per-guest money is settled on the people who come, never fewer than the minimum.",
+  ],
 };

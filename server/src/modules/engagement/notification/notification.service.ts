@@ -297,13 +297,34 @@ export const notificationService = {
     return true;
   },
 
-  /** Register/rebind a native Expo push token to the signed-in user. */
-  async saveExpoPushToken(userId: string, token: string, platform?: string | null, app?: AppBuildApp | null) {
+  /** Register/rebind one phone's push tokens to the signed-in user. */
+  async saveExpoPushToken(
+    userId: string,
+    token: string,
+    platform?: string | null,
+    app?: AppBuildApp | null,
+    countdown?: boolean | null,
+    deviceToken?: string | null,
+    liveStartToken?: string | null
+  ) {
     const clean = (token || '').trim();
     if (!clean) throw new GraphQLError('Push token is required', { extensions: { code: 'BAD_USER_INPUT' } });
+    const device = (deviceToken || '').trim() || null;
+    // The same phone filed before under its other token is one row, never two.
+    if (device) await ExpoPushTokenModel.deleteMany({ device_token: device, token: { $ne: clean } });
     await ExpoPushTokenModel.updateOne(
       { token: clean },
-      { $set: { user_id: new Types.ObjectId(userId), token: clean, platform: platform ?? null, app: app ?? null } },
+      {
+        $set: {
+          user_id: new Types.ObjectId(userId),
+          token: clean,
+          platform: platform ?? null,
+          app: app ?? null,
+          countdown: !!countdown,
+          device_token: device,
+          live_start_token: (liveStartToken || '').trim() || null,
+        },
+      },
       { upsert: true }
     );
     return true;

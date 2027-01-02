@@ -281,6 +281,11 @@ jobs:
         # Truecaller out of the build; the step never fails it.
         run: node scripts/truecaller-build-env.js >> "$GITHUB_ENV"
 
+      - name: Read the Firebase file this build carries
+        # Tech → Environment → Mobile push. Without it the app gets no push
+        # token; the step never fails the build (app.config.js reads the path).
+        run: node scripts/firebase-build-env.js >> "$GITHUB_ENV"
+
       - name: Generate the native android project
         # android/ is gitignored (CNG) — regenerated from app.json + config plugins.
         run: npx expo prebuild --platform android --no-install --clean

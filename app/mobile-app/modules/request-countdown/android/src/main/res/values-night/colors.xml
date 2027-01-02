@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The dark theme's warning and error tokens (packages/theme/src/tokens.ts). -->
+<resources>
+  <color name="countdown_timer">#fbbf24</color>
+  <color name="countdown_timer_urgent">#f87171</color>
+</resources>

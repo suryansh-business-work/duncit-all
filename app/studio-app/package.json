@@ -24,6 +24,11 @@
     "test:coverage": "jest --coverage",
     "ci": "npm run test:coverage && npm run typecheck && npm run lint"
   },
+  "expo": {
+    "autolinking": {
+      "searchPaths": ["../mobile-app/modules"]
+    }
+  },
   "dependencies": {
     "@ajitpatel28/react-native-truecaller": "^1.1.0",
     "@duncit/ai-monitoring": "file:../../packages/ai-monitoring",

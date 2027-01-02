@@ -733,6 +733,15 @@ export const appBuildTypeDefs = gql`
     iosSigningBundle: IosSigningBundle!
   }
 
+  "The signing of one app's countdown widget (its iOS Live Activity extension). CI only."
+  type IosWidgetSigning {
+    "The widget's own App ID: the app's bundle ID plus .countdown."
+    bundle_id: String!
+    profile_uuid: String!
+    profile_name: String!
+    profile_base64: String!
+  }
+
   extend type Mutation {
     "Choose the Slack channels Duncit CRM builds announce to (each must be one the bot can see, or empty). CRM staff only."
     updateCrmAppBuildSettings(
@@ -852,6 +861,13 @@ export const appBuildTypeDefs = gql`
       "Whose signing files: CRM or a studio app (VENUE, HOST, CLUB, BRAND, GIG)."
       app: AppBuildApp!
     ): IosSigningBundle!
+    """
+    The App Store profile of an app's countdown widget, on the member app's
+    current certificate. The first call registers the widget's App ID and makes
+    the profile, which is why this is a mutation. DUNCIT or a studio app.
+    Tech/Super admin only.
+    """
+    iosWidgetSigning(app: AppBuildApp!): IosWidgetSigning!
     """
     One file of an iOS signing identity, for download. A mutation rather than a
     query so private keys never sit in a client cache; every call is logged.

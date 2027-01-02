@@ -12,6 +12,12 @@
  *   IOS_P12_PATH IOS_P12_PASSWORD IOS_PROFILE_PATH IOS_PROFILE_UUID
  *   IOS_PROFILE_NAME IOS_TEAM_ID IOS_BUNDLE_ID
  *   APP_STORE_CONNECT_KEY_ID APP_STORE_CONNECT_ISSUER_ID
+ * and, for the member and studio apps, when the server can make it, the
+ * countdown widget's own profile (the iPhone Live Activity):
+ *   $RUNNER_TEMP/duncit-widget.mobileprovision
+ *   IOS_WIDGET_BUNDLE_ID IOS_WIDGET_PROFILE_PATH IOS_WIDGET_PROFILE_UUID
+ *   IOS_WIDGET_PROFILE_NAME
+ * Without it the build carries on with no widget; nothing fails.
  *
  * Env: DUNCIT_GRAPHQL_URL (the server the build reports to — each server keeps
  * its own identity, as it signs its own tokens), DUNCIT_RELEASE_TOKEN or
@@ -113,6 +119,32 @@ function signingQuery() {
 
 const QUERY = signingQuery();
 
+/**
+ * The widget extension signs with a profile of its own. A server or key that
+ * cannot provide it leaves the app to build without the widget, and iPhones
+ * then get the ordinary notification — so this warns and never fails.
+ */
+async function widgetSigning(client, token, outDir) {
+  const query = `mutation IosWidgetSigning {
+  iosWidgetSigning(app: ${STUDIO || 'DUNCIT'}) { bundle_id profile_uuid profile_name profile_base64 }
+}`;
+  try {
+    const { iosWidgetSigning: widget } = await client.gql(query, {}, token);
+    const widgetPath = path.join(outDir, 'duncit-widget.mobileprovision');
+    fs.writeFileSync(widgetPath, Buffer.from(widget.profile_base64, 'base64'));
+    return {
+      IOS_WIDGET_BUNDLE_ID: widget.bundle_id,
+      IOS_WIDGET_PROFILE_PATH: widgetPath,
+      IOS_WIDGET_PROFILE_UUID: widget.profile_uuid,
+      IOS_WIDGET_PROFILE_NAME: widget.profile_name,
+    };
+  } catch (err) {
+    const reason = describeError(err).replaceAll(/\s+/g, ' ');
+    console.log(`::warning title=No countdown widget::This build ships without the iPhone Live Activity: ${reason}`);
+    return {};
+  }
+}
+
 try {
   // A few minutes of patience: the server may be mid-deploy when a build starts.
   const client = createCiClient({ url: GRAPHQL_URL, retryWindowMs: 5 * 60_000 });
@@ -153,6 +185,8 @@ try {
     IOS_BUNDLE_ID: bundle.bundle_id,
     APP_STORE_CONNECT_KEY_ID: bundle.asc_key_id,
     APP_STORE_CONNECT_ISSUER_ID: bundle.asc_issuer_id,
+    // Duncit CRM has no countdown module.
+    ...(CRM ? {} : await widgetSigning(client, token, outDir)),
   };
   const lines = Object.entries(env).map(([key, value]) => `${key}=${value}`);
   fs.appendFileSync(process.env.GITHUB_ENV, `${lines.join('\n')}\n`);

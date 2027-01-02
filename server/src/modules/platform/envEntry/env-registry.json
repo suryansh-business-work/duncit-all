@@ -91,7 +91,8 @@
         "GITHUB",
         "GOOGLE_PLAY",
         "APP_STORE_CONNECT",
-        "SONARQUBE"
+        "SONARQUBE",
+        "MOBILE_PUSH"
       ]
     },
     {
@@ -472,7 +473,8 @@
       "usedIn": [
         "server/src/modules/crm/strategic/strategic.routes.ts",
         "server/src/modules/platform/location/location.geo.ts",
-        "server/src/modules/platform/settings/settings.service.ts"
+        "server/src/modules/platform/settings/settings.service.ts",
+        "server/src/modules/venues/hostVenue/hostVenue.places.ts"
       ],
       "fields": [
         {
@@ -489,7 +491,8 @@
           "usedIn": [
             "server/src/modules/crm/strategic/strategic.routes.ts",
             "server/src/modules/platform/location/location.geo.ts",
-            "server/src/modules/platform/settings/settings.service.ts"
+            "server/src/modules/platform/settings/settings.service.ts",
+            "server/src/modules/venues/hostVenue/hostVenue.places.ts"
           ]
         }
       ]
@@ -2503,6 +2506,7 @@
       "apiDocsUrl": "https://developer.apple.com/documentation/signinwithapple/configuring-your-environment-for-sign-in-with-apple",
       "usedIn": [
         "server/src/modules/access/auth/auth.apple.ts",
+        "server/src/modules/engagement/notification/push.apns.ts",
         "server/src/modules/platform/settings/settings.service.ts"
       ],
       "fields": [
@@ -2516,6 +2520,7 @@
             "type": "text"
           },
           "usedIn": [
+            "server/src/modules/engagement/notification/push.apns.ts",
             "server/src/modules/platform/settings/settings.service.ts"
           ]
         },
@@ -4262,6 +4267,86 @@
           },
           "usedIn": [
             "server/src/modules/access/verification/kycVendor/kycVendor.config.ts"
+          ]
+        }
+      ]
+    },
+    "MOBILE_PUSH": {
+      "label": "Mobile push (Firebase & APNs)",
+      "description": "Credentials the server pushes to phones with, and the file the Android builds need",
+      "docUrl": "https://console.firebase.google.com/",
+      "apiDocsUrl": "https://firebase.google.com/docs/cloud-messaging/send/v1-api",
+      "usedIn": [
+        "server/src/modules/engagement/notification/push.apns.ts",
+        "server/src/modules/engagement/notification/push.fcm.ts",
+        "server/src/modules/platform/settings/settings.service.ts"
+      ],
+      "fields": [
+        {
+          "name": "fcm_service_account_json",
+          "label": "Firebase service account key (JSON)",
+          "hint": "Firebase console → Project settings → Service accounts → Generate new private key; paste the whole file",
+          "secret": true,
+          "envKey": "FCM_SERVICE_ACCOUNT_JSON",
+          "description": "The server signs in with it and sends Android pushes straight to Firebase Cloud Messaging. While blank, Android pushes go through Expo, and only for phones that have an Expo token.",
+          "validation": {
+            "type": "json"
+          },
+          "usedIn": [
+            "server/src/modules/engagement/notification/push.fcm.ts"
+          ]
+        },
+        {
+          "name": "android_google_services_json",
+          "label": "Firebase google-services.json (Android apps)",
+          "hint": "Firebase console → Project settings → General → Your apps → google-services.json. Register com.duncit.mobile, com.duncit.venuestudio, com.duncit.hoststudio, com.duncit.clubstudio, com.duncit.brandstudio and com.duncit.gigjobs in that one project, then paste the whole file",
+          "envKey": "FIREBASE_ANDROID_GOOGLE_SERVICES_JSON",
+          "description": "Client configuration the Android builds compile in so a phone can get a push token; without it an Android build registers nothing. Served through publicClientConfig (client values only). Needs a new app build.",
+          "validation": {
+            "type": "json"
+          },
+          "usedIn": [
+            "server/src/modules/platform/settings/settings.service.ts"
+          ]
+        },
+        {
+          "name": "apns_key_p8",
+          "label": "Apple APNs auth key (.p8)",
+          "hint": "Apple Developer → Certificates, Identifiers & Profiles → Keys → new key with Apple Push Notifications service (APNs); paste the whole .p8 file",
+          "secret": true,
+          "envKey": "APNS_AUTH_KEY_P8",
+          "description": "Signs the requests that send iPhone pushes straight to Apple. While blank, iPhone pushes go through Expo, and only for phones that have an Expo token.",
+          "validation": {
+            "type": "pem"
+          },
+          "usedIn": [
+            "server/src/modules/engagement/notification/push.apns.ts"
+          ]
+        },
+        {
+          "name": "apns_key_id",
+          "label": "APNs Key ID",
+          "hint": "The 10 character Key ID Apple shows beside that key",
+          "envKey": "APNS_KEY_ID",
+          "description": "Names the .p8 key to Apple; iPhone pushes are not sent directly without it.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/engagement/notification/push.apns.ts"
+          ]
+        },
+        {
+          "name": "apns_team_id",
+          "label": "Apple Team ID (optional)",
+          "hint": "Leave blank to use the Team ID under Sign in with Apple",
+          "envKey": "APNS_TEAM_ID",
+          "description": "The Apple Developer team that owns the APNs key, when it is not the Sign in with Apple one.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": [
+            "server/src/modules/engagement/notification/push.apns.ts"
           ]
         }
       ]

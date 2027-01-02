@@ -294,6 +294,9 @@ jobs:
           PROFILES_DIR="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
           mkdir -p "$PROFILES_DIR"
           cp "$IOS_PROFILE_PATH" "$PROFILES_DIR/$IOS_PROFILE_UUID.mobileprovision"
+          if [ -n "$IOS_WIDGET_PROFILE_UUID" ]; then
+            cp "$IOS_WIDGET_PROFILE_PATH" "$PROFILES_DIR/$IOS_WIDGET_PROFILE_UUID.mobileprovision"
+          fi
 
       - name: 'Stage: install dependencies'
         uses: ./.github/actions/build-stage
@@ -389,6 +392,21 @@ jobs:
           ' "ios/$SCHEME.xcodeproj"
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $IOS_BUILD_NUMBER" "ios/$SCHEME/Info.plist"
 
+      - name: Add the countdown widget (iPhone Live Activity)
+        # Only with a profile for the widget's own App ID (fetch-ios-signing).
+        # Without one the app ships with no Live Activity and iPhones get the
+        # ordinary notification that names the deadline.
+        run: |
+          if [ -z "$IOS_WIDGET_PROFILE_UUID" ]; then
+            echo "::warning::No widget profile: this build has no iPhone Live Activity"
+            exit 0
+          fi
+          WORKSPACE=$(ls -d ios/*.xcworkspace | head -1)
+          if ! ruby scripts/add-live-activity-target.rb "ios/$(basename "$WORKSPACE" .xcworkspace).xcodeproj"; then
+            echo "::warning::The countdown widget could not be added: this build has no iPhone Live Activity"
+            echo "IOS_WIDGET_PROFILE_UUID=" >> "$GITHUB_ENV"
+          fi
+
       - name: 'Stage: archive'
         uses: ./.github/actions/build-stage
         with:
@@ -428,6 +446,10 @@ jobs:
 
       - name: Export the App Store IPA
         run: |
+          WIDGET_PROFILE=""
+          if [ -n "$IOS_WIDGET_PROFILE_UUID" ]; then
+            WIDGET_PROFILE="<key>$IOS_WIDGET_BUNDLE_ID</key><string>$IOS_WIDGET_PROFILE_UUID</string>"
+          fi
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -441,6 +463,7 @@ jobs:
             <key>provisioningProfiles</key>
             <dict>
               <key>$IOS_BUNDLE_ID</key><string>$IOS_PROFILE_UUID</string>
+              $WIDGET_PROFILE
             </dict>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict>
@@ -515,7 +538,7 @@ jobs:
         run: |
           if [ -n "$IOS_KEYCHAIN" ]; then security delete-keychain "$IOS_KEYCHAIN"; fi
           rm -rf "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" "$HOME/.appstoreconnect" \
-            "$RUNNER_TEMP/duncit-signing.p12" "$RUNNER_TEMP/duncit.mobileprovision"
+            "$RUNNER_TEMP/duncit-signing.p12" "$RUNNER_TEMP/duncit.mobileprovision" "$RUNNER_TEMP/duncit-widget.mobileprovision"
 
       - name: Record the failure
         # Only when no IPA was produced (ARTIFACT_PATHS is set right after the

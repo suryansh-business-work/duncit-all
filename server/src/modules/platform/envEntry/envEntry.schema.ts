@@ -69,6 +69,7 @@ export const envEntryTypeDefs = gql`
     SANDBOX_KYC
     CASHFREE_KYC
     SUREPASS_KYC
+    MOBILE_PUSH
   }
 
   type EnvConfigPair {

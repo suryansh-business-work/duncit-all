@@ -1,0 +1,10 @@
+{
+  "platforms": ["android", "apple"],
+  "android": {
+    "modules": []
+  },
+  "apple": {
+    "modules": ["RequestCountdownModule"],
+    "appDelegateSubscribers": ["CountdownAppDelegateSubscriber"]
+  }
+}

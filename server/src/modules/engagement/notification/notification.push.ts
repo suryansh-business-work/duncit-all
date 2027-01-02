@@ -13,10 +13,13 @@ import {
   type INotification,
   type IPushSubscription,
 } from './notification.model';
+import { sendDirect } from './push.direct';
+import type { DeviceNote, DevicePhone } from './push.note';
 
 /**
- * Getting a message onto people's devices: browsers by web push, phones through
- * Expo. Every device answers for itself, so whoever asked can say who was
+ * Getting a message onto people's devices: browsers by web push, phones straight
+ * through FCM and APNs, or through Expo for the builds that only registered
+ * there. Every device answers for itself, so whoever asked can say who was
  * reached and on what, and not only how many.
  */
 
@@ -30,6 +33,12 @@ export type PushMessage = Pick<INotification, 'title' | 'body' | 'image_url' | '
   tag?: string;
   /** The campaign it belongs to. It travels beside the link and never in it: an older app has to be able to open the link. */
   campaign_id?: string | null;
+  /** Extra values for the app's own native code, beside the link. Apps that do not know them ignore them. */
+  data?: Record<string, string | number>;
+  /** Delivered at once, even to a sleeping phone. */
+  urgent?: boolean;
+  /** Phones (by their filed token) that already have it another way, e.g. as a Live Activity. */
+  skipTokens?: ReadonlySet<string>;
 };
 
 /** One push to one device. `accepted` is null when the push service said nothing about it. */
@@ -125,10 +134,12 @@ export const pushToBrowsers = async (message: PushMessage, userIds: readonly str
 
 interface ExpoMessage {
   to: string;
-  sound: string;
-  title: string;
-  body: string;
-  data: { id: string; link: string; tag: string | null; campaign_id?: string };
+  /** Left out, with the title and body, on a push that only takes a notification down. */
+  sound?: string;
+  title?: string;
+  body?: string;
+  priority?: 'high';
+  data: Record<string, string | number | null>;
 }
 
 interface ExpoReceipt {
@@ -176,10 +187,8 @@ async function sendExpoChunk(chunk: readonly ExpoMessage[]): Promise<(boolean | 
   }
 }
 
-interface PhoneRow {
+interface PhoneRow extends DevicePhone {
   user_id: Types.ObjectId;
-  token: string;
-  platform?: string | null;
 }
 
 const PHONES = ['ANDROID', 'IOS'] as const;
@@ -187,17 +196,26 @@ const PHONES = ['ANDROID', 'IOS'] as const;
 const phoneOf = ({ platform }: PhoneRow): UserPlatform | null =>
   PHONES.find((phone) => phone === (platform ?? '').toUpperCase()) ?? null;
 
-const toExpoMessage = (message: PushMessage, token: string): ExpoMessage => ({
-  to: token,
-  sound: 'default',
+const toNote = (message: PushMessage): DeviceNote => ({
   title: message.title,
   body: message.body,
+  tag: message.tag,
   data: {
+    ...message.data,
     id: String(message._id),
     link: message.link_url ?? '/',
     tag: message.tag ?? null,
     ...(message.campaign_id ? { campaign_id: message.campaign_id } : {}),
   },
+});
+
+const toExpoMessage = (message: PushMessage, token: string): ExpoMessage => ({
+  to: token,
+  sound: 'default',
+  title: message.title,
+  body: message.body,
+  ...(message.urgent ? { priority: 'high' as const } : {}),
+  data: toNote(message).data,
   ...expoGrouping(message.tag),
 });
 
@@ -205,12 +223,44 @@ const EXPO_CHUNK = 100;
 
 const phonesOf = (userIds: readonly string[]) => ExpoPushTokenModel.find({ user_id: { $in: asIds(userIds) } }).lean<PhoneRow[]>();
 
-async function sendToPhones(message: PushMessage, phones: readonly PhoneRow[]): Promise<PushOutcome[]> {
-  const outcomes = await inSequence(chunks(phones, EXPO_CHUNK), async (chunk) => {
-    const accepted = await sendExpoChunk(chunk.map((row) => toExpoMessage(message, row.token)));
-    return chunk.map((row, index) => ({ user_id: String(row.user_id), device: phoneOf(row), accepted: accepted[index] }));
+/**
+ * One note to these phones, each by the transport that reaches it: our own FCM
+ * or APNs first, else Expo for a phone that has an Expo token. Answers in the
+ * phones' order; null for one nobody answered for.
+ */
+async function deliver(
+  phones: readonly PhoneRow[],
+  note: DeviceNote,
+  toExpo: (token: string) => ExpoMessage
+): Promise<(boolean | null)[]> {
+  const direct = await sendDirect(phones, note);
+  const accepted: (boolean | null)[] = direct.map((taken) => taken ?? null);
+  // A phone filed under its own device token has no Expo token to send to.
+  const viaExpo = phones
+    .map((phone, index) => ({ phone, index }))
+    .filter(({ phone, index }) => direct[index] === undefined && phone.token !== phone.device_token);
+  await inSequence(chunks(viaExpo, EXPO_CHUNK), async (chunk) => {
+    const taken = await sendExpoChunk(chunk.map(({ phone }) => toExpo(phone.token)));
+    for (const [at, { index }] of chunk.entries()) accepted[index] = taken[at];
   });
-  return outcomes.flat();
+  return accepted;
+}
+
+async function sendToPhones(message: PushMessage, registered: readonly PhoneRow[]): Promise<PushOutcome[]> {
+  const phones = registered.filter((phone) => !message.skipTokens?.has(phone.token));
+  const accepted = await deliver(phones, toNote(message), (token) => toExpoMessage(message, token));
+  return phones.map((row, index) => ({ user_id: String(row.user_id), device: phoneOf(row), accepted: accepted[index] }));
+}
+
+/**
+ * Takes a live countdown notification down. It shows nothing, so it goes only
+ * to the Android builds that said they handle it (`countdown` on their token):
+ * an older build is never sent a message it cannot read.
+ */
+export async function pushCountdownCancel(tag: string, userIds: readonly string[]): Promise<void> {
+  const phones = await ExpoPushTokenModel.find({ user_id: { $in: asIds(userIds) }, countdown: true }).lean<PhoneRow[]>();
+  const data = { countdown_cancel: tag };
+  await deliver(phones, { data }, (to) => ({ to, priority: 'high', data }));
 }
 
 /** Push to every phone these people registered. */
@@ -231,11 +281,15 @@ export async function pushToAppPhones(
 ): Promise<PushOutcome[]> {
   const phones = await ExpoPushTokenModel.find({
     user_id: { $in: asIds(userIds) },
-    app: app === 'DUNCIT' ? { $in: [null, 'DUNCIT'] } : app,
+    app: appFilterOf(app),
     platform: { $in: [platform, platform.toLowerCase()] },
   }).lean<PhoneRow[]>();
   return sendToPhones(message, phones);
 }
+
+/** Which stored `app` values are this app's phones: an unstamped token is the member app's. */
+export const appFilterOf = (app: AppBuildApp): AppBuildApp | { $in: (AppBuildApp | null)[] } =>
+  app === 'DUNCIT' ? { $in: [null, 'DUNCIT'] } : app;
 
 /** Whether a phone is one of the chosen devices. One that never said which kind it is counts only when both kinds are. */
 function isChosen(phone: PhoneRow, devices: readonly UserPlatform[]): boolean {

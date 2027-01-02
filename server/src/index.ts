@@ -22,6 +22,8 @@ import { startCancellationRefundScheduler } from '@modules/pods/pod/pod.cancelMo
 import { startRefundHoldReleaseScheduler } from '@modules/pods/pod/pod.refundHold';
 import { startBackoutRefundReminders } from '@modules/pods/podMember/backoutRefundDue';
 import { startSlotRequestExpiryScheduler } from '@modules/venues/venueSlot/venueSlot.expiry';
+import { startHostVenueExpiryScheduler } from '@modules/venues/hostVenue/hostVenue.expiry';
+import { startVenueRequestPushScheduler } from '@modules/venues/venueOffer/venueRequestPush';
 import { startCoinExpiryScheduler } from '@modules/finance/coin/coin.expiry';
 import { startTelemetryCleanupScheduler } from './observability/telemetryScheduler';
 import { seedRateLimitDefaults } from '@modules/platform/rateLimit/rateLimit.seed';
@@ -270,6 +272,14 @@ async function bootstrap() {
     await safeSeed('venuePricingBackfill', async () => {
       const { backfillVenuePricing } = await import('@modules/venues/venuePricing/venuePricing.migration');
       logs.server.info('bootstrap', 'venuePricingBackfill', await backfillVenuePricing());
+    });
+  }
+  // Hosts onboarded before own-venue pods start with both commissions equal.
+  // Gated like the migrations above, and it stamps itself so it runs once.
+  if (process.env.RUN_OWN_VENUE_RATE_BACKFILL === '1') {
+    await safeSeed('ownVenueRateBackfill', async () => {
+      const { backfillOwnVenueRates } = await import('@modules/venues/hostVenue/hostVenue.rates.migration');
+      logs.server.info('bootstrap', 'ownVenueRateBackfill', await backfillOwnVenueRates());
     });
   }
   /*
@@ -882,6 +892,9 @@ async function bootstrap() {
   // Venue slot requests: once a slot has started, an unanswered request can no
   // longer be answered — decline it so the host is told and the slot frees up.
   startSlotRequestExpiryScheduler();
+  // A pod at a host's own venue whose date passed unapproved is closed, and its host told.
+  startHostVenueExpiryScheduler();
+  startVenueRequestPushScheduler();
 
   // Duncit Coin expiry: take back the unspent part of every grant whose date
   // (Loyalty > Duncit Coin > Coin Settings, 30 days by default) has passed.

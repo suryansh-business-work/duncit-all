@@ -22,6 +22,7 @@ import { logs } from '@observability/log';
 import { asRead, assertRound, nextMove, staleOffer } from './venueOffer.cas';
 import { removeOfferLine, rewriteOfferLine } from './venueOffer.chat';
 import { inAppOfferNote } from './venueOffer.notify';
+import { closeVenueRequestPush, resumeVenueRequestReminders, startVenueRequestPush } from './venueRequestPush';
 import {
   historyOf,
   hostTermsSet,
@@ -39,6 +40,7 @@ interface OwnCounter {
   slot: OfferSlot;
   side: VenueOfferParty;
   podId: string;
+  podTitle: string;
   /** Who is told of the change: the other side. */
   others: string[];
 }
@@ -46,7 +48,7 @@ interface OwnCounter {
 /** The pod's pending offer whose latest move is a counter by the caller's own side. */
 async function ownCounter(userId: string, podId: string): Promise<OwnCounter> {
   if (!Types.ObjectId.isValid(podId)) throw refuse('BAD_USER_INPUT', 'Invalid pod');
-  const pod = await PodModel.findById(podId).select('pod_hosts_id').lean();
+  const pod = await PodModel.findById(podId).select('pod_hosts_id pod_title').lean();
   if (!pod) throw refuse('NOT_FOUND', 'Pod not found');
   const slot = await VenueSlotModel.findOne({ booked_by_pod_id: new Types.ObjectId(podId), status: 'PENDING', offer: { $ne: null } });
   const steps = slot?.offer?.history ?? [];
@@ -58,7 +60,13 @@ async function ownCounter(userId: string, podId: string): Promise<OwnCounter> {
   if (!mine) throw refuse('FORBIDDEN', 'Only the side that made a counter can change it');
   // The venue's counter waits on the host (COUNTERED); the host's counter-back waits on the venue (SENT).
   const waiting = last.by === 'VENUE' ? 'COUNTERED' : 'SENT';
-  return { slot: pendingOffer(slot, [waiting]), side: last.by, podId, others: last.by === 'VENUE' ? hostIds : [ownerId] };
+  return {
+    slot: pendingOffer(slot, [waiting]),
+    side: last.by,
+    podId,
+    podTitle: pod.pod_title ?? '',
+    others: last.by === 'VENUE' ? hostIds : [ownerId],
+  };
 }
 
 /** The counter's chat line, refusing once the other side has opened the thread since it was posted (OFFER_SEEN). */
@@ -118,7 +126,10 @@ export const venueOfferReviseService = {
     if (!updated?.offer) throw staleOffer();
     const move = { event: 'COUNTER' as const, by: own.side, round: updated.offer.round, expiresAt: updated.offer.expires_at };
     const text = line ? await rewriteOfferLine({ lineId: line._id, slot: updated, terms: proposal, move }) : '';
-    await inAppOfferNote(own.others, `${WHO[own.side]} updated their counter offer`, text, podId);
+    // A host's changed counter is a new round for the venue: it gets the countdown notification.
+    const toVenue = own.side === 'HOST';
+    await inAppOfferNote(own.others, `${WHO[own.side]} updated their counter offer`, text, podId, { silent: toVenue });
+    if (toVenue) await startVenueRequestPush(updated, { podTitle: own.podTitle, linkUrl: `/venue-chat/${podId}` });
     logs.server.info('venueOffer', 'editCounter', { pod_id: podId, side: own.side, round: updated.offer.round, total: proposal.quote.total });
     return viewOf(updated);
   },
@@ -156,6 +167,10 @@ export const venueOfferReviseService = {
     if (line) {
       await removeOfferLine({ lineId: line._id, podId, slotId: String(own.slot._id), restored: { from: prior.round, to: updated.offer.round } });
     }
+    // The venue's counter taken back puts the request on the venue again; the host's takes it off.
+    if (own.side === 'VENUE') {
+      await resumeVenueRequestReminders(updated, { podTitle: own.podTitle, linkUrl: `/venue-chat/${podId}` });
+    } else await closeVenueRequestPush(updated._id);
     await inAppOfferNote(own.others, `${WHO[own.side]} withdrew their counter offer`, 'The earlier terms are back on the table.', podId);
     logs.server.info('venueOffer', 'withdrawCounter', { pod_id: podId, side: own.side, round: updated.offer.round });
     return viewOf(updated);

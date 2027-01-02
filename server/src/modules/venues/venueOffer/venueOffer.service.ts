@@ -51,6 +51,7 @@ import {
   type PodTermsInput,
 } from './venueOffer.hostTerms';
 import { inAppOfferNote, tellHostsOfCounter, tellVenueOfOffer } from './venueOffer.notify';
+import { closeVenueRequestPush, startVenueRequestPush } from './venueRequestPush';
 import { assertHostMinGuestsMeetVenue, assertHostPriceMeetsVenue, assertVenueStillAutoAccepts } from './venueOffer.minimums';
 import { frozenCharges, quoteProposal, termsProblem } from './venueOffer.quote';
 import { inclusionOf, type PriceInclusion } from '@modules/venues/venuePricing/venuePricing.split';
@@ -383,12 +384,14 @@ export const historyOf = (by: 'HOST' | 'VENUE', p: VenueOfferProposal, at: Date)
 });
 
 /** The pod a booking is for, and its lead host — who a host-side line is posted as by default. */
-export async function podOf(slot: IVenueSlot): Promise<{ podId: string; leadHostId: string; hostIds: string[] } | null> {
+export async function podOf(
+  slot: IVenueSlot
+): Promise<{ podId: string; podTitle: string; leadHostId: string; hostIds: string[] } | null> {
   const podId = slot.booked_by_pod_id ?? slot.decided_pod_id;
   if (!podId) return null;
-  const pod = await PodModel.findById(podId).select('pod_hosts_id').lean();
+  const pod = await PodModel.findById(podId).select('pod_title pod_hosts_id').lean();
   const hostIds = (pod?.pod_hosts_id ?? []).map(String);
-  return { podId: String(podId), leadHostId: hostIds[0] ?? '', hostIds };
+  return { podId: String(podId), podTitle: pod?.pod_title ?? '', leadHostId: hostIds[0] ?? '', hostIds };
 }
 
 /**
@@ -396,6 +399,8 @@ export async function podOf(slot: IVenueSlot): Promise<{ podId: string; leadHost
  * in the app, by email and on WhatsApp. Fire-and-forget from the move.
  */
 async function announceVenueCounter(slot: IVenueSlot, terms: VenueOfferProposal) {
+  // The host answers now: the venue's reminders and countdown stop.
+  await closeVenueRequestPush(slot._id);
   const pod = await podOf(slot);
   if (!pod || !slot.offer) return;
   const move = { event: 'COUNTER' as const, by: 'VENUE' as const, round: slot.offer.round, expiresAt: slot.offer.expires_at };
@@ -435,7 +440,9 @@ async function announceHostTerms(slot: IVenueSlot, terms: VenueOfferProposal, ev
   const move = { event, by: 'HOST' as const, round: slot.offer.round, expiresAt: slot.offer.expires_at };
   const text = await postOfferLine({ podId: pod.podId, slot, terms, side: 'HOST', hostId: mover, move });
   const title = event === 'OFFER' ? 'New booking offer' : 'The host countered your terms';
-  await inAppOfferNote([slot.owner_user_id], title, text, pod.podId);
+  // The venue's push is the request's own countdown notification, so the inbox note sends none.
+  await inAppOfferNote([slot.owner_user_id], title, text, pod.podId, { silent: true });
+  await startVenueRequestPush(slot, { podTitle: pod.podTitle, linkUrl: `/venue-chat/${pod.podId}` });
   await tellVenueOfOffer({ slot, podId: pod.podId, terms, round: slot.offer.round, actorHostId: mover });
 }
 

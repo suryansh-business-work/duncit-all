@@ -209,6 +209,11 @@ jobs:
           release_password: ${{ env.REPORT_PASSWORD }}
           run_url: ${{ env.RUN_URL }}
 
+      - name: Read the Firebase file this build carries
+        # Tech → Environment → Mobile push. Without it the app gets no push
+        # token; the step never fails the build (app.config.js reads the path).
+        run: node ../mobile-app/scripts/firebase-build-env.js >> "$GITHUB_ENV"
+
       - name: Generate the native android project
         run: npx expo prebuild --platform android --no-install --clean
 

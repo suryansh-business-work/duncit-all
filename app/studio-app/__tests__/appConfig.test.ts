@@ -49,6 +49,19 @@ describe('studioAppOf', () => {
 });
 
 describe('app.config.js', () => {
+  it('compiles in the Firebase file a CI build fetched, whichever studio it is', () => {
+    process.env.GOOGLE_SERVICES_JSON = '/tmp/google-services.json';
+    try {
+      expect(build('host').android).toMatchObject({
+        package: 'com.duncit.hoststudio',
+        googleServicesFile: '/tmp/google-services.json',
+      });
+    } finally {
+      delete process.env.GOOGLE_SERVICES_JSON;
+    }
+    expect(build('host').android).not.toHaveProperty('googleServicesFile');
+  });
+
   it('builds Venue Studio exactly as app.json shipped it', () => {
     const config = build();
     const { extra, ...rest } = config;

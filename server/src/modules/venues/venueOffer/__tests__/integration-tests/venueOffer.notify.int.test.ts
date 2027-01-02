@@ -13,6 +13,8 @@ import { PodModel } from '@modules/pods/pod/pod.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { notificationService } from '@modules/engagement/notification/notification.service';
 import * as notify from '@services/notify/notify.service';
+import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
+import { appDateTime, appTime } from '@utils/app-time';
 import { logs } from '@observability/log';
 import type { OfferQuote, VenueOfferProposal } from '../../venueOffer.types';
 
@@ -97,6 +99,41 @@ describe('telling the other side', () => {
     const [input] = event.mock.calls[0];
     expect(input.params[0]).toBe('Host');
     expect(input.params[8]).toBe('No special request');
+  });
+
+  it('says on WhatsApp and in the email how long is left, and that silence cancels the request', async () => {
+    const { slot, pod } = await seed();
+    await VenueSlotModel.updateOne({ _id: slot._id }, { $set: { 'offer.expires_at': new Date(Date.now() + 3 * 3_600_000) } });
+    const dated = (await VenueSlotModel.findById(slot._id))!;
+
+    await tellVenueOfOffer({ slot: dated, podId: String(pod._id), terms, round: 1 });
+
+    const [input] = event.mock.calls[0];
+    const answerBy = appDateTime(dated.offer!.expires_at);
+    expect(input.params).toHaveLength(12);
+    expect(input.params[10]).toBe(`${answerBy} (3 h left; if unanswered it is cancelled automatically)`);
+    expect(input.vars.reply_by).toBe(`${answerBy} (3 h left)`);
+  });
+
+  it('folds the answer time into the short WhatsApp a new offer falls back to', async () => {
+    const { slot, pod } = await seed();
+    event.mockResolvedValue({ wa: { status: 'FAILED', reason: 'no template', message_id: '' }, mail: null } as never);
+    const fallback = jest.spyOn(whatsappService, 'send').mockResolvedValue(undefined as never);
+
+    await tellVenueOfOffer({ slot, podId: String(pod._id), terms, round: 1 });
+
+    const [sentInput] = fallback.mock.calls[0];
+    expect(sentInput.params).toHaveLength(6);
+    expect(sentInput.params[3]).toBe(
+      `${appTime(slot.start_at)} (answer by ${appDateTime(slot.start_at)}, 24 h left, or it is cancelled automatically)`
+    );
+  });
+
+  it('writes a silent note for a venue whose push is the countdown notification', async () => {
+    await inAppOfferNote(['u1'], 'Title', 'Body', 'pod-1', { silent: true });
+    await inAppOfferNote(['u2'], 'Title', 'Body', 'pod-1');
+    expect(notificationService.create).toHaveBeenNthCalledWith(1, expect.objectContaining({ silent: true }));
+    expect(notificationService.create).toHaveBeenNthCalledWith(2, expect.objectContaining({ silent: false }));
   });
 
   it('logs an in-app note that could not be written', async () => {

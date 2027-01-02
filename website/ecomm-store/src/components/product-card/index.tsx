@@ -53,7 +53,8 @@ export function ProductCard({ product }: Readonly<{ product: StoreProductCard }>
     <Stack
       component="article"
       className="product-card"
-      sx={{ height: '100%', minWidth: 0, gap: '8px', bgcolor: T.surface, border: 1, borderColor: T.border, borderRadius: `${T.radius.card}px`, p: { xs: '8px', md: '12px' } }}
+      // relative: the price's words for a screen reader sit inside the card, so a rail clips them with it.
+      sx={{ position: 'relative', height: '100%', minWidth: 0, gap: '8px', bgcolor: T.surface, border: 1, borderColor: T.border, borderRadius: `${T.radius.card}px`, p: { xs: '8px', md: '12px' } }}
     >
       <Box sx={{ position: 'relative', height: { xs: 150, md: 250 }, bgcolor: T.brandTint, borderRadius: `${T.radius.panel}px`, overflow: 'hidden' }}>
         <Link component={RouterLink} to={paths.product(product.slug)} tabIndex={-1} aria-hidden underline="none" sx={{ display: 'block', position: 'absolute', inset: 0 }}>

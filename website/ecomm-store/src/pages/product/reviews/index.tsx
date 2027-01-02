@@ -7,7 +7,6 @@ import { DuncitButton } from '@duncit/buttons';
 import { useStoreSession } from '../../../app/providers/SessionProvider';
 import { PRODUCT_REVIEWS, SUBMIT_REVIEW, type ProductReview, type StoreProduct } from '../../../graphql/product';
 import { useStoreT } from '../../../i18n';
-import { SPLIT_SX } from '../../../theme/layout';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
 import { ReviewForm } from '../review-form';
 
@@ -92,15 +91,15 @@ export function ProductReviews({ product }: Readonly<{ product: StoreProduct }>)
   const [submitReview] = useMutation(SUBMIT_REVIEW, { refetchQueries: ['EcommStoreProductReviews'] });
   const reviews = data?.storeProductReviews ?? [];
   return (
-    <Box component="section" aria-labelledby="reviews-heading" sx={SPLIT_SX}>
-      <Typography id="reviews-heading" variant="h2" sx={{ fontSize: { xs: '1.875rem', md: '2.25rem' } }}>
+    <Box component="section" aria-labelledby="reviews-heading" sx={{ bgcolor: T.surface, border: 1, borderColor: T.border, borderRadius: `${T.radius.card}px`, p: { xs: '16px', md: '28px' } }}>
+      <Typography id="reviews-heading" variant="h4" component="h2" sx={{ mb: '12px' }}>
         {t('ecommStore.reviews.title')}
       </Typography>
-      <Stack sx={{ gap: '20px', borderTop: 1, borderColor: T.border, pt: '20px' }}>
-        <Stack direction={{ xs: 'column', md: 'row' }} sx={{ gap: '20px', alignItems: { xs: 'flex-start', md: 'center' }, justifyContent: 'space-between' }}>
+      <Stack sx={{ gap: '16px' }}>
+        <Stack sx={{ gap: '12px', alignItems: 'flex-start' }}>
           {product.rating_count > 0 ? <StarBars product={product} /> : <Typography>{t('ecommStore.reviews.none')}</Typography>}
           {signedIn ? null : (
-            <DuncitButton variant="outlined" size="large" onClick={openSignIn} sx={{ flexShrink: 0 }}>
+            <DuncitButton size="large" onClick={openSignIn} sx={{ bgcolor: T.soft, color: T.ctaInk, '&:hover': { bgcolor: T.softBar } }}>
               {t('ecommStore.reviews.signInToWrite')}
             </DuncitButton>
           )}

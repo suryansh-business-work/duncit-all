@@ -53,9 +53,10 @@ describe('a product page', () => {
     expect(within(details).getByText('Chicken, egg, milk')).toBeTruthy();
     expect(screen.getByText('1 kg')).toBeTruthy();
     const faq = screen.getByRole('button', { name: 'Is it safe?' });
-    expect(faq.getAttribute('aria-expanded')).toBe('false');
-    await user.click(faq);
+    // Every answer starts open, and can be closed.
     expect(faq.getAttribute('aria-expanded')).toBe('true');
+    await user.click(faq);
+    expect(faq.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('reads a text pasted into two fields only once', async () => {

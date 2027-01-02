@@ -3,7 +3,7 @@ import { ButtonBase, Stack } from '@mui/material';
 
 import { StoreImage } from '../../../components/StoreImage';
 import { useStoreT } from '../../../i18n';
-import { STORE_TOKENS as T, tintAt } from '../../../theme/tokens';
+import { STORE_TOKENS as T } from '../../../theme/tokens';
 
 interface GalleryThumbnailsProps {
   images: string[];
@@ -64,13 +64,13 @@ export function GalleryThumbnails({ images, index, slideId, onSelect }: Readonly
             data-testid="product-gallery-thumbnail"
             sx={{
               flexShrink: 0,
-              width: { xs: 64, md: 96 },
-              height: { xs: 64, md: 96 },
+              width: { xs: 64, md: 80 },
+              height: { xs: 64, md: 80 },
               overflow: 'hidden',
               borderRadius: `${T.radius.control}px`,
-              bgcolor: tintAt(0),
-              outline: selected ? `2px solid ${T.ink}` : 'none',
-              outlineOffset: '2px',
+              bgcolor: T.surface,
+              border: 2,
+              borderColor: selected ? T.brand : T.border,
             }}
           >
             <StoreImage src={src} alt="" width={96} height={96} />

@@ -12,6 +12,7 @@ import { logFailure } from '../../../lib/log';
 import { useMoney } from '../../../lib/money';
 import { usePincode } from '../../../lib/usePincode';
 import { useStoreT } from '../../../i18n';
+import { STORE_TOKENS as T } from '../../../theme/tokens';
 import { makeDeliveryCheckSchema, type DeliveryCheckValues } from './delivery-check.types';
 
 /** What delivering one unit here costs, when the courier said. */
@@ -74,7 +75,7 @@ export function DeliveryCheckForm({ productId, variantId }: Readonly<DeliveryChe
           autoComplete="postal-code"
           slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 6, 'aria-label': t('ecommStore.delivery.label') } }}
         />
-        <DuncitButton type="submit" variant="outlined" size="large" loading={loading} sx={{ flexShrink: 0 }}>
+        <DuncitButton type="submit" size="large" loading={loading} sx={{ flexShrink: 0, bgcolor: T.soft, color: T.ctaInk, '&:hover': { bgcolor: T.softBar } }}>
           {t('ecommStore.delivery.check')}
         </DuncitButton>
       </Stack>

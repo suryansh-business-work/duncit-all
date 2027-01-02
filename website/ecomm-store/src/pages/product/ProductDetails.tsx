@@ -6,9 +6,13 @@ import { FactRow } from '../../components/FactRow';
 import { RichHtml } from '../../components/RichHtml';
 import type { StoreProduct } from '../../graphql/product';
 import { useStoreT } from '../../i18n';
-import { SPLIT_SX } from '../../theme/layout';
+import { STORE_TOKENS as T } from '../../theme/tokens';
 import { splitFacts } from './productFacts';
 import { StatedFacts } from './StatedFacts';
+
+/** What's inside, as cards: two across on a phone, four on a desktop. */
+const FACTS_SX = { display: 'grid', gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' }, gap: { xs: '8px', md: '20px' }, m: 0, pb: '24px' } as const;
+const FACT_SX = { display: 'grid', alignContent: 'start', gap: '16px', p: '16px', bgcolor: T.surface, border: 1, borderColor: T.border, borderRadius: `${T.radius.card}px` } as const;
 
 const plainText = (text: string) => <Typography sx={{ whiteSpace: 'pre-line' }}>{text}</Typography>;
 
@@ -24,15 +28,22 @@ export function ProductDetails({ product }: Readonly<{ product: StoreProduct }>)
   const ingredients = product.ingredients.trim() === product.description.trim() ? '' : product.ingredients;
   const title = product.ingredients ? t('ecommStore.product.whatsInIt') : t('ecommStore.product.details');
   return (
-    <Box component="section" aria-label={title} sx={SPLIT_SX}>
-      <Typography variant="h2" sx={{ fontSize: { xs: '1.875rem', md: '2.25rem' } }}>
+    <Box component="section" aria-label={title}>
+      <Typography variant="h2" sx={{ mb: '20px' }}>
         {title}
       </Typography>
       <Box>
         {facts.length > 0 ? (
-          <Box component="dl" sx={{ m: 0 }}>
+          <Box component="dl" sx={FACTS_SX}>
             {facts.map((fact) => (
-              <FactRow key={fact.name} name={fact.name} text={fact.text} />
+              <Box key={fact.name} sx={FACT_SX}>
+                <Typography component="dt" sx={{ fontWeight: 700 }}>
+                  {fact.name}
+                </Typography>
+                <Typography component="dd" variant="body2" sx={{ m: 0, color: T.muted }}>
+                  {fact.text}
+                </Typography>
+              </Box>
             ))}
           </Box>
         ) : null}

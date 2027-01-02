@@ -22,7 +22,7 @@ import { ProductFaqs } from './ProductFaqs';
 import { ProductGallery } from './product-gallery';
 import { ProductPairs } from './ProductPairs';
 import { ProductReviews } from './reviews';
-import { ProductTitleBlock } from './ProductTitleBlock';
+import { ProductPitch, ProductTitleBlock } from './ProductTitleBlock';
 import { useVariantSelection } from './useVariantSelection';
 import { VariantPicker } from './VariantPicker';
 
@@ -41,21 +41,22 @@ function ProductView({ product }: Readonly<{ product: StoreProduct }>) {
   ) : null;
   return (
     <Box>
-      <ShelfHeading title={product.title} crumbs={crumbs} breadcrumbsOnly homeCrumb />
       <Box
         sx={{
           display: 'grid',
           alignItems: 'start',
-          pt: { xs: '14px', md: '28px' },
-          gap: { xs: '28px', md: '72px' },
+          pt: { md: '12px' },
+          gap: { xs: '16px', md: '56px' },
           // minmax(0, ...): the gallery's off-screen slides must not widen the column past the phone.
-          gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' },
+          gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 640fr) minmax(0, 584fr)' },
         }}
       >
         <ProductGallery images={images} title={product.title} />
         <Box>
+          <ShelfHeading title={product.title} crumbs={crumbs} breadcrumbsOnly homeCrumb />
           <ProductTitleBlock product={product} />
           <BuyBox product={product} variant={selection.variant} picker={picker} />
+          <ProductPitch product={product} />
         </Box>
       </Box>
       <Stack sx={{ gap: SECTION_GAP, pt: SECTION_GAP }}>

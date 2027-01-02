@@ -21,7 +21,9 @@ interface UsePodSocketParams {
   onError: (message: string) => void;
 }
 
-type PodSocketHandlersRef = { current: Omit<UsePodSocketParams, 'podId' | 'kind'> };
+type PodSocketHandlersRef = {
+  current: Omit<UsePodSocketParams, 'podId' | 'kind'> & { connectionLost: string };
+};
 
 const EVENTS: Record<ChatRoomKind, { join: string; leave: string; prefix: string }> = {
   POD: { join: 'join_pod', leave: 'leave_pod', prefix: '' },
@@ -38,7 +40,6 @@ function createPodSocket(
   roomId: string,
   kind: ChatRoomKind,
   handlers: PodSocketHandlersRef,
-  connectionLost: string,
 ): Socket {
   const { join, prefix } = EVENTS[kind];
   const s = io(config.apiUrl, {
@@ -69,7 +70,7 @@ function createPodSocket(
   s.on('connect_error', (error: Error) => {
     logs.mobileApp.warn('usePodSocket', 'connect', { error, podId: roomId, kind });
     lost = true;
-    handlers.current.onError(connectionLost);
+    handlers.current.onError(handlers.current.connectionLost);
   });
   return s;
 }
@@ -88,10 +89,11 @@ export function usePodSocket({
   onDeleted,
   onError,
 }: UsePodSocketParams) {
-  const handlers = useRef({ onMessage, onReaction, onDeleted, onError });
-  handlers.current = { onMessage, onReaction, onDeleted, onError };
   const { t } = useTranslation();
+  // Read through the ref, so a late translation never reconnects the socket.
   const connectionLost = t('mweb.chatRoom.connectionLost');
+  const handlers = useRef({ onMessage, onReaction, onDeleted, onError, connectionLost });
+  handlers.current = { onMessage, onReaction, onDeleted, onError, connectionLost };
 
   useEffect(() => {
     let socket: Socket | undefined;
@@ -100,7 +102,7 @@ export function usePodSocket({
     getAuthToken()
       .then((token) => {
         if (cancelled || !token) return;
-        socket = createPodSocket(token, podId, kind, handlers, connectionLost);
+        socket = createPodSocket(token, podId, kind, handlers);
       })
       .catch((error) => logs.mobileApp.error('usePodSocket', 'connect', { error, podId, kind }));
 

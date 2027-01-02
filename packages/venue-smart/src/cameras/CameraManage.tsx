@@ -3,28 +3,28 @@ import { Alert, Card, CardContent, Stack } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import { useConfirm } from '@duncit/dialogs';
-import { isVenueNetworkCameraKind, renamedVenueCameraInput } from '@duncit/utils';
+import { isVenueNetworkCameraKind } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
 import { useSmartHost } from '../common/host';
-import { useSmartAction } from '../common/useSmartAction';
-import { WEB_DELETE_CAMERA, WEB_SAVE_CAMERA, type CameraDetail } from './cameras.documents';
-import { CameraAddressForm, readdressedVenueCameraInput, type CameraAddressValues } from './forms/camera-address';
+import { useIsPhone } from '../common/phone';
+import CameraRows from './CameraRows';
+import { WEB_DELETE_CAMERA, type CameraDetail } from './cameras.documents';
+import { CameraAddressForm } from './forms/camera-address';
 import { CameraNameForm } from './forms/camera-name';
+import { useCameraSave } from './useCameraSave';
 
-/** Rename the camera or change a network camera's address (everything else is sent back as the server holds it), or delete it after a confirmation; its counts stay in the reports. */
+/**
+ * Rename the camera or change a network camera's address, or delete it after a
+ * confirmation; its counts stay in the reports. At phone width the two changes
+ * are rows that open a dialog, as in the app; a wider screen has the fields in place.
+ */
 export default function CameraManage({ camera }: Readonly<{ camera: CameraDetail }>) {
   const { t } = useFloorCopy();
   const { onNavigate } = useSmartHost();
   const confirm = useConfirm();
-  const [save] = useMutation(WEB_SAVE_CAMERA);
+  const phone = useIsPhone();
   const [remove] = useMutation(WEB_DELETE_CAMERA);
-  const action = useSmartAction(t, 'venueSmartCameras.common.saveFailed', 'manageCamera');
-  const rename = async ({ name }: { name: string }) => {
-    await action.run(() => save({ variables: { input: renamedVenueCameraInput(camera, name.trim()) } }));
-  };
-  const readdress = async (values: CameraAddressValues) => {
-    await action.run(() => save({ variables: { input: readdressedVenueCameraInput(camera, values) } }));
-  };
+  const { action, rename, readdress } = useCameraSave(camera);
   const askDelete = async () => {
     const ok = await confirm({
       title: t('venueSmartCameras.cameras.detail.deleteTitle', { vars: { name: camera.name } }),
@@ -35,20 +35,34 @@ export default function CameraManage({ camera }: Readonly<{ camera: CameraDetail
     });
     if (ok && (await action.run(() => remove({ variables: { id: camera.id } })))) onNavigate({ to: 'cameras' });
   };
+  const deleteButton = (
+    <DuncitButton variant="outlined" color="error" startIcon={<DeleteOutlineIcon />} disabled={action.busy} onClick={askDelete} data-testid="camera-delete">
+      {t('venueSmartCameras.cameras.detail.delete')}
+    </DuncitButton>
+  );
+  const failed = action.error ? (
+    <Alert severity="error" role="alert" data-testid="camera-manage-error">
+      {action.error}
+    </Alert>
+  ) : null;
+
+  if (phone) {
+    return (
+      <Stack spacing={1.5} data-testid="camera-manage">
+        <CameraRows camera={camera} />
+        {deleteButton}
+        {failed}
+      </Stack>
+    );
+  }
   return (
     <Card variant="outlined" data-testid="camera-manage">
       <CardContent>
         <Stack spacing={1.5}>
           <CameraNameForm key={camera.name} name={camera.name} busy={action.busy} onSubmit={rename} />
           {isVenueNetworkCameraKind(camera.kind) ? <CameraAddressForm key={JSON.stringify(camera.network)} camera={camera} busy={action.busy} onSubmit={readdress} /> : null}
-          <DuncitButton variant="outlined" color="error" startIcon={<DeleteOutlineIcon />} disabled={action.busy} onClick={askDelete} data-testid="camera-delete">
-            {t('venueSmartCameras.cameras.detail.delete')}
-          </DuncitButton>
-          {action.error ? (
-            <Alert severity="error" role="alert" data-testid="camera-manage-error">
-              {action.error}
-            </Alert>
-          ) : null}
+          {deleteButton}
+          {failed}
         </Stack>
       </CardContent>
     </Card>

@@ -5,6 +5,7 @@ import PrintIcon from '@mui/icons-material/PrintOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import { notifyError, notifySuccess } from '@duncit/dialogs';
 import { useSmartHost } from '../../common/host';
+import { neutralButtonSx, onPhone, softButtonSx } from '../../common/phone';
 import { useReputationCopy } from '../copy';
 import type { ReviewLink } from '../reputation.documents';
 import Panel from '../Panel';
@@ -46,14 +47,14 @@ export default function QrResult({ link }: Readonly<{ link: ReviewLink }>) {
           {t('venueReputation.links.nfcHint')}
         </Typography>
       ) : null}
-      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
-        <DuncitButton variant="contained" startIcon={<DownloadIcon />} component="a" href={link.qr_data_url} download={`${['review-qr', link.source.toLowerCase(), link.ref].filter(Boolean).join('-')}.png`}>
+      <Stack direction="row" sx={[{ flexWrap: 'wrap', gap: 1 }, onPhone({ '& > *': { flex: '1 1 auto' } })]}>
+        <DuncitButton variant="contained" startIcon={<DownloadIcon />} sx={softButtonSx} component="a" href={link.qr_data_url} download={`${['review-qr', link.source.toLowerCase(), link.ref].filter(Boolean).join('-')}.png`}>
           {t('venueReputation.links.download')}
         </DuncitButton>
-        <DuncitButton variant="outlined" startIcon={<PrintIcon />} onClick={() => globalThis.print()}>
+        <DuncitButton variant="outlined" startIcon={<PrintIcon />} sx={neutralButtonSx} onClick={() => globalThis.print()}>
           {t('venueReputation.links.print')}
         </DuncitButton>
-        <DuncitButton variant="outlined" startIcon={<ContentCopyIcon />} onClick={copy}>
+        <DuncitButton variant="outlined" startIcon={<ContentCopyIcon />} sx={neutralButtonSx} onClick={copy}>
           {t('venueReputation.links.copy')}
         </DuncitButton>
       </Stack>

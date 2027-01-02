@@ -6,7 +6,7 @@ import EditIcon from '@mui/icons-material/EditOutlined';
 import type { VenueReplyStyle } from '@duncit/gql-types';
 import { useDateFormat } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
-import { onPhone } from '../../common/phone';
+import { onPhone, softButtonSx } from '../../common/phone';
 import { useReputationCopy } from '../copy';
 import type { GoogleReview } from '../reputation.documents';
 import ReplyDialog from './ReplyDialog';
@@ -53,7 +53,7 @@ export default function ReviewCard({ venueId, review, ai, style }: Readonly<Prop
           {review.reply_pending ? <Chip size="small" color="info" label={t('venueReputation.reviews.pending')} sx={{ alignSelf: 'flex-start' }} /> : null}
           <Stack direction="row" sx={[{ flexWrap: 'wrap', gap: 1 }, onPhone({ flexDirection: 'column' })]}>
             {ai ? (
-              <DuncitButton size="small" variant="outlined" startIcon={<AutoAwesomeIcon />} disabled={actions.busy} onClick={() => actions.draft(style)} data-testid="reputation-review-draft">
+              <DuncitButton size="small" variant="outlined" startIcon={<AutoAwesomeIcon />} disabled={actions.busy} onClick={() => actions.draft(style)} sx={softButtonSx} data-testid="reputation-review-draft">
                 {t('venueReputation.reviews.draftAi')}
               </DuncitButton>
             ) : null}

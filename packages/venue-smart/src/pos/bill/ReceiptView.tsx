@@ -1,5 +1,6 @@
 import { Divider, Stack, Typography } from '@mui/material';
 import { formatDateTime } from '@duncit/app-settings';
+import { useIsPhone } from '../../common/phone';
 import { PAY_METHOD_KEY } from '../forms/pay';
 import type { PosLine, PosOrder } from '../pos.types';
 import { useVenueSmartCopy } from '../shared/copy';
@@ -12,6 +13,7 @@ const extrasOf = (line: PosLine) => [line.size, ...line.modifiers.map((each) => 
 /** The receipt as it prints: the venue, the bill, its items, the server's totals and how it was paid. */
 export default function ReceiptView({ order, symbol }: Readonly<{ order: PosOrder; symbol: string }>) {
   const { t } = useVenueSmartCopy();
+  const phone = useIsPhone();
   const receipt = order.receipt;
   const paid = order.payments.filter((payment) => payment.status === 'CONFIRMED');
   return (
@@ -51,9 +53,16 @@ export default function ReceiptView({ order, symbol }: Readonly<{ order: PosOrde
             {t('venueSmartWebPos.receipt.paidBy')}
           </Typography>
           {paid.map((payment) => (
-            <Stack key={payment.id} direction="row" sx={{ justifyContent: 'space-between' }}>
-              <Typography variant="body2">{t(PAY_METHOD_KEY[payment.method])}</Typography>
-              <Typography variant="body2">{showPaise(payment.amount_paise, symbol)}</Typography>
+            <Stack key={payment.id}>
+              <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
+                <Typography variant="body2">{t(PAY_METHOD_KEY[payment.method])}</Typography>
+                <Typography variant="body2">{showPaise(payment.amount_paise, symbol)}</Typography>
+              </Stack>
+              {phone && payment.change_paise ? (
+                <Typography variant="caption" color="text.secondary">
+                  {t('venueSmartPos.receipt.change', { vars: { change: showPaise(payment.change_paise, symbol) } })}
+                </Typography>
+              ) : null}
             </Stack>
           ))}
         </Stack>

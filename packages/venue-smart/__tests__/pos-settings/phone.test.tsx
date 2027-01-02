@@ -75,3 +75,42 @@ describe('POS settings on a phone', () => {
     expect(screen.getByText(/^Owner · /)).toBeTruthy();
   });
 });
+
+const today = (over: Record<string, unknown> = {}) =>
+  q({
+    venueTodaySummary: {
+      total_paise: 125050,
+      paid_orders: 14,
+      average_order_paise: 8932,
+      vs_previous_pct: 12.6,
+      by_method: [
+        { method: 'UPI', paise: 80000, count: 9 },
+        { method: 'QR', paise: 45050, count: 5 },
+      ],
+      open_bills: 3,
+      held_bills: 1,
+      refunds_waiting: 2,
+      ...over,
+    },
+  });
+
+describe('POS settings’ Today on a phone', () => {
+  it('draws the sales large, then the bills, what waits and how guests paid, each on its card', async () => {
+    mountSettings({ settingsTab: tab('today'), answers: { WebPosTodaySummary: today() } });
+    const sales = await screen.findByTestId('today-sales');
+    expect(sales.textContent).toBe('Sales today₹1,250.5013% against yesterday');
+    expect(within(screen.getByTestId('today-bills')).getByTestId('today-paid').textContent).toContain('14');
+    expect(screen.getByTestId('today-average').textContent).toContain('₹89.32');
+    expect(screen.getByTestId('today-waiting').textContent).toContain('Refunds waiting2');
+    expect(screen.getByTestId('today-method-UPI').textContent).toBe('UPI (9)₹800');
+    expect(screen.getByTestId('today-method-QR').textContent).toContain('(5)₹450.50');
+    expect(screen.queryByTestId('today-no-sales')).toBeNull();
+  });
+
+  it('says when there is nothing to compare or sell, with no average', async () => {
+    mountSettings({ settingsTab: tab('today'), answers: { WebPosTodaySummary: today({ average_order_paise: null, vs_previous_pct: null, by_method: [] }) } });
+    expect((await screen.findByTestId('today-compare')).textContent).toBe('Nothing to compare yet');
+    expect(screen.queryByTestId('today-average')).toBeNull();
+    expect(screen.getByTestId('today-no-sales').textContent).toBe('No sales yet today.');
+  });
+});

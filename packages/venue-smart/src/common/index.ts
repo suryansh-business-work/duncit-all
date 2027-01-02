@@ -8,4 +8,4 @@ export { default as SwitchedOff } from './SwitchedOff';
 export { default as LoadState } from './LoadState';
 export { isFeatureOff, smartErrorCode, smartErrorMessage } from './errors';
 export { useSmartAction, type SmartAction } from './useSmartAction';
-export { dotStatusSx, groupedListSx, iconDiscSx, onPhone, softGround, useIsPhone } from './phone';
+export { dotStatusSx, groupedListSx, iconDiscSx, neutralButtonSx, onPhone, softButtonSx, softGround, useIsPhone } from './phone';

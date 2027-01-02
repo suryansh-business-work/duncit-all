@@ -4,6 +4,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { RefundForm } from '../forms/refund';
 import { ReasonForm, type ReasonValues } from '../forms/reason';
 import type { PosOrder, PosRefund } from '../pos.types';
+import { softButtonSx } from '../../common/phone';
 import ApprovalDialog from '../shared/ApprovalDialog';
 import { useVenueSmartCopy } from '../shared/copy';
 import { showPaise } from '../shared/money';
@@ -63,7 +64,7 @@ export default function RefundSection({ venueId, order, symbol, onStale }: Reado
         </>
       ) : null}
       {max > 0 ? (
-        <DuncitButton variant="outlined" onClick={() => setAsking(true)} disabled={refunds.busy} data-testid="pos-refund-open">
+        <DuncitButton variant="outlined" onClick={() => setAsking(true)} disabled={refunds.busy} sx={softButtonSx} data-testid="pos-refund-open">
           {t('venueSmartWebPos.refund.button')}
         </DuncitButton>
       ) : null}

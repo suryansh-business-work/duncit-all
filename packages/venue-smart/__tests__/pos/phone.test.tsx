@@ -2,7 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 import { asPhone } from '../common/phoneWidth';
-import { ALL_POS_FLAGS, counterReads, mountSmart, posTool, q, register } from './posFixtures';
+import { ALL_POS_FLAGS, counterReads, mountSmart, order, payment, posTool, q, register } from './posFixtures';
+import { deskServer, mountDesk, openBill } from './deskServer';
 
 beforeEach(asPhone);
 afterEach(() => vi.unstubAllGlobals());
@@ -34,5 +35,28 @@ describe('Counter POS on a phone', () => {
     expect(screen.getAllByTestId('pos-close-till')).toHaveLength(1);
     expect(bar.contains(close)).toBe(false);
     expect(bar.compareDocumentPosition(close) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe('The receipt on a phone', () => {
+  const paidBill = order({ status: 'PAID', paid_paise: 4000, due_paise: 0, payments: [payment({ change_paise: 1000 }), payment({ id: 'p-2', method: 'UPI' })] });
+
+  it('opens on what came in and shows the change given', async () => {
+    mountDesk(deskServer(paidBill));
+    await openBill();
+    fireEvent.click(screen.getByTestId('pos-receipt-button'));
+    const dialog = await screen.findByTestId('receipt-dialog');
+    expect(within(dialog).getByTestId('pos-receipt-received').textContent).toBe('₹40 received');
+    expect(within(dialog).getByTestId('pos-receipt-payments').textContent).toBe('Paid byCash₹40Change given ₹10UPI₹40');
+    fireEvent.click(within(dialog).getByTestId('receipt-close'));
+    await waitFor(() => expect(screen.queryByTestId('receipt-dialog')).toBeNull());
+  });
+
+  it('claims nothing was received on a bill still open', async () => {
+    mountDesk(deskServer());
+    await openBill();
+    fireEvent.click(screen.getByTestId('pos-receipt-button'));
+    const dialog = await screen.findByTestId('receipt-dialog');
+    expect(within(dialog).queryByTestId('pos-receipt-received')).toBeNull();
   });
 });

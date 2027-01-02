@@ -40,7 +40,24 @@ export const dotStatusSx = (tone: string) =>
  */
 export const reportFiguresSx = onPhone({
   flexWrap: 'nowrap',
-  '& > *': { flex: 1, minWidth: 0, p: 0, bgcolor: 'transparent', display: 'flex', flexDirection: 'column-reverse', textAlign: 'center' },
+  // Doubled so it beats a tile's own padding and ground, which come later in the sheet.
+  '&& > *': { flex: 1, minWidth: 0, p: 0, bgcolor: 'transparent', display: 'flex', flexDirection: 'column-reverse', textAlign: 'center' },
+});
+
+/** The app's soft neutral button: dark words on the soft ground, its icon in the accent. */
+export const softButtonSx = onPhone({
+  border: 0,
+  color: 'text.primary',
+  bgcolor: softGround,
+  '&:hover': { bgcolor: softGround },
+  '& .MuiButton-startIcon': { color: 'primary.main' },
+});
+
+/** The app's neutral outline button: dark words in a hairline, its icon in the accent. */
+export const neutralButtonSx = onPhone({
+  color: 'text.primary',
+  borderColor: 'divider',
+  '& .MuiButton-startIcon': { color: 'primary.main' },
 });
 
 /** A list as one white rounded card with a hairline between its rows. */

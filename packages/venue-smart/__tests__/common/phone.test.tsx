@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import { createTheme, ThemeProvider, useTheme } from '@mui/material/styles';
 import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { dotStatusSx, groupedListSx, iconDiscSx, onPhone, softGround, useIsPhone } from '../../src/common';
+import { dotStatusSx, groupedListSx, iconDiscSx, neutralButtonSx, onPhone, softButtonSx, softGround, useIsPhone } from '../../src/common';
+import { reportFiguresSx } from '../../src/common/phone';
 import PhoneLook from '../../src/common/PhoneLook';
 import { withPhoneLook } from '../../src/common/phoneTheme';
 import { asPhone } from './phoneWidth';
@@ -18,6 +19,10 @@ describe('The phone look', () => {
     expect(Object.keys(dotStatusSx('success')(theme))).toEqual([PHONE]);
     expect(Object.keys(groupedListSx(theme))).toEqual([PHONE]);
     expect(Object.keys(iconDiscSx(theme))).toEqual([PHONE]);
+    expect(Object.keys(softButtonSx(theme))).toEqual([PHONE]);
+    expect(Object.keys(neutralButtonSx(theme))).toEqual([PHONE]);
+    // A report figure's own tile styles come later in the sheet, so the row's must be the more specific.
+    expect(JSON.stringify(reportFiguresSx(theme))).toContain('"&& > *"');
     expect(softGround(theme)).toBe(`var(--duncit-soft, ${theme.palette.action.hover})`);
   });
 

@@ -49,6 +49,9 @@ export const POD_DETAILS_BUNDLE: NestedCatalogue = {
       club: 'Club',
       viewClub: 'View club',
     },
+    podDetailsHeader: {
+      editPod: 'Edit pod',
+    },
     podFeedbackSection: {
       ratings: 'Ratings',
       noRatings: 'No one has rated this pod yet.',

@@ -4,6 +4,7 @@ import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { useTranslation } from '@/hooks/useTranslation';
 import { hitSlopFor } from '@/utils/hit-slop';
 
 import type { CheckoutFormValues } from './checkout.types';
@@ -14,6 +15,7 @@ export function SimulateFailureToggle({
 }: Readonly<{ control: Control<CheckoutFormValues> }>) {
   const { field } = useController({ control, name: 'simulate_failure' });
   const { primary, color } = useThemeColors();
+  const { t } = useTranslation();
   return (
     <XStack
       hitSlop={hitSlopFor(22)}
@@ -32,7 +34,7 @@ export function SimulateFailureToggle({
         color={field.value ? primary : color}
       />
       <Text fontSize={13} color="$muted">
-        Simulate a payment failure (testing)
+        {t('mweb.checkout.simulateFailureToggle')}
       </Text>
     </XStack>
   );

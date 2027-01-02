@@ -2795,6 +2795,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       failedPayment: 'Failed Payment',
       razorpay: 'Razorpay',
       simulate: 'Simulate',
+      simulateFailureToggle: 'Simulate a payment failure (testing)',
       successfulPayment: 'Successful Payment',
       dummyGatewayOnly: 'Dummy gateway only',
     },

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
-import { DICTATION_MODE_KEYS, listenForAiLimit } from '@duncit/utils';
+import { DICTATION_KEYS, DICTATION_MODE_KEYS, listenForAiLimit } from '@duncit/utils';
 import Composer from '../Composer';
 import { fallbackT } from '../../../i18n/fallback';
 

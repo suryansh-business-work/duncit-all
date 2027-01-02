@@ -1,10 +1,10 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { radii, spacing } from '@duncit/auth-tokens';
-import { isVideoMedia, videoSourceUrl } from '@duncit/utils';
+import { isVideoMedia, videoSourceUrl, type StoredMedia } from '@duncit/utils';
 import WholePicture from '../../components/WholePicture';
 
 interface Props {
-  media?: { url?: string; type?: string } | null;
+  media?: Readonly<StoredMedia> | null;
   title: string;
   /** "Pod booking · 2 seats". */
   kind: string;

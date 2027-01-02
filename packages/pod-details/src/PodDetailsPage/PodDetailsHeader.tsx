@@ -6,6 +6,7 @@ import { DuncitButton, DuncitRoundButton } from '@duncit/buttons';
 import { BackButton } from '@duncit/ui';
 import PodStatusChips from '../PodStatusChips';
 import { PodDetailsAppearanceContext } from '../appearance';
+import { useTranslation } from '../i18n/useTranslation';
 import type { PodDetailsViewProps } from './types';
 
 interface Props {
@@ -23,6 +24,7 @@ interface Props {
  */
 export default function PodDetailsHeader({ pod, backTo, backLabel, actions, editTo }: Readonly<Props>) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const member = useContext(PodDetailsAppearanceContext) === 'member';
   return (
     <Stack
@@ -71,7 +73,7 @@ export default function PodDetailsHeader({ pod, backTo, backLabel, actions, edit
         {editTo && member && (
           <DuncitRoundButton
             tone="surface"
-            aria-label="Edit pod"
+            aria-label={t('podDetailsPanel.podDetailsHeader.editPod')}
             onClick={() => navigate(editTo(pod.id))}
             data-testid="pod-details-edit"
           >
@@ -85,7 +87,7 @@ export default function PodDetailsHeader({ pod, backTo, backLabel, actions, edit
             onClick={() => navigate(editTo(pod.id))}
             data-testid="pod-details-edit"
           >
-            Edit pod
+            {t('podDetailsPanel.podDetailsHeader.editPod')}
           </DuncitButton>
         )}
       </Stack>

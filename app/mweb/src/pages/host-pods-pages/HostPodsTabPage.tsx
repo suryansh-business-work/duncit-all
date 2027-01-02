@@ -1,8 +1,10 @@
 import { useState, type ReactNode } from 'react';
-import { Link as RouterLink } from 'react-router';
-import { Alert, Badge, Box, CircularProgress, IconButton, Stack, Typography } from '@mui/material';
+import { Link as RouterLink, useNavigate } from 'react-router';
+import { Badge, Box, CircularProgress, IconButton, Stack, Typography } from '@mui/material';
 import FilterListRoundedIcon from '@mui/icons-material/FilterListRounded';
 import AddIcon from '@mui/icons-material/Add';
+import ErrorOutlineRoundedIcon from '@mui/icons-material/ErrorOutlineRounded';
+import EventRoundedIcon from '@mui/icons-material/EventRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { DuncitTabs, useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import { HOST_POD_TABS, activeHostPodFilterCount, hostPodTab, type HostPodPage } from '@duncit/utils';
@@ -12,6 +14,7 @@ import RowGroup from '../host-manage-page/RowGroup';
 import type { HostPodRowActions } from '../host-manage-page/hostPodRowActions';
 import StudioSearchField from '../studio-options/StudioSearchField';
 import StudioPageHeader from '../../components/StudioPageHeader';
+import EmptyState from '../../components/EmptyState';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useHostPodRowProps } from './useHostPodRowProps';
 import HostPodFiltersSheet from './HostPodFiltersSheet';
@@ -52,6 +55,7 @@ function CreatePodButton({ testId, variant }: Readonly<{ testId: string; variant
 /** The tabs and list of one Host Studio pod page, inside the shared actions provider. */
 function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<Omit<Props, 'titleKey'>>) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const tabs = HOST_POD_TABS[page];
   const items: DuncitTabItem<string>[] = tabs.map((tab) => ({ value: tab.key, label: t(tab.labelKey), testId: `${testId}-tab-${tab.key}` }));
   const state = useTabParam({ items, fallback: tabs[0].key });
@@ -75,18 +79,23 @@ function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<
     );
   } else if (list.errorMessage) {
     body = (
-      <Alert severity="error" sx={{ m: 2 }} data-testid={`${testId}-error`} action={<DuncitButton size="small" onClick={list.reload}>{t('studioMenu.pods.retry')}</DuncitButton>}>
-        {t('studioMenu.pods.loadFailed')}
-      </Alert>
+      <EmptyState
+        testId={`${testId}-error`}
+        icon={<ErrorOutlineRoundedIcon />}
+        title={t('studioMenu.pods.loadFailed')}
+        actionLabel={t('studioMenu.pods.retry')}
+        onAction={list.reload}
+      />
     );
   } else if (list.rows.length === 0) {
     body = (
-      <Stack spacing={1.5} sx={{ alignItems: 'center', py: 3 }} data-testid={`${testId}-empty`}>
-        <Typography sx={{ fontSize: 15, color: 'text.secondary', textAlign: 'center' }}>{t(tab.emptyKey)}</Typography>
-        <DuncitButton component={RouterLink} to="/create-pod" variant="outlined" startIcon={<AddIcon />}>
-          {t('studioMenu.pods.createFirst')}
-        </DuncitButton>
-      </Stack>
+      <EmptyState
+        testId={`${testId}-empty`}
+        icon={<EventRoundedIcon />}
+        title={t(tab.emptyKey)}
+        actionLabel={t('studioMenu.pods.createFirst')}
+        onAction={() => navigate('/create-pod')}
+      />
     );
   } else {
     // One card per pod.
@@ -98,6 +107,7 @@ function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<
 
   return (
     <Stack spacing={2}>
+      {createAtEnd || empty ? null : <CreatePodButton testId={testId} variant="contained" />}
       {before}
       {tabs.length > 1 ? (
         <DuncitTabs {...state} items={counted} idPrefix={testId} aria-label={t('studioMenu.pods.searchLabel')} searchable={false} />
@@ -163,7 +173,6 @@ export default function HostPodsTabPage({ page, titleKey, testId, renderRow, bef
   return (
     <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%', pb: 2 }} data-testid={testId}>
       <StudioPageHeader title={t(titleKey)} back />
-      {createAtEnd ? null : <CreatePodButton testId={testId} variant="contained" />}
       <HostPodActionsBridge>
         <PodsTabBody page={page} testId={testId} renderRow={renderRow} before={before} createAtEnd={createAtEnd} />
       </HostPodActionsBridge>

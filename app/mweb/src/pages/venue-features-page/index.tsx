@@ -5,6 +5,7 @@ import StudioPageHeader from '../../components/StudioPageHeader';
 import { useFeatureFlag, usePublicFeatureFlags } from '../../hooks/useFeatureFlag';
 import { useUserInfo } from '../../user-info/useUserInfo';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const NO_ROLES: string[] = [];
 
@@ -18,9 +19,10 @@ export default function VenueFeaturesPage() {
   const autoPods = useFeatureFlag('auto_pods');
   const appFlags = usePublicFeatureFlags();
   return (
-    <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="venue-features-page">
+    <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }} data-testid="venue-features-page">
       <StudioPageHeader title={t('mweb.studioOptions.venueFeatures')} info={t('studioMenu.info.venueFeatures')} />
       <VenueFeatures
+        appearance="member"
         roles={me?.roles ?? NO_ROLES}
         autoPods={autoPods}
         appFlags={appFlags}

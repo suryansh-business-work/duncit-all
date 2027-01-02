@@ -4,6 +4,7 @@ import { logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/app-settings';
 import { AuthMessagesCard, useCommPreference } from '../account-page/comm-preference';
 import AddContactPrompt from '../../components/AddContactPrompt';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * SMS Preference — Mail Preference's and WhatsApp Preference's twin, for the
@@ -48,7 +49,7 @@ export default function SmsPreferencePage() {
     : t('mweb.smsPreference.noNumber');
 
   return (
-    <Stack data-testid="sms-preference-page" spacing={2} sx={{ maxWidth: 640, mx: 'auto', pb: 4 }}>
+    <Stack data-testid="sms-preference-page" spacing={2} sx={{ maxWidth: 640, mx: 'auto', pb: 4, ...RISE_CHILDREN_SX }}>
       <Stack spacing={0.5}>
         <Typography component="h1" sx={{ fontSize: 20, fontWeight: 600 }}>
           {t('mweb.smsPreference.title')}

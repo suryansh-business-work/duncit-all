@@ -21,8 +21,8 @@ export default function GeneralForm({ values, saving, errorMessage, onSubmit }: 
     <SectionForm schema={schema} values={values} saving={saving} errorMessage={errorMessage} onSubmit={onSubmit}>
       {(control) => (
         <>
-          <RhfTextField control={control} name="app_title" label={t('intel.settings.general.appTitle')} required slotProps={{ htmlInput: { maxLength: 60 } }} />
-          <RhfTextField control={control} name="description" label={t('intel.settings.general.description')} multiline minRows={2} slotProps={{ htmlInput: { maxLength: 300 } }} />
+          <RhfTextField control={control} name="app_title" label={t('intel.settings.general.appTitle')} hint={t('intel.settings.general.appTitleHint')} required slotProps={{ htmlInput: { maxLength: 60 } }} />
+          <RhfTextField control={control} name="description" label={t('intel.settings.general.description')} hint={t('intel.settings.general.descriptionHint')} multiline minRows={2} slotProps={{ htmlInput: { maxLength: 300 } }} />
           <RhfSelect control={control} name="default_environment" label={t('intel.settings.general.defaultEnvironment')} hint={t('intel.settings.general.defaultEnvironmentHint')} options={envOptions} />
           <RhfSwitch control={control} name="auto_sync" label={t('intel.settings.general.autoSync')} hint={t('intel.settings.general.autoSyncHint')} />
         </>

@@ -52,7 +52,7 @@ export default function CampaignMeta({ campaign, audienceText, currency }: Reado
   const { formatDateTime } = useDateFormat();
 
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <MetaRow label={t('marketing.whatsappCampaigns.whatsappCampaign')}>
         <Typography variant="body2" sx={{
           fontWeight: 700

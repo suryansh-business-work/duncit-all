@@ -126,7 +126,7 @@ export function useClubPodSheets({ clubId, refetch, onDeleted }: Readonly<Option
           message={t('clubAdmin.pods.deletePodConfirmBody', {
             vars: { title: deletePod.pod_title },
           })}
-          confirmLabel={t('mweb.common.delete')}
+          confirmLabel={t('clubAdmin.pods.deletePod')}
           destructive
           onConfirm={() => fireAndForget(confirmDelete(deletePod))}
           onCancel={() => setDeletePod(null)}

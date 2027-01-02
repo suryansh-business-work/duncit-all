@@ -42,7 +42,7 @@ function LineBody({ line, month, editable, onLineChanged }: Readonly<Omit<Props,
       <Divider />
       <LineBreakdown line={line} />
       <AdjustmentList line={line} onRemove={editable ? actions.removeAdjustment : undefined} />
-      <Stack spacing={0.75}>
+      <Stack spacing={1}>
         <InfoRow variant="split" label={t('hrOps.payroll.line.grossTotal')} value={payrollMoney(line.gross, line.currency)} />
         <InfoRow variant="split" label={t('hrOps.payroll.line.deductionsTotal')} value={payrollMoney(line.deductions_total, line.currency)} />
         <InfoRow variant="split" bold label={t('hrOps.payroll.line.netTotal')} value={payrollMoney(line.net, line.currency)} testId="hr-line-net" />
@@ -59,7 +59,7 @@ export default function LineDrawer({ lineId, month, editable, onClose, onLineCha
   return (
     <Drawer anchor="right" open={!!lineId} onClose={onClose} slotProps={{ paper: { sx: { width: { xs: '100%', sm: 560 }, p: 3 }, role: 'dialog', 'aria-labelledby': 'hr-line-drawer-title' } }}>
       <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
-        <Stack spacing={0.25} sx={{ minWidth: 0 }}>
+        <Stack spacing={0.5} sx={{ minWidth: 0 }}>
           <Typography id="hr-line-drawer-title" variant="h6" component="h2">
             {line?.employee_name ?? t('hrOps.payroll.line.title')}
           </Typography>

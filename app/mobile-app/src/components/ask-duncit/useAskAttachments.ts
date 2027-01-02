@@ -66,6 +66,11 @@ export function useAskAttachments(max: number, onError: (message: string | null)
     [],
   );
   const clear = useCallback(() => setItems([]), []);
+  /** Puts back the files of a message that was not taken, unless others were picked since. */
+  const restore = useCallback(
+    (held: AskDuncitAttachmentView[]) => setItems((prev) => (prev.length ? prev : held)),
+    [],
+  );
 
-  return { items, uploading, pick, remove, clear };
+  return { items, uploading, pick, remove, clear, restore };
 }

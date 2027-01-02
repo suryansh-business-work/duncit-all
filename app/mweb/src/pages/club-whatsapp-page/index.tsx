@@ -6,6 +6,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { ClubWhatsappPanel } from '@duncit/whatsapp-groups';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * A club admin's WhatsApp for their own club: what is announced to its groups,
@@ -18,7 +19,7 @@ export default function ClubWhatsappPage() {
   const { t } = useTranslation();
   const { clubId = '' } = useParams();
   return (
-    <Stack data-testid="club-whatsapp-page" spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
+    <Stack data-testid="club-whatsapp-page" spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }}>
       <StudioPageHeader icon={<WhatsAppIcon fontSize="small" />} title={t('directory.clubs.tabWhatsapp')} />
       <DuncitButton
         variant="text"

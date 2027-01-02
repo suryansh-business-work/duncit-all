@@ -53,7 +53,7 @@ function ctxFor(userId: string, allowed: McpTool[] = [follow, unfollow, cancel])
     user: { id: userId, roles: ['USER'] },
     role: 'MEMBER',
     actor: { user_id: userId, role_key: 'MEMBER' },
-    settings: { features: { ...DEFAULT_FEATURES }, guard: DEFAULT_GUARD },
+    settings: { enabled: true, kill_switch: false, features: { ...DEFAULT_FEATURES }, guard: DEFAULT_GUARD },
     policy: defaultRolePolicy('MEMBER'),
     trace: emptyTrace(),
     caps: { byName: new Map(allowed.map((t) => [t.name, t])), tools: allowed, canWrite: true, scopes: [], requiresApproval: () => true },
@@ -102,6 +102,16 @@ describe('isolation between people', () => {
   });
 });
 
+describe('history search', () => {
+  it('takes any text, however long or full of symbols', async () => {
+    const title = `${'a'.repeat(79)}(`;
+    await AskDuncitConversationModel.create({ user_id: ALICE, role_key: 'MEMBER', title });
+    // The 80th character is one that has to be escaped, and the cut falls right after it.
+    const page = await askDuncitConversations.list(ALICE, { search: `${title}b` });
+    expect(page.items.map((c) => c.title)).toEqual([title]);
+  });
+});
+
 describe('actions', () => {
   it('runs an approved action once, with the server-added confirmation, and offers an undo', async () => {
     run.mockResolvedValue({ result: {}, outcome: { ok: true, data: { id: 'p1' } } });
@@ -128,6 +138,15 @@ describe('actions', () => {
     expect(done.status).toBe('FAILED');
     expect(run).not.toHaveBeenCalled();
     expect(await AskDuncitAuditModel.countDocuments({ type: 'VIOLATION', violation_kind: 'UNAUTHORIZED_TOOL' })).toBe(1);
+  });
+
+  it('approves nothing once the assistant is switched off, and still lets the person say no', async () => {
+    const action = await proposed(ALICE, follow, { pod_id: 'p1' });
+    const ctx = ctxFor(ALICE);
+    const off = { ...ctx, settings: { ...ctx.settings, kill_switch: true } };
+    expect((await errorOf(askDuncitActions.approve(off, action))).extensions).toMatchObject({ code: 'ASK_DUNCIT_UNAVAILABLE', reason: 'KILL_SWITCH' });
+    expect(run).not.toHaveBeenCalled();
+    expect((await askDuncitActions.reject(off, action)).status).toBe('REJECTED');
   });
 
   it('rejects once, and an expired proposal cannot be decided', async () => {

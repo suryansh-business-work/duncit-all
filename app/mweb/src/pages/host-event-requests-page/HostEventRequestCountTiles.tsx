@@ -14,6 +14,10 @@ const TILES: ReadonlyArray<{ id: keyof HostEventRequestCounts; label: string }> 
   { id: 'dismissed', label: 'publicPage.eventRequests.statusDismissed' },
 ];
 
+/** The total is the one solid chip; each status sits on the soft fill. */
+const TOTAL_SX = { bgcolor: 'primary.main', color: 'primary.contrastText' } as const;
+const SOFT_SX = { bgcolor: 'var(--duncit-soft)' } as const;
+
 /**
  * Every status's count and the total — the Partner app's EventRequestCountTiles
  * and native's, from one read so they always reconcile. A failed read says so.
@@ -34,7 +38,7 @@ export default function HostEventRequestCountTiles({ counts, failed }: Readonly<
           component="li"
           key={tile.id}
           data-testid={`host-event-requests-tile-${tile.id}`}
-          sx={{ px: 1.75, py: 1, borderRadius: 999, bgcolor: tile.id === 'total' ? 'action.selected' : 'action.hover' }}
+          sx={{ px: 2, py: 1, borderRadius: 999, ...(tile.id === 'total' ? TOTAL_SX : SOFT_SX) }}
         >
           <Typography variant="body2" sx={{ fontWeight: 700 }}>
             {`${t(tile.label)} ${formatCount(counts?.[tile.id] ?? 0)}`}

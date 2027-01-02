@@ -18,6 +18,7 @@ import {
   updateGstRegistration,
 } from './gstRegistration';
 import { getGstSetup, updateGstSetup, type GstSetupInput } from './gstSetup';
+import { productGstRates } from './gstRates';
 import { logs } from '@observability/log';
 import { requireOwnVenueCommission } from '@modules/venues/hostVenue/hostVenue.rates';
 import { getPodShopOrdering } from './podShopOrdering';
@@ -319,6 +320,7 @@ export const financeResolvers = {
         currency_symbol: doc.currency_symbol,
         dummy_mode: doc.dummy_mode,
         razorpay_enabled: await isRazorpayConfigured(),
+        product_gst_rates: productGstRates(doc),
       };
     },
     paymentReleaseRequests: async (_p: unknown, args: { filter?: any }, ctx: GraphQLContext) => {

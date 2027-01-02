@@ -65,7 +65,7 @@ export default function OfferChatCard({ move, viewer, newest, answering, podIsFr
       data-testid={`offer-line-${move.slot_id}-${move.round}-${move.event}`}
       sx={{
         p: 1.5,
-        my: 0.75,
+        my: 1,
         width: '100%',
         maxWidth: 440,
         ml: mine ? 'auto' : 0,

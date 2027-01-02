@@ -168,6 +168,43 @@ describe('ChatsPage', () => {
     expect(screen.getByText('Pod live')).toBeInTheDocument();
   });
 
+  it('shows the Clubs tab’s empty card when no club is joined', async () => {
+    const clubRooms = {
+      request: {
+        query: gql`
+          query MyClubChatRooms {
+            myClubChatRooms {
+              id
+              club_name
+              cover_url
+              super_category_id
+              last_message_at
+              last_message_preview
+              last_message_type
+              unread_count
+            }
+            superCategories: categories(filter: { level: SUPER }) {
+              id
+              slug
+            }
+          }
+        `,
+      },
+      result: { data: { myClubChatRooms: [], superCategories: [] } },
+    };
+    render(
+      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[clubRooms] as never}>
+        <MemoryRouter initialEntries={['/chats?selectedtab_chats=CLUBS']}>
+          <DuncitLocalizationProvider>
+            <ChatsPage />
+          </DuncitLocalizationProvider>
+        </MemoryRouter>
+      </MockedProvider>,
+    );
+    expect(await screen.findByTestId('club-chats-empty-title')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toContainElement(screen.getByTestId('club-chats-empty'));
+  });
+
   it('shows the no-pods-joined empty state when there are no rooms', async () => {
     setup([chatMock([])], <ChatsPage />);
     expect(
@@ -175,6 +212,7 @@ describe('ChatsPage', () => {
         "You haven't joined any pods yet. Join or host a pod to start chatting with attendees.",
       ),
     ).toBeInTheDocument();
+    expect(screen.getByTestId('chats-empty-title')).toBeInTheDocument();
     // Nothing to list: no active strip and no room cards.
     expect(screen.queryByTestId('active-pods-strip')).not.toBeInTheDocument();
     expect(screen.queryByTestId('chats-list')).not.toBeInTheDocument();

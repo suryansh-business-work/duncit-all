@@ -9,6 +9,7 @@ import { ChatPodFilter, type ChatPodFilterValue } from '@/components/chat/ChatPo
 import { ChatRoomCard } from '@/components/chat/ChatRoomCard';
 import { ChatTabs, type ChatTab } from '@/components/chat/ChatTabs';
 import { ClubChatRoomCard } from '@/components/chat/ClubChatRoomCard';
+import { EmptyState } from '@/components/EmptyState';
 import { FeedList } from '@/components/FeedList';
 import { StackScreen } from '@/components/StackScreen';
 import { useChatRooms } from '@/hooks/useChat';
@@ -98,6 +99,7 @@ export function ChatsScreen() {
             isLoading={isLoading}
             isEmpty={filtered.length === 0}
             emptyText={podsEmpty}
+            emptyComponent={<EmptyState icon="forum" title={podsEmpty} testID="chats-list-empty" />}
             data={filtered}
             keyExtractor={(room) => room.id}
             renderItem={(room) => (
@@ -117,6 +119,13 @@ export function ChatsScreen() {
           isLoading={clubs.isLoading}
           isEmpty={filteredClubs.length === 0}
           emptyText={clubs.error ?? clubsEmpty}
+          emptyComponent={
+            <EmptyState
+              icon="forum"
+              title={clubs.error ?? clubsEmpty}
+              testID="club-chats-list-empty"
+            />
+          }
           data={filteredClubs}
           keyExtractor={(room) => room.id}
           renderItem={(room) => (

@@ -17,6 +17,7 @@ import StudioPageHeader from '../../components/StudioPageHeader';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useAutoPodCityLabel } from '../../hooks/useAutoPodCityLabel';
 import { useAutoPodQueue } from '../../hooks/useAutoPodQueue';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Props {
   /** The header's selected location — '' shows every city's offers. */
@@ -46,7 +47,7 @@ export default function HostAutoPodsPage({ locationId }: Readonly<Props>) {
   const earnings = useAutoPodEarnings();
 
   return (
-    <Stack data-testid="host-auto-pods-screen" spacing={2} sx={{ pb: 4 }}>
+    <Stack data-testid="host-auto-pods-screen" spacing={2} sx={{ pb: 4, ...RISE_CHILDREN_SX }}>
       <StudioPageHeader title={queue.labels.hostTitle} info={t('studioMenu.info.hostAutoPods')} />
 
       <AutoPodLocationBar locationId={locationId} cityLabel={cityLabel} labels={queue.labels} />

@@ -83,7 +83,7 @@ export default function BankAccountForm({ defaultValues, exhausted, onChanged, o
   const destination: TextName[] = method === 'UPI' ? ['upi_id'] : ['account_number', 'ifsc_code'];
 
   return (
-    <Stack component="form" noValidate spacing={1.25} sx={{ mt: 1.5 }} onSubmit={handleSubmit(send)}>
+    <Stack component="form" noValidate spacing={1.5} sx={{ mt: 1.5 }} onSubmit={handleSubmit(send)}>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {t('verification.bankNote')}
       </Typography>
@@ -108,7 +108,7 @@ export default function BankAccountForm({ defaultValues, exhausted, onChanged, o
         )}
       />
       <BankField name="account_holder_name" control={control} t={t} />
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
         {destination.map((name) => (
           <BankField key={name} name={name} control={control} t={t} />
         ))}

@@ -324,6 +324,14 @@ describe('Prompt Injection', () => {
     expect(screen.getAllByTestId('cell-blocking').map((cell) => cell.textContent)).toEqual(['Always on', 'Flags only', 'Blocks']);
   });
 
+  it('says what each auto-suspend number does', async () => {
+    open(<AskDuncitGuardPage />, [guardData]);
+    const form = await screen.findByTestId('ask-duncit-guard-form');
+    expect(within(form).getByText('This many blocked attempts within the time below pauses the person.')).toBeInTheDocument();
+    expect(within(form).getByText('Attempts older than this many minutes are not counted.')).toBeInTheDocument();
+    expect(within(form).getByText('How long the pause lasts before access returns.')).toBeInTheDocument();
+  });
+
   it('saves the settings with the phrases as a list', async () => {
     const saved = vi.fn(() => ({ data: { updateAskDuncitGuard: { __typename: 'AskDuncitSettings', updated_at: 'x' } } }));
     const { __typename, ...plain } = guard;

@@ -7,6 +7,7 @@ jest.mock('@modules/commerce/productOrder/productOrder.refund', () => ({
   }),
   retryRefund: jest.fn().mockResolvedValue(undefined),
 }));
+jest.mock('../../podShopReturn.brandNotify', () => ({ notifyBrandOfReturnRequest: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('../../podShopReturn.pickup', () => ({ bookPodShopReturnPickup: jest.fn().mockResolvedValue(undefined) }));
 
 import { Types } from 'mongoose';
@@ -17,6 +18,7 @@ import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.m
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
 import { bookPodShopReturnPickup } from '../../podShopReturn.pickup';
+import { notifyBrandOfReturnRequest } from '../../podShopReturn.brandNotify';
 import { podShopReturnResolvers } from '../../podShopReturn.resolver';
 import { PodShopReturnModel } from '../../podShopReturn.model';
 import { podShopReturnService as svc, type ReturnActor } from '../../podShopReturn.service';
@@ -28,6 +30,7 @@ import { podShopReturnService as svc, type ReturnActor } from '../../podShopRetu
  */
 
 const mockNotify = notifyReturnUpdate as jest.Mock;
+const mockBrandNotify = notifyBrandOfReturnRequest as jest.Mock;
 const mockClaim = claimRefund as jest.Mock;
 const mockSend = sendRefund as jest.Mock;
 const mockRetry = retryRefund as jest.Mock;
@@ -159,6 +162,10 @@ describe('request', () => {
     expect(out[0].return_no).toMatch(/^RET-[0-9A-F]{6}$/);
     expect(mockNotify).toHaveBeenCalledTimes(2);
     expect(mockNotify.mock.calls[0][1]).toMatchObject({ status: 'REQUESTED', status_label: expect.stringContaining('requested') });
+    // Every new return is put to the brand's notice, which skips the ones with no brand.
+    expect(mockBrandNotify.mock.calls.map(([ret]) => ret.return_no).sort((a, b) => a.localeCompare(b))).toEqual(
+      out.map((r) => r.return_no).sort((a, b) => a.localeCompare(b))
+    );
   });
 
   it('records the brand’s commission rule on the return it was raised under, and nothing for an unset one', async () => {

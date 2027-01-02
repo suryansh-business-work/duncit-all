@@ -7,6 +7,7 @@ import BookingOffersCard from './BookingOffersCard';
 import { MY_VENUES_OFFERS, type FeesVenue } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Fees & Minimum Spend, for a venue owner on their phone — the venue's one
@@ -35,7 +36,7 @@ export default function VenueFeesPage() {
       noVenuesMessage={t('mweb.venueSettingsPage.noVenues')}
     >
       {venue && (
-        <Stack spacing={1.5} data-testid="venue-fees-page" key={venue.id}>
+        <Stack spacing={1.5} data-testid="venue-fees-page" key={venue.id} sx={RISE_CHILDREN_SX}>
           <BookingOffersCard venue={venue} onSaved={refetch} />
           <Card sx={{ overflow: 'visible' }}>
             <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>

@@ -40,7 +40,7 @@ export function MediaCell({
   const effectiveUrl = effectiveMediaUrl(row, defaults);
   return (
     <Stack
-      spacing={0.25}
+      spacing={0.5}
       sx={{
         alignItems: "flex-start",
         py: 0.5

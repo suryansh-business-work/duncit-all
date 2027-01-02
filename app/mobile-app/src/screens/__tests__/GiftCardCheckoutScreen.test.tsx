@@ -204,6 +204,9 @@ describe('GiftCardCheckoutScreen — dummy engine', () => {
     submit();
     await waitFor(() => expect(screen.getByTestId('gift-card-purchase-success')).toBeOnTheScreen());
     expect(pay).toHaveBeenCalledWith(expect.objectContaining({ line1: '12 Main Street' }), null);
+    const bar = screen.getByTestId('gift-card-success-bar');
+    expect(bar).toContainElement(screen.getByTestId('gift-card-success-my-cards'));
+    expect(bar).toContainElement(screen.getByTestId('gift-card-success-home'));
 
     fireEvent.press(screen.getByTestId('gift-card-success-my-cards'));
     expect(mockNavigate).toHaveBeenCalledWith('GiftCards');

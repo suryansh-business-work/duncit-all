@@ -86,7 +86,7 @@ export default function CompanionOtpPanel({
   if (sent) sendLabel = otp.sending ? labels.otpSending : otp.timer.resendText(labels.otpResend);
 
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {hintFor(state, labels)}
       </Typography>
@@ -103,7 +103,7 @@ export default function CompanionOtpPanel({
       </DuncitButton>
 
       {sent && (
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           {otp.testCode && <Alert severity="info">{labels.otpTestCode(otp.testCode)}</Alert>}
           <TextField
             size="small"

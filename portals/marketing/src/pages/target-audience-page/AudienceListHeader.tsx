@@ -37,7 +37,7 @@ export default function AudienceListHeader({ list, chips, actions }: Readonly<Pr
           {list.description}
         </Typography>
       )}
-      <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
         <Chip
           size="small"
           color="primary"

@@ -2,11 +2,12 @@ import { useNavigate } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, Chip, Divider, ListItemButton, Skeleton, Stack, Typography } from '@mui/material';
 import StoreRoundedIcon from '@mui/icons-material/StoreRounded';
-import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { venueLabel, type SwitchableVenue } from '@duncit/utils';
+import { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import StudioPageHeader from '../../components/StudioPageHeader';
+import DeskPrimaryAction from '../brand-studio-shared/DeskPrimaryAction';
 import { SURFACE_SX } from '../../theme';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -53,16 +54,20 @@ export default function VenueListPage() {
               >
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Typography noWrap sx={{ fontWeight: 600 }}>{venueLabel(venue, untitled)}</Typography>
-                  {venue.city && (
-                    <Typography noWrap variant="caption" sx={{ color: 'text.secondary' }}>{venue.city}</Typography>
-                  )}
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0 }}>
+                    {venue.city && (
+                      <Typography noWrap variant="caption" sx={{ color: 'text.secondary' }}>{venue.city}</Typography>
+                    )}
+                    {venue.status && <Chip size="small" label={venue.status} color={venueStatusColor(venue.status)} />}
+                  </Stack>
                 </Box>
-                {venue.status && <Chip size="small" label={venue.status} color={venueStatusColor(venue.status)} />}
+                {venue.id === venueId && (
+                  <CheckCircleRoundedIcon color="primary" fontSize="small" data-testid={`venue-list-selected-${venue.id}`} />
+                )}
               </ListItemButton>
               <DuncitButton
                 size="small"
-                variant="text"
-                startIcon={<EditRoundedIcon />}
+                variant="outlined"
                 onClick={() => navigate(`/register-venue/${venue.id}`)}
                 aria-label={`${t('mweb.studioOptions.editVenue')} ${venueLabel(venue, untitled)}`}
                 data-testid={`venue-list-edit-${venue.id}`}
@@ -77,23 +82,14 @@ export default function VenueListPage() {
   }
 
   return (
-    <Stack spacing={3} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="venue-list-page">
-      <StudioPageHeader
-        icon={<StoreRoundedIcon fontSize="small" />}
-        title={t('mweb.studioOptions.yourVenues')}
-        action={
-          <DuncitButton
-            size="small"
-            variant="contained"
-            startIcon={<AddRoundedIcon />}
-            onClick={() => navigate('/register-venue/new')}
-            data-testid="venue-list-add"
-          >
-            {t('mweb.studioOptions.addVenue')}
-          </DuncitButton>
-        }
-      />
+    <Stack spacing={3} sx={{ maxWidth: 760, mx: 'auto', width: '100%', pb: PINNED_BAR_ROOM }} data-testid="venue-list-page">
+      <StudioPageHeader icon={<StoreRoundedIcon fontSize="small" />} title={t('mweb.studioOptions.yourVenues')} />
       {body}
+      <DeskPrimaryAction
+        label={t('mweb.studioOptions.addVenue')}
+        testId="venue-list-add"
+        onClick={() => navigate('/register-venue/new')}
+      />
     </Stack>
   );
 }

@@ -45,7 +45,7 @@ export function ThisDeviceScreen() {
             fullWidth
             onPress={() => setAsking(true)}
           />
-          <Text fontSize={14} color="$muted">
+          <Text fontSize={14} color="$muted" textAlign="center">
             {t('venueSmart.device.info.unpairHint')}
           </Text>
         </YStack>

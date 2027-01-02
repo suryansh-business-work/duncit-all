@@ -64,6 +64,7 @@ export function ChangeRequestBoard({ role, testID = 'change-requests' }: Readonl
       <BoardList
         testID={`${testID}-incoming`}
         title={t('changeRequest.incomingTitle')}
+        subtitle={t('changeRequest.incomingSubtitle')}
         emptyText={t('changeRequest.incomingEmpty')}
         rows={byRole(state.board.incoming)}
         busy={state.busy || state.isLoading}

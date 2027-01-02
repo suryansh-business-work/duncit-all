@@ -86,14 +86,14 @@ export default function EnvEntryForm({ open, def, initial, busy, testing, onClos
                 color: "text.secondary"
               }}>
                 Where to find these?{' '}
-                <Link href={def.docUrl} target="_blank" rel="noopener noreferrer" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.25 }}>
+                <Link href={def.docUrl} target="_blank" rel="noopener noreferrer" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
                   Open {def.label} dashboard
                   <OpenInNewIcon sx={{ fontSize: 14 }} />
                 </Link>
               </Typography>
             )}
             {def.apiDocsUrl && (
-              <Link href={def.apiDocsUrl} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.25 }}>
+              <Link href={def.apiDocsUrl} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
                 {t('tech.environment.apiDocs')}
                 <OpenInNewIcon sx={{ fontSize: 14 }} />
               </Link>

@@ -4,6 +4,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
+import { EmptyState } from '@/components/EmptyState';
 import { FeedList } from '@/components/FeedList';
 import { FeedPostCard } from '@/components/following/FeedPostCard';
 import { PostViewerSheet } from '@/components/profile/post-viewer/PostViewerSheet';
@@ -100,6 +101,9 @@ export function FollowingScreen() {
         isLoading={feed.isLoading}
         isEmpty={feed.posts.length === 0}
         emptyText={emptyText(t)[tab]}
+        emptyComponent={
+          <EmptyState icon="group" title={emptyText(t)[tab]} testID="following-feed-empty" />
+        }
         data={feed.posts}
         keyExtractor={(post) => post.id}
         renderItem={(post) => (

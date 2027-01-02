@@ -30,6 +30,7 @@ function PodAttendanceBody({ podId }: Readonly<{ podId: string }>) {
       <PageBackHeader title={labels.pageTitle} backLabel={labels.back} />
 
       <PodAttendanceView
+        appearance="calm"
         podId={podId}
         labels={labels}
         formatDateTime={formatDateTime}

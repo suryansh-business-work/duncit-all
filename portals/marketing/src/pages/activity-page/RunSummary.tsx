@@ -52,7 +52,7 @@ export default function RunSummary({ run }: Readonly<{ run: MarketingRunDetail }
         </Alert>
       )}
       {run.cancel_requested && isOpenRun(run.status) && <Alert severity="info">{t('marketing.runs.cancelRequested')}</Alert>}
-      <Stack spacing={0.75}>
+      <Stack spacing={1}>
         <InfoRow variant="inline" labelWidth={LABEL_WIDTH} label={t('marketing.runs.workflow')} value={t(WORKFLOW_LABEL[run.workflow])} />
         <InfoRow variant="inline" labelWidth={LABEL_WIDTH} label={t('marketing.runs.trigger')} value={t(TRIGGER_LABEL[run.trigger])} />
         <InfoRow

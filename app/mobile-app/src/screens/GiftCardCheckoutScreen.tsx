@@ -2,7 +2,6 @@ import { useState, type ReactNode } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
-import { spacing } from '@duncit/auth-tokens';
 
 import { ProcessingOverlay, RazorpayWebView } from '@/components/checkout';
 import { GiftCardPurchaseSuccess, GiftCardVisual } from '@/components/gift-cards';
@@ -28,7 +27,6 @@ import type { RootStackParamList } from '@/navigation/types';
 import { formatMoney } from '@/utils/checkout-math';
 import { toErrorMessage } from '@/utils/errors';
 import { createFieldErrorRegistry, FormPageScroll, showFirstErrorSoon } from '@/components/Field';
-import { RefreshScrollView } from '@/components/PullToRefresh';
 
 /** Gift card checkout — the total (every card at face value, plus the delivery
  * fee once on a printed order), the delivery address for printed cards, and the
@@ -131,16 +129,14 @@ export function GiftCardCheckoutScreen() {
   let body: ReactNode;
   if (payment) {
     body = (
-      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen }}>
-        <GiftCardPurchaseSuccess
-          payment={payment}
-          recipientEmail={selection.recipient_email}
-          onDownloadInvoice={() => downloadInvoice(payment.id, payment.invoice_no ?? 'invoice')}
-          onHome={() => navigation.navigate('Home')}
-          onMyCards={() => navigation.navigate('GiftCards')}
-          printed={printed}
-        />
-      </RefreshScrollView>
+      <GiftCardPurchaseSuccess
+        payment={payment}
+        recipientEmail={selection.recipient_email}
+        onDownloadInvoice={() => downloadInvoice(payment.id, payment.invoice_no ?? 'invoice')}
+        onHome={() => navigation.navigate('Home')}
+        onMyCards={() => navigation.navigate('GiftCards')}
+        printed={printed}
+      />
     );
   } else if (isLoading && !finance) {
     body = (

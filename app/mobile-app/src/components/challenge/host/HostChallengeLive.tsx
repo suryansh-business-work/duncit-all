@@ -1,4 +1,5 @@
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { parseJsonObject } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -48,32 +49,41 @@ export function HostChallengeLive({ challenge, receivedAt, actions }: Readonly<P
       {challenge.tools
         .filter((tool) => tool.input_kind === 'CLOCK')
         .map((tool) => (
-          <YStack key={tool.instance_id} gap={8}>
-            <ChallengeClock tool={tool} receivedAt={receivedAt} />
-            <XStack gap={8} flexWrap="wrap">
-              <DuncitButton
-                size="sm"
-                disabled={!live || tool.clock_running || actions.busy}
-                label={t('mweb.challenge.clockStart')}
-                onPress={() => fireAndForget(actions.clock(tool.instance_id, 'START'))}
-                testID={`challenge-clock-start-${tool.instance_id}`}
-              />
-              <DuncitButton
-                size="sm"
-                variant="outline"
-                disabled={!tool.clock_running || actions.busy}
-                label={t('mweb.challenge.clockStop')}
-                onPress={() => fireAndForget(actions.clock(tool.instance_id, 'STOP'))}
-                testID={`challenge-clock-stop-${tool.instance_id}`}
-              />
-              <DuncitButton
-                size="sm"
-                variant="ghost"
-                disabled={tool.clock_running || actions.busy}
-                label={t('mweb.challenge.clockReset')}
-                onPress={() => fireAndForget(actions.clock(tool.instance_id, 'RESET'))}
-                testID={`challenge-clock-reset-${tool.instance_id}`}
-              />
+          <YStack key={tool.instance_id} gap={spacing.sm}>
+            <XStack justifyContent="center">
+              <ChallengeClock tool={tool} receivedAt={receivedAt} large />
+            </XStack>
+            <DuncitButton
+              size="lg"
+              fullWidth
+              disabled={!live || tool.clock_running || actions.busy}
+              label={t('mweb.challenge.clockStart')}
+              onPress={() => fireAndForget(actions.clock(tool.instance_id, 'START'))}
+              testID={`challenge-clock-start-${tool.instance_id}`}
+            />
+            <XStack gap={spacing.sm}>
+              <YStack flex={1}>
+                <DuncitButton
+                  variant="soft"
+                  tone="neutral"
+                  fullWidth
+                  disabled={!tool.clock_running || actions.busy}
+                  label={t('mweb.challenge.clockStop')}
+                  onPress={() => fireAndForget(actions.clock(tool.instance_id, 'STOP'))}
+                  testID={`challenge-clock-stop-${tool.instance_id}`}
+                />
+              </YStack>
+              <YStack flex={1}>
+                <DuncitButton
+                  variant="soft"
+                  tone="neutral"
+                  fullWidth
+                  disabled={tool.clock_running || actions.busy}
+                  label={t('mweb.challenge.clockReset')}
+                  onPress={() => fireAndForget(actions.clock(tool.instance_id, 'RESET'))}
+                  testID={`challenge-clock-reset-${tool.instance_id}`}
+                />
+              </YStack>
             </XStack>
           </YStack>
         ))}

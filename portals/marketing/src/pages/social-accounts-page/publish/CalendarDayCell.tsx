@@ -9,7 +9,7 @@ import { dayNumber, dayTitle } from './calendar-grid';
 
 /** How many entries a day shows before it folds the rest behind "+N more". */
 const VISIBLE = 3;
-const TODAY_SX = { fontWeight: 700, bgcolor: 'primary.main', color: 'primary.contrastText', borderRadius: 1, px: 0.75 } as const;
+const TODAY_SX = { fontWeight: 700, bgcolor: 'primary.main', color: 'primary.contrastText', borderRadius: 1, px: 1 } as const;
 
 interface Props {
   day: string;
@@ -39,7 +39,7 @@ export default function CalendarDayCell({ day, today, inMonth, items, onAdd, onO
       sx={{
         // Six weeks share whatever the screen has below the header, so the month fills it.
         minHeight: 'max(120px, calc((100dvh - 300px) / 6))',
-        p: 0.75,
+        p: 1,
         borderRight: 1,
         borderBottom: 1,
         borderColor: 'divider',
@@ -54,7 +54,7 @@ export default function CalendarDayCell({ day, today, inMonth, items, onAdd, onO
           <ButtonBase
             onClick={() => onAdd(day)}
             data-testid={`social-calendar-add-${day}`}
-            sx={{ width: '100%', minHeight: 32, justifyContent: 'space-between', borderRadius: 1, px: 0.25, mb: 0.5, '&:hover': { bgcolor: 'action.hover' } }}
+            sx={{ width: '100%', minHeight: 32, justifyContent: 'space-between', borderRadius: 1, px: 0.5, mb: 0.5, '&:hover': { bgcolor: 'action.hover' } }}
           >
             <Typography variant="caption" sx={isToday ? TODAY_SX : { fontWeight: 500, color: numberColor }}>
               {dayNumber(day)}
@@ -63,7 +63,7 @@ export default function CalendarDayCell({ day, today, inMonth, items, onAdd, onO
           </ButtonBase>
         </Tooltip>
       ) : (
-        <Typography variant="caption" component="div" sx={{ fontWeight: 500, color: numberColor, minHeight: 32, px: 0.25, mb: 0.5, display: 'flex', alignItems: 'center' }}>
+        <Typography variant="caption" component="div" sx={{ fontWeight: 500, color: numberColor, minHeight: 32, px: 0.5, mb: 0.5, display: 'flex', alignItems: 'center' }}>
           {dayNumber(day)}
         </Typography>
       )}

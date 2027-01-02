@@ -7,6 +7,7 @@ import type { AvailableCoupon, CouponPreview } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import { formatMoney } from './checkoutMath';
 import CouponsDialog from './CouponsDialog';
+import { couponsAvailableLabel } from './couponsLabel';
 
 interface Props {
   code: string;
@@ -36,10 +37,7 @@ export default function CouponField({
   const { t } = useTranslation();
   const [pickerOpen, setPickerOpen] = useState(false);
   const couponCodeLabel = t('mweb.checkout.couponCode');
-  const availableLabel =
-    available.length === 1
-      ? t('mweb.checkout.couponsAvailableOne')
-      : t('mweb.checkout.couponsAvailableMany', { count: available.length });
+  const availableLabel = couponsAvailableLabel(t, available.length);
 
   if (applied?.ok) {
     return (
@@ -92,7 +90,7 @@ export default function CouponField({
           {applying ? t('mweb.checkout.couponApplying') : t('mweb.checkout.couponApply')}
         </DuncitButton>
       </Stack>
-      {available.length > 0 && (
+      {availableLabel && (
         <Link
           data-testid="coupon-view-available"
           component="button"

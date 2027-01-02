@@ -17,7 +17,7 @@ export interface AccountRowActions {
 function AccountState({ account, t }: Readonly<{ account: DriveAccount; t: Translate }>) {
   if (account.last_error) {
     return (
-      <Stack spacing={0.25}>
+      <Stack spacing={0.5}>
         <StatusChip size="small" status="error" colorMap={{ error: 'error' }} label={t('marketing.googleDrive.accountFailing')} />
         <Typography variant="caption" sx={{ color: 'error.main', overflowWrap: 'anywhere' }}>
           {account.last_error}

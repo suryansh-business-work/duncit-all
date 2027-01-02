@@ -73,7 +73,7 @@ export default function OfferTermsPanel({ offer, podIsFree, side = 'VENUE' }: Re
   const terms = currentOfferTerms(offer);
 
   return (
-    <Stack spacing={1.25} data-testid={`offer-terms-${offer.slot_id}`}>
+    <Stack spacing={1.5} data-testid={`offer-terms-${offer.slot_id}`}>
       <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
         <Typography variant="body2" sx={{ fontWeight: 800 }}>
           {termsHeading(t, side, terms.by)}

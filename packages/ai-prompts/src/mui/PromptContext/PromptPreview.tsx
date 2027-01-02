@@ -27,9 +27,9 @@ export function PromptPreview({ content, variables }: Readonly<PreviewProps>) {
         component="pre"
         data-testid="prompt-preview"
         sx={{
-          mt: 0.75,
+          mt: 1,
           m: 0,
-          p: 1.25,
+          p: 1.5,
           maxHeight: 260,
           overflow: 'auto',
           borderRadius: 1,

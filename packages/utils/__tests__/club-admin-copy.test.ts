@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  clubAdminBreakdownFacts,
+  clubAdminCategoryFacts,
   clubAdminGroupHeadings,
   clubAdminKpiLabels,
   clubAdminLabels,
@@ -89,6 +91,39 @@ describe('clubAdminLabels', () => {
     expect(labels.monitoring.aiRiskChip('HIGH')).toBe('clubAdmin.monitoring.aiRiskChip(risk=HIGH)');
     expect(labels.editor.eyebrow('Koramangala Runners')).toBe(
       'clubAdmin.editor.eyebrow(club=Koramangala Runners)',
+    );
+  });
+});
+
+describe('the dashboard list lines', () => {
+  it('writes every figure of a club on one line, money in the admin currency', () => {
+    const line = clubAdminBreakdownFacts(
+      {
+        club_id: 'c1',
+        club_slug: 'c1',
+        club_name: 'Pickle',
+        total_pods: 31,
+        upcoming_pods: 4,
+        completed_pods: 27,
+        followers: 1240,
+        rating: 4.7,
+        revenue: 56200,
+      },
+      '₹',
+      t,
+    );
+    expect(line).toBe(
+      'clubAdmin.dashboard.column.totalPods 31 · clubAdmin.clubs.upcoming 4 · clubAdmin.podStatus.completed 27 · clubAdmin.clubs.followers 1,240 · clubAdmin.dashboard.column.rating 4.7 · clubAdmin.dashboard.column.revenue ₹56,200',
+    );
+  });
+
+  it('leads a category line with its super category, and drops it when there is none', () => {
+    const row = { category_id: 'k', name: 'Pickleball', super_category: 'Sports', clubs: 1, pods: 31 };
+    expect(clubAdminCategoryFacts(row, t)).toBe(
+      'Sports · clubAdmin.dashboard.clubs 1 · clubAdmin.dashboard.pods 31',
+    );
+    expect(clubAdminCategoryFacts({ ...row, super_category: null }, t)).toBe(
+      'clubAdmin.dashboard.clubs 1 · clubAdmin.dashboard.pods 31',
     );
   });
 });

@@ -12,6 +12,7 @@ import EmptyState from '../../components/EmptyState';
 import SwipeToDelete from '../../components/motion/SwipeToDelete';
 import { usePricing } from '../../hooks/usePricing';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface RowProps {
   item: CartLineMeta;
@@ -93,7 +94,7 @@ export default function WishlistTab() {
   }
 
   return (
-    <Card sx={{ px: 2, py: 0.5 }} data-testid="wishlist-list">
+    <Card sx={{ px: 2, py: 0.5, ...RISE_CHILDREN_SX }} data-testid="wishlist-list">
       {items.map((item) => (
         <SwipeToDelete
           key={wishlistKey(item)}

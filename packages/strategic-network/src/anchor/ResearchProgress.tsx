@@ -29,7 +29,7 @@ function Running({ job }: Readonly<{ job: Job }>) {
   return (
     <Box>
       <LinearProgress variant="determinate" value={job.progress} aria-label={phase} />
-      <Typography variant="body2" role="status" sx={{ mt: 0.75 }}>
+      <Typography variant="body2" role="status" sx={{ mt: 1 }}>
         {`${phase}. ${left}`}
       </Typography>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>

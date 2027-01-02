@@ -30,14 +30,39 @@ export function InfoRow({ icon, label, value, testID }: Readonly<InfoRowProps>) 
   );
 }
 
+/** One fact as "label … value" on a single line, no glyph. */
+function SplitRow({ label, value, testID }: Readonly<InfoRowProps>) {
+  return (
+    <XStack gap={12} alignItems="center" justifyContent="space-between" paddingVertical={10}>
+      <Text fontSize={14} color="$muted">
+        {label}
+      </Text>
+      <Text
+        testID={testID}
+        flexShrink={1}
+        fontSize={14}
+        fontWeight="600"
+        color="$color"
+        textAlign="right"
+      >
+        {value}
+      </Text>
+    </XStack>
+  );
+}
+
 /** A card's rows as one list, a hairline between each — mWeb twin:
  * `InfoRowList` in pages/pod-pending-page/InfoRow.tsx (rule 27). */
-export function InfoRowList({ rows }: Readonly<{ rows: readonly InfoRowProps[] }>) {
+export function InfoRowList({
+  rows,
+  split = false,
+}: Readonly<{ rows: readonly InfoRowProps[]; split?: boolean }>) {
+  const Row = split ? SplitRow : InfoRow;
   return (
     <YStack>
       {rows.map((row, index) => (
         <YStack key={row.label} borderTopWidth={index === 0 ? 0 : 1} borderTopColor="$borderColor">
-          <InfoRow {...row} />
+          <Row {...row} />
         </YStack>
       ))}
     </YStack>

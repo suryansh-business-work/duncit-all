@@ -19,6 +19,7 @@ import {
 } from './podShopReturn.model';
 import { RETURN_STATUS_WORDS, returnableLines, type ReturnableLine } from './podShopReturn.rules';
 import { bookPodShopReturnPickup } from './podShopReturn.pickup';
+import { notifyBrandOfReturnRequest } from './podShopReturn.brandNotify';
 import { brandPoliciesOf } from '@modules/commerce/podShopPolicy/podShopPolicy.lookup';
 import { roundAmount as round2 } from '@utils/money';
 
@@ -281,6 +282,7 @@ export const podShopReturnService = {
     });
     for (const ret of created) {
       await tellBuyer(ret);
+      await notifyBrandOfReturnRequest(ret);
       logs.server.info('podShopReturn', 'request', {
         return_no: ret.return_no,
         order_no: order.order_no,

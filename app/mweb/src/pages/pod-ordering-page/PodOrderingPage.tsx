@@ -13,6 +13,7 @@ import PageHeader from '../../components/PageHeader';
 import PodAccordion from '../../components/pod-details/PodAccordion';
 import { useTranslation } from '../../i18n/useTranslation';
 import OrderingReasons from './OrderingReasons';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const ICONS: Record<OrderingSection['key'], ReactElement> = {
   pods: <HomeOutlinedIcon />,
@@ -32,7 +33,7 @@ export default function PodOrderingPage() {
   const sections = podOrderingSections(t);
 
   return (
-    <Stack data-testid="pod-ordering-page" spacing={2} sx={{ maxWidth: 720, mx: 'auto', pb: 4 }}>
+    <Stack data-testid="pod-ordering-page" spacing={2} sx={{ maxWidth: 720, mx: 'auto', pb: 4, ...RISE_CHILDREN_SX }}>
       <PageHeader testId="pod-ordering-header" title={t('mweb.podOrdering.title')} onBack={() => navigate(-1)} />
       <Typography variant="body1" sx={{ color: 'text.secondary' }}>
         {t('mweb.podOrdering.intro')}

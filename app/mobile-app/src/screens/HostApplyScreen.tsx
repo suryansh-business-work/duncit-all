@@ -80,7 +80,7 @@ export function HostApplyScreen() {
           </Text>
         </XStack>
 
-        <KeyboardScreen flush>
+        <KeyboardScreen flush rise>
           {flow.phase === 'category' && (
             <CategoryPhase
               busy={flow.busy}

@@ -14,6 +14,7 @@ import {
   BrandProductReviewsDocument,
   BrandProductsDocument,
   MobileCommissionGstTermsDocument,
+  MobileProductGstRatesDocument,
   ModerateProductContentDocument,
   SubmitProductListingDocument,
   UpdateProductListingDocument,
@@ -123,6 +124,10 @@ const gstTerms = (onTop: boolean) => () => ({
   commissionGstTerms: { charged: true, on_top: onTop, rate_pct: 18 },
 });
 
+const financeRates = (rates: number[]) => () => ({
+  publicFinanceSettings: { product_gst_rates: rates },
+});
+
 beforeEach(() => {
   jest.clearAllMocks();
   mockParams = { brandId: 'b1' };
@@ -143,6 +148,7 @@ beforeEach(() => {
     [SubmitProductListingDocument, () => ({ submitProductListing: PRODUCT })],
     [UpdateProductListingDocument, () => ({ updateMyProductListing: PRODUCT })],
     [MobileCommissionGstTermsDocument, gstTerms(true)],
+    [MobileProductGstRatesDocument, financeRates([0, 5, 18, 40])],
   ]);
   mockRequest.mockImplementation((doc: unknown, vars: Vars) => {
     const handler = handlers.get(doc);
@@ -159,6 +165,29 @@ const edit = async (step = 0) => {
   await screen.findByTestId('listing-step-0');
   for (let at = 1; at <= step; at += 1) await next(at);
 };
+
+describe('the product’s GST rate', () => {
+  it('is picked from the rates Finance has set', async () => {
+    await edit(1);
+    expect(await screen.findByTestId('listing-gst-40')).toBeTruthy();
+    expect(screen.queryByTestId('listing-gst-28')).toBeNull();
+  });
+
+  it('keeps a saved rate Finance no longer lists', async () => {
+    product = { ...PRODUCT, tax_percent: 12 };
+    await edit(1);
+    expect(await screen.findByTestId('listing-gst-40')).toBeTruthy();
+    expect(screen.getByTestId('listing-gst-12')).toBeTruthy();
+  });
+
+  it('is picked from the built-in rates when Finance’s cannot be read', async () => {
+    handlers.set(MobileProductGstRatesDocument, fail('Server down'));
+    await edit(1);
+    await waitFor(() => expect(calls(MobileProductGstRatesDocument)).toHaveLength(1));
+    expect(screen.getByTestId('listing-gst-28')).toBeTruthy();
+    expect(screen.queryByTestId('listing-gst-40')).toBeNull();
+  });
+});
 
 describe('GST on the commission', () => {
   it('is said to be inside the commission when Finance keeps it there', async () => {
@@ -208,7 +237,7 @@ describe('a new product', () => {
     press('listing-package-type-POLYBAG');
     type('hsn_code', '42a01');
     expect(screen.getByTestId('field-hsn_code').props.value).toBe('4201');
-    press('listing-gst-12');
+    press('listing-gst-5');
     await next(2);
 
     // Variants: the open one says what it still needs.
@@ -270,7 +299,7 @@ describe('a new product', () => {
       product_name: 'Cotton collar',
       package_type: PackageType.Polybag,
       hsn_code: '4201',
-      tax_percent: 12,
+      tax_percent: 5,
       commission_pct: 22,
       delivery_target: ProductListingDeliveryTarget.Shiprocket,
       pickup_location_id: 'w1',

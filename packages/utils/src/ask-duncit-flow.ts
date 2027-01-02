@@ -5,6 +5,8 @@
  * to their own GraphQL client and logger.
  */
 import {
+  applyActionEvent,
+  applyRating,
   emptyThread,
   prependOlder,
   streamingIdOf,
@@ -85,6 +87,61 @@ export async function loadOlderAskDuncit(
   } finally {
     io.setLoading(false);
   }
+}
+
+export type AskDuncitFetchMessage = (messageId: string) => Promise<AskDuncitMessageView | null | undefined>;
+
+type AskDuncitThreadIo = Pick<AskDuncitThreadSetters, 'setThread' | 'onError'>;
+
+/**
+ * An approval or an undo that failed may still have happened (the reply was lost), or the proposal
+ * may have expired or been decided on another device: read the answer carrying it again.
+ * Resolves to the proposal's status now, or null when it could not be read.
+ */
+export async function refreshAskDuncitAction(
+  current: AskDuncitThreadState,
+  actionId: string,
+  fetchMessage: AskDuncitFetchMessage,
+  io: AskDuncitThreadIo,
+): Promise<string | null> {
+  const carries = (m: AskDuncitMessageView) => m.actions.some((a) => a.id === actionId);
+  const owner = current.messages.find(carries);
+  if (!owner) return null;
+  try {
+    const fresh = (await fetchMessage(owner.id))?.actions.find((a) => a.id === actionId);
+    if (!fresh) return null;
+    io.setThread((prev) => (prev.messages.some(carries) ? applyActionEvent(prev, fresh) : prev));
+    return fresh.status;
+  } catch (error) {
+    io.onError(error);
+    return null;
+  }
+}
+
+/** Light the thumb at once; one the server did not save goes back to what it was. */
+export async function rateAskDuncitAnswer(messageId: string, rating: string, save: () => Promise<unknown>, io: AskDuncitThreadIo): Promise<void> {
+  let before: string | null = null;
+  io.setThread((prev) => {
+    before = prev.messages.find((m) => m.id === messageId)?.feedback_rating ?? null;
+    return applyRating(prev, messageId, rating);
+  });
+  try {
+    await save();
+  } catch (error) {
+    // Only this tap is taken back: a later one on the other thumb stays.
+    io.setThread((prev) => (prev.messages.some((m) => m.id === messageId && m.feedback_rating === rating) ? applyRating(prev, messageId, before) : prev));
+    io.onError(error);
+  }
+}
+
+/**
+ * The composer empties as it hands a message over. One the server never took (`false`, or a send
+ * that broke) is put back.
+ */
+export function restoreUnsentAskDuncit(sent: void | Promise<boolean>, restore: () => void): void {
+  Promise.resolve(sent).then((ok) => {
+    if (ok === false) restore();
+  }, restore);
 }
 
 /** The mic: start listening. Resolves to the copy key of why it could not, or null. */

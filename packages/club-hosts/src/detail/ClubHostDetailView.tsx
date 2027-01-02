@@ -10,6 +10,7 @@ import { useTranslation } from '../i18n/useTranslation';
 import { CLUB_ADMIN_HOST_DETAIL, SET_CLUB_HOST_ENGAGEMENT } from '../queries';
 import type { ClubHostDetail } from '../types';
 import HostContactCard from './HostContactCard';
+import { ClubHostAppearanceContext, type ClubHostAppearance } from './HostSection';
 import HostScoreCard from './HostScoreCard';
 import HostPodsTabs, { type HostPodsListProps } from './HostPodsTabs';
 import HostEngagementForm, { type HostEngagementValues } from './host-engagement';
@@ -21,6 +22,8 @@ export interface ClubHostDetailViewProps {
   hostsPath: string;
   /** Draws the open tab's pods (see HostPodsTabs). */
   renderPods: (props: HostPodsListProps) => ReactNode;
+  /** `member` draws the mWeb sections; the console's are the default. */
+  appearance?: ClubHostAppearance;
 }
 
 /**
@@ -29,7 +32,13 @@ export interface ClubHostDetailViewProps {
  * the engagement status the club admin keeps, and their pods in this club.
  * The server scopes all of it to a club the caller administers.
  */
-export default function ClubHostDetailView({ clubId, userId, hostsPath, renderPods }: Readonly<ClubHostDetailViewProps>) {
+export default function ClubHostDetailView({
+  clubId,
+  userId,
+  hostsPath,
+  renderPods,
+  appearance = 'console',
+}: Readonly<ClubHostDetailViewProps>) {
   const { t } = useTranslation();
   const [toast, setToast] = useState<string | null>(null);
   const detail = useQuery<{ clubAdminHostDetail: ClubHostDetail | null }>(CLUB_ADMIN_HOST_DETAIL, {
@@ -67,44 +76,52 @@ export default function ClubHostDetailView({ clubId, userId, hostsPath, renderPo
     );
   }
 
-  return (
-    <Card variant="outlined" sx={{ borderRadius: 2 }}>
-      <CardContent>
-        <Stack spacing={2.5}>
-          <Stack
-            direction={{ xs: 'column', sm: 'row' }}
-            spacing={1.5}
-            sx={{ justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' } }}
-          >
-            <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-              <Avatar src={host.photo_url ?? undefined} alt="" sx={{ width: 48, height: 48 }}>
-                <PersonIcon />
-              </Avatar>
-              <Box>
-                <Typography variant="overline" sx={{ color: 'text.secondary' }}>
-                  {t('clubAdmin.hosts.detailEyebrow', { vars: { club: host.club_name } })}
-                </Typography>
-                <Typography variant="h5" component="h1" sx={{ fontWeight: 950 }} data-testid="club-host-name">
-                  {host.name}
-                </Typography>
-              </Box>
-            </Stack>
-            {back}
-          </Stack>
-          <HostContactCard host={host} />
-          <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
-            <HostScoreCard host={host} />
-            <HostEngagementForm
-              statuses={host.statuses}
-              value={engagement}
-              updatedAt={host.engagement_updated_at}
-              onSubmit={onSave}
-            />
+  const content = (
+    <Stack spacing={2.5}>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={1.5}
+        sx={{ justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' } }}
+      >
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+          <Avatar src={host.photo_url ?? undefined} alt="" sx={{ width: 48, height: 48 }}>
+            <PersonIcon />
+          </Avatar>
+          <Box>
+            <Typography variant="overline" sx={{ color: 'text.secondary' }}>
+              {t('clubAdmin.hosts.detailEyebrow', { vars: { club: host.club_name } })}
+            </Typography>
+            <Typography variant="h5" component="h1" sx={{ fontWeight: 950 }} data-testid="club-host-name">
+              {host.name}
+            </Typography>
           </Box>
-          <HostPodsTabs renderPods={renderPods} />
         </Stack>
-      </CardContent>
+        {back}
+      </Stack>
+      <HostContactCard host={host} />
+      <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
+        <HostScoreCard host={host} />
+        <HostEngagementForm
+          statuses={host.statuses}
+          value={engagement}
+          updatedAt={host.engagement_updated_at}
+          onSubmit={onSave}
+        />
+      </Box>
+      <HostPodsTabs renderPods={renderPods} />
+    </Stack>
+  );
+
+  return (
+    <ClubHostAppearanceContext.Provider value={appearance}>
+      {appearance === 'member' ? (
+        content
+      ) : (
+        <Card variant="outlined" sx={{ borderRadius: 2 }}>
+          <CardContent>{content}</CardContent>
+        </Card>
+      )}
       <Snackbar open={!!toast} autoHideDuration={2500} message={toast ?? ''} onClose={() => setToast(null)} />
-    </Card>
+    </ClubHostAppearanceContext.Provider>
   );
 }

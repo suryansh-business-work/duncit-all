@@ -20,7 +20,7 @@ function AdviceList({ title, items, numbered }: Readonly<{ title: string; items:
       <Typography variant="subtitle2">{title}</Typography>
       <List dense disablePadding component={numbered ? 'ol' : 'ul'} sx={{ pl: 2.5, listStyleType: numbered ? 'decimal' : 'disc' }}>
         {items.map((item) => (
-          <ListItem key={item} disableGutters sx={{ display: 'list-item', py: 0.25 }}>
+          <ListItem key={item} disableGutters sx={{ display: 'list-item', py: 0.5 }}>
             <ListItemText primary={item} slotProps={{ primary: { variant: 'body2' } }} />
           </ListItem>
         ))}

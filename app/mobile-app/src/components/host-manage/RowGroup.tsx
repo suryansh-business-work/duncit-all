@@ -29,6 +29,8 @@ interface Props {
   rise?: boolean;
   /** The whole card's turn, where a list is one card per entry. */
   place?: number;
+  /** Rows on the surface they already sit on (a sheet): no card, no hairlines. */
+  bare?: boolean;
 }
 
 /**
@@ -37,7 +39,14 @@ interface Props {
  * are fine: only the rows actually rendered are counted. mWeb twin:
  * host-manage-page/RowGroup.
  */
-export function RowGroup({ children, borderColor, testID, rise, place }: Readonly<Props>) {
+export function RowGroup({ children, borderColor, testID, rise, place, bare }: Readonly<Props>) {
+  if (bare) {
+    return (
+      <InRowGroupContext.Provider value>
+        <YStack testID={testID}>{children}</YStack>
+      </InRowGroupContext.Provider>
+    );
+  }
   const rows = Children.toArray(children).filter(isValidElement);
   const card = (
     <InRowGroupContext.Provider value>

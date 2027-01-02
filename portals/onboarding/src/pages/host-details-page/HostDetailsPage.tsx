@@ -67,7 +67,7 @@ export default function HostDetailsPage() {
           </Stack>
 
           {(host.host_categories ?? []).length > 0 && (
-            <Stack direction="row" spacing={0.75} useFlexGap sx={{
+            <Stack direction="row" spacing={1} useFlexGap sx={{
               flexWrap: "wrap"
             }}>
               {host.host_categories.map((c: any) => (

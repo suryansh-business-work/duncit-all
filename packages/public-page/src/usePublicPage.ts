@@ -36,9 +36,12 @@ export function usePublicPage(kind: PublicPageKind, refId?: string | null) {
     }
   };
 
+  // While a new period loads, the last figures stay up so an open tracking view is not torn down.
+  const data = query.data ?? query.previousData;
+
   return {
-    insights: query.data?.myPublicPage ?? null,
-    loading: query.loading && !query.data,
+    insights: data?.myPublicPage ?? null,
+    loading: query.loading && !data,
     error: query.error,
     retry: () => query.refetch(),
     days,

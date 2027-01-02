@@ -55,7 +55,7 @@ export default function WorkloadCard({ title, subtitle, rows, emptyText, testId 
                   underline="none"
                   color="inherit"
                   data-testid={`${testId}-${row.key}`}
-                  sx={{ display: 'block', px: 1, py: 0.75, borderRadius: 1, '&:hover': { bgcolor: 'action.hover' } }}
+                  sx={{ display: 'block', px: 1, py: 1, borderRadius: 1, '&:hover': { bgcolor: 'action.hover' } }}
                 >
                   <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
                     <Typography variant="body2" sx={{ overflowWrap: 'anywhere' }}>

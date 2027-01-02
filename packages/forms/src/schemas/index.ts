@@ -991,6 +991,7 @@ export {
   EMPTY_LISTING_CATEGORY,
   GST_RATE_OPTIONS,
   DEFAULT_GST_RATE,
+  gstRateOptions,
   emptyVariant,
   emptyListingValues,
   PRODUCT_LISTING_STEP_FIELDS,

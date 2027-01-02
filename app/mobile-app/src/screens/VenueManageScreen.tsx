@@ -64,7 +64,7 @@ export function VenueManageScreen() {
           {venue ? <CommissionOfferBanner kind="VENUE" venueId={venue.id} /> : null}
           {venue ? <VenueSetupCard venueId={venue.id} /> : null}
           <RiseItem index={0}>
-            <XStack gap={10}>
+            <XStack gap={spacing.sm}>
               <StatTile label={t('mweb.venueManagePage.listed')} value={venues.length} size="lg" />
               <StatTile label={t('mweb.common.capacity')} value={capacity || '-'} size="lg" />
               <StatTile label={t('mweb.venueManagePage.status')} value={venue?.status ?? 'New'} />

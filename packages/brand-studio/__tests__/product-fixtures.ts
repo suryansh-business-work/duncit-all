@@ -6,7 +6,7 @@
  */
 import type { MockedResponse } from '@apollo/client/testing';
 import { ADMIN_CATEGORIES } from '@duncit/category';
-import { COMMISSION_GST_TERMS, MY_PRODUCT_LISTINGS } from '../src/products/queries';
+import { COMMISSION_GST_TERMS, MY_PRODUCT_LISTINGS, PRODUCT_GST_RATES } from '../src/products/queries';
 import { PRODUCT_LISTING_ACCESS } from '../src/products/productAccess';
 import { MY_BRAND_WAREHOUSES } from '../src/brand/brand-settings/warehouse.queries';
 
@@ -133,6 +133,16 @@ export const warehousesMock = (rows: unknown[], brandId = 'b1'): MockedResponse 
   maxUsageCount: Number.POSITIVE_INFINITY,
   result: { data: { myBrandPickupLocations: rows } },
 });
+
+/** publicFinanceSettings' product GST rates as Finance has set them. */
+export const productGstRatesMock = (product_gst_rates: number[]) =>
+  ({
+    request: { query: PRODUCT_GST_RATES },
+    maxUsageCount: Number.POSITIVE_INFINITY,
+    result: {
+      data: { publicFinanceSettings: { __typename: 'PublicFinanceSettings', product_gst_rates } },
+    },
+  }) satisfies MockedResponse;
 
 /** commissionGstTerms as the server answers it: 18% inside the commission unless a suite says otherwise. */
 export const commissionGstTermsMock = (over: Record<string, unknown> = {}) =>

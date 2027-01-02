@@ -35,7 +35,7 @@ export function SecurityLocationMap({ latitude, longitude, accuracyMeters, title
   const src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${zoomFor(accuracyMeters)}&output=embed`;
   const openUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
   return (
-    <Stack spacing={0.75} data-testid="security-location-map">
+    <Stack spacing={1} data-testid="security-location-map">
       <Box
         component="iframe"
         title={title}

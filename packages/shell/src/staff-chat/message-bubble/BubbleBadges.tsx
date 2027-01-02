@@ -34,7 +34,7 @@ export default function BubbleBadges({ message, own, nameOf, repliedTo }: Readon
           sx={{
             alignItems: "center",
             opacity: 0.75,
-            mb: 0.25
+            mb: 0.5
           }}>
           <ForwardIcon sx={{ fontSize: 13 }} />
           <Typography variant="caption">Forwarded from {nameOf(message.forwarded_from)}</Typography>

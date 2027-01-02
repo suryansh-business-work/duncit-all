@@ -75,7 +75,7 @@ export default function LibraryFiles({ folderId, heldUrls, onAdd }: Readonly<Pro
                 </Tooltip>
               );
               return (
-                <ListItem key={asset.id} secondaryAction={action} sx={{ gap: 1.5, py: 0.75, pr: 7 }} data-testid={`reel-library-file-${asset.id}`}>
+                <ListItem key={asset.id} secondaryAction={action} sx={{ gap: 1.5, py: 1, pr: 7 }} data-testid={`reel-library-file-${asset.id}`}>
                   <MediaThumb kind={THUMB_KIND[familyOf(asset.kind)]} src={asset.thumbnail_url} />
                   <ListItemText primary={asset.name} secondary={formatBytes(asset.size_bytes)} slotProps={TEXT_SLOTS} />
                 </ListItem>

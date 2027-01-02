@@ -51,7 +51,7 @@ export default function QuestionInsightCard({ question, number }: Readonly<{ que
         )}
         {question.nps && <NpsBlock nps={question.nps} />}
         {question.samples.length > 0 && (
-          <Stack component="ul" spacing={0.75} sx={{ m: 0, pl: 2.5 }} aria-label={t(`${K}.samples`)}>
+          <Stack component="ul" spacing={1} sx={{ m: 0, pl: 2.5 }} aria-label={t(`${K}.samples`)}>
             {question.samples.map((sample, index) => (
               <Typography key={`${index}-${sample}`} component="li" variant="body2" sx={{ color: 'text.secondary' }}>
                 {sample}

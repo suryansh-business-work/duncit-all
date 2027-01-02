@@ -15,7 +15,7 @@ function TrailRow({ row, isCurrent, when, via }: Readonly<RowProps>) {
   return (
     <Paper
       variant="outlined"
-      sx={{ p: 1.25, borderColor: isCurrent ? 'primary.main' : 'divider' }}
+      sx={{ p: 1.5, borderColor: isCurrent ? 'primary.main' : 'divider' }}
     >
       <Stack
         direction="row"

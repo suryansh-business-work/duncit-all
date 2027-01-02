@@ -28,7 +28,7 @@ export function TaskbarClock() {
         data-testid="shell-taskbar-clock"
         sx={{
           px: 1,
-          py: 0.25,
+          py: 0.5,
           borderRadius: 1,
           textAlign: 'right',
           '&:hover': { bgcolor: 'action.hover' },

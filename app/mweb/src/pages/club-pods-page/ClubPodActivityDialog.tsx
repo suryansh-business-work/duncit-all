@@ -1,19 +1,10 @@
 import { useQuery } from '@apollo/client/react';
-import {
-  Alert,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Divider,
-  Stack,
-  Typography,
-} from '@mui/material';
+import { Alert, CircularProgress, Divider, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { CLUB_ADMIN_POD_AUDIT_LOGS } from '@duncit/pod-form';
 import AuditChangesList from '../../components/club-admin/AuditChangesList';
 import AuditEntryCard from '../../components/club-admin/AuditEntryCard';
+import ResponsiveDialog from '../../components/ResponsiveDialog';
 import type { AuditEntry } from '../../components/club-admin/audit-entry';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -66,20 +57,18 @@ export default function ClubPodActivityDialog({ pod, onClose }: Readonly<Props>)
   const entries: AuditEntry[] = data?.clubAdminPodAuditLogs ?? [];
 
   return (
-    <Dialog data-testid="club-pod-activity-dialog" open={!!pod} onClose={onClose} maxWidth="sm" fullWidth>
-      {pod && (
-        <>
-          <DialogTitle sx={{ fontWeight: 600 }}>
-            {t('clubAdmin.pods.activity', { vars: { title: pod.pod_title } })}
-          </DialogTitle>
-          <DialogContent dividers>
-            <ActivityBody entries={entries} loading={loading} error={error} />
-          </DialogContent>
-          <DialogActions>
-            <DuncitButton data-testid="club-pod-activity-dialog-close" onClick={onClose}>{t('mweb.common.close')}</DuncitButton>
-          </DialogActions>
-        </>
-      )}
-    </Dialog>
+    <ResponsiveDialog
+      testId="club-pod-activity-dialog"
+      open={!!pod}
+      onClose={onClose}
+      title={pod ? t('clubAdmin.pods.activity', { vars: { title: pod.pod_title } }) : undefined}
+      actions={
+        <DuncitButton data-testid="club-pod-activity-dialog-close" variant="outlined" color="inherit" fullWidth onClick={onClose}>
+          {t('mweb.common.close')}
+        </DuncitButton>
+      }
+    >
+      {pod && <ActivityBody entries={entries} loading={loading} error={error} />}
+    </ResponsiveDialog>
   );
 }

@@ -4,7 +4,7 @@ import { radii } from '@duncit/auth-tokens';
 import { isLineIcon } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
-import { SectionHeader } from '@/components/SectionHeader';
+import { GroupLabel } from '@/components/GroupLabel';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { FaqGroup } from '@/hooks/useLibrary';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -94,8 +94,8 @@ export function SupportTopics({ groups, onOpenTopic }: Readonly<SupportTopicsPro
   const { t } = useTranslation();
   if (groups.length === 0) return null;
   return (
-    <YStack gap={12}>
-      <SectionHeader testID="support-topics-header" title={t('mweb.supportHub.topics')} />
+    <YStack gap={8}>
+      <GroupLabel testID="support-topics-header" title={t('mweb.supportHub.topics')} />
       <SurfaceCard padding={0} overflow="hidden">
         {groups.map((group, index) => (
           <RiseItem key={group.super_category?.id ?? 'general'} index={index}>

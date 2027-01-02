@@ -70,6 +70,18 @@ describe('useAskAttachments', () => {
     expect(result.current.items[0]).toMatchObject({ kind, size: 0 });
   });
 
+  it('puts back the files of an unsent message, unless others were picked since', async () => {
+    const { result } = await pick();
+    const held = result.current.items;
+    act(() => result.current.clear());
+    act(() => result.current.restore(held));
+    expect(result.current.items).toEqual(held);
+    act(() =>
+      result.current.restore([{ url: 'https://ik.test/old.pdf', kind: 'PDF', name: 'old' }]),
+    );
+    expect(result.current.items).toEqual(held);
+  });
+
   it('keeps no more files than allowed', async () => {
     const { result } = await pick(1);
     await act(async () => result.current.pick());

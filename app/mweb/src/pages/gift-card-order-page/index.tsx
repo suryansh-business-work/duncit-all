@@ -11,6 +11,7 @@ import OrderProgress from './OrderProgress';
 import OrderTrackingCard from './OrderTrackingCard';
 import { MY_GIFT_CARD_ORDER, type GiftCardOrder } from './queries';
 import { AMOUNT_SX, LONG_VALUE_SX } from '../../utils/lineSx';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 function Line({ label, value, testId, bold = false, long = false }: Readonly<{ label: string; value: string; testId: string; bold?: boolean; long?: boolean }>) {
   return (
@@ -52,7 +53,7 @@ export default function GiftCardOrderPage() {
 
   return (
     <Box data-testid="gift-card-order-screen" sx={{ maxWidth: 560, mx: 'auto', py: 0.5 }}>
-      <Stack spacing={2}>
+      <Stack spacing={2} sx={RISE_CHILDREN_SX}>
         <PageHeader
           testId="gift-card-order-header"
           title={t('mweb.giftCards.orderTitle', { vars: { order: orderNo } })}

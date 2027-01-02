@@ -53,7 +53,7 @@ export function SearchFilters({ state }: Readonly<Props>) {
       <DuncitButton
         testID="nearby-radius-open"
         label={`${t('podRequests.radiusLabel')} ${kmLabel}`}
-        variant="outline"
+        variant="soft"
         tone="neutral"
         size="sm"
         iconAfter={chevron}
@@ -62,7 +62,7 @@ export function SearchFilters({ state }: Readonly<Props>) {
       <DuncitButton
         testID="nearby-category-open"
         label={categoryPill}
-        variant="outline"
+        variant="soft"
         tone="neutral"
         size="sm"
         iconAfter={chevron}

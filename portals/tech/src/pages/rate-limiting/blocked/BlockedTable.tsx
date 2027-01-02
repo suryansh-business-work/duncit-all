@@ -21,7 +21,7 @@ const renderMode = (row: RateLimitEventRow, t: Translate) => (
 
 /** Who overflowed: the counter key, with the account beneath it when known. */
 const renderWho = (row: RateLimitEventRow) => (
-  <Stack sx={{ gap: 0.25, py: 0.5 }}>
+  <Stack sx={{ gap: 0.5, py: 0.5 }}>
     <Typography variant="body2" sx={{ fontWeight: 600 }}>
       {row.limit_key}
     </Typography>
@@ -39,7 +39,7 @@ const renderWhat = (row: RateLimitEventRow) => (
 );
 
 const renderSystem = (row: RateLimitEventRow, t: Translate) => (
-  <Stack sx={{ gap: 0.25, py: 0.5 }}>
+  <Stack sx={{ gap: 0.5, py: 0.5 }}>
     <Typography variant="body2">{enumLabel(t, row.surface)}</Typography>
     <Typography variant="caption" sx={{ color: 'text.secondary' }}>
       {row.app}

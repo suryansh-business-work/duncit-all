@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import { Alert, Box, Pagination, Skeleton, Stack } from '@mui/material';
+import { Alert, Skeleton, Stack } from '@mui/material';
 import LocalShippingRoundedIcon from '@mui/icons-material/LocalShippingRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { brandOrdersPageCount, brandOrdersTableQuery, parseApiError } from '@duncit/utils';
@@ -9,6 +9,7 @@ import EmptyState from '../../components/EmptyState';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useTranslation } from '../../i18n/useTranslation';
+import DeskPager from '../brand-studio-shared/DeskPager';
 import BrandOrderCard from './BrandOrderCard';
 import BrandOrdersFilters from './BrandOrdersFilters';
 import { BRAND_ORDERS_TABLE } from './queries';
@@ -87,21 +88,7 @@ export default function BrandOrdersPage() {
             <BrandOrderCard key={order.id} order={order} />
           ))}
         </Stack>
-        {pages > 1 && (
-          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-            <Pagination
-              data-testid="brand-orders-pager"
-              count={pages}
-              page={Math.min(page, pages)}
-              onChange={(_, next) => setView(status, next)}
-              getItemAriaLabel={(type, item) => {
-                if (type === 'previous') return t('mweb.brandOrders.previousPage');
-                if (type === 'next') return t('mweb.brandOrders.nextPage');
-                return t('mweb.brandOrders.pageOf', { vars: { page: item ?? 1, pages } });
-              }}
-            />
-          </Box>
-        )}
+        <DeskPager page={page} pages={pages} onPage={(next) => setView(status, next)} testId="brand-orders-pager" />
       </>
     );
   }

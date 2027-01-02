@@ -1,4 +1,4 @@
-import { Alert, Box, Divider, MenuItem, Skeleton, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Box, MenuItem, Skeleton, Stack, TextField, Typography } from '@mui/material';
 import WarehouseRoundedIcon from '@mui/icons-material/WarehouseRounded';
 import SyncRoundedIcon from '@mui/icons-material/SyncRounded';
 import EditRoundedIcon from '@mui/icons-material/EditRounded';
@@ -66,14 +66,13 @@ export default function BrandWarehousesPage() {
     body = <Alert severity="info" data-testid="brand-warehouses-empty">{t('mweb.brandWarehouses.empty')}</Alert>;
   } else {
     body = (
-      <Box component="ul" data-testid="brand-warehouses-list" sx={{ ...SURFACE_SX, overflow: 'hidden', listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }}>
-        {desk.warehouses.map((w, index) => (
-          <Box component="li" key={w.id}>
-            {index > 0 && <Divider sx={{ mx: 2 }} />}
+      <Stack component="ul" data-testid="brand-warehouses-list" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }}>
+        {desk.warehouses.map((w) => (
+          <Box component="li" key={w.id} sx={SURFACE_SX}>
             <WarehouseRow warehouse={w} />
           </Box>
         ))}
-      </Box>
+      </Stack>
     );
   }
 
@@ -94,12 +93,13 @@ export default function BrandWarehousesPage() {
           ))}
         </TextField>
       )}
+      <Alert severity="info" data-testid="brand-warehouses-review-notice">{t('partners.warehouses.reviewNotice')}</Alert>
       {desk.brandId && (
-        <Stack direction="row" sx={{ gap: 1, flexWrap: 'wrap' }}>
-          <DuncitButton variant="contained" size="small" startIcon={<SyncRoundedIcon />} loading={desk.syncing} onClick={desk.sync} data-testid="brand-warehouses-sync">
+        <Stack sx={{ gap: 1 }}>
+          <DuncitButton variant="outlined" fullWidth startIcon={<SyncRoundedIcon />} loading={desk.syncing} onClick={desk.sync} data-testid="brand-warehouses-sync">
             {t(desk.syncing ? 'mweb.brandWarehouses.syncing' : 'mweb.brandWarehouses.sync')}
           </DuncitButton>
-          <DuncitButton variant="outlined" size="small" startIcon={<EditRoundedIcon />} component={RouterLink} to={brandPortalPath({ id: desk.brandId }, 'settings')} data-testid="brand-warehouses-manage">
+          <DuncitButton variant="outlined" fullWidth startIcon={<EditRoundedIcon />} component={RouterLink} to={brandPortalPath({ id: desk.brandId }, 'settings')} data-testid="brand-warehouses-manage">
             {t('mweb.brandWarehouses.manage')}
           </DuncitButton>
         </Stack>

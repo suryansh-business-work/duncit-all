@@ -12,7 +12,7 @@ import Typography from '@mui/material/Typography';
  */
 export function DetailLine({ icon, text }: Readonly<{ icon: ReactNode; text: string }>) {
   return (
-    <Stack direction="row" spacing={0.75} sx={{ alignItems: 'flex-start' }}>
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
       <Box sx={{ display: 'flex', pt: '2px' }}>{icon}</Box>
       <Typography variant="body2">{text}</Typography>
     </Stack>

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { PageRise } from '@/animations/PageRise';
 import { useKeyboardInset } from '@/hooks/useKeyboardInset';
 
 /**
@@ -22,11 +23,19 @@ import { useKeyboardInset } from '@/hooks/useKeyboardInset';
  *
  * Pass `flush` when this view reaches the screen's bottom edge with nothing
  * reserving the bottom safe-area under it — see {@link useKeyboardInset}.
+ *
+ * Pass `rise` on a page: its body fades and rises once as the page arrives,
+ * shown at once to a reader who asked for less motion. Never on a modal.
  */
 export function KeyboardScreen({
   children,
   flush = false,
-}: Readonly<{ children: ReactNode; flush?: boolean }>) {
+  rise = false,
+}: Readonly<{ children: ReactNode; flush?: boolean; rise?: boolean }>) {
   const keyboardInset = useKeyboardInset(flush);
-  return <View style={{ flex: 1, paddingBottom: keyboardInset }}>{children}</View>;
+  return (
+    <View style={{ flex: 1, paddingBottom: keyboardInset }}>
+      {rise ? <PageRise>{children}</PageRise> : children}
+    </View>
+  );
 }

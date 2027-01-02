@@ -28,7 +28,7 @@ export default function ScoreFactors({ breakdown }: Readonly<{ breakdown: Strate
   const { t } = useTranslation();
   const { proven, missing } = strategicScoreParts({ breakdown });
   const list = (parts: StrategicScoreFactor[]) => (
-    <Stack component="ul" spacing={1.25} sx={LIST}>
+    <Stack component="ul" spacing={1.5} sx={LIST}>
       {parts.map((part) => (
         <Factor key={part.factor} part={part} />
       ))}

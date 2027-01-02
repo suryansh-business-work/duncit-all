@@ -10,7 +10,6 @@ import { DeskPager } from '@/components/brand-studio/DeskPager';
 import { DeskSearch } from '@/components/brand-studio/DeskSearch';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useBrandDeletionRefunds } from '@/hooks/useBrandDeletionRefunds';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
@@ -40,9 +39,6 @@ export function BrandDeletionRefundsScreen() {
         }}
       >
         <YStack gap={16}>
-          <Text fontSize={13} color="$muted">
-            {t('partners.deletionRefunds.intro')}
-          </Text>
           <BrandPickerChips
             brands={desk.brands}
             value={desk.brandId}
@@ -55,6 +51,9 @@ export function BrandDeletionRefundsScreen() {
             label={t('partners.deletionRefunds.searchPlaceholder')}
             testID="deletion-refunds-search"
           />
+          <Text fontSize={13} color="$muted">
+            {t('partners.deletionRefunds.intro')}
+          </Text>
           <DeskBody
             isLoading={desk.isLoading}
             error={desk.error}
@@ -64,23 +63,16 @@ export function BrandDeletionRefundsScreen() {
             onRetry={desk.reload}
             testID="deletion-refunds"
           >
-            <SurfaceCard
-              testID="deletion-refunds-list"
-              padding={0}
-              paddingVertical={4}
-              overflow="hidden"
-            >
+            <YStack gap={spacing.cardGap} testID="deletion-refunds-list">
               {desk.rows.map((row, index) => (
                 <RiseItem key={row.id} index={index}>
-                  <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
-                    <DeletionRefundRow
-                      row={row}
-                      onOpen={() => navigation.navigate('BrandOrderDetail', { id: row.id })}
-                    />
-                  </YStack>
+                  <DeletionRefundRow
+                    row={row}
+                    onOpen={() => navigation.navigate('BrandOrderDetail', { id: row.id })}
+                  />
                 </RiseItem>
               ))}
-            </SurfaceCard>
+            </YStack>
             <DeskPager
               page={desk.page}
               pages={desk.pages}

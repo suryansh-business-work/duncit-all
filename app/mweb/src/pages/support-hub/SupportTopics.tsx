@@ -3,7 +3,7 @@ import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutlined';
 import { useNavigate } from 'react-router';
 import { renderSuperCategoryMark } from '../../components/app-header/superCategoryIcon';
-import SectionHeader from '../../components/SectionHeader';
+import GroupLabel from '../../components/GroupLabel';
 import { SURFACE_SX } from '../../theme';
 import type { FaqGroup } from './faqQueries';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -19,8 +19,8 @@ export default function SupportTopics({ groups }: Readonly<SupportTopicsProps>) 
   const navigate = useNavigate();
   if (groups.length === 0) return null;
   return (
-    <Stack data-testid="support-topics" spacing={1.5}>
-      <SectionHeader testId="support-topics-header" title={t('mweb.supportHub.topics')} />
+    <Stack data-testid="support-topics" spacing={1}>
+      <GroupLabel testId="support-topics-header" title={t('mweb.supportHub.topics')} />
       <Paper sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
         <List disablePadding sx={RISE_CHILDREN_SX}>
           {groups.map((group, index) => {
@@ -45,7 +45,7 @@ export default function SupportTopics({ groups }: Readonly<SupportTopicsProps>) 
                     borderRadius: '50%',
                     display: 'grid',
                     placeItems: 'center',
-                    color: 'secondary.main',
+                    color: 'primary.main',
                     bgcolor: 'action.hover',
                     flexShrink: 0,
                   }}

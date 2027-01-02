@@ -28,7 +28,7 @@ function Tracking({ order }: Readonly<{ order: Order }>) {
     ? [a.line1, a.line2, a.landmark, a.city, a.state, a.pincode].filter(Boolean).join(', ')
     : '';
   return (
-    <SurfaceCard gap={10} testID="gift-card-order-tracking">
+    <SurfaceCard gap={spacing.sm} testID="gift-card-order-tracking">
       <Text fontSize={15} fontWeight="700">
         {t('mweb.giftCards.trackingTitle')}
       </Text>
@@ -65,7 +65,7 @@ function Tracking({ order }: Readonly<{ order: Order }>) {
         </Text>
       )}
       {[...order.tracking_events].reverse().map((e) => (
-        <YStack key={`${e.at}-${e.status}`} testID="gift-card-order-scan" gap={2}>
+        <YStack key={`${e.at}-${e.status}`} testID="gift-card-order-scan" gap={spacing.xs}>
           <Text fontSize={14} fontWeight="600">
             {e.status}
           </Text>
@@ -137,7 +137,7 @@ export function GiftCardOrderScreen() {
           sealedLabel={t('mweb.giftCards.sealedOrdered')}
           minHeight={180}
         />
-        <XStack testID="gift-card-order-progress" gap={6} flexWrap="wrap">
+        <XStack testID="gift-card-order-progress" gap={spacing.sm} flexWrap="wrap">
           {giftCardOrderSteps(order).map((step) => (
             <Text
               key={step.id}

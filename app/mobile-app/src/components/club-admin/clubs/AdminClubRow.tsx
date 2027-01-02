@@ -1,6 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
-import { radii } from '@duncit/auth-tokens';
+import { radii, spacing } from '@duncit/auth-tokens';
 import { formatCount } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
@@ -8,7 +8,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import type { AdminClubRow as AdminClubRowData } from '@/hooks/useClubAdminClubs';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { MetricCell } from '../MetricCell';
+import { StatStrip } from '../StatStrip';
 
 const COVER_STYLE = { width: 56, height: 56, borderRadius: radii.xs } as const;
 
@@ -21,9 +21,8 @@ interface Props {
   onOpenHosts: () => void;
 }
 
-/** One club the admin runs, as a row of the clubs card — cover, name,
- * category, locality, the figures, and the three doors: its pods, its page
- * and its hosts. */
+/** One club the admin runs — cover, name, category, locality, the figures,
+ * and the three doors: its pods, then its page and its hosts. */
 export function AdminClubRow({ club, testID, onOpenPods, onEdit, onOpenHosts }: Readonly<Props>) {
   const { t } = useTranslation();
   const { accent, onPrimary, color: ink } = useThemeColors();
@@ -59,49 +58,58 @@ export function AdminClubRow({ club, testID, onOpenPods, onEdit, onOpenHosts }: 
               {line}
             </Text>
           ) : null}
-          <Text
-            testID={`${testID}-verified`}
-            fontSize={12}
-            fontWeight="600"
-            color={club.is_verified ? '$success' : '$muted'}
+          <XStack
+            alignSelf="flex-start"
+            marginTop={spacing.xs}
+            paddingHorizontal={spacing.md}
+            paddingVertical={spacing.xs}
+            borderRadius={radii.pill}
+            backgroundColor="$soft"
           >
-            {verified}
-          </Text>
+            <Text
+              testID={`${testID}-verified`}
+              fontSize={12}
+              fontWeight="600"
+              color={club.is_verified ? '$success' : '$accent'}
+            >
+              {verified}
+            </Text>
+          </XStack>
         </YStack>
       </XStack>
-      <XStack gap={10}>
-        <MetricCell
-          testID={`${testID}-followers`}
-          label={t('clubAdmin.clubs.followers')}
-          value={formatCount(club.followers_count)}
-        />
-        <MetricCell
-          testID={`${testID}-pods`}
-          label={t('clubAdmin.clubs.pods')}
-          value={formatCount(club.total_pods)}
-        />
-        <MetricCell
-          testID={`${testID}-upcoming`}
-          label={t('clubAdmin.clubs.upcoming')}
-          value={formatCount(club.upcoming_pods)}
-        />
-        <MetricCell
-          testID={`${testID}-venues`}
-          label={t('clubAdmin.clubs.venues')}
-          value={formatCount(club.matched_venues_count)}
-        />
-      </XStack>
-      <XStack gap={8}>
-        <YStack flex={1}>
-          <DuncitButton
-            testID={`${testID}-open-pods`}
-            label={t('mweb.clubStudio.openPods')}
-            onPress={onOpenPods}
-            size="sm"
-            fullWidth
-            icon={<MaterialIcons name="event-note" size={16} color={onPrimary} />}
-          />
-        </YStack>
+      <StatStrip
+        stats={[
+          {
+            testID: `${testID}-followers`,
+            label: t('clubAdmin.clubs.followers'),
+            value: formatCount(club.followers_count),
+          },
+          {
+            testID: `${testID}-pods`,
+            label: t('clubAdmin.clubs.pods'),
+            value: formatCount(club.total_pods),
+          },
+          {
+            testID: `${testID}-upcoming`,
+            label: t('clubAdmin.clubs.upcoming'),
+            value: formatCount(club.upcoming_pods),
+          },
+          {
+            testID: `${testID}-venues`,
+            label: t('clubAdmin.clubs.venues'),
+            value: formatCount(club.matched_venues_count),
+          },
+        ]}
+      />
+      <DuncitButton
+        testID={`${testID}-open-pods`}
+        label={t('mweb.clubStudio.openPods')}
+        onPress={onOpenPods}
+        size="sm"
+        fullWidth
+        icon={<MaterialIcons name="event-note" size={16} color={onPrimary} />}
+      />
+      <XStack gap={spacing.sm}>
         <YStack flex={1}>
           <DuncitButton
             testID={`${testID}-edit`}
@@ -114,17 +122,19 @@ export function AdminClubRow({ club, testID, onOpenPods, onEdit, onOpenHosts }: 
             icon={<MaterialIcons name="edit" size={16} color={ink} />}
           />
         </YStack>
+        <YStack flex={1}>
+          <DuncitButton
+            testID={`${testID}-hosts`}
+            label={t('clubAdmin.hosts.hostsAction')}
+            onPress={onOpenHosts}
+            variant="outline"
+            tone="neutral"
+            size="sm"
+            fullWidth
+            icon={<MaterialIcons name="people-alt" size={16} color={ink} />}
+          />
+        </YStack>
       </XStack>
-      <DuncitButton
-        testID={`${testID}-hosts`}
-        label={t('clubAdmin.hosts.hostsAction')}
-        onPress={onOpenHosts}
-        variant="outline"
-        tone="neutral"
-        size="sm"
-        fullWidth
-        icon={<MaterialIcons name="people-alt" size={16} color={ink} />}
-      />
     </YStack>
   );
 }

@@ -1,4 +1,5 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { ScrollView } from 'react-native';
 
 import { VenueFeedbackCategory, VenueFeedbackExperience } from '@/generated/graphql/graphql';
 import { VenueFeedbackFormDocument, VenueFeedbackSubmitDocument } from '@/graphql/venue-feedback';
@@ -101,6 +102,20 @@ describe('VenueFeedbackScreen', () => {
     expect(screen.getByTestId('venue-feedback-submit')).toHaveProp('aria-label', 'Send feedback');
     // Follow-up is a consent: it starts off.
     expect(screen.getByTestId('venue-feedback-follow-up-switch')).toHaveProp('value', false);
+  });
+
+  it('pins Send under the scroll, which keeps room for it', async () => {
+    serve([mine()]);
+    renderWithProviders(<VenueFeedbackScreen />);
+    const submit = await screen.findByTestId('venue-feedback-submit');
+    const bar = screen.getByTestId('venue-feedback-send-bar');
+    expect(bar).toContainElement(submit);
+    expect(screen.getByTestId('venue-feedback-form')).not.toContainElement(submit);
+    const padding = () =>
+      screen.UNSAFE_getAllByType(ScrollView)[0]?.props.contentContainerStyle.paddingBottom;
+    const before = padding();
+    fireEvent(bar, 'layout', { nativeEvent: { layout: { height: 90 } } });
+    expect(padding()).toBe(before + 90);
   });
 
   it('refuses to send without overall stars', async () => {

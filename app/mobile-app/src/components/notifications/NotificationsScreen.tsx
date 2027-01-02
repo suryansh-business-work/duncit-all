@@ -86,7 +86,7 @@ export function NotificationsScreen({
               alignItems="center"
               gap={12}
               paddingHorizontal={spacing.screen}
-              paddingVertical={10}
+              paddingVertical={spacing.sm}
             >
               <XStack
                 testID="notifications-close"

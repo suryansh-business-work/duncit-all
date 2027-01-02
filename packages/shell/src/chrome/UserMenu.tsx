@@ -58,7 +58,7 @@ export function UserMenu({ user, fallbackName, profileTo, onLogout }: Readonly<U
           aria-haspopup="menu"
           aria-expanded={Boolean(anchorEl)}
           data-testid="shell-user-menu-button"
-          sx={{ gap: 1, px: 0.5, py: 0.25, borderRadius: 1 }}
+          sx={{ gap: 1, px: 0.5, py: 0.5, borderRadius: 1 }}
         >
           <Box sx={{ display: { xs: 'none', sm: 'block' }, textAlign: 'right', minWidth: 0, maxWidth: 200 }}>
             <Typography

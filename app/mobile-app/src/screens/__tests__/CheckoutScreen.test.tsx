@@ -51,11 +51,16 @@ const order = {
 // Contact is read-only — it arrives prefilled via initialValues; the test only
 // fills the editable billing address fields.
 function fill() {
+  fireEvent.press(screen.getByTestId('checkout-row-billing'));
   fireEvent.changeText(screen.getByTestId('field-line1'), '12 Main Street');
   fireEvent.changeText(screen.getByTestId('field-city'), 'Pune');
   fireEvent.changeText(screen.getByTestId('field-state'), 'Maharashtra');
   fireEvent.changeText(screen.getByTestId('field-pincode'), '411001');
+  fireEvent.press(screen.getByTestId('checkout-sheet-billing-close'));
 }
+
+/** The coupon box lives in the sheet its row opens. */
+const openCoupon = () => fireEvent.press(screen.getByTestId('checkout-row-coupon'));
 
 const contactValues = {
   full_name: 'Riya Sharma',
@@ -147,6 +152,11 @@ describe('CheckoutScreen', () => {
       }),
     );
     renderWithProviders(<CheckoutScreen />);
+    // The row says what will be sent; the sheet lays it out.
+    expect(screen.getByTestId('checkout-row-contact-subtitle')).toHaveTextContent(
+      'Neha Verma · neha@d.com · +91 9000000000',
+    );
+    fireEvent.press(screen.getByTestId('checkout-row-contact'));
     expect(screen.getByText('Neha Verma')).toBeOnTheScreen();
     expect(screen.getByText('neha@d.com')).toBeOnTheScreen();
     expect(screen.getByText('+91 9000000000')).toBeOnTheScreen();
@@ -163,6 +173,7 @@ describe('CheckoutScreen', () => {
   it('shows a spinner in the contact card while the profile is still loading', () => {
     mockedCheckout.mockReturnValue(baseHook({ me: null, isLoading: true }));
     renderWithProviders(<CheckoutScreen />);
+    fireEvent.press(screen.getByTestId('checkout-row-contact'));
     expect(screen.getByTestId('checkout-contact-loading')).toBeOnTheScreen();
   });
 
@@ -297,6 +308,7 @@ describe('CheckoutScreen', () => {
       currency_symbol: '₹',
     });
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'TEN');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() => expect(screen.getByTestId('coupon-applied')).toBeOnTheScreen());
@@ -311,6 +323,7 @@ describe('CheckoutScreen', () => {
   it('surfaces an invalid coupon', async () => {
     previewCoupon.mockResolvedValueOnce({ ok: false, message: 'Coupon has expired' });
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'BAD');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() => expect(screen.getByTestId('coupon-error')).toHaveTextContent(/expired/i));
@@ -342,6 +355,7 @@ describe('CheckoutScreen', () => {
       }),
     );
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.press(screen.getByTestId('coupon-view-available'));
     fireEvent.press(screen.getByTestId('coupon-pick-SAVE20'));
     await waitFor(() => expect(previewCoupon).toHaveBeenCalledWith('SAVE20', 500));
@@ -380,6 +394,7 @@ describe('CheckoutScreen', () => {
 
   it('ignores an empty coupon code', () => {
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.press(screen.getByTestId('coupon-apply'));
     expect(previewCoupon).not.toHaveBeenCalled();
   });
@@ -387,6 +402,7 @@ describe('CheckoutScreen', () => {
   it('surfaces a coupon apply error', async () => {
     previewCoupon.mockRejectedValueOnce(new Error('coupon service down'));
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'TEN');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() =>
@@ -397,6 +413,7 @@ describe('CheckoutScreen', () => {
   it('uses a generic message for an invalid coupon with no message', async () => {
     previewCoupon.mockResolvedValueOnce({ ok: false, message: null });
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'BAD');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() =>
@@ -416,6 +433,7 @@ describe('CheckoutScreen', () => {
       currency_symbol: '₹',
     });
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'TEN');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() => expect(screen.getByTestId('coupon-applied')).toBeOnTheScreen());

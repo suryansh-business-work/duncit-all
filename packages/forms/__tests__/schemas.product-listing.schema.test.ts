@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { emptyListingValues, emptyVariant, isLowStock, PRODUCT_LISTING_STEP_FIELDS } from '../src/schemas/product-listing';
+import {
+  emptyListingValues,
+  emptyVariant,
+  GST_RATE_OPTIONS,
+  gstRateOptions,
+  isLowStock,
+  PRODUCT_LISTING_STEP_FIELDS,
+} from '../src/schemas/product-listing';
 import {
   makeProductListingSchema,
   makeProductSettingsSchema,
@@ -39,7 +46,30 @@ const messagesOf = (input: unknown) => {
   return result.success ? [] : result.error.issues.map((issue) => `${issue.path.join('.')}|${issue.message}`);
 };
 
+describe('gstRateOptions', () => {
+  it('offers Finance’s rates, lowest first', () => {
+    expect(gstRateOptions([40, 0, 5, 18], 18)).toEqual([0, 5, 18, 40]);
+  });
+
+  it.each([12, 28])('keeps a listing saved at %s%% on offer after Finance drops it', (saved) => {
+    expect(gstRateOptions([0, 5, 18], saved)).toEqual([0, 5, 18, saved].sort((a, b) => a - b));
+  });
+
+  it.each([[undefined], [null], [[]]])('offers the built-in rates while Finance’s are %j', (rates) => {
+    expect(gstRateOptions(rates, 18)).toEqual([...GST_RATE_OPTIONS]);
+  });
+});
+
 describe('makeProductListingSchema', () => {
+  it.each([
+    [40, true],
+    [50, true],
+    [51, false],
+    [-1, false],
+  ])('takes a GST rate of %s as valid: %s', (tax_percent, valid_rate) => {
+    expect(makeProductListingSchema(t).safeParse({ ...valid, tax_percent }).success).toBe(valid_rate);
+  });
+
   it('accepts a complete ShipRocket listing and turns blanks into "none"', () => {
     const result = makeProductListingSchema(t).safeParse(valid);
     expect(result.success).toBe(true);

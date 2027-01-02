@@ -94,6 +94,27 @@ async function validateInput(ctx: TurnContext, message: string, attachments: rea
   return { text, model };
 }
 
+/**
+ * The files and the conversation for an admitted message. One that cannot start (an unreadable file,
+ * an answer still being written) does not use up the day's allowance.
+ */
+async function openTurn(ctx: TurnContext, verdict: ReturnType<typeof inspectUserInput>, attachments: AttachmentInput[], conversationId: string | null | undefined) {
+  try {
+    let prepared: PreparedAttachments = { stored: [], parts: [], flags: [] };
+    if (!verdict.blocked && attachments.length) {
+      prepared = await prepareAttachments(attachments, {
+        maxFiles: ctx.settings.max_attachments,
+        maxMb: ctx.settings.max_attachment_mb,
+        flaggedContent: ctx.settings.guard.flagged_content,
+      });
+    }
+    return { prepared, conversation: await claimConversation(ctx, conversationId, verdict.text) };
+  } catch (error) {
+    await askDuncitQuota.refund(ctx.user.id);
+    throw error;
+  }
+}
+
 export async function startTurn(input: StartTurnInput): Promise<StartTurnResult> {
   const ctx = await buildTurnContext(input);
   const unavailable = unavailableReason(ctx.settings, ctx.policy, ctx.flagEnabled, ctx.access);
@@ -111,16 +132,8 @@ export async function startTurn(input: StartTurnInput): Promise<StartTurnResult>
   }
 
   const verdict = inspectUserInput(text, ctx.settings.guard);
-  let prepared: PreparedAttachments = { stored: [], parts: [], flags: [] };
-  if (!verdict.blocked && attachmentsIn.length) {
-    prepared = await prepareAttachments(attachmentsIn, {
-      maxFiles: ctx.settings.max_attachments,
-      maxMb: ctx.settings.max_attachment_mb,
-      flaggedContent: ctx.settings.guard.flagged_content,
-    });
-  }
+  const { prepared, conversation } = await openTurn(ctx, verdict, attachmentsIn, input.conversationId);
   await askDuncitUsers.noteUse(ctx.user.id, ctx.userName, ctx.role);
-  const conversation = await claimConversation(ctx, input.conversationId, verdict.text);
   const conversationId = String(conversation._id);
   const [userMsg, answer] = await AskDuncitMessageModel.create([
     { conversation_id: conversation._id, user_id: ctx.user.id, role: 'user', content: verdict.text, attachments: prepared.stored, injection_flags: flagIds(verdict.flags) },

@@ -63,7 +63,7 @@ export function ClubHostDetailScreen() {
             <>
               <XStack alignItems="center" gap={12}>
                 <AttendeeAvatar uri={host.photo_url ?? ''} name={host.name} size={48} />
-                <YStack flex={1} gap={2}>
+                <YStack flex={1} gap={spacing.xs}>
                   <Text fontSize={12} fontWeight="600" color="$muted" numberOfLines={1}>
                     {t('clubAdmin.hosts.detailEyebrow', { vars: { club: host.club_name } })}
                   </Text>

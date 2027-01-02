@@ -47,7 +47,7 @@ export default function TestVariableFields({
       }}>
         Values for this test. Blank renders as an empty space, exactly as a real send would.
       </Typography>
-      <Stack spacing={1.25} sx={{ mt: 1 }}>
+      <Stack spacing={1.5} sx={{ mt: 1 }}>
         {variables.map((v) => (
           <TextField
             key={v.key}

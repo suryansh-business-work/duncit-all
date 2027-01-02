@@ -20,7 +20,7 @@ import PodCompleteDialog from '../src/pod-complete/PodCompleteDialog';
 import PodResubmitDialog from '../src/pod-resubmit/PodResubmitDialog';
 import PodAttendanceView from '../src/attendance/PodAttendanceView';
 import { useQrScanner } from '../src/ticket-scan/useQrScanner';
-import { ClubAdminHelpCard } from '../src/attendance/AttendanceNotices';
+import ClubAdminHelpCard from '../src/attendance/ClubAdminHelpCard';
 import { HostPodActionsProvider } from '../src/HostPodActionsProvider';
 import { useHostPodActions } from '../src/useHostPodActions';
 import {

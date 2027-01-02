@@ -7,7 +7,6 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import type { AdminClubsState } from '@/hooks/useClubAdminClubs';
 import { useTranslation } from '@/hooks/useTranslation';
 import { LoadErrorNotice } from '../LoadErrorNotice';
-import { RowDivider } from '../NavRow';
 import { AdminClubRow } from './AdminClubRow';
 import { RiseItem } from '@/animations/RiseItem';
 
@@ -22,7 +21,7 @@ interface Props {
   onOpenHosts: (clubId: string) => void;
 }
 
-/** "Your clubs" — every club the admin runs, as rows of one card above Club
+/** "Your clubs" — every club the admin runs, one card each, above Club
  * Studio's pods. */
 export function YourClubsSection({
   state,
@@ -52,30 +51,31 @@ export function YourClubsSection({
           />
         </XStack>
       </Field>
-      <SurfaceCard padding={0} overflow="hidden">
-        {state.isLoading ? (
-          <YStack padding={20} alignItems="center">
-            <Spinner
-              role="progressbar"
-              aria-label={t('mweb.a11y.loading')}
-              testID="club-studio-clubs-loading"
-              color="$primary"
-            />
-          </YStack>
-        ) : null}
-        {state.hasError ? (
-          <YStack padding={16}>
-            <LoadErrorNotice testID="club-studio-clubs-error" onRetry={state.refetch} />
-          </YStack>
-        ) : null}
-        {empty ? (
-          <Text testID="club-studio-clubs-empty" padding={16} fontSize={14} color="$muted">
+      {state.isLoading ? (
+        <SurfaceCard alignItems="center">
+          <Spinner
+            role="progressbar"
+            aria-label={t('mweb.a11y.loading')}
+            testID="club-studio-clubs-loading"
+            color="$primary"
+          />
+        </SurfaceCard>
+      ) : null}
+      {state.hasError ? (
+        <SurfaceCard>
+          <LoadErrorNotice testID="club-studio-clubs-error" onRetry={state.refetch} />
+        </SurfaceCard>
+      ) : null}
+      {empty ? (
+        <SurfaceCard>
+          <Text testID="club-studio-clubs-empty" fontSize={14} color="$muted">
             {t('mweb.clubStudio.noClubs')}
           </Text>
-        ) : null}
-        {state.clubs.map((club, index) => (
-          <RiseItem key={club.id} index={index}>
-            {index > 0 ? <RowDivider /> : null}
+        </SurfaceCard>
+      ) : null}
+      {state.clubs.map((club, index) => (
+        <RiseItem key={club.id} index={index}>
+          <SurfaceCard padding={0}>
             <AdminClubRow
               club={club}
               testID={`club-studio-club-${club.id}`}
@@ -83,9 +83,9 @@ export function YourClubsSection({
               onEdit={() => onEdit(club.id)}
               onOpenHosts={() => onOpenHosts(club.id)}
             />
-          </RiseItem>
-        ))}
-      </SurfaceCard>
+          </SurfaceCard>
+        </RiseItem>
+      ))}
     </YStack>
   );
 }

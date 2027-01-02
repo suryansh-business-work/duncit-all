@@ -107,7 +107,7 @@ export default function NotificationPreview({ content, devices }: Readonly<Props
       }
     >
       <Stack spacing={2}>
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           <Typography variant="subtitle2" component="h3">
             {t('marketing.campaigns.notification.lockScreen')}
           </Typography>
@@ -119,7 +119,7 @@ export default function NotificationPreview({ content, devices }: Readonly<Props
             <Push content={content} device={device} />
           )}
         </Stack>
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           <Typography variant="subtitle2" component="h3">
             {t('marketing.campaigns.notification.inbox')}
           </Typography>

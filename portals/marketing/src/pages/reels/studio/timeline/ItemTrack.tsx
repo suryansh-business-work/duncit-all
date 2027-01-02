@@ -58,7 +58,7 @@ export default function ItemTrack({ blocks, zoom, tone, testId }: Readonly<Props
             top: 3 + block.lane * ITEM_ROW_HEIGHT,
             width: Math.max(12, msToPx(block.endMs - block.startMs, zoom)),
             height: ITEM_ROW_HEIGHT - 4,
-            px: 0.75,
+            px: 1,
             justifyContent: 'flex-start',
             borderRadius: 1,
             overflow: 'hidden',

@@ -37,7 +37,7 @@ function DeploySteps({ secret, branch }: Readonly<{ secret: string; branch: stri
   return (
     <Box component="ol" sx={{ m: 0, pl: 3 }}>
       {steps.map((step) => (
-        <Typography key={step.id} component="li" variant="body2" sx={{ mb: 0.75 }}>
+        <Typography key={step.id} component="li" variant="body2" sx={{ mb: 1 }}>
           {step.text}
         </Typography>
       ))}

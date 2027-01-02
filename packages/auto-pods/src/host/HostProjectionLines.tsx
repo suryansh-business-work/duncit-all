@@ -38,7 +38,7 @@ export function HostProjectionLines({
   if (!projection.viable) return <Alert severity="warning">{labels.projectionNotViable}</Alert>;
   const fees = projection.gst_amount + projection.platform_fee_amount;
   return (
-    <Stack spacing={0.25} data-testid="auto-pod-host-projection">
+    <Stack spacing={0.5} data-testid="auto-pod-host-projection">
       <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 700 }}>
         {labels.projectionTitle}
       </Typography>

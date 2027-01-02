@@ -30,7 +30,7 @@ function TeamCard({ row, formatWhen, onOpen }: Readonly<{ row: LearningTeamRow; 
     <Card component="li" variant="outlined" sx={{ borderRadius: 2 }}>
       <CardActionArea onClick={() => onOpen(row.user_id)}>
         <CardContent>
-          <Stack spacing={0.75}>
+          <Stack spacing={1}>
             <Typography variant="subtitle2">{row.name}</Typography>
             <LabeledProgress
               value={row.percent_complete}

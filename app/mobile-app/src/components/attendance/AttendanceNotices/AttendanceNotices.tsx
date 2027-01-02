@@ -1,76 +1,71 @@
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   attendanceProgress,
+  earningsNoticeFor,
+  showsCompleteDeadline,
   type PodAttendanceBoard,
   type PodAttendanceLabels,
   type PodAttendanceLock,
 } from '@duncit/utils';
 
 import { NoticeCard } from '@/components/attendance/NoticeCard';
+import { SurfaceCard } from '@/components/SurfaceCard';
 
-/** How far through the roster the host is. The headline counts PEOPLE, because
- * eight seats on one booking are eight attendees and the payout is split on
- * them; the bookings count sits beside it. Word-for-word the mWeb twin. */
+/**
+ * The summary card: how far through the roster the host is, why marking matters
+ * and the time left. The headline counts PEOPLE, because eight seats on one
+ * booking are eight attendees and the payout is split on them; the bookings
+ * count sits under it. Word-for-word the mWeb twin.
+ */
 export function AttendanceSummary({
   board,
   labels,
-}: Readonly<{ board: PodAttendanceBoard; labels: PodAttendanceLabels }>) {
+  formatDateTime,
+}: Readonly<{
+  board: PodAttendanceBoard;
+  labels: PodAttendanceLabels;
+  formatDateTime: (iso: string) => string;
+}>) {
   const percent = attendanceProgress(board);
+  const earnings = board.can_mark ? earningsNoticeFor(board, labels) : null;
+  // `showsCompleteDeadline` is false without a date, and past the window.
+  const deadlineAt = showsCompleteDeadline(board) ? board.complete_deadline : null;
+  const bookings = labels.bookingsSummary(board.marked_count, board.total_count);
   const complete = board.total_count > 0 && board.marked_count === board.total_count;
 
   return (
-    <YStack gap={8} testID="attendance-summary">
-      <XStack alignItems="center" justifyContent="space-between" gap={8}>
-        <Text flexShrink={1} fontSize={15} fontWeight="600" color="$color">
-          {labels.summary(board.marked_seats, board.total_seats)}
-        </Text>
-        <XStack
-          alignItems="center"
-          height={28}
-          paddingHorizontal={12}
-          borderRadius={999}
-          backgroundColor={complete ? '$successSoft' : '$soft'}
-        >
-          <Text fontSize={12} fontWeight="600" color="$color">
-            {labels.bookingsSummary(board.marked_count, board.total_count)}
-          </Text>
-        </XStack>
-      </XStack>
+    <SurfaceCard gap={spacing.sm} testID="attendance-summary">
+      <Text fontSize={19} fontWeight="700" color="$color">
+        {labels.summary(board.marked_seats, board.total_seats)}
+      </Text>
+      <Text testID="attendance-summary-chip" fontSize={14} color="$muted">
+        {earnings ? `${bookings} · ${earnings.title}` : bookings}
+      </Text>
       <YStack height={8} borderRadius={999} backgroundColor="$primarySoft" overflow="hidden">
-        <YStack height={8} borderRadius={999} width={`${percent}%`} backgroundColor="$primary" />
+        <YStack
+          height={8}
+          borderRadius={999}
+          width={`${percent}%`}
+          backgroundColor={complete ? '$success' : '$primary'}
+        />
       </YStack>
-    </YStack>
-  );
-}
-
-/** Why marking matters: unmarked attendee, unpaid seat. The words are the ones
- * for the pod's kind — a door scan, a meeting link, or a free pod with no
- * payout — so the caller picks them with `earningsNoticeFor(board, labels)`. */
-export function EarningsNotice({ title, body }: Readonly<{ title: string; body: string }>) {
-  return <NoticeCard testID="attendance-earnings-note" tone="info" title={title} body={body} />;
-}
-
-/**
- * How long the host still has.
- *
- * Warning-tinted, not info: it is the one thing on this screen that costs the
- * host money by being ignored. Shown only while the window is open and only to
- * the host (`showsCompleteDeadline`) — past it, the EXPIRED `LockedNotice`
- * below says the same thing in the past tense. Word-for-word the mWeb twin.
- */
-export function DeadlineNotice({
-  labels,
-  when,
-  hours,
-}: Readonly<{ labels: PodAttendanceLabels; when: string; hours: number }>) {
-  return (
-    <NoticeCard
-      testID="attendance-deadline-note"
-      tone="warning"
-      icon="schedule"
-      title={labels.deadlineTitle(when)}
-      body={labels.deadlineBody(hours)}
-    />
+      {earnings ? (
+        <Text testID="attendance-earnings-note" fontSize={13} color="$muted" lineHeight={18}>
+          {earnings.body}
+        </Text>
+      ) : null}
+      {deadlineAt ? (
+        <YStack testID="attendance-deadline-note" gap={spacing.xs}>
+          <Text fontSize={14} fontWeight="700" color="$warning">
+            {labels.deadlineTitle(formatDateTime(deadlineAt))}
+          </Text>
+          <Text fontSize={13} color="$muted" lineHeight={18}>
+            {labels.deadlineBody(board.complete_timeout_hours)}
+          </Text>
+        </YStack>
+      ) : null}
+    </SurfaceCard>
   );
 }
 

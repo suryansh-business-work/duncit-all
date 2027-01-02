@@ -82,6 +82,8 @@ describe('BrandOrdersPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Page 3 of 3' }));
     expect(await screen.findByTestId('brand-order-41')).toBeInTheDocument();
     expect(screen.getByTestId('where')).toHaveTextContent('q=DUN&page=3');
+    fireEvent.click(screen.getByRole('button', { name: 'Previous page' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('q=DUN&page=2');
   });
 
   it('tells a brand with no orders apart from a filter that matched none', async () => {

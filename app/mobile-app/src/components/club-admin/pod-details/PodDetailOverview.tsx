@@ -144,7 +144,7 @@ export function PodDetailOverview({ pod }: Readonly<Props>) {
           color={tones.default}
         />
       </XStack>
-      <InfoRowList rows={rows} />
+      <InfoRowList rows={rows} split />
       {pod.pod_description ? (
         <YStack gap={4} borderTopWidth={1} borderTopColor="$borderColor" paddingTop={12}>
           <Text fontSize={12} fontWeight="500" color="$muted">

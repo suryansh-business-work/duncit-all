@@ -82,7 +82,7 @@ export const iconButton = (c: ThemeCtx): Components<Theme>['MuiIconButton'] => (
   styleOverrides: {
     root: { borderRadius: c.t.radius.sm },
     sizeSmall: ({ theme }) => ({ padding: theme.spacing(0.5) }),
-    sizeMedium: ({ theme }) => ({ padding: theme.spacing(0.75) }),
+    sizeMedium: ({ theme }) => ({ padding: theme.spacing(1) }),
   },
   variants: [
     {

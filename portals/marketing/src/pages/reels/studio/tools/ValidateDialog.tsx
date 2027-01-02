@@ -31,7 +31,7 @@ function CheckList({ checks }: Readonly<{ checks: readonly ReelCheck[] }>) {
       <List dense disablePadding aria-label={t('ai.reels.validate.listLabel')} data-testid="reel-validate-list">
         {checks.map((check) => (
           <ListItem key={check.name} sx={{ alignItems: 'flex-start', px: 0 }} data-testid={`reel-check-${check.name}`} data-pass={check.pass}>
-            <ListItemIcon sx={{ minWidth: 32, mt: 0.25 }}>
+            <ListItemIcon sx={{ minWidth: 32, mt: 0.5 }}>
               {check.pass ? (
                 <CheckCircleOutlineIcon color="success" fontSize="small" titleAccess={t('ai.reels.validate.pass')} />
               ) : (

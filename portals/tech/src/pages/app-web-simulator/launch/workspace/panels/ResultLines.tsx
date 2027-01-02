@@ -17,7 +17,7 @@ export interface ResultLine {
 export default function ResultLines({ lines }: Readonly<{ lines: readonly ResultLine[] }>) {
   const { t } = useTranslation();
   return (
-    <Stack component="ol" spacing={0.75} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+    <Stack component="ol" spacing={1} sx={{ listStyle: 'none', m: 0, p: 0 }}>
       {lines.map((line) => (
         <Stack component="li" key={line.index} direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
           {line.ok ? (

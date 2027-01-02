@@ -5,6 +5,7 @@ import { QueryGuard } from '@duncit/ui';
 import { useFeatureFlag } from '@duncit/app-settings';
 import { POD_DETAIL, type AdminPodAttendeeRow } from '../queries';
 import { PodDetailsScopeProvider, usePodDetailsScope } from '../scope';
+import { PodDetailsAppearanceContext } from '../appearance';
 import PodOverviewCard from '../PodOverviewCard';
 import PodTimelineSection from '../PodTimelineSection';
 import PodAttendeesSection from '../PodAttendeesSection';
@@ -34,7 +35,9 @@ const GAP = 2.5;
 export default function PodDetailsPage(props: Readonly<PodDetailsViewProps>) {
   return (
     <PodDetailsScopeProvider scope={props.scope ?? 'ADMIN'}>
-      <PodDetailsView {...props} />
+      <PodDetailsAppearanceContext.Provider value={props.appearance ?? 'console'}>
+        <PodDetailsView {...props} />
+      </PodDetailsAppearanceContext.Provider>
     </PodDetailsScopeProvider>
   );
 }

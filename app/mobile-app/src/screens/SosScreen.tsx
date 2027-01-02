@@ -10,6 +10,8 @@ import { StackScreen } from '@/components/StackScreen';
 import { PAGE_CONTENT } from '@/components/ui-standard';
 import { withSupportFlag } from '@/components/support/withSupportFlag';
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { PinnedBottomBar } from '@/components/PinnedBottomBar';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useBouncer, type ActiveSos } from '@/hooks/useBouncer';
 import { useSupportPods } from '@/hooks/useSupportPods';
@@ -61,6 +63,7 @@ function SosContent() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [active, setActive] = useState<ActiveSos>(null);
+  const barRoom = useMeasuredHeight();
 
   useEffect(() => {
     if (!selected) {
@@ -96,7 +99,13 @@ function SosContent() {
 
   return (
     <StackScreen title="SOS" testID="sos-screen">
-      <RefreshScrollView contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          ...PAGE_CONTENT,
+          gap: spacing.lg,
+          paddingBottom: active ? PAGE_CONTENT.paddingBottom : barRoom.height,
+        }}
+      >
         <PodPicker options={options} selectedId={selectedId} onChange={setSelectedId} />
 
         {active ? (
@@ -120,7 +129,7 @@ function SosContent() {
               backgroundColor="$dangerSoft"
             >
               <MaterialIcons name="warning-amber" size={22} color={danger} />
-              <YStack flex={1} gap={2}>
+              <YStack flex={1} gap={spacing.xs}>
                 <Text fontSize={14} fontWeight="600" color="$color">
                   Only tap SOS in a real emergency
                 </Text>
@@ -144,6 +153,14 @@ function SosContent() {
                 borderRadius={14}
               />
             </Field>
+          </>
+        )}
+      </RefreshScrollView>
+      {/* Send stays in reach however long the page is, and a failed send is said
+          right above it. */}
+      {active ? null : (
+        <PinnedBottomBar testID="sos-send-bar" onLayout={barRoom.onLayout}>
+          <YStack flex={1} gap={spacing.sm}>
             {error ? (
               <Text role="alert" testID="sos-error" fontSize={13} color="$danger">
                 {error}
@@ -154,9 +171,9 @@ function SosContent() {
               busy={busy}
               onSend={() => fireAndForget(send())}
             />
-          </>
-        )}
-      </RefreshScrollView>
+          </YStack>
+        </PinnedBottomBar>
+      )}
     </StackScreen>
   );
 }

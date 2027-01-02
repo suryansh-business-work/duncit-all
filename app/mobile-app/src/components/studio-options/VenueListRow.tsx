@@ -57,7 +57,7 @@ export function VenueListRow({ venue, selected, onOpen, onEdit }: Readonly<Props
                 testID={`venue-list-status-${venue.id}`}
                 fontSize={11}
                 fontWeight="600"
-                color={venue.status === 'APPROVED' ? '$success' : '$muted'}
+                color={venue.status === 'APPROVED' ? '$success' : '$primary'}
                 backgroundColor="$soft"
                 borderRadius={999}
                 paddingHorizontal={8}

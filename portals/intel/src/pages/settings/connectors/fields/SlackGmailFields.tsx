@@ -20,9 +20,9 @@ export function SlackFields({ control }: Ctl) {
     <>
       {picker.error && <Alert severity="warning">{t('intel.settings.connectors.channelsFailed')}</Alert>}
       <TagsField control={control} name="config.channels" label={t('intel.settings.connectors.channels')} hint={t('intel.settings.connectors.channelsHint')} options={options} loading={picker.loading} asObjects allLabel={t('intel.settings.connectors.channelsAll')} />
-      <RhfSwitch control={control} name="config.include_threads" label={t('intel.settings.connectors.threads')} />
+      <RhfSwitch control={control} name="config.include_threads" label={t('intel.settings.connectors.threads')} hint={t('intel.settings.connectors.threadsHint')} />
       <RhfSwitch control={control} name="config.index_attachments" label={t('intel.settings.connectors.attachments')} hint={t('intel.settings.connectors.attachmentsHint')} />
-      <RhfTextField control={control} name="config.history_days" label={t('intel.settings.connectors.historyDays')} {...NUMERIC} />
+      <RhfTextField control={control} name="config.history_days" label={t('intel.settings.connectors.historyDays')} hint={t('intel.settings.connectors.historyDaysHint')} {...NUMERIC} />
     </>
   );
 }
@@ -33,9 +33,9 @@ export function GmailFields({ control }: Ctl) {
   return (
     <>
       <RhfTextField control={control} name="config.query" label={t('intel.settings.connectors.gmailQuery')} hint={t('intel.settings.connectors.gmailQueryHint')} />
-      <RhfTextField control={control} name="config.max_threads" label={t('intel.settings.connectors.maxThreads')} {...NUMERIC} />
+      <RhfTextField control={control} name="config.max_threads" label={t('intel.settings.connectors.maxThreads')} hint={t('intel.settings.connectors.maxThreadsHint')} {...NUMERIC} />
       <RhfSwitch control={control} name="config.include_attachments" label={t('intel.settings.connectors.gmailAttachments')} hint={t('intel.settings.connectors.gmailAttachmentsHint')} />
-      <RhfTextField control={control} name="config.history_days" label={t('intel.settings.connectors.historyDays')} {...NUMERIC} />
+      <RhfTextField control={control} name="config.history_days" label={t('intel.settings.connectors.historyDays')} hint={t('intel.settings.connectors.historyDaysHint')} {...NUMERIC} />
     </>
   );
 }

@@ -13,7 +13,7 @@ import type { BookingRequestRow } from './queries';
 
 function Detail({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <Stack spacing={0.25} sx={{ minWidth: 140 }}>
+    <Stack spacing={0.5} sx={{ minWidth: 140 }}>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {label}
       </Typography>
@@ -50,7 +50,7 @@ export default function OfferRequestCard({
     <Card variant="outlined" data-testid={`booking-request-${request.slot_id}`}>
       <CardContent>
         <Stack spacing={1.5}>
-          <Stack spacing={0.25}>
+          <Stack spacing={0.5}>
             <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 800 }}>
               {request.pod_title}
             </Typography>

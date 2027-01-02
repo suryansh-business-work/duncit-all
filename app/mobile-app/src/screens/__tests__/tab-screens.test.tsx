@@ -18,6 +18,9 @@ jest.mock('@/hooks/useHomeFeed');
 jest.mock('@/hooks/useFollowingFeed', () => ({ useFollowingFeed: jest.fn() }));
 jest.mock('@/hooks/useFollowing', () => ({ useFollowing: jest.fn() }));
 jest.mock('@/hooks/useChat');
+jest.mock('@/hooks/useClubChatRooms', () => ({
+  useClubChatRooms: () => ({ rooms: [], isLoading: false, error: null }),
+}));
 jest.mock('@/hooks/useSuperCategories', () => ({ useSuperCategories: jest.fn() }));
 jest.mock('@/hooks/useLocations', () => ({ useLocations: jest.fn() }));
 jest.mock('@/hooks/useMe', () => ({
@@ -285,8 +288,7 @@ describe('ClubsScreen', () => {
 describe('FollowingScreen', () => {
   it('shows empty hints on both feed tabs', () => {
     renderWithProviders(<FollowingScreen />);
-    expect(screen.getByTestId('following-feed-empty')).toBeOnTheScreen();
-    expect(screen.getByText(/Follow people/)).toBeOnTheScreen();
+    expect(screen.getByTestId('following-feed-empty-title')).toHaveTextContent(/Follow people/);
     fireEvent.press(screen.getByTestId('following-tab-clubs'));
     expect(screen.getByText(/Follow clubs/)).toBeOnTheScreen();
   });
@@ -445,11 +447,19 @@ describe('ChatsScreen', () => {
     expect(screen.getByTestId('chat-room-r2')).toBeOnTheScreen();
   });
 
+  it('shows the Clubs tab’s empty card when no club is joined', () => {
+    renderWithProviders(<ChatsScreen />);
+    fireEvent.press(screen.getByTestId('chat-tab-CLUBS'));
+    expect(screen.getByTestId('club-chats-list-empty-title')).toBeOnTheScreen();
+  });
+
   it('shows the empty hint when there are no rooms at all', () => {
     mockedChatRooms.mockReturnValue({ rooms: [], isLoading: false, refetch: jest.fn() });
     renderWithProviders(<ChatsScreen />);
     // No rooms at all (not merely none matching): the way in is to join or host a pod.
-    expect(screen.getByText(/You haven't joined any pods yet/)).toBeOnTheScreen();
+    expect(screen.getByTestId('chats-list-empty-title')).toHaveTextContent(
+      /You haven't joined any pods yet/,
+    );
     expect(screen.queryByText('No chats match your filters.')).toBeNull();
   });
 });

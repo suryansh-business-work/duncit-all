@@ -111,7 +111,7 @@ export default function StepsTimeline({ steps, busyKey, onRetry, formatDateTime 
           {t('finance.payment.stepsEmpty')}
         </Typography>
       )}
-      <Stack spacing={1.25} divider={<Divider flexItem />}>
+      <Stack spacing={1.5} divider={<Divider flexItem />}>
         {steps.map((step) => (
           <StepRow
             key={step.key}

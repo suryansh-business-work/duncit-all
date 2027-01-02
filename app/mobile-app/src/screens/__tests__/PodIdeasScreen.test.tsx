@@ -165,6 +165,9 @@ beforeEach(() => {
 describe('PodIdeasScreen', () => {
   it('opens the composer, submits a new idea, and closes it', () => {
     renderWithProviders(<PodIdeasScreen />);
+    expect(screen.getByTestId('pod-ideas-share-bar')).toContainElement(
+      screen.getByTestId('pod-ideas-add'),
+    );
     fireEvent.press(screen.getByTestId('pod-ideas-add'));
     fireEvent.press(screen.getByTestId('mock-composer-submit'));
     expect(api.create).toHaveBeenCalledWith(

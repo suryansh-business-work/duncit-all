@@ -33,7 +33,7 @@ export default function PodActivityFeed({ entries, colorMap }: Readonly<Props>) 
                 sx={{
                   width: 10,
                   height: 10,
-                  mt: 0.75,
+                  mt: 1,
                   mx: 'auto',
                   borderRadius: '50%',
                   bgcolor: tone === 'default' ? 'text.disabled' : `${tone}.main`,
@@ -55,10 +55,10 @@ export default function PodActivityFeed({ entries, colorMap }: Readonly<Props>) 
                 />
               )}
             </Box>
-            <Stack spacing={0.25} sx={{ minWidth: 0, pb: last ? 0 : 2.5 }}>
+            <Stack spacing={0.5} sx={{ minWidth: 0, pb: last ? 0 : 2.5 }}>
               <Stack
                 direction="row"
-                spacing={0.75}
+                spacing={1}
                 useFlexGap
                 sx={{
                   alignItems: "center",

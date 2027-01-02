@@ -116,7 +116,7 @@ export default function BuildDetailsDialog({ build, onClose }: Readonly<Props>) 
             <Typography variant="subtitle2" sx={{ mb: 1 }}>
               {t('tech.appBuilds.artifactsTitle')}
             </Typography>
-            <Stack spacing={0.75}>
+            <Stack spacing={1}>
               {build.artifacts.map((a) => (
                 <ArtifactRow key={a.kind} artifact={a} missingLabel={t('tech.appBuilds.noArtifact')} />
               ))}
@@ -148,7 +148,7 @@ export default function BuildDetailsDialog({ build, onClose }: Readonly<Props>) 
             {t('tech.appBuilds.noCommits')}
           </Typography>
         )}
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           {build.commits.map((c) => (
             <Stack key={c.hash} direction="row" spacing={1} sx={{
               alignItems: "baseline"

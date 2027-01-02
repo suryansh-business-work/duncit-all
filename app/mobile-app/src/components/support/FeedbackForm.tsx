@@ -3,7 +3,9 @@ import { Input, Spinner, Text, XStack, YStack } from 'tamagui';
 
 import { MediaUploadField } from '@/components/create-pod/MediaUploadField';
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedScroll } from '@/components/PinnedScroll';
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { FieldLabel } from '@/components/support/FieldLabel';
 import { useReportProblemConfig } from '@/hooks/useReportProblemConfig';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -22,15 +24,6 @@ interface Props {
   onSubmit: (values: FeedbackValues) => void;
 }
 
-/** A labelled field caption (mirrors TicketForm's FieldLabel). */
-function FieldLabel({ children }: Readonly<{ children: string }>) {
-  return (
-    <Text fontSize={12.5} fontWeight="600" color="$muted">
-      {children}
-    </Text>
-  );
-}
-
 /**
  * Report-a-problem / feedback form — category chips, the message, screenshots
  * and submit.
@@ -39,7 +32,8 @@ function FieldLabel({ children }: Readonly<{ children: string }>) {
  * Support edits them in the portal, so adding a category no longer needs a
  * release. Screenshots matter more here than anywhere else in the app — a
  * picture of the broken screen is most of a bug report — so the picker is part
- * of the form rather than an afterthought.
+ * of the form rather than an afterthought. Submit is pinned to the foot of the
+ * screen, so the form owns the scroll that keeps room for it.
  */
 export function FeedbackForm({ submitting, errorMessage, onSubmit }: Readonly<Props>) {
   const loadingRegion = useLoadingRegion();
@@ -76,93 +70,99 @@ export function FeedbackForm({ submitting, errorMessage, onSubmit }: Readonly<Pr
   };
 
   return (
-    <SurfaceCard testID="feedback-form" gap={16}>
-      <YStack gap={6}>
-        <FieldLabel>{t('mweb.common.category')}</FieldLabel>
-        {loading && config.categories.length === 0 ? (
-          <Spinner
-            {...loadingRegion}
-            testID="feedback-cats-loading"
-            size="small"
-            color="$primary"
+    <PinnedScroll
+      barTestID="feedback-send-bar"
+      bar={
+        <>
+          {error || errorMessage ? (
+            <Text role="alert" testID="feedback-error" color="$danger" fontSize={12}>
+              {error || errorMessage}
+            </Text>
+          ) : null}
+          <DuncitButton
+            testID="feedback-submit"
+            label={submitting ? 'Sending…' : 'Send feedback'}
+            onPress={submit}
+            disabled={submitting}
+            size="lg"
+            fullWidth
           />
-        ) : (
-          <XStack gap={8} flexWrap="wrap">
-            {config.categories.map((option) => {
-              const selected = option.label === category;
-              return (
-                <XStack
-                  hitSlop={hitSlopFor(36)}
-                  key={option.key || option.label}
-                  testID={`feedback-cat-${option.label}`}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={option.label}
-                  aria-pressed={selected}
-                  accessibilityState={{ selected }}
-                  onPress={() => setCategory(option.label)}
-                  height={36}
-                  alignItems="center"
-                  paddingHorizontal={14}
-                  borderRadius={999}
-                  backgroundColor={selected ? '$primary' : '$soft'}
-                  pressStyle={PRESS_STYLE.control}
-                >
-                  <Text fontWeight="600" fontSize={13} color={selected ? '$onPrimary' : '$color'}>
-                    {option.label}
-                  </Text>
-                </XStack>
-              );
-            })}
-          </XStack>
-        )}
-      </YStack>
+        </>
+      }
+    >
+      <SurfaceCard testID="feedback-form" gap={16}>
+        <YStack gap={6}>
+          <FieldLabel>{t('mweb.common.category')}</FieldLabel>
+          {loading && config.categories.length === 0 ? (
+            <Spinner
+              {...loadingRegion}
+              testID="feedback-cats-loading"
+              size="small"
+              color="$primary"
+            />
+          ) : (
+            <XStack gap={8} flexWrap="wrap">
+              {config.categories.map((option) => {
+                const selected = option.label === category;
+                return (
+                  <XStack
+                    hitSlop={hitSlopFor(36)}
+                    key={option.key || option.label}
+                    testID={`feedback-cat-${option.label}`}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={option.label}
+                    aria-pressed={selected}
+                    accessibilityState={{ selected }}
+                    onPress={() => setCategory(option.label)}
+                    height={36}
+                    alignItems="center"
+                    paddingHorizontal={14}
+                    borderRadius={999}
+                    backgroundColor={selected ? '$primary' : '$soft'}
+                    pressStyle={PRESS_STYLE.control}
+                  >
+                    <Text fontWeight="600" fontSize={13} color={selected ? '$onPrimary' : '$color'}>
+                      {option.label}
+                    </Text>
+                  </XStack>
+                );
+              })}
+            </XStack>
+          )}
+        </YStack>
 
-      <YStack gap={4}>
-        <FieldLabel>{config.message_label}</FieldLabel>
-        <Input
-          testID="feedback-message"
-          aria-label={t('mweb.common.message')}
-          placeholder={t('mweb.common.describeTheProblemOrShareYour')}
-          placeholderTextColor="$muted"
-          value={message}
-          onChangeText={setMessage}
-          multiline
-          numberOfLines={4}
-          backgroundColor="$surface"
-          borderColor="$inputBorder"
-          borderRadius={14}
-        />
-        <Text fontSize={11} color="$muted">
-          {config.message_hint}
-        </Text>
-      </YStack>
+        <YStack gap={4}>
+          <FieldLabel>{config.message_label}</FieldLabel>
+          <Input
+            testID="feedback-message"
+            aria-label={t('mweb.common.message')}
+            placeholder={t('mweb.common.describeTheProblemOrShareYour')}
+            placeholderTextColor="$muted"
+            value={message}
+            onChangeText={setMessage}
+            multiline
+            numberOfLines={4}
+            backgroundColor="$surface"
+            borderColor="$inputBorder"
+            borderRadius={14}
+          />
+          <Text fontSize={11} color="$muted">
+            {config.message_hint}
+          </Text>
+        </YStack>
 
-      {config.allow_media ? (
-        <MediaUploadField
-          value={mediaText}
-          onChange={setMediaText}
-          label={t('mweb.common.screenshotsOptional')}
-          folder="/feedback"
-          deviceOnly
-          pickerTitle={t('mweb.common.addScreenshots')}
-        />
-      ) : null}
-
-      {error || errorMessage ? (
-        <Text role="alert" testID="feedback-error" color="$danger" fontSize={12}>
-          {error || errorMessage}
-        </Text>
-      ) : null}
-
-      <DuncitButton
-        testID="feedback-submit"
-        label={submitting ? 'Sending…' : 'Send feedback'}
-        onPress={submit}
-        disabled={submitting}
-        size="lg"
-        fullWidth
-      />
-    </SurfaceCard>
+        {config.allow_media ? (
+          <MediaUploadField
+            value={mediaText}
+            onChange={setMediaText}
+            label={t('mweb.common.screenshotsOptional')}
+            folder="/feedback"
+            deviceOnly
+            pickerTitle={t('mweb.common.addScreenshots')}
+          />
+        ) : null}
+      </SurfaceCard>
+    </PinnedScroll>
   );
 }

@@ -122,6 +122,11 @@ describe('GiftCardSettingsCard', () => {
     expect(field(/^Minimum amount/).value).toBe('250');
     expect(field(/^Maximum amount/).value).toBe('10000');
     expect(field(/^Validity \(months\)/).value).toBe('12');
+    expect(field(/^Minimum amount/)).toHaveAccessibleDescription('The smallest amount a buyer may choose for a gift card.');
+    expect(field(/^Maximum amount/)).toHaveAccessibleDescription('The largest amount a buyer may choose for a gift card.');
+    expect(field(/^Validity \(months\)/)).toHaveAccessibleDescription(
+      'How many months a gift card can be used after it is issued. Up to 60.',
+    );
     expect(screen.getByRole('button', { name: 'Save policy' })).toBeDisabled();
 
     fireEvent.change(field(/^Amount presets/), { target: { value: '500, 1500' } });

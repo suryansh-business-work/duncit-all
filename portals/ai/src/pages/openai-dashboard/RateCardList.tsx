@@ -65,7 +65,7 @@ export default function RateCardList({ prices, onEdit }: Readonly<Props>) {
       <DuncitButton size="small" startIcon={<AddIcon />} onClick={() => onEdit(null)} sx={{ alignSelf: 'flex-start' }}>
         {t('ai.rateCard.addModel')}
       </DuncitButton>
-      <Stack spacing={1.25} divider={<Box sx={{ borderTop: '1px solid', borderColor: 'divider' }} />}>
+      <Stack spacing={1.5} divider={<Box sx={{ borderTop: '1px solid', borderColor: 'divider' }} />}>
         {prices.map((price) => (
           <RateRow
             key={price.id}

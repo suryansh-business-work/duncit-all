@@ -53,7 +53,7 @@ export function PoliciesScreen() {
                     alignItems="center"
                     gap={12}
                     paddingHorizontal={16}
-                    paddingVertical={14}
+                    paddingVertical={spacing.md}
                     borderTopWidth={index === 0 ? 0 : 1}
                     borderTopColor="$borderColor"
                     pressStyle={PRESS_STYLE.row}

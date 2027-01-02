@@ -29,13 +29,13 @@ export default function ClubPreviewCard({ model }: Readonly<{ model: ClubPreview
           <PreviewMedia media={model.media[0]} title={model.name} height={154} />
         </Box>
       </Box>
-      <CardContent sx={{ pt: 0.75, '&:last-child': { pb: 1.5 } }}>
+      <CardContent sx={{ pt: 1, '&:last-child': { pb: 1.5 } }}>
         <Stack
           direction="row"
-          spacing={0.75}
+          spacing={1}
           sx={{
             alignItems: "center",
-            mb: 0.75
+            mb: 1
           }}>
           <Typography variant="subtitle1" sx={{ flex: 1, fontWeight: 700, lineHeight: 1.15 }} noWrap>
             {model.name}
@@ -43,7 +43,7 @@ export default function ClubPreviewCard({ model }: Readonly<{ model: ClubPreview
           {model.isVerified && <VerifiedIcon color="primary" sx={{ fontSize: 18 }} />}
         </Stack>
         {model.categoryText && (
-          <Chip size="small" label={model.categoryText} sx={{ mb: 0.75, fontWeight: 700 }} />
+          <Chip size="small" label={model.categoryText} sx={{ mb: 1, fontWeight: 700 }} />
         )}
         {model.description && (
           <Typography

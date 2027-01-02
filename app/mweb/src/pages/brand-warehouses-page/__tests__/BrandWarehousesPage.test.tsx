@@ -67,6 +67,8 @@ describe('BrandWarehousesPage', () => {
     expect(screen.getByTestId('brand-warehouse-shiprocket-w2')).toHaveTextContent('Awaiting verification in ShipRocket');
     expect(screen.getByTestId('brand-warehouse-error-w2')).toHaveTextContent('phone verification');
     expect(screen.getByTestId('brand-warehouse-shiprocket-w3')).toHaveTextContent('Not in ShipRocket');
+    expect(screen.getByTestId('brand-warehouses-list').querySelectorAll('li')).toHaveLength(3);
+    expect(screen.getByTestId('brand-warehouses-review-notice')).toHaveTextContent(/approv/i);
     // One brand needs no picker.
     expect(screen.queryByTestId('brand-warehouses-brand')).toBeNull();
   });

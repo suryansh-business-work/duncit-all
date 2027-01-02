@@ -5,6 +5,7 @@ import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { formatMoney } from '@duncit/utils';
 import TwoToneHeading from '../../components/TwoToneHeading';
+import PinnedBottomBar, { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { CheckoutPaymentRow } from '../checkout-page/queries';
 import { AMOUNT_SX } from '../../utils/lineSx';
@@ -30,8 +31,12 @@ const CHECK_DISC_SX = {
   '& svg': { fontSize: 44 },
 } as const;
 
+/** A soft, ink-coloured action beside or under the main one. */
+const SOFT_SX = { bgcolor: 'action.hover' } as const;
+
 /** Purchase confirmation — emailed cards say to whose inbox; printed cards say
- * they are on their way to being printed and shipped, tracked in Orders. */
+ * they are on their way to being printed and shipped, tracked in Orders. Home
+ * and the next place to go are pinned to the foot. */
 export default function GiftCardSuccessCard({ payment, gift, recipientEmail, printed = false }: Readonly<GiftCardSuccessCardProps>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -39,9 +44,14 @@ export default function GiftCardSuccessCard({ payment, gift, recipientEmail, pri
     ? t('mweb.giftCards.successGiftBody', { vars: { email: recipientEmail } })
     : t('mweb.giftCards.successSelfBody');
   const body = printed ? t('mweb.giftCards.successPrintedBody') : emailBody;
+  const openTab = (tab: string) => () => navigate(`/gift-cards?selectedtab=${tab}`, { replace: true });
 
   return (
-    <Stack data-testid="gift-card-purchase-success" spacing={2.5} sx={{ maxWidth: 540, mx: 'auto', py: 3, textAlign: 'center' }}>
+    <Stack
+      data-testid="gift-card-purchase-success"
+      spacing={2.5}
+      sx={{ maxWidth: 540, mx: 'auto', pt: 3, pb: PINNED_BAR_ROOM, textAlign: 'center' }}
+    >
       <Box sx={CHECK_DISC_SX}>
         <CheckRoundedIcon />
       </Box>
@@ -71,31 +81,25 @@ export default function GiftCardSuccessCard({ payment, gift, recipientEmail, pri
           </Stack>
         </Stack>
       </Card>
-      <Stack spacing={1.25}>
+      {!printed && (
+        <DuncitButton data-testid="gift-card-success-orders" size="large" fullWidth color="inherit" sx={SOFT_SX} onClick={openTab('orders')}>
+          {t('mweb.giftCards.viewMyOrders')}
+        </DuncitButton>
+      )}
+      <PinnedBottomBar testId="gift-card-success-bar">
+        <DuncitButton data-testid="gift-card-success-home" size="large" color="inherit" sx={SOFT_SX} onClick={() => navigate('/')}>
+          {t('mweb.checkout.home')}
+        </DuncitButton>
         <DuncitButton
-          data-testid="gift-card-success-orders"
+          data-testid={printed ? 'gift-card-success-orders' : 'gift-card-success-my-cards'}
           variant="contained"
           size="large"
           fullWidth
-          onClick={() => navigate('/gift-cards?selectedtab=orders', { replace: true })}
+          onClick={openTab(printed ? 'orders' : 'mycards')}
         >
-          {t('mweb.giftCards.viewMyOrders')}
+          {printed ? t('mweb.giftCards.viewMyOrders') : t('mweb.giftCards.viewMyCards')}
         </DuncitButton>
-        {!printed && (
-          <DuncitButton
-            data-testid="gift-card-success-my-cards"
-            variant="outlined"
-            size="large"
-            fullWidth
-            onClick={() => navigate('/gift-cards?selectedtab=mycards', { replace: true })}
-          >
-            {t('mweb.giftCards.viewMyCards')}
-          </DuncitButton>
-        )}
-        <DuncitButton data-testid="gift-card-success-home" variant="outlined" size="large" fullWidth onClick={() => navigate('/')}>
-          {t('mweb.checkout.home')}
-        </DuncitButton>
-      </Stack>
+      </PinnedBottomBar>
     </Stack>
   );
 }

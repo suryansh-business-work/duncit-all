@@ -31,7 +31,7 @@ export default function PartyCard({ role, name, photo, fallbackIcon, details, ph
   return (
     <Card variant="outlined" data-testid={testId}>
       <CardContent>
-        <Stack spacing={1.25}>
+        <Stack spacing={1.5}>
           <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
             <Avatar alt="" src={photo ?? undefined} sx={{ width: 56, height: 56 }}>
               {fallbackIcon}

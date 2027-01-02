@@ -10,7 +10,7 @@ export const getRowId = (row: Named) => row.id;
 
 /** The name, with the description under it when there is one. */
 export const renderNameCell = (row: Named) => (
-  <Stack sx={{ gap: 0.25, py: 0.5, minWidth: 0 }}>
+  <Stack sx={{ gap: 0.5, py: 0.5, minWidth: 0 }}>
     <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>
       {row.name}
     </Typography>

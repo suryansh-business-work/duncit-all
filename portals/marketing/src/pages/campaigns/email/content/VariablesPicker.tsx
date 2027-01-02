@@ -27,7 +27,7 @@ export default function VariablesPicker() {
           vars: { example: writtenWithFallback('first_name', t('marketing.campaigns.email.fallbackWord')) },
         })}
       </Typography>
-      <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap' }}>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
         {(data?.emailCampaignVariables ?? []).map(({ name, sample }) => (
           <Tooltip key={name} title={sample ? t('marketing.campaigns.email.readsAs', { vars: { sample } }) : ''}>
             <Chip size="small" variant="outlined" clickable label={written(name)} onClick={() => copy(written(name))} sx={{ fontFamily: 'monospace' }} />

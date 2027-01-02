@@ -5,8 +5,9 @@ import CallMadeRoundedIcon from '@mui/icons-material/CallMadeRounded';
 import CallReceivedRoundedIcon from '@mui/icons-material/CallReceivedRounded';
 import { WalletLedgerRow } from '@duncit/ui';
 import { walletTransactionView, walletWithdrawalView } from '@duncit/utils';
-import SectionHeader from '../../components/SectionHeader';
+import GroupLabel from '../../components/GroupLabel';
 import { formatDate } from '../../utils/dateFormat';
+import CommissionInvoiceDownload from './CommissionInvoiceDownload';
 import PayoutStatementDownload from './PayoutStatementDownload';
 import { useLedgerFormat } from './useLedgerFormat';
 import WithdrawalPayoutRefs from './WithdrawalPayoutRefs';
@@ -39,7 +40,7 @@ export function WalletSection({
 }: Readonly<{ title: string; emptyText: string; testId?: string; children: ReactNode[] }>) {
   return (
     <Stack spacing={1.5} data-testid={testId}>
-      <SectionHeader testId={testId ? `${testId}-header` : undefined} title={title} />
+      <GroupLabel testId={testId ? `${testId}-header` : undefined} title={title} />
       <Card sx={{ px: 2, py: 0.5 }}>
         {children.length === 0 ? (
           <Typography variant="body2" sx={{ color: 'text.secondary', py: 1.5 }} data-testid={testId ? `${testId}-empty` : undefined}>
@@ -74,7 +75,7 @@ export function WithdrawalRow({ w, currency }: Readonly<{ w: any; currency: stri
 }
 
 /** One ledger line: what it was, its gross, deductions and net where recorded,
- * its reference, and the payout statement where one exists. */
+ * its reference, and the payout statement or commission invoice where one exists. */
 export function TxnRow({ txn, currency }: Readonly<{ txn: any; currency: string }>) {
   const format = useLedgerFormat(currency);
   const credit = txn.type === 'CREDIT';
@@ -85,6 +86,9 @@ export function TxnRow({ txn, currency }: Readonly<{ txn: any; currency: string 
       icon={<Box sx={DISC_SX}>{credit ? <CallReceivedRoundedIcon /> : <CallMadeRoundedIcon />}</Box>}
     >
       {txn.has_payout_statement ? <PayoutStatementDownload transactionId={txn.id} /> : null}
+      {txn.commission_invoice_release_id ? (
+        <CommissionInvoiceDownload transactionId={txn.id} releaseDocId={txn.commission_invoice_release_id} />
+      ) : null}
     </WalletLedgerRow>
   );
 }

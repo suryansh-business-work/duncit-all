@@ -52,7 +52,7 @@ export default function ConfidenceCard({ overview }: Props) {
             {t('tests.dashboard.confidence.empty')}
           </Typography>
         )}
-        <Stack spacing={1.75}>
+        <Stack spacing={2}>
           {overview.signals.map((s) => (
             <Meter
               key={s.signal}

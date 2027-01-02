@@ -10,7 +10,6 @@ import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { generateProductInvoicePdf, type ProductInvoiceLine } from '@services/payout/product-invoice.pdf';
 import { nextInvoiceNumber } from './finance.model';
 import { commissionChargeOf } from './commissionInvoice.service';
-import { logs } from '@observability/log';
 import { appDate } from '@utils/app-time';
 import { round2, toPaise } from '@utils/money';
 
@@ -19,6 +18,15 @@ const clampPct = (n: number) => Math.min(100, Math.max(0, Number(n) || 0));
 export interface SellerBucket {
   name: string;
   lines: ProductInvoiceLine[];
+}
+
+/** What one seller's approved release actually credited to their wallet. */
+export interface SellerPayment {
+  sellerId: string;
+  paid: number;
+  approvalType: 'FULL' | 'PARTIAL';
+  /** Why less than the request was paid; blank on a full approval. */
+  reason: string;
 }
 
 /**
@@ -112,7 +120,10 @@ function buildSellerBuckets(
   return bySeller;
 }
 
-async function sendSellerInvoice(sellerId: string, bucket: SellerBucket, pod: any, fs: any, tmpl: any, cur: string) {
+async function sendSellerInvoice(payment: SellerPayment, bucket: SellerBucket, pod: any, fs: any) {
+  const { sellerId } = payment;
+  const tmpl = fs.invoice_templates.product;
+  const cur = fs.currency_symbol;
   // The phone fields are selected because this seller now also gets a
   // WhatsApp: the funnel reads the number off this document, so a narrower
   // projection skips every send silently.
@@ -175,9 +186,9 @@ async function sendSellerInvoice(sellerId: string, bucket: SellerBucket, pod: an
       duncit_label: 'Duncit Commission',
       duncit_amount: `${cur}${commission_total.toFixed(2)}`,
       payout_label: 'Your Payout',
-      payout_amount: `${cur}${payable.toFixed(2)}`,
-      approval_type: 'FULL',
-      reason: tmpl.note ?? '',
+      payout_amount: `${cur}${payment.paid.toFixed(2)}`,
+      approval_type: payment.approvalType,
+      reason: payment.reason || tmpl.note,
     },
     attachments: [
       {
@@ -198,7 +209,7 @@ async function sendSellerInvoice(sellerId: string, bucket: SellerBucket, pod: an
       invoice_no,
       appDate(invoice_date),
       // The money template prints the rupee sign itself.
-      payable.toFixed(2),
+      payment.paid.toFixed(2),
     ],
   });
 }
@@ -233,23 +244,11 @@ export async function computeSellerPayoutsForPod(pod: any, fs: any): Promise<Map
   return buildSellerBuckets(requests, byId, brandPctById, soldByProduct, fs);
 }
 
-/** On pod completion, email each product seller an invoice for their products
- * sold on the pod (gross − Duncit commission = net payout). Best-effort. */
-export async function sendProductInvoicesForPod(pod: any, fs: any) {
-  const bySeller = await computeSellerPayoutsForPod(pod, fs);
-  if (bySeller.size === 0) return;
-
-  const tmpl = fs.invoice_templates.product;
-  const cur = fs.currency_symbol;
-  for (const [sellerId, bucket] of bySeller) {
-    try {
-      await sendSellerInvoice(sellerId, bucket, pod, fs, tmpl, cur);
-    } catch (e) {
-      logs.server.warn('productInvoice', 'sendProductInvoicesForPod', {
-        error: e,
-        msg: 'failed',
-        sellerId,
-      });
-    }
-  }
+/**
+ * One seller's product invoice (gross − Duncit commission = net payout) and the
+ * "payment sent" message, raised once their payout has really been paid.
+ */
+export async function sendSellerPayoutInvoice(pod: any, fs: any, payment: SellerPayment) {
+  const bucket = (await computeSellerPayoutsForPod(pod, fs)).get(payment.sellerId);
+  if (bucket) await sendSellerInvoice(payment, bucket, pod, fs);
 }

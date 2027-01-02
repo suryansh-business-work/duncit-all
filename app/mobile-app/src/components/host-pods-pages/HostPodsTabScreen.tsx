@@ -11,6 +11,7 @@ import {
 } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { EmptyState } from '@/components/EmptyState';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { PillTabs } from '@/components/PillTabs';
@@ -96,29 +97,25 @@ export function HostPodsTabScreen({
     );
   } else if (list.failed) {
     body = (
-      <YStack gap={12} paddingVertical={16} alignItems="center" testID={`${testID}-error`}>
-        <Text fontSize={15} color="$danger" textAlign="center">
-          {t('studioMenu.pods.loadFailed')}
-        </Text>
-        <DuncitButton
-          label={t('studioMenu.pods.retry')}
-          variant="outline"
-          onPress={() => fireAndForget(list.reload())}
-        />
-      </YStack>
+      <EmptyState
+        testID={`${testID}-error`}
+        icon="error-outline"
+        title={t('studioMenu.pods.loadFailed')}
+        actionLabel={t('studioMenu.pods.retry')}
+        actionTestID={`${testID}-retry`}
+        onAction={() => fireAndForget(list.reload())}
+      />
     );
   } else if (list.rows.length === 0) {
     body = (
-      <YStack gap={12} paddingVertical={16} alignItems="center" testID={`${testID}-empty`}>
-        <Text fontSize={15} color="$muted" textAlign="center">
-          {t(tab.emptyKey)}
-        </Text>
-        <DuncitButton
-          label={t('studioMenu.pods.createFirst')}
-          variant="outline"
-          onPress={() => navigation.navigate('CreatePod')}
-        />
-      </YStack>
+      <EmptyState
+        testID={`${testID}-empty`}
+        icon="event"
+        title={t(tab.emptyKey)}
+        actionLabel={t('studioMenu.pods.createFirst')}
+        actionTestID={`${testID}-create-first`}
+        onAction={() => navigation.navigate('CreatePod')}
+      />
     );
   } else {
     // One card per pod.
@@ -141,7 +138,7 @@ export function HostPodsTabScreen({
     <StackScreen header title={title} testID={testID}>
       <RefreshScrollView showsVerticalScrollIndicator={false}>
         <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
-          {createAtEnd ? null : createButton}
+          {createAtEnd || empty ? null : createButton}
           {before}
           {tabs.length > 1 ? (
             <PillTabs

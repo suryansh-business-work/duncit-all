@@ -55,7 +55,7 @@ export default function MessageReactions({ reactions, meId, nameOf, onReact }: R
       spacing={0.5}
       sx={{
         alignItems: "center",
-        mt: 0.25,
+        mt: 0.5,
         flexWrap: 'wrap'
       }}>
       {groups.map(({ emoji, users }) => (
@@ -68,20 +68,20 @@ export default function MessageReactions({ reactions, meId, nameOf, onReact }: R
             label={`${emoji} ${users.length}`}
             aria-label={`${emoji} from ${users.map(nameOf).join(', ')}`}
             aria-pressed={users.includes(meId)}
-            sx={{ height: 22, fontSize: 12, '& .MuiChip-label': { px: 0.75 } }}
+            sx={{ height: 22, fontSize: 12, '& .MuiChip-label': { px: 1 } }}
           />
         </Tooltip>
       ))}
 
       {/* Revealed by the bubble's hover rule, so a quiet thread stays quiet. */}
-      <Box className="staff-reaction-picker" sx={{ display: 'flex', alignItems: 'center', gap: 0.25 }}>
+      <Box className="staff-reaction-picker" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
         {QUICK_REACTIONS.map((emoji) => (
           <DuncitIconButton
             key={emoji}
             size="small"
             onClick={() => onReact(emoji)}
             aria-label={`React ${emoji}`}
-            sx={{ p: 0.25, fontSize: 15, lineHeight: 1 }}
+            sx={{ p: 0.5, fontSize: 15, lineHeight: 1 }}
           >
             {emoji}
           </DuncitIconButton>
@@ -91,7 +91,7 @@ export default function MessageReactions({ reactions, meId, nameOf, onReact }: R
             size="small"
             onClick={(event) => setAnchor(event.currentTarget)}
             aria-label={t('shell.chat.actions.moreReactions')}
-            sx={{ p: 0.25 }}
+            sx={{ p: 0.5 }}
           >
             <AddReactionOutlinedIcon sx={{ fontSize: 15 }} />
           </DuncitIconButton>
@@ -105,7 +105,7 @@ export default function MessageReactions({ reactions, meId, nameOf, onReact }: R
         anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
         transformOrigin={{ vertical: 'bottom', horizontal: 'left' }}
       >
-        <Box sx={{ p: 1, display: 'flex', flexWrap: 'wrap', gap: 0.25, width: 216 }}>
+        <Box sx={{ p: 1, display: 'flex', flexWrap: 'wrap', gap: 0.5, width: 216 }}>
           {MORE_EMOJI.map((emoji) => (
             <DuncitIconButton
               key={emoji}

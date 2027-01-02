@@ -38,7 +38,7 @@ interface Props {
 export function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly<Props>) {
   const { t } = useTranslation();
   const fmt = useDateFormat();
-  const { color: ink, danger } = useThemeColors();
+  const { color: ink, danger, primary } = useThemeColors();
   const [dates, setDates] = useState<string[]>([...holidays]);
   const [picked, setPicked] = useState<Date | null>(null);
   const [saving, setSaving] = useState(false);
@@ -109,22 +109,19 @@ export function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly<Props>)
           {t('partners.registerVenuePage.noLeaveDatesYet')}
         </Text>
       ) : (
-        <XStack flexWrap="wrap" gap={8} testID="venue-leaves-list">
-          {dates.map((date) => (
+        <YStack testID="venue-leaves-list">
+          {dates.map((date, index) => (
             <XStack
               key={date}
               testID={`venue-leaves-date-${date}`}
               alignItems="center"
-              gap={6}
-              paddingLeft={12}
-              paddingRight={4}
-              paddingVertical={4}
-              borderRadius={999}
-              borderWidth={1}
-              borderColor="$danger"
+              gap={12}
+              minHeight={48}
+              borderTopWidth={index > 0 ? 1 : 0}
+              borderColor="$borderColor"
             >
-              <MaterialIcons name="event-busy" size={16} color={danger} />
-              <Text fontSize={13} color="$danger">
+              <MaterialIcons name="event-busy" size={20} color={primary} />
+              <Text flex={1} fontSize={14} fontWeight="600" color="$color">
                 {fmt.formatDay(date)}
               </Text>
               <XStack
@@ -134,14 +131,14 @@ export function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly<Props>)
                   vars: { date: fmt.formatDay(date) },
                 })}
                 hitSlop={8}
-                padding={4}
+                padding={8}
                 onPress={() => setDates((current) => toggleDayKey(current, date))}
               >
-                <MaterialIcons name="close" size={16} color={danger} />
+                <MaterialIcons name="close" size={18} color={danger} />
               </XStack>
             </XStack>
           ))}
-        </XStack>
+        </YStack>
       )}
       {feedback ? (
         <Text

@@ -278,6 +278,8 @@ export const financeTypeDefs = /* GraphQL */ `
     currency_symbol: String!
     dummy_mode: Boolean!
     razorpay_enabled: Boolean!
+    "The GST percents a product listing can carry: Finance's slabs and shop category rates, lowest first."
+    product_gst_rates: [Float!]!
   }
 
   input UpdateFinanceSettingsInput {

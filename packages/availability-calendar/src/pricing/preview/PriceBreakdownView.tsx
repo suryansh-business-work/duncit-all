@@ -119,7 +119,7 @@ const DIVIDED = new Set(['venue-price', 'quoted', 'total']);
 function LineRow({ line }: Readonly<{ line: Line }>) {
   return (
     <Stack>
-      {DIVIDED.has(line.id) ? <Divider sx={{ mb: 0.75 }} /> : null}
+      {DIVIDED.has(line.id) ? <Divider sx={{ mb: 1 }} /> : null}
       <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }} data-testid={`price-line-${line.id}`}>
         <Typography variant="body2" sx={{ color: line.tone ?? 'text.primary', fontWeight: line.strong ? 800 : 400 }}>
           {line.label}
@@ -148,7 +148,7 @@ export default function PriceBreakdownView({
       ? { id: 'deposit', label: t('venuePricing.breakdown.deposit'), amount: rupees(breakdown.deposit), tone: 'text.secondary' }
       : null;
   return (
-    <Stack spacing={0.75} data-testid="price-breakdown" aria-live="polite">
+    <Stack spacing={1} data-testid="price-breakdown" aria-live="polite">
       {lines.map((line) => (
         <LineRow key={line.id} line={line} />
       ))}

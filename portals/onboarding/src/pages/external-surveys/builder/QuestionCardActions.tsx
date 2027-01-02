@@ -21,7 +21,7 @@ export default function QuestionCardActions({ index, total, onMove, onDuplicate,
   const { t } = useTranslation();
   const vars = { vars: { n: index + 1 } };
   return (
-    <Stack direction="row" spacing={0.25}>
+    <Stack direction="row" spacing={0.5}>
       <DuncitIconButton size="small" aria-label={t(`${K}.moveUp`, vars)} disabled={index === 0} onClick={() => onMove(index, index - 1)} data-testid={`question-up-${index}`}>
         <ArrowUpwardIcon fontSize="small" />
       </DuncitIconButton>

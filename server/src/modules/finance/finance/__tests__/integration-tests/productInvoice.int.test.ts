@@ -4,7 +4,7 @@ jest.mock('@services/payout/product-invoice.pdf', () => ({
 }));
 
 import { Types } from 'mongoose';
-import { sendProductInvoicesForPod } from '../../productInvoice.service';
+import { sendSellerPayoutInvoice, type SellerPayment } from '../../productInvoice.service';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
@@ -35,6 +35,15 @@ async function seedSeller(email: string | null) {
     profile: { first_name: 'Seller' },
   });
 }
+
+/** The approved release the invoice is raised for. */
+const paidTo = (sellerId: unknown, paid: number, over: Partial<SellerPayment> = {}): SellerPayment => ({
+  sellerId: String(sellerId),
+  paid,
+  approvalType: 'FULL',
+  reason: '',
+  ...over,
+});
 
 async function seedProduct(overrides: Record<string, unknown>) {
   return InventoryProductModel.create({
@@ -74,9 +83,9 @@ beforeEach(() => {
   mockPdf.mockClear();
 });
 
-describe('sendProductInvoicesForPod (brand → product → default commission chain)', () => {
-  it('does nothing for pods without product requests', async () => {
-    await sendProductInvoicesForPod({ pod_title: 'Empty', product_requests: [] }, financeSettings);
+describe('sendSellerPayoutInvoice (brand → product → default commission chain)', () => {
+  it('sends nothing to a seller who sold nothing on the pod', async () => {
+    await sendSellerPayoutInvoice({ pod_title: 'Empty', product_requests: [] }, financeSettings, paidTo(new Types.ObjectId(), 10));
     expect(mockSend).not.toHaveBeenCalled();
   });
 
@@ -115,9 +124,9 @@ describe('sendProductInvoicesForPod (brand → product → default commission ch
       { product_id: withBrand._id as Types.ObjectId, name: 'A', qty: 1, unit_cost: 100 },
       { product_id: productPct._id as Types.ObjectId, name: 'B', qty: 1, unit_cost: 100 },
     ]);
-    await sendProductInvoicesForPod(pod, financeSettings);
+    await sendSellerPayoutInvoice(pod, financeSettings, paidTo(seller._id, 172));
 
-    expect(mockSend).toHaveBeenCalledTimes(1); // one seller bucket
+    expect(mockSend).toHaveBeenCalledTimes(1);
     const pdfArgs = mockPdf.mock.calls[0][0];
     const lineA = pdfArgs.items.find((l: any) => l.name === 'A');
     const lineB = pdfArgs.items.find((l: any) => l.name === 'B');
@@ -148,13 +157,14 @@ describe('sendProductInvoicesForPod (brand → product → default commission ch
 
     const podId = new Types.ObjectId();
     await seedSale(podId, [{ product_id: rawId, name: 'Legacy', qty: 2, unit_cost: 100 }]);
-    await sendProductInvoicesForPod(
+    await sendSellerPayoutInvoice(
       {
         _id: podId,
         pod_title: 'Legacy Pod',
         product_requests: [{ product_id: rawId, product_name: 'Legacy', quantity: 2, unit_cost: 100 }],
       },
-      financeSettings
+      financeSettings,
+      paidTo(noEmail._id, 190)
     );
     // Seller has no email → invoice skipped entirely.
     expect(mockSend).not.toHaveBeenCalled();
@@ -165,13 +175,14 @@ describe('sendProductInvoicesForPod (brand → product → default commission ch
       { _id: rawId },
       { $set: { listing_submitted_by_id: String(seller._id) } }
     );
-    await sendProductInvoicesForPod(
+    await sendSellerPayoutInvoice(
       {
         _id: podId,
         pod_title: 'Legacy Pod',
         product_requests: [{ product_id: rawId, product_name: 'Legacy', quantity: 2, unit_cost: 100 }],
       },
-      financeSettings
+      financeSettings,
+      paidTo(seller._id, 190)
     );
     expect(mockSend).toHaveBeenCalledTimes(1);
     const pdfArgs = mockPdf.mock.calls[0][0];
@@ -180,23 +191,27 @@ describe('sendProductInvoicesForPod (brand → product → default commission ch
     expect(pdfArgs.items[0].commission).toBe(10);
   });
 
-  it('swallows per-seller failures (best-effort)', async () => {
+  it('hands a mail failure to its caller', async () => {
     const seller = await seedSeller(`seller${++seq}@x.com`);
     const product = await seedProduct({
       commission_pct: 10,
       listing_submitted_by_id: String(seller._id),
       listing_submitted_by_name: 'Seller',
     });
+    const podId = new Types.ObjectId();
+    await seedSale(podId, [{ product_id: product._id as Types.ObjectId, name: 'X', qty: 1, unit_cost: 50 }]);
     mockSend.mockRejectedValueOnce(new Error('smtp down'));
     await expect(
-      sendProductInvoicesForPod(
+      sendSellerPayoutInvoice(
         {
+          _id: podId,
           pod_title: 'Flaky Pod',
           product_requests: [{ product_id: product._id, product_name: 'X', quantity: 1, unit_cost: 50, total_cost: 50 }],
         },
-        financeSettings
+        financeSettings,
+        paidTo(seller._id, 45)
       )
-    ).resolves.toBeUndefined();
+    ).rejects.toThrow('smtp down');
   });
 
   it.each([
@@ -217,7 +232,9 @@ describe('sendProductInvoicesForPod (brand → product → default commission ch
     const podId = new Types.ObjectId();
     await seedSale(podId, [{ product_id: product._id as Types.ObjectId, name: 'A', qty: 2, unit_cost: 100 }]);
 
-    await sendProductInvoicesForPod(
+    // Less than the invoice's own figure, as when tax is withheld from the credit.
+    const paid = payable - 1;
+    await sendSellerPayoutInvoice(
       {
         _id: podId,
         pod_title: 'Taxed Pod',
@@ -232,7 +249,8 @@ describe('sendProductInvoicesForPod (brand → product → default commission ch
           commission_sac: '998599',
           commission_gst_on_top: onTop,
         },
-      }
+      },
+      paidTo(seller._id, paid, { approvalType: 'PARTIAL', reason: 'Tax withheld' })
     );
 
     expect(mockPdf.mock.calls[0][0]).toMatchObject({
@@ -242,7 +260,9 @@ describe('sendProductInvoicesForPod (brand → product → default commission ch
     });
     expect(mockSend.mock.calls[0][0].vars).toMatchObject({
       gst_amount: `₹${commissionGst.toFixed(2)}`,
-      payout_amount: `₹${payable.toFixed(2)}`,
+      payout_amount: `₹${paid.toFixed(2)}`,
+      approval_type: 'PARTIAL',
+      reason: 'Tax withheld',
     });
   });
 });

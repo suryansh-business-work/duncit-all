@@ -52,7 +52,7 @@ export function MemberSection({ txn }: Readonly<Pick<Props, 'txn'>>) {
 /** The pods a payment touched, one per line — a shop cart can span several. */
 function PodList({ txn }: Readonly<Pick<Props, 'txn'>>) {
   return (
-    <Stack spacing={0.25}>
+    <Stack spacing={0.5}>
       {txn.pods.map((pod) => (
         <Typography key={pod.id} variant="body2">
           {`${pod.title} · ${pod.slug}`}

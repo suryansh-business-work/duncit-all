@@ -45,13 +45,13 @@ function PayoutRow({ payout, symbol }: Readonly<{ payout: VenuePayout; symbol: s
   const payable =
     payout.approved_amount ?? payout.breakdown?.payout_amount ?? payout.amount_requested;
   return (
-    <YStack gap={6} paddingHorizontal={16} paddingVertical={14}>
+    <YStack gap={spacing.sm} paddingHorizontal={16} paddingVertical={spacing.md}>
       <XStack alignItems="center" gap={8}>
         <Text flex={1} fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
           {payout.pod_title}
         </Text>
         <XStack
-          paddingHorizontal={10}
+          paddingHorizontal={spacing.sm}
           paddingVertical={4}
           borderRadius={999}
           backgroundColor={STATUS_TONE[payout.status] ?? '$muted'}

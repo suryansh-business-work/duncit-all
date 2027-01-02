@@ -21,7 +21,7 @@ export default function PreviewPane({ title, hint, blocks }: Readonly<PreviewPan
   return (
     <Stack spacing={2}>
       <Box>
-        <Stack direction="row" spacing={0.75} sx={{
+        <Stack direction="row" spacing={1} sx={{
           alignItems: "center"
         }}>
           <VisibilityIcon fontSize="small" color="action" />

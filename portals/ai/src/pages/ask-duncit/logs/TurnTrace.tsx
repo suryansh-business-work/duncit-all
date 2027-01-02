@@ -19,7 +19,7 @@ function Section({ title, hint, children }: Readonly<{ title: string; hint?: str
           {hint}
         </Typography>
       )}
-      <Stack sx={{ gap: 0.75, mt: 0.5 }}>{children}</Stack>
+      <Stack sx={{ gap: 1, mt: 0.5 }}>{children}</Stack>
     </Box>
   );
 }
@@ -64,7 +64,7 @@ export default function TurnTrace({ detail }: Readonly<{ detail: TurnDetail }>) 
         hint={traced ? t('ai.askDuncit.turn.contextHint', { vars: { tools: detail.tools_available, rounds: detail.rounds } }) : undefined}
       >
         {!traced && <Quiet>{t('ai.askDuncit.turn.noTrace')}</Quiet>}
-        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
           {detail.trace_context.map((part) => (
             <Chip key={part.key} size="small" variant="outlined" label={`${t(sourceKey(part.key))} · ${t('ai.askDuncit.turn.chars', { vars: { count: part.chars } })}`} />
           ))}

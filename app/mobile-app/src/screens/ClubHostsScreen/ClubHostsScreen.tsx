@@ -10,7 +10,6 @@ import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { LoadMoreButton } from '@/components/club-admin/LoadMoreButton';
-import { RowDivider } from '@/components/club-admin/NavRow';
 import { ClubHostRow } from '@/components/club-admin/hosts/ClubHostRow';
 import { InactiveHostsNotice } from '@/components/club-admin/hosts/InactiveHostsNotice';
 import { SearchPill } from '@/components/pod-list/SearchPill';
@@ -97,23 +96,24 @@ export function ClubHostsScreen() {
               {t('clubAdmin.hosts.noHosts')}
             </Text>
           ) : null}
-          {hosts.rows.length > 0 ? (
-            <SurfaceCard padding={0} overflow="hidden">
-              {hosts.rows.map((host, index) => (
-                <RiseItem key={host.user_id} index={index}>
-                  {index > 0 ? <RowDivider /> : null}
-                  <ClubHostRow
-                    host={host}
-                    lastPod={host.last_pod_at ? formatDate(host.last_pod_at) : ''}
-                    testID={`club-host-${host.user_id}`}
-                    onOpen={() =>
-                      navigation.navigate('ClubHostDetail', { clubId, userId: host.user_id })
-                    }
-                  />
-                </RiseItem>
-              ))}
-            </SurfaceCard>
-          ) : null}
+          {hosts.rows.map((host, index) => (
+            <RiseItem key={host.user_id} index={index}>
+              <SurfaceCard
+                testID={`club-host-${host.user_id}-card`}
+                padding={0}
+                borderColor={host.is_inactive ? '$warning' : '$cardBorder'}
+              >
+                <ClubHostRow
+                  host={host}
+                  lastPod={host.last_pod_at ? formatDate(host.last_pod_at) : ''}
+                  testID={`club-host-${host.user_id}`}
+                  onOpen={() =>
+                    navigation.navigate('ClubHostDetail', { clubId, userId: host.user_id })
+                  }
+                />
+              </SurfaceCard>
+            </RiseItem>
+          ))}
           {hosts.hasMore ? (
             <LoadMoreButton
               testID="club-hosts-more"

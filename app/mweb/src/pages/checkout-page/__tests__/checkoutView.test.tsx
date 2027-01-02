@@ -117,19 +117,20 @@ describe('OrderSummaryCard totals', () => {
   it('says one seat in the singular and shows the plain ticket price', () => {
     render(<OrderSummaryCard pod={null} breakup={breakup} seats={1} unitAmount={500} />);
     expect(screen.getByTestId('order-summary-seats')).toHaveTextContent(fallbackT('mweb.checkout.seatsOne'));
-    expect(screen.getByText(fallbackT('mweb.checkout.ticketPrice'))).toBeInTheDocument();
+    // The card's line, and the same line heading the price details.
+    expect(screen.getAllByText(fallbackT('mweb.checkout.ticketPrice'))).toHaveLength(2);
   });
 
   it('shows the per-seat multiplier when several seats are bought at a known unit price', () => {
     render(<OrderSummaryCard pod={null} breakup={breakup} seats={3} unitAmount={400} />);
     expect(screen.getByTestId('order-summary-seats')).toHaveTextContent(fallbackT('mweb.checkout.seatsMany', { count: 3 }));
-    expect(screen.getByText(fallbackT('mweb.checkout.ticketMultiplier', { vars: { price: '₹400.00', seats: 3 } }))).toBeInTheDocument();
-    expect(screen.getByText('₹1200.00')).toBeInTheDocument();
+    expect(screen.getAllByText(fallbackT('mweb.checkout.ticketMultiplier', { vars: { price: '₹400.00', seats: 3 } }))).toHaveLength(2);
+    expect(screen.getAllByText('₹1200.00')).toHaveLength(2);
   });
 
   it('shows the plain ticket line for several seats when the unit price is unknown', () => {
     render(<OrderSummaryCard pod={null} breakup={breakup} seats={3} unitAmount={0} />);
-    expect(screen.getByText(fallbackT('mweb.checkout.ticketPrice'))).toBeInTheDocument();
+    expect(screen.getAllByText(fallbackT('mweb.checkout.ticketPrice'))).toHaveLength(2);
   });
 
   it('adds the round-off and rented items into the total payable, and shows the round-off row', () => {

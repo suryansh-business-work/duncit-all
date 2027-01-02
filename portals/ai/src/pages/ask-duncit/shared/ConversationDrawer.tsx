@@ -51,7 +51,7 @@ export default function ConversationDrawer({ conversationId, onClose, pollMs }: 
               </Stack>
               <Divider />
               {detail.messages.map((m) => (
-                <Box key={m.id} sx={{ p: 1.25, borderRadius: 1.5, bgcolor: m.role === 'user' ? 'action.hover' : 'background.paper', border: 1, borderColor: 'divider' }}>
+                <Box key={m.id} sx={{ p: 1.5, borderRadius: 1.5, bgcolor: m.role === 'user' ? 'action.hover' : 'background.paper', border: 1, borderColor: 'divider' }}>
                   <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     {`${m.role} · ${formatDateTime(m.created_at)} · ${m.status}${m.model ? ` · ${m.model} · ${m.tokens} · ${m.latency_ms} ms` : ''}${m.confidence === null ? '' : ` · ${Math.round(m.confidence * 100)}%`}`}
                   </Typography>

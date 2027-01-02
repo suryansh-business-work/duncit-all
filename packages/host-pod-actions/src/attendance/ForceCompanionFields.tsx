@@ -26,9 +26,9 @@ export default function ForceCompanionFields({ control, labels, seats }: Readonl
   if (fields.length === 0) return null;
 
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1.5}>
       <Divider />
-      <Stack spacing={0.25}>
+      <Stack spacing={0.5}>
         <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
           {labels.forceCompanionsTitle}
         </Typography>
@@ -38,7 +38,7 @@ export default function ForceCompanionFields({ control, labels, seats }: Readonl
       </Stack>
 
       {fields.map((field, index) => (
-        <Stack key={field.id} spacing={0.75} data-testid={`force-companion-${index}`}>
+        <Stack key={field.id} spacing={1} data-testid={`force-companion-${index}`}>
           <Controller
             control={control}
             name={`companions.${index}.name`}

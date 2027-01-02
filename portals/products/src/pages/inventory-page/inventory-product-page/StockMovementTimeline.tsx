@@ -49,7 +49,7 @@ export default function StockMovementTimeline({ movements, loading }: Readonly<S
             size="small"
             label={m.type}
             color={movementColor[m.type] ?? 'default'}
-            sx={{ flexShrink: 0, mt: 0.25 }}
+            sx={{ flexShrink: 0, mt: 0.5 }}
           />
           <Box sx={{ flex: 1 }}>
             <Typography variant="body2">

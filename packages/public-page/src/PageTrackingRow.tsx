@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Box, Dialog, DialogContent, IconButton } from '@mui/material';
 import CloseRounded from '@mui/icons-material/CloseRounded';
 import InsightsRounded from '@mui/icons-material/InsightsRounded';
@@ -20,6 +20,7 @@ const SUMMARY_KEYS = ['clicks', 'paid'];
 export function PageTrackingRow({ insights, days, onDaysChange }: Readonly<Props>) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const titleId = useId();
   const summary = publicPageTiles(insights)
     .filter((tile) => SUMMARY_KEYS.includes(tile.key))
     .map((tile) => `${t(tile.labelKey)} ${tile.value}`)
@@ -38,9 +39,12 @@ export function PageTrackingRow({ insights, days, onDaysChange }: Readonly<Props
         fullScreen
         open={open}
         onClose={() => setOpen(false)}
-        aria-label={t('publicPage.stats.title')}
+        aria-labelledby={titleId}
       >
         <DialogContent>
+          <span id={titleId} hidden>
+            {t('publicPage.stats.title')}
+          </span>
           <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
             <IconButton
               aria-label={t('shell.common.close')}

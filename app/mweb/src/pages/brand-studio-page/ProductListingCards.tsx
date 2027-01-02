@@ -1,4 +1,4 @@
-import { Box, ButtonBase, Divider, Stack, Typography } from '@mui/material';
+import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import Inventory2RoundedIcon from '@mui/icons-material/Inventory2Rounded';
 import {
   DeletionStateChip,
@@ -49,12 +49,11 @@ export default function ProductListingCards({ brandId, canManageProducts, onEdit
         onRetry={desk.retry}
         testId="product-listing"
       >
-        <Box component="ul" sx={{ ...SURFACE_SX, overflow: 'hidden', listStyle: 'none', m: 0, p: 0 }}>
-          {desk.rows.map((product, index) => {
+        <Stack component="ul" data-testid="product-listing-cards-list" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+          {desk.rows.map((product) => {
             const request = manager.deletionFor(product);
             return (
-              <Box component="li" key={product.id} data-testid={`product-listing-${product.id}`}>
-                {index > 0 && <Divider />}
+              <Box component="li" key={product.id} sx={SURFACE_SX} data-testid={`product-listing-${product.id}`}>
                 <Stack spacing={1.25} sx={{ px: 2, py: 1.5 }}>
                   <Stack direction="row" sx={{ gap: 1, alignItems: 'flex-start' }}>
                     <ButtonBase
@@ -68,7 +67,7 @@ export default function ProductListingCards({ brandId, canManageProducts, onEdit
                   <Stack direction="row" sx={{ gap: 0.75, flexWrap: 'wrap', alignItems: 'center' }}>
                     <ListingStatus product={product} />
                     {request && <DeletionStateChip request={request} />}
-                    <Typography variant="body2" sx={{ fontWeight: 700 }}>{formatINR(Number(product.unit_cost ?? 0))}</Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 700, ml: 'auto' }}>{formatINR(Number(product.unit_cost ?? 0))}</Typography>
                   </Stack>
                   {/* Keyed by the saved count: a fresh answer replaces what was typed. */}
                   <QuantityCell key={product.inventory_count ?? 0} product={product} disabled={manager.quantityLocked} onSave={manager.saveQuantity} />
@@ -79,7 +78,7 @@ export default function ProductListingCards({ brandId, canManageProducts, onEdit
               </Box>
             );
           })}
-        </Box>
+        </Stack>
         <DeskPager page={desk.page} pages={desk.pages} onPage={desk.setPage} testId="product-listing-pager" />
       </DeskBody>
       {manager.dialogs}

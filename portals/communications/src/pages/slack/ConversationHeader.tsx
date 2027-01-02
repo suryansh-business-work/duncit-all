@@ -26,12 +26,12 @@ export default function ConversationHeader({ channel }: Readonly<{ channel: Slac
       sx={{
         alignItems: "center",
         px: 2,
-        py: 1.25,
+        py: 1.5,
         borderBottom: 1,
         borderColor: 'divider'
       }}>
       <Stack sx={{ flex: 1, minWidth: 0 }}>
-        <Stack direction="row" spacing={0.75} sx={{
+        <Stack direction="row" spacing={1} sx={{
           alignItems: "center"
         }}>
           {channel.is_private ? (

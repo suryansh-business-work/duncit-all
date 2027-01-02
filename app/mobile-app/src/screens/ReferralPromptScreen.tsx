@@ -3,14 +3,13 @@ import { Input, Text, YStack } from 'tamagui';
 import { REFERRAL_CODE } from '@duncit/regex';
 
 import { AuthScaffold } from '@/components/AuthScaffold';
+import { DuncitButton } from '@/components/DuncitButton';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { useReferral } from '@/hooks/useReferral';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useAuthStore } from '@/stores/auth.store';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { fireAndForget } from '@/utils/fire-and-forget';
-import { TEXT_TARGET } from '@/utils/hit-slop';
 
 /**
  * The referral question for accounts Google finished on its own. mWeb's twin.
@@ -77,20 +76,15 @@ export function ReferralPromptScreen() {
           disabled={!trimmed || malformed}
           onPress={() => fireAndForget(apply())}
         />
-        <Text
-          pressStyle={PRESS_STYLE.inline}
+        <DuncitButton
           testID="referral-prompt-skip"
-          role="button"
-          aria-label={t('mweb.referral.skip')}
+          label={t('mweb.referral.skip')}
+          variant="soft"
+          tone="neutral"
+          size="lg"
+          fullWidth
           onPress={dismiss}
-          textAlign="center"
-          fontSize={14}
-          fontWeight="600"
-          color="$accent"
-          {...TEXT_TARGET}
-        >
-          {t('mweb.referral.skip')}
-        </Text>
+        />
       </YStack>
     </AuthScaffold>
   );

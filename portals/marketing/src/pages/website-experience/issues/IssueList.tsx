@@ -14,7 +14,7 @@ interface Props {
 export default function IssueList({ issues, onFix }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Stack component="ul" spacing={0.75} aria-label={t('marketing.websiteExperience.issue.list')} sx={{ m: 0, pl: 2.5 }}>
+    <Stack component="ul" spacing={1} aria-label={t('marketing.websiteExperience.issue.list')} sx={{ m: 0, pl: 2.5 }}>
       {issues.map(({ path, message }) => {
         const step = stepOf(path);
         return (

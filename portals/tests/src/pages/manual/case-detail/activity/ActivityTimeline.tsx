@@ -58,7 +58,7 @@ export default function ActivityTimeline({ caseId }: Readonly<Props>) {
             return (
               <Stack key={entry.id} component="li" direction="row" spacing={1.5}>
                 <PersonAvatar person={{ ...entry.actor, name }} size={4} />
-                <Stack spacing={0.25} sx={{ minWidth: 0 }}>
+                <Stack spacing={0.5} sx={{ minWidth: 0 }}>
                   <Typography variant="body2" sx={{ fontWeight: 600 }}>
                     {text.headline}
                   </Typography>

@@ -19,7 +19,7 @@ export default function ScannerViewport({ active, onCode, onManualCode }: Readon
   const [manual, setManual] = useState('');
 
   return (
-    <Stack spacing={1.25} data-testid="ticket-scan-viewport">
+    <Stack spacing={1.5} data-testid="ticket-scan-viewport">
       {!error && (
         <Box
           data-testid="ticket-scan-camera"

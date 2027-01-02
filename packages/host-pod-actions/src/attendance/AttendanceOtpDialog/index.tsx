@@ -114,7 +114,7 @@ export default function AttendanceOtpDialog({
     >
       <DialogTitle sx={{ fontWeight: 800 }}>{labels.otpTitle}</DialogTitle>
       <DialogContent dividers>
-        <Stack spacing={1.75} sx={{ pt: 0.5 }}>
+        <Stack spacing={2} sx={{ pt: 0.5 }}>
           <Typography variant="body2" sx={{
             color: "text.secondary"
           }}>

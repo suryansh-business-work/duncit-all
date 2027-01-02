@@ -144,6 +144,15 @@ describe('VenueRequestToast', () => {
     expect(screen.queryByRole('list', { name: 'Waiting booking requests' })).not.toBeInTheDocument();
   });
 
+  it('treats an answer with no data as nothing waiting', async () => {
+    h.query.mockResolvedValue({ data: undefined });
+    await mount();
+    expect(h.query).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(card()).not.toBeInTheDocument();
+    expect(h.warn).not.toHaveBeenCalled();
+  });
+
   it('drops the count once a request is answered, and goes when none are left', async () => {
     answer(row('a'), row('b'));
     await mount();

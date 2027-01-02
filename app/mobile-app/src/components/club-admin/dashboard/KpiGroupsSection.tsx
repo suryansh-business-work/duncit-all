@@ -9,7 +9,7 @@ import {
   type ClubAdminKpis,
 } from '@duncit/utils';
 
-import { SectionHeader } from '@/components/SectionHeader';
+import { GroupLabel } from '@/components/GroupLabel';
 import { SeeMoreToggle, StatTile } from '@/components/studio';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -41,13 +41,14 @@ export function KpiGroupsSection({ kpis }: Readonly<{ kpis: ClubAdminKpis }>) {
     <YStack gap={24} testID="club-dashboard-kpis">
       {groups.map((group) => (
         <YStack key={group.key} gap={12} testID={`club-dashboard-group-${group.key}`}>
-          <SectionHeader title={headings[group.key]} />
+          <GroupLabel title={headings[group.key]} />
           {pairs(group.cards).map((row) => (
             <XStack key={row.map((card) => card.key).join('|')} gap={10}>
               {row.map((card) => (
                 <StatTile
                   key={card.key}
                   label={labels[card.key].label}
+                  hint={labels[card.key].hint}
                   value={clubAdminKpiValue(card, kpis.currency_symbol)}
                   size={card.kind === 'count' ? 'lg' : 'md'}
                 />
@@ -60,6 +61,7 @@ export function KpiGroupsSection({ kpis }: Readonly<{ kpis: ClubAdminKpis }>) {
         open={open}
         onToggle={() => setOpen((shown) => !shown)}
         testID="club-dashboard-kpis-more"
+        centered
       />
     </YStack>
   );

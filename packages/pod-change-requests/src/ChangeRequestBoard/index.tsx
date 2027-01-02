@@ -28,6 +28,8 @@ interface Props {
   onChanged?: (message: string) => void;
   /** Per-role on a studio, as native passes `change-requests-${role}`. */
   testId?: string;
+  /** `member` draws the mWeb list headings; the console's are the default. */
+  appearance?: 'console' | 'member';
 }
 
 /**
@@ -43,6 +45,7 @@ export default function ChangeRequestBoard({
   hideHeader = false,
   onChanged,
   testId = 'change-requests',
+  appearance = 'console',
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const confirm = useConfirm();
@@ -57,6 +60,7 @@ export default function ChangeRequestBoard({
   const incoming = byRole(data?.incoming ?? []);
   const mine = byRole(data?.mine ?? []);
   const busy = respondState.loading || withdrawState.loading;
+  const member = appearance === 'member';
 
   const run = (promise: Promise<unknown>, message: string) => {
     setErrorText(null);
@@ -173,6 +177,7 @@ export default function ChangeRequestBoard({
         emptyText={t('changeRequest.incomingEmpty')}
         rows={incoming}
         busy={busy}
+        member={member}
         onApprove={approve}
         onPass={pass}
       />
@@ -182,6 +187,7 @@ export default function ChangeRequestBoard({
         emptyText={t('changeRequest.mineEmpty')}
         rows={mine}
         busy={busy}
+        member={member}
         onWithdraw={pull}
       />
       <VenueTakeoverDialog row={takeover} busy={respondState.loading} onClose={() => setTakeover(null)} onSubmit={takeOver} />

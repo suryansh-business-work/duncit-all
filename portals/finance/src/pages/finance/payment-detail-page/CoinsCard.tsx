@@ -57,7 +57,7 @@ export default function CoinsCard({ coins, coinsRedeemed, coinsEarned, formatDat
           </Typography>
         )}
 
-        <Stack spacing={1.25} divider={<Divider flexItem />}>
+        <Stack spacing={1.5} divider={<Divider flexItem />}>
           {coins.map((line) => (
             <Stack key={coinLineKey(line)} spacing={0.5}>
               <Stack

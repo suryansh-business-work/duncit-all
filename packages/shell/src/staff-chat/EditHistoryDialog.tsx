@@ -56,7 +56,7 @@ export default function EditHistoryDialog({
 
         <Stack spacing={1.5} divider={<Divider flexItem />}>
           {edits.map((edit) => (
-            <Stack key={`${edit.at}-${edit.text}`} spacing={0.25}>
+            <Stack key={`${edit.at}-${edit.text}`} spacing={0.5}>
               <Typography variant="caption" sx={{
                 color: "text.secondary"
               }}>
@@ -70,7 +70,7 @@ export default function EditHistoryDialog({
 
           {/* The version they are looking at, last and labelled — a list of
               only the old ones makes you guess which is which. */}
-          <Stack spacing={0.25}>
+          <Stack spacing={0.5}>
             <Typography variant="caption" color="primary" sx={{ fontWeight: 700 }}>
               {t('shell.chat.history.current')}
             </Typography>

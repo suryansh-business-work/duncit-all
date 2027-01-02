@@ -2,8 +2,10 @@ import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Alert, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Box, CircularProgress, Stack, Typography } from '@mui/material';
+import ForumIcon from '@mui/icons-material/ForumRounded';
 import GroupsIcon from '@mui/icons-material/Groups';
+import EmptyState from '../../components/EmptyState';
 import { formatDateTime } from '../../utils/dateFormat';
 import ChatRoomRowShell from './ChatRoomRowShell';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -80,9 +82,13 @@ export default function ClubChatsPanel({ superCategorySlug }: Readonly<{ superCa
         onChange={setQ}
       />
       {visible.length === 0 ? (
-        <Alert severity="info" role="status" data-testid="club-chats-empty">
-          {rooms.length === 0 ? t('mweb.chat.clubsEmpty') : t('mweb.chat.clubsNoMatch')}
-        </Alert>
+        <Box role="status">
+          <EmptyState
+            testId="club-chats-empty"
+            icon={<ForumIcon />}
+            title={rooms.length === 0 ? t('mweb.chat.clubsEmpty') : t('mweb.chat.clubsNoMatch')}
+          />
+        </Box>
       ) : (
         <Stack spacing={1.5} data-testid="club-chats-list" sx={RISE_CHILDREN_SX}>
           {visible.map((room) => (

@@ -116,7 +116,7 @@ export default function CancellationTriggerForm({
             />
           )}
         />
-        <Alert severity="info" sx={{ py: 0.25 }}>
+        <Alert severity="info" sx={{ py: 0.5 }}>
           <Typography variant="caption">
             {t('onboarding.venues.cancellationTriggerExample', {
               vars: { hours: triggerHours, start: example.start, deadline: example.deadline },
@@ -124,7 +124,7 @@ export default function CancellationTriggerForm({
           </Typography>
         </Alert>
 
-        <Stack spacing={0.25}>
+        <Stack spacing={0.5}>
           <Typography variant="subtitle2" component="h4" sx={{ fontWeight: 800 }}>
             {t('onboarding.venues.refundBands')}
           </Typography>
@@ -134,7 +134,7 @@ export default function CancellationTriggerForm({
         </Stack>
 
         {fields.length === 0 && (
-          <Alert severity="success" sx={{ py: 0.25 }}>
+          <Alert severity="success" sx={{ py: 0.5 }}>
             <Typography variant="caption">{t('onboarding.venues.noRefundBands')}</Typography>
           </Alert>
         )}

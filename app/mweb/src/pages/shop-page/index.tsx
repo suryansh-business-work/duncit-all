@@ -27,6 +27,7 @@ import { useShopOrdering } from '../../hooks/useShopOrdering';
 import { useShopFilters } from './useShopFilters';
 import { SHOP_PRODUCTS, type ShopProduct } from './queries';
 import { SHOP_STICKY_TOP_SX, SHOP_STICKY_TOOLS_SX } from './shopSx';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Props {
   /** The Pod Shop | Pod Rent switch, shown while browsing. */
@@ -108,6 +109,7 @@ export default function ShopPage({ tabs, panelProps }: Readonly<Props>) {
           rowGap: 2.75,
           px: 1.5,
           pb: 4,
+          ...RISE_CHILDREN_SX,
         }}
       >
         {filters.visible.map((product) => {
@@ -159,7 +161,7 @@ export default function ShopPage({ tabs, panelProps }: Readonly<Props>) {
           {(searching || filters.activeCount > (filters.superId ? 1 : 0)) && <AppliedFilterChips filters={filters} />}
         </Box>
         {!ordering.open && (
-          <Alert data-testid="shop-soon-banner" severity="info" sx={{ mx: 1.5, mb: 2 }}>
+          <Alert data-testid="shop-soon-banner" severity="info" sx={{ mx: `${spacing.screen}px`, mb: 2 }}>
             <strong>{t('mweb.shop.comingSoon')}.</strong> {t('mweb.shop.comingSoonNote')}
           </Alert>
         )}

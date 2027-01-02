@@ -6,7 +6,7 @@ import { foodOrderKeyFor, type MyVenueFoodOrder } from '@duncit/utils';
 import { RiseItem } from '@/animations/RiseItem';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
-import { SectionHeader } from '@/components/SectionHeader';
+import { GroupLabel } from '@/components/GroupLabel';
 import { useLoadingRegion } from '@/components/Skeleton';
 import type { MyFoodOrders } from '@/hooks/useMyFoodOrders';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -72,7 +72,7 @@ export function FoodOrdersSection({
 
   return (
     <YStack gap={12} testID={testID}>
-      <SectionHeader testID={`${testID}-header`} title={title} />
+      <GroupLabel testID={`${testID}-header`} title={title} />
       {body}
       {orders.moreFailed ? (
         <Text role="alert" testID={`${testID}-more-failed`} fontSize={13} color="$danger">

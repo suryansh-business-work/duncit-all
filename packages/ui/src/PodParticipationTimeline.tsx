@@ -59,9 +59,9 @@ function TimelineNode({ node, depth, formatDateTime, highlightBackoutNo, nodeId 
         spacing={1.5}
         sx={{
           alignItems: "flex-start",
-          py: 0.6
+          py: 1
         }}>
-        <Box sx={{ mt: 0.25, lineHeight: 0 }}>{TONE_ICON[copy.tone]}</Box>
+        <Box sx={{ mt: 0.5, lineHeight: 0 }}>{TONE_ICON[copy.tone]}</Box>
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Stack
             direction="row"

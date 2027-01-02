@@ -38,6 +38,7 @@ export const MyWalletDocument = gql(`
         amount
       }
       has_payout_statement
+      commission_invoice_release_id
     }
     myWithdrawals {
       id
@@ -65,6 +66,17 @@ export const MyWalletDocument = gql(`
 export const PayoutStatementFileDocument = gql(`
   query MobilePayoutStatementFile($transaction_id: ID!) {
     myPayoutStatementFile(transaction_id: $transaction_id) {
+      filename
+      mime
+      content_base64
+    }
+  }
+`);
+
+/** Duncit's commission tax invoice on one of the caller's own product-sale payouts. */
+export const CommissionInvoiceFileDocument = gql(`
+  query MobileCommissionInvoiceFile($release_doc_id: ID!) {
+    commissionInvoiceFile(release_doc_id: $release_doc_id) {
       filename
       mime
       content_base64

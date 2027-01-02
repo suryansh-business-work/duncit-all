@@ -6,6 +6,7 @@ import { Text, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { anyVenueCameraOn } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { VenueCameraPurpose } from '@/generated/graphql/graphql';
@@ -56,10 +57,10 @@ function SetupRow({ camera, onOpen }: Readonly<{ camera: CameraDetail; onOpen: (
       pressStyle={PRESS_STYLE.row}
       flexDirection="row"
       alignItems="center"
-      gap={14}
+      gap={spacing.md}
     >
       <MaterialIcons name={door ? 'linear-scale' : 'table-restaurant'} size={26} color={accent} />
-      <YStack flex={1} gap={2}>
+      <YStack flex={1} gap={spacing.xs}>
         <Text fontSize={16} fontWeight="700" color="$color">
           {title}
         </Text>

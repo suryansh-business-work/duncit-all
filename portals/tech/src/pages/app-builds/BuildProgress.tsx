@@ -29,7 +29,7 @@ interface StageRowProps {
 
 function StageRow({ stage, current, took }: Readonly<StageRowProps>) {
   return (
-    <Stack direction="row" spacing={1.25} sx={{
+    <Stack direction="row" spacing={1.5} sx={{
       alignItems: "center"
     }}>
       <Box sx={{ display: 'flex', width: 18, justifyContent: 'center' }}>
@@ -68,7 +68,7 @@ export default function BuildProgress({ build }: Readonly<Props>) {
   const lastIndex = stages.length - 1;
 
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography variant="subtitle2">{t('tech.appBuilds.progressTitle')}</Typography>
       {stages.map((stage, index) => {
         const next = stages[index + 1];
@@ -83,7 +83,7 @@ export default function BuildProgress({ build }: Readonly<Props>) {
         return <StageRow key={stage.at} stage={stage} current={isCurrent} took={took} />;
       })}
       {!live && stages.length > 0 && (
-        <Stack direction="row" spacing={1.25} sx={{
+        <Stack direction="row" spacing={1.5} sx={{
           alignItems: "center"
         }}>
           <Box sx={{ display: 'flex', width: 18, justifyContent: 'center' }}>

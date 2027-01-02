@@ -41,7 +41,7 @@ export default function OptionsEditor({ options, onChange }: Readonly<Props>) {
   };
 
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography
         variant="caption"
         sx={{

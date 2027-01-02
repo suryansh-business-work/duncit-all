@@ -58,7 +58,7 @@ export default function IdeaGenerateForm({ onSubmit }: Readonly<IdeaGenerateForm
                       key={platform}
                       control={<Checkbox checked={chosen.has(platform)} onChange={() => toggle(platform)} />}
                       label={
-                        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+                        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                           <PlatformIcon platform={platform} fontSize="small" sx={{ color: 'text.secondary' }} />
                           <span>{t(PLATFORM_LABEL[platform])}</span>
                         </Stack>

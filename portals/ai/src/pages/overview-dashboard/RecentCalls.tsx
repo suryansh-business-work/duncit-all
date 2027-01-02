@@ -37,7 +37,7 @@ export default function RecentCalls({ calls }: Readonly<{ calls: readonly Overvi
               onClick={() => setOpenId(call.id)}
               aria-label={t('ai.overview.openRow', { vars: { task: call.task_label, when } })}
             >
-              <Stack spacing={0.25} sx={{ minWidth: 0, width: '100%' }}>
+              <Stack spacing={0.5} sx={{ minWidth: 0, width: '100%' }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0 }}>
                   <Chip size="small" label={call.status} color={STATUS_COLOR[call.status] ?? 'default'} />
                   <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>

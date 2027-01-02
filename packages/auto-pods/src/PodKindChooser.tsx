@@ -47,7 +47,7 @@ function PodKindOption({ icon, title, description, onClick, testId }: Readonly<P
           '&:hover': { borderColor: 'primary.main', boxShadow: 2 },
         }}
       >
-        <Stack direction="row" spacing={1.25} sx={{
+        <Stack direction="row" spacing={1.5} sx={{
           alignItems: "center"
         }}>
           {icon}

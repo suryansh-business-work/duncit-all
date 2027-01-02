@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { useForm } from 'react-hook-form';
 import { useEffect, type ReactNode } from 'react';
 
@@ -8,6 +8,7 @@ import SuggestedPricesTable from '../create-pod/price-panel/SuggestedPricesTable
 import TicketPriceField from '../create-pod/price-panel/TicketPriceField';
 import PricingStep from '../create-pod/steps/PricingStep';
 import PodSpotsField from '../create-pod/steps/PodSpotsField';
+import { useEarningsPreview } from '../create-pod/price-panel/useEarningsPreview';
 import { podTypes } from '../create-pod/create-pod.types';
 import { buildCreatePodInput } from '../create-pod/create-pod.payload';
 import { blankCreatePodForm, type CreatePodFormValues } from '../create-pod/create-pod.types';
@@ -152,6 +153,35 @@ describe('TicketPriceField', () => {
     field(preview());
     fireEvent.click(screen.getByTestId('suggested-price-link'));
     expect((h.suggestedOpts as { variables: object }).variables).toEqual({ no_of_spots: 10, venue_id: null, venue_amount: null });
+  });
+});
+
+describe('a pod at the host’s own venue', () => {
+  const own = { slotPrice: null, podAmount: 299, noOfSpots: 10, venueId: null, isPhysical: true, isFree: false, ownVenue: true };
+
+  it('asks for suggested prices at the own-venue rate', () => {
+    h.suggested = { data: { suggestedTicketPrices: [] }, loading: false, error: undefined };
+    render(
+      <Harness>{(form) => <TicketPriceField form={form} preview={preview({ ownVenue: true })} />}</Harness>
+    );
+    fireEvent.click(screen.getByTestId('suggested-price-link'));
+    expect((h.suggestedOpts as { variables: object }).variables).toEqual({ no_of_spots: 10, venue_id: null, venue_amount: null, own_venue: true });
+  });
+
+  it('projects with no venue cost and accepts that answer as this pod’s', () => {
+    h.suggested = { data: { potentialPodEarnings: { viable: true } }, loading: false, error: undefined };
+    const { result } = renderHook(() => useEarningsPreview(own));
+    expect((h.suggestedOpts as { variables: object }).variables).toMatchObject({ venue_id: null, venue_amount: null, own_venue: true });
+    expect(result.current.fresh).toBe(true);
+    expect(result.current.blocked).toBe(false);
+  });
+
+  it('does not accept the same answer for a Duncit venue pod with no venue booked yet', () => {
+    h.suggested = { data: { potentialPodEarnings: { viable: true } }, loading: false, error: undefined };
+    const { result } = renderHook(() => useEarningsPreview({ ...own, ownVenue: false }));
+    expect((h.suggestedOpts as { variables: object }).variables).not.toHaveProperty('own_venue');
+    expect(result.current.fresh).toBe(false);
+    expect(result.current.blocked).toBe(true);
   });
 });
 

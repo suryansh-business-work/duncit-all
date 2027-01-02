@@ -10,6 +10,7 @@ import ActionBlock from './ActionBlock';
 import ContactBlock from './ContactBlock';
 import CounterpartCard from './CounterpartCard';
 import SlotSummary from './SlotSummary';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * One Pod Request, for either side — where its notifications land. Who it is
@@ -52,7 +53,7 @@ export default function PodRequestDetailPage() {
   }
 
   return (
-    <Stack spacing={2} sx={{ maxWidth: 720, mx: 'auto', width: '100%' }} data-testid="pod-request-detail-page">
+    <Stack spacing={2} sx={{ maxWidth: 720, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }} data-testid="pod-request-detail-page">
       <PageHeader title={t('podRequests.detailTitle')} onBack={() => navigate(studio)} testId="pod-request-detail" />
       {body}
     </Stack>

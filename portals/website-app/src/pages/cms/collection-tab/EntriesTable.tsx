@@ -19,7 +19,7 @@ const getRowId = (entry: CmsEntryRow) => entry.id;
 
 const renderCover = (entry: CmsEntryRow) =>
   entry.cover_image_url ? (
-    <Box component="img" src={entry.cover_image_url} alt="" sx={{ width: 48, height: 32, objectFit: 'cover', borderRadius: 0.5, display: 'block', mt: 0.75 }} />
+    <Box component="img" src={entry.cover_image_url} alt="" sx={{ width: 48, height: 32, objectFit: 'cover', borderRadius: 0.5, display: 'block', mt: 1 }} />
   ) : null;
 
 const renderStatus = (entry: CmsEntryRow) => <PublishStatus published={entry.is_published} changes={false} />;

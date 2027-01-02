@@ -22,7 +22,7 @@ function presetCopy(t: Translate, key: StressPresetKey): { label: string; hint: 
 export default function PresetPicker({ value, onPick }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {t('tech.stress.presetsLabel')}
       </Typography>

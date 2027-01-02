@@ -10,6 +10,7 @@ import {
 } from '@duncit/verification';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { FormTextField } from '@/components/FormTextField';
 import type { AddressInput, Verification } from '@/hooks/useVerifications';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -103,7 +104,7 @@ export function AddressCard({ item, busy, onSubmit }: Readonly<Props>) {
             justifyContent="center"
             gap={8}
             height={44}
-            paddingHorizontal={18}
+            paddingHorizontal={spacing.lg}
             borderRadius={999}
             borderWidth={1}
             borderColor="$primary"

@@ -1,5 +1,6 @@
 import { Text, YStack } from 'tamagui';
 
+import { GroupLabel } from '@/components/GroupLabel';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { ClubHostDetail } from '@/hooks/useClubHostDetail';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -38,18 +39,18 @@ export function HostContactCard({ host }: Readonly<{ host: ClubHostDetail }>) {
           ) : null}
         </SurfaceCard>
       ) : null}
-      <SurfaceCard testID="club-host-contact-card" gap={10}>
-        <Text role="heading" fontSize={16} fontWeight="600" color="$color">
-          {t('clubAdmin.hosts.contactTitle')}
-        </Text>
-        {hasContact ? (
-          <HostContactPills contact={host} testID="club-host-contact" />
-        ) : (
-          <Text testID="club-host-no-contact" fontSize={13} color="$muted">
-            {t('clubAdmin.hosts.noContact')}
-          </Text>
-        )}
-      </SurfaceCard>
+      <YStack gap={8}>
+        <GroupLabel title={t('clubAdmin.hosts.contactTitle')} />
+        <SurfaceCard testID="club-host-contact-card" gap={10}>
+          {hasContact ? (
+            <HostContactPills contact={host} testID="club-host-contact" />
+          ) : (
+            <Text testID="club-host-no-contact" fontSize={13} color="$muted">
+              {t('clubAdmin.hosts.noContact')}
+            </Text>
+          )}
+        </SurfaceCard>
+      </YStack>
     </YStack>
   );
 }

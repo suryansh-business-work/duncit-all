@@ -15,6 +15,7 @@ export default function ClubHostDetailPage() {
       <ClubHostDetailView
         clubId={clubId}
         userId={userId}
+        appearance="member"
         hostsPath={`/clubs/${clubId}/hosts`}
         renderPods={(list) => <HostPodsList key={list.tab} clubId={clubId} hostId={userId} {...list} />}
       />

@@ -49,7 +49,7 @@ export function ChatModelPicker({ value, onChange, kind = 'CHAT', disabled = fal
   else if (provider && provider.models.length === 0) notice = t('shell.chatModel.noModels', { vars: { provider: provider.label } });
 
   return (
-    <Stack spacing={0.75} data-testid="chat-model-picker">
+    <Stack spacing={1} data-testid="chat-model-picker">
       <Stack direction="row" sx={{ gap: 1, flexWrap: 'wrap' }}>
         <TextField
           select

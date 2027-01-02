@@ -52,7 +52,7 @@ function LatestBackup({ latest }: Readonly<{ latest: BackupRow | null }>) {
       useFlexGap
       sx={{ alignItems: { sm: 'center' }, justifyContent: 'space-between', flexWrap: 'wrap' }}
     >
-      <Stack spacing={0.25} sx={{ minWidth: 0 }}>
+      <Stack spacing={0.5} sx={{ minWidth: 0 }}>
         <Typography variant="body2" sx={{ fontWeight: 600 }}>
           {t('tech.dbBackup.storeLatest')}
         </Typography>

@@ -9,6 +9,7 @@ import CreateTicketDialog from '../CreateTicketDialog';
 import GrievancePage from '../GrievancePage';
 import FaqsPage from '../../FaqsPage';
 import { fallbackT } from '../../../i18n/fallback';
+import { formatDateTime } from '../../../utils/dateFormat';
 
 const h = vi.hoisted(() => ({
   useQuery: vi.fn(),
@@ -252,7 +253,7 @@ describe('AllTicketsPage', () => {
     });
     inRouter(<AllTicketsPage />);
     expect(screen.getByTestId('all-ticket-TKT-1')).toHaveTextContent('Support Ticket');
-    expect(screen.getByTestId('all-ticket-TKT-1')).toHaveTextContent('2 days ago');
+    expect(screen.getByTestId('all-ticket-TKT-1')).toHaveTextContent(`TKT-1 · ${formatDateTime(ticket({}).created_at)}`);
     expect(screen.getByTestId('all-ticket-TKT-1')).toHaveTextContent('OPEN');
     expect(screen.getByTestId('all-ticket-SOS-1')).toHaveTextContent('SOS');
     expect(screen.getByTestId('all-ticket-CB-1')).toHaveTextContent('Callback Request');

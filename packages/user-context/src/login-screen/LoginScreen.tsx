@@ -124,7 +124,7 @@ export default function LoginScreen({
               <LoginLegalLinks config={config} t={t} onOpenPortals={() => setPortalsOpen(true)} />
             </Box>
 
-            <Box sx={{ bgcolor: inkCta.bgcolor, color: inkCta.color, borderRadius: 3, px: 2.5, py: 1.75, textAlign: 'center' }}>
+            <Box sx={{ bgcolor: inkCta.bgcolor, color: inkCta.color, borderRadius: 3, px: 2.5, py: 2, textAlign: 'center' }}>
               <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
                 {config.tagline}
               </Typography>

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Text, YStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   brandReturnPickupStateKey,
   brandReturnRefundStateKey,
@@ -25,9 +26,30 @@ export function DetailSection({
   );
 }
 
-/** One "label: value" line; nothing when the value is blank. */
-export function Fact({ label, value }: Readonly<{ label: string; value: string | number }>) {
+/** One fact: "label: value", or the two apart with `split`; nothing when the value is blank. */
+export function Fact({
+  label,
+  value,
+  split = false,
+}: Readonly<{
+  label: string;
+  value: string | number;
+  /** Label at the start, value at the end of the line, as in a card of facts. */
+  split?: boolean;
+}>) {
   if (value === '') return null;
+  if (split) {
+    return (
+      <XStack justifyContent="space-between" gap={spacing.md}>
+        <Text fontSize={13} color="$muted">
+          {label}
+        </Text>
+        <Text fontSize={13} fontWeight="700" color="$color" flexShrink={1} textAlign="right">
+          {value}
+        </Text>
+      </XStack>
+    );
+  }
   return (
     <Text fontSize={13} color="$color">
       <Text color="$muted">{label}: </Text>

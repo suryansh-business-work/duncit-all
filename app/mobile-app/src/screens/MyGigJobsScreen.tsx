@@ -23,7 +23,7 @@ export function MyGigJobsScreen() {
         contentContainerStyle={{
           padding: 16,
           paddingHorizontal: spacing.screen,
-          gap: 14,
+          gap: spacing.md,
           paddingBottom: 96,
         }}
       >

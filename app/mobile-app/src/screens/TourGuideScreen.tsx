@@ -42,7 +42,7 @@ function TourRow({
       alignItems="center"
       gap={12}
       paddingHorizontal={16}
-      paddingVertical={14}
+      paddingVertical={spacing.md}
       pressStyle={PRESS_STYLE.row}
     >
       <YStack
@@ -55,7 +55,7 @@ function TourRow({
       >
         <MaterialIcons name={done ? 'replay' : 'play-arrow'} size={20} color={accent} />
       </YStack>
-      <YStack flex={1} gap={2}>
+      <YStack flex={1} gap={spacing.xs}>
         <Text fontSize={15} fontWeight="500" color="$color">
           {name}
         </Text>
@@ -72,7 +72,7 @@ function TourRow({
           backgroundColor="$successSoft"
           borderRadius={999}
           paddingHorizontal={8}
-          paddingVertical={3}
+          paddingVertical={spacing.xs}
           overflow="hidden"
         >
           {t('mweb.tourGuide.completed')}

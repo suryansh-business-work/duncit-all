@@ -4,6 +4,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
 import { dock, spacing } from '@duncit/auth-tokens';
 
+import { RiseStack } from '@/animations/RiseStack';
 import { RollingNumber } from '@/animations/RollingNumber';
 import { CartPodGroup } from '@/components/cart/CartPodGroup';
 import { CartTabs, type CartTab } from '@/components/cart/CartTabs';
@@ -49,7 +50,7 @@ function CartBody({ onExploreShop }: Readonly<{ onExploreShop: () => void }>) {
     );
   }
   return (
-    <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen}>
+    <RiseStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen}>
       {groups.map(([podId, group]) => (
         <CartPodGroup
           key={podId}
@@ -86,14 +87,14 @@ function CartBody({ onExploreShop }: Readonly<{ onExploreShop: () => void }>) {
         onPress={clearAll}
         alignSelf="center"
         paddingHorizontal={16}
-        paddingVertical={10}
+        paddingVertical={spacing.sm}
         pressStyle={PRESS_STYLE.row}
       >
         <Text fontSize={14} fontWeight="600" color="$danger">
           {clearLabel}
         </Text>
       </XStack>
-    </YStack>
+    </RiseStack>
   );
 }
 

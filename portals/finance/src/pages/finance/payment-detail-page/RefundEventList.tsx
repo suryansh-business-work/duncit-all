@@ -24,7 +24,7 @@ export default function RefundEventList({ events, formatDateTime }: Readonly<Pro
       <Typography component="h4" variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
         {t('finance.payment.refundArea.activityTitle')}
       </Typography>
-      <Stack spacing={1.25} divider={<Divider flexItem />}>
+      <Stack spacing={1.5} divider={<Divider flexItem />}>
         {events.map((event) => (
           <EventRow key={event.id} event={event} source={labelOf(sources, event.source)} formatDateTime={formatDateTime} />
         ))}

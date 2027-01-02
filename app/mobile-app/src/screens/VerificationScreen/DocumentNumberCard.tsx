@@ -12,6 +12,7 @@ import {
 } from '@duncit/verification';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { FormTextField } from '@/components/FormTextField';
 import type { PickedDoc } from '@/hooks/verificationDocs';
 import type { Verification } from '@/hooks/useVerifications';
@@ -114,7 +115,7 @@ export function DocumentNumberCard({
           autoCapitalize={kind === 'PAN' ? 'characters' : 'none'}
           required
         />
-        <XStack gap={10} flexWrap="wrap">
+        <XStack gap={spacing.sm} flexWrap="wrap">
           <KycPill
             testID={`${id}-photo`}
             label={t('verification.uploadPhoto')}

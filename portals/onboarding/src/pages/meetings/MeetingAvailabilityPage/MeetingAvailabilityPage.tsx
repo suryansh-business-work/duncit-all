@@ -75,7 +75,7 @@ export default function MeetingAvailabilityPage() {
 
   return (
     <Stack spacing={2.5} sx={{ maxWidth: 720 }}>
-      <Stack direction="row" spacing={1.25} sx={{
+      <Stack direction="row" spacing={1.5} sx={{
         alignItems: "center"
       }}>
         <EventAvailableIcon color="primary" />

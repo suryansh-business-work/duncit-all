@@ -36,7 +36,7 @@ function Line({ color, width, strong }: Readonly<{ color: string; width: string;
 /** A pill the size of a chip or button, in a fill and its on-colour. */
 function Pill({ fill, ink, text }: Readonly<{ fill: string; ink: string; text: string }>) {
   return (
-    <Box sx={{ px: 1, py: 0.25, borderRadius: 4, bgcolor: fill, color: ink, minWidth: 0 }}>
+    <Box sx={{ px: 1, py: 0.5, borderRadius: 4, bgcolor: fill, color: ink, minWidth: 0 }}>
       <Typography variant="overline" noWrap sx={{ display: 'block', lineHeight: 1.6, color: 'inherit' }}>
         {text}
       </Typography>
@@ -46,7 +46,7 @@ function Pill({ fill, ink, text }: Readonly<{ fill: string; ink: string; text: s
 
 function FeedCard({ p, hero, cta, chip }: Readonly<{ p: ModePalette; hero?: boolean; cta: string; chip: string }>) {
   return (
-    <Box sx={{ bgcolor: p.surface, border: 1, borderColor: p.border, borderRadius: 2, p: 1, display: 'grid', gap: 0.75 }}>
+    <Box sx={{ bgcolor: p.surface, border: 1, borderColor: p.border, borderRadius: 2, p: 1, display: 'grid', gap: 1 }}>
       {hero && (
         <Box
           sx={{
@@ -58,7 +58,7 @@ function FeedCard({ p, hero, cta, chip }: Readonly<{ p: ModePalette; hero?: bool
       )}
       <Line color={colorWithAlpha(p.ink, 0.85)} width="80%" strong />
       <Line color={colorWithAlpha(p.muted, 0.6)} width="55%" />
-      <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', justifyContent: 'space-between', minWidth: 0 }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', minWidth: 0 }}>
         <Pill fill={p.accent} ink={p.onAccent} text={chip} />
         {hero && <Pill fill={p.primary} ink={p.onPrimary} text={cta} />}
       </Stack>
@@ -86,7 +86,7 @@ export default function PhonePreview({ look, mode, size = 'md', still = false, l
         width: (th) => th.spacing(WIDTH[size]),
         maxWidth: '100%',
         aspectRatio: '9 / 19',
-        p: 0.75,
+        p: 1,
         borderRadius: 6,
         bgcolor: 'grey.900',
         boxShadow: 8,
@@ -106,7 +106,7 @@ export default function PhonePreview({ look, mode, size = 'md', still = false, l
           flexDirection: 'column',
         }}
       >
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', bgcolor: p.primary, color: p.onPrimary, px: 1.25, pt: 2, pb: 1 }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', bgcolor: p.primary, color: p.onPrimary, px: 1.5, pt: 2, pb: 1 }}>
           <Box sx={{ width: (th) => th.spacing(1.25), height: (th) => th.spacing(1.25), borderRadius: '50%', bgcolor: p.brand, border: 1, borderColor: p.onPrimary, flexShrink: 0 }} />
           <Typography variant="caption" noWrap sx={{ flex: 1, fontWeight: 700, color: 'inherit' }}>
             {look?.name ?? t('marketing.occasions.preview.appName')}

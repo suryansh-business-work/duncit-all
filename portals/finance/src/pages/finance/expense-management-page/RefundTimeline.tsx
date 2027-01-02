@@ -80,7 +80,7 @@ export default function RefundTimeline({ expense, onAdd, onRemove }: Readonly<Pr
         <Chip size="small" color="success" label={`Net ₹${expense.net_amount.toFixed(2)}`} />
       </Stack>
 
-      <Stack spacing={1.25} sx={{ pl: 0.5 }}>
+      <Stack spacing={1.5} sx={{ pl: 0.5 }}>
         <TimelineRow date={expense.date} label={t('finance.expenseManagement.expenseRecorded')} amount={-expense.amount} />
         {expense.refunds.map((r: any) => (
           <TimelineRow key={r.refund_id} date={r.date} label={r.note || 'Refund received'} amount={r.amount} onRemove={() => onRemove(r.refund_id)} />

@@ -1,5 +1,6 @@
 import { XStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { SupportChatMute } from '@/components/chat/SupportChatMute';
 import { TranscriptFormat } from '@/generated/graphql/graphql';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -41,7 +42,7 @@ export function LiveChatHeader({
   };
 
   return (
-    <XStack gap={6} alignItems="center">
+    <XStack gap={spacing.sm} alignItems="center">
       <SupportChatMute sessionId={sessionId} onError={onMuteError} />
       <ChatHeaderActions
         showToggle={!!showToggle}

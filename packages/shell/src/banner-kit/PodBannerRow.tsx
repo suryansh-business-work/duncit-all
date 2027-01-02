@@ -69,7 +69,7 @@ export function PodBannerRow({ pod }: Readonly<{ pod: BannerPod }>) {
           <Grid container spacing={1.5}>
             {slides.map((slide, index) => (
               <Grid key={slide.url} size={{ xs: 6, sm: 4, md: 3 }}>
-                <Stack spacing={0.75}>
+                <Stack spacing={1}>
                   <Box
                     component="img"
                     src={slide.url}

@@ -12,6 +12,8 @@ import {
 } from '@duncit/verification/mui';
 import { ALL_VERIFICATION_TYPES, type Verification, type VerificationOptions } from '@duncit/verification';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
+import { SURFACE_SX } from '../../theme';
 
 /**
  * Verification — Identity (one document ≤4 MB), Address (manual residential
@@ -53,7 +55,7 @@ export default function VerificationPage() {
   const verifications: Verification[] = data?.myVerifications ?? [];
 
   return (
-    <Stack spacing={2.5} sx={{ maxWidth: 640, mx: 'auto', width: '100%', pb: 4 }} data-testid="verification-page">
+    <Stack spacing={2.5} sx={{ maxWidth: 640, mx: 'auto', width: '100%', pb: 4, ...RISE_CHILDREN_SX }} data-testid="verification-page">
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <DuncitRoundButton
           onClick={() => navigate(-1)}
@@ -68,7 +70,7 @@ export default function VerificationPage() {
         </Typography>
       </Stack>
 
-      <VerificationCards items={verifications} options={optionsData?.myVerificationOptions} onChanged={onChanged} onError={setSnack} />
+      <VerificationCards surfaceSx={SURFACE_SX} items={verifications} options={optionsData?.myVerificationOptions} onChanged={onChanged} onError={setSnack} />
 
       {snack && (
         <Alert severity="info" onClose={() => setSnack(null)} data-testid="verification-page-snack">

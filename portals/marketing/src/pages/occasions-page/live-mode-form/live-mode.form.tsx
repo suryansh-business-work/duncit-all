@@ -57,7 +57,7 @@ export default function LiveModeForm({ settings, looks, onSubmit }: Readonly<Liv
                       control={<Radio />}
                       sx={{ alignItems: 'flex-start', m: 0, width: '100%' }}
                       label={
-                        <Stack spacing={0.25} sx={{ pt: 1 }}>
+                        <Stack spacing={0.5} sx={{ pt: 1 }}>
                           <Typography variant="subtitle2">{t(LIVE_MODE_LABEL[option])}</Typography>
                           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                             {t(LIVE_MODE_HINT[option])}

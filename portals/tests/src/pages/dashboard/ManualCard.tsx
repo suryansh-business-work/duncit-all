@@ -16,7 +16,7 @@ const PRIORITY_LABELS: ReadonlyMap<string, string> = new Map(Object.entries(PRIO
 /** One labelled number. */
 function Fact({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <Stack spacing={0.25}>
+    <Stack spacing={0.5}>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {label}
       </Typography>
@@ -30,7 +30,7 @@ function Fact({ label, value }: Readonly<{ label: string; value: string }>) {
 /** A breakdown as bars, each labelled from the board's own vocabulary. */
 function Breakdown({ rows, total, labelOf }: Readonly<{ rows: readonly TestsCount[]; total: number; labelOf: (key: string) => string }>) {
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1.5}>
       {rows.map((row) => (
         <Meter key={row.key} label={labelOf(row.key)} value={pct(row.count, total)} caption={String(row.count)} />
       ))}

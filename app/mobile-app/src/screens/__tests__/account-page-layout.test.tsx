@@ -94,5 +94,37 @@ describe('Membership', () => {
     renderWithProviders(<MembershipScreen />);
     expect(await screen.findByTestId('membership-empty')).toBeOnTheScreen();
     expect(screen.getByTestId('membership-screen')).toBeOnTheScreen();
+    expect(screen.getByTestId('membership-notify-done')).toBeOnTheScreen();
+  });
+
+  it('lists every tier one under the other, in the admin order', async () => {
+    const plan = (key: string, extra: object = {}) => ({
+      id: key,
+      key,
+      name: key,
+      tagline: '',
+      price_label: '199',
+      price_note: '',
+      badge_label: '',
+      accent_color: '',
+      cta_label: 'Coming soon',
+      ...extra,
+    });
+    (graphqlRequest as jest.Mock).mockResolvedValue({
+      membershipPricing: {
+        plans: [
+          plan('plus', { badge_label: 'Popular', tagline: 'More pods', price_note: 'per month' }),
+          plan('pro', { accent_color: '#123456' }),
+        ],
+        benefits: [],
+        is_subscribed: false,
+      },
+    });
+    renderWithProviders(<MembershipScreen />);
+    const list = await screen.findByTestId('membership-plans');
+    expect(list).toContainElement(screen.getByTestId('membership-plan-plus'));
+    expect(list).toContainElement(screen.getByTestId('membership-plan-pro'));
+    expect(screen.getByText('Popular')).toBeOnTheScreen();
+    expect(screen.getByText('More pods')).toBeOnTheScreen();
   });
 });

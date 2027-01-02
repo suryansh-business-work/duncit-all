@@ -40,7 +40,7 @@ function FollowRow({ person, isSelf, busy, onToggle, onOpen }: Readonly<RowProps
       testID={`follow-row-${person.user_id}`}
       alignItems="center"
       gap={12}
-      paddingHorizontal={14}
+      paddingHorizontal={spacing.md}
       paddingVertical={12}
       borderRadius={16}
       backgroundColor="$surface"

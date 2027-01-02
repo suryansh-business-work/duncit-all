@@ -69,7 +69,7 @@ export default function MeetingReasonForm({
         spacing={0.5}
         sx={{
           alignItems: "center",
-          mt: 0.75,
+          mt: 1,
           color: 'text.secondary'
         }}>
         <AutoAwesomeIcon sx={{ fontSize: 14 }} />

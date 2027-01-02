@@ -33,7 +33,7 @@ export default function CanvasControls({ fullScreen, onToggleFullScreen }: Reado
   return (
     <Panel position="bottom-left">
       <Paper variant="outlined" sx={{ p: 0.5, borderRadius: 2, bgcolor: 'background.paper' }}>
-        <Stack direction="row" spacing={0.25}>
+        <Stack direction="row" spacing={0.5}>
           {controls.map(({ key, label, Icon, run }) => (
             <Tooltip key={key} title={label}>
               <span>

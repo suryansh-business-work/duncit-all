@@ -39,7 +39,7 @@ export function relevantLinks(t: Translator['t'], d: LinkFacts): RelevantLink[] 
 export default function RelevantLinks({ detail }: Readonly<{ detail: LinkFacts }>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={0.75} component="nav" aria-label={t('finance.failedPayments.linksTitle')} data-testid="failed-payment-links">
+    <Stack spacing={1} component="nav" aria-label={t('finance.failedPayments.linksTitle')} data-testid="failed-payment-links">
       <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>{t('finance.failedPayments.linksTitle')}</Typography>
       {relevantLinks(t, detail).map((link) =>
         link.external ? (

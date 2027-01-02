@@ -105,7 +105,7 @@ export function ProductDetailScreen() {
 
   return (
     <YStack flex={1} testID="product-detail-screen" backgroundColor="$surface">
-      <KeyboardScreen>
+      <KeyboardScreen rise>
         <RefreshScrollView flex={1} keyboardShouldPersistTaps="handled">
           <YStack>
             {images.length > 0 ? (
@@ -128,7 +128,7 @@ export function ProductDetailScreen() {
             paddingHorizontal={spacing.screen}
             paddingTop={20}
             paddingBottom={pod ? 20 : insets.bottom + 20}
-            gap={14}
+            gap={spacing.md}
           >
             <ProductHeadline
               brandName={brand?.name}

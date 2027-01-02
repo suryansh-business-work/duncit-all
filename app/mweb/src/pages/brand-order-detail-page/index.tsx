@@ -14,6 +14,7 @@ import { BRAND_PRODUCT_ORDER } from '../brand-orders-page/queries';
 import BrandOrderActions from './BrandOrderActions';
 import BrandOrderItems from './BrandOrderItems';
 import BrandOrderShipment from './BrandOrderShipment';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const SECTION_SX = { ...SURFACE_SX, p: 2 };
 
@@ -84,7 +85,7 @@ export default function BrandOrderDetailPage() {
   }
 
   return (
-    <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-order-detail-page">
+    <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }} data-testid="brand-order-detail-page">
       <StudioPageHeader icon={<ReceiptLongRoundedIcon fontSize="small" />} title={t('mweb.brandOrders.detailTitle')} />
       {body}
     </Stack>

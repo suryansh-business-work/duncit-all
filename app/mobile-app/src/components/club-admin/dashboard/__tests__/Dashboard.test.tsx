@@ -47,28 +47,27 @@ describe('CategoryTiles', () => {
     ...patch,
   });
 
-  it('shows a tile per category with its super category and counts', () => {
+  it('shows a row per category with its super category and counts', () => {
     renderWithProviders(
       <CategoryTiles categories={[tile('a'), tile('b', { clubs: 1200, pods: 0 })]} />,
     );
     expect(screen.getByText('clubAdmin.dashboard.yourCategories')).toBeOnTheScreen();
+    expect(screen.getByText('clubAdmin.dashboard.yourCategoriesHint')).toBeOnTheScreen();
     expect(screen.getByText('Category a')).toBeOnTheScreen();
-    expect(screen.getAllByText('Sports')).toHaveLength(2);
-    expect(screen.getByTestId('club-dashboard-category-a-clubs')).toHaveTextContent(
-      'clubAdmin.dashboard.clubs3',
+    expect(screen.getByTestId('club-dashboard-category-a-facts')).toHaveTextContent(
+      'Sports · clubAdmin.dashboard.clubs 3 · clubAdmin.dashboard.pods 12',
     );
-    expect(screen.getByTestId('club-dashboard-category-a-pods')).toHaveTextContent(
-      'clubAdmin.dashboard.pods12',
+    expect(screen.getByTestId('club-dashboard-category-b-facts')).toHaveTextContent(
+      `Sports · clubAdmin.dashboard.clubs ${formatCount(1200)} · clubAdmin.dashboard.pods 0`,
     );
-    expect(screen.getByTestId('club-dashboard-category-b-clubs')).toHaveTextContent(
-      `clubAdmin.dashboard.clubs${formatCount(1200)}`,
-    );
+    // A category row is a plain line: nothing opens from it.
+    expect(screen.getByTestId('club-dashboard-category-a').props.role).toBeUndefined();
     expect(screen.queryByTestId('club-dashboard-categories-empty')).toBeNull();
   });
 
-  it('shows no super line for a category without one', () => {
+  it('shows no super category for a row without one', () => {
     renderWithProviders(<CategoryTiles categories={[tile('a', { super_category: null })]} />);
-    expect(screen.queryByText('Sports')).toBeNull();
+    expect(screen.queryByText('Sports', { exact: false })).toBeNull();
   });
 
   it('says there are no categories yet', () => {
@@ -99,14 +98,17 @@ describe('ClubBreakdown', () => {
     );
     expect(screen.getByText('clubAdmin.dashboard.perClubBreakdown')).toBeOnTheScreen();
     expect(screen.getByText('Club a')).toBeOnTheScreen();
-    expect(screen.getByTestId('club-dashboard-club-a-pods')).toHaveTextContent(
-      'clubAdmin.dashboard.column.totalPods14',
+    expect(screen.getByTestId('club-dashboard-club-a-facts')).toHaveTextContent(
+      'clubAdmin.dashboard.column.totalPods 14',
+      { exact: false },
     );
-    expect(screen.getByTestId('club-dashboard-club-a-rating')).toHaveTextContent(
-      `clubAdmin.dashboard.column.rating${formatRating(4.25)}`,
+    expect(screen.getByTestId('club-dashboard-club-a-facts')).toHaveTextContent(
+      `clubAdmin.dashboard.column.rating ${formatRating(4.25)}`,
+      { exact: false },
     );
-    expect(screen.getByTestId('club-dashboard-club-a-revenue')).toHaveTextContent(
-      `clubAdmin.dashboard.column.revenue${formatMoney(52000, { symbol: '₹' })}`,
+    expect(screen.getByTestId('club-dashboard-club-a-facts')).toHaveTextContent(
+      `clubAdmin.dashboard.column.revenue ${formatMoney(52000, { symbol: '₹' })}`,
+      { exact: false },
     );
     expect(screen.queryByTestId('club-dashboard-clubs-empty')).toBeNull();
   });
@@ -148,7 +150,7 @@ describe('KpiGroupsSection', () => {
     FOLDED.forEach((key) => expect(screen.queryByTestId(`club-dashboard-group-${key}`)).toBeNull());
     expect(screen.getAllByTestId('stat-tile')).toHaveLength(4);
     const toggle = screen.getByTestId('club-dashboard-kpis-more');
-    expect(toggle).toHaveTextContent('studioMenu.seeMore');
+    expect(toggle).toHaveTextContent('studioMenu.seeMore', { exact: false });
     expect(toggle.props['aria-expanded']).toBe(false);
   });
 
@@ -160,7 +162,9 @@ describe('KpiGroupsSection', () => {
     }
     // Fourteen cards altogether.
     expect(screen.getAllByTestId('stat-tile')).toHaveLength(14);
-    expect(screen.getByTestId('club-dashboard-kpis-more')).toHaveTextContent('studioMenu.seeLess');
+    expect(screen.getByTestId('club-dashboard-kpis-more')).toHaveTextContent('studioMenu.seeLess', {
+      exact: false,
+    });
     expect(screen.getByTestId('club-dashboard-kpis-more').props['aria-expanded']).toBe(true);
 
     fireEvent.press(screen.getByTestId('club-dashboard-kpis-more'));
@@ -176,6 +180,8 @@ describe('KpiGroupsSection', () => {
     const sizes = screen.UNSAFE_getAllByType(StatTile).map((tile) => tile.props.size);
     expect(sizes.filter((size) => size === 'lg')).toHaveLength(11);
     expect(sizes.filter((size) => size === 'md')).toHaveLength(3);
+    // Each figure says under itself what it counts.
+    expect(screen.getAllByTestId('stat-tile-hint')).toHaveLength(14);
   });
 });
 
@@ -189,7 +195,7 @@ describe('TrendCard', () => {
     renderWithProviders(<TrendCard trend={trend} />);
     expect(screen.getByText('clubAdmin.dashboard.monthlyTrend')).toBeOnTheScreen();
     expect(screen.getByTestId('line-stub')).toHaveTextContent('Aug:4,Sep:6');
-    expect(mockLine.mock.calls[0][0].area).toBe(true);
+    expect(mockLine.mock.calls[0][0].area).toBe(false);
     expect(screen.getByTestId('club-dashboard-series-pods').props['aria-checked']).toBe(true);
   });
 

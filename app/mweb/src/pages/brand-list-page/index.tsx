@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Box, Divider, Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import StorefrontRoundedIcon from '@mui/icons-material/StorefrontRounded';
-import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import { DuncitButton } from '@duncit/buttons';
 import { parseApiError } from '@duncit/utils';
+import { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
 import DeskBody from '../brand-studio-shared/DeskBody';
 import DeskNotice from '../brand-studio-shared/DeskNotice';
 import DeskPager from '../brand-studio-shared/DeskPager';
+import DeskPrimaryAction from '../brand-studio-shared/DeskPrimaryAction';
 import DeskSearch from '../brand-studio-shared/DeskSearch';
 import { brandActionItems, brandPortalPath, pendingChange, type BrandActionKey, type PendingBrandChange } from './brand-actions';
 import BrandActionsMenu from './BrandActionsMenu';
@@ -53,18 +53,10 @@ export default function BrandListPage() {
   };
 
   return (
-    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-list-page">
-      <StudioPageHeader
-        icon={<StorefrontRoundedIcon fontSize="small" />}
-        title={t('mweb.studioOptions.yourBrands')}
-        action={
-          <DuncitButton variant="contained" size="small" startIcon={<AddRoundedIcon />} onClick={() => navigate('/ecomm-brand/new')} data-testid="brands-new-brand">
-            {t('partners.ecommBrandPage.newBrand')}
-          </DuncitButton>
-        }
-      />
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>{t('partners.ecommBrandPage.heroIntro')}</Typography>
+    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%', pb: PINNED_BAR_ROOM }} data-testid="brand-list-page">
+      <StudioPageHeader icon={<StorefrontRoundedIcon fontSize="small" />} title={t('mweb.studioOptions.yourBrands')} />
       <DeskSearch value={desk.search} onChange={desk.setSearch} label={t('partners.ecommBrandPage.searchPlaceholder')} testId="brand-list-search" />
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>{t('partners.ecommBrandPage.heroIntro')}</Typography>
       <DeskNotice notice={desk.notice} testId="brand-list-notice" />
       <DeskBody
         loading={desk.loading}
@@ -75,12 +67,9 @@ export default function BrandListPage() {
         onRetry={desk.retry}
         testId="brand-list"
       >
-        <Box component="ul" data-testid="brand-list-rows" sx={{ ...SURFACE_SX, overflow: 'hidden', listStyle: 'none', m: 0, p: 0,
-            ...RISE_CHILDREN_SX,
-          }}>
-          {desk.rows.map((brand, index) => (
-            <Box component="li" key={brand.id}>
-              {index > 0 && <Divider />}
+        <Stack component="ul" data-testid="brand-list-rows" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }}>
+          {desk.rows.map((brand) => (
+            <Box component="li" key={brand.id} sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
               <BrandRow
                 brand={brand}
                 request={desk.deletionFor(brand.id)}
@@ -89,9 +78,10 @@ export default function BrandListPage() {
               />
             </Box>
           ))}
-        </Box>
+        </Stack>
         <DeskPager page={desk.page} pages={desk.pages} onPage={desk.setPage} testId="brand-list-pager" />
       </DeskBody>
+      <DeskPrimaryAction label={t('partners.ecommBrandPage.newBrand')} onClick={() => navigate('/ecomm-brand/new')} testId="brands-new-brand" />
       <BrandActionsMenu
         anchor={menu?.anchor ?? null}
         items={menu ? brandActionItems(menu.brand, desk.deletionFor(menu.brand.id)) : []}

@@ -3,6 +3,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { logs } from '@duncit/logs';
 import { isVenueNetworkCameraKind } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { FormTextField } from '@/components/FormTextField';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import {
@@ -31,7 +32,7 @@ export const CameraSignInFields: CameraSignInFieldsComponent = ({ control }) => 
   const { t } = useStudioCopy();
   const { muted } = useThemeColors();
   return (
-    <YStack gap={14}>
+    <YStack gap={spacing.md}>
       <FormTextField
         control={control}
         name="username"

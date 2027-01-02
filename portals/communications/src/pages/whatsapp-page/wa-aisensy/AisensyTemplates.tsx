@@ -109,7 +109,7 @@ export default function AisensyTemplates({ onOpenLogs }: Readonly<Props>) {
       <Stack direction="row" spacing={2} sx={{
         alignItems: "flex-start"
       }}>
-        <Stack spacing={0.25} sx={{ flex: 1, minWidth: 0 }}>
+        <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
           <Typography component="h2" variant="subtitle1" sx={{
             fontWeight: 800
           }}>

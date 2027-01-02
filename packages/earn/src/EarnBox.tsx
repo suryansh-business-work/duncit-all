@@ -73,7 +73,7 @@ export default function EarnBox({
           />
         )}
         <CardContent sx={{ p: 3 }}>
-          <Stack spacing={1.25} sx={{
+          <Stack spacing={1.5} sx={{
             alignItems: "flex-start"
           }}>
             <Box

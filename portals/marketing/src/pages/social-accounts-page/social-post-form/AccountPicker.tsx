@@ -36,7 +36,7 @@ export default function AccountPicker({ control, accounts }: Readonly<Props>) {
             disabled={account.status === 'EXPIRED'}
             control={<Checkbox checked={chosen.has(account.id)} onChange={() => toggle(account.id)} onBlur={field.onBlur} />}
             label={
-              <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                 <PlatformIcon platform={account.platform} fontSize="small" sx={{ color: 'text.secondary' }} />
                 <span>{account.name}</span>
               </Stack>

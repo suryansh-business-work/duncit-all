@@ -19,7 +19,7 @@ export default function SpacePricingSection({ spaces, onChange }: Readonly<Props
 
   return (
     <Box>
-      <Typography variant="body2" sx={{ fontWeight: 800, mb: 0.25 }}>
+      <Typography variant="body2" sx={{ fontWeight: 800, mb: 0.5 }}>
         {t('availability.recurring.pricingBySpace')}
       </Typography>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>

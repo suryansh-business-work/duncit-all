@@ -257,6 +257,14 @@ export const SubmitAdRequestDocument = gql(`
   }
 `);
 
+export const MobileProductGstRatesDocument = gql(`
+  query MobileProductGstRates {
+    publicFinanceSettings {
+      product_gst_rates
+    }
+  }
+`);
+
 export const MobileCommissionGstTermsDocument = gql(`
   query MobileCommissionGstTerms {
     commissionGstTerms {

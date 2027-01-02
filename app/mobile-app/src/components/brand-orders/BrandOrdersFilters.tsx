@@ -50,6 +50,7 @@ export function BrandOrdersFilters({ search, status, onSearch, onStatus }: Reado
       >
         <XStack gap={8}>
           <ChoiceChip
+            solid
             testID="brand-orders-status-all"
             label={t('mweb.brandOrders.statusAll')}
             active={!status}
@@ -57,6 +58,7 @@ export function BrandOrdersFilters({ search, status, onSearch, onStatus }: Reado
           />
           {ALL_FULFILMENT_STATUSES.map((value) => (
             <ChoiceChip
+              solid
               key={value}
               testID={`brand-orders-status-${value}`}
               label={statusLabel(value, t)}

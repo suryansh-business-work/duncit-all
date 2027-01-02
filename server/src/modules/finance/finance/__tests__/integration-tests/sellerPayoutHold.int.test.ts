@@ -6,6 +6,8 @@ jest.mock('@services/payout/product-invoice.pdf', () => ({
 import { Types } from 'mongoose';
 import { useReplicaSet } from '@test/replica-set';
 import { logs } from '@observability/log';
+import { sendEmail } from '@services/email/email.service';
+import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { UserModel } from '@modules/access/user/user.model';
 import { WalletModel } from '@modules/finance/wallet/wallet.model';
 import { walletService } from '@modules/finance/wallet/wallet.service';
@@ -320,9 +322,104 @@ describe('a pod settled by hand', () => {
 
     expect(warn).toHaveBeenCalledWith(
       'paymentRelease',
-      'sendProductInvoices',
+      'paySellersWithHost',
       expect.objectContaining({ error: expect.objectContaining({ message: 'ledger down' }) })
     );
     expect(await balanceOf(seller._id)).toBe(0);
+  });
+});
+
+describe('a seller hears about money only once it has been paid', () => {
+  const sendWhatsapp = () =>
+    jest.spyOn(whatsappService, 'send').mockResolvedValue({ status: 'SENT', reason: '', message_id: 'm-1' });
+
+  const toldOnWhatsapp = (send: ReturnType<typeof sendWhatsapp>) =>
+    send.mock.calls.map(([message]) => message).filter((message) => message.event === 'ECOMM_PAYMENT_SENT');
+
+  const invoicesTo = (email: unknown) => (sendEmail as jest.Mock).mock.calls.filter(([mail]) => mail.to === email);
+
+  beforeEach(() => (sendEmail as jest.Mock).mockClear());
+
+  it('says nothing while the payout is held, then tells the seller once when it is released', async () => {
+    const send = sendWhatsapp();
+    const { seller, product, pod } = await seedStall();
+    const order = await seedOrder(pod._id, [{ product }], 1);
+    const request = await svc.create(
+      { kind: 'HOST_PAYMENT', amount_requested: 500, pod_id: pod._id, evidence_media: [{ url: 'https://cdn.test/p.jpg' }] },
+      reviewer
+    );
+
+    await svc.review(request.id, APPROVE, reviewer);
+
+    expect(toldOnWhatsapp(send)).toEqual([]);
+    expect(invoicesTo(seller.auth.email)).toEqual([]);
+
+    await ProductOrderModel.updateOne({ _id: order._id }, { delivered_at: new Date(Date.now() - 30 * DAY) });
+    const release = await PaymentReleaseModel.findOne({ pod_id: pod._id, kind: 'ECOMM_PAYMENT' }).lean().orFail();
+    await svc.review(String(release._id), APPROVE, reviewer);
+
+    expect(await balanceOf(seller._id)).toBe(90);
+    expect(toldOnWhatsapp(send)).toEqual([expect.objectContaining({ params: expect.arrayContaining(['90.00']) })]);
+    expect(invoicesTo(seller.auth.email)).toHaveLength(1);
+    expect(invoicesTo(seller.auth.email)[0][0].vars).toMatchObject({ payout_amount: expect.stringContaining('90.00'), approval_type: 'FULL' });
+
+    await expect(svc.review(String(release._id), APPROVE, reviewer)).rejects.toThrow('Only pending requests can be reviewed');
+    expect(toldOnWhatsapp(send)).toHaveLength(1);
+    expect(invoicesTo(seller.auth.email)).toHaveLength(1);
+  });
+
+  it('quotes what a partial release paid, with its reason, and only to that seller', async () => {
+    const send = sendWhatsapp();
+    const [first, second] = [await seedUser(), await seedUser()];
+    const mine = await seedProduct(first._id);
+    const theirs = await seedProduct(second._id);
+    const pod = await seedPod([mine, theirs]);
+    await seedOrder(pod._id, [{ product: mine }, { product: theirs }]);
+    const release = await seedRelease(pod._id, first._id, 90);
+    await seedRelease(pod._id, second._id, 90);
+
+    await svc.review(String(release._id), partly(40), reviewer);
+
+    expect(toldOnWhatsapp(send)).toEqual([expect.objectContaining({ params: expect.arrayContaining(['40.00']) })]);
+    expect(invoicesTo(first.auth.email)[0][0].vars).toMatchObject({
+      payout_amount: expect.stringContaining('40.00'),
+      approval_type: 'PARTIAL',
+      reason: 'Goods came back',
+    });
+    expect(invoicesTo(second.auth.email)).toEqual([]);
+  });
+
+  it('stays paid when the invoice cannot be sent', async () => {
+    const send = sendWhatsapp();
+    const { seller, product, pod } = await seedStall();
+    await seedOrder(pod._id, [{ product }]);
+    const release = await seedRelease(pod._id, seller._id, 90);
+    (sendEmail as jest.Mock).mockRejectedValueOnce(new Error('smtp down'));
+    const warn = jest.spyOn(logs.server, 'warn');
+
+    const paid = await svc.review(String(release._id), APPROVE, reviewer);
+
+    expect(paid.status).toBe('APPROVED');
+    expect(await balanceOf(seller._id)).toBe(90);
+    expect(toldOnWhatsapp(send)).toEqual([]);
+    expect(warn).toHaveBeenCalledWith('paymentRelease', 'sendSellerProductInvoice', {
+      error: expect.objectContaining({ message: 'smtp down' }),
+      release_id: paid.release_id,
+    });
+  });
+
+  it('raises no seller payout for a host payment nobody is named on', async () => {
+    const { product, pod } = await seedStall();
+    await seedOrder(pod._id, [{ product }]);
+    const request = await svc.create({
+      kind: 'HOST_PAYMENT',
+      amount_requested: 500,
+      pod_id: pod._id,
+      evidence_media: [{ url: 'https://cdn.test/p.jpg' }],
+    });
+
+    await svc.review(request.id, APPROVE);
+
+    expect(await PaymentReleaseModel.countDocuments({ pod_id: pod._id, kind: 'ECOMM_PAYMENT' })).toBe(0);
   });
 });

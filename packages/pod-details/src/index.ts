@@ -12,6 +12,7 @@ export type {
 export { useTranslation as usePodDetailsTranslation } from './i18n/useTranslation';
 export { PodDetailsScopeProvider, usePodDetailsScope } from './scope';
 export type { PodDetailsScope } from './scope';
+export type { PodDetailsAppearance } from './appearance';
 export { POD_DETAIL, type AdminPodAttendeeRow } from './queries';
 export { default as SectionCard } from './SectionCard';
 // Every way to reach someone (mailto / tel / wa.me chips) — the club admins

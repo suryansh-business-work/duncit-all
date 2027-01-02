@@ -23,7 +23,7 @@ export default function AttendanceSummary({
   const complete = board.total_count > 0 && board.marked_count === board.total_count;
 
   return (
-    <Stack spacing={0.75} data-testid="attendance-summary">
+    <Stack spacing={1} data-testid="attendance-summary">
       <Stack
         direction="row"
         sx={{

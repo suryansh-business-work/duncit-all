@@ -6,6 +6,7 @@ import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import { sharedVenueCity } from '@duncit/utils';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { TabScreen } from '@/components/TabScreen';
 import { AdCard } from '@/components/ads/AdCard';
 import { EmptyState } from '@/components/EmptyState';
@@ -103,7 +104,7 @@ export function VenuesScreen() {
             </XStack>
           ) : null}
           <XStack testID="venues-grid" flexWrap="wrap" gap={GAP}>
-            {interleaveAds(shown, ads, 4).map((entry) => {
+            {interleaveAds(shown, ads, 4).map((entry, index) => {
               if (isAdEntry(entry)) {
                 // A banner spans the whole row in either layout.
                 return (
@@ -115,11 +116,13 @@ export function VenuesScreen() {
               const venue = entry.item;
               return (
                 <YStack key={venue.id} width={cardWidth}>
-                  <VenueCard
-                    venue={venue}
-                    terms={hostTerms.get(venue.id)}
-                    onOpen={() => navigation.navigate('VenueDetails', { venueId: venue.id })}
-                  />
+                  <RiseItem index={index}>
+                    <VenueCard
+                      venue={venue}
+                      terms={hostTerms.get(venue.id)}
+                      onOpen={() => navigation.navigate('VenueDetails', { venueId: venue.id })}
+                    />
+                  </RiseItem>
                 </YStack>
               );
             })}

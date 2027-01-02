@@ -16,7 +16,7 @@ export default function ConflictModeSection({ value, onChange }: Readonly<Props>
   const { t } = useTranslation();
   return (
     <Box>
-      <Typography variant="body2" sx={{ fontWeight: 800, mb: 0.25 }}>
+      <Typography variant="body2" sx={{ fontWeight: 800, mb: 0.5 }}>
         {t('availability.recurring.whenSlotsOverlap')}
       </Typography>
       <RadioGroup value={value} onChange={(e) => onChange(e.target.value as ConflictMode)}>

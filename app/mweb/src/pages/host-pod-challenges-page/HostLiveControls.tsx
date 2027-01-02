@@ -14,6 +14,9 @@ interface Props {
   actions: HostChallengeActions;
 }
 
+/** The soft fill behind Stop and Reset; Start stays the one solid button. */
+const SOFT_SX = { bgcolor: 'var(--duncit-soft)' } as const;
+
 /** Clocks, vote windows and rounds for a running challenge. */
 export default function HostLiveControls({ challenge, receivedAt, actions }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -25,16 +28,18 @@ export default function HostLiveControls({ challenge, receivedAt, actions }: Rea
   return (
     <Stack spacing={2}>
       {timersOf(challenge.tools).map((tool) => (
-          <Stack key={tool.instance_id} direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: { sm: 'center' } }}>
-            <ChallengeClock tool={tool} receivedAt={receivedAt} />
+          <Stack key={tool.instance_id} spacing={1}>
+            <Stack sx={{ alignItems: 'center' }}>
+              <ChallengeClock tool={tool} receivedAt={receivedAt} large />
+            </Stack>
+            <DuncitButton fullWidth size="large" variant="contained" disabled={!live || tool.clock_running || actions.busy} onClick={() => go(actions.clock(tool.instance_id, 'START'), 'clock')}>
+              {t('mweb.challenge.clockStart')}
+            </DuncitButton>
             <Stack direction="row" spacing={1}>
-              <DuncitButton size="small" variant="contained" disabled={!live || tool.clock_running || actions.busy} onClick={() => go(actions.clock(tool.instance_id, 'START'), 'clock')}>
-                {t('mweb.challenge.clockStart')}
-              </DuncitButton>
-              <DuncitButton size="small" variant="outlined" disabled={!tool.clock_running || actions.busy} onClick={() => go(actions.clock(tool.instance_id, 'STOP'), 'clock')}>
+              <DuncitButton fullWidth color="inherit" sx={SOFT_SX} disabled={!tool.clock_running || actions.busy} onClick={() => go(actions.clock(tool.instance_id, 'STOP'), 'clock')}>
                 {t('mweb.challenge.clockStop')}
               </DuncitButton>
-              <DuncitButton size="small" disabled={tool.clock_running || actions.busy} onClick={() => go(actions.clock(tool.instance_id, 'RESET'), 'clock')}>
+              <DuncitButton fullWidth color="inherit" sx={SOFT_SX} disabled={tool.clock_running || actions.busy} onClick={() => go(actions.clock(tool.instance_id, 'RESET'), 'clock')}>
                 {t('mweb.challenge.clockReset')}
               </DuncitButton>
             </Stack>

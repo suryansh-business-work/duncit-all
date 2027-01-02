@@ -4,7 +4,7 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 import { coinAmountText, coinLedgerLabelKey } from '@duncit/utils';
 
 import { RiseItem } from '@/animations/RiseItem';
-import { SectionHeader } from '@/components/SectionHeader';
+import { GroupLabel } from '@/components/GroupLabel';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useCoinGold } from '@/hooks/useCoins';
 import { useDateFormat } from '@/hooks/useDateFormat';
@@ -105,7 +105,7 @@ export function CoinHistoryList({ transactions, onOpen }: Readonly<Props>) {
 
   return (
     <YStack gap={10}>
-      <SectionHeader title={t('mweb.coin.historyTitle')} />
+      <GroupLabel title={t('mweb.coin.historyTitle')} />
       <SurfaceCard paddingVertical={4}>
         {transactions.length === 0 ? (
           <Text testID="coin-history-empty" fontSize={14} color="$muted" paddingVertical={12}>

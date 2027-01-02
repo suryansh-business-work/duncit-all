@@ -86,12 +86,12 @@ export default function AddressCard({ item, onChanged, onError }: Readonly<Props
 
   return (
     <VerificationCardShell item={item}>
-      <Stack spacing={1.25} sx={{ mt: 1.5 }}>
+      <Stack spacing={1.5} sx={{ mt: 1.5 }}>
         {ADDRESS_ROWS.map((row) => (
           <Stack
             key={row.map((f) => f.name).join('-')}
             direction={{ xs: 'column', sm: 'row' }}
-            spacing={1.25}
+            spacing={1.5}
           >
             {row.map(field)}
           </Stack>

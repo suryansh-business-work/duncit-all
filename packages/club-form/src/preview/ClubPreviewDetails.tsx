@@ -26,7 +26,7 @@ export default function ClubPreviewDetails({ model }: Readonly<{ model: ClubPrev
 
       <Stack spacing={2} sx={{ p: 2 }}>
         <Box>
-          <Stack direction="row" spacing={0.75} sx={{
+          <Stack direction="row" spacing={1} sx={{
             alignItems: "center"
           }}>
             <Typography

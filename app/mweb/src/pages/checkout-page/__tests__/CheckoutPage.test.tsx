@@ -136,11 +136,11 @@ describe('CheckoutPage', () => {
     expect(container.querySelectorAll('.MuiSkeleton-root').length).toBeGreaterThan(0);
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Checkout' })).toBeInTheDocument();
-    expect(screen.getByText('Payment details')).toBeInTheDocument();
+    expect(screen.getByTestId('checkout-pay-bar')).toBeInTheDocument();
     expect(screen.getByText('Sunset Jam')).toBeInTheDocument();
     // Gateway badge (dummy_mode on, razorpay off).
     expect(screen.getByText('Dummy')).toBeInTheDocument();
-    expect(screen.getByText('Total payable')).toBeInTheDocument();
+    expect(screen.getByTestId('order-summary-total')).toHaveTextContent('Total payable');
   });
 
   it('shows the Razorpay gateway badge when razorpay is the live gateway', async () => {
@@ -197,7 +197,8 @@ describe('CheckoutPage', () => {
       previewMock,
     ]);
     await screen.findByRole('heading', { level: 1, name: 'Checkout' });
-    const input = screen.getByLabelText('Coupon code');
+    fireEvent.click(screen.getByTestId('checkout-row-coupon'));
+    const input = screen.getByLabelText('Coupon code', { selector: 'input' });
     fireEvent.change(input, { target: { value: 'save10' } });
     fireEvent.click(screen.getByRole('button', { name: /^apply$/i }));
     expect(await screen.findByText('SAVE10 applied')).toBeInTheDocument();

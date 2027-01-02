@@ -47,7 +47,7 @@ export default function TimeGridEvent({ meeting, lo, hi, slotMinutes, now, onSel
           border: cancelled ? `1.5px dashed ${meta.color}` : 'none',
           borderRadius: 0.75,
           px: 0.5,
-          py: 0.25,
+          py: 0.5,
           overflow: 'hidden',
           cursor: 'pointer',
           boxShadow: cancelled ? 0 : 1,

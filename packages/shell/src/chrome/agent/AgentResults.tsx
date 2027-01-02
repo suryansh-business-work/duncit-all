@@ -32,7 +32,7 @@ export function AgentResults({ items }: Readonly<{ items: AgentResultItem[] }>) 
             disableGutters
             sx={{ alignItems: 'flex-start', py: 0.5 }}
           >
-            <Box sx={{ mr: 1, mt: 0.25, display: 'flex' }}>
+            <Box sx={{ mr: 1, mt: 0.5, display: 'flex' }}>
               {item.ok ? (
                 <CheckCircleOutlineIcon fontSize="small" color="success" />
               ) : (

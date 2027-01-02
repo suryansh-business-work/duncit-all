@@ -30,7 +30,7 @@ function ResolverRow({ row, scale }: Readonly<{ row: ResolverTiming; scale: numb
   return (
     <Box
       data-testid={`graphql-monitor-trace-row-${row.path}`}
-      sx={{ display: 'grid', gridTemplateColumns: 'minmax(180px, 40%) 1fr 70px', gap: 1, alignItems: 'center', py: 0.25 }}
+      sx={{ display: 'grid', gridTemplateColumns: 'minmax(180px, 40%) 1fr 70px', gap: 1, alignItems: 'center', py: 0.5 }}
     >
       <Tooltip title={`${row.parent_type}.${row.field_name}: ${row.return_type}`}>
         <Typography variant="caption" noWrap sx={{ fontFamily: 'monospace', pl: depthOf(row.path) * 1.5, color: row.error ? 'error.main' : undefined }}>

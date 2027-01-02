@@ -560,6 +560,11 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
     'Questions about this refund? Reply to this email or reach us from Help in the app — quote your order number.',
   'email.podShopReturnUpdate.title': 'An update on your return',
   'email.podShopReturnUpdate.body': 'Here is where your return stands. We will write again at the next step.',
+  'email.ecommReturnRequested.title': 'A return is waiting for you',
+  'email.ecommReturnRequested.body':
+    'A buyer has asked to return goods from the order below. Please approve or reject the return in the Partners console.',
+  'email.ecommReturnRequested.pushTitle': 'Return requested on order {order_no}',
+  'email.ecommReturnRequested.pushBody': 'Return {return_no} is waiting for your decision.',
   'email.catalogDeletionUpdate.title': 'An update on your deletion request',
   'email.catalogDeletionUpdate.body':
     'The Duncit Products team has updated the deletion request you raised. You can follow it, or withdraw it while it is still open, from the partner portal.',

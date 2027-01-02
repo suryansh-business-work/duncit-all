@@ -31,7 +31,7 @@ export default function SummaryRows({ rows }: Readonly<{ rows: readonly SummaryR
       </Box>
       <Box>
         <Typography variant="subtitle2">{t('marketing.websiteExperience.components')}</Typography>
-        <Stack component="ul" spacing={0.25} sx={{ m: 0, pl: 2.5 }}>
+        <Stack component="ul" spacing={0.5} sx={{ m: 0, pl: 2.5 }}>
           {on.map(({ id, placement }) => (
             <Typography key={id} component="li" variant="body2">
               {t('marketing.websiteExperience.componentIn', { vars: { name: names[id], place: t(PLACEMENT_LABEL[placement]) } })}

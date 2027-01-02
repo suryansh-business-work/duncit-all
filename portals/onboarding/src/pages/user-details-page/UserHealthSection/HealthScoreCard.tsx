@@ -97,7 +97,7 @@ export default function HealthScoreCard({ score, onUpdated }: Readonly<Props>) {
             {score.adjustments.length === 0 ? (
               <Alert severity="info" sx={{ mt: 0.5 }}>No admin adjustments yet. Default score is {score.base_score}.</Alert>
             ) : (
-              <Stack spacing={0.75} sx={{ mt: 0.5 }}>
+              <Stack spacing={1} sx={{ mt: 0.5 }}>
                 {score.adjustments.map((a) => {
                   const sign = a.delta > 0 ? `+${a.delta}` : `${a.delta}`;
                   const color: 'success' | 'error' = a.delta > 0 ? 'success' : 'error';

@@ -10,7 +10,6 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { LoadMoreButton } from '@/components/club-admin/LoadMoreButton';
 import { NewPodLauncher } from '@/components/club-admin/NewPodLauncher';
-import { RowDivider } from '@/components/club-admin/NavRow';
 import { ClubPodRow } from '@/components/club-admin/pods/ClubPodRow';
 import { useClubPodSheets } from '@/components/club-admin/pods/useClubPodSheets';
 import { ClubWhatsappLink } from '@/components/club-admin/whatsapp/ClubWhatsappLink';
@@ -119,27 +118,20 @@ export function ClubPodsScreen() {
           {pods.hasError ? (
             <LoadErrorNotice testID="club-pods-error" onRetry={pods.refetch} />
           ) : null}
-          {empty ? (
-            <Text testID="club-pods-empty" fontSize={14} color="$muted" textAlign="center">
-              {t('clubAdmin.pods.noPods')}
-            </Text>
-          ) : null}
-          {pods.rows.length > 0 ? (
-            <SurfaceCard padding={0} overflow="hidden">
-              {pods.rows.map((pod, index) => (
-                <RiseItem key={pod.id} index={index}>
-                  {index > 0 ? <RowDivider /> : null}
-                  <ClubPodRow
-                    pod={pod}
-                    when={formatDateTime(pod.pod_date_time)}
-                    testID={`club-pod-${pod.id}`}
-                    onOpen={() => sheets.openPod(pod)}
-                    onActions={() => sheets.openActions(pod)}
-                  />
-                </RiseItem>
-              ))}
-            </SurfaceCard>
-          ) : null}
+          {empty ? <NewPodLauncher clubId={clubId} emptyText={t('clubAdmin.pods.noPods')} /> : null}
+          {pods.rows.map((pod, index) => (
+            <RiseItem key={pod.id} index={index}>
+              <SurfaceCard padding={0}>
+                <ClubPodRow
+                  pod={pod}
+                  when={formatDateTime(pod.pod_date_time)}
+                  testID={`club-pod-${pod.id}`}
+                  onOpen={() => sheets.openPod(pod)}
+                  onActions={() => sheets.openActions(pod)}
+                />
+              </SurfaceCard>
+            </RiseItem>
+          ))}
           {pods.hasMore ? (
             <LoadMoreButton
               testID="club-pods-more"

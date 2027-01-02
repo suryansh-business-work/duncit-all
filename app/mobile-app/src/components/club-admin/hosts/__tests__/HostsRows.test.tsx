@@ -139,12 +139,12 @@ describe('ClubHostRow', () => {
     expect(screen.getByText('Asha')).toBeOnTheScreen();
     expect(screen.getByTestId('row-contact-email')).toBeOnTheScreen();
     expect(screen.getByTestId('row-last-pod')).toHaveTextContent(
-      'clubAdmin.hosts.colLastPod1 May 2031',
+      '1 May 2031clubAdmin.hosts.colLastPod',
     );
     expect(screen.getByTestId('row-month')).toHaveTextContent(
-      'clubAdmin.hosts.colThisMonthclubAdmin.hosts.monthProgress:2:4',
+      'clubAdmin.hosts.monthProgress:2:4clubAdmin.hosts.colThisMonth',
     );
-    expect(screen.getByTestId('row-upcoming')).toHaveTextContent('clubAdmin.hosts.colUpcoming3');
+    expect(screen.getByTestId('row-upcoming')).toHaveTextContent('3clubAdmin.hosts.colUpcoming');
     expect(screen.getByTestId('row-score-percent')).toHaveTextContent(
       'clubAdmin.hosts.scorePercent:50',
     );
@@ -155,7 +155,7 @@ describe('ClubHostRow', () => {
   it('says No pod yet for a host who never completed one', () => {
     mount(hostOf({ last_pod_at: null }), '');
     expect(screen.getByTestId('row-last-pod')).toHaveTextContent(
-      'clubAdmin.hosts.colLastPodclubAdmin.hosts.noPodYet',
+      'clubAdmin.hosts.noPodYetclubAdmin.hosts.colLastPod',
     );
   });
 

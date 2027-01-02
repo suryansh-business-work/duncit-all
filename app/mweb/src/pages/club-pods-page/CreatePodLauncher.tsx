@@ -1,9 +1,11 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
+import EventNoteRoundedIcon from '@mui/icons-material/EventNoteRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { PodKindChooser, type PodKind } from '@duncit/auto-pods';
 import { mwebPodKindLabels } from '@duncit/utils';
+import EmptyState from '../../components/EmptyState';
 import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -11,6 +13,8 @@ interface Props {
   clubId: string;
   /** Where the ordinary pod editor lives — `${podsPath}/new`. */
   normalTo: string;
+  /** Given, it draws the list's empty card with the same door in it. */
+  emptyText?: string;
 }
 
 /**
@@ -19,7 +23,7 @@ interface Props {
  * it can open an Auto Pod from where its pods live. With the `auto_pods` flag
  * off there is only one answer, so the ordinary editor opens straight away.
  */
-export default function CreatePodLauncher({ clubId, normalTo }: Readonly<Props>) {
+export default function CreatePodLauncher({ clubId, normalTo, emptyText }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const autoPodsEnabled = useFeatureFlag('auto_pods');
@@ -47,16 +51,26 @@ export default function CreatePodLauncher({ clubId, normalTo }: Readonly<Props>)
 
   return (
     <>
-      <DuncitButton
-        data-testid="club-pods-page-new"
-        onClick={start}
-        variant="contained"
-        size="small"
-        startIcon={<AddRoundedIcon />}
-        sx={{ flexShrink: 0 }}
-      >
-        {podKindLabels.newPodCta}
-      </DuncitButton>
+      {emptyText ? (
+        <EmptyState
+          testId="club-pods-empty"
+          icon={<EventNoteRoundedIcon />}
+          title={emptyText}
+          actionLabel={podKindLabels.newPodCta}
+          onAction={start}
+        />
+      ) : (
+        <DuncitButton
+          data-testid="club-pods-page-new"
+          onClick={start}
+          variant="contained"
+          size="small"
+          startIcon={<AddRoundedIcon />}
+          sx={{ flexShrink: 0 }}
+        >
+          {podKindLabels.newPodCta}
+        </DuncitButton>
+      )}
 
       <PodKindChooser
         open={choosing}

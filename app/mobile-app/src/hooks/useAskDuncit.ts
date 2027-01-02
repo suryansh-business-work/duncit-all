@@ -5,6 +5,7 @@ import {
   applyActionEvent,
   errorKey,
   pageContextFromPath,
+  rateAskDuncitAnswer,
   rejectTurn,
   tempMessageId,
   type AskDuncitActionView,
@@ -51,7 +52,8 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
   const [sending, setSending] = useState(false);
   const [handingOver, setHandingOver] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
-  const { thread, setThread, loading, loadError, loadOlder } = useAskDuncitThread(conversationId);
+  const { thread, setThread, loading, loadError, loadOlder, refreshAction } =
+    useAskDuncitThread(conversationId);
   // Moves on when the screen shows another conversation or closes, so a reply
   // that arrives afterwards does not pull the person back.
   const shown = useRef(0);
@@ -63,6 +65,8 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
   );
   // Proposals being decided or undone: a second tap waits for the first.
   const deciding = useRef(new Set<string>());
+  // One message at a time: a second tap before the first is answered would open a second chat.
+  const asking = useRef(false);
 
   const report = useCallback((where: string, error: unknown) => {
     logs.mobileApp.warn('ask-duncit', where, { error });
@@ -90,6 +94,8 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
 
   const send = useCallback(
     async (text: string, attachments: AskDuncitAttachmentView[] = []) => {
+      if (asking.current) return false;
+      asking.current = true;
       const temp = tempMessageId();
       const askedFrom = shown.current;
       setErrorText(null);
@@ -121,10 +127,13 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
         setThread((prev) => acceptTurn(prev, temp, result));
         if (!thread.conversationId && shown.current === askedFrom)
           onConversationCreated(result.conversation_id);
+        return true;
       } catch (error) {
         setThread((prev) => rejectTurn(prev, temp));
         report('send', error);
+        return false;
       } finally {
+        asking.current = false;
         setSending(false);
       }
     },
@@ -155,12 +164,16 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
         );
         applyAction(data.decideAskDuncitAction);
       } catch (error) {
-        report('decide', error);
+        // Read the card again first: the change may have gone through, or been decided elsewhere.
+        const status = await refreshAction(id);
+        if (status && status !== 'PENDING')
+          logs.mobileApp.warn('ask-duncit', 'decide', { error, status });
+        else report('decide', error);
       } finally {
         deciding.current.delete(id);
       }
     },
-    [applyAction, report],
+    [applyAction, refreshAction, report],
   );
 
   const rollback = useCallback(
@@ -171,28 +184,25 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
         const data = await graphqlRequest(RollbackAskDuncitActionDocument, { id }, { auth: true });
         applyAction(data.rollbackAskDuncitAction);
       } catch (error) {
-        report('rollback', error);
+        const status = await refreshAction(id);
+        if (status === 'ROLLED_BACK')
+          logs.mobileApp.warn('ask-duncit', 'rollback', { error, status });
+        else report('rollback', error);
       } finally {
         deciding.current.delete(id);
       }
     },
-    [applyAction, report],
+    [applyAction, refreshAction, report],
   );
 
   const rate = useCallback(
-    async (messageId: string, rating: 'UP' | 'DOWN') => {
-      setThread((prev) => ({
-        ...prev,
-        messages: prev.messages.map((m) =>
-          m.id === messageId ? { ...m, feedback_rating: rating } : m,
-        ),
-      }));
-      try {
-        await graphqlRequest(RateAskDuncitDocument, { messageId, rating }, { auth: true });
-      } catch (error) {
-        report('rate', error);
-      }
-    },
+    (messageId: string, rating: 'UP' | 'DOWN') =>
+      rateAskDuncitAnswer(
+        messageId,
+        rating,
+        () => graphqlRequest(RateAskDuncitDocument, { messageId, rating }, { auth: true }),
+        { setThread, onError: (error) => report('rate', error) },
+      ),
     [setThread, report],
   );
 

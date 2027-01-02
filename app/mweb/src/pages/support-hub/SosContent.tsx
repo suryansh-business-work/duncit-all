@@ -8,6 +8,7 @@ import type { SupportPodOption } from './queries';
 import { MY_ACTIVE_SOS, RAISE_SOS } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SURFACE_SX } from '../../theme';
+import PinnedBottomBar, { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 
 interface Props {
   selected: SupportPodOption | null;
@@ -105,69 +106,77 @@ export default function SosContent({ selected }: Readonly<Props>) {
   }
 
   return (
-    <Stack data-testid="sos-content" spacing={2}>
-      <Box
-        data-testid="sos-warning"
-        sx={{
-          p: 2,
-          borderRadius: '18px',
-          bgcolor: (theme) => alpha(theme.palette.error.main, 0.12),
-        }}
-      >
-        <Stack direction="row" spacing={1.5} sx={{
-          alignItems: "flex-start"
-        }}>
-          <WarningAmberIcon color="error" />
-          <Box>
-            <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
-              Only tap SOS in a real emergency
-            </Typography>
-            <Typography variant="caption" sx={{
-              color: "text.secondary"
-            }}>
-              Your live location, profile phone and pod context will be shared with the host & admin.
-            </Typography>
-          </Box>
+    <>
+      <Stack data-testid="sos-content" spacing={2} sx={{ pb: PINNED_BAR_ROOM }}>
+        <Box
+          data-testid="sos-warning"
+          sx={{
+            p: 2,
+            borderRadius: '18px',
+            bgcolor: (theme) => alpha(theme.palette.error.main, 0.12),
+          }}
+        >
+          <Stack direction="row" spacing={1.5} sx={{
+            alignItems: "flex-start"
+          }}>
+            <WarningAmberIcon color="error" />
+            <Box>
+              <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                Only tap SOS in a real emergency
+              </Typography>
+              <Typography variant="caption" sx={{
+                color: "text.secondary"
+              }}>
+                Your live location, profile phone and pod context will be shared with the host & admin.
+              </Typography>
+            </Box>
+          </Stack>
+        </Box>
+
+        <TextField
+          label={t('mweb.common.quickNoteOptional')}
+          placeholder={t('mweb.supportHub.eGMedicalHelpNeeded')}
+          data-testid="sos-message-field"
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          size="small"
+          multiline
+          minRows={2}
+          fullWidth
+          slotProps={{
+            htmlInput: { maxLength: 500, 'data-testid': 'sos-message' }
+          }}
+        />
+
+        {success && !error && (
+          <Alert data-testid="sos-success" severity="success">
+            {t('mweb.supportHub.sosSentHangTight')}
+          </Alert>
+        )}
+      </Stack>
+      {/* Send stays in reach however long the page is, and a failed send is said
+          right above it. */}
+      <PinnedBottomBar testId="sos-send-bar">
+        <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
+          {error && (
+            <Alert data-testid="sos-error" severity="error" onClose={() => setError(null)}>
+              {error}
+            </Alert>
+          )}
+          <DuncitButton
+            data-testid="sos-send"
+            variant="contained"
+            color="error"
+            size="large"
+            fullWidth
+            disabled={!selected || loading}
+            onClick={handleRaise}
+            sx={{ letterSpacing: 1 }}
+          >
+            {loading ? 'Sending SOS…' : 'SEND SOS'}
+          </DuncitButton>
         </Stack>
-      </Box>
-
-      <TextField
-        label={t('mweb.common.quickNoteOptional')}
-        placeholder={t('mweb.supportHub.eGMedicalHelpNeeded')}
-        data-testid="sos-message-field"
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        size="small"
-        multiline
-        minRows={2}
-        fullWidth
-        slotProps={{
-          htmlInput: { maxLength: 500, 'data-testid': 'sos-message' }
-        }}
-      />
-
-      {error && (
-        <Alert data-testid="sos-error" severity="error" onClose={() => setError(null)}>
-          {error}
-        </Alert>
-      )}
-      {success && !error && (
-        <Alert data-testid="sos-success" severity="success">
-          {t('mweb.supportHub.sosSentHangTight')}
-        </Alert>
-      )}
-
-      <DuncitButton
-        data-testid="sos-send"
-        variant="contained"
-        color="error"
-        size="large"
-        disabled={!selected || loading}
-        onClick={handleRaise}
-        sx={{ letterSpacing: 1 }}
-      >
-        {loading ? 'Sending SOS…' : 'SEND SOS'}
-      </DuncitButton>
-    </Stack>
+      </PinnedBottomBar>
+    </>
   );
 }

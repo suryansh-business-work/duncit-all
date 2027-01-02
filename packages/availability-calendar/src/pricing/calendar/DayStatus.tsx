@@ -29,7 +29,7 @@ export default function DayStatus({ day, model }: Readonly<Props>) {
         </Typography>
       ) : null}
       {model === 'PER_SLOT' && day.slots.length > 0 ? (
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           <Typography variant="overline" sx={{ color: 'text.secondary', fontWeight: 900 }}>
             {t('venuePricing.day.slots')}
           </Typography>

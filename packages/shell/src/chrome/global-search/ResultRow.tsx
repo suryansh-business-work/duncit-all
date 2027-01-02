@@ -52,7 +52,7 @@ export function ResultRow({ option, domId, active, onOpen, onHover }: Readonly<P
       }}
     >
       {thumbnailUrl === undefined ? (
-        <Box sx={{ color: 'text.secondary', pt: 0.25, display: 'flex' }} aria-hidden>
+        <Box sx={{ color: 'text.secondary', pt: 0.5, display: 'flex' }} aria-hidden>
           {isPage ? <DescriptionOutlinedIcon fontSize="small" /> : <PersonSearchOutlinedIcon fontSize="small" />}
         </Box>
       ) : (

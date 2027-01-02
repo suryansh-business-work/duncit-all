@@ -86,6 +86,7 @@ describe('Connector manager', () => {
     renderWithProviders(<ConnectorsSection kind="MCP" />, { mocks: [list('MCP', [mcp]), entries('MCP')] });
     fireEvent.click(await screen.findByRole('button', { name: 'intel.settings.connectors.showTools:1' }));
     expect(await screen.findByRole('table', { name: 'intel.settings.connectors.tools' })).toBeInTheDocument();
+    expect(screen.getByText('intel.settings.connectors.overrideHint')).toBeInTheDocument();
   });
 });
 

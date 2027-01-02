@@ -194,7 +194,7 @@ describe('ProductCheckoutPage', () => {
     // The calm redesign dropped the "Complete your order" heading — the page
     // header now carries the title.
     expect(await screen.findByText('Product checkout')).toBeInTheDocument();
-    expect(screen.getByText('Payment details')).toBeInTheDocument();
+    expect(screen.getByTestId('checkout-pay-bar')).toBeInTheDocument();
     // Lines from BOTH pods, listed flat with NO pod titles (products and pods
     // are separate entities — the checkout never shows a pod title).
     expect(screen.queryByText('Sunset Jam')).not.toBeInTheDocument();
@@ -258,12 +258,14 @@ describe('ProductCheckoutPage', () => {
     await screen.findByText('Product checkout');
     // Wait for the live quote (shipping 80) so the Pay total includes delivery.
     await screen.findByText('BlueDart');
-    fireEvent.change(screen.getByLabelText('Coupon code'), { target: { value: 'SAVE10' } });
+    fireEvent.click(screen.getByTestId('checkout-row-coupon'));
+    fireEvent.change(screen.getByLabelText('Coupon code', { selector: 'input' }), { target: { value: 'SAVE10' } });
     fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
     // The strict-variables mock only matches amount=250 (the product subtotal).
     expect(await screen.findByText('SAVE10 applied')).toBeInTheDocument();
     // Pay = discounted subtotal (225) + shipping (80) — never final_total alone.
-    expect(screen.getByRole('button', { name: /^pay/i })).toHaveTextContent('Pay ₹305.00');
+    // By test id: the page stays aria-hidden until the coupon sheet has closed.
+    expect(screen.getByTestId('checkout-submit')).toHaveTextContent('Pay ₹305.00');
   });
 
   it('completes a dummy payment, clears the WHOLE cart, then routes to order history', async () => {

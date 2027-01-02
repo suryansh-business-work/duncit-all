@@ -15,7 +15,7 @@ export function ReadOnlyContext({ items }: Readonly<{ items: ReadOnlyContextItem
         }}>
         {t('shell.podContent.readOnlyHeading')}
       </Typography>
-      <Stack spacing={0.25} sx={{ mt: 0.5 }}>
+      <Stack spacing={0.5} sx={{ mt: 0.5 }}>
         {items.map((item) => (
           <Typography key={item.label} variant="body2">
             <Box component="span" sx={{ color: 'text.secondary' }}>

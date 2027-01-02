@@ -1,15 +1,13 @@
 import type { ReactNode } from 'react';
 import { Modal } from 'react-native';
-import { MaterialIcons } from '@expo/vector-icons';
-import { ScrollView, Text, XStack, YStack } from 'tamagui';
-import { deliveryAddressLine } from '@duncit/utils';
+import { ScrollView, Text, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { AddressRadio } from '@/components/checkout/AddressRadio';
 import { ModalSafeArea } from '@/components/ModalSafeArea';
 import { SHEET_SAFE_AREA } from '@/components/DuncitDialog/sheet-body';
 import { ModalThemeScope } from '@/components/ModalThemeScope';
 import type { UserAddress } from '@/hooks/useDeliveryAddress';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
 interface Props {
@@ -40,7 +38,6 @@ export function AddressSheet({
   footer,
   testID,
 }: Readonly<Props>) {
-  const { muted, primary } = useThemeColors();
   const { t } = useTranslation();
   return (
     <Modal visible={open} transparent animationType="slide" onRequestClose={onClose}>
@@ -73,47 +70,18 @@ export function AddressSheet({
               <ScrollView>
                 {status ?? (
                   <YStack paddingHorizontal={16} paddingBottom={16} gap={8} role="radiogroup">
-                    {addresses.map((address) => {
-                      const checked = address.id === selectedId;
-                      return (
-                        <XStack
-                          key={address.id}
-                          testID={`${testID}-option-${address.id}`}
-                          role="radio"
-                          aria-checked={checked}
-                          tabIndex={0}
-                          aria-label={address.label}
-                          onPress={() => {
-                            onSelect(address);
-                            onClose();
-                          }}
-                          alignItems="center"
-                          gap={10}
-                          padding={12}
-                          borderRadius={14}
-                          borderWidth={1}
-                          borderColor={checked ? primary : '$borderColor'}
-                          backgroundColor={checked ? '$soft' : '$surface'}
-                          pressStyle={PRESS_STYLE.control}
-                        >
-                          <MaterialIcons
-                            name={checked ? 'radio-button-checked' : 'radio-button-unchecked'}
-                            size={18}
-                            color={checked ? primary : muted}
-                          />
-                          <YStack flex={1} gap={2}>
-                            <Text fontSize={13} fontWeight="700" color="$color" numberOfLines={1}>
-                              {address.is_default
-                                ? `${address.label} ${t('mweb.checkout.addressDefault')}`
-                                : address.label}
-                            </Text>
-                            <Text fontSize={12} color="$muted" numberOfLines={2}>
-                              {deliveryAddressLine(address)}
-                            </Text>
-                          </YStack>
-                        </XStack>
-                      );
-                    })}
+                    {addresses.map((address) => (
+                      <AddressRadio
+                        key={address.id}
+                        testID={`${testID}-option-${address.id}`}
+                        address={address}
+                        checked={address.id === selectedId}
+                        onPress={() => {
+                          onSelect(address);
+                          onClose();
+                        }}
+                      />
+                    ))}
                   </YStack>
                 )}
               </ScrollView>

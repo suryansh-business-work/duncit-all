@@ -11,6 +11,7 @@ import { formatDateTime } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 import { mediaScrimSx } from '../../theme/mediaScrim';
 import { AIRY } from '../../components/ui-standard/layout';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Props {
   pod: any;
@@ -77,7 +78,7 @@ export default function ExplorePodOverlay({ pod, club, location }: Readonly<Prop
 
   return (
     <Stack
-      sx={{
+      sx={[{
         position: 'absolute',
         left: 0,
         right: 0,
@@ -90,7 +91,7 @@ export default function ExplorePodOverlay({ pod, club, location }: Readonly<Prop
         // A tap beside the words is still the reel's.
         pointerEvents: 'none',
         '& > *': { pointerEvents: 'auto' },
-      }}
+      }, RISE_CHILDREN_SX]}
       spacing={1}
     >
       {club && (

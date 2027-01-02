@@ -32,7 +32,7 @@ export default function SidebarRow({
           color: 'text.secondary',
           minWidth: 22,
           textAlign: 'right',
-          pt: 0.35,
+          pt: 0.5,
           fontVariantNumeric: 'tabular-nums',
         }}
       >

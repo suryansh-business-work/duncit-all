@@ -6,6 +6,7 @@ import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { venueLabel } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { useMyVenues } from '@/hooks/useMyVenues';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import type { RootStackParamList } from '@/navigation/types';
@@ -48,10 +49,10 @@ export function VenuePicker() {
         pressStyle={PRESS_STYLE.surface}
         flex={1}
         alignItems="center"
-        gap={10}
-        paddingLeft={6}
+        gap={spacing.sm}
+        paddingLeft={spacing.sm}
         paddingRight={12}
-        paddingVertical={6}
+        paddingVertical={spacing.sm}
         borderRadius={999}
         borderWidth={1}
         borderColor="$cardBorder"

@@ -62,7 +62,7 @@ export default function UploadTab({ actions }: Readonly<Props>) {
         ) : (
           <List dense disablePadding aria-label={t('ai.reels.upload.listLabel')} data-testid="reel-upload-rows">
             {uploads.rows.map((row) => (
-              <ListItem key={row.id} sx={{ display: 'block', py: 0.75 }} data-testid={`reel-upload-row-${row.id}`} data-phase={row.phase}>
+              <ListItem key={row.id} sx={{ display: 'block', py: 1 }} data-testid={`reel-upload-row-${row.id}`} data-phase={row.phase}>
                 <ListItemText
                   primary={row.name}
                   secondary={rowStatus(row, t)}

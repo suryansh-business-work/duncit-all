@@ -39,7 +39,7 @@ export default function IdeaCard({ idea, onUse, onStatus, onDelete }: Readonly<P
             {idea.hashtags.map((tag) => `#${tag}`).join(' ')}
           </Typography>
         )}
-        <Stack direction="row" spacing={0.75} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', mb: 1 }}>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', mb: 1 }}>
           {idea.platforms.map((platform) => (
             <PlatformIcon key={platform} platform={platform} fontSize="small" sx={{ color: 'text.secondary' }} />
           ))}

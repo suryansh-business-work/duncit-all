@@ -81,7 +81,7 @@ export default function BubbleContent({ message, onInsights }: Readonly<Props>) 
   }
   const clicks = message.links.reduce((sum, link) => sum + link.clicks, 0);
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       {message.location ? (
         <PlaceView place={message.location} />
       ) : (

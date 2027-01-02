@@ -15,6 +15,7 @@ import CartPodGroup from './CartPodGroup';
 import { canOrderAll } from '@duncit/utils';
 import { useShopOrdering } from '../../hooks/useShopOrdering';
 import RollingNumber from '../../components/motion/RollingNumber';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** The Cart tab — every product added from any Pod Shop, grouped by pod. The
  * WHOLE cart checks out as ONE standalone PRODUCT payment (separate from any
@@ -56,7 +57,7 @@ export default function CartTab() {
   }
 
   return (
-    <Stack spacing={2}>
+    <Stack spacing={2} sx={RISE_CHILDREN_SX}>
       {groups.map(([podId, group]) => (
         <CartPodGroup
           key={podId}

@@ -1,5 +1,13 @@
 import { GST_DEFAULT_SHOP_RATES, GST_DEFAULT_SLABS, type IGstSetup } from '../../gstDefaults';
-import { blendGstPct, cartGstPct, configuredPct, gstSetupOf, podBookingGstPct, venueRentGstPct } from '../../gstRates';
+import {
+  blendGstPct,
+  cartGstPct,
+  configuredPct,
+  gstSetupOf,
+  podBookingGstPct,
+  productGstRates,
+  venueRentGstPct,
+} from '../../gstRates';
 import type { IFinanceSettings } from '../../finance.model';
 import { foodTaxDefaultsOf } from '../../foodTaxDefaults';
 import { gstSetupPublic } from '../../gstSetup';
@@ -154,6 +162,17 @@ describe('cartGstPct', () => {
     const d = doc(setup({ delivery_fee: { enabled: true, rate: 5 } }));
     const pct = cartGstPct(d, goods, 118, 105) as number;
     expect((223 * pct) / (100 + pct)).toBeCloseTo(23, 2);
+  });
+});
+
+describe('productGstRates', () => {
+  it('lists Finance’s slabs and shop category rates once each, lowest first', () => {
+    const configured = setup({}, { valid_slabs: [18, 0, 5], shop_rates: [{ category_id: '', label: 'Toys', code: '9503', rate: 12 }, { category_id: '', label: 'Food', code: '2309', rate: 18 }] });
+    expect(productGstRates(doc(configured))).toEqual([0, 5, 12, 18]);
+  });
+
+  it('is the shipped slabs and shop rates on a record saved before the setup existed', () => {
+    expect(productGstRates({})).toEqual([...GST_DEFAULT_SLABS]);
   });
 });
 

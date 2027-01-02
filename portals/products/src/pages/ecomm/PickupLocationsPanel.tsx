@@ -126,7 +126,7 @@ export default function PickupLocationsPanel({
           <CircularProgress size={22} />
         </Box>
       ) : (
-        <Stack spacing={1.25}>
+        <Stack spacing={1.5}>
           {locations.length === 0 && <Alert severity="info">{noneYet}</Alert>}
           {locations.map((location: any) => (
             <BrandPickupRow

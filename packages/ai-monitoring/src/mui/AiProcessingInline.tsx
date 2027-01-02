@@ -30,10 +30,10 @@ export function AiProcessingInline({
     <Fade in={visible} unmountOnExit>
       <Stack
         direction="row"
-        spacing={1.25}
+        spacing={1.5}
         data-testid={testId}
         role="status"
-        sx={{ alignItems: 'center', p: 1.25, borderRadius: 2, bgcolor: 'action.hover' }}
+        sx={{ alignItems: 'center', p: 1.5, borderRadius: 2, bgcolor: 'action.hover' }}
       >
         <AiMonitorGlyph size={20} rings />
         <Typography

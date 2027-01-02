@@ -42,6 +42,12 @@ export function gstSetupOf(doc: Pick<IFinanceSettings, 'gst_setup'>): IGstSetup 
   };
 }
 
+/** Every GST rate Finance has set a product to be sold at: its slabs and its shop category rates. */
+export function productGstRates(doc: Pick<IFinanceSettings, 'gst_setup'>): number[] {
+  const { valid_slabs, shop_rates } = gstSetupOf(doc);
+  return [...new Set([...valid_slabs, ...shop_rates.map((row) => row.rate)])].sort((a, b) => a - b);
+}
+
 /** The specified premises rule as saved, or the shipped one on an older record. */
 export function specifiedPremisesOf(doc: Pick<IFinanceSettings, 'gst_setup'>): IGstSpecifiedPremises {
   const stored = doc.gst_setup?.specified_premises;

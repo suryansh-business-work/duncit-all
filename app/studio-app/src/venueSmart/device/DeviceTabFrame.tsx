@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { AppBackground } from '@/components/AppBackground';
 import { useBottomNavSpace } from '@/hooks/useBottomNavSpace';
 
@@ -30,12 +31,14 @@ export function DeviceTabFrame({
             paddingBottom: bottom,
           }}
         >
-          <YStack gap={spacing.lg}>
-            <Text role="heading" fontSize={24} fontWeight="700" color="$color">
-              {title}
-            </Text>
-            {children}
-          </YStack>
+          <RiseItem index={0}>
+            <YStack gap={spacing.lg}>
+              <Text role="heading" fontSize={24} fontWeight="700" color="$color">
+                {title}
+              </Text>
+              {children}
+            </YStack>
+          </RiseItem>
         </ScrollView>
       </SafeAreaView>
     </YStack>

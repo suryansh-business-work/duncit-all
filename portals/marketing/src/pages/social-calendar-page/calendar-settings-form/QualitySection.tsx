@@ -74,11 +74,11 @@ function ParameterList({ control, disabled, library }: Readonly<Props>) {
       </Stack>
       {problem && <FormHelperText error>{problem}</FormHelperText>}
       {left.length > 0 && (
-        <Stack spacing={0.75} data-testid="settings-parameter-library">
+        <Stack spacing={1} data-testid="settings-parameter-library">
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {t('marketing.planner.parameterSuggestions')}
           </Typography>
-          <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
             {left.map((item) => (
               <Chip key={item} size="small" variant="outlined" icon={<AddIcon />} label={item} clickable disabled={disabled || full} onClick={() => append({ text: item })} />
             ))}

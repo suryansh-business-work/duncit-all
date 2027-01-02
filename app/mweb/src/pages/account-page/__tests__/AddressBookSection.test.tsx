@@ -63,9 +63,20 @@ describe('AddressBookSection', () => {
     renderSection([listMock([addr]), listMock([addr])]);
     expect(await screen.findByText('Home')).toBeInTheDocument();
     expect(screen.getByText('Default')).toBeInTheDocument();
+    expect(screen.getByTestId('address-receiver-addr-1')).toHaveTextContent('Alice · 9999999999');
+    expect(screen.getByTestId('address-book-bar')).toContainElement(
+      screen.getByTestId('address-add'),
+    );
     expect(
       screen.getByText('221B Baker St, Floor 2, Near Park, London, LDN, 123456'),
     ).toBeInTheDocument();
+  });
+
+  it('leaves out the receiver line for an address with no name or phone', async () => {
+    const bare = { ...addr, name: '', phone: '' };
+    renderSection([listMock([bare]), listMock([bare])]);
+    expect(await screen.findByText('Home')).toBeInTheDocument();
+    expect(screen.queryByTestId('address-receiver-addr-1')).not.toBeInTheDocument();
   });
 
   it('surfaces a GraphQL query error', async () => {

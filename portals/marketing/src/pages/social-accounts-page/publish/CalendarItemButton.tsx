@@ -55,7 +55,7 @@ function TopRow({ item, time, planner }: Readonly<{ item: SocialCalendarItem; ti
       ))}
       <Stack direction="row" spacing={0.5} sx={{ ml: 'auto', alignItems: 'center' }}>
         {item.media_count > 1 && (
-          <Stack direction="row" spacing={0.25} sx={{ alignItems: 'center', color: 'text.secondary' }} data-testid="social-calendar-item-media">
+          <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', color: 'text.secondary' }} data-testid="social-calendar-item-media">
             <CollectionsOutlinedIcon sx={{ fontSize: 14 }} aria-hidden />
             <Typography variant="caption">{item.media_count}</Typography>
           </Stack>
@@ -98,13 +98,13 @@ export default function CalendarItemButton({ item, onOpen, day }: Readonly<Props
         borderLeft: 3,
         borderColor: STRIPE[item.status],
         bgcolor: ticked ? 'action.selected' : 'action.hover',
-        px: 0.75,
+        px: 1,
         py: 0.5,
         '&:hover': { bgcolor: 'action.selected' },
         '&.Mui-focusVisible': { outline: 2, outlineColor: 'primary.main' },
       }}
     >
-      <Stack spacing={0.25} sx={{ minWidth: 0, width: '100%' }}>
+      <Stack spacing={0.5} sx={{ minWidth: 0, width: '100%' }}>
         <TopRow item={item} time={time} planner={planner} />
         <Typography variant="caption" noWrap sx={{ color: 'text.secondary' }}>
           {item.text}
@@ -128,14 +128,14 @@ export default function CalendarItemButton({ item, onOpen, day }: Readonly<Props
       button
     );
   return (
-    <Stack direction="row" spacing={0.25} sx={{ alignItems: 'center', minWidth: 0 }}>
+    <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', minWidth: 0 }}>
       {planner && picked && (
         <Checkbox
           size="small"
           checked={ticked}
           onChange={() => planner.toggle(item)}
           slotProps={{ input: { 'aria-label': t('marketing.planner.selectPost', { vars: { post: label } }) } }}
-          sx={{ p: 0.25 }}
+          sx={{ p: 0.5 }}
         />
       )}
       {entry}

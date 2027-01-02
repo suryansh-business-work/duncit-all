@@ -50,7 +50,7 @@ export default function EntryForm({ entry, aiContext, submitting, errorMessage, 
             control={control}
             name="body_html"
             render={({ field }) => (
-              <Stack spacing={0.75} role="group" aria-labelledby={bodyLabelId}>
+              <Stack spacing={1} role="group" aria-labelledby={bodyLabelId}>
                 <FormLabel id={bodyLabelId}>{t('websiteApp.cms.entryForm.body')}</FormLabel>
                 <DuncitRichTextInput
                   value={field.value}

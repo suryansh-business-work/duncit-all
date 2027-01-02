@@ -94,6 +94,7 @@ export function NoAccessScreen() {
               rescheduleCount={meeting.reschedule_count}
               currentSlot={meeting.scheduled_at ?? meeting.requested_at}
               onChanged={reload}
+              stacked
             />
           </SurfaceCard>
         </Reveal>
@@ -123,8 +124,9 @@ export function NoAccessScreen() {
         <Text
           testID="studio-gate-account"
           role="link"
-          fontSize={12}
-          color="$muted"
+          fontSize={14}
+          fontWeight="700"
+          color="$primary"
           textAlign="center"
           paddingVertical={12}
           pressStyle={PRESS_STYLE.inline}

@@ -46,7 +46,7 @@ export default function ChatBubble({ tone, text, imageUrls = [], footer, testId 
       data-testid={testId}
     >
       {imageUrls.length > 0 && (
-        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.5, mb: 0.75 }}>
+        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.5, mb: 1 }}>
           {imageUrls.map((url) => (
             <Avatar key={url} variant="rounded" src={url} alt="" sx={{ width: 56, height: 56 }} />
           ))}

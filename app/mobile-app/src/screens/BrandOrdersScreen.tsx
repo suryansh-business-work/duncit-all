@@ -1,16 +1,16 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { Spinner, Text, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
 import { RiseItem } from '@/animations/RiseItem';
 import { BrandOrderRow } from '@/components/brand-orders/BrandOrderRow';
 import { BrandOrdersFilters } from '@/components/brand-orders/BrandOrdersFilters';
+import { DeskPager } from '@/components/brand-studio/DeskPager';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useBrandOrders } from '@/hooks/useBrandOrders';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
@@ -62,46 +62,22 @@ export function BrandOrdersScreen() {
   } else {
     body = (
       <YStack gap={12}>
-        <SurfaceCard testID="brand-orders-list" padding={0} paddingVertical={4} overflow="hidden">
+        <YStack gap={spacing.cardGap} testID="brand-orders-list">
           {desk.rows.map((order, index) => (
             <RiseItem key={order.id} index={index}>
-              <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
-                <BrandOrderRow
-                  order={order}
-                  onOpen={() => navigation.navigate('BrandOrderDetail', { id: order.id })}
-                />
-              </YStack>
+              <BrandOrderRow
+                order={order}
+                onOpen={() => navigation.navigate('BrandOrderDetail', { id: order.id })}
+              />
             </RiseItem>
           ))}
-        </SurfaceCard>
-        {desk.pages > 1 ? (
-          <XStack
-            alignItems="center"
-            justifyContent="space-between"
-            gap={8}
-            testID="brand-orders-pager"
-          >
-            <DuncitButton
-              label={t('mweb.brandOrders.previousPage')}
-              variant="outline"
-              size="sm"
-              disabled={desk.page <= 1}
-              testID="brand-orders-prev"
-              onPress={() => desk.setPage(desk.page - 1)}
-            />
-            <Text fontSize={13} color="$muted" testID="brand-orders-page-of">
-              {t('mweb.brandOrders.pageOf', { vars: { page: desk.page, pages: desk.pages } })}
-            </Text>
-            <DuncitButton
-              label={t('mweb.brandOrders.nextPage')}
-              variant="outline"
-              size="sm"
-              disabled={desk.page >= desk.pages}
-              testID="brand-orders-next"
-              onPress={() => desk.setPage(desk.page + 1)}
-            />
-          </XStack>
-        ) : null}
+        </YStack>
+        <DeskPager
+          page={desk.page}
+          pages={desk.pages}
+          onPage={desk.setPage}
+          testID="brand-orders-pager"
+        />
       </YStack>
     );
   }

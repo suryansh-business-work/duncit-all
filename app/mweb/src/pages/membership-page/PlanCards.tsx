@@ -1,6 +1,5 @@
 import { Box, Card, Chip, Stack, Tooltip, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
-import { ScrollRail } from '@duncit/ui';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { MembershipPlanData } from './queries';
 
@@ -16,15 +15,7 @@ function PlanCard({ plan, ctaHint }: Readonly<{ plan: MembershipPlanData; ctaHin
   return (
     <Card
       data-testid={`membership-plan-${plan.key}`}
-      sx={{
-        minWidth: 232,
-        maxWidth: 232,
-        flexShrink: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 0.75,
-        p: 2,
-      }}
+      sx={{ display: 'flex', flexDirection: 'column', gap: 0.75, p: 2 }}
     >
       <Stack
         direction="row"
@@ -32,6 +23,7 @@ function PlanCard({ plan, ctaHint }: Readonly<{ plan: MembershipPlanData; ctaHin
         useFlexGap
         sx={{
           alignItems: "center",
+          justifyContent: "space-between",
           flexWrap: "wrap"
         }}>
         <Typography component="h3" sx={{ fontSize: '0.875rem', fontWeight: 600, color: accent ?? 'accent.main' }}>
@@ -57,8 +49,7 @@ function PlanCard({ plan, ctaHint }: Readonly<{ plan: MembershipPlanData; ctaHin
           variant="body2"
           sx={{
             color: "text.secondary",
-            mt: 0.5,
-            flex: 1
+            mt: 0.5
           }}>
           {plan.tagline}
         </Typography>
@@ -82,23 +73,15 @@ function PlanCard({ plan, ctaHint }: Readonly<{ plan: MembershipPlanData; ctaHin
   );
 }
 
-/** The tier cards as one horizontally scrolling rail — five columns never fit a
- * phone, and stacking them buries the comparison table below the fold. */
+/** The tier cards, one full-width card under the other, in the admin's order. */
 export default function PlanCards({ plans }: Readonly<Props>) {
   const { t } = useTranslation();
   const ctaHint = t('mweb.membership.ctaDisabledHint');
   return (
-    <ScrollRail
-      testId="membership-plans"
-      gap={1.5}
-      // The rail scrolls; the page body never does (artifact of `overflow-x`
-      // on the container rather than on the page).
-      sx={{ scrollSnapType: 'x mandatory' }}
-      contentSx={{ '& > *': { scrollSnapAlign: 'start' } }}
-    >
+    <Stack data-testid="membership-plans" spacing={1.5}>
       {plans.map((plan) => (
         <PlanCard key={plan.id} plan={plan} ctaHint={ctaHint} />
       ))}
-    </ScrollRail>
+    </Stack>
   );
 }

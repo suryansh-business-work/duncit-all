@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
+import { logs } from '@duncit/logs';
 import { StepBody } from './list-products.form-ui';
 import { ProductFormHarness, type ProductFormApi } from './__tests__/formHarness';
 import { productToValues } from './list-products.map';
@@ -8,6 +9,7 @@ import type { ProductListingValues } from './list-products.types';
 import {
   categoriesMock,
   commissionGstTermsMock,
+  productGstRatesMock,
   listingRow,
   warehouseRow,
   warehousesMock,
@@ -60,6 +62,35 @@ describe('StepBody — early steps', () => {
     renderStep({ step: 2 });
     expect(screen.getByText('Options (e.g. Size, Colour)')).toBeTruthy();
     expect(screen.getByRole('tab', { name: 'Variant 1' })).toBeTruthy();
+  });
+});
+
+describe('StepBody — GST rate', () => {
+  const openRates = async () => {
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: /GST/ }));
+    return within(await screen.findByRole('listbox'));
+  };
+  const textOf = (options: HTMLElement[]) => options.map((option) => option.textContent);
+
+  it('offers the rates Finance has set, keeping the listing’s own', async () => {
+    const apiRef = renderStep({ step: 1, mocks: [productGstRatesMock([0, 5, 18, 40])], defaultValues: { tax_percent: 12 } });
+    const list = await openRates();
+
+    const highest = await list.findByRole('option', { name: '40%' });
+
+    expect(textOf(list.getAllByRole('option'))).toEqual(['0%', '5%', '12%', '18%', '40%']);
+    fireEvent.click(highest);
+    expect(apiRef.current?.getValues('tax_percent')).toBe(40);
+  });
+
+  it('offers the built-in rates and logs why when Finance’s cannot be read', async () => {
+    const warn = vi.spyOn(logs.portal['partners-app'], 'warn');
+    renderStep({ step: 1, mocks: [{ request: productGstRatesMock([]).request, error: new Error('network down') }] });
+
+    await waitFor(() => expect(warn).toHaveBeenCalledWith('GstRateField', 'load', { error: expect.any(Error) }));
+
+    expect(textOf((await openRates()).getAllByRole('option'))).toEqual(['0%', '5%', '12%', '18%', '28%']);
+    warn.mockRestore();
   });
 });
 

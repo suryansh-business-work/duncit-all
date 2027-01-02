@@ -1,11 +1,12 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
-import { Alert, Card, CardContent, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Box, Card, CardContent, CircularProgress, Stack, Typography } from '@mui/material';
 import Inventory2Icon from '@mui/icons-material/Inventory2';
 import SimpleBarChart from '../../components/SimpleBarChart';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const AVAILABLE_PRODUCTS = gql`
   query EcommDashboardProducts {
@@ -43,10 +44,10 @@ export default function ProductsManagePage() {
     .slice()
     .sort((a, b) => (b.available_count ?? 0) - (a.available_count ?? 0))
     .slice(0, 6)
-    .map((p) => ({ label: String(p.product_name).slice(0, 8), value: p.available_count ?? 0 }));
+    .map((p) => ({ label: String(p.product_name), value: p.available_count ?? 0 }));
 
   return (
-    <Stack data-testid="products-manage-page" spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
+    <Stack data-testid="products-manage-page" spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }}>
       <StudioPageHeader
         icon={<Inventory2Icon fontSize="small" />}
         title={t('mweb.studioOptions.dashboard')}
@@ -68,9 +69,9 @@ export default function ProductsManagePage() {
         </Alert>
       )}
 
-      <Stack data-testid="products-manage-page-stats" direction="row" spacing={1.25}>
+      <Box data-testid="products-manage-page-stats" sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.25 }}>
         {[{ label: t('mweb.productsManage.products'), value: products.length }, { label: t('mweb.productsManage.inStock'), value: totalStock }, { label: t('mweb.productsManage.avgPrice'), value: `₹${avgPrice}` }].map((item) => (
-          <Card key={item.label} data-testid={`products-manage-page-stat-${item.label}`} sx={{ flex: 1, minWidth: 0 }}>
+          <Card key={item.label} data-testid={`products-manage-page-stat-${item.label}`} sx={{ minWidth: 0 }}>
             <CardContent sx={{ p: 1.5, '&:last-child': { pb: 1.5 } }}>
               <Typography
                 variant="caption"
@@ -84,22 +85,22 @@ export default function ProductsManagePage() {
             </CardContent>
           </Card>
         ))}
-      </Stack>
+      </Box>
 
       <Card data-testid="products-manage-page-stock-card">
         <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
           <Typography data-testid="products-manage-page-stock-title" variant="subtitle1" component="h2" sx={{ fontSize: '1rem' }}>
-            Stock by product
+            {t('mweb.productsManage.stockByProduct')}
           </Typography>
           {stockChart.length === 0 ? (
             <Stack data-testid="products-manage-page-stock-empty" spacing={1.25} sx={{ alignItems: 'center', py: 2 }}>
               <Inventory2Icon sx={{ fontSize: 48, color: 'text.secondary' }} />
               <Typography variant="body2" sx={{ color: 'text.secondary', textAlign: 'center' }}>
-                No products in the catalogue yet.
+                {t('mweb.productsManage.noProductsInCatalogue')}
               </Typography>
             </Stack>
           ) : (
-            <SimpleBarChart data={stockChart} />
+            <SimpleBarChart data={stockChart} horizontal />
           )}
         </CardContent>
       </Card>

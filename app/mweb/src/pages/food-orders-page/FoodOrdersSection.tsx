@@ -3,7 +3,7 @@ import { Alert, Skeleton, Stack } from '@mui/material';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineRounded';
 import { DuncitButton } from '@duncit/buttons';
 import EmptyState from '../../components/EmptyState';
-import SectionHeader from '../../components/SectionHeader';
+import GroupLabel from '../../components/GroupLabel';
 import { useTranslation } from '../../i18n/useTranslation';
 import FoodOrderRow from './FoodOrderRow';
 import type { useMyFoodOrders } from './useMyFoodOrders';
@@ -52,7 +52,7 @@ export default function FoodOrdersSection({ title, emptyTitle, emptyIcon, orders
 
   return (
     <Stack component="section" spacing={1.5} aria-label={title} data-testid={testId}>
-      <SectionHeader testId={`${testId}-header`} title={title} />
+      <GroupLabel testId={`${testId}-header`} title={title} />
       {body}
       {orders.moreFailed && (
         <Alert severity="error" data-testid={`${testId}-more-failed`}>

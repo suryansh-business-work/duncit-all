@@ -1,16 +1,14 @@
-import { Image } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { BrandAvatar } from '@/components/brand-studio/BrandAvatar';
 import type { DeletionRequestRow } from '@/hooks/useBrandDeletionRequests';
 import type { BrandListRow } from '@/hooks/useBrandList';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { BrandIntegrationChips, BrandStatusChips } from './BrandChips';
-
-const LOGO = 40;
 
 interface Props {
   brand: BrandListRow;
@@ -42,27 +40,7 @@ export function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
         pressStyle={PRESS_STYLE.row}
         testID={`brand-row-${brand.id}`}
       >
-        <YStack
-          width={LOGO}
-          height={LOGO}
-          borderRadius={radii.xs}
-          overflow="hidden"
-          backgroundColor="$soft"
-          alignItems="center"
-          justifyContent="center"
-        >
-          {brand.logo_url ? (
-            <Image
-              source={{ uri: brand.logo_url }}
-              style={{ width: LOGO, height: LOGO }}
-              accessibilityIgnoresInvertColors
-            />
-          ) : (
-            <Text fontSize={16} fontWeight="700" color="$muted">
-              {name.charAt(0).toUpperCase()}
-            </Text>
-          )}
-        </YStack>
+        <BrandAvatar name={name} logoUrl={brand.logo_url} />
         <YStack flex={1} minWidth={0} gap={6}>
           <YStack gap={2}>
             <Text fontSize={15} fontWeight="700" color="$color" numberOfLines={1}>
@@ -76,6 +54,24 @@ export function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
           <Text fontSize={12} color="$muted">
             {t('partners.ecommBrandPage.colCompletion')}: {percent}%
           </Text>
+          <YStack
+            height={6}
+            borderRadius={radii.pill}
+            backgroundColor="$soft"
+            overflow="hidden"
+            role="progressbar"
+            aria-label={t('partners.ecommBrandPage.colCompletion')}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={percent}
+          >
+            <YStack
+              height={6}
+              borderRadius={radii.pill}
+              backgroundColor="$primary"
+              width={`${percent}%`}
+            />
+          </YStack>
           <BrandIntegrationChips brand={brand} />
         </YStack>
       </XStack>

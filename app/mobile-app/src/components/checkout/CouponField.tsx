@@ -7,6 +7,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Field } from '@/components/Field';
 import { CouponsSheet } from '@/components/checkout/CouponsSheet';
+import { couponsAvailableLabel } from '@/components/checkout/couponsLabel';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { hitSlopFor } from '@/utils/hit-slop';
 
@@ -40,10 +41,7 @@ export function CouponField({
   const { t } = useTranslation();
   const [sheetOpen, setSheetOpen] = useState(false);
   const couponCodeLabel = t('mweb.checkout.couponCode');
-  const availableLabel =
-    available.length === 1
-      ? t('mweb.checkout.couponsAvailableOne')
-      : t('mweb.checkout.couponsAvailableMany', { count: available.length });
+  const availableLabel = couponsAvailableLabel(t, available.length);
   // Same hex-alpha-suffix tint pattern as ClubTotalMembersSection — a 12% alpha
   // channel on the resolved success token (mirrors mWeb's alpha(success, 0.12)).
   const successTint = `${success}1f`;
@@ -123,7 +121,7 @@ export function CouponField({
           </XStack>
         </XStack>
       </Field>
-      {available.length > 0 ? (
+      {availableLabel ? (
         <XStack
           hitSlop={hitSlopFor(20)}
           testID="coupon-view-available"

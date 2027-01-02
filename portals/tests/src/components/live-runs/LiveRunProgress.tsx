@@ -24,7 +24,7 @@ export default function LiveRunProgress({ state, label }: Readonly<Props>) {
   const source = percent ? sourceText(t, run) : null;
 
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Stack direction="row" sx={{ alignItems: 'baseline', justifyContent: 'space-between', gap: 1 }}>
         <Typography
           variant="body2"

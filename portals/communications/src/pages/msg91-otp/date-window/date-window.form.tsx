@@ -84,7 +84,7 @@ export default function DateWindowForm({ initial, maxDays, busy, onSubmit, tooWi
     >
       <DayField control={control} name="start" label={t('tech.msg91.from')} />
       <DayField control={control} name="end" label={t('tech.msg91.to')} />
-      <DuncitButton type="submit" variant="contained" startIcon={<RefreshIcon />} loading={busy} sx={{ mt: { sm: 0.25 } }}>
+      <DuncitButton type="submit" variant="contained" startIcon={<RefreshIcon />} loading={busy} sx={{ mt: { sm: 0.5 } }}>
         {t('tech.msg91.load')}
       </DuncitButton>
     </Stack>

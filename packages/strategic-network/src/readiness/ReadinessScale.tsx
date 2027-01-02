@@ -12,7 +12,7 @@ export default function ReadinessScale({ level }: Readonly<{ level?: number }>) 
       <Typography variant="subtitle2" component="h3">
         {t('strategic.nearby.readiness.scale')}
       </Typography>
-      <Stack component="ol" direction="row" spacing={0.25} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+      <Stack component="ol" direction="row" spacing={0.5} sx={{ listStyle: 'none', m: 0, p: 0 }}>
         {NEARBY_LEVELS.map((step) => (
           <Box
             key={step}

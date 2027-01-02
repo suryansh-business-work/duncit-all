@@ -5,6 +5,7 @@ import { Spinner, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import { canOrderProduct, formatMoney } from '@duncit/utils';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { EmptyState } from '@/components/EmptyState';
 import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
@@ -78,21 +79,23 @@ export function ShopResults({ loading, failed, onRetry, products }: Readonly<Pro
         ) : null}
         {/* 7 + each cell's 5 = 12 at the sides, and 10 between columns. */}
         <XStack testID="shop-product-grid" flexWrap="wrap" paddingHorizontal={7} rowGap={22}>
-          {products.map((product) => {
+          {products.map((product, index) => {
             const line = lineOf(product.id);
             return (
               <YStack key={product.id} width={cell} paddingHorizontal={HALF_GAP}>
-                <ShopProductCard
-                  product={product}
-                  priceFormat={priceFormat}
-                  quantity={line?.quantity ?? 0}
-                  max={line?.max_quantity ?? product.pod_available_count}
-                  adding={addingId === product.id}
-                  cartReady={cartReady}
-                  comingSoon={!canOrderProduct(ordering, product.id)}
-                  onOpen={(productId) => navigation.navigate('ProductDetail', { productId })}
-                  onQuantity={setQuantity}
-                />
+                <RiseItem index={index}>
+                  <ShopProductCard
+                    product={product}
+                    priceFormat={priceFormat}
+                    quantity={line?.quantity ?? 0}
+                    max={line?.max_quantity ?? product.pod_available_count}
+                    adding={addingId === product.id}
+                    cartReady={cartReady}
+                    comingSoon={!canOrderProduct(ordering, product.id)}
+                    onOpen={(productId) => navigation.navigate('ProductDetail', { productId })}
+                    onQuantity={setQuantity}
+                  />
+                </RiseItem>
               </YStack>
             );
           })}

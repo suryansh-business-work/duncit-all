@@ -150,7 +150,10 @@ describe('ContactsPage', () => {
     );
     renderPage('/contacts?selectedtab=invite');
     expect(h.invite).toHaveBeenCalledWith(true);
-    expect(screen.getByTestId('contacts-invite-bar')).toBeInTheDocument();
+    expect(screen.getByTestId('contacts-invite-bar')).toContainElement(
+      screen.getByTestId('contacts-invite-selected'),
+    );
+    expect(screen.getByTestId('contacts-invite-hint')).toBeInTheDocument();
     expect(screen.queryByTestId('contact-row-u1')).not.toBeInTheDocument();
 
     const refreshAll = h.sync.mock.calls[0][0] as () => Promise<unknown>;

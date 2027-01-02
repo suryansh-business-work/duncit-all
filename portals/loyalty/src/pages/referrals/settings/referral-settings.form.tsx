@@ -57,7 +57,7 @@ export default function ReferralSettingsForm({
         {errorMessage && <Alert severity="error">{errorMessage}</Alert>}
         <SectionCard title={t('loyalty.referrals.rewardTitle')} subtitle={t('loyalty.referrals.rewardSubtitle')}>
           <Stack spacing={2.5}>
-            <Stack spacing={0.25} sx={panelSx}>
+            <Stack spacing={0.5} sx={panelSx}>
               <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 700 }}>
                 {t('loyalty.referrals.coinsPerReferral')}
               </Typography>

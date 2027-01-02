@@ -5,22 +5,15 @@ import { DuncitButton } from '@duncit/buttons';
 import {
   canDirectMark,
   canScanTickets,
-  earningsNoticeFor,
-  showsCompleteDeadline,
   splitAttendance,
   type PodAttendanceLabels,
 } from '@duncit/utils';
 import AttendanceDialogs from './AttendanceDialogs';
-import AttendanceSummary from './AttendanceSummary';
+import AttendanceHeader, { CalmAttendanceCard } from './AttendanceHeader';
 import DirectMarkCta from './DirectMarkCta';
 import RosterSection from './RosterSection';
-import {
-  ClubAdminHelpCard,
-  DeadlineNotice,
-  EarningsNotice,
-  LockedNotice,
-  ScanCta,
-} from './AttendanceNotices';
+import { LockedNotice, ScanCta } from './AttendanceNotices';
+import ClubAdminHelpCard from './ClubAdminHelpCard';
 import TicketScanDialog from '../ticket-scan/TicketScanDialog';
 import { useAttendanceBoard } from './useAttendanceBoard';
 
@@ -30,6 +23,9 @@ interface Props {
   formatDateTime: (iso: string) => string;
   notifySuccess: (message: string) => void;
   notifyError: (message: string) => void;
+  /** The member web's calm look: one summary card, the scanner on top and each
+   * roster in one card. A console leaves it out and keeps its own. */
+  appearance?: 'calm';
 }
 
 /**
@@ -50,6 +46,7 @@ export default function PodAttendanceView({
   formatDateTime,
   notifySuccess,
   notifyError,
+  appearance,
 }: Readonly<Props>) {
   const api = useAttendanceBoard(podId, notifySuccess, notifyError);
   const [scanOpen, setScanOpen] = useState(false);
@@ -89,30 +86,31 @@ export default function PodAttendanceView({
   const { marked, unmarked } = splitAttendance(board.rows);
   // Hoisted out of the JSX so the conditional sits at nesting 0 (Sonar S3358).
   const onMark = board.can_mark ? api.startMark : undefined;
-  // A virtual pod's door is the meeting link and a free pod has no payout: the
-  // note above the roster and the scanner follow the kind.
-  const earnings = earningsNoticeFor(board, labels);
+  // A virtual pod's door is the meeting link, so there is nothing to scan.
   const showScan = canScanTickets(board);
-  // The host's clock, while there is still one to beat. Hoisted for the same
-  // reason as `onMark` — the conditional sits at nesting 0 (Sonar S3358). It
-  // carries the date rather than a boolean because `showsCompleteDeadline` is
-  // already false without one: a `?? ''` at the call site was a fallback for a
-  // state that cannot happen (rule 17).
-  const deadlineAt = showsCompleteDeadline(board) ? board.complete_deadline : null;
-  // On EVERY pod a Club Admin may still write to, empty roster included — the
-  // whole point is that they no longer have to find a row to start from.
-  const showDirect = canDirectMark(board);
+  const calm = appearance === 'calm';
+  const scanCta = showScan && (
+    <ScanCta labels={labels} onScan={() => setScanOpen(true)} icon={<QrCodeScannerIcon />} />
+  );
 
   return (
     <Stack spacing={2} data-testid="pod-attendance-view">
-      <AttendanceSummary board={board} labels={labels} />
-      {board.can_mark ? <EarningsNotice title={earnings.title} body={earnings.body} /> : <LockedNotice lock={board.lock} labels={labels} />}
-      {showDirect && <DirectMarkCta label={labels.directCta} onOpen={api.openDirect} />}
-      {deadlineAt && (
-        <DeadlineNotice
+      {calm ? (
+        <>
+          <CalmAttendanceCard board={board} labels={labels} formatDateTime={formatDateTime} />
+          {!board.can_mark && <LockedNotice lock={board.lock} labels={labels} />}
+          {scanCta}
+          {/* On EVERY pod a Club Admin may still write to, empty roster included. */}
+          {canDirectMark(board) && (
+            <DirectMarkCta label={labels.directCta} onOpen={api.openDirect} calm />
+          )}
+        </>
+      ) : (
+        <AttendanceHeader
+          board={board}
           labels={labels}
-          when={formatDateTime(deadlineAt)}
-          hours={board.complete_timeout_hours}
+          formatDateTime={formatDateTime}
+          onDirect={api.openDirect}
         />
       )}
 
@@ -134,13 +132,14 @@ export default function PodAttendanceView({
         busyId={api.busyId}
         formatDateTime={formatDateTime}
         onMark={onMark}
+        calm={calm}
       />
       {unmarked.length === 0 && board.rows.length > 0 && (
         <Alert severity="success" data-testid="attendance-all-marked">
           {labels.allMarked}
         </Alert>
       )}
-      {marked.length > 0 && unmarked.length > 0 && <Divider />}
+      {!calm && marked.length > 0 && unmarked.length > 0 && <Divider />}
       <RosterSection
         testID="attendance-marked"
         heading={labels.markedHeading}
@@ -150,6 +149,7 @@ export default function PodAttendanceView({
         viewer={board.viewer}
         busyId={api.busyId}
         formatDateTime={formatDateTime}
+        calm={calm}
       />
 
       {/* Only the host has a door to scan at (a virtual pod has none); a Club
@@ -163,7 +163,7 @@ export default function PodAttendanceView({
           be one scan out of date. */}
       {showScan && (
         <>
-          <ScanCta labels={labels} onScan={() => setScanOpen(true)} icon={<QrCodeScannerIcon />} />
+          {!calm && scanCta}
           <TicketScanDialog
             pod={scanOpen ? { id: board.pod_id, pod_title: board.pod_title } : null}
             onClose={() => {
@@ -177,7 +177,7 @@ export default function PodAttendanceView({
       {/* Only useful to a host who has run out of options — a Club Admin
           reading their own section does not need their own phone number. */}
       {board.viewer === 'HOST' && (
-        <ClubAdminHelpCard admins={board.club_admins} labels={labels} />
+        <ClubAdminHelpCard admins={board.club_admins} labels={labels} calm={calm} />
       )}
 
       <AttendanceDialogs podId={podId} labels={labels} api={api} />

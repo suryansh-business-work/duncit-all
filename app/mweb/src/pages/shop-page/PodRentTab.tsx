@@ -11,6 +11,7 @@ import EmptyState from '../../components/EmptyState';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
 import { formatDateTime } from '../../utils/dateFormat';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const RENTABLE_PODS: TypedDocumentNode<{ rentablePods: RentablePod[] }, { limit?: number }> = gql(RENTABLE_PODS_QUERY);
 
@@ -43,7 +44,7 @@ export default function PodRentTab() {
     return <EmptyState testId="shop-rent-empty" icon={<HandshakeIcon />} title={t('venueRentals.guest.none')} />;
   }
   return (
-    <Stack spacing={1.25} data-testid="shop-rent-list">
+    <Stack spacing={1.25} data-testid="shop-rent-list" sx={RISE_CHILDREN_SX}>
       {pods.map((pod) => (
         <Stack
           key={pod.id}

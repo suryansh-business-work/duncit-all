@@ -21,6 +21,7 @@ import FoodOrderInvoiceCard from './FoodOrderInvoiceCard';
 import FoodOrderPaymentCard from './FoodOrderPaymentCard';
 import FoodOrderSummary from './FoodOrderSummary';
 import { useFoodOrder } from './useFoodOrder';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** The answers that mean "this link does not open an order" rather than "try again". */
 const NO_ORDER_CODES = new Set(['FORBIDDEN', 'NOT_FOUND']);
@@ -134,7 +135,7 @@ export default function VenueFoodOrderPage() {
   }
 
   return (
-    <Stack spacing={2} sx={{ py: 0.5, pb: 4 }} data-testid="food-order-screen">
+    <Stack spacing={2} sx={{ py: 0.5, pb: 4, ...RISE_CHILDREN_SX }} data-testid="food-order-screen">
       <PageHeader testId="food-order-header" title={t('mweb.venueFood.order.title')} />
       {body}
     </Stack>

@@ -1,4 +1,5 @@
 /** Rejected, fixed and sent again; offered back as a saved venue; closed when its date passes. */
+import { Types } from 'mongoose';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { podService } from '@modules/pods/pod/pod.service';
 import { dropHostVenueAfterEdit, hostVenueForCreate, hostVenueForResubmit } from '@modules/pods/pod/pod.hostVenue';
@@ -62,6 +63,39 @@ describe('the appeal round', () => {
 
 describe('the pod write paths', () => {
   const create = { host_venue: typed, pod_hosts_id: [] as string[], club_id: 'x' };
+
+  it('creates a host’s pod at their own venue off sale, holding no venue or slot, and queues the checks', async () => {
+    const hostId = await seedHost(RATE);
+    const start = Date.now() + 3 * DAY_MS;
+
+    const created = await podService.create(
+      {
+        pod_title: 'Terrace board games',
+        club_id: String(new Types.ObjectId()),
+        location_id: String(new Types.ObjectId()),
+        pod_hosts_id: [hostId],
+        pod_mode: 'PHYSICAL',
+        pod_description: 'An evening of friendly board games',
+        pod_type: 'PAID',
+        pod_amount: 500,
+        no_of_spots: 8,
+        pod_date_time: new Date(start).toISOString(),
+        pod_end_date_time: new Date(start + 7_200_000).toISOString(),
+        pod_images_and_videos: [{ url: 'https://cdn.test/pod.jpg', type: 'IMAGE' }],
+        host_venue: typed,
+      },
+      { source: 'HOST', actorUserId: hostId }
+    );
+
+    const pod = await PodModel.findById(created!.id).lean();
+    expect(pod).toMatchObject({ venue_approval_status: 'PENDING', is_active: false, venue_id: null, venue_slot_id: null });
+    expect(pod?.host_venue).toMatchObject({
+      name: 'Terrace Room',
+      commission_pct: 18,
+      review: expect.objectContaining({ status: 'PENDING' }),
+    });
+    expect(checks.queueHostVenueChecks).toHaveBeenCalledWith(created!.id);
+  });
 
   it('is for a host, in person, with no Duncit venue', async () => {
     const hostId = await seedHost(RATE);

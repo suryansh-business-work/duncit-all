@@ -267,7 +267,7 @@ export const APP_STUDIO_FLOWS: readonly CatalogueFlow[] = [
         steps: [
           ['Sign in as an ECOMM_MANAGER with products on and switch role to "ecomm"', 'The app lands on /products/manage and the drawer shows "E-commerce Menu" with Product Studio and Withdrawal'],
           ['Read the header and tiles', 'Title "ecomm Studio" with tiles Products (count), In stock (sum of available units) and Avg price (₹, rounded)'],
-          ['Read "Stock by product"', 'A bar chart of the six products with the most stock, labels cut to 8 characters'],
+          ['Read "Stock by product"', 'A horizontal bar chart of the six products with the most stock, each with its full name'],
           ['Empty the catalogue (no available products)', '"No products in the catalogue yet." with Products 0 and Avg price ₹0'],
           ['Complete the ECOMM survey gate', 'The app lands on /products/manage'],
         ],

@@ -53,7 +53,7 @@ export default function ChipArrayField({
 
   return (
     <Box>
-      <Typography variant="subtitle2" sx={{ mb: 0.75 }}>
+      <Typography variant="subtitle2" sx={{ mb: 1 }}>
         {label}
       </Typography>
       {value.length > 0 && (

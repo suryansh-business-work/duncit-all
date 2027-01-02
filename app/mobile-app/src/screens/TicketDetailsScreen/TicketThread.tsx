@@ -34,11 +34,11 @@ export const TicketThread = forwardRef<RNScrollView, Props>(function TicketThrea
       flex={1}
       onScroll={onScroll}
       scrollEventThrottle={64}
-      contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 10 }}
+      contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: spacing.sm }}
       onContentSizeChange={onContentSizeChange}
     >
       {messages.map((m, i) => (
-        <YStack key={m.id} gap={6}>
+        <YStack key={m.id} gap={spacing.sm}>
           {showDaySeparator(m.created_at, messages[i - 1]?.created_at, timeZone) && m.created_at ? (
             <Text
               testID={`ticket-day-${m.id}`}
@@ -50,8 +50,8 @@ export const TicketThread = forwardRef<RNScrollView, Props>(function TicketThrea
               backgroundColor="$soft"
               borderRadius={999}
               overflow="hidden"
-              paddingHorizontal={10}
-              paddingVertical={3}
+              paddingHorizontal={spacing.sm}
+              paddingVertical={spacing.xs}
             >
               {dayLabel(m.created_at, timeZone)}
             </Text>

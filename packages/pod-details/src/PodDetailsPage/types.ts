@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { PodDetailsAppearance } from '../appearance';
 import type { PodDetailsScope } from '../scope';
 
 /** The pod as a header action needs it: which pod, what it is called, whether
@@ -37,6 +38,8 @@ export const NO_POD_BANNER: PodDetailsBanner = () => null;
 export interface PodDetailsViewProps {
   /** Who is reading — picks the admin or the club-scoped query set. */
   scope?: PodDetailsScope;
+  /** How the sections are drawn. Defaults to the console cards. */
+  appearance?: PodDetailsAppearance;
   /** Where Back goes. Defaults to the admin pods list. */
   backTo?: string;
   backLabel?: string;

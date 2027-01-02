@@ -32,21 +32,20 @@ export function PairReviewStep({
       <YStack>
         <FactRow
           testID="pair-review-venue"
-          icon="storefront"
           label={t('venueSmart.device.pair.venue')}
           value={preview.venue_name}
           detail={preview.location}
         />
         <FactRow
           testID="pair-review-job"
-          icon={role.icon}
+          divided
           label={t('venueSmart.device.pair.job')}
           value={t(role.labelKey)}
           detail={t(role.hintKey)}
         />
         <FactRow
           testID="pair-review-name"
-          icon="badge"
+          divided
           label={t('venueSmart.device.pair.name')}
           value={preview.device_name}
         />

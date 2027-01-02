@@ -20,7 +20,10 @@ vi.mock('../useDeletePod', () => ({ useDeletePod: h.del }));
 vi.mock('@duncit/pod-change-requests', () => ({ useRequestPodChange: h.change }));
 vi.mock('@duncit/ui', async (orig) => ({ ...(await orig<object>()), useDebouncedValue: h.debounced }));
 vi.mock('../../../components/notify', () => ({ notifySuccess: h.success, notifyError: vi.fn() }));
-vi.mock('../CreatePodLauncher', () => ({ default: () => <span data-testid="launcher" /> }));
+vi.mock('../CreatePodLauncher', () => ({
+  default: (p: { emptyText?: string }) =>
+    p.emptyText ? <span data-testid="launcher-empty">{p.emptyText}</span> : <span data-testid="launcher" />,
+}));
 vi.mock('../ClubPodActivityDialog', () => ({
   default: (p: { pod: { id: string } | null; onClose: () => void }) =>
     p.pod ? <button data-testid="activity" onClick={p.onClose}>{p.pod.id}</button> : null,
@@ -102,10 +105,10 @@ describe('ClubPodsPage', () => {
     expect(screen.getByTestId('club-pods-page')).toHaveTextContent(fallbackT('clubAdmin.pods.clubPods'));
   });
 
-  it('shows the empty text when the club has no pods', () => {
+  it('offers the first pod from the empty card when the club has no pods', () => {
     h.paged.mockReturnValue(paged({ rows: [] }));
     renderPage();
-    expect(screen.getByTestId('paged-list-body-empty')).toHaveTextContent(fallbackT('clubAdmin.pods.noPods'));
+    expect(screen.getByTestId('launcher-empty')).toHaveTextContent(fallbackT('clubAdmin.pods.noPods'));
   });
 
   it('builds the page query from the club, the status filter and the debounced search', () => {
@@ -152,7 +155,7 @@ describe('ClubPodsPage', () => {
     const dialog = screen.getByTestId('club-pods-delete-confirm');
     expect(dialog).toHaveTextContent('Sunday Run');
     act(() => {
-      fireEvent.click(screen.getByRole('button', { name: fallbackT('mweb.common.delete') }));
+      fireEvent.click(screen.getByRole('button', { name: fallbackT('clubAdmin.pods.deletePod') }));
     });
     expect(confirm).toHaveBeenCalledTimes(1);
   });

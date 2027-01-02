@@ -94,6 +94,17 @@ describe('WarmupSettingsForm', () => {
   };
   const save = () => fireEvent.click(screen.getByTestId('warmup-settings-save'));
 
+  it('says what the time zone, the weekday switch and the languages do', () => {
+    setup();
+    expect(screen.getByText('The sending hours and the daily count follow this time zone.')).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Send on weekdays only' })).toHaveAccessibleDescription(
+      'On: nothing is sent on Saturday or Sunday.',
+    );
+    expect(
+      screen.getByText('Each warm-up email and reply is written in one of the ticked languages, picked at random.'),
+    ).toBeInTheDocument();
+  });
+
   it('saves the edited schedule', async () => {
     const onSubmit = setup();
     fireEvent.change(screen.getByTestId('warmup-start_per_day'), { target: { value: '3' } });

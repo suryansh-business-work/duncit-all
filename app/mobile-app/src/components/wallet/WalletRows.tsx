@@ -3,8 +3,9 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { YStack } from 'tamagui';
 import { walletTransactionView, walletWithdrawalView } from '@duncit/utils';
 
-import { SectionHeader } from '@/components/SectionHeader';
+import { GroupLabel } from '@/components/GroupLabel';
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { CommissionInvoiceButton } from '@/components/wallet/CommissionInvoiceButton';
 import { LedgerRow } from '@/components/wallet/LedgerRow';
 import { PayoutStatementButton } from '@/components/wallet/PayoutStatementButton';
 import { WithdrawalPayoutRefs } from '@/components/wallet/WithdrawalPayoutRefs';
@@ -50,7 +51,7 @@ export function WalletSection({
   const content = children.length === 0 ? empty : children;
   return (
     <YStack testID="wallet-section" gap={10}>
-      <SectionHeader testID="wallet-section-header" title={title} />
+      <GroupLabel testID="wallet-section-header" title={title} />
       {content ? (
         <SurfaceCard testID="wallet-section-card" paddingVertical={4}>
           {content}
@@ -61,7 +62,7 @@ export function WalletSection({
 }
 
 /** One ledger line: what it was, its gross, deductions and net where recorded,
- * its reference, and the payout statement where one exists. */
+ * its reference, and the payout statement or commission invoice where one exists. */
 export function TxnRow({
   txn,
   symbol,
@@ -76,6 +77,12 @@ export function TxnRow({
       icon={<IconDisc name={txn.type === 'CREDIT' ? 'call-received' : 'call-made'} />}
     >
       {txn.has_payout_statement ? <PayoutStatementButton transactionId={txn.id} /> : null}
+      {txn.commission_invoice_release_id ? (
+        <CommissionInvoiceButton
+          transactionId={txn.id}
+          releaseDocId={txn.commission_invoice_release_id}
+        />
+      ) : null}
     </LedgerRow>
   );
 }

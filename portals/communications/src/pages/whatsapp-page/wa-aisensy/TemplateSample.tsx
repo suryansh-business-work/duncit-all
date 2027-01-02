@@ -52,7 +52,7 @@ function BubbleButton({ label, link }: Readonly<{ label: string; link: string }>
     <Box
       sx={{
         py: 1,
-        px: 1.25,
+        px: 1.5,
         textAlign: 'center',
         borderTop: '1px solid',
         borderColor: (theme) => DIVIDER[theme.palette.mode],
@@ -121,7 +121,7 @@ export default function TemplateSample({ template, params, media, buttons }: Rea
           bgcolor: (theme) => BUBBLE[theme.palette.mode],
         }}
       >
-        <Box sx={{ p: 1.25 }}>
+        <Box sx={{ p: 1.5 }}>
           {mediaFormat && <BubbleMedia format={mediaFormat} media={media} />}
           {template.header && (
             <Typography
@@ -140,7 +140,7 @@ export default function TemplateSample({ template, params, media, buttons }: Rea
               sx={{
                 color: "text.secondary",
                 display: "block",
-                mt: 0.75
+                mt: 1
               }}>
               {template.footer}
             </Typography>

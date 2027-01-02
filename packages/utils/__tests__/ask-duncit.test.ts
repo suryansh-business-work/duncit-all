@@ -10,6 +10,7 @@ import {
   addOptimisticQuestion,
   alertText,
   applyActionEvent,
+  applyRating,
   applyDelta,
   applyFailure,
   applyFinal,
@@ -316,5 +317,21 @@ describe('bytesToBase64', () => {
     const { bytesToBase64 } = await import('../src/ask-duncit');
     const bytes = Uint8Array.from([0, 255, 128, 1, 2, 254, 77]);
     expect(bytesToBase64(bytes)).toBe(Buffer.from(bytes).toString('base64'));
+  });
+});
+
+describe('a proposal from another conversation', () => {
+  it('is not put on the answer being written here', () => {
+    const state = started();
+    expect(applyActionEvent(state, action({ conversation_id: 'c9' }))).toBe(state);
+    expect(applyActionEvent(state, action({ conversation_id: 'c1' })).messages[1].actions).toHaveLength(1);
+  });
+});
+
+describe('a rating', () => {
+  it('is set and cleared on the one answer', () => {
+    const up = applyRating(started(), 'a1', 'UP');
+    expect(up.messages.map((m) => m.feedback_rating)).toEqual([undefined, 'UP']);
+    expect(applyRating(up, 'a1', null).messages[1].feedback_rating).toBeNull();
   });
 });

@@ -6,6 +6,7 @@ import HowItWorksCard from '../gift-cards-page/HowItWorksCard';
 import { SEGMENTED_TABS_SX } from '../gift-cards-page/segmentedSx';
 import GiftCodeRedeem from './GiftCodeRedeem';
 import PhysicalCardRedeem from './PhysicalCardRedeem';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 type RedeemMode = 'code' | 'physical';
 
@@ -26,7 +27,7 @@ export default function GiftCardRedeemPage() {
   });
 
   return (
-    <Stack data-testid="gift-card-redeem-screen" spacing={2} sx={{ maxWidth: 560, mx: 'auto', width: '100%', py: 0.5 }}>
+    <Stack data-testid="gift-card-redeem-screen" spacing={2} sx={{ maxWidth: 560, mx: 'auto', width: '100%', py: 0.5, ...RISE_CHILDREN_SX }}>
       <PageHeader testId="gift-card-redeem-header" title={t('mweb.giftCards.redeemTitle')} />
       <DuncitTabs
         {...tabs}

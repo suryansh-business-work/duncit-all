@@ -55,7 +55,7 @@ export default function TicketOrderItemCard({ item }: Readonly<{ item: TicketOrd
             </Typography>
           </Box>
         </Stack>
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           {rows.map(([label, value]) => (
             <InfoRow key={label} variant="split" label={label} value={value} valueSx={{ wordBreak: 'break-word' }} />
           ))}

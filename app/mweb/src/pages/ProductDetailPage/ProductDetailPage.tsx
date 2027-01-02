@@ -27,6 +27,7 @@ import { PODS_FOR_PRODUCT } from './queries';
 import PodAvailabilityNotice from './PodAvailabilityNotice';
 import VariantPills from './VariantPills';
 import { shownImages } from './productDetailView';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** Standalone product detail page (Pod Shop browse → tap a product). The hero
  * carousel, then brand, name, price, variant chips, delivery / return / seller
@@ -132,6 +133,7 @@ export default function ProductDetailPage() {
           py: 2.5,
           bgcolor: 'background.paper',
           borderRadius: '24px 24px 0 0',
+          ...RISE_CHILDREN_SX,
         }}
       >
         <ProductHeadline brandName={brand?.name} name={product.product_name} price={price} mrp={mrp} />

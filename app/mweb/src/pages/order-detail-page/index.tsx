@@ -26,6 +26,7 @@ import OrderDetailTimeline from './OrderDetailTimeline';
 import OrderItemsSection from './OrderItemsSection';
 import OrderShipmentCard from './OrderShipmentCard';
 import { MY_PRODUCT_ORDER, type OrderDetail } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const SECTION_SX = { ...SURFACE_SX, p: 2 };
 const NO_RETURNS: readonly PodShopReturn[] = [];
@@ -142,7 +143,7 @@ export default function OrderDetailPage() {
   }
 
   return (
-    <Stack spacing={2} sx={{ py: 0.5 }} data-testid="order-detail-page">
+    <Stack spacing={2} sx={{ py: 0.5, ...RISE_CHILDREN_SX }} data-testid="order-detail-page">
       <PageHeader testId="order-detail-header" title={t('mweb.orderDetail.title')} onBack={toOrders} />
       {body}
       <PodShopReturnDialog order={returnOrder} onClose={() => setReturnOrder(null)} onRequested={reload} />

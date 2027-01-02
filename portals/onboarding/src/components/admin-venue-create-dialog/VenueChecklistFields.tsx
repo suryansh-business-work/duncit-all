@@ -37,7 +37,7 @@ export default function VenueChecklistFields({ s1, set }: Readonly<Props>) {
   return (
     <Stack spacing={2}>
       {groups(t).map((group) => (
-        <Stack key={group.name} spacing={0.75}>
+        <Stack key={group.name} spacing={1}>
           <Typography variant="subtitle2" sx={{
             fontWeight: 800
           }}>{group.label}</Typography>
@@ -50,7 +50,7 @@ export default function VenueChecklistFields({ s1, set }: Readonly<Props>) {
             aria-label={group.label}
             sx={{
               flexWrap: "wrap",
-              gap: 0.75
+              gap: 1
             }}>
             {(config?.[group.name] ?? []).map((option: string) => {
               const selected = s1[group.name].includes(option);

@@ -29,7 +29,8 @@ export function DoorTest({ totals }: Readonly<{ totals: Counts }>) {
       <DuncitButton
         testID="venue-smart-door-test"
         label={t('venueSmartCameras.runtime.test.start')}
-        variant="outline"
+        variant="soft"
+        tone="neutral"
         fullWidth
         onPress={() => setFrom({ in: totals.in, out: totals.out })}
       />

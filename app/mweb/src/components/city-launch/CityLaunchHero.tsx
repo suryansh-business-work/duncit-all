@@ -18,6 +18,8 @@ interface Props {
   minHeight: number;
   /** The standalone route's back bar, drawn over the top of the backdrop. */
   header?: ReactNode;
+  /** Float the join button at the foot of the page (the standalone route). */
+  pinCta?: boolean;
 }
 
 /**
@@ -27,7 +29,7 @@ interface Props {
  * reassurances and the closing line. Native twin:
  * components/city-launch/CityLaunchHero.
  */
-export default function CityLaunchHero({ status, city, locationId, minHeight, header }: Readonly<Props>) {
+export default function CityLaunchHero({ status, city, locationId, minHeight, header, pinCta }: Readonly<Props>) {
   const { t } = useTranslation();
 
   return (
@@ -53,7 +55,7 @@ export default function CityLaunchHero({ status, city, locationId, minHeight, he
             whatsappGroupUrl={status.location.whatsapp_group_url}
           />
         ) : (
-          <CityLaunchNotify locationId={locationId} city={city} />
+          <CityLaunchNotify locationId={locationId} city={city} pinned={pinCta} />
         )}
         <LaunchItemStrip items={LAUNCH_HERO_TRUST} testId="city-launch-trust" />
         <LaunchFooterLine testId="city-launch-footer">{t('mweb.cityLaunch.footer', { vars: { city } })}</LaunchFooterLine>

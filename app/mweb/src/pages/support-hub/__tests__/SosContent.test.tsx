@@ -130,6 +130,19 @@ describe('SosContent', () => {
     expect(container.textContent).toContain('location');
   });
 
+  it('keeps Send, and why a send failed, together in the pinned bar', async () => {
+    const { container, getByTestId } = sos(POD, [activeSos(null), raiseFails]);
+    await settle();
+    const bar = getByTestId('sos-send-bar');
+    expect(bar.contains(getByTestId('sos-send'))).toBe(true);
+
+    sendButton(container)?.click();
+    await settle();
+    await settle();
+
+    expect(bar.contains(getByTestId('sos-error'))).toBe(true);
+  });
+
   it('will not send without a pod — an SOS with no pod on it reaches nobody', () => {
     const { container } = sos(null);
 

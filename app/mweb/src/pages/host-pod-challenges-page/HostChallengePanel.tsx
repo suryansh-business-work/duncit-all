@@ -5,6 +5,7 @@ import GroupsIcon from '@mui/icons-material/Groups';
 import { DuncitButton } from '@duncit/buttons';
 import { CHALLENGE_STATUS_KEYS, isChallengeFinished, isChallengeInPlay, toolsFedBy } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import { SURFACE_SX } from '../../theme';
 import ChallengeToolPanels from '../../components/pod-challenge/ChallengeToolPanels';
 import ShareChallengeButton from '../../components/pod-challenge/ShareChallengeButton';
 import { usePodChallengeLive } from '../../components/pod-challenge/usePodChallengeLive';
@@ -50,7 +51,7 @@ export default function HostChallengePanel({ challengeId }: Readonly<{ challenge
   const hasSubmissions = challenge.status !== 'DRAFT' && challenge.status !== 'CANCELLED' && toolsFedBy(challenge.tools, 'SUBMIT').length > 0;
 
   return (
-    <Stack spacing={1.5} component="section" aria-labelledby={`host-challenge-${challenge.id}`} sx={{ p: 2, border: 1, borderColor: 'divider', borderRadius: 1 }}>
+    <Stack spacing={1.5} component="section" aria-labelledby={`host-challenge-${challenge.id}`} sx={{ ...SURFACE_SX, p: 2 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 1 }}>
         <Typography id={`host-challenge-${challenge.id}`} variant="h6" component="h2" sx={{ fontWeight: 800, flex: 1 }}>
           {challenge.name}

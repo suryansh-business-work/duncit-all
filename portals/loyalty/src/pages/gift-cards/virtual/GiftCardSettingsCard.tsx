@@ -22,6 +22,12 @@ import {
 
 type NumberFieldName = 'min_amount' | 'max_amount' | 'validity_months';
 
+const numberFieldHints = (t: Translator['t']): Record<NumberFieldName, string> => ({
+  min_amount: t('finance.giftCards.minAmountHint'),
+  max_amount: t('finance.giftCards.maxAmountHint'),
+  validity_months: t('finance.giftCards.validityHint'),
+});
+
 /** Literal keys per field — the localization gate greps for `t('…')`. */
 const numberFieldLabels = (t: Translator['t']): Record<NumberFieldName, string> => ({
   min_amount: t('finance.giftCards.minAmountLabel'),
@@ -34,10 +40,11 @@ const NUMBER_FIELDS: readonly NumberFieldName[] = ['min_amount', 'max_amount', '
 interface NumberFieldProps {
   name: NumberFieldName;
   label: string;
+  hint: string;
   control: Control<GiftCardSettingsForm>;
 }
 
-function PolicyNumberField({ name, label, control }: Readonly<NumberFieldProps>) {
+function PolicyNumberField({ name, label, hint, control }: Readonly<NumberFieldProps>) {
   return (
     <Controller
       name={name}
@@ -51,7 +58,7 @@ function PolicyNumberField({ name, label, control }: Readonly<NumberFieldProps>)
           size="small"
           inputMode="numeric"
           error={!!fieldState.error}
-          helperText={fieldState.error?.message}
+          helperText={fieldState.error?.message ?? hint}
         />
       )}
     />
@@ -100,6 +107,7 @@ export default function GiftCardSettingsCard() {
   });
 
   const labels = numberFieldLabels(t);
+  const hints = numberFieldHints(t);
 
   return (
     <Card variant="outlined" sx={{ borderRadius: 3 }}>
@@ -150,7 +158,7 @@ export default function GiftCardSettingsCard() {
                 xs: 12,
                 sm: 4
               }}>
-              <PolicyNumberField name={name} label={labels[name]} control={control} />
+              <PolicyNumberField name={name} label={labels[name]} hint={hints[name]} control={control} />
             </Grid>
           ))}
         </Grid>

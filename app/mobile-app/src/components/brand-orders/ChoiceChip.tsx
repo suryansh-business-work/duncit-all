@@ -6,11 +6,16 @@ interface Props {
   active: boolean;
   onPress: () => void;
   testID: string;
+  /** Paint the picked chip solid primary, as the Brand Studio lists do. */
+  solid?: boolean;
 }
 
 /** One pressable choice in a row of them (a status filter, a brand picker) —
  * the picked one filled. The native twin of mWeb's clickable `<Chip>`. */
-export function ChoiceChip({ label, active, onPress, testID }: Readonly<Props>) {
+export function ChoiceChip({ label, active, onPress, testID, solid = false }: Readonly<Props>) {
+  const picked = solid
+    ? ({ fill: '$primary', text: '$onPrimary' } as const)
+    : ({ fill: '$primarySoft', text: '$accent' } as const);
   return (
     <XStack
       testID={testID}
@@ -24,12 +29,12 @@ export function ChoiceChip({ label, active, onPress, testID }: Readonly<Props>) 
       borderRadius={999}
       borderWidth={1}
       borderColor={active ? '$primary' : '$borderColor'}
-      backgroundColor={active ? '$primarySoft' : '$background'}
+      backgroundColor={active ? picked.fill : '$background'}
       paddingHorizontal={12}
       minHeight={36}
       alignItems="center"
     >
-      <Text fontSize={13} fontWeight="600" color={active ? '$accent' : '$color'}>
+      <Text fontSize={13} fontWeight="600" color={active ? picked.text : '$color'}>
         {label}
       </Text>
     </XStack>

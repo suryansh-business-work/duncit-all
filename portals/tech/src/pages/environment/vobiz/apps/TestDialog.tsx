@@ -31,9 +31,9 @@ export default function TestDialog({ app, onClose }: Readonly<Props>) {
           {result ? (
             <>
               <Alert severity={result.ok ? 'success' : 'error'}>{result.ok ? t('tech.environment.vobiz.testDialog.passed') : t('tech.environment.vobiz.testDialog.failed')}</Alert>
-              <Stack component="ul" spacing={1.25} sx={{ listStyle: 'none', p: 0, m: 0 }}>
+              <Stack component="ul" spacing={1.5} sx={{ listStyle: 'none', p: 0, m: 0 }}>
                 {result.checks.map((check) => (
-                  <Stack component="li" key={check.name} spacing={0.25} data-testid={`vobiz-check-${check.name}`}>
+                  <Stack component="li" key={check.name} spacing={0.5} data-testid={`vobiz-check-${check.name}`}>
                     <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                       <Typography variant="subtitle2">{check.name}</Typography>
                       <StatusChip

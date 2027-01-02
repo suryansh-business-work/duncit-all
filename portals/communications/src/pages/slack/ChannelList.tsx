@@ -41,7 +41,7 @@ function ChannelRow({
       sx={{ borderRadius: 2, mb: 0.5, alignItems: 'flex-start' }}
     >
       <Stack sx={{ minWidth: 0, flex: 1 }}>
-        <Stack direction="row" spacing={0.75} sx={{
+        <Stack direction="row" spacing={1} sx={{
           alignItems: "center"
         }}>
           {channel.is_private ? (

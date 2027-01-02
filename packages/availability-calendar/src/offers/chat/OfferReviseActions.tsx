@@ -41,7 +41,7 @@ export default function OfferReviseActions({ live, podId, side, onDone }: Readon
   };
 
   return (
-    <Stack spacing={0.75} data-testid="offer-revise">
+    <Stack spacing={1} data-testid="offer-revise">
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {t('availability.offers.revise.unseenHint')}
       </Typography>

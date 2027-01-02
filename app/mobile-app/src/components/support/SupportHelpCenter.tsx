@@ -8,6 +8,7 @@ import { SUPPORT_FLAGS } from '@duncit/utils';
 import { Skeleton } from '@/components/Skeleton';
 import { TwoToneHeading } from '@/components/TwoToneHeading';
 import { useFeatureFlag } from '@/hooks/useFeatureFlag';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { useFaqs, type FaqItem } from '@/hooks/useLibrary';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
@@ -23,8 +24,8 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
 const TOP_FAQ_COUNT = 6;
 
 /** FAQ-forward help center: hero + debounced search, then (when not searching)
- * the top FAQs and topic list, a Start-a-conversation CTA, and the remaining
- * support tools. RN twin of mWeb's SupportHubPage. */
+ * the top FAQs and topic list and the remaining support tools, with a
+ * Start-a-conversation action pinned to the foot. RN twin of mWeb's SupportHubPage. */
 export function SupportHelpCenter() {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -34,6 +35,7 @@ export function SupportHelpCenter() {
   // Each block goes with its Support flag; on while the flag list loads.
   const faqOn = useFeatureFlag(SUPPORT_FLAGS.FAQ, true);
   const liveOn = useFeatureFlag(SUPPORT_FLAGS.LIVE_CHAT, true);
+  const barRoom = useMeasuredHeight();
 
   const topFaqs = useMemo(() => groups.flatMap((g) => g.faqs).slice(0, TOP_FAQ_COUNT), [groups]);
   const searching = query.trim().length > 0;
@@ -55,7 +57,7 @@ export function SupportHelpCenter() {
           padding: 16,
           paddingHorizontal: spacing.screen,
           gap: 24,
-          paddingBottom: 28,
+          paddingBottom: 28 + (liveOn ? barRoom.height : 0),
         }}
       >
         <YStack gap={16}>
@@ -86,9 +88,9 @@ export function SupportHelpCenter() {
           </>
         ) : null}
 
-        {liveOn ? <StartConversation onPress={startChat} /> : null}
         <SupportMoreWays onNavigate={openMoreWay} />
       </RefreshScrollView>
+      {liveOn ? <StartConversation onPress={startChat} onLayout={barRoom.onLayout} /> : null}
 
       <FaqAnswerModal
         faq={selected}

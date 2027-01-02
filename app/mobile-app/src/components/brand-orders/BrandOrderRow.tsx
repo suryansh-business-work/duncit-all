@@ -25,24 +25,28 @@ export function BrandOrderRow({ order, onOpen }: Readonly<{ order: Row; onOpen: 
       label={t('mweb.brandOrders.openOrder', { vars: { no: order.order_no } })}
       onOpen={onOpen}
       title={t('mweb.brandOrders.orderNo', { vars: { no: order.order_no } })}
-      chip={
-        <OrderStatusChip
-          status={order.fulfilment_status}
-          testID={`brand-order-status-${order.id}`}
-        />
-      }
       trailing={
         <Text fontSize={14} fontWeight="700" color="$color">
           {formatMoney(order.total, { symbol: order.currency_symbol })}
         </Text>
       }
+      footer={{
+        chip: (
+          <OrderStatusChip
+            status={order.fulfilment_status}
+            testID={`brand-order-status-${order.id}`}
+          />
+        ),
+        meta: (
+          <Text fontSize={12} color="$muted" testID={`brand-order-awb-${order.id}`}>
+            {awb ? t('mweb.brandOrders.awb', { vars: { awb } }) : t('mweb.brandOrders.noAwb')}
+          </Text>
+        ),
+      }}
     >
       <Text fontSize={13} color="$muted" numberOfLines={1}>
         {order.buyer_name} ·{' '}
         {t('mweb.brandOrders.itemsCount', { count: items, vars: { count: items } })}
-      </Text>
-      <Text fontSize={12} color="$muted" testID={`brand-order-awb-${order.id}`}>
-        {awb ? t('mweb.brandOrders.awb', { vars: { awb } }) : t('mweb.brandOrders.noAwb')}
       </Text>
     </DeskRow>
   );

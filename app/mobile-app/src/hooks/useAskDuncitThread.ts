@@ -11,6 +11,7 @@ import {
   emptyThread,
   loadOlderAskDuncit,
   openAskDuncitThread,
+  refreshAskDuncitAction,
   type AskDuncitActionView,
   type AskDuncitMessageView,
   type AskDuncitThreadState,
@@ -69,6 +70,21 @@ export function useAskDuncitThread(conversationId: string | null) {
     [fetchPage, loading],
   );
 
+  const fetchMessage = useCallback(async (id: string) => {
+    const data = await graphqlRequest(AskDuncitMessageDocument, { id }, { auth: true });
+    return data.askDuncitMessage as AskDuncitMessageView;
+  }, []);
+
+  /** Where a proposal stands on the server now (and the card shows it), or null when unread. */
+  const refreshAction = useCallback(
+    (actionId: string) =>
+      refreshAskDuncitAction(threadRef.current, actionId, fetchMessage, {
+        setThread,
+        onError: (error) => logs.mobileApp.warn('ask-duncit', 'refreshAction', { error }),
+      }),
+    [fetchMessage],
+  );
+
   // Streamed frames over the account's socket room; a reconnect re-reads the
   // streaming answer, since frames sent while offline are gone.
   useEffect(() => {
@@ -78,8 +94,7 @@ export function useAskDuncitThread(conversationId: string | null) {
       const id = threadRef.current.streamingId;
       if (!id) return;
       try {
-        const data = await graphqlRequest(AskDuncitMessageDocument, { id }, { auth: true });
-        const message = data.askDuncitMessage as AskDuncitMessageView;
+        const message = await fetchMessage(id);
         if (message.status !== 'STREAMING') setThread((prev) => applyFinal(prev, message));
       } catch (error) {
         logs.mobileApp.warn('ask-duncit', 'resync', { error });
@@ -124,7 +139,7 @@ export function useAskDuncitThread(conversationId: string | null) {
       clearInterval(timer);
       socket?.disconnect();
     };
-  }, []);
+  }, [fetchMessage]);
 
-  return { thread, setThread, loading, loadError, loadOlder };
+  return { thread, setThread, loading, loadError, loadOlder, refreshAction };
 }

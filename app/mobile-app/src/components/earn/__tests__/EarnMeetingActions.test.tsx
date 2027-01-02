@@ -193,4 +193,24 @@ describe('EarnMeetingActions', () => {
     expect(screen.getByTestId('cancel-dialog')).toBeOnTheScreen();
     expect(onChanged).not.toHaveBeenCalled();
   }, 15000);
+
+  it('stacks both actions full width on the studio gate, and keeps them working', () => {
+    renderWithProviders(
+      <EarnMeetingActions kind="HOST" onChanged={jest.fn()} rescheduleCount={0} stacked />,
+    );
+
+    expect(screen.getByTestId('reschedule-HOST')).toHaveStyle({ height: 52 });
+    expect(screen.getByTestId('cancel-HOST')).toHaveStyle({ height: 52 });
+    fireEvent.press(screen.getByTestId('cancel-HOST'));
+    expect(screen.getByTestId('cancel-HOST')).toBeOnTheScreen();
+  });
+
+  it('says the one reschedule is used in a stacked card too', () => {
+    renderWithProviders(
+      <EarnMeetingActions kind="HOST" onChanged={jest.fn()} rescheduleCount={1} stacked />,
+    );
+
+    expect(screen.getByTestId('reschedule-used-HOST')).toBeOnTheScreen();
+    expect(screen.queryByTestId('reschedule-HOST')).not.toBeOnTheScreen();
+  });
 });

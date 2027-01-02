@@ -66,7 +66,7 @@ function Details({ match, onContact, onMeasure }: Readonly<Actions & { match: Ne
         <LinkButton href={match.partner_url}>{t('strategic.anchor.openPartner')}</LinkButton>
         <LinkButton href={match.directions_url}>{t('strategic.anchor.directions')}</LinkButton>
       </Stack>
-      <Stack component="section" spacing={1.25} aria-label={t('strategic.nearby.why')}>
+      <Stack component="section" spacing={1.5} aria-label={t('strategic.nearby.why')}>
         <Typography variant="subtitle2" component="h4">
           {t('strategic.nearby.why')}
         </Typography>

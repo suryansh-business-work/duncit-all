@@ -76,7 +76,7 @@ export interface ProductListingValues {
   is_liquid: boolean;
   /** Days a sealed unit stays good ('' = doesn't expire). */
   shelf_life_days: number | string;
-  /** GST rate (0, 5, 12, 18 or 28). */
+  /** GST rate, in percent. */
   tax_percent: number;
   options: ProductOptionValues[];
   variants: ProductVariantValues[];
@@ -89,9 +89,18 @@ export interface ProductListingValues {
   free_delivery_above: number | string;
 }
 
-/** The GST slabs a product can carry, and the one a new listing starts on. */
+/** The GST rates offered until Finance's are read, and the one a new listing starts on. */
 export const GST_RATE_OPTIONS = [0, 5, 12, 18, 28] as const;
 export const DEFAULT_GST_RATE = 18;
+
+/**
+ * What the GST picker offers: the rates Finance has set (the built-in ones until
+ * they are read), plus the listing's own, so a saved rate stays as it is.
+ */
+export const gstRateOptions = (financeRates: readonly number[] | null | undefined, current: number): number[] => {
+  const rates = financeRates?.length ? financeRates : GST_RATE_OPTIONS;
+  return [...new Set([...rates, current])].sort((a, b) => a - b);
+};
 const DEFAULT_COMMISSION = 15;
 /** What a brand may offer Duncit on each sale, in percent. */
 export const COMMISSION_RANGE = { min: 5, max: 50 } as const;

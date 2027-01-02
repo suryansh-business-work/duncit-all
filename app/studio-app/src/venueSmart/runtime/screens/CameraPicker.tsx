@@ -4,6 +4,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { venueCameraPurposeLabelKey } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { EmptyState } from '@/components/EmptyState';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -15,7 +16,11 @@ import { useRuntimeCameras } from '../useRuntimeCameras';
 
 type RuntimeCameraItem = NonNullable<ReturnType<typeof useRuntimeCameras>['data']>[number];
 
-function PickRow({ camera, onPick }: Readonly<{ camera: RuntimeCameraItem; onPick: () => void }>) {
+function PickRow({
+  camera,
+  divided,
+  onPick,
+}: Readonly<{ camera: RuntimeCameraItem; divided: boolean; onPick: () => void }>) {
   const { t } = useStudioCopy();
   const { accent, muted } = useThemeColors();
   const what = t(venueCameraPurposeLabelKey(camera.purpose));
@@ -28,9 +33,11 @@ function PickRow({ camera, onPick }: Readonly<{ camera: RuntimeCameraItem; onPic
       onPress={onPick}
       pressStyle={PRESS_STYLE.row}
       alignItems="center"
-      gap={14}
+      gap={spacing.md}
       minHeight={64}
-      paddingVertical={10}
+      paddingVertical={spacing.sm}
+      borderTopWidth={divided ? 1 : 0}
+      borderTopColor="$borderColor"
     >
       <MaterialIcons name="videocam" size={24} color={accent} />
       <YStack flex={1} gap={4}>
@@ -88,8 +95,13 @@ export function CameraPicker({
             {t('venueSmartCameras.runtime.pick.title')}
           </Text>
           <SurfaceCard>
-            {list.map((camera) => (
-              <PickRow key={camera.id} camera={camera} onPick={() => onPick(camera.id)} />
+            {list.map((camera, index) => (
+              <PickRow
+                key={camera.id}
+                camera={camera}
+                divided={index > 0}
+                onPick={() => onPick(camera.id)}
+              />
             ))}
           </SurfaceCard>
         </YStack>

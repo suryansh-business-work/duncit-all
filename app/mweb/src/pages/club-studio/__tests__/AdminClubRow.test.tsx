@@ -34,6 +34,24 @@ describe('AdminClubRowCard', () => {
     expect(hosts).toHaveTextContent(fallbackT('clubAdmin.hosts.hostsAction'));
     expect(screen.getByTestId('admin-club-row-c1-edit')).toHaveAttribute('href', '/clubs/c1/edit');
     expect(screen.getByText('Fitness · Gomti Nagar')).toBeInTheDocument();
+    expect(screen.getByTestId('admin-club-row-c1-followers')).toHaveTextContent(`12${fallbackT('clubAdmin.clubs.followers')}`);
+    expect(screen.getByTestId('admin-club-row-c1-total')).toHaveTextContent(`4${fallbackT('clubAdmin.clubs.pods')}`);
+  });
+
+  it('says whether the club is verified', () => {
+    const { unmount } = render(
+      <MemoryRouter>
+        <AdminClubRowCard club={club} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByTestId('admin-club-row-c1-verified')).toHaveTextContent(fallbackT('clubAdmin.clubs.unverified'));
+    unmount();
+    render(
+      <MemoryRouter>
+        <AdminClubRowCard club={{ ...club, is_verified: true }} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByTestId('admin-club-row-c1-verified')).toHaveTextContent(fallbackT('clubAdmin.clubs.verified'));
   });
 
   it('cuts the club’s cover at the photo corner', () => {

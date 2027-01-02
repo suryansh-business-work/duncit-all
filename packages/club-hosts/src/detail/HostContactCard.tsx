@@ -1,8 +1,9 @@
-import { Alert, AlertTitle, Card, CardContent, Stack, Typography } from '@mui/material';
+import { Alert, AlertTitle, Stack, Typography } from '@mui/material';
 import { ContactChips, contactLinks, usePodDetailsTranslation } from '@duncit/pod-details';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '../i18n/useTranslation';
 import type { ClubHostDetail } from '../types';
+import HostSection from './HostSection';
 
 /** "Call / WhatsApp / Email" buttons on the warning, for the channels the host actually has. */
 function ReachOutButtons({ host }: Readonly<{ host: ClubHostDetail }>) {
@@ -55,22 +56,15 @@ export default function HostContactCard({ host }: Readonly<{ host: ClubHostDetai
           {hasContact && <ReachOutButtons host={host} />}
         </Alert>
       )}
-      <Card variant="outlined">
-        <CardContent>
-          <Stack spacing={1}>
-            <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 800 }}>
-              {t('clubAdmin.hosts.contactTitle')}
-            </Typography>
-            {hasContact ? (
-              <ContactChips contact={host} testId="club-host-contact" />
-            ) : (
-              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                {t('clubAdmin.hosts.noContact')}
-              </Typography>
-            )}
-          </Stack>
-        </CardContent>
-      </Card>
+      <HostSection title={t('clubAdmin.hosts.contactTitle')}>
+        {hasContact ? (
+          <ContactChips contact={host} testId="club-host-contact" />
+        ) : (
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            {t('clubAdmin.hosts.noContact')}
+          </Typography>
+        )}
+      </HostSection>
     </Stack>
   );
 }

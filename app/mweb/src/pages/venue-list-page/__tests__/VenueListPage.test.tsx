@@ -43,8 +43,17 @@ describe('VenueListPage', () => {
     expect(within(turf).getByText('Turf')).toBeInTheDocument();
     expect(within(turf).getByText('Lucknow')).toBeInTheDocument();
     expect(within(turf).getByText('APPROVED')).toBeInTheDocument();
+    // "Add a venue" is pinned under the list, not in the header.
+    expect(within(screen.getByTestId('venue-list-add-bar')).getByTestId('venue-list-add')).toBeInTheDocument();
     // An unnamed draft still gets a readable name.
     expect(within(screen.getByTestId('venue-list-row-v-draft')).getByText('DRAFT')).toBeInTheDocument();
+  });
+
+  it('ticks the selected venue and no other', async () => {
+    localStorage.setItem(SELECTED_VENUE_KEY, 'v-draft');
+    renderPage(listMock);
+    expect(await screen.findByTestId('venue-list-selected-v-draft')).toBeInTheDocument();
+    expect(screen.queryByTestId('venue-list-selected-v-turf')).toBeNull();
   });
 
   it('makes a tapped venue THE venue and opens its dashboard', async () => {

@@ -168,7 +168,7 @@ export function PodDetailsScreen() {
           color="$danger"
           textAlign="center"
           paddingHorizontal={spacing.screen}
-          paddingBottom={6}
+          paddingBottom={spacing.sm}
         >
           {actions.joinError}
         </Text>

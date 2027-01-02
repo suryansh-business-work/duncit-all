@@ -10,6 +10,8 @@ import IdeaComposerDialog from '../IdeaComposerDialog';
 import IdeaDetailsDialog from '../IdeaDetailsDialog';
 import IdeasList from '../IdeasList';
 import PodIdeasHeader from '../PodIdeasHeader';
+import PodIdeasShareBar from '../PodIdeasShareBar';
+import { PINNED_BAR_ROOM } from '../../../components/PinnedBottomBar';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { usePodIdeasData } from './usePodIdeasData';
 import PodIdeasCategoryFilter from './PodIdeasCategoryFilter';
@@ -104,18 +106,8 @@ export default function PodIdeasPage() {
   };
 
   return (
-    <Box data-testid="pod-ideas-page" sx={{ maxWidth: 720, mx: 'auto', pb: { xs: 1, sm: 2 } }}>
-      <PodIdeasHeader
-        search={search}
-        setSearch={setSearch}
-        onShare={() => {
-          if (!me) {
-            setToast(t('mweb.podIdeas.pleaseSignInToShareAn'));
-            return;
-          }
-          setComposerOpen(true);
-        }}
-      />
+    <Box data-testid="pod-ideas-page" sx={{ maxWidth: 720, mx: 'auto', pb: PINNED_BAR_ROOM }}>
+      <PodIdeasHeader search={search} setSearch={setSearch} />
 
       <PodIdeasCategoryFilter value={filterScope} onChange={setFilterScope} />
 
@@ -129,6 +121,16 @@ export default function PodIdeasPage() {
         onLike={toggleLike}
         onShare={share}
         onDelete={setConfirmDeleteId}
+      />
+
+      <PodIdeasShareBar
+        onShare={() => {
+          if (!me) {
+            setToast(t('mweb.podIdeas.pleaseSignInToShareAn'));
+            return;
+          }
+          setComposerOpen(true);
+        }}
       />
 
       <IdeaComposerDialog

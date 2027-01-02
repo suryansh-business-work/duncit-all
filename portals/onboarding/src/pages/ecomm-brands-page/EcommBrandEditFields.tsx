@@ -135,7 +135,7 @@ export default function EcommBrandEditFields({ values, setValues, docs, setDocs,
             sx={{
               display: 'grid',
               gridTemplateColumns: { xs: '1fr', sm: '180px minmax(0, 1fr) auto' },
-              columnGap: 1.25,
+              columnGap: 1.5,
               rowGap: 1,
               alignItems: 'flex-start',
             }}

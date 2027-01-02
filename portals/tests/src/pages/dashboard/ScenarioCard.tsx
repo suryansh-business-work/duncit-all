@@ -29,7 +29,7 @@ export default function ScenarioCard({ scenario }: Props) {
       }
     >
       {total > 0 ? (
-        <Stack spacing={1.75}>
+        <Stack spacing={2}>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {t('tests.dashboard.scenario.summary', {
               vars: { flows: String(scenario.flows), subFlows: String(total) },

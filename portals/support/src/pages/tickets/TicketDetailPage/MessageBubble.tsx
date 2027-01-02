@@ -29,14 +29,14 @@ export default function MessageBubble({ msg, time, userLastReadAt }: Readonly<Pr
   const seen =
     !!userLastReadAt && new Date(userLastReadAt).getTime() >= new Date(msg.created_at).getTime();
   return (
-    <Stack direction="row" spacing={1.25} sx={{ flexDirection: isAgent ? 'row-reverse' : 'row' }} data-testid={`ticket-message-${msg.id}`}>
+    <Stack direction="row" spacing={1.5} sx={{ flexDirection: isAgent ? 'row-reverse' : 'row' }} data-testid={`ticket-message-${msg.id}`}>
       <Avatar alt="" src={msg.author_photo || undefined} sx={{ width: 32, height: 32, fontSize: 13 }}>
         {msg.author_name?.[0]?.toUpperCase() || '?'}
       </Avatar>
       <Paper
         variant="outlined"
         sx={{
-          p: 1.25,
+          p: 1.5,
           maxWidth: '75%',
           bgcolor: isAgent ? 'primary.main' : 'background.paper',
           color: isAgent ? 'primary.contrastText' : 'text.primary',

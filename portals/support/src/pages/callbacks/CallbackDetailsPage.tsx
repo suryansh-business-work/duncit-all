@@ -118,7 +118,7 @@ export default function CallbackDetailsPage() {
             )}
 
             {req.status !== 'CLOSED' && (
-              <Stack spacing={1.25}>
+              <Stack spacing={1.5}>
                 <Stack direction="row" spacing={1}>
                   <TextField
                     size="small"

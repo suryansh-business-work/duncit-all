@@ -76,7 +76,7 @@ export default function CalendarItemMenu({ item, entryLabel, planner }: Readonly
         aria-expanded={anchor ? 'true' : undefined}
         onClick={(event) => setAnchor(event.currentTarget)}
         data-testid={`social-calendar-actions-${item.id}`}
-        sx={{ p: 0.25, flexShrink: 0 }}
+        sx={{ p: 0.5, flexShrink: 0 }}
       >
         <MoreVertIcon fontSize="small" />
       </DuncitIconButton>

@@ -1,8 +1,7 @@
 import { formResolver } from '../../utils/form-resolver';
 import { useContext, useEffect, useMemo, type ReactNode } from 'react';
-import { useController, useForm, useWatch } from 'react-hook-form';
-import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { useForm, useWatch } from 'react-hook-form';
+import { YStack } from 'tamagui';
 
 import { CheckoutRequirementsCard } from '@/components/checkout/CheckoutRequirementsCard';
 import {
@@ -10,14 +9,14 @@ import {
   PodTicketCard,
   usePodContactGate,
 } from '@/components/checkout/pod-contact';
-import { DeliveryQuoteNotice } from '@/components/checkout/DeliveryQuoteNotice';
 import { FieldErrorContext, showFirstErrorSoon } from '@/components/Field';
-import { PrimaryButton } from '@/components/PrimaryButton';
+import { ScreenFooter } from '@/components/ScreenFooter';
 import { useCheckoutEligibility } from '@/hooks/useCheckoutEligibility';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { CheckoutBillingSection } from './CheckoutBillingSection';
 import { CheckoutContactFields } from './CheckoutContactFields';
+import { CheckoutDetailRows } from './CheckoutDetailRows';
+import { CheckoutPayBar } from './CheckoutPayBar';
 import {
   checkoutDefaults,
   makeCheckoutSchema,
@@ -26,9 +25,8 @@ import {
   type CheckoutFormValues,
   type CheckoutMainAddress,
 } from './checkout.types';
-import { PRESS_STYLE } from '@duncit/buttons-native';
+import { SimulateFailureToggle } from './SimulateFailureToggle';
 import type { DeliveryQuoteStatus } from '@duncit/utils';
-import { hitSlopFor } from '@/utils/hit-slop';
 
 export interface CheckoutFormProps {
   initialValues?: Partial<CheckoutFormValues>;
@@ -67,6 +65,10 @@ export interface CheckoutFormProps {
   beforePay?: ReactNode;
   /** A pod ticket: Pay may ask about WhatsApp. */
   pod?: boolean;
+  /** The pod and shop checkouts: details are rows that open sheets, and Pay is pinned. */
+  sheets?: boolean;
+  /** What paying agrees to, said under the Pay button. */
+  payNote?: string;
   onSubmit: (values: CheckoutFormValues) => void | Promise<void>;
 }
 
@@ -89,9 +91,10 @@ export function CheckoutForm({
   beforePay = null,
   pod = false,
   shipsParcel = false,
+  sheets = false,
+  payNote,
   onSubmit,
 }: Readonly<CheckoutFormProps>) {
-  const { primary, color } = useThemeColors();
   const { t } = useTranslation();
   // The server refuses a payment from an account that has not proved the
   // contact it needs. Asking here means the buyer finds out before filling in a
@@ -113,7 +116,6 @@ export function CheckoutForm({
     resolver: formResolver<CheckoutFormValues>(schema),
     mode: 'onBlur',
   });
-  const simulate = useController({ control, name: 'simulate_failure' });
   const pincode = useWatch({ control, name: 'pincode' });
   useEffect(() => {
     onPincodeChange?.(pincode);
@@ -121,70 +123,65 @@ export function CheckoutForm({
 
   return (
     <YStack gap={16}>
-      <CheckoutContactFields
-        control={control}
-        contact={contact}
-        loading={contactLoading}
-        askEmail={contact !== null && !contact.email}
-        askDeliveryPhone={shipsParcel}
-      />
-      <CheckoutBillingSection
-        control={control}
-        mainAddress={mainAddress}
-        addressRequired={addressRequired}
-        gstCharged={gstCharged}
-      />
-
-      {dummyMode ? (
-        <XStack
-          hitSlop={hitSlopFor(22)}
-          testID="simulate-failure"
-          role="switch"
-          aria-checked={simulate.field.value}
-          tabIndex={0}
-          onPress={() => simulate.field.onChange(!simulate.field.value)}
-          alignItems="center"
-          gap={10}
-          pressStyle={PRESS_STYLE.control}
-        >
-          <MaterialIcons
-            name={simulate.field.value ? 'check-box' : 'check-box-outline-blank'}
-            size={22}
-            color={simulate.field.value ? primary : color}
+      {sheets ? (
+        <CheckoutDetailRows
+          control={control}
+          mainAddress={mainAddress}
+          contact={contact}
+          contactLoading={contactLoading}
+          addressRequired={addressRequired}
+          gstCharged={gstCharged}
+          deliveryPhone={shipsParcel}
+        />
+      ) : (
+        <>
+          <CheckoutContactFields
+            control={control}
+            contact={contact}
+            loading={contactLoading}
+            askEmail={contact !== null && !contact.email}
+            askDeliveryPhone={shipsParcel}
           />
-          <Text fontSize={13} color="$muted">
-            Simulate a payment failure (testing)
-          </Text>
-        </XStack>
-      ) : null}
+          <CheckoutBillingSection
+            control={control}
+            mainAddress={mainAddress}
+            addressRequired={addressRequired}
+            gstCharged={gstCharged}
+          />
+        </>
+      )}
 
-      {errorMessage ? (
-        <Text testID="checkout-error" role="alert" fontSize={14} color="$danger">
-          {errorMessage}
-        </Text>
-      ) : null}
+      {dummyMode ? <SimulateFailureToggle control={control} /> : null}
 
       {pod ? (
         <PodTicketCard gate={gate} paying={gate.emailOnly && Boolean(loading)} />
       ) : (
         <CheckoutRequirementsCard missing={eligibility.missing} />
       )}
-      <DeliveryQuoteNotice status={deliveryStatus} onRetry={onRetryDelivery} />
       {beforePay}
-      <PrimaryButton
-        testID="checkout-submit"
-        label={loading ? t('mweb.checkout.processing') : (payLabel ?? t('mweb.checkout.payNow'))}
-        loading={loading}
-        disabled={comingSoon || eligibility.missing.length > 0 || deliveryStatus !== 'READY'}
-        onPress={handleSubmit(
-          (values) => (pod ? gate.beforePay(() => onSubmit(values)) : onSubmit(values)),
-          // A refused Pay goes to what is missing, which is usually far above.
-          () => showFirstErrorSoon(errorLines),
-        )}
-      />
-      <Text fontSize={11} color="$muted" textAlign="center">
-        {dummyMode ? t('mweb.checkout.dummyGatewayNote') : t('mweb.checkout.razorpayNote')}
-      </Text>
+      {/* With no frame to pin to (the gift card checkout) this draws in place. */}
+      <ScreenFooter>
+        <CheckoutPayBar
+          pinned={sheets}
+          errorMessage={errorMessage}
+          deliveryStatus={deliveryStatus}
+          onRetryDelivery={onRetryDelivery}
+          label={loading ? t('mweb.checkout.processing') : (payLabel ?? t('mweb.checkout.payNow'))}
+          loading={loading}
+          disabled={comingSoon || eligibility.missing.length > 0 || deliveryStatus !== 'READY'}
+          onPress={handleSubmit(
+            (values) => (pod ? gate.beforePay(() => onSubmit(values)) : onSubmit(values)),
+            // A refused Pay goes to what is missing, which is usually far above.
+            () => showFirstErrorSoon(errorLines),
+          )}
+          note={[
+            dummyMode ? t('mweb.checkout.dummyGatewayNote') : t('mweb.checkout.razorpayNote'),
+            payNote,
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        />
+      </ScreenFooter>
       {pod ? <PodContactSheet gate={gate} /> : null}
     </YStack>
   );

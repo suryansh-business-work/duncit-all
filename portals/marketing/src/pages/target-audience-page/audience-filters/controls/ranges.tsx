@@ -6,7 +6,7 @@ import { SMALL, type Bound } from './bind';
 
 function RangeShell({ label, children }: Readonly<{ label: string; children: ReactNode }>) {
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography
         variant="caption"
         sx={{

@@ -47,6 +47,13 @@ describe('GrievanceEscalationNotice', () => {
 });
 
 describe('GrievanceForm', () => {
+  it('pins Submit to the foot of the page, inside the form it submits', () => {
+    render(<GrievanceForm tickets={tickets} onSubmit={vi.fn()} />);
+    const bar = screen.getByTestId('grievance-send-bar');
+    expect(bar).toContainElement(screen.getByTestId('grievance-form-submit'));
+    expect(screen.getByTestId('grievance-form')).toContainElement(bar);
+  });
+
   it('blocks an empty submit with a message per required field', async () => {
     const { onSubmit } = renderForm();
     submit();

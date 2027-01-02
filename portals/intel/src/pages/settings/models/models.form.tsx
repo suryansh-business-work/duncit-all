@@ -54,9 +54,9 @@ export function ChatForm({ values, saving, errorMessage, onSubmit }: Readonly<Fo
       {(control) => (
         <>
           <RhfTextField control={control} name="temperature" label={t('intel.settings.chat.temperature')} hint={t('intel.settings.chat.temperatureHint')} type="number" slotProps={{ htmlInput: { step: 0.1, min: 0, max: 2 } }} />
-          <RhfTextField control={control} name="max_output_tokens" label={t('intel.settings.chat.maxTokens')} {...NUMERIC} />
+          <RhfTextField control={control} name="max_output_tokens" label={t('intel.settings.chat.maxTokens')} hint={t('intel.settings.chat.maxTokensHint')} {...NUMERIC} />
           <RhfTextField control={control} name="max_tool_rounds" label={t('intel.settings.chat.toolRounds')} hint={t('intel.settings.chat.toolRoundsHint')} {...NUMERIC} />
-          <RhfTextField control={control} name="history_turns" label={t('intel.settings.chat.historyTurns')} {...NUMERIC} />
+          <RhfTextField control={control} name="history_turns" label={t('intel.settings.chat.historyTurns')} hint={t('intel.settings.chat.historyTurnsHint')} {...NUMERIC} />
         </>
       )}
     </SectionForm>

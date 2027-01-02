@@ -68,7 +68,7 @@ export default function MusicTrackRow({ track, added, busy, onAdd }: Readonly<Pr
           preload="none"
           src={track.url}
           aria-label={t('ai.reels.music.previewNamed', { vars: { name } })}
-          sx={{ width: '100%', height: 32, mt: 0.75 }}
+          sx={{ width: '100%', height: 32, mt: 1 }}
           data-testid={`reel-music-preview-${track.id}`}
         />
       )}

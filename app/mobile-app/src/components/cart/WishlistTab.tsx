@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
-import { radii } from '@duncit/auth-tokens';
+import { radii, spacing } from '@duncit/auth-tokens';
 import { wishlistKey } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -62,11 +62,11 @@ function WishlistRow({ item, divided }: Readonly<{ item: CartLineMeta; divided: 
           onPress={() => moveToCart(item)}
           hitSlop={6}
           alignSelf="flex-start"
-          gap={6}
+          gap={spacing.sm}
           alignItems="center"
           marginTop={4}
           paddingVertical={8}
-          paddingHorizontal={14}
+          paddingHorizontal={spacing.md}
           borderRadius={999}
           borderWidth={1}
           borderColor="$primary"

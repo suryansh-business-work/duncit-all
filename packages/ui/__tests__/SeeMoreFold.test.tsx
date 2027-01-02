@@ -43,4 +43,19 @@ describe('SeeMoreFold', () => {
     expect(toggle()).toHaveFocus();
     expect(toggle().tagName).toBe('BUTTON');
   });
+
+  it('puts the chevron after the words, or ahead of them when centred', () => {
+    const { unmount } = open();
+    expect(toggle().querySelector('.MuiButton-endIcon')).not.toBeNull();
+    expect(toggle().querySelector('.MuiButton-startIcon')).toBeNull();
+    unmount();
+
+    render(
+      <SeeMoreFold centered more={<p>x</p>} moreLabel="See more" lessLabel="See less" testId="fold-toggle">
+        <p>y</p>
+      </SeeMoreFold>,
+    );
+    expect(toggle().querySelector('.MuiButton-startIcon')).not.toBeNull();
+    expect(toggle().querySelector('.MuiButton-endIcon')).toBeNull();
+  });
 });

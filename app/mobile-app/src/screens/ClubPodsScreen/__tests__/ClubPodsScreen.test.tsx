@@ -126,7 +126,9 @@ describe('ClubPodsScreen', () => {
   it('says so when the club has no pods', () => {
     state({ rows: [], total: 0 });
     renderWithProviders(<ClubPodsScreen />);
-    expect(screen.getByTestId('club-pods-empty')).toBeOnTheScreen();
+    expect(screen.getByTestId('club-pods-empty')).toHaveTextContent(/This club has no pods yet/);
+    fireEvent.press(screen.getByTestId('club-pods-empty-action'));
+    expect(mockNavigate).toHaveBeenCalledWith('ClubPodEditor', { clubId: 'club-1' });
   });
 
   it('shows a retryable error instead of an empty state', () => {

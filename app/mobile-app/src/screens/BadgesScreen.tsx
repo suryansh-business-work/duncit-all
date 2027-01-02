@@ -4,6 +4,7 @@ import { spacing } from '@duncit/auth-tokens';
 
 import { sortBadgeProgress } from '@duncit/utils';
 import { RiseItem } from '@/animations/RiseItem';
+import { EmptyState } from '@/components/EmptyState';
 import { StackScreen } from '@/components/StackScreen';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { BadgeProgressCard } from '@/components/badges';
@@ -46,11 +47,7 @@ export function BadgesScreen() {
       </Text>
     );
   } else if (sorted.length === 0) {
-    body = (
-      <Text testID="badges-empty" fontSize={14} color="$muted">
-        {t('mweb.badges.empty')}
-      </Text>
-    );
+    body = <EmptyState icon="military-tech" title={t('mweb.badges.empty')} testID="badges-empty" />;
   } else {
     body = (
       <XStack flexWrap="wrap" gap={GRID_GAP}>

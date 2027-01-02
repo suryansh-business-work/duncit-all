@@ -119,7 +119,7 @@ export default function PackageDepsDialog({ pkg, onClose }: Readonly<Props>) {
   return (
     <Dialog open={pkg != null} onClose={onClose} fullWidth maxWidth="lg">
       <DialogTitle>
-        <Stack spacing={0.25}>
+        <Stack spacing={0.5}>
           <Typography variant="h6" sx={{
             fontWeight: 800
           }}>

@@ -3,6 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { spacing } from '@duncit/auth-tokens';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
 interface Props {
@@ -44,7 +45,7 @@ export function KycPill({
       aria-checked={radio ? selected : undefined}
       onPress={inert ? undefined : onPress}
       alignItems="center"
-      gap={6}
+      gap={spacing.sm}
       paddingHorizontal={16}
       height={44}
       borderRadius={999}

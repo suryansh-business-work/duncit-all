@@ -59,9 +59,9 @@ export function AskDuncitScreen() {
     voice.clearSpeakError();
   };
 
+  // Never rejects: false says the message was not taken, so the composer keeps it.
   const send = useCallback(
-    (text: string, attachments: AskDuncitAttachmentView[] = []) =>
-      fireAndForget(ai.send(text, attachments)),
+    (text: string, attachments: AskDuncitAttachmentView[] = []) => ai.send(text, attachments),
     [ai],
   );
   const speak = useCallback(

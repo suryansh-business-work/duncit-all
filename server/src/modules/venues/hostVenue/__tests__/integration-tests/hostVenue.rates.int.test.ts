@@ -47,4 +47,26 @@ describe('external venue commission', () => {
     await expect(rateOf(pending)).resolves.toBeNull();
     await expect(backfillOwnVenueRates()).resolves.toEqual({ skipped: true, updated: 0 });
   });
+
+  it('gives a host on the platform default that rate, and never writes over one saved while it runs', async () => {
+    const onDefault = await seedHost();
+    const raced = await seedHost({ host_commission_pct: 12 });
+    await HostModel.collection.insertMany([
+      { user_id: (await UserModel.findById(onDefault))!._id, status: 'APPROVED' },
+      { user_id: (await UserModel.findById(raced))!._id, status: 'APPROVED' },
+    ]);
+    const { default_host_commission_pct: platformRate } = await getFinanceSettings();
+    const write = UserModel.findOneAndUpdate.bind(UserModel);
+    // The raced host's rate was saved between the read and the conditional write.
+    jest.spyOn(UserModel, 'findOneAndUpdate').mockImplementation(((filter: { _id: unknown }, update: object) =>
+      String(filter._id) === raced ? Promise.resolve(null) : write(filter as never, update as never)) as never);
+
+    await expect(backfillOwnVenueRates()).resolves.toEqual({ skipped: false, updated: 1 });
+    jest.restoreAllMocks();
+
+    await expect(UserModel.findById(onDefault).lean()).resolves.toMatchObject({
+      finance: { own_venue_commission_pct: platformRate },
+    });
+    expect((await UserModel.findById(raced).lean())?.finance?.own_venue_commission_pct ?? null).toBeNull();
+  });
 });

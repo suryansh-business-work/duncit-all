@@ -87,7 +87,7 @@ export default function MjmlAiButton({ currentMjml, onApply, iconOnly, label }: 
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
         slotProps={{ paper: { sx: { mt: 1, p: 2, width: 360, maxWidth: '92vw' } } }}
       >
-        <Stack spacing={1.25}>
+        <Stack spacing={1.5}>
           <Typography variant="subtitle2" sx={{
             fontWeight: 700
           }}>{t('tech.mjmlAiButton.createUpdateMjmlWithAi')}</Typography>

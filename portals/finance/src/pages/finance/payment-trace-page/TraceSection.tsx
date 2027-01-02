@@ -53,7 +53,7 @@ export default function TraceSection({ title, entries, testId }: Readonly<Props>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>{t('finance.paymentTrace.notInLog')}</Typography>
       ) : (
         <Box>
-          <Stack spacing={1.25} divider={<Divider flexItem />}>
+          <Stack spacing={1.5} divider={<Divider flexItem />}>
             {entries.map((entry) => (
               <EntryRow key={entry.key} entry={entry} />
             ))}

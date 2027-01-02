@@ -52,7 +52,7 @@ export default function MessageBubble({ message, onOpenEmail }: Readonly<Props>)
       data-testid={`automation-message-${message.direction.toLowerCase()}`}
     >
       {message.kind === 'email' ? (
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           <Typography variant="subtitle2">{message.subject}</Typography>
           <DuncitButton size="small" variant="outlined" onClick={() => onOpenEmail(message)} sx={{ alignSelf: 'flex-start' }}>
             {t('ai.automation.test.emailPreviewTitle')}

@@ -34,7 +34,7 @@ export default function ProductOrderSummaryCard({ lines, breakup, subtotal, quot
   const estimated = !!quote && !quote.all_quoted;
 
   return (
-    <Card data-testid="product-order-summary-card" sx={{ flex: 1, p: 2 }}>
+    <Card data-testid="product-order-summary-card" sx={{ p: 2 }}>
       <Typography component="h2" sx={{ fontSize: '1.0625rem', fontWeight: 600 }}>
         {t('mweb.checkout.yourOrder')}
       </Typography>

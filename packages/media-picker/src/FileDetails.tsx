@@ -52,7 +52,7 @@ export default function FileDetails({ file, dims }: Readonly<Props>) {
 
   return (
     <Stack
-      spacing={0.75}
+      spacing={1}
       sx={{
         alignItems: "center",
         width: '100%',

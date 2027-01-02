@@ -54,7 +54,7 @@ export default function IdeasList({
       {myIdeas.length > 0 && (
         <Box sx={{ mb: 3 }} data-testid="ideas-list-mine">
           <SectionHeader testId="ideas-list-mine-header" title="Your submissions" />
-          <Stack spacing={1.5} sx={{ mt: 1.25, ...RISE_CHILDREN_SX }}>
+          <Stack spacing={1.5} sx={{ mt: 1.5, ...RISE_CHILDREN_SX }}>
             {myIdeas.map((idea: any) => (
               <IdeaCard
                 key={idea.id}

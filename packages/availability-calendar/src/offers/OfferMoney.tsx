@@ -23,7 +23,7 @@ export default function OfferMoney({ side, range }: Readonly<Props>) {
   const venueSide = side === 'VENUE';
 
   return (
-    <Stack spacing={0.25} data-testid="offer-money">
+    <Stack spacing={0.5} data-testid="offer-money">
       <Typography variant="body1" sx={{ color: venueSide ? 'success.main' : 'text.primary', fontWeight: 800 }}>
         {venueSide
           ? t('availability.offers.youReceive', { vars: { amount: venue } })

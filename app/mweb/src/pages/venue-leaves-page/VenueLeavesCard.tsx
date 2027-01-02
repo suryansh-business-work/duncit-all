@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { startOfDay } from 'date-fns';
-import { Alert, Card, CardContent, Chip, Stack, Typography } from '@mui/material';
+import { Alert, Card, CardContent, Divider, Stack, Typography } from '@mui/material';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import CancelRoundedIcon from '@mui/icons-material/CancelRounded';
+import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import EventBusyRoundedIcon from '@mui/icons-material/EventBusyRounded';
 import SaveRoundedIcon from '@mui/icons-material/SaveRounded';
 import { formatDay } from '@duncit/app-settings';
-import { DuncitButton } from '@duncit/buttons';
+import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { fireAndForget, logs } from '@duncit/logs';
 import { parseApiError, toggleDayKey } from '@duncit/utils';
 import DateField from '../../components/DateField';
@@ -95,25 +95,22 @@ export default function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly
               {t('partners.registerVenuePage.noLeaveDatesYet')}
             </Typography>
           ) : (
-            <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }} data-testid="venue-leaves-list">
+            <Stack divider={<Divider flexItem />} data-testid="venue-leaves-list">
               {dates.map((date) => (
-                <Chip
-                  key={date}
-                  icon={<EventBusyRoundedIcon />}
-                  label={formatDay(date)}
-                  color="error"
-                  variant="outlined"
-                  data-testid={`venue-leaves-date-${date}`}
-                  onDelete={() => setDates((current) => toggleDayKey(current, date))}
-                  deleteIcon={
-                    <CancelRoundedIcon
-                      role="button"
-                      aria-hidden={false}
-                      aria-label={t('partners.venueSetup.removeDate', { vars: { date: formatDay(date) } })}
-                      data-testid={`venue-leaves-remove-${date}`}
-                    />
-                  }
-                />
+                <Stack key={date} direction="row" spacing={1.5} sx={{ alignItems: 'center' }} data-testid={`venue-leaves-date-${date}`}>
+                  <EventBusyRoundedIcon color="primary" fontSize="small" />
+                  <Typography variant="body2" sx={{ flex: 1, fontWeight: 600 }}>
+                    {formatDay(date)}
+                  </Typography>
+                  <DuncitIconButton
+                    color="error"
+                    aria-label={t('partners.venueSetup.removeDate', { vars: { date: formatDay(date) } })}
+                    onClick={() => setDates((current) => toggleDayKey(current, date))}
+                    data-testid={`venue-leaves-remove-${date}`}
+                  >
+                    <CloseRoundedIcon fontSize="small" />
+                  </DuncitIconButton>
+                </Stack>
               ))}
             </Stack>
           )}

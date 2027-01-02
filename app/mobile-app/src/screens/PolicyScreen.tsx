@@ -4,6 +4,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
+import { PageRise } from '@/animations/PageRise';
 import { usePolicy } from '@/hooks/usePolicies';
 import { useGoBack } from '@/hooks/useGoBack';
 import { usePolicyPdf } from '@/hooks/usePolicyPdf';
@@ -109,13 +110,15 @@ export function PolicyScreen() {
           </XStack>
         </XStack>
 
-        {isLoading ? (
-          <YStack flex={1} alignItems="center" justifyContent="center">
-            <Spinner testID="policy-loading" color="$primary" {...loadingRegion} />
-          </YStack>
-        ) : (
-          body
-        )}
+        <PageRise>
+          {isLoading ? (
+            <YStack flex={1} alignItems="center" justifyContent="center">
+              <Spinner testID="policy-loading" color="$primary" {...loadingRegion} />
+            </YStack>
+          ) : (
+            body
+          )}
+        </PageRise>
       </SafeAreaView>
     </YStack>
   );

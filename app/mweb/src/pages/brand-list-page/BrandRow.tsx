@@ -1,6 +1,8 @@
-import { Avatar, Box, ButtonBase, IconButton, Stack, Typography } from '@mui/material';
+import { Box, ButtonBase, IconButton, LinearProgress, Stack, Typography } from '@mui/material';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '../../i18n/useTranslation';
+import BrandAvatar from '../brand-studio-shared/BrandAvatar';
 import { BrandIntegrationChips, BrandStatusChips } from './BrandChips';
 import type { BrandListRow, DeletionRequestRow } from './queries';
 
@@ -15,6 +17,7 @@ interface Props {
 export default function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
   const { t } = useTranslation();
   const name = brand.brand_name || t('partners.ecommBrandPage.untitledBrand');
+  const percent = brand.completion?.percent ?? 0;
   return (
     <Stack direction="row" sx={{ alignItems: 'flex-start', gap: 1.25, px: 2, py: 1.5 }}>
       <ButtonBase
@@ -23,9 +26,7 @@ export default function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Pr
         data-testid={`brand-row-${brand.id}`}
         sx={{ flex: 1, minWidth: 0, gap: 1.25, justifyContent: 'flex-start', alignItems: 'flex-start', textAlign: 'left', borderRadius: 1 }}
       >
-        <Avatar variant="rounded" src={brand.logo_url ?? undefined} alt="" sx={{ width: 40, height: 40, fontWeight: 700 }}>
-          {name.charAt(0).toUpperCase()}
-        </Avatar>
+        <BrandAvatar name={name} logoUrl={brand.logo_url} />
         <Stack spacing={0.75} sx={{ flex: 1, minWidth: 0 }}>
           <Box>
             <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700 }}>{name}</Typography>
@@ -33,8 +34,9 @@ export default function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Pr
           </Box>
           <BrandStatusChips brand={brand} request={request} />
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            {t('partners.ecommBrandPage.colCompletion')}: {brand.completion?.percent ?? 0}%
+            {t('partners.ecommBrandPage.colCompletion')}: {percent}%
           </Typography>
+          <LinearProgress variant="determinate" value={percent} aria-label={t('partners.ecommBrandPage.colCompletion')} sx={{ height: 6, borderRadius: `${radii.pill}px` }} />
           <BrandIntegrationChips brand={brand} />
         </Stack>
       </ButtonBase>

@@ -11,7 +11,7 @@ export function PreviewSection({ title, children }: Readonly<{ title: string; ch
         variant="subtitle2"
         sx={{
           fontWeight: 800,
-          mb: 0.75
+          mb: 1
         }}>
         {title}
       </Typography>
@@ -25,7 +25,7 @@ export function PreviewBullets({ items }: Readonly<{ items: string[] }>) {
   return (
     <Stack spacing={0.5}>
       {items.map((item) => (
-        <Stack key={item} direction="row" spacing={0.75} sx={{
+        <Stack key={item} direction="row" spacing={1} sx={{
           alignItems: "flex-start"
         }}>
           <CheckCircleIcon sx={{ fontSize: 16, color: 'success.main', mt: '2px' }} />

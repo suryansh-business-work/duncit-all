@@ -13,7 +13,7 @@ export function TicketSummaryCard({ ticket }: Readonly<{ ticket: TicketDetail }>
       testID="ticket-summary-card"
       marginHorizontal={spacing.screen}
       marginTop={4}
-      gap={6}
+      gap={spacing.sm}
     >
       <Text testID="ticket-summary-card-subject" fontSize={16} fontWeight="600" color="$color">
         {ticket.subject}

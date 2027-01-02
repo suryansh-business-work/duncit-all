@@ -58,7 +58,7 @@ export function DocumentView({ doc, onActiveChanged }: Readonly<Props>) {
             No edits yet — this is the original version.
           </Typography>
         ) : (
-          <Stack spacing={0.75}>
+          <Stack spacing={1}>
             {doc.versions.map((v) => (
               <Stack key={v.id} data-testid={`document-history-${v.id}`} direction="row" spacing={1} sx={{
                 alignItems: "center"

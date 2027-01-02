@@ -9,7 +9,7 @@ import {
   type ClubAdminKpiGroup,
   type ClubAdminKpis,
 } from '@duncit/utils';
-import SectionHeader from '../../components/SectionHeader';
+import GroupLabel from '../../components/GroupLabel';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
@@ -38,7 +38,7 @@ export default function DashboardKpiGroups({ kpis, loading }: Readonly<Props>) {
     <Stack spacing={3}>
       {groups.map((group) => (
         <Stack key={group.key} data-testid={`dashboard-kpi-group-${group.key}`} spacing={1.5}>
-          <SectionHeader testId={`dashboard-kpi-group-${group.key}-header`} title={headings[group.key]} />
+          <GroupLabel testId={`dashboard-kpi-group-${group.key}-header`} title={headings[group.key]} />
           <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25 }}>
             {group.cards.map((card) => (
               <StatCard
@@ -47,6 +47,7 @@ export default function DashboardKpiGroups({ kpis, loading }: Readonly<Props>) {
                 label={labels[card.key].label}
                 labelVariant="caption"
                 labelWeight={600}
+                hint={labels[card.key].hint}
                 value={clubAdminKpiValue(card, kpis.currency_symbol)}
                 valueWeight={700}
                 valueNoWrap
@@ -72,6 +73,7 @@ export default function DashboardKpiGroups({ kpis, loading }: Readonly<Props>) {
         moreLabel={t('studioMenu.seeMore')}
         lessLabel={t('studioMenu.seeLess')}
         testId="dashboard-kpi-more"
+        centered
       >
         {blocks(key)}
       </SeeMoreFold>

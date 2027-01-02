@@ -61,11 +61,32 @@ export function GrievanceScreen() {
     }
   };
 
+  const published = (
+    <>
+      <MyGrievancesCard grievances={mine} />
+      <PublishedDetailsCard
+        testID="grievance-officer"
+        title={t('grievance.officerTitle')}
+        empty={t('grievance.officerEmpty')}
+        details={grievanceOfficerDetails(t, officer)}
+      />
+      <PublishedDetailsCard
+        testID="grievance-company"
+        title={t('grievance.company.title')}
+        empty={t('grievance.company.empty')}
+        details={companyDetails(t, company)}
+      />
+      <Text testID="grievance-helpline" fontSize={12} color="$muted">
+        {t('grievance.helpline')}
+      </Text>
+    </>
+  );
+
   return (
     <StackScreen title={t('grievance.title')} testID="grievance-screen">
-      <RefreshScrollView contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
-        {sent ? (
-          <SurfaceCard testID="grievance-sent" gap={6}>
+      {sent ? (
+        <RefreshScrollView contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
+          <SurfaceCard testID="grievance-sent" gap={spacing.sm}>
             <Text fontSize={16} fontWeight="600" color="$color">
               {t('grievance.successTitle')}
             </Text>
@@ -87,36 +108,20 @@ export function GrievanceScreen() {
               onPress={() => setSent(null)}
             />
           </SurfaceCard>
-        ) : (
-          <>
-            <GrievanceEscalationNotice />
-            <GrievanceForm
-              submitting={submitting}
-              errorMessage={error}
-              tickets={tickets}
-              ticketsLoading={ticketsLoading}
-              prefill={prefill}
-              onSubmit={onSubmit}
-            />
-          </>
-        )}
-        <MyGrievancesCard grievances={mine} />
-        <PublishedDetailsCard
-          testID="grievance-officer"
-          title={t('grievance.officerTitle')}
-          empty={t('grievance.officerEmpty')}
-          details={grievanceOfficerDetails(t, officer)}
+          {published}
+        </RefreshScrollView>
+      ) : (
+        <GrievanceForm
+          header={<GrievanceEscalationNotice />}
+          footer={published}
+          submitting={submitting}
+          errorMessage={error}
+          tickets={tickets}
+          ticketsLoading={ticketsLoading}
+          prefill={prefill}
+          onSubmit={onSubmit}
         />
-        <PublishedDetailsCard
-          testID="grievance-company"
-          title={t('grievance.company.title')}
-          empty={t('grievance.company.empty')}
-          details={companyDetails(t, company)}
-        />
-        <Text testID="grievance-helpline" fontSize={12} color="$muted">
-          {t('grievance.helpline')}
-        </Text>
-      </RefreshScrollView>
+      )}
     </StackScreen>
   );
 }

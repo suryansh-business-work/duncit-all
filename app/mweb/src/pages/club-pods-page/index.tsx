@@ -93,11 +93,19 @@ export default function ClubPodsPage() {
       <ClubPodsFilters search={search} onSearch={setSearch} status={status} onStatus={setStatus} />
 
       <PagedListBody
+        separate
         loading={list.loading}
         error={list.error}
         count={list.rows.length}
         hasMore={list.hasMore}
         emptyText={t('clubAdmin.pods.noPods')}
+        empty={
+          <CreatePodLauncher
+            clubId={clubId}
+            normalTo={`${podsPath}/new`}
+            emptyText={t('clubAdmin.pods.noPods')}
+          />
+        }
         onLoadMore={list.loadMore}
       >
         {list.rows.map((pod) => (
@@ -129,7 +137,7 @@ export default function ClubPodsPage() {
         message={t('clubAdmin.pods.deletePodConfirmBody', {
           vars: { title: del.target?.pod_title ?? '' },
         })}
-        confirmLabel={t('mweb.common.delete')}
+        confirmLabel={t('clubAdmin.pods.deletePod')}
         destructive
         busy={del.busy}
         onConfirm={del.confirm}

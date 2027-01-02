@@ -133,7 +133,7 @@ export default function EcommBrandReviewDialog({
         </Stack>
       </DialogTitle>
       <DialogContent dividers>
-        <Stack spacing={1.75}>
+        <Stack spacing={2}>
           <BrandDetails active={active} documents={documents} address={address} business={business} bank={bank} />
 
           <Divider />

@@ -22,7 +22,7 @@ export function BreakdownList({ title, rows, labelOf }: Readonly<Props>) {
       <Typography variant="subtitle2" component="h3" sx={{ mb: 1 }}>
         {title}
       </Typography>
-      <Stack component="ul" spacing={0.75} sx={{ m: 0, p: 0, listStyle: 'none' }}>
+      <Stack component="ul" spacing={1} sx={{ m: 0, p: 0, listStyle: 'none' }}>
         {rows.map((row) => {
           const label = labelOf?.(row.key) ?? row.key;
           return (

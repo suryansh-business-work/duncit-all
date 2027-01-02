@@ -2,6 +2,14 @@ import { Alert, Stack, Typography } from '@mui/material';
 import type { PodChangeRow } from '@duncit/utils';
 import ChangeRequestCard from '../ChangeRequestCard';
 
+const MEMBER_TITLE_SX = {
+  fontSize: 12,
+  fontWeight: 700,
+  letterSpacing: '0.05em',
+  textTransform: 'uppercase',
+  color: 'text.secondary',
+} as const;
+
 /** A titled list with its own empty line. Hoisted (S6478). */
 export default function BoardList({
   testId,
@@ -10,6 +18,7 @@ export default function BoardList({
   emptyText,
   rows,
   busy,
+  member,
   onApprove,
   onPass,
   onWithdraw,
@@ -20,6 +29,8 @@ export default function BoardList({
   emptyText: string;
   rows: readonly PodChangeRow[];
   busy: boolean;
+  /** The mWeb look: a small capital label, as on native. */
+  member?: boolean;
   onApprove?: (row: PodChangeRow) => void;
   onPass?: (row: PodChangeRow) => void;
   onWithdraw?: (row: PodChangeRow) => void;
@@ -27,7 +38,12 @@ export default function BoardList({
   return (
     <Stack data-testid={testId} spacing={1.25}>
       <Stack>
-        <Typography data-testid={`${testId}-title`} variant="subtitle1" sx={{ fontWeight: 800 }}>
+        <Typography
+          data-testid={`${testId}-title`}
+          component="h2"
+          variant="subtitle1"
+          sx={member ? MEMBER_TITLE_SX : { fontWeight: 800 }}
+        >
           {title}
         </Typography>
         {subtitle && (

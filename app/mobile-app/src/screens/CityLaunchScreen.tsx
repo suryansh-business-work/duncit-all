@@ -26,7 +26,7 @@ export function CityLaunchScreen() {
   return (
     <YStack flex={1} testID="city-launch-page">
       <StackScreen title={city} testID="city-launch-header">
-        <CityLaunchView locationId={params.locationId} bottomSpace={STACK_BOTTOM_SPACE} />
+        <CityLaunchView locationId={params.locationId} bottomSpace={STACK_BOTTOM_SPACE} pinCta />
       </StackScreen>
     </YStack>
   );

@@ -4,7 +4,7 @@ import AttachFileIcon from '@mui/icons-material/AttachFile';
 import StopRoundedIcon from '@mui/icons-material/StopRounded';
 import SendRoundedIcon from '@mui/icons-material/SendRounded';
 import { DuncitIconButton } from '@duncit/buttons';
-import { aiSwitchedOffNotice, DICTATION_KEYS, raiseAiLimit, startAskDuncitDictation, type AskDuncitAttachmentView, type DictationControls } from '@duncit/utils';
+import { aiSwitchedOffNotice, DICTATION_KEYS, raiseAiLimit, restoreUnsentAskDuncit, startAskDuncitDictation, type AskDuncitAttachmentView, type DictationControls } from '@duncit/utils';
 import { useImagekitUpload } from '../../utils/imagekit';
 import { useAttachmentGate } from '../../utils/uploadLimits';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -23,7 +23,7 @@ interface Props {
   voiceOff?: boolean;
   /** The microphone: while it listens the bar shows a live wave instead of the box. */
   dictation: DictationControls;
-  onSend: (text: string, attachments: AskDuncitAttachmentView[]) => void;
+  onSend: (text: string, attachments: AskDuncitAttachmentView[]) => void | Promise<boolean>;
   onStop: () => void;
 }
 
@@ -66,9 +66,15 @@ export default function Composer(props: Readonly<Props>) {
   const hasContent = Boolean(text.trim()) || files.length > 0;
   const showSend = !streaming && (hasContent || sending || !voiceEnabled);
 
+  /** A message the server never took goes back in the box; anything typed or attached since wins. */
+  const restore = (typed: string, held: AskDuncitAttachmentView[]) => () => {
+    setText((now) => now || typed);
+    setFiles((now) => (now.length ? now : held));
+  };
+
   const send = () => {
     if (!hasContent || busy || tooLong || streaming) return;
-    props.onSend(text.trim(), files);
+    restoreUnsentAskDuncit(props.onSend(text.trim(), files), restore(text, files));
     setText('');
     setFiles([]);
   };
@@ -78,7 +84,7 @@ export default function Composer(props: Readonly<Props>) {
       setText(spoken);
       return;
     }
-    props.onSend(spoken, files);
+    restoreUnsentAskDuncit(props.onSend(spoken, files), restore(spoken, files));
     setFiles([]);
   };
 

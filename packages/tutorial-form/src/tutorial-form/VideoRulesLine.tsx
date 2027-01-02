@@ -36,7 +36,7 @@ export default function VideoRulesLine({ settings, settingsHref }: Readonly<Prop
     storageLabel(settings, t),
   ];
   return (
-    <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: 'wrap', alignItems: 'center' }} data-testid="tutorial-video-rules">
+    <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap', alignItems: 'center' }} data-testid="tutorial-video-rules">
       {rules.map((rule) => (
         <Chip key={rule} size="small" variant="outlined" label={rule} />
       ))}

@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -136,6 +136,18 @@ describe('the chats', () => {
     fireEvent.click(await screen.findByRole('button', { name: fallbackT('askDuncit.history.more') }));
     expect(await screen.findByText('Older')).toBeInTheDocument();
     expect(screen.getByText('Newer')).toBeInTheDocument();
+  });
+
+  it('lists each older chat once when “Show more” is tapped twice', async () => {
+    const older = { delay: 10, result: conversations([chat('c1', 'Older')]) };
+    show([listMock([chat('c2', 'Newer')], true), olderMock(older), olderMock(older), memoryMock([])]);
+    const more = await screen.findByRole('button', { name: fallbackT('askDuncit.history.more') });
+    fireEvent.click(more);
+    fireEvent.click(more);
+    await waitFor(() => expect(screen.queryByRole('button', { name: fallbackT('askDuncit.history.more') })).not.toBeInTheDocument());
+    // Both answers have landed well within this.
+    await act(() => new Promise((resolve) => setTimeout(resolve, 60)));
+    expect(screen.getAllByText('Older')).toHaveLength(1);
   });
 
   it('says when the older page could not be read', async () => {

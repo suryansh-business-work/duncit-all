@@ -48,7 +48,7 @@ export default function EstimateCard({ pricing, loading, position, durationDays 
         }}>
           {t('adRequest.estimate.title')}
         </Typography>
-        <Stack spacing={1.25}>
+        <Stack spacing={1.5}>
           <InfoRow
             variant="split"
             label={t('adRequest.estimate.perDay', {

@@ -39,7 +39,8 @@ export default function AskDuncitPage() {
   const send = useCallback(
     (text: string, attachments: AskDuncitAttachmentView[] = []) => {
       setPinKey((n) => n + 1);
-      ai.send(text, attachments).catch(() => undefined);
+      // Never rejects: false says the message was not taken, so the composer keeps it.
+      return ai.send(text, attachments);
     },
     [ai]
   );

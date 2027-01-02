@@ -10,7 +10,7 @@ const when = (iso?: string | null) => (iso ? new Date(iso).toLocaleString() : 'â
 
 function Row({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <Box sx={{ py: 0.4 }}>
+    <Box sx={{ py: 0.5 }}>
       <Typography
         variant="caption"
         sx={{

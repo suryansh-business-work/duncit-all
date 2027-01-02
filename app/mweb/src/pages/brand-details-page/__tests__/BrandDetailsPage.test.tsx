@@ -69,21 +69,21 @@ describe('BrandDetailsPage', () => {
         reviewer_notes: 'Looks good',
       }),
     );
-    const facts = await screen.findByTestId('brand-completion');
-    expect(facts).toHaveTextContent('90%');
+    expect(await screen.findByTestId('brand-completion')).toHaveTextContent('90%');
+    const facts = screen.getByTestId('brand-facts');
     expect(facts).toHaveTextContent('Pets, Toys');
     expect(facts).toHaveTextContent('Looks good');
-    expect(screen.getByTestId('brand-details-header')).toHaveTextContent('Pet things');
+    expect(screen.getByTestId('brand-details-header')).toHaveTextContent('Pet things · BR-1');
   });
 
   it('writes a dash where a new brand has nothing yet', async () => {
     renderDetails(
       brand({ brand_name: '', brand_no: '', logo_url: '', tagline: '', completion: null, product_categories: null, contact_email: '', reviewer_notes: '' }),
     );
-    const facts = await screen.findByTestId('brand-completion');
-    expect(facts).toHaveTextContent('0%');
-    expect(facts).toHaveTextContent('—');
-    expect(screen.getByTestId('brand-details-header')).toHaveTextContent('Untitled brand');
+    expect(await screen.findByTestId('brand-completion')).toHaveTextContent('0%');
+    expect(screen.getByTestId('brand-facts')).toHaveTextContent('—');
+    // No logo: the avatar is the name's first letter.
+    expect(screen.getByTestId('brand-details-header')).toHaveTextContent('UUntitled brand');
   });
 
   it('says the brand could not be found', async () => {

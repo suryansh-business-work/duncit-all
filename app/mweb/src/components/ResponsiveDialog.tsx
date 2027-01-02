@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, useId } from 'react';
 import {
   Box,
   Dialog,
@@ -37,6 +37,9 @@ interface Props {
   actionsSx?: SxProps<Theme>;
   children: ReactNode;
   testId?: string;
+  /** Keeps the content in the page while closed, so a form's fields stay
+   * mounted (and focusable the moment it opens). */
+  keepMounted?: boolean;
 }
 
 function mergeSx(base: SxProps<Theme>, extra?: SxProps<Theme>): SxProps<Theme> {
@@ -63,11 +66,14 @@ export default function ResponsiveDialog({
   actionsSx,
   children,
   testId = 'responsive-dialog',
+  keepMounted = false,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const useSheet = bottomSheetOnly || (!desktopOnly && isMobile);
+  // The sheet's paper is a dialog too: this is what it is announced as.
+  const titleId = useId();
 
   if (useSheet) {
     return (
@@ -78,8 +84,10 @@ export default function ResponsiveDialog({
         onClose={onClose}
         onOpen={() => {}}
         disableSwipeToOpen
+        keepMounted={keepMounted}
         slotProps={{
           paper: {
+            'aria-labelledby': title ? titleId : undefined,
             sx: mergeSx({
               borderTopLeftRadius: `${RADIUS.dialog}px`,
               borderTopRightRadius: `${RADIUS.dialog}px`,
@@ -121,7 +129,7 @@ export default function ResponsiveDialog({
               pb: 1,
               flex: '0 0 auto'
             }}>
-            <Box sx={{ minWidth: 0, flex: 1, ...TITLE_TEXT_SX }}>{title}</Box>
+            <Box id={titleId} sx={{ minWidth: 0, flex: 1, ...TITLE_TEXT_SX }}>{title}</Box>
             <DuncitRoundButton data-testid={`${testId}-close`} tone="surface" onClick={onClose} aria-label={t('mweb.common.close')}>
               <CloseIcon />
             </DuncitRoundButton>
@@ -148,7 +156,7 @@ export default function ResponsiveDialog({
   }
 
   return (
-    <Dialog data-testid={testId} open={open} onClose={onClose} fullWidth={fullWidth} maxWidth={maxWidth} slotProps={{
+    <Dialog data-testid={testId} open={open} onClose={onClose} fullWidth={fullWidth} maxWidth={maxWidth} keepMounted={keepMounted} slotProps={{
       paper: { sx: paperSx }
     }}>
       {title && (

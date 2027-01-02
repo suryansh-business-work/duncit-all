@@ -19,6 +19,7 @@ import {
   REJOIN_POD,
   type PodHistoryItem,
 } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 export default function PodHistoryDetailsPage() {
   const { membershipId = '' } = useParams();
@@ -127,7 +128,7 @@ export default function PodHistoryDetailsPage() {
     );
 
   return (
-    <Stack spacing={2} data-testid="pod-history-details-page" sx={{ maxWidth: 760, mx: 'auto' }}>
+    <Stack spacing={2} data-testid="pod-history-details-page" sx={{ maxWidth: 760, mx: 'auto', ...RISE_CHILDREN_SX }}>
       <PageHeader testId="pod-history-details" title={t('mweb.podHistory.bookingTitle')} onBack={() => navigate('/pod-history')} />
       <PodHistoryDetails
         item={selected}

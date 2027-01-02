@@ -14,7 +14,7 @@ export default function OfferSummary({ offer, responseNote }: Readonly<Props>) {
   const fmt = useDateFormat({ timeZoneAware: true });
   if (!offer && !responseNote) return null;
   return (
-    <Stack spacing={0.25} data-testid="event-request-offer">
+    <Stack spacing={0.5} data-testid="event-request-offer">
       {offer && (
         <Typography variant="caption" sx={{ fontWeight: 700 }}>
           {t('venuePricing.offer.window', {

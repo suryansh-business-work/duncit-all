@@ -24,7 +24,7 @@ function DocCard({ info }: Readonly<DocCardProps>) {
       label={
         <Stack
           direction="row"
-          spacing={0.75}
+          spacing={1}
           sx={{
             alignItems: "center",
             maxWidth: 200
@@ -54,7 +54,7 @@ function VideoCard({ info }: Readonly<DocCardProps>) {
         preload="metadata"
         style={{ width: '100%', maxHeight: 160, borderRadius: tokens.radius.md, background: '#000' }}
       />
-      <Typography variant="caption" noWrap sx={{ display: 'block', opacity: 0.8, mt: 0.25 }}>
+      <Typography variant="caption" noWrap sx={{ display: 'block', opacity: 0.8, mt: 0.5 }}>
         {info.name}
       </Typography>
     </Box>

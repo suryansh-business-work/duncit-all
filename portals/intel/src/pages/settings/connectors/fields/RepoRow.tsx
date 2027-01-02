@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useController, useWatch, type Control, type UseControllerReturn } from 'react-hook-form';
 import { useQuery } from '@apollo/client/react';
-import { Alert, IconButton, MenuItem, Paper, Stack, TextField, Tooltip } from '@mui/material';
+import { Alert, FormHelperText, IconButton, MenuItem, Paper, Stack, TextField, Tooltip } from '@mui/material';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import type { IntelGithubRepo } from '@duncit/gql-types';
 import { useTranslation } from '@duncit/app-settings';
@@ -104,6 +104,7 @@ export default function RepoRow({ control, index, onRemove, canRemove, repos }: 
         </Tooltip>
       </Stack>
       {ready && branches.error && <Alert severity="warning" sx={{ mb: 1 }}>{t('intel.settings.connectors.branchesFailedReason', { vars: { reason: parseApiError(branches.error, '') } })}</Alert>}
+      <FormHelperText sx={{ mx: 0 }}>{t('intel.settings.connectors.repoContentHint')}</FormHelperText>
       <Stack direction="row" sx={{ flexWrap: 'wrap', columnGap: 2 }}>
         {TOGGLES.map((toggle) => (
           <RhfSwitch key={toggle.key} control={control} name={`config.repos.${index}.${toggle.key}`} label={t(toggle.label)} />

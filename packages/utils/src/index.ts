@@ -530,6 +530,20 @@ export {
   type SettledBill,
 } from './checkout-bill';
 export {
+  checkoutDetailLines,
+  handOverPickedAddress,
+  priceDetailLines,
+  type CheckoutContactSummary,
+  type CheckoutDetailFlags,
+  type CheckoutDetailValues,
+} from './checkout-detail-lines';
+export {
+  checkoutDetailLines,
+  type CheckoutContactSummary,
+  type CheckoutDetailFlags,
+  type CheckoutDetailValues,
+} from './checkout-detail-lines';
+export {
   buildVenueBillLines,
   firstMediaUrl,
   mwebVenueBillLabels,
@@ -1884,6 +1898,8 @@ export {
   type ClubAdminTrendSeries,
 } from './club-admin-dashboard';
 export {
+  clubAdminBreakdownFacts,
+  clubAdminCategoryFacts,
   clubAdminGroupHeadings,
   clubAdminKpiLabels,
   clubAdminLabels,
@@ -3059,6 +3075,7 @@ export {
   applyToolEvent,
   applyActionEvent,
   applyFinal,
+  applyRating,
   applyFailure,
   prependOlder,
   isNearBottom,
@@ -3130,6 +3147,10 @@ export {
 export {
   openAskDuncitThread,
   loadOlderAskDuncit,
+  refreshAskDuncitAction,
+  rateAskDuncitAnswer,
+  restoreUnsentAskDuncit,
+  type AskDuncitFetchMessage,
   startAskDuncitDictation,
   endAskDuncitDictation,
   type AskDuncitPage,

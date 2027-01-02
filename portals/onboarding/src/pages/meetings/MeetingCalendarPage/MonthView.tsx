@@ -63,11 +63,11 @@ export default function MonthView({ days, cursor, meetings, holidays, slotMinute
                     variant="outlined"
                     data-testid={`meeting-calendar-holiday-${holiday.date}`}
                     label={holiday.name || HOLIDAY_TYPE_LABELS[holiday.type]}
-                    sx={{ display: 'flex', height: 16, fontSize: 9, mt: 0.25, maxWidth: '100%' }}
+                    sx={{ display: 'flex', height: 16, fontSize: 9, mt: 0.5, maxWidth: '100%' }}
                   />
                 </Tooltip>
               )}
-              <Stack spacing={0.25} sx={{ mt: 0.25 }}>
+              <Stack spacing={0.5} sx={{ mt: 0.5 }}>
                 {dayMeetings.slice(0, 3).map((m) => {
                   const status = displayStatus(m, slotMinutes, now);
                   const meta = statusMeta(status);

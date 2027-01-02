@@ -3,12 +3,15 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedBottomBar } from '@/components/PinnedBottomBar';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { RefreshScrollView } from '@/components/PullToRefresh';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { TwoToneHeading } from '@/components/TwoToneHeading';
 import type { GiftCardPayment } from '@/hooks/useGiftCardCheckout';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { formatMoney } from '@/utils/checkout-math';
 import { formatDateTime } from '@/utils/date-format';
 import { toErrorMessage } from '@/utils/errors';
@@ -28,7 +31,8 @@ interface Props {
 
 /** Purchase success — the card is created and emailed by the server, so this
  * panel only says where it went and hands over the receipt (rule 27 twin). The
- * look matches the checkout success: a green check on its tonal disc. */
+ * look matches the checkout success: a green check on its tonal disc. It owns
+ * its scroll so Home and the next place to go can be pinned under it. */
 export function GiftCardPurchaseSuccess({
   payment,
   recipientEmail,
@@ -46,6 +50,7 @@ export function GiftCardPurchaseSuccess({
     ? t('mweb.giftCards.successGiftBody', { vars: { email: recipientEmail } })
     : t('mweb.giftCards.successSelfBody');
   const body = printed ? t('mweb.giftCards.successPrintedBody') : emailBody;
+  const barRoom = useMeasuredHeight();
 
   const download = async () => {
     setBusy(true);
@@ -60,90 +65,101 @@ export function GiftCardPurchaseSuccess({
   };
 
   return (
-    <YStack testID="gift-card-purchase-success" alignItems="center" gap={16} paddingVertical={16}>
-      <YStack
-        width={80}
-        height={80}
-        borderRadius={40}
-        alignItems="center"
-        justifyContent="center"
-        backgroundColor="$primarySoft"
+    <YStack flex={1}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: spacing.lg,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: barRoom.height,
+        }}
       >
-        <MaterialIcons name="check" size={44} color={accent} />
-      </YStack>
-      <YStack gap={8} alignItems="center">
-        <TwoToneHeading lead={t('mweb.giftCards.successTitle')} align="center" />
-        <Text testID="gift-card-success-body" fontSize={14} color="$muted" textAlign="center">
-          {body}
-        </Text>
-      </YStack>
-      <SurfaceCard alignSelf="stretch" gap={10}>
-        <Row label={t('mweb.checkout.invoiceLabel')} value={payment.invoice_no ?? '—'} />
-        <Row
-          label={t('mweb.checkout.amountPaid')}
-          value={formatMoney(payment.currency_symbol, payment.total)}
-          bold
-        />
-        <Row
-          label={t('mweb.checkout.paidOn')}
-          value={formatDateTime(payment.paid_at ?? payment.created_at)}
-        />
-      </SurfaceCard>
-      {error ? (
-        <Text testID="gift-card-invoice-error" role="alert" fontSize={13} color="$danger">
-          {error}
-        </Text>
-      ) : null}
-      <YStack alignSelf="stretch" gap={10}>
-        <PrimaryButton
-          testID="gift-card-success-my-cards"
-          label={printed ? t('mweb.giftCards.viewMyOrders') : t('mweb.giftCards.viewMyCards')}
-          onPress={onMyCards}
-        />
-        <XStack
-          testID="gift-card-download-invoice"
-          role="button"
-          aria-label={invoiceLabel}
-          aria-disabled={busy}
-          aria-busy={busy}
-          tabIndex={0}
-          onPress={
-            busy
-              ? undefined
-              : () => {
-                  download().catch(() => undefined);
-                }
-          }
-          alignItems="center"
-          justifyContent="center"
-          gap={8}
-          minHeight={52}
-          paddingVertical={spacing.xs}
-          borderRadius={999}
-          borderWidth={1}
-          borderColor="$borderColor"
-          opacity={busy ? 0.6 : 1}
-          pressStyle={PRESS_STYLE.control}
-        >
-          {busy ? (
-            <Spinner size="small" color="$color" />
-          ) : (
-            <MaterialIcons name="download" size={18} color={ink} />
-          )}
-          <Text flexShrink={1} textAlign="center" fontSize={15} fontWeight="600" color="$color">
-            {busy ? t('mweb.checkout.preparing') : invoiceLabel}
-          </Text>
-        </XStack>
+        <YStack testID="gift-card-purchase-success" alignItems="center" gap={16}>
+          <YStack
+            width={80}
+            height={80}
+            borderRadius={40}
+            alignItems="center"
+            justifyContent="center"
+            backgroundColor="$primarySoft"
+          >
+            <MaterialIcons name="check" size={44} color={accent} />
+          </YStack>
+          <YStack gap={8} alignItems="center">
+            <TwoToneHeading lead={t('mweb.giftCards.successTitle')} align="center" />
+            <Text testID="gift-card-success-body" fontSize={14} color="$muted" textAlign="center">
+              {body}
+            </Text>
+          </YStack>
+          <SurfaceCard alignSelf="stretch" gap={10}>
+            <Row label={t('mweb.checkout.invoiceLabel')} value={payment.invoice_no ?? '—'} />
+            <Row
+              label={t('mweb.checkout.amountPaid')}
+              value={formatMoney(payment.currency_symbol, payment.total)}
+              bold
+            />
+            <Row
+              label={t('mweb.checkout.paidOn')}
+              value={formatDateTime(payment.paid_at ?? payment.created_at)}
+            />
+          </SurfaceCard>
+          {error ? (
+            <Text testID="gift-card-invoice-error" role="alert" fontSize={13} color="$danger">
+              {error}
+            </Text>
+          ) : null}
+          <XStack
+            alignSelf="stretch"
+            testID="gift-card-download-invoice"
+            role="button"
+            aria-label={invoiceLabel}
+            aria-disabled={busy}
+            aria-busy={busy}
+            tabIndex={0}
+            onPress={
+              busy
+                ? undefined
+                : () => {
+                    download().catch(() => undefined);
+                  }
+            }
+            alignItems="center"
+            justifyContent="center"
+            gap={8}
+            minHeight={52}
+            paddingVertical={spacing.xs}
+            borderRadius={999}
+            backgroundColor="$primarySoft"
+            opacity={busy ? 0.6 : 1}
+            pressStyle={PRESS_STYLE.control}
+          >
+            {busy ? (
+              <Spinner size="small" color="$color" />
+            ) : (
+              <MaterialIcons name="download" size={18} color={ink} />
+            )}
+            <Text flexShrink={1} textAlign="center" fontSize={15} fontWeight="600" color="$color">
+              {busy ? t('mweb.checkout.preparing') : invoiceLabel}
+            </Text>
+          </XStack>
+        </YStack>
+      </RefreshScrollView>
+      <PinnedBottomBar testID="gift-card-success-bar" onLayout={barRoom.onLayout}>
         <DuncitButton
           testID="gift-card-success-home"
           label={t('mweb.checkout.home')}
-          variant="outline"
+          variant="soft"
           tone="neutral"
           size="lg"
-          fullWidth
           onPress={onHome}
         />
-      </YStack>
+        <YStack flex={1}>
+          <PrimaryButton
+            testID="gift-card-success-my-cards"
+            label={printed ? t('mweb.giftCards.viewMyOrders') : t('mweb.giftCards.viewMyCards')}
+            onPress={onMyCards}
+          />
+        </YStack>
+      </PinnedBottomBar>
     </YStack>
   );
 }

@@ -39,7 +39,7 @@ function ClubAdminRow({
       <Avatar alt="" src={admin.avatar_url ?? undefined} sx={{ width: 40, height: 40 }}>
         {(admin.name?.[0] ?? '?').toUpperCase()}
       </Avatar>
-      <Stack spacing={0.75} sx={{ minWidth: 0, flex: 1 }}>
+      <Stack spacing={1} sx={{ minWidth: 0, flex: 1 }}>
         {onOpenUser ? (
           <Link
             component="button"

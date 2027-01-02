@@ -376,6 +376,24 @@ describe('the rules of a component', () => {
     expect(screen.queryByRole('combobox', { name: 'When it appears' })).not.toBeInTheDocument();
   });
 
+  it('say what each setting does', async () => {
+    openRules('PROMO_POPUP');
+    expect(screen.getByText('What makes the component appear.')).toBeInTheDocument();
+    expect(screen.getByText('How often the same visitor is shown it.')).toBeInTheDocument();
+    expect(field('Hours a closed one stays away')).toHaveAccessibleDescription('After a visitor closes it, it stays hidden for this many hours.');
+    await pick('When it appears', 'After some scrolling');
+    expect(field('Percent of the page scrolled')).toHaveAccessibleDescription('It appears once the visitor has scrolled this far down the page.');
+    await pick('When it appears', 'After some seconds');
+    expect(field('Seconds to wait')).toHaveAccessibleDescription('It appears this many seconds after the page opens.');
+    await pick('How often one visitor sees it', 'Once in some hours');
+    expect(field('Hours in between')).toHaveAccessibleDescription('The shortest wait before the same visitor sees it again.');
+  });
+
+  it('say what closing does', () => {
+    openRules('ANNOUNCEMENT_BAR');
+    expect(screen.getByRole('switch', { name: 'Visitors can close it' })).toHaveAccessibleDescription('On: the visitor gets a close button.');
+  });
+
   it('do not ask an occasion about conversions', () => {
     openRules('OCCASION_CTA', {}, false);
     expect(screen.queryByRole('switch', { name: /converted/ })).not.toBeInTheDocument();

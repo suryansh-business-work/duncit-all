@@ -11,12 +11,20 @@ interface Props {
   value: string | number;
   /** `lg` for a short count, `md` for money that must not be cut off. */
   size?: 'md' | 'lg';
+  /** The line under the figure saying what it counts. */
+  hint?: string;
   testID?: string;
 }
 
 /** Stat tile shared by the studio dashboards: a muted label over the figure, on
  * a surface card. mWeb twin: pages/host-dashboard-page/StatCard. */
-export function StatTile({ label, value, size = 'md', testID = 'stat-tile' }: Readonly<Props>) {
+export function StatTile({
+  label,
+  value,
+  size = 'md',
+  hint,
+  testID = 'stat-tile',
+}: Readonly<Props>) {
   const figure = String(value);
   const fontSize = size === 'lg' ? 24 : 20;
   return (
@@ -52,6 +60,11 @@ export function StatTile({ label, value, size = 'md', testID = 'stat-tile' }: Re
           {value}
         </Text>
       )}
+      {hint ? (
+        <Text testID={`${testID}-hint`} fontSize={12} color="$muted">
+          {hint}
+        </Text>
+      ) : null}
     </SurfaceCard>
   );
 }

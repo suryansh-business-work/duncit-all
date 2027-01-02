@@ -7,7 +7,7 @@ import type { ClubAdminPodRow } from '@/hooks/useClubAdminPods';
 import { usePublicFinance } from '@/hooks/usePublicFinance';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { MetricCell } from '../MetricCell';
+import { StatStrip } from '../StatStrip';
 import { ToneChip } from '../ToneChip';
 import { useToneColors } from '../tone';
 import { hitSlopFor } from '@/utils/hit-slop';
@@ -24,8 +24,8 @@ interface Props {
   onActions?: () => void;
 }
 
-/** One pod of the club, as a row of the pods card: title, when, the shared
- * status chip, seats and hosts. */
+/** One pod of the club: title, when, where and the shared status chip, then
+ * its figures in one box and who hosts it. The list draws the card. */
 export function ClubPodRow({ pod, when, testID, onOpen, onActions }: Readonly<Props>) {
   const { t } = useTranslation();
   const { color: ink } = useThemeColors();
@@ -49,7 +49,7 @@ export function ClubPodRow({ pod, when, testID, onOpen, onActions }: Readonly<Pr
 
   return (
     <YStack testID={testID} gap={10} paddingHorizontal={16} paddingVertical={14}>
-      <XStack alignItems="center" gap={8}>
+      <XStack alignItems="flex-start" gap={8}>
         <YStack
           testID={`${testID}-open`}
           tabIndex={0}
@@ -63,21 +63,21 @@ export function ClubPodRow({ pod, when, testID, onOpen, onActions }: Readonly<Pr
           <Text fontSize={16} fontWeight="600" color="$color" numberOfLines={1}>
             {pod.pod_title}
           </Text>
-          <XStack alignItems="center" gap={8}>
-            <ToneChip
-              testID={`${testID}-status`}
-              label={podRowStatusLabel(status, t)}
-              color={tones[POD_ROW_STATUS_COLORS[status]]}
-            />
-            <Text flex={1} fontSize={12} color="$muted" numberOfLines={1}>
-              {when}
-            </Text>
-          </XStack>
+          <Text fontSize={12} color="$muted" numberOfLines={1}>
+            {when}
+          </Text>
           {pod.place_label ? (
             <Text testID={`${testID}-place`} fontSize={12} color="$muted" numberOfLines={1}>
               {pod.place_label}
             </Text>
           ) : null}
+          <XStack>
+            <ToneChip
+              testID={`${testID}-status`}
+              label={podRowStatusLabel(status, t)}
+              color={tones[POD_ROW_STATUS_COLORS[status]]}
+            />
+          </XStack>
         </YStack>
         {onActions ? (
           <XStack
@@ -99,26 +99,20 @@ export function ClubPodRow({ pod, when, testID, onOpen, onActions }: Readonly<Pr
           </XStack>
         ) : null}
       </XStack>
-      <XStack gap={10}>
-        <MetricCell
-          testID={`${testID}-spots`}
-          label={t('mweb.studioPods.spots')}
-          value={[pod.seats_taken, pod.no_of_spots].join(' / ')}
-        />
-        <MetricCell
-          testID={`${testID}-attended`}
-          label={t('mweb.studioPods.attended')}
-          value={attended}
-        />
-        <MetricCell testID={`${testID}-ticket`} label={t('mweb.studioPods.ticket')} value={price} />
-      </XStack>
-      <XStack gap={10}>
-        <MetricCell
-          testID={`${testID}-hosts`}
-          label={t('mweb.studioPods.hosts')}
-          value={hosts || t('mweb.studioPods.hostsNone')}
-        />
-      </XStack>
+      <StatStrip
+        stats={[
+          {
+            testID: `${testID}-spots`,
+            label: t('mweb.studioPods.spots'),
+            value: [pod.seats_taken, pod.no_of_spots].join(' / '),
+          },
+          { testID: `${testID}-attended`, label: t('mweb.studioPods.attended'), value: attended },
+          { testID: `${testID}-ticket`, label: t('mweb.studioPods.ticket'), value: price },
+        ]}
+      />
+      <Text testID={`${testID}-hosts`} fontSize={12} color="$muted">
+        {t('mweb.studioPods.hosts')}: {hosts || t('mweb.studioPods.hostsNone')}
+      </Text>
     </YStack>
   );
 }

@@ -1120,6 +1120,9 @@ The Partner app's Add Product wizard and the native Brand Studio's product edito
   typed for a combination that still exists. `emptyVariant`, `emptyListingValues`,
   `EMPTY_LISTING_CATEGORY`, `GST_RATE_OPTIONS` and `DEFAULT_GST_RATE` are the starting values, and
   `PRODUCT_LISTING_STEP_FIELDS` lists the fields each wizard step's Next checks.
+- `gstRateOptions(financeRates, current)` is what the GST picker offers: Finance's rates
+  (`publicFinanceSettings.product_gst_rates`), or `GST_RATE_OPTIONS` until they are read, plus the
+  listing's own rate so a saved one (12 or 28, say) stays valid. The schema accepts 0 to 50.
 - `buildProductModerationInput(values)` and `productViolationTarget(field)` handle the content check
   and send each finding to its step (Product = 1, Variants = 2).
 - `makeProductListingSchema(t)` is `productListingSchema` plus `listingRules(t)`. A ShipRocket listing

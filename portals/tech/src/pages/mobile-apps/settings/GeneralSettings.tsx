@@ -24,7 +24,7 @@ export default function GeneralSettings({ app }: Readonly<{ app: MobileApp }>) {
     <Stack spacing={2}>
       <Card data-testid="app-identity">
         <CardContent>
-          <Stack spacing={0.75}>
+          <Stack spacing={1}>
             <Typography variant="subtitle1" component="h2">
               {t('techMobile.identityTitle')}
             </Typography>

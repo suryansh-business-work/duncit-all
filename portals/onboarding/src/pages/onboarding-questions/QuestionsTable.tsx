@@ -17,7 +17,7 @@ const getRowId = (row: OnboardingQuestionRow) => row.id;
 
 /** Question, the full answer under it, and its tags: the whole Q&A readable without opening a row. */
 const renderQuestion = (row: OnboardingQuestionRow) => (
-  <Box sx={{ minWidth: 0, py: 0.75, whiteSpace: 'normal' }}>
+  <Box sx={{ minWidth: 0, py: 1, whiteSpace: 'normal' }}>
     <Typography variant="body2" component="div" sx={{ fontWeight: 600 }}>
       {row.question}
     </Typography>

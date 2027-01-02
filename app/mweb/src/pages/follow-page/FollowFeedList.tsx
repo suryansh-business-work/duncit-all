@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { radii } from '@duncit/auth-tokens';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { Alert, Skeleton, Stack, Typography } from '@mui/material';
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorderRounded';
+import { Alert, Box, Skeleton, Stack } from '@mui/material';
+import GroupIcon from '@mui/icons-material/GroupRounded';
 import { TOGGLE_LIKE } from '../profile-page/queries';
-import IconDisc from '../account-page/IconDisc';
+import EmptyState from '../../components/EmptyState';
 import FeedPostCard from './FeedPostCard';
 import { FOLLOWING_FEED } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -76,14 +76,9 @@ export default function FollowFeedList({
 
   if (posts.length === 0) {
     return (
-      <Stack data-testid="following-feed-empty" role="status" spacing={1.5} sx={{ alignItems: 'center', textAlign: 'center', py: 5 }}>
-        <IconDisc size={64}>
-          <FavoriteBorderIcon />
-        </IconDisc>
-        <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500 }}>
-          {emptyText}
-        </Typography>
-      </Stack>
+      <Box role="status">
+        <EmptyState testId="following-feed-empty" icon={<GroupIcon />} title={emptyText} />
+      </Box>
     );
   }
 

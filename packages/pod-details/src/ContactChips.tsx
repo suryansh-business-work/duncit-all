@@ -74,7 +74,7 @@ export default function ContactChips({ contact, testId }: Readonly<Props>) {
   const links = contactLinks(contact, t);
   if (links.length === 0) return null;
   return (
-    <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap' }}>
+    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
       {links.map((link) => (
         <Chip
           key={link.key}

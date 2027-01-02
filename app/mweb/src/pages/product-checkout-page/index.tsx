@@ -6,9 +6,10 @@ import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import { useCart } from '../../components/cart/CartContext';
 import EmptyState from '../../components/EmptyState';
 import PageHeader from '../../components/PageHeader';
-import BookingTermsCard from '../../components/booking-terms/BookingTermsCard';
 import GrievanceContact from '../../components/booking-terms/GrievanceContact';
 import { buildBreakup } from '../checkout-page/checkoutMath';
+import BeforeYouPay from '../checkout-page/BeforeYouPay';
+import PayAgreeLine from '../checkout-page/PayAgreeLine';
 import CheckoutSuccess from '../checkout-page/CheckoutSuccess';
 import GatewayChip from '../checkout-page/GatewayChip';
 import PaymentDetailsCard from '../checkout-page/PaymentDetailsCard';
@@ -117,52 +118,51 @@ export default function ProductCheckoutPage() {
             setPickedPincode(address.pincode);
           }}
         />
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
-          <ProductOrderSummaryCard
-            lines={lines}
-            breakup={breakup}
-            subtotal={subtotal}
-            quote={quote}
-            shippingLoading={shippingLoading}
-            pincodeValid={pincodeValid}
-            onInfo={setInfoProductId}
-            roundOff={roundOff}
-            payable={payable}
-          />
-          <PaymentDetailsCard
-            control={session.control}
-            onSubmit={submit}
-            error={session.error}
-            submitting={session.submitting}
-            total={breakup.total}
-            effectiveTotal={payable}
-            currency={breakup.currency}
-            gstCharged={breakup.gstPct > 0}
-            dummyMode={!!session.finance?.dummy_mode && !session.finance?.razorpay_enabled}
-            mainAddress={session.mainAddress}
-            hasMainAddress={session.hasMainAddress}
-            contact={session.meContact}
-            contactLoading={session.meLoading && !session.me}
-            coupon={session.coupon}
-            couponCode={session.couponCode}
-            setCouponCode={session.setCouponCode}
-            couponError={session.couponError}
-            applyingCoupon={session.applyingCoupon}
-            availableCoupons={session.availableCoupons}
-            onApplyCoupon={(code) => session.applyCoupon(subtotal, code)}
-            onRemoveCoupon={session.removeCoupon}
-            comingSoon={!orderable}
-            addressRequired
-            deliveryStatus={delivery.status}
-            onRetryDelivery={delivery.retry}
-            beforePay={
-              <>
-                <BookingTermsCard productIds={lines.map((line) => line.product_id)} currency={breakup.currency} atCheckout />
-                <GrievanceContact withLink />
-              </>
-            }
-          />
-        </Stack>
+        <ProductOrderSummaryCard
+          lines={lines}
+          breakup={breakup}
+          subtotal={subtotal}
+          quote={quote}
+          shippingLoading={shippingLoading}
+          pincodeValid={pincodeValid}
+          onInfo={setInfoProductId}
+          roundOff={roundOff}
+          payable={payable}
+        />
+        <PaymentDetailsCard
+          control={session.control}
+          onSubmit={submit}
+          error={session.error}
+          submitting={session.submitting}
+          total={breakup.total}
+          effectiveTotal={payable}
+          currency={breakup.currency}
+          gstCharged={breakup.gstPct > 0}
+          dummyMode={!!session.finance?.dummy_mode && !session.finance?.razorpay_enabled}
+          mainAddress={session.mainAddress}
+          hasMainAddress={session.hasMainAddress}
+          contact={session.meContact}
+          contactLoading={session.meLoading && !session.me}
+          coupon={session.coupon}
+          couponCode={session.couponCode}
+          setCouponCode={session.setCouponCode}
+          couponError={session.couponError}
+          applyingCoupon={session.applyingCoupon}
+          availableCoupons={session.availableCoupons}
+          onApplyCoupon={(code) => session.applyCoupon(subtotal, code)}
+          onRemoveCoupon={session.removeCoupon}
+          comingSoon={!orderable}
+          addressRequired
+          deliveryStatus={delivery.status}
+          onRetryDelivery={delivery.retry}
+          payNote={<PayAgreeLine productIds={lines.map((line) => line.product_id)} />}
+          beforePay={
+            <>
+              <BeforeYouPay productIds={lines.map((line) => line.product_id)} currency={breakup.currency} />
+              <GrievanceContact withLink />
+            </>
+          }
+        />
       </Stack>
       <ProductDetailDialog productId={infoProductId} onClose={() => setInfoProductId(null)} />
       <PaymentFailureDialog
@@ -187,10 +187,8 @@ function ProductCheckoutSkeleton() {
     <Box data-testid="product-checkout-page-loading" role="progressbar" aria-busy aria-label={t('mweb.a11y.loading')} sx={{ maxWidth: 720, mx: 'auto', py: 0.5 }}>
       <Stack spacing={2}>
         <Skeleton variant="text" width="40%" height={40} />
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
-          <Skeleton variant="rounded" height={260} sx={{ flex: 1, borderRadius: '24px' }} />
-          <Skeleton variant="rounded" height={420} sx={{ flex: 1, borderRadius: '24px' }} />
-        </Stack>
+        <Skeleton variant="rounded" height={260} sx={{ borderRadius: '24px' }} />
+        <Skeleton variant="rounded" height={420} sx={{ borderRadius: '24px' }} />
       </Stack>
     </Box>
   );

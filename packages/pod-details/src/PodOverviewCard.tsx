@@ -7,7 +7,7 @@ import { useTranslation } from './i18n/useTranslation';
 import PodViewsValue from './PodViewers/PodViewsValue';
 
 function Row({ label, value }: Readonly<{ label: string; value: React.ReactNode }>) {
-  return <InfoRow variant="split" label={label} value={value} sx={{ py: 0.75 }} />;
+  return <InfoRow variant="split" label={label} value={value} sx={{ py: 1 }} />;
 }
 
 interface Props {

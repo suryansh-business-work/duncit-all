@@ -33,6 +33,8 @@ export const ASK_DUNCIT_SPEAK_PATH = '/ask-duncit/speak';
 
 export interface AskDuncitActionView {
   id: string;
+  /** Sent with a streamed proposal; a page read of one conversation leaves it out. */
+  conversation_id?: string;
   tool: string;
   tool_title: string;
   risk: string;
@@ -161,15 +163,25 @@ export function applyToolEvent(state: AskDuncitThreadState, event: { message_id:
   });
 }
 
-/** A proposed change appeared or moved on; it lives on whichever message carries it (or the streaming one). */
+/**
+ * A proposed change appeared or moved on; it lives on whichever message carries it (or the streaming one).
+ * A new one from another conversation (still answering elsewhere) is never put on this one's answer.
+ */
 export function applyActionEvent(state: AskDuncitThreadState, action: AskDuncitActionView): AskDuncitThreadState {
-  const owner = state.messages.find((m) => m.actions.some((a) => a.id === action.id)) ?? state.messages.find((m) => m.id === state.streamingId);
+  const elsewhere = Boolean(action.conversation_id && state.conversationId && action.conversation_id !== state.conversationId);
+  const owner =
+    state.messages.find((m) => m.actions.some((a) => a.id === action.id)) ??
+    (elsewhere ? undefined : state.messages.find((m) => m.id === state.streamingId));
   if (!owner) return state;
   return patch(state, owner.id, (m) => {
     const exists = m.actions.some((a) => a.id === action.id);
     return { ...m, actions: exists ? m.actions.map((a) => (a.id === action.id ? action : a)) : [...m.actions, action] };
   });
 }
+
+/** The thumb the person gave an answer (null: none). */
+export const applyRating = (state: AskDuncitThreadState, messageId: string, rating: string | null) =>
+  patch(state, messageId, (m) => ({ ...m, feedback_rating: rating }));
 
 /**
  * The stored message is the truth: replace the streamed copy with it. One not on

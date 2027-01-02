@@ -20,7 +20,7 @@ export default function AskSuggestions({ label, suggestions, disabled, onPick }:
           color="primary"
           disabled={disabled}
           onClick={() => onPick(question)}
-          sx={{ height: 'auto', maxWidth: '100%', '& .MuiChip-label': { whiteSpace: 'normal', py: 0.75 } }}
+          sx={{ height: 'auto', maxWidth: '100%', '& .MuiChip-label': { whiteSpace: 'normal', py: 1 } }}
         />
       ))}
     </Stack>

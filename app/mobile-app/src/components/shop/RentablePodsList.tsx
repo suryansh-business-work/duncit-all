@@ -6,6 +6,7 @@ import { Spinner, Text, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import { rentalMoney } from '@duncit/utils';
 
+import { RiseStack } from '@/animations/RiseStack';
 import { EmptyState } from '@/components/EmptyState';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -60,7 +61,7 @@ export function RentablePodsList() {
       <EmptyState testID="shop-rent-empty" icon="handshake" title={t('venueRentals.guest.none')} />
     );
   return (
-    <YStack gap={10} paddingHorizontal={spacing.screen} testID="shop-rent-list">
+    <RiseStack gap={10} paddingHorizontal={spacing.screen} testID="shop-rent-list">
       {pods.map((pod) => (
         <SurfaceCard
           key={pod.id}
@@ -92,6 +93,6 @@ export function RentablePodsList() {
           </ProductRowShell>
         </SurfaceCard>
       ))}
-    </YStack>
+    </RiseStack>
   );
 }

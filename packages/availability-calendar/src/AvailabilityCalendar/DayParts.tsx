@@ -86,10 +86,10 @@ export function DayBadges({ bucket, isSelected }: Readonly<DayBadgesProps>) {
   return (
     <Stack
       direction="row"
-      spacing={0.25}
+      spacing={0.5}
       sx={{
         flexWrap: "wrap",
-        rowGap: 0.25
+        rowGap: 0.5
       }}>
       <CountBadge count={bucket.available} selected={isSelected} label="A" bg="success.main" fg="success.contrastText" />
       <CountBadge count={bucket.pending} selected={isSelected} label="P" bg="info.main" fg="info.contrastText" />

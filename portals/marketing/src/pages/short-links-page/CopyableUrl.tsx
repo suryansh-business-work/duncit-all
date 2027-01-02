@@ -52,7 +52,7 @@ export default function CopyableUrl({ url, label }: Readonly<Props>) {
           bgcolor: 'action.hover',
           pl: 1.5,
           pr: 0.5,
-          py: 0.75,
+          py: 1,
           minWidth: 0
         }}>
         <Typography

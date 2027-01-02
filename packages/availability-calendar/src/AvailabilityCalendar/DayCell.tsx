@@ -56,7 +56,7 @@ export function DayCell({ date, view, monthStart, today, maxDate, bucket, isHoli
       sx={{
         aspectRatio: shape.aspectRatio,
         minHeight: shape.minHeight,
-        p: { xs: 0.5, sm: 0.75 },
+        p: { xs: 0.5, sm: 1 },
         borderRadius: 1.5,
         border: shape.borderWidth,
         borderColor: shape.borderColor,
@@ -65,7 +65,7 @@ export function DayCell({ date, view, monthStart, today, maxDate, bucket, isHoli
         cursor: shape.cursor,
         display: 'flex',
         flexDirection: 'column',
-        gap: 0.25,
+        gap: 0.5,
         position: 'relative',
         outline: 'none',
         '&:hover': { borderColor: shape.hoverBorderColor },

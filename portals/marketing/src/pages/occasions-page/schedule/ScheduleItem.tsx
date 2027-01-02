@@ -45,12 +45,12 @@ export default function ScheduleItem({ look, state, mode, onEdit }: Readonly<Pro
           <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>
             {look.name}
           </Typography>
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', color: 'text.secondary' }}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center', color: 'text.secondary' }}>
             <EventRoundedIcon fontSize="small" aria-hidden />
             <Typography variant="body2">{span}</Typography>
           </Stack>
         </Box>
-        <Stack direction="row" spacing={0.75} sx={{ flexWrap: 'wrap', rowGap: 0.75, alignItems: 'center' }}>
+        <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1, alignItems: 'center' }}>
           <Chip size="small" color={WINDOW_COLOR[state]} label={t(WINDOW_LABEL[state])} />
           <Chip
             size="small"

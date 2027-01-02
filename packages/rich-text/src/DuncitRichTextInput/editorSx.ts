@@ -24,7 +24,7 @@ export const editorFrameSx =
       minHeight: bare ? 0 : minHeight,
       outline: 'none',
       overflowWrap: 'anywhere',
-      padding: bare ? theme.spacing(1, 1.25) : theme.spacing(1.5),
+      padding: bare ? theme.spacing(1, 1.5) : theme.spacing(1.5),
     },
     // The browser outline is off above (it hugged the text, not the box), so
     // the focused document draws its own ring inside the frame (WCAG 2.4.7).
@@ -34,7 +34,7 @@ export const editorFrameSx =
       borderRadius: theme.shape.borderRadius,
       color: theme.palette.primary.main,
       fontWeight: theme.typography.fontWeightMedium,
-      padding: theme.spacing(0, 0.25),
+      padding: theme.spacing(0, 0.5),
     },
     '& .ProseMirror:focus-visible': {
       boxShadow: `inset 0 0 0 2px ${theme.palette.primary.main}`,
@@ -56,7 +56,7 @@ export const editorFrameSx =
       borderColor: 'divider',
       color: 'text.secondary',
       margin: 0,
-      paddingLeft: 1.25,
+      paddingLeft: 1.5,
     },
     '& .ProseMirror ul, & .ProseMirror ol': { paddingLeft: 3 },
     // A table is the one block that can outgrow the editor, so it scrolls
@@ -71,7 +71,7 @@ export const editorFrameSx =
     '& .ProseMirror th, & .ProseMirror td': {
       border: 1,
       borderColor: 'divider',
-      padding: theme.spacing(0.75, 1),
+      padding: theme.spacing(1),
       position: 'relative',
       verticalAlign: 'top',
       minWidth: 48,

@@ -11,6 +11,7 @@ import { SEARCH_CATEGORIES } from '../../search-page/queries';
 import { CartProvider } from '../../../components/cart/CartContext';
 import { POD_SHOP_ORDERING } from '../../../hooks/useShopOrdering';
 import { fallbackT } from '../../../i18n/fallback';
+import { isAnimated } from '../../../components/motion/__tests__/isAnimated';
 
 const navigateMock = vi.fn();
 vi.mock('react-router', async () => {
@@ -97,6 +98,12 @@ describe('ShopPage', () => {
     const apple = screen.getByText('Apple');
     const banana = screen.getByText('Banana');
     expect(apple.compareDocumentPosition(banana) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('brings the product cards in one after another', async () => {
+    renderPage();
+    await screen.findByText('Banana');
+    expect(isAnimated(grid().firstElementChild as Element)).toBe(true);
   });
 
   it('filters by the debounced search term', async () => {

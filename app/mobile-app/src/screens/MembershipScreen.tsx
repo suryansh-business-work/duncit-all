@@ -104,7 +104,7 @@ export function MembershipScreen() {
             {/* The calm "Coming soon" pill: green text on the tonal green fill. */}
             <XStack
               height={24}
-              paddingHorizontal={10}
+              paddingHorizontal={spacing.sm}
               alignItems="center"
               borderRadius={999}
               backgroundColor="$primarySoft"

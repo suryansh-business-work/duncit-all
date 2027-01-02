@@ -23,6 +23,8 @@ import { useClearContacts } from './useClearContacts';
 import { useContactsInvite } from './useContactsInvite';
 import { useContactsList } from './useContactsList';
 import { useContactsSync } from './useContactsSync';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
+import { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 
 const scopeTabs = (t: Translate): DuncitTabItem<ContactsScope>[] => [
   { value: 'all', label: t('mweb.contacts.filterAll') },
@@ -70,6 +72,7 @@ export default function ContactsPage() {
   const pages = inviting ? invites : contacts;
   const shown = inviting ? visibleInvites.length : visibleContacts.length;
   const resetKey = `${tabs.value}:${query}`;
+  const showInviteBar = inviting && invites.rows.length > 0;
 
   let list = (
     <ContactsBody rows={visibleContacts} resetKey={resetKey} onToggleFollow={toggleFollow} onOpen={openProfile} />
@@ -99,64 +102,74 @@ export default function ContactsPage() {
     );
   }
 
+  const pageSx = { maxWidth: 760, mx: 'auto', width: '100%', pb: showInviteBar ? PINNED_BAR_ROOM : 6, ...RISE_CHILDREN_SX };
+
   return (
-    <Stack data-testid="contacts-screen" spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%', pb: 6 }}>
-      <Typography data-testid="contacts-title" component="h1" sx={{ fontSize: 20, fontWeight: 600 }}>
-        {t('mweb.contacts.title')}
-      </Typography>
+    <>
+      <Stack data-testid="contacts-screen" spacing={2} sx={pageSx}>
+        <Typography data-testid="contacts-title" component="h1" sx={{ fontSize: 20, fontWeight: 600 }}>
+          {t('mweb.contacts.title')}
+        </Typography>
 
-      <ContactsAllowCard
-        status={status}
-        supported={sync.supported}
-        busy={sync.busy}
-        stage={sync.stage}
-        failure={sync.failure}
-        onAllow={sync.request}
-      />
+        <ContactsAllowCard
+          status={status}
+          supported={sync.supported}
+          busy={sync.busy}
+          stage={sync.stage}
+          failure={sync.failure}
+          onAllow={sync.request}
+        />
 
-      <ContactsToolbar tabs={tabs} search={search} onSearch={setSearch} />
+        <ContactsToolbar tabs={tabs} search={search} onSearch={setSearch} />
 
-      {inviting && invites.rows.length > 0 && (
+        {showInviteBar && (
+          <Typography data-testid="contacts-invite-hint" variant="body2" sx={{ color: 'text.secondary' }}>
+            {t('mweb.contacts.inviteBody')}
+          </Typography>
+        )}
+        {!inviting && visibleContacts.length > 0 && me && (
+          <ContactsRadar
+            contacts={visibleContacts}
+            me={{ name: me.full_name || me.first_name || '', photo: me.profile_photo }}
+            onOpen={openProfile}
+          />
+        )}
+        <ContactsLoadProgress pages={pages} onRetry={pages.reload} />
+
+        {list}
+
+        {status && (
+          <DuncitButton
+            variant="text"
+            color="error"
+            onClick={() => removal.setOpen(true)}
+            data-testid="contacts-clear"
+            sx={{ alignSelf: 'center' }}
+          >
+            {t('mweb.contacts.clear')}
+          </DuncitButton>
+        )}
+
+        <ConfirmDialog
+          testId="contacts-clear-dialog"
+          open={removal.open}
+          title={t('mweb.contacts.clearConfirmTitle')}
+          message={t('mweb.contacts.clearConfirmBody')}
+          confirmLabel={t('mweb.contacts.clear')}
+          destructive
+          busy={removal.busy}
+          onConfirm={removal.confirm}
+          onClose={() => removal.setOpen(false)}
+        />
+      </Stack>
+      {/* Outside the rising column: a transform there would move the fixed bar. */}
+      {showInviteBar && (
         <ContactsInviteBar
           selectedCount={invites.selected.length}
           busy={invites.bulkBusy}
           onInviteSelected={invites.inviteSelected}
         />
       )}
-      {!inviting && visibleContacts.length > 0 && me && (
-        <ContactsRadar
-          contacts={visibleContacts}
-          me={{ name: me.full_name || me.first_name || '', photo: me.profile_photo }}
-          onOpen={openProfile}
-        />
-      )}
-      <ContactsLoadProgress pages={pages} onRetry={pages.reload} />
-
-      {list}
-
-      {status && (
-        <DuncitButton
-          variant="text"
-          color="error"
-          onClick={() => removal.setOpen(true)}
-          data-testid="contacts-clear"
-          sx={{ alignSelf: 'center' }}
-        >
-          {t('mweb.contacts.clear')}
-        </DuncitButton>
-      )}
-
-      <ConfirmDialog
-        testId="contacts-clear-dialog"
-        open={removal.open}
-        title={t('mweb.contacts.clearConfirmTitle')}
-        message={t('mweb.contacts.clearConfirmBody')}
-        confirmLabel={t('mweb.contacts.clear')}
-        destructive
-        busy={removal.busy}
-        onConfirm={removal.confirm}
-        onClose={() => removal.setOpen(false)}
-      />
-    </Stack>
+    </>
   );
 }

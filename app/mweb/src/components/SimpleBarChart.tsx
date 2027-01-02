@@ -1,4 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
+import { radii, spacing } from '@duncit/auth-tokens';
 
 export interface BarDatum {
   label: string;
@@ -31,13 +32,30 @@ export function buildMonthlyCounts(dates: (string | null | undefined)[], back = 
 interface Props {
   data: BarDatum[];
   height?: number;
+  /** One row per datum (label, bar, value), for names too long to sit under a bar. */
+  horizontal?: boolean;
   testId?: string;
 }
 
 /** Dependency-free bar chart (animated CSS heights) for the studio dashboards:
  * a green bar rising inside a soft pill track. Native twin: SimpleBarChart. */
-export default function SimpleBarChart({ data, height = 120, testId = 'bar-chart' }: Readonly<Props>) {
+export default function SimpleBarChart({ data, height = 120, horizontal = false, testId = 'bar-chart' }: Readonly<Props>) {
   const max = Math.max(1, ...data.map((d) => d.value));
+  if (horizontal) {
+    return (
+      <Stack data-testid={testId} role="img" aria-label={data.map((d) => [d.label, d.value].join(' ')).join(', ')} spacing={1}>
+        {data.map((d) => (
+          <Stack key={d.label} data-testid={`${testId}-${d.label}`} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+            <Typography variant="caption" sx={{ width: '35%', flexShrink: 0, overflowWrap: 'anywhere' }}>{d.label}</Typography>
+            <Box sx={{ flex: 1, height: `${spacing.sm}px`, borderRadius: `${radii.pill}px`, overflow: 'hidden', bgcolor: 'action.hover' }}>
+              <Box sx={{ width: `${(d.value / max) * 100}%`, height: '100%', borderRadius: `${radii.pill}px`, bgcolor: 'primary.main' }} />
+            </Box>
+            <Typography variant="caption" sx={{ fontWeight: 700 }}>{d.value}</Typography>
+          </Stack>
+        ))}
+      </Stack>
+    );
+  }
   return (
     <Stack
       data-testid={testId}

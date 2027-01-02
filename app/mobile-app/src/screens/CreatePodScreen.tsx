@@ -12,6 +12,7 @@ import { CreatePodStartGate } from '@/components/create-pod/start/CreatePodStart
 import { CommissionOfferBanner } from '@/components/commission-offer/CommissionOfferBanner';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DraftSaveIndicator } from '@/components/create-pod/DraftSaveIndicator';
+import { EmptyState } from '@/components/EmptyState';
 import { HostAgainNotice } from '@/components/create-pod/HostAgainNotice';
 import { useCreatePodDraftId } from '@/hooks/useCreatePodDraftId';
 import { useDraftLeaveGuard } from '@/hooks/useDraftLeaveGuard';
@@ -22,6 +23,8 @@ import { useCreatePod } from '@/hooks/useCreatePod';
 import { useCreatePodLanding } from '@/hooks/useCreatePodLanding';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
+
+const CENTRED = { flex: 1, alignItems: 'center', justifyContent: 'center' } as const;
 
 /** Host-only Create Pod screen — reached from the Home "+" button, by resuming
  * a draft from Host Management, or by "Host again" on one of the host's pods.
@@ -95,7 +98,7 @@ export function CreatePodScreen() {
         </YStack>
       ) : null}
       {!isLoading && loadFailed ? (
-        <YStack flex={1} alignItems="center" justifyContent="center" gap={14} {...STATE_PAD}>
+        <YStack {...CENTRED} gap={spacing.md} {...STATE_PAD}>
           <Text testID="create-pod-load-failed" role="alert" textAlign="center" color="$danger">
             {t('mweb.createPod.autosave.loadFailed')}
           </Text>
@@ -107,14 +110,14 @@ export function CreatePodScreen() {
         </YStack>
       ) : null}
       {ready && !isHost ? (
-        <YStack flex={1} alignItems="center" justifyContent="center" gap={14} {...STATE_PAD}>
-          <Text testID="create-pod-not-host" textAlign="center" color="$muted">
-            {t('mweb.createPod.hostRequired')}
-          </Text>
-          <PrimaryButton
-            testID="create-pod-become-host"
-            label={t('mweb.createPod.becomeHost')}
-            onPress={() => navigation.navigate('BecomeHost')}
+        <YStack padding={spacing.screen}>
+          <EmptyState
+            testID="create-pod-not-host"
+            icon="storefront"
+            title={t('mweb.createPod.hostRequired')}
+            actionLabel={t('mweb.createPod.becomeHost')}
+            actionTestID="create-pod-become-host"
+            onAction={() => navigation.navigate('BecomeHost')}
           />
         </YStack>
       ) : null}

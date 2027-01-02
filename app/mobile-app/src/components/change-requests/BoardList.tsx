@@ -1,12 +1,14 @@
 import { Text, YStack } from 'tamagui';
 import type { PodChangeRow } from '@duncit/utils';
 
+import { GroupLabel } from '@/components/GroupLabel';
 import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { ChangeRequestCard } from '@/components/change-requests/ChangeRequestCard';
 
 /** A titled list with its own empty line. Hoisted (never a nested component). */
 export function BoardList({
   title,
+  subtitle,
   emptyText,
   rows,
   testID,
@@ -18,6 +20,7 @@ export function BoardList({
   onWithdraw,
 }: Readonly<{
   title: string;
+  subtitle?: string;
   emptyText: string;
   rows: readonly PodChangeRow[];
   testID: string;
@@ -30,9 +33,14 @@ export function BoardList({
 }>) {
   return (
     <YStack testID={testID} gap={12}>
-      <Text testID={`${testID}-title`} role="heading" fontSize={16} fontWeight="600" color="$color">
-        {title}
-      </Text>
+      <YStack gap={8}>
+        <GroupLabel testID={`${testID}-title`} title={title} />
+        {subtitle ? (
+          <Text testID={`${testID}-subtitle`} fontSize={13} color="$muted">
+            {subtitle}
+          </Text>
+        ) : null}
+      </YStack>
       {rows.length === 0 ? (
         <NoticeCard tone="info" title={emptyText} />
       ) : (

@@ -1,4 +1,5 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { ScrollView, View } from 'react-native';
 import { Text } from 'tamagui';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -66,6 +67,28 @@ describe('TicketRow', () => {
 });
 
 describe('TicketForm', () => {
+  it('pins Send under the scroll, with what its screen puts above and below the form', () => {
+    renderWithProviders(
+      <TicketForm
+        onCreated={jest.fn()}
+        header={<View testID="above" />}
+        footer={<View testID="below" />}
+      />,
+    );
+    const bar = screen.getByTestId('ticket-send-bar');
+    expect(bar).toContainElement(screen.getByTestId('ticket-submit'));
+    expect(screen.getByTestId('ticket-form')).not.toContainElement(
+      screen.getByTestId('ticket-submit'),
+    );
+    expect(screen.getByTestId('above')).toBeOnTheScreen();
+    expect(screen.getByTestId('below')).toBeOnTheScreen();
+    const padding = () =>
+      screen.UNSAFE_getAllByType(ScrollView)[0]?.props.contentContainerStyle.paddingBottom;
+    const before = padding();
+    fireEvent(bar, 'layout', { nativeEvent: { layout: { height: 100 } } });
+    expect(padding()).toBe(before + 100);
+  });
+
   it('blocks submit without subject + message', async () => {
     renderWithProviders(<TicketForm onCreated={jest.fn()} />);
     fireEvent.press(screen.getByTestId('ticket-submit'));

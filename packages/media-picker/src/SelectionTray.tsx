@@ -78,7 +78,7 @@ export default function SelectionTray({ urls, max, onRemove, deviceOnly }: Reado
                   position: 'absolute',
                   left: 4,
                   bottom: 4,
-                  px: 0.75,
+                  px: 1,
                   borderRadius: '8px',
                   bgcolor: (theme) => alpha(theme.palette.common.black, 0.62),
                   color: (theme) => theme.palette.common.white,

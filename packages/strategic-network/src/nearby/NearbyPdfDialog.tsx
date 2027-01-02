@@ -34,7 +34,7 @@ function Found({ pdf, ticked, onToggle }: Readonly<{ pdf: NearbyPdf; ticked: rea
           <Typography variant="subtitle2" component="h3">
             {t('strategic.nearby.pdf.unknownTitle', { vars: { count: pdf.unmatched_total } })}
           </Typography>
-          <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+          <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
             {pdf.unmatched.map((value) => (
               <Chip key={value} size="small" variant="outlined" label={value} />
             ))}

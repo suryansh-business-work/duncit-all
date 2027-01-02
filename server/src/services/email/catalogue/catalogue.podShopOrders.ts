@@ -1,4 +1,4 @@
-import { CALM, STOPPED } from './mjml';
+import { CALM, PAUSED, STOPPED } from './mjml';
 import { CTA, FIELD, FOOTER, LABEL } from './catalogue.copy';
 import { defineEmail, v, type EmailDef } from './catalogue.types';
 
@@ -75,6 +75,38 @@ export const POD_SHOP_ORDER_EMAILS: readonly EmailDef[] = [
       ],
       ctaKey: CTA.viewOrder,
       ctaVar: 'orders_url',
+    },
+  }),
+  defineEmail({
+    slug: 'ecomm-return-requested',
+    name: 'Brand: Return Requested',
+    description: 'The brand owner, when a buyer asks to return its goods from a Pod Shop order.',
+    audience: 'ECOMM',
+    category: 'transactional',
+    fires: 'A buyer raises a pod-shop return on the brand’s goods',
+    subject: 'Return {{return_no}} needs your decision',
+    footerNote: FOOTER.brand,
+    vars: [
+      v('name', 'The brand owner’s name.', 'Kavya'),
+      v('return_no', 'The return number.', 'RET-7F3A21'),
+      v('order_no', 'The order it returns goods from.', 'ord_mu8319d825afec77'),
+      v('items', 'What the buyer wants to send back.', '2 x Tug Rope'),
+      v('reason', 'Why the buyer is returning it.', 'Damaged in transit'),
+      v('returns_url', 'The returns page in the Partners console.', 'https://partners-app.duncit.com/ecomm-brand/returns'),
+    ],
+    body: {
+      copyKey: 'email.ecommReturnRequested',
+      nameVar: 'name',
+      tone: PAUSED,
+      calloutLabelKey: LABEL.order,
+      calloutVar: 'order_no',
+      rows: [
+        { labelKey: FIELD.returnNo, valueVar: 'return_no' },
+        { labelKey: FIELD.items, valueVar: 'items' },
+        { labelKey: FIELD.reason, valueVar: 'reason' },
+      ],
+      ctaKey: CTA.openPartners,
+      ctaVar: 'returns_url',
     },
   }),
   defineEmail({

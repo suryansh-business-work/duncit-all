@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { useController, type Control, type FieldValues, type Path } from 'react-hook-form';
 import { toDigits } from '@duncit/regex';
 import type { TextInputProps } from 'react-native';
@@ -6,6 +6,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Input, XStack } from 'tamagui';
 
 import { FIELD_HEIGHT, FIELD_RADIUS, Field } from '@/components/Field';
+import { FieldFocusContext } from '@/components/FormTextField/FieldFocusContext';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { trackFormField } from '@/services/product-analytics';
@@ -101,6 +102,7 @@ export function FormTextField<T extends FieldValues>({
   const { muted } = useThemeColors();
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
+  const focusName = useContext(FieldFocusContext);
   const errorMessage = fieldState.error?.message ?? errorText;
   const hasError = !!errorMessage;
   const isSecure = !!secureTextEntry;
@@ -132,6 +134,7 @@ export function FormTextField<T extends FieldValues>({
         <Input
           flex={1}
           testID={`field-${name}`}
+          autoFocus={focusName === name}
           size="$4"
           minHeight={FIELD_HEIGHT}
           borderRadius={FIELD_RADIUS}

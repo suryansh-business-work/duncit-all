@@ -49,7 +49,7 @@ export function AiProcessingOverlay({
       {/* role=status: the wait is announced when it appears, not only seen (4.1.3). */}
       <Stack
         role="status"
-        spacing={1.25}
+        spacing={1.5}
         sx={{
           alignItems: 'center',
           width: 'min(340px, calc(100vw - 32px))',

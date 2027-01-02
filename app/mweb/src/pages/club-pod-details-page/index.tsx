@@ -62,6 +62,7 @@ export default function ClubPodDetailsPage() {
     <Box data-testid="club-pod-details-page" sx={{ maxWidth: 960, mx: 'auto', width: '100%' }}>
       <PodDetailsPage
         scope="CLUB_ADMIN"
+        appearance="member"
         backTo={podsPath}
         backLabel={t('clubAdmin.pods.clubPods')}
         editTo={(podId) => `${podsPath}/${podId}/edit`}

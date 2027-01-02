@@ -53,7 +53,7 @@ export default function TryItPanel({ endpoint, apiKey }: Readonly<Props>) {
   const missingRequired = endpoint.params.some((p) => p.required && !values[p.name]?.trim());
 
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1.5}>
       {endpoint.params.map((param) => (
         <TextField
           key={param.name}

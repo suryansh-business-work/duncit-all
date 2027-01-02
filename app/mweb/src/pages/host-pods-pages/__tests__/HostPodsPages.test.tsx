@@ -166,7 +166,10 @@ describe('Your Pods', () => {
     renderAt(<HostYourPodsPage />, [upcoming([]), countsMock]);
 
     const empty = await screen.findByTestId('host-your-pods-empty');
-    expect(within(empty).getByRole('link')).toHaveAttribute('href', '/create-pod');
+    // The empty card is the one way to create: the button above the tabs steps aside.
+    expect(screen.queryByTestId('host-your-pods-create')).not.toBeInTheDocument();
+    fireEvent.click(within(empty).getByRole('button'));
+    expect(screen.getAllByTestId('where').at(-1)).toHaveTextContent('/create-pod');
   });
 
   it('says the list failed, and Retry reads it again', async () => {

@@ -265,9 +265,18 @@ describe('WalletScreen', () => {
     expect(screen.getByText('−₹100.00')).toBeOnTheScreen();
     expect(screen.getByTestId('wallet-txn-row-t9-statement')).toBeOnTheScreen();
     expect(screen.queryByTestId('wallet-txn-row-t1-statement')).toBeNull();
+    expect(screen.queryByTestId('wallet-txn-row-t9-commission-invoice')).toBeNull();
     expect(screen.getByTestId('wallet-hold-onHold')).toHaveTextContent('₹250.00', { exact: false });
     expect(screen.getByTestId('wallet-hold-account')).toHaveTextContent(
       fallbackT('withdraw.ledger.account.none'),
     );
+  });
+
+  it('offers the commission invoice on a product-sale earning that has one', () => {
+    const sale = { ...transactions[0], id: 't8', commission_invoice_release_id: 'r9' };
+    mockedUse.mockReturnValue(api({ transactions: [sale, ...transactions] }));
+    renderWithProviders(<WalletScreen />);
+    expect(screen.getByTestId('wallet-txn-row-t8-commission-invoice')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wallet-txn-row-t1-commission-invoice')).toBeNull();
   });
 });

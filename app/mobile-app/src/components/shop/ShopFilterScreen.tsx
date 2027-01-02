@@ -52,9 +52,9 @@ export function ShopFilterScreen({ open, filters, onClose }: Readonly<Props>) {
           <ModalSafeArea edges={['top', 'bottom']} style={{ flex: 1 }}>
             <XStack
               alignItems="center"
-              paddingTop={10}
-              paddingBottom={10}
-              paddingRight={10}
+              paddingTop={spacing.sm}
+              paddingBottom={spacing.sm}
+              paddingRight={spacing.sm}
               paddingLeft={spacing.screen}
               borderBottomWidth={1}
               borderColor="$borderColor"

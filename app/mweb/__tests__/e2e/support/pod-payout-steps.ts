@@ -244,11 +244,14 @@ export function bookSeat(podId: string, location: Readonly<PayoutWorld['location
   cy.byTestId('checkout-screen').should('be.visible');
   answerConsent();
   cy.byTestId('gateway-chip-dummy').should('exist');
+  // The billing address opens in its own sheet.
+  cy.byTestId('checkout-row-billing').click();
   cy.byTestId('field-line1').type('14 Garden Lane');
   cy.byTestId('field-city').type(location.city);
   cy.byTestId('field-state').type(location.state);
   cy.byTestId('field-pincode').type(location.pincode);
   cy.interceptOperation('DummyCheckout');
+  cy.byTestId('checkout-sheet-billing-close').click();
   cy.byTestId('checkout-submit').should('be.enabled').click();
   cy.wait('@DummyCheckout', { timeout: 60000 }).then((call) => {
     const payment = call.response?.body?.data?.dummyCheckout as { id: string; total: number } | undefined;

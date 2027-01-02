@@ -47,7 +47,7 @@ export default function ConnectionMeter({
   const filled = mbps === null ? 0 : Math.min(100, (mbps / 10) * 100);
 
   return (
-    <Box sx={{ px: 1.5, pb: 0.75 }}>
+    <Box sx={{ px: 1.5, pb: 1 }}>
       <ReactInternetSpeedMeter
         // The package's own alert would be a modal over a live call. We render
         // the result ourselves.
@@ -61,7 +61,7 @@ export default function ConnectionMeter({
         callbackFunctionOnNetworkTest={(speed: number) => setMbps(Number(speed) || 0)}
       />
 
-      <Stack direction="row" spacing={0.75} sx={{
+      <Stack direction="row" spacing={1} sx={{
         alignItems: "center"
       }}>
         <Tooltip title={mbps === null ? 'Checking your connection' : `${mbps.toFixed(1)} MB/s`}>

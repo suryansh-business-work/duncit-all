@@ -67,7 +67,7 @@ export default function VerificationSettingsForm({ settings, saving, onSubmit }:
                   control={<Radio />}
                   data-testid="kyc-vendor-NONE"
                   label={
-                    <Stack sx={{ py: 0.75 }}>
+                    <Stack sx={{ py: 1 }}>
                       <Typography sx={{ fontWeight: 700 }}>{t(`${page}.vendorNone`)}</Typography>
                       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                         {t(`${page}.vendorNoneHint`)}

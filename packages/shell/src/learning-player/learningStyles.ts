@@ -16,7 +16,7 @@ export const overPicture: SxObject = {
   color: 'common.white',
   borderRadius: 1,
   px: 1.5,
-  py: 0.75,
+  py: 1,
 };
 
 /** White icons on the picture, with a ring that shows keyboard focus on any frame. */

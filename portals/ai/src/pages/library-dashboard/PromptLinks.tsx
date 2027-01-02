@@ -23,7 +23,7 @@ export default function PromptLinks({ prompts, emptyText, showUpdated = false }:
     );
   }
   return (
-    <Stack component="ul" spacing={0.75} sx={{ m: 0, p: 0, listStyle: 'none' }}>
+    <Stack component="ul" spacing={1} sx={{ m: 0, p: 0, listStyle: 'none' }}>
       {prompts.map((prompt) => (
         <Stack component="li" key={prompt.id} direction="row" spacing={1} sx={{ alignItems: 'baseline', minWidth: 0 }}>
           {prompt.key ? (

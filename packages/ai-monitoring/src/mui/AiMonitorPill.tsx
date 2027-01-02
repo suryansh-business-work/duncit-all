@@ -44,7 +44,7 @@ export function AiMonitorPill({
       data-testid={testId}
       sx={{
         borderRadius: 999,
-        px: 1.25,
+        px: 1.5,
         py: 0.5,
         // Every `button` gets a 44px min-height on a coarse pointer (the
         // CssBaseline touch-target rule, WCAG 2.5.5) — right for a real

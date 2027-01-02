@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   attendanceRowState,
   joinPhone,
@@ -26,22 +27,12 @@ function captionFor(
   return [method, when].filter(Boolean).join(' · ');
 }
 
-/** The green "Marked" end-cap — a success pill. Hoisted (Sonar S6478). */
+/** The green end-cap of a marked row: a tick, read out by name. */
 function MarkedBadge({ labels }: Readonly<{ labels: PodAttendanceLabels }>) {
   const { success } = useThemeColors();
   return (
-    <XStack
-      alignItems="center"
-      gap={4}
-      height={28}
-      paddingHorizontal={10}
-      borderRadius={999}
-      backgroundColor="$successSoft"
-    >
-      <MaterialIcons name="check-circle" size={16} color={success} />
-      <Text fontSize={12} fontWeight="600" color="$color">
-        {labels.markedChip}
-      </Text>
+    <XStack role="img" aria-label={labels.markedChip}>
+      <MaterialIcons name="check-circle" size={26} color={success} />
     </XStack>
   );
 }
@@ -57,33 +48,32 @@ interface MarkButtonProps {
 /** The per-attendee action. Dimmed, not hidden, when it cannot fire — a row
  * with no button reads as "nothing to do here", which is the opposite. */
 function MarkButton({ row, labels, state, busy, onMark }: Readonly<MarkButtonProps>) {
-  const { muted } = useThemeColors();
   const ready = state === 'READY' && !busy;
   return (
-    <XStack alignItems="center" gap={6}>
-      <MaterialIcons name="radio-button-unchecked" size={18} color={muted} />
-      <XStack
-        hitSlop={hitSlopFor(36)}
-        testID={`attendance-mark-${row.membership_id}`}
-        tabIndex={0}
-        role="button"
-        aria-label={labels.markButton}
-        aria-disabled={!ready}
-        aria-busy={busy}
-        accessibilityHint={row.name}
-        onPress={() => ready && onMark(row)}
-        alignItems="center"
-        justifyContent="center"
-        paddingHorizontal={14}
-        height={36}
-        borderRadius={999}
-        backgroundColor={ready ? '$primary' : '$soft'}
-        pressStyle={PRESS_STYLE.control}
-      >
-        <Text fontSize={13} fontWeight="600" color={ready ? '$onPrimary' : '$muted'}>
-          {busy ? labels.marking : labels.markButton}
-        </Text>
-      </XStack>
+    <XStack
+      hitSlop={hitSlopFor(40)}
+      testID={`attendance-mark-${row.membership_id}`}
+      tabIndex={0}
+      role="button"
+      aria-label={labels.markButton}
+      aria-disabled={!ready}
+      aria-busy={busy}
+      accessibilityHint={row.name}
+      onPress={() => ready && onMark(row)}
+      alignItems="center"
+      justifyContent="center"
+      paddingHorizontal={spacing.lg}
+      height={40}
+      borderRadius={999}
+      borderWidth={1}
+      borderColor="$borderColor"
+      backgroundColor="$surface"
+      opacity={ready ? 1 : 0.55}
+      pressStyle={PRESS_STYLE.control}
+    >
+      <Text fontSize={13} fontWeight="600" color={ready ? '$color' : '$muted'}>
+        {busy ? labels.marking : labels.markButton}
+      </Text>
     </XStack>
   );
 }
@@ -122,10 +112,9 @@ interface Props {
 /**
  * One attendee — the Tamagui twin of the shared MUI row (rule 27).
  *
- * The whole row turns green when marked, not just an icon: the host is reading
- * a list at a door on a phone, and a tick the size of a full stop is exactly
- * the signal that got missed. The caption says HOW they were marked, because a
- * scan and a by-hand mark are not the same evidence.
+ * One line of the roster card. A marked line ends in a large green tick, and
+ * the caption says HOW they were marked, because a scan and a by-hand mark are
+ * not the same evidence.
  */
 export function AttendanceRow({
   row,
@@ -146,15 +135,10 @@ export function AttendanceRow({
     <XStack
       testID={`attendance-row-${row.membership_id}`}
       alignItems="center"
-      gap={12}
-      paddingVertical={12}
-      paddingHorizontal={14}
-      borderRadius={16}
-      borderWidth={1}
-      borderColor={marked ? '$success' : '$borderColor'}
-      backgroundColor={marked ? '$successSoft' : '$surface'}
+      gap={spacing.md}
+      paddingVertical={spacing.md}
     >
-      <AttendeeAvatar uri={row.avatar_url} name={row.name} size={36} />
+      <AttendeeAvatar uri={row.avatar_url} name={row.name} size={40} />
 
       <YStack flex={1} gap={2}>
         <XStack alignItems="center" gap={6}>

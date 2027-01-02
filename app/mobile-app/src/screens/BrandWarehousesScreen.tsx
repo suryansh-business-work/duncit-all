@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { ScrollView } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
 import { ChoiceChip } from '@/components/brand-orders/ChoiceChip';
 import { DeskNotice } from '@/components/brand-studio/DeskNotice';
+import { DeskPrimaryAction } from '@/components/brand-studio/DeskPrimaryAction';
 import { PickupRemovalDialog } from '@/components/brand-warehouses/PickupRemovalDialog';
 import { SyncOutcomeNote } from '@/components/brand-warehouses/SyncOutcomeNote';
 import { WarehouseDeskBody } from '@/components/brand-warehouses/WarehouseDeskBody';
@@ -15,9 +15,10 @@ import { WarehouseFormSheet } from '@/components/brand-warehouses/WarehouseFormS
 import { DuncitButton } from '@/components/DuncitButton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { useBrandWarehouses, type BrandWarehouse } from '@/hooks/useBrandWarehouses';
 import { usePickupActions } from '@/hooks/usePickupActions';
-import { useThemeColors } from '@/hooks/useThemeColors';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -34,7 +35,7 @@ type Editing = BrandWarehouse | 'new' | null;
  */
 export function BrandWarehousesScreen() {
   const { t } = useTranslation();
-  const { onPrimary } = useThemeColors();
+  const barRoom = useMeasuredHeight();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const routeBrandId = useRoute<RouteProp<RootStackParamList, 'BrandWarehouses'>>().params?.brandId;
   const desk = useBrandWarehouses(routeBrandId);
@@ -50,7 +51,7 @@ export function BrandWarehousesScreen() {
         contentContainerStyle={{
           padding: 16,
           paddingHorizontal: spacing.screen,
-          paddingBottom: 48,
+          paddingBottom: 48 + barRoom.height,
         }}
       >
         <YStack gap={16}>
@@ -63,6 +64,7 @@ export function BrandWarehousesScreen() {
                 <XStack gap={8}>
                   {desk.brands.map((b) => (
                     <ChoiceChip
+                      solid
                       key={b.id}
                       testID={`brand-warehouses-brand-${b.id}`}
                       label={b.brand_name}
@@ -74,30 +76,20 @@ export function BrandWarehousesScreen() {
               </ScrollView>
             </YStack>
           ) : null}
-          <Text fontSize={13} color="$muted" testID="brand-warehouses-review-notice">
-            {t('partners.warehouses.reviewNotice')}
-          </Text>
+          <SurfaceCard padding={spacing.md}>
+            <Text fontSize={13} color="$muted" testID="brand-warehouses-review-notice">
+              {t('partners.warehouses.reviewNotice')}
+            </Text>
+          </SurfaceCard>
           {desk.brandId ? (
-            <XStack gap={8} flexWrap="wrap">
-              <DuncitButton
-                label={t('partners.warehouses.add')}
-                size="sm"
-                disabled={actions.busy}
-                icon={<MaterialIcons name="add" size={16} color={onPrimary} />}
-                testID="brand-warehouses-add"
-                onPress={() => setEditing('new')}
-              />
-              <DuncitButton
-                label={t(
-                  desk.syncing ? 'mweb.brandWarehouses.syncing' : 'mweb.brandWarehouses.sync',
-                )}
-                variant="outline"
-                size="sm"
-                loading={desk.syncing}
-                testID="brand-warehouses-sync"
-                onPress={() => fireAndForget(desk.sync())}
-              />
-            </XStack>
+            <DuncitButton
+              label={t(desk.syncing ? 'mweb.brandWarehouses.syncing' : 'mweb.brandWarehouses.sync')}
+              variant="outline"
+              fullWidth
+              loading={desk.syncing}
+              testID="brand-warehouses-sync"
+              onPress={() => fireAndForget(desk.sync())}
+            />
           ) : null}
           <SyncOutcomeNote syncError={desk.syncError} result={desk.outcome} />
           <DeskNotice notice={actions.notice} testID="brand-warehouses-notice" />
@@ -115,6 +107,15 @@ export function BrandWarehousesScreen() {
           />
         </YStack>
       </RefreshScrollView>
+      {desk.brandId ? (
+        <DeskPrimaryAction
+          label={t('partners.warehouses.add')}
+          disabled={actions.busy}
+          testID="brand-warehouses-add"
+          onPress={() => setEditing('new')}
+          onLayout={barRoom.onLayout}
+        />
+      ) : null}
       {editing ? (
         <WarehouseFormSheet
           warehouse={editingWarehouse}

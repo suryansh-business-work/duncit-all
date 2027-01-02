@@ -34,7 +34,12 @@ export interface PublishPageCardProps {
  * the tracked link, its QR, the A4 poster, a venue's table label and the
  * page's numbers live here.
  */
-export function PublishPageCard({ kind, refId, title }: Readonly<PublishPageCardProps>) {
+export function PublishPageCard(props: Readonly<PublishPageCardProps>) {
+  // Remounted per owner, so figures held over from one page never show on another.
+  return <PublishPageCardBody key={`${props.kind}:${props.refId ?? ''}`} {...props} />;
+}
+
+function PublishPageCardBody({ kind, refId, title }: Readonly<PublishPageCardProps>) {
   const { t } = useTranslation();
   const page = usePublicPage(kind, refId);
   const theme = useTheme();

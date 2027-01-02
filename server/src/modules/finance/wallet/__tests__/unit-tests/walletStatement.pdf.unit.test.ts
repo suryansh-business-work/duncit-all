@@ -1,3 +1,4 @@
+import * as moneyLayout from '@services/pdf/money-layout';
 import { walletStatementPdf, type StatementBranding } from '../../walletStatement.pdf';
 import type { WalletStatement, WalletStatementRow } from '../../walletStatement.service';
 
@@ -115,6 +116,21 @@ describe('walletStatementPdf', () => {
     expect(pages(withheld)).toBe(1);
     // The withheld version carries the explanation, so it is a different document.
     expect(withheld.equals(withBalances)).toBe(false);
+  });
+
+  it('leaves the balance cell blank for a row the ledger gave no running balance', async () => {
+    const drawTable = jest.spyOn(moneyLayout, 'drawTable');
+    const pdf = await walletStatementPdf(statement([row(1, { balance: null }), row(2, { balance: 0 })]), branding());
+
+    const [, table] = drawTable.mock.calls[0];
+    expect(table.columns.map((column) => column.head)).toContain('BALANCE');
+    // A missing balance prints nothing; a real zero is still printed.
+    expect(table.rows.map((entry) => entry.cells.at(-1))).toEqual([
+      { text: '', bold: true },
+      { text: '0.00', bold: true },
+    ]);
+    expect(pages(pdf)).toBe(1);
+    drawTable.mockRestore();
   });
 
   it('embeds the logo when it can be fetched', async () => {

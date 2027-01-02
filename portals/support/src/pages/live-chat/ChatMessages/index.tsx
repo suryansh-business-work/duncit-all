@@ -17,9 +17,9 @@ export default function ChatMessages({ messages, userLastReadAt }: Readonly<Prop
 
   return (
     // role="log": a message arriving over the socket is announced politely (WCAG 4.1.3).
-    <Stack spacing={1.25} role="log">
+    <Stack spacing={1.5} role="log">
       {groups.map((group) => (
-        <Stack key={group.key} spacing={1.25}>
+        <Stack key={group.key} spacing={1.5}>
           <Divider sx={{ '&::before, &::after': { borderColor: 'divider' } }}>
             <Chip size="small" variant="outlined" label={group.label} sx={{ color: 'text.secondary', bgcolor: 'background.paper' }} />
           </Divider>

@@ -132,7 +132,7 @@ export default function FeedPostCard({
       </Stack>
 
       {post.caption && (
-        <Typography variant="body2" sx={{ px: 2, pb: 1.75 }}>
+        <Typography variant="body2" sx={{ px: 2, pb: 1.5 }}>
           {post.caption}
         </Typography>
       )}

@@ -130,7 +130,7 @@ export default function ClicksOverTime({
               direction="row"
               sx={{
                 justifyContent: "space-between",
-                mt: 0.75
+                mt: 1
               }}>
               <Typography variant="caption" sx={{
                 color: "text.secondary"

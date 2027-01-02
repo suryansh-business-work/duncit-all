@@ -89,16 +89,16 @@ describe('AdminClubRow', () => {
   it('shows the four figures', () => {
     mount(clubOf());
     expect(screen.getByTestId('club-followers')).toHaveTextContent(
-      `clubAdmin.clubs.followers${formatCount(1200)}`,
+      `${formatCount(1200)}clubAdmin.clubs.followers`,
     );
     expect(screen.getByTestId('club-pods')).toHaveTextContent(
-      `clubAdmin.clubs.pods${formatCount(14)}`,
+      `${formatCount(14)}clubAdmin.clubs.pods`,
     );
     expect(screen.getByTestId('club-upcoming')).toHaveTextContent(
-      `clubAdmin.clubs.upcoming${formatCount(3)}`,
+      `${formatCount(3)}clubAdmin.clubs.upcoming`,
     );
     expect(screen.getByTestId('club-venues')).toHaveTextContent(
-      `clubAdmin.clubs.venues${formatCount(5)}`,
+      `${formatCount(5)}clubAdmin.clubs.venues`,
     );
   });
 

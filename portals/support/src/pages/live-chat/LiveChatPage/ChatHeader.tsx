@@ -26,11 +26,11 @@ export default function ChatHeader({ session, onResolve, onReopen, onDownload, o
   return (
     <Stack
       direction="row"
-      spacing={1.25}
+      spacing={1.5}
       sx={{
         alignItems: "center",
         px: 2.5,
-        py: 1.25,
+        py: 1.5,
         borderBottom: 1,
         borderColor: 'divider',
         bgcolor: 'background.paper'

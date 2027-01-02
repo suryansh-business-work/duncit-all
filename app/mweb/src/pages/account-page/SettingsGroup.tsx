@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Card, Stack, Typography } from '@mui/material';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Props {
   title?: string;
@@ -16,7 +17,7 @@ export default function SettingsGroup({ title, children, testId }: Readonly<Prop
           {title}
         </Typography>
       ) : null}
-      <Card data-testid={testId} sx={{ py: 0.5 }}>
+      <Card data-testid={testId} sx={{ py: 0.5, ...RISE_CHILDREN_SX }}>
         {children}
       </Card>
     </Stack>

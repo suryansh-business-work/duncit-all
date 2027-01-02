@@ -78,7 +78,7 @@ export default function DocumentNumberCard({ item, kind, autoCheck = false, foot
   };
 
   const onFileLine = onFile ? (
-    <Typography variant="body2" data-testid={`${id}-on-file`} sx={{ mt: 0.75 }}>
+    <Typography variant="body2" data-testid={`${id}-on-file`} sx={{ mt: 1 }}>
       {t(config.onFileKey)}: {onFile}
     </Typography>
   ) : null;
@@ -88,7 +88,7 @@ export default function DocumentNumberCard({ item, kind, autoCheck = false, foot
   return (
     <VerificationCardShell item={item}>
       {onFileLine}
-      <Stack component="form" noValidate spacing={1.25} sx={{ mt: 1.5 }} onSubmit={handleSubmit(send)}>
+      <Stack component="form" noValidate spacing={1.5} sx={{ mt: 1.5 }} onSubmit={handleSubmit(send)}>
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {t(copy.noteKey)}
         </Typography>

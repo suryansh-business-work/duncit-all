@@ -93,11 +93,17 @@ const line = (over: Partial<CartLine> = {}): CartLine => ({
   ...over,
 });
 
+const openBilling = () => fireEvent.press(screen.getByTestId('checkout-row-billing'));
+/** The coupon box lives in the sheet its row opens. */
+const openCoupon = () => fireEvent.press(screen.getByTestId('checkout-row-coupon'));
+
 function fill() {
+  openBilling();
   fireEvent.changeText(screen.getByTestId('field-line1'), '12 Main Street');
   fireEvent.changeText(screen.getByTestId('field-city'), 'Pune');
   fireEvent.changeText(screen.getByTestId('field-state'), 'Maharashtra');
   fireEvent.changeText(screen.getByTestId('field-pincode'), '411001');
+  fireEvent.press(screen.getByTestId('checkout-sheet-billing-close'));
 }
 
 const baseHook = (overrides: Record<string, unknown> = {}) => ({
@@ -231,6 +237,7 @@ describe('ProductCheckoutScreen', () => {
     // The address picker appears with the default pre-selected …
     await waitFor(() => expect(screen.getByTestId('checkout-address-field')).toBeOnTheScreen());
     // … and its address prefills the billing/delivery form (incl. pincode).
+    openBilling();
     await waitFor(() => expect(screen.getByTestId('field-line1').props.value).toBe('12 MG Road'));
     expect(screen.getByTestId('field-pincode').props.value).toBe('411001');
   });
@@ -241,6 +248,7 @@ describe('ProductCheckoutScreen', () => {
     });
     renderWithProviders(<ProductCheckoutScreen />);
     // Prefill still runs (line1 filled) while name/country take their fallbacks.
+    openBilling();
     await waitFor(() => expect(screen.getByTestId('field-line1').props.value).toBe('12 MG Road'));
   });
 
@@ -248,12 +256,14 @@ describe('ProductCheckoutScreen', () => {
     mockedCheckout.mockReturnValue(baseHook({ initialValues: undefined }));
     (graphqlRequest as jest.Mock).mockResolvedValue({ myAddresses: [savedAddress] });
     renderWithProviders(<ProductCheckoutScreen />);
+    openBilling();
     await waitFor(() => expect(screen.getByTestId('field-line1').props.value).toBe('12 MG Road'));
   });
 
   it('shows a spinner in the contact card while the profile is still loading', () => {
     mockedCheckout.mockReturnValue(baseHook({ isLoading: true, me: null }));
     renderWithProviders(<ProductCheckoutScreen />);
+    fireEvent.press(screen.getByTestId('checkout-row-contact'));
     expect(screen.getByTestId('checkout-contact-loading')).toBeOnTheScreen();
   });
 
@@ -446,6 +456,7 @@ describe('ProductCheckoutScreen', () => {
       currency_symbol: '₹',
     });
     renderWithProviders(<ProductCheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'TEN');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     // Preview base = product subtotal (200), never subtotal + shipping (260).
@@ -475,6 +486,7 @@ describe('ProductCheckoutScreen', () => {
       currency_symbol: '₹',
     });
     renderWithProviders(<ProductCheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'FREESHIP');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() => expect(screen.getByTestId('coupon-total')).toBeOnTheScreen());
@@ -490,6 +502,7 @@ describe('ProductCheckoutScreen', () => {
 
   it('ignores an empty coupon code', () => {
     renderWithProviders(<ProductCheckoutScreen />);
+    openCoupon();
     fireEvent.press(screen.getByTestId('coupon-apply'));
     expect(previewCoupon).not.toHaveBeenCalled();
   });
@@ -509,6 +522,7 @@ describe('ProductCheckoutScreen', () => {
         currency_symbol: '₹',
       });
     renderWithProviders(<ProductCheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'BAD');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() =>

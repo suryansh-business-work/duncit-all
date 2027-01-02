@@ -27,9 +27,11 @@ export function VenueFeedbackScreen() {
   const { data, loading, reload } = useMyVenueFeedback(venueId);
   const firstVisit = data?.eligible[0];
 
+  // The form owns its scroll and pinned Send; the other states scroll here.
+  let form;
   let body;
   if (data && firstVisit) {
-    body = (
+    form = (
       <VenueFeedbackForm data={data} firstVisitId={firstVisit.experience_id} onSaved={reload} />
     );
   } else if (data) {
@@ -54,16 +56,18 @@ export function VenueFeedbackScreen() {
 
   return (
     <StackScreen title={t('venueFeedback.form.title')} testID="venue-feedback-screen">
-      <RefreshScrollView
-        flex={1}
-        contentContainerStyle={{
-          padding: 16,
-          paddingHorizontal: spacing.screen,
-          paddingBottom: 32,
-        }}
-      >
-        {body}
-      </RefreshScrollView>
+      {form ?? (
+        <RefreshScrollView
+          flex={1}
+          contentContainerStyle={{
+            padding: 16,
+            paddingHorizontal: spacing.screen,
+            paddingBottom: 32,
+          }}
+        >
+          {body}
+        </RefreshScrollView>
+      )}
     </StackScreen>
   );
 }

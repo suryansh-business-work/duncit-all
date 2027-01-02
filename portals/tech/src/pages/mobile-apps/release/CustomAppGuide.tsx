@@ -33,7 +33,7 @@ export default function CustomAppGuide({ app }: Readonly<{ app: MobileApp }>) {
       <Stack spacing={1}>
         <List dense disablePadding component="ol" sx={{ pl: 2.5, listStyleType: 'decimal' }}>
           {STEPS.map((key) => (
-            <ListItem key={key} disableGutters sx={{ display: 'list-item', py: 0.25 }}>
+            <ListItem key={key} disableGutters sx={{ display: 'list-item', py: 0.5 }}>
               <ListItemText primary={t(key)} />
             </ListItem>
           ))}

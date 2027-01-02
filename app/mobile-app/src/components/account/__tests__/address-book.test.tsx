@@ -66,6 +66,10 @@ describe('AddressBookSection', () => {
     await waitFor(() => expect(screen.getByText('Home')).toBeOnTheScreen());
     expect(screen.getByText('Default')).toBeOnTheScreen();
     expect(screen.getByText('Office')).toBeOnTheScreen();
+    expect(screen.getByTestId('address-receiver-a1')).toHaveTextContent('Riya · 9876543210');
+    expect(screen.getByTestId('address-book-bar')).toContainElement(
+      screen.getByTestId('address-add'),
+    );
 
     await act(async () => {
       fireEvent.press(screen.getByTestId('address-delete-a2'));
@@ -74,6 +78,13 @@ describe('AddressBookSection', () => {
       JSON.stringify(c[0]).includes('MobileDeleteMyAddress'),
     );
     expect(deleteCall![1]).toEqual({ id: 'a2' });
+  });
+
+  it('leaves out the receiver line for an address with no name or phone', async () => {
+    mockRequest.mockResolvedValue({ myAddresses: [address({ name: '', phone: '' })] });
+    renderWithProviders(<AddressBookSection />);
+    await waitFor(() => expect(screen.getByText('Home')).toBeOnTheScreen());
+    expect(screen.queryByTestId('address-receiver-a1')).toBeNull();
   });
 
   it('adds a new address through the RHF+Zod sheet (validation first)', async () => {
@@ -176,6 +187,17 @@ describe('AddressBookSection', () => {
       />,
     );
     fireEvent.press(screen.getByTestId('address-save'));
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('closes the sheet from its close button without saving', () => {
+    const onCancel = jest.fn();
+    const onSubmit = jest.fn();
+    renderWithProviders(
+      <AddressFormSheet open title="Add address" onCancel={onCancel} onSubmit={onSubmit} />,
+    );
+    fireEvent.press(screen.getByTestId('address-close'));
+    expect(onCancel).toHaveBeenCalledTimes(1);
     expect(onSubmit).not.toHaveBeenCalled();
   });
 

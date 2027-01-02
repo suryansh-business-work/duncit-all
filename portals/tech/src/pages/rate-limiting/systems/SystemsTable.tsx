@@ -13,7 +13,7 @@ const getRowId = (row: RateLimitSystemRow) => row.id;
 const searchOf = (row: RateLimitSystemRow) => `${row.label} ${row.app} ${row.surface}`;
 
 const renderLabel = (row: RateLimitSystemRow) => (
-  <Stack sx={{ gap: 0.25 }}>
+  <Stack sx={{ gap: 0.5 }}>
     <Typography variant="body2" sx={{ fontWeight: 600 }}>
       {row.label || row.app}
     </Typography>

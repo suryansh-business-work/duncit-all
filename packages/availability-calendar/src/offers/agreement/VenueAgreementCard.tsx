@@ -55,7 +55,7 @@ export default function VenueAgreementCard({ agreement }: Readonly<Props>) {
 
   return (
     <Paper component="section" variant="outlined" aria-labelledby={headingId} sx={{ p: 1.5 }} data-testid="venue-agreement">
-      <Stack spacing={1.25}>
+      <Stack spacing={1.5}>
         <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
           <HandshakeOutlinedIcon color="success" fontSize="small" aria-hidden />
           <Typography id={headingId} component="h3" variant="subtitle1" sx={{ fontWeight: 800, flex: 1 }}>

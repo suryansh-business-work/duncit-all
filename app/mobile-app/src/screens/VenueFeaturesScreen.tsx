@@ -4,11 +4,12 @@ import { spacing } from '@duncit/auth-tokens';
 import { venueFeatureSections } from '@duncit/utils';
 
 import { EmptyState } from '@/components/EmptyState';
+import { GroupLabel } from '@/components/GroupLabel';
+import { RowGroup } from '@/components/host-manage/RowGroup';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
 import { FeatureSwitch } from '@/components/studio-options/FeatureSwitch';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useFeatureFlag, usePublicFeatureFlags } from '@/hooks/useFeatureFlag';
 import { useHiddenVenueOptions } from '@/hooks/useHiddenVenueOptions';
 import { useMe } from '@/hooks/useMe';
@@ -57,19 +58,20 @@ function Features() {
         </Text>
       ) : null}
       {sections.map((section) => (
-        <SurfaceCard key={section.key} gap={12}>
-          <Text role="heading" fontSize={17} fontWeight="700" color="$color">
-            {t(`studioMenu.group.${section.key}`)}
-          </Text>
-          {section.rows.map((row) => (
-            <FeatureSwitch
-              key={row.item.key}
-              row={row}
-              disabled={saving}
-              onChange={(shown) => fireAndForget(change(row.item.key, shown))}
-            />
-          ))}
-        </SurfaceCard>
+        <YStack key={section.key} gap={8}>
+          <GroupLabel title={t(`studioMenu.group.${section.key}`)} />
+          <RowGroup testID={`venue-features-group-${section.key}`}>
+            {section.rows.map((row) => (
+              <YStack key={row.item.key} paddingHorizontal={16} paddingVertical={10}>
+                <FeatureSwitch
+                  row={row}
+                  disabled={saving}
+                  onChange={(shown) => fireAndForget(change(row.item.key, shown))}
+                />
+              </YStack>
+            ))}
+          </RowGroup>
+        </YStack>
       ))}
     </>
   );

@@ -105,7 +105,7 @@ export function StackScreen({
           {/* As wide as the back button, so the title sits in the true middle. */}
           {centred && !right ? <XStack width={40} /> : null}
         </XStack>
-        <KeyboardScreen>{children}</KeyboardScreen>
+        <KeyboardScreen rise>{children}</KeyboardScreen>
       </SafeAreaView>
     </YStack>
   );

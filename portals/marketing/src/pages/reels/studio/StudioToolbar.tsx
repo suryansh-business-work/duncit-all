@@ -60,7 +60,7 @@ export default function StudioToolbar({ project, checks, onEditDetails, onTool, 
       titleNoWrap
       backTo="/studio/reels"
       backAriaLabel={t('ai.reels.studio.back')}
-      sx={{ px: 2, py: 1.25 }}
+      sx={{ px: 2, py: 1.5 }}
       actions={
         <Stack direction="row" sx={{ alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
           <Chip

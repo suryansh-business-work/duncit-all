@@ -1,42 +1,33 @@
+import type { LayoutChangeEvent } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 
-import { SurfaceCard } from '@/components/SurfaceCard';
+import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedBottomBar } from '@/components/PinnedBottomBar';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 
-/** Primary "Start a conversation" CTA → real-time agent chat. RN twin of mWeb's
- * StartConversation. */
-export function StartConversation({ onPress }: Readonly<{ onPress: () => void }>) {
+/** Primary "Start a conversation" action, pinned to the foot → real-time agent
+ * chat. RN twin of mWeb's StartConversation. */
+export function StartConversation({
+  onPress,
+  onLayout,
+}: Readonly<{ onPress: () => void; onLayout: (event: LayoutChangeEvent) => void }>) {
   const { t } = useTranslation();
-  const { onPrimary, muted } = useThemeColors();
+  const { onPrimary } = useThemeColors();
   return (
-    <SurfaceCard
-      testID="support-start-chat"
-      role="button"
-      tabIndex={0}
-      aria-label={t('mweb.common.startAConversationWithSupport')}
-      onPress={onPress}
-      flexDirection="row"
-      alignItems="center"
-      gap={12}
-      pressStyle={PRESS_STYLE.surface}
-    >
-      <YStack
-        width={44}
-        height={44}
-        borderRadius={22}
-        alignItems="center"
-        justifyContent="center"
-        backgroundColor="$primary"
-      >
-        <MaterialIcons name="chat-bubble-outline" size={20} color={onPrimary} />
+    <PinnedBottomBar testID="support-start-bar" onLayout={onLayout}>
+      <YStack flex={1}>
+        <DuncitButton
+          testID="support-start-chat"
+          label={t('mweb.common.startAConversation')}
+          accessibilityLabel={t('mweb.common.startAConversationWithSupport')}
+          icon={<MaterialIcons name="forum" size={20} color={onPrimary} />}
+          size="lg"
+          fullWidth
+          onPress={onPress}
+        />
       </YStack>
-      <Text flex={1} fontSize={15} fontWeight="600" color="$color">
-        {t('mweb.common.startAConversation')}
-      </Text>
-      <MaterialIcons name="chevron-right" size={22} color={muted} />
-    </SurfaceCard>
+    </PinnedBottomBar>
   );
 }

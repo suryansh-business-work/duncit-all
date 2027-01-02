@@ -1,6 +1,7 @@
 import { Text, XStack, YStack } from 'tamagui';
 import { STUDIO_BAR_PATTERN, studioBarHeight, type StudioTrendBar } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { useDateFormat } from '@/hooks/useDateFormat';
 
 interface Props {
@@ -33,7 +34,7 @@ export function TrendBars({ bars, format, testID, height = 150 }: Readonly<Props
       role="img"
       aria-label={summary}
       height={height}
-      gap={6}
+      gap={spacing.sm}
       alignItems="flex-end"
     >
       {named.map((bar) => {

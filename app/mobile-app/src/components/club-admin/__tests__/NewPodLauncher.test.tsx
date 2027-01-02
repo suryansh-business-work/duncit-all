@@ -26,6 +26,14 @@ describe('NewPodLauncher', () => {
     expect(screen.queryByTestId('pod-kind-auto')).toBeNull();
   });
 
+  it('draws the empty card with the same door when the list has nothing', () => {
+    renderWithProviders(<NewPodLauncher clubId="c1" emptyText="No pods here" />);
+    expect(screen.getByTestId('club-pods-empty')).toHaveTextContent(/No pods here/);
+    expect(screen.queryByTestId('club-pods-new')).toBeNull();
+    fireEvent.press(screen.getByTestId('club-pods-empty-action'));
+    expect(mockNavigate).toHaveBeenCalledWith('ClubPodEditor', { clubId: 'c1' });
+  });
+
   it('asks Normal Pod or Auto Pod first, with the same words as mWeb', () => {
     mockAutoPods = true;
     renderWithProviders(<NewPodLauncher clubId="c1" />);

@@ -1,6 +1,8 @@
 import { useQuery } from '@apollo/client/react';
-import { Alert, Box, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Box, CircularProgress, Stack } from '@mui/material';
+import MilitaryTechIcon from '@mui/icons-material/MilitaryTechRounded';
 import { sortBadgeProgress } from '@duncit/utils';
+import EmptyState from '../../components/EmptyState';
 import TwoToneHeading from '../../components/TwoToneHeading';
 import BadgeProgressCard from './BadgeProgressCard';
 import { MY_BADGE_PROGRESS, type MyBadgeProgressData } from './queries';
@@ -36,9 +38,7 @@ export default function BadgesPage() {
     body = <Alert severity="error" data-testid="badges-error">{t('mweb.badges.loadError')}</Alert>;
   } else if (rows.length === 0) {
     body = (
-      <Typography variant="body2" sx={{ color: 'text.secondary' }} data-testid="badges-empty">
-        {t('mweb.badges.empty')}
-      </Typography>
+      <EmptyState testId="badges-empty" icon={<MilitaryTechIcon />} title={t('mweb.badges.empty')} />
     );
   } else {
     body = (

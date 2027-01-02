@@ -4788,6 +4788,10 @@ export const MWEB_BUNDLE: NestedCatalogue = {
     },
     addressBook: {
       addressBook: 'Address Book',
+      editAddress: 'Edit address',
+      saveHint: 'Save delivery addresses here to pick them quickly at checkout.',
+      editNamed: 'Edit {label}',
+      deleteNamed: 'Delete {label}',
     },
     ads: {
       learnMore: 'Learn more',
@@ -5703,8 +5707,10 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       avgPrice: 'Avg price',
       ecommStudio: 'ecomm Studio',
       inStock: 'In stock',
+      noProductsInCatalogue: 'No products in the catalogue yet.',
       productFeaturesAreNotAvailableRight: 'Product features are not available right now.',
       products: 'Products',
+      stockByProduct: 'Stock by product',
     },
     commPreference: {
       title: 'Communication Preferences',

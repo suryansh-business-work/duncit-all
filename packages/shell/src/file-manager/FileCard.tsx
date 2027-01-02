@@ -39,7 +39,7 @@ export default function FileCard({ file, selected, onToggle, onOpen, onCopy }: R
           zIndex: 1,
           bgcolor: 'background.paper',
           borderRadius: 1,
-          p: 0.25,
+          p: 0.5,
         }}
         slotProps={{
           input: { 'aria-label': `Select ${file.name}` }

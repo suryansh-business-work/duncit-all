@@ -98,14 +98,14 @@ export default function SlotCalendar({
   }
 
   return (
-    <Stack spacing={1.25} data-testid="slot-calendar">
+    <Stack spacing={1.5} data-testid="slot-calendar">
       <Box>
         <Typography variant="subtitle2" sx={{
           fontWeight: 800
         }}>
           {labels.date}
           {required && (
-            <Box component="span" sx={{ color: 'error.main', ml: 0.25 }}>
+            <Box component="span" sx={{ color: 'error.main', ml: 0.5 }}>
               *
             </Box>
           )}
@@ -154,7 +154,7 @@ export default function SlotCalendar({
           variant="subtitle2"
           sx={{
             fontWeight: 800,
-            mb: 0.75
+            mb: 1
           }}>
           {labels.availableSlots}
         </Typography>

@@ -50,7 +50,7 @@ export default function BankAccountCard({ item, onChanged, onError }: Readonly<P
   return (
     <VerificationCardShell item={item}>
       {summary ? (
-        <Typography variant="body2" sx={{ mt: 0.75 }} data-testid="verification-bank-summary">
+        <Typography variant="body2" sx={{ mt: 1 }} data-testid="verification-bank-summary">
           {t('verification.bankOnFile')}: {summary}
         </Typography>
       ) : null}

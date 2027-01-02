@@ -113,7 +113,7 @@ export default function EmojiPicker({ onPick, disabled }: Readonly<Props>) {
         anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
         transformOrigin={{ vertical: 'bottom', horizontal: 'left' }}
       >
-        <Stack spacing={1} sx={{ p: 1.25, width: 268 }}>
+        <Stack spacing={1} sx={{ p: 1.5, width: 268 }}>
           {GROUPS.map((group) => (
             <Box key={group.name}>
               <Typography
@@ -126,7 +126,7 @@ export default function EmojiPicker({ onPick, disabled }: Readonly<Props>) {
                 }}>
                 {t(group.titleKey)}
               </Typography>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.25 }}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
                 {group.emoji.map((emoji) => (
                   <DuncitIconButton
                     key={emoji}

@@ -18,7 +18,6 @@ export function SignOutButton() {
       testID="studio-gate-sign-out"
       label={t('studioApp.gate.signOut')}
       variant="ghost"
-      tone="neutral"
       onPress={() => fireAndForget(logout())}
     />
   );

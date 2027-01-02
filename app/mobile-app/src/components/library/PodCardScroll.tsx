@@ -1,8 +1,8 @@
 import { useWindowDimensions } from 'react-native';
-import { Text } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
 import { RiseItem } from '@/animations/RiseItem';
+import { EmptyState } from '@/components/EmptyState';
 import { PodCard } from '@/components/home/PodCard';
 import { ListSkeleton } from '@/components/Skeleton';
 import type { SavedPod } from '@/hooks/useSavedPods';
@@ -44,16 +44,7 @@ export function PodCardScroll({
       }}
     >
       {pods.length === 0 ? (
-        <Text
-          testID={`${testID}-empty`}
-          role="status"
-          textAlign="center"
-          fontSize={13}
-          color="$muted"
-          paddingVertical={40}
-        >
-          {emptyText}
-        </Text>
+        <EmptyState icon="bookmark-border" title={emptyText} testID={`${testID}-empty`} />
       ) : (
         pods.map((pod, index) => (
           <RiseItem key={pod.id} index={index}>

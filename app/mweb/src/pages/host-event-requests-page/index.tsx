@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { Alert, Box, InputAdornment, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Box, Stack, Typography } from '@mui/material';
 import EventNoteRoundedIcon from '@mui/icons-material/EventNoteRounded';
-import SearchIcon from '@mui/icons-material/Search';
 import { DuncitButton } from '@duncit/buttons';
 import { fireAndForget, logs } from '@duncit/logs';
 import { Loader, useDebouncedValue } from '@duncit/ui';
@@ -9,6 +8,7 @@ import { parseApiError } from '@duncit/utils';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { useTranslation } from '../../i18n/useTranslation';
 import LoadErrorAlert from '../banner-kit-page/LoadErrorAlert';
+import StudioSearchField from '../studio-options/StudioSearchField';
 import HostEventRequestCard from './HostEventRequestCard';
 import HostEventRequestCountTiles from './HostEventRequestCountTiles';
 import { useHostEventRequests } from './useHostEventRequests';
@@ -32,15 +32,14 @@ export default function HostEventRequestsPage() {
         {t('publicPage.eventRequests.ownerHostSubtitle')}
       </Typography>
       <HostEventRequestCountTiles counts={inbox.counts} failed={inbox.countsFailed} />
-      <TextField
-        size="small"
-        type="search"
-        label={t('publicPage.eventRequests.search')}
+      <StudioSearchField
         value={search}
-        onChange={(event) => setSearch(event.target.value)}
-        slotProps={{
-          htmlInput: { 'data-testid': 'host-event-requests-search' },
-          input: { startAdornment: <InputAdornment position="start"><SearchIcon fontSize="small" aria-hidden /></InputAdornment> },
+        onChange={setSearch}
+        copy={{
+          label: t('publicPage.eventRequests.search'),
+          placeholder: t('publicPage.eventRequests.search'),
+          clear: t('shell.common.clear'),
+          testId: 'host-event-requests-search',
         }}
       />
       {inbox.feedback && (

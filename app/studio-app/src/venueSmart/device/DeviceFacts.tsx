@@ -38,33 +38,32 @@ export function DeviceFacts({ session }: Readonly<{ session: DeviceSession }>) {
     <SurfaceCard testID="device-facts">
       <FactRow
         testID="device-venue"
-        icon="storefront"
         label={t('venueSmart.device.info.venue')}
         value={session.venueName}
       />
       <FactRow
         testID="device-job"
-        icon={role.icon}
+        divided
         label={t('venueSmart.device.info.job')}
         value={t(role.labelKey)}
         detail={t(role.hintKey)}
       />
       <FactRow
         testID="device-name"
-        icon="badge"
+        divided
         label={t('venueSmart.device.info.name')}
         value={session.deviceName}
       />
       <FactRow
         testID="device-status"
-        icon="wifi"
+        divided
         label={t('venueSmart.device.info.status')}
         value={t(statusKey(reachable))}
         lead={<StatusDot reachable={reachable} />}
       />
       <FactRow
         testID="device-last-beat"
-        icon="schedule"
+        divided
         label={t('venueSmart.device.info.lastBeat')}
         value={lastBeatAt ? formatDateTime(lastBeatAt) : t('venueSmart.device.info.never')}
       />

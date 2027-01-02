@@ -109,6 +109,13 @@ describe('GrievanceScreen', () => {
     errors.mockRestore();
   });
 
+  it('pins Submit to the foot of the screen, outside the form card', async () => {
+    renderWithProviders(<GrievanceScreen />);
+    const submit = await screen.findByTestId('grievance-submit');
+    expect(screen.getByTestId('grievance-send-bar')).toContainElement(submit);
+    expect(screen.getByTestId('grievance-form')).not.toContainElement(submit);
+  });
+
   it('files a grievance with no support ticket, and reads the list again', async () => {
     mockTickets = { rows: [], isLoading: false };
     renderWithProviders(<GrievanceScreen />);

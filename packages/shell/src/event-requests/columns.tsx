@@ -48,7 +48,7 @@ export function eventRequestColumns(options: Readonly<EventRequestColumnOptions>
     const offer = row.offer;
     if (!offer && !row.response_note) return null;
     return (
-      <Stack spacing={0.25} sx={{ py: 0.5 }}>
+      <Stack spacing={0.5} sx={{ py: 0.5 }}>
         {offer && (
           <Typography variant="caption" sx={{ fontWeight: 700 }}>
             {t('venuePricing.offer.window', { vars: { when: formatDateTime(new Date(offer.start_at)), pax: offer.pax } })}

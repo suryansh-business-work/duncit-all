@@ -37,67 +37,56 @@ const listMock = (addresses: unknown[]) => ({
   result: { data: { myAddresses: addresses } },
 });
 
+function renderPicker(addresses: unknown[], onPick = vi.fn()) {
+  const view = render(
+    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[listMock(addresses), listMock(addresses)]}>
+      <SavedAddressPicker onPick={onPick} />
+    </MockedProvider>,
+  );
+  return { ...view, onPick };
+}
+
 describe('SavedAddressPicker', () => {
   it('renders nothing while the address book is empty', async () => {
-    const { container } = render(
-      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[listMock([]), listMock([])]}>
-        <SavedAddressPicker onPick={vi.fn()} />
-      </MockedProvider>,
-    );
-    await waitFor(() =>
-      expect(container.querySelector('.MuiTextField-root')).not.toBeInTheDocument(),
-    );
+    const { container } = renderPicker([]);
+    await waitFor(() => expect(container).toBeEmptyDOMElement());
   });
 
-  it('renders a saved-address dropdown once addresses load', async () => {
-    render(
-      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[listMock([home, work]), listMock([home, work])]}>
-        <SavedAddressPicker onPick={vi.fn()} />
-      </MockedProvider>,
-    );
-    expect(await screen.findByLabelText('Deliver to a saved address')).toBeInTheDocument();
-  });
+  it('shows the default address as the selected card and fires onPick with it', async () => {
+    const { onPick } = renderPicker([home, work]);
 
-  it('auto-selects the default address on load and fires onPick with it', async () => {
-    const onPick = vi.fn();
-    render(
-      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[listMock([home, work]), listMock([home, work])]}>
-        <SavedAddressPicker onPick={onPick} />
-      </MockedProvider>,
-    );
-
-    await screen.findByLabelText('Deliver to a saved address');
+    const current = await screen.findByTestId('checkout-address-current');
+    expect(screen.getByRole('heading', { name: 'Deliver to' })).toBeInTheDocument();
+    expect(current).toHaveTextContent('Home (default)12 Baker Street, Mumbai');
+    expect(current).toHaveAttribute('aria-pressed', 'true');
     await waitFor(() => expect(onPick).toHaveBeenCalled());
-    const first = onPick.mock.calls[0][0] as UserAddress;
-    expect(first.id).toBe('a1');
-    // The default shows pre-selected in the field.
-    expect(screen.getByRole('combobox')).toHaveTextContent(
-      'Home (default) — 12 Baker Street, Mumbai',
-    );
+    expect((onPick.mock.calls[0][0] as UserAddress).id).toBe('a1');
   });
 
-  it('re-fires onPick with the chosen address when the buyer picks another', async () => {
-    const onPick = vi.fn();
-    render(
-      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[listMock([home, work]), listMock([home, work])]}>
-        <SavedAddressPicker onPick={onPick} />
-      </MockedProvider>,
-    );
+  it('opens the address sheet and re-fires onPick with the chosen address', async () => {
+    const { onPick } = renderPicker([home, work]);
 
-    await screen.findByLabelText('Deliver to a saved address');
-    fireEvent.mouseDown(screen.getByRole('combobox'));
+    fireEvent.click(await screen.findByRole('button', { name: /Choose a saved address/ }));
+    const sheet = screen.getByRole('dialog', { name: /^Select address/ });
+    const second = within(sheet).getByTestId('checkout-address-option-a2');
+    expect(second).toHaveTextContent('Work99 Tech Park, Pune');
+    expect(second).toHaveAttribute('aria-pressed', 'false');
+    expect(within(sheet).getByTestId('checkout-address-option-a1')).toHaveAttribute('aria-pressed', 'true');
 
-    const listbox = await screen.findByRole('listbox');
-    const options = within(listbox).getAllByRole('option');
-    // default suffix rendered only for the default address
-    expect(options[0]).toHaveTextContent('Home (default) — 12 Baker Street, Mumbai');
-    expect(options[1]).toHaveTextContent('Work — 99 Tech Park, Pune');
+    fireEvent.click(second);
 
-    fireEvent.click(options[1]);
+    await waitFor(() => expect((onPick.mock.calls.at(-1)?.[0] as UserAddress).id).toBe('a2'));
+    expect(screen.getByTestId('checkout-address-current')).toHaveTextContent('Work');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
 
-    const calls = onPick.mock.calls;
-    const picked = calls[calls.length - 1][0] as UserAddress;
-    expect(picked.id).toBe('a2');
-    expect(picked.label).toBe('Work');
+  it('opens the sheet from the selected card too, and closes without a new pick', async () => {
+    const { onPick } = renderPicker([home, work]);
+
+    fireEvent.click(await screen.findByTestId('checkout-address-current'));
+    await waitFor(() => expect(onPick).toHaveBeenCalledTimes(1));
+    fireEvent.click(screen.getByTestId('checkout-sheet-address-close'));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(onPick).toHaveBeenCalledTimes(1);
   });
 });

@@ -4,7 +4,7 @@ import CallMadeRoundedIcon from '@mui/icons-material/CallMadeRounded';
 import CallReceivedRoundedIcon from '@mui/icons-material/CallReceivedRounded';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import { coinAmountText, coinLedgerLabelKey } from '@duncit/utils';
-import SectionHeader from '../../components/SectionHeader';
+import GroupLabel from '../../components/GroupLabel';
 import { coinGold } from '../../theme/coinGold';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -86,7 +86,7 @@ export default function CoinHistoryList({ transactions }: Readonly<Props>) {
 
   return (
     <Stack data-testid="coin-history-list" spacing={1.25}>
-      <SectionHeader testId="coin-history-list-header" title={t('mweb.coin.historyTitle')} />
+      <GroupLabel testId="coin-history-list-header" title={t('mweb.coin.historyTitle')} />
       <Card sx={{ px: 2, py: 0.5 }}>
         {transactions.length === 0 ? (
           <Typography data-testid="coin-history-empty" variant="body2" sx={{ color: 'text.secondary', py: 1.5 }}>

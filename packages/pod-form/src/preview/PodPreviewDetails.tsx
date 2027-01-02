@@ -21,7 +21,7 @@ function StatBox({ caption, value }: Readonly<{ caption: string; value: string }
     <Box
       sx={{
         flex: 1,
-        p: 1.2,
+        p: 1.5,
         borderRadius: '16px',
         bgcolor: (theme) => alpha(theme.palette.text.primary, 0.06),
       }}

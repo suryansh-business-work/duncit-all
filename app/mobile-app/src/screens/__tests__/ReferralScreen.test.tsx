@@ -53,6 +53,12 @@ describe('ReferralScreen', () => {
     expect(screen.getByTestId('referral-gift')).toHaveTextContent('₹100 off your next pod');
     expect(screen.getByTestId('referral-coins')).toBeOnTheScreen();
     expect(screen.getByTestId('referral-empty')).toBeOnTheScreen();
+    expect(screen.getByTestId('referral-friends-title')).toHaveTextContent(
+      'Friends you referred (0)',
+    );
+    expect(screen.getByTestId('referral-share-bar')).toContainElement(
+      screen.getByTestId('referral-share'),
+    );
     // The friend-code box is gone: a code is redeemed only at signup.
     expect(screen.queryByTestId('referral-code-input')).toBeNull();
 
@@ -123,6 +129,8 @@ describe('ReferralScreen', () => {
     );
     renderWithProviders(<ReferralScreen />);
     expect(screen.getByTestId('referral-referred-by')).toBeOnTheScreen();
+    // Nothing to promise — no coins, no gift — so no empty reward card.
+    expect(screen.queryByTestId('referral-hero')).toBeNull();
     expect(screen.queryByTestId('referral-gift')).toBeNull();
     expect(screen.queryByTestId('referral-coins')).toBeNull();
     expect(screen.queryByTestId('referral-empty')).toBeNull();

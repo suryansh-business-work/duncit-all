@@ -50,11 +50,11 @@ export default function AskDuncitKnowledgeForm({ formId, initialValues, onSubmit
         control={control}
         name="audience_roles"
         render={({ field }) => (
-          <Stack spacing={0.75}>
+          <Stack spacing={1}>
             <Typography id="ask-duncit-audience" variant="subtitle2" sx={{ color: 'text.secondary' }}>
               {t('ai.askDuncit.knowledge.audience')}
             </Typography>
-            <Stack direction="row" useFlexGap role="group" aria-labelledby="ask-duncit-audience" sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+            <Stack direction="row" useFlexGap role="group" aria-labelledby="ask-duncit-audience" sx={{ flexWrap: 'wrap', gap: 1 }}>
               {ROLE_KEYS.map((role) => {
                 const on = field.value.includes(role);
                 return (

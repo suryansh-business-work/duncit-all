@@ -13,7 +13,7 @@ const getRowId = (row: SslCertificate) => row.name;
 const searchOf = (row: SslCertificate) => `${row.name} ${row.domains.join(' ')} ${row.key_type} ${row.issuer ?? ''}`;
 
 const renderName = (row: SslCertificate, t: Translate) => (
-  <Stack sx={{ gap: 0.25, py: 0.5 }}>
+  <Stack sx={{ gap: 0.5, py: 0.5 }}>
     <Typography variant="body2" sx={{ fontWeight: 600 }}>
       {row.name}
     </Typography>

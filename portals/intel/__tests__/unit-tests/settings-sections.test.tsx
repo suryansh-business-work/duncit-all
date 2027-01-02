@@ -183,4 +183,42 @@ describe('Settings sections', () => {
     save();
     await waitFor(() => expect(state.save).toHaveBeenCalledWith('openai', { env_entry_id: 'e1' }));
   });
+
+  const describes = (name: RegExp, hint: string) => expect(screen.getByLabelText(name)).toHaveAccessibleDescription(`intel.settings.${hint}`);
+
+  it('General and Embeddings say what each field does', () => {
+    renderWithProviders(<GeneralSection />);
+    describes(/intel.settings.general.appTitle/, 'general.appTitleHint');
+    describes(/intel.settings.general.description/, 'general.descriptionHint');
+    renderWithProviders(<EmbeddingsSection />);
+    describes(/intel.settings.embeddings.chunkChars/, 'embeddings.chunkCharsHint');
+    describes(/intel.settings.embeddings.chunkOverlap/, 'embeddings.chunkOverlapHint');
+  });
+
+  it('Access, Security and Media say what each limit does', () => {
+    renderWithProviders(<AccessSection />);
+    for (const field of screen.getAllByRole('combobox', { name: /intel.settings.access.environments/ })) {
+      expect(field).toHaveAccessibleDescription('intel.settings.access.environmentsHint');
+    }
+    for (const field of screen.getAllByRole('combobox', { name: /intel.settings.access.sources/ })) {
+      expect(field).toHaveAccessibleDescription('intel.settings.access.sourcesHint');
+    }
+    for (const field of screen.getAllByLabelText(/intel.settings.access.perDay/)) {
+      expect(field).toHaveAccessibleDescription('intel.settings.access.perDayHint');
+    }
+    renderWithProviders(<SecuritySection />);
+    describes(/intel.settings.security.expiry/, 'security.expiryHint');
+    describes(/intel.settings.security.perMinute/, 'security.perMinuteHint');
+    renderWithProviders(<MediaSection />, { mocks: [modelOptions('VISION', 'gpt-4o', [modelView({ id: 'gpt-4o' })])] });
+    expect(screen.getByRole('combobox', { name: /intel.settings.media.types/ })).toHaveAccessibleDescription('intel.settings.media.typesHint');
+    expect(screen.getByRole('switch', { name: 'intel.settings.media.extractPdf' })).toHaveAccessibleDescription('intel.settings.media.extractPdfHint');
+    expect(screen.getByRole('combobox', { name: /intel.settings.media.defaultVisibility/ })).toHaveAccessibleDescription('intel.settings.media.defaultVisibilityHint');
+  });
+
+  it('AI Models explains the rows and the answer limits', () => {
+    renderWithProviders(<ModelsSection />, { mocks: [modelOptions('CHAT', 'gpt-4o', [modelView({ id: 'gpt-4o' }), modelView({ id: 'gpt-4o-mini' })])] });
+    expect(screen.getByText('intel.settings.models.rowsHint')).toBeInTheDocument();
+    describes(/intel.settings.chat.maxTokens/, 'chat.maxTokensHint');
+    describes(/intel.settings.chat.historyTurns/, 'chat.historyTurnsHint');
+  });
 });

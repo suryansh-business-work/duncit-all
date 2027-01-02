@@ -65,10 +65,13 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 
+const openActions = () => fireEvent.click(screen.getByTestId('club-pod-actions-open-p1'));
+
 describe('ClubPodActions', () => {
   const actions = (p: ClubAdminPodRow) => {
     const handlers = { onActivity: vi.fn(), onRequestChange: vi.fn(), onDelete: vi.fn() };
     inRouter(<ClubPodActions pod={p} podsPath="/clubs/c1/pods" {...handlers} />);
+    openActions();
     return handlers;
   };
 
@@ -77,12 +80,20 @@ describe('ClubPodActions', () => {
     expect(screen.getByTestId('club-pod-actions-details-p1')).toHaveAttribute('href', '/clubs/c1/pods/p1');
     expect(screen.getByTestId('club-pod-actions-attendance-p1')).toHaveAttribute('href', '/host/pod/p1/attendance');
     expect(screen.getByTestId('club-pod-actions-edit-p1')).toHaveAttribute('href', '/clubs/c1/pods/p1/edit');
-    fireEvent.click(screen.getByTestId('club-pod-actions-activity-p1'));
-    fireEvent.click(screen.getByTestId('club-pod-actions-change-p1'));
-    fireEvent.click(screen.getByTestId('club-pod-actions-delete-p1'));
+    // The sheet closes on every pick, so each one is opened afresh.
+    for (const key of ['activity', 'change', 'delete']) {
+      openActions();
+      fireEvent.click(screen.getByTestId(`club-pod-actions-${key}-p1`));
+    }
     expect(handlers.onActivity).toHaveBeenCalledTimes(1);
     expect(handlers.onRequestChange).toHaveBeenCalledTimes(1);
     expect(handlers.onDelete).toHaveBeenCalledTimes(1);
+  });
+
+  it('follows a link row to its page', () => {
+    actions(pod());
+    fireEvent.click(screen.getByTestId('club-pod-actions-edit-p1'));
+    expect(screen.getByTestId('where')).toHaveTextContent('/clubs/c1/pods/p1/edit');
   });
 
   it('hides attendance for a draft pod', () => {
@@ -116,7 +127,10 @@ describe('ClubPodRow', () => {
     expect(el).toHaveTextContent('3 / 4');
     expect(el).toHaveTextContent('250');
     expect(screen.getByTestId('club-pod-row-p1-status')).toBeInTheDocument();
-    expect(screen.getAllByTestId('fact-line')).toHaveLength(4);
+    expect(screen.getByTestId('club-pod-row-p1-attendees')).toHaveTextContent(`2${fallbackT('mweb.studioPods.attendees')}`);
+    expect(screen.getByTestId('club-pod-row-p1-spots')).toHaveTextContent(`10${fallbackT('mweb.studioPods.spots')}`);
+    expect(screen.getByTestId('club-pod-row-p1-attended')).toHaveTextContent(`3 / 4${fallbackT('mweb.studioPods.attended')}`);
+    expect(screen.getByTestId('club-pod-row-p1-ticket')).toHaveTextContent(fallbackT('mweb.studioPods.ticket'));
   });
 
   it('says nobody scanned instead of a confident zero, and shows Free with no place', () => {
@@ -130,9 +144,10 @@ describe('ClubPodRow', () => {
   it('passes its own pod to the action handlers', () => {
     const p = pod();
     const handlers = row(p);
-    fireEvent.click(screen.getByTestId('club-pod-actions-activity-p1'));
-    fireEvent.click(screen.getByTestId('club-pod-actions-change-p1'));
-    fireEvent.click(screen.getByTestId('club-pod-actions-delete-p1'));
+    for (const key of ['activity', 'change', 'delete']) {
+      openActions();
+      fireEvent.click(screen.getByTestId(`club-pod-actions-${key}-p1`));
+    }
     expect(handlers.onActivity).toHaveBeenCalledWith(p);
     expect(handlers.onRequestChange).toHaveBeenCalledWith(p);
     expect(handlers.onDelete).toHaveBeenCalledWith(p);
@@ -161,6 +176,15 @@ describe('CreatePodLauncher', () => {
     h.flag.mockReturnValue(false);
     launcher();
     fireEvent.click(screen.getByTestId('club-pods-page-new'));
+    expect(screen.getByTestId('where')).toHaveTextContent('/clubs/c1/pods/new');
+  });
+
+  it('draws the empty card with the same door when the list has nothing', () => {
+    h.flag.mockReturnValue(false);
+    inRouter(<CreatePodLauncher clubId="c1" normalTo="/clubs/c1/pods/new" emptyText="No pods here" />);
+    expect(screen.getByTestId('club-pods-empty')).toHaveTextContent('No pods here');
+    expect(screen.queryByTestId('club-pods-page-new')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('club-pods-empty-action'));
     expect(screen.getByTestId('where')).toHaveTextContent('/clubs/c1/pods/new');
   });
 

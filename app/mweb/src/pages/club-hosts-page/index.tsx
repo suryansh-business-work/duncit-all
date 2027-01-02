@@ -62,6 +62,7 @@ export default function ClubHostsPage() {
         testId="club-hosts-search"
       />
       <PagedListBody
+        separate
         loading={list.loading}
         error={list.error}
         count={list.rows.length}

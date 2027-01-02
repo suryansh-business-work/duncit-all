@@ -31,6 +31,8 @@ describe('DashboardKpiGroups', () => {
     render(<DashboardKpiGroups kpis={KPIS} loading={false} />);
     const overview = screen.getByTestId('dashboard-kpi-group-overview');
     expect(overview).toHaveTextContent('14');
+    // Each figure says under itself what it counts.
+    expect(overview).toHaveTextContent('Clubs you administer');
     expect(fold()).not.toContainElement(overview);
     ['engagement', 'community', 'revenue'].forEach((group) =>
       expect(fold()).toContainElement(screen.getByTestId(`dashboard-kpi-group-${group}`)),

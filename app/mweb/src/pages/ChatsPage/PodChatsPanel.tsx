@@ -1,7 +1,9 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useMemo, useState } from 'react';
-import { Alert, Chip, CircularProgress, Stack } from '@mui/material';
+import { Alert, Box, Chip, CircularProgress, Stack } from '@mui/material';
+import ForumIcon from '@mui/icons-material/ForumRounded';
+import EmptyState from '../../components/EmptyState';
 import { isPodActive } from '../../utils/podStatus';
 import { useTranslation } from '../../i18n/useTranslation';
 import ChatRoomList from './ChatRoomList';
@@ -108,7 +110,9 @@ export default function PodChatsPanel({ superCategorySlug }: Readonly<{ superCat
       </Stack>
       {filter === 'ALL' && rooms.length > 0 && <ActivePodsStrip rooms={rooms} />}
       {visibleRooms.length === 0 ? (
-        <Alert severity="info" role="status" data-testid="chats-empty">{emptyMessage}</Alert>
+        <Box role="status">
+          <EmptyState testId="chats-empty" icon={<ForumIcon />} title={emptyMessage} />
+        </Box>
       ) : (
         <ChatRoomList rooms={visibleRooms} />
       )}

@@ -51,7 +51,7 @@ export default function RecordBankCheckControl({ source, recordId, onChanged }: 
   const running = check.status === 'IN_PROGRESS';
 
   return (
-    <Stack spacing={0.75} data-testid="record-bank-check">
+    <Stack spacing={1} data-testid="record-bank-check">
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
         <VerifiedUserIcon fontSize="small" color="primary" />
         <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>

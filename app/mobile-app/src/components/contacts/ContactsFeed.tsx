@@ -14,7 +14,6 @@ export type FeedRow = ContactRowData | InvitableContact;
 
 const keyOf = (row: FeedRow): string => ('profile' in row ? row.profile.user_id : row.phone_key);
 
-const CONTENT_STYLE = { paddingBottom: 32 };
 /** The rows read as one card: surface cells, the first and last rounded. */
 const CARD_RADIUS = 24;
 
@@ -40,6 +39,8 @@ interface Props {
   busyKey: string | null;
   onToggleSelect: (key: string) => void;
   onInvite: (key: string) => void;
+  /** Room kept under the last row, for a pinned bar when there is one. */
+  bottomRoom: number;
 }
 
 /**
@@ -62,6 +63,7 @@ export function ContactsFeed({
   busyKey,
   onToggleSelect,
   onInvite,
+  bottomRoom,
 }: Readonly<Props>) {
   const refreshControl = useScreenRefreshControl();
   const selectedKeys = useMemo(() => new Set(selected), [selected]);
@@ -111,7 +113,7 @@ export function ContactsFeed({
       ListEmptyComponent={empty}
       ListFooterComponent={footer}
       ItemSeparatorComponent={Separator}
-      contentContainerStyle={CONTENT_STYLE}
+      contentContainerStyle={{ paddingBottom: bottomRoom }}
       refreshControl={refreshControl}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"

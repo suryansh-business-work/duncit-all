@@ -10,6 +10,7 @@ import {
   emptyThread,
   loadOlderAskDuncit,
   openAskDuncitThread,
+  refreshAskDuncitAction,
   type AskDuncitThreadState,
 } from '@duncit/utils';
 import { logs } from '@duncit/logs';
@@ -65,17 +66,35 @@ export function useAskDuncitThread(conversationId: string | null) {
     [fetchPage, loading]
   );
 
+  const fetchMessage = useCallback(
+    async (id: string) => {
+      const { data } = await client.query<{ askDuncitMessage: Message }>({ query: ASK_DUNCIT_MESSAGE, variables: { id }, fetchPolicy: 'network-only' });
+      return data?.askDuncitMessage;
+    },
+    [client]
+  );
+
+  /** Where a proposal stands on the server now (and the card shows it), or null when unread. */
+  const refreshAction = useCallback(
+    (actionId: string) =>
+      refreshAskDuncitAction(threadRef.current, actionId, fetchMessage, {
+        setThread,
+        onError: (error) => logs.mWeb.warn('ask-duncit', 'refreshAction', { error }),
+      }),
+    [fetchMessage]
+  );
+
   /** Re-read the streaming answer from the server — after a reconnect, frames may be missing. */
   const resync = useCallback(async () => {
     const id = threadRef.current.streamingId;
     if (!id) return;
     try {
-      const { data } = await client.query<{ askDuncitMessage: Message }>({ query: ASK_DUNCIT_MESSAGE, variables: { id }, fetchPolicy: 'network-only' });
-      if (data?.askDuncitMessage && data.askDuncitMessage.status !== 'STREAMING') setThread((prev) => applyFinal(prev, data.askDuncitMessage));
+      const message = await fetchMessage(id);
+      if (message && message.status !== 'STREAMING') setThread((prev) => applyFinal(prev, message));
     } catch (error) {
       logs.mWeb.warn('ask-duncit', 'resync', { error });
     }
-  }, [client]);
+  }, [fetchMessage]);
 
   // A frame lost on the way must not leave an answer "typing" for ever.
   const { streamingId } = thread;
@@ -98,5 +117,5 @@ export function useAskDuncitThread(conversationId: string | null) {
     },
   });
 
-  return { thread, setThread, loading, loadError, loadOlder };
+  return { thread, setThread, loading, loadError, loadOlder, refreshAction };
 }

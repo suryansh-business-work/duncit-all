@@ -22,7 +22,37 @@ interface Props {
   formatDateTime: (iso: string) => string;
   /** Absent once the roster is locked — the row then renders read-only. */
   onMark?: (row: PodAttendanceRow) => void;
+  /** A line of the calm roster card: no box of its own, a tick once marked. */
+  calm?: boolean;
 }
+
+/** The end of a marked row: a named chip on a console, a tick on the calm card. */
+function MarkedBadge({ label, calm }: Readonly<{ label: string; calm?: boolean }>) {
+  if (calm) return <CheckCircleIcon color="success" titleAccess={label} />;
+  return (
+    <Chip
+      size="small"
+      color="success"
+      icon={<CheckCircleIcon />}
+      label={label}
+      sx={{ fontWeight: 800 }}
+    />
+  );
+}
+
+/** A console row is its own box; green is the state, so it carries the border
+ * and the ground too. A TINT, not `success.light`: MUI pairs that shade with a
+ * near-white `contrastText`, which lands under 4.5:1 on this row's body copy.
+ * The same rgba the native twin uses. */
+const classicRowSx = (marked: boolean) => ({
+  alignItems: 'center',
+  px: 1.5,
+  py: 1.5,
+  borderRadius: '16px',
+  border: 1,
+  borderColor: marked ? 'success.main' : 'divider',
+  bgcolor: marked ? 'rgba(46,160,67,0.14)' : 'background.paper',
+});
 
 /**
  * One attendee.
@@ -40,6 +70,7 @@ export default function AttendanceRow({
   busy,
   formatDateTime,
   onMark,
+  calm,
 }: Readonly<Props>) {
   const state = attendanceRowState(row, canMark, viewer);
   const marked = state === 'MARKED';
@@ -58,31 +89,21 @@ export default function AttendanceRow({
   return (
     <Stack
       direction="row"
-      spacing={1.25}
+      spacing={1.5}
       data-testid={`attendance-row-${row.membership_id}`}
-      sx={{
-        alignItems: "center",
-        px: 1.25,
-        py: 1.25,
-        borderRadius: '16px',
-        border: 1,
-
-        // Green is the state, so it carries the border and the ground too.
-        borderColor: marked ? 'success.main' : 'divider',
-
-        // A TINT, not `success.light`: MUI pairs that shade with a near-white
-        // `contrastText`, which lands under 4.5:1 on the body copy in this row.
-        // The same rgba the native twin uses, so the two read identically.
-        bgcolor: marked ? 'rgba(46,160,67,0.14)' : 'background.paper'
-      }}>
-      <Avatar src={row.avatar_url || undefined} alt="" sx={{ width: 36, height: 36 }}>
+      sx={calm ? { alignItems: 'center', py: 1.5 } : classicRowSx(marked)}>
+      <Avatar
+        src={row.avatar_url || undefined}
+        alt=""
+        sx={{ width: 36, height: 36, ...(calm && { bgcolor: 'action.selected', color: 'primary.main' }) }}
+      >
         {(row.name[0] ?? '?').toUpperCase()}
       </Avatar>
 
       <Box sx={{ minWidth: 0, flex: 1 }}>
         <Stack
           direction="row"
-          spacing={0.75}
+          spacing={1}
           sx={{
             alignItems: "center",
             minWidth: 0
@@ -132,22 +153,14 @@ export default function AttendanceRow({
       </Box>
 
       {marked ? (
-        <Chip
-          size="small"
-          color="success"
-          icon={<CheckCircleIcon />}
-          label={labels.markedChip}
-          sx={{ fontWeight: 800 }}
-        />
+        <MarkedBadge label={labels.markedChip} calm={calm} />
       ) : (
-        <Stack direction="row" spacing={0.75} sx={{
-          alignItems: "center"
-        }}>
-          <RadioButtonUncheckedIcon fontSize="small" color="disabled" />
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+          {!calm && <RadioButtonUncheckedIcon fontSize="small" color="disabled" />}
           {onMark && (
             <DuncitButton
               size="small"
-              variant="contained"
+              variant={calm ? 'outlined' : 'contained'}
               disabled={busy || state !== 'READY'}
               onClick={() => onMark(row)}
               data-testid={`attendance-mark-${row.membership_id}`}

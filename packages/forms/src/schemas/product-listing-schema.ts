@@ -73,7 +73,8 @@ export const productListingSchema = z.object({
   is_fragile: z.boolean().default(false),
   is_liquid: z.boolean().default(false),
   shelf_life_days: z.preprocess((value) => (blank(value) ? null : Number(value)), z.number().nullable()),
-  tax_percent: z.coerce.number().min(0).max(28),
+  // Finance may set a rate up to 50% (the server's GST_PCT_MAX).
+  tax_percent: z.coerce.number().min(0).max(50),
   options: z.array(optionSchema).default([]),
   variants: z
     .array(variantSchema)

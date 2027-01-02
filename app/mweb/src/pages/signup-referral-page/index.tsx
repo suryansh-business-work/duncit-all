@@ -86,8 +86,10 @@ export default function SignupReferralPage() {
           </DuncitButton>
           <DuncitButton
             data-testid="signup-referral-skip-button"
-            variant="text"
+            color="inherit"
+            size="large"
             fullWidth
+            sx={{ bgcolor: 'action.hover' }}
             onClick={() => navigate(authLink('/signup-survey'))}
           >
             {t('mweb.referral.skip')}

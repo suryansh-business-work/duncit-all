@@ -15,6 +15,7 @@ import PodPendingSummaryCard from './PodPendingSummaryCard';
 import VenueOfferCard from './VenueOfferCard';
 import VenuePendingCard from './VenuePendingCard';
 import { HOST_POD_PENDING_VIEW, type PodPendingView } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** Waiting page a host lands on after creating a pod whose venue offer is
  * PENDING — banner + pod summary + the offer (the venue's counter to accept or
@@ -88,7 +89,7 @@ export default function PodPendingPage() {
       ref={anchorRef}
       spacing={2.5}
       data-testid="pod-pending-page"
-      sx={{ p: 2, maxWidth: 720, mx: 'auto', minHeight: '100%' }}
+      sx={{ p: 2, maxWidth: 720, mx: 'auto', minHeight: '100%', ...RISE_CHILDREN_SX }}
     >
       <PodPendingHeader
         external={view ? Boolean(view.pod.host_venue) : undefined}

@@ -18,6 +18,7 @@ import {
   type TrackedGrievance,
 } from '@duncit/utils';
 import SupportShell from './SupportShell';
+import { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import MyGrievancesCard from './MyGrievancesCard';
 import PublishedDetailsCard from './PublishedDetailsCard';
 import { MY_UNIFIED_SUPPORT_TICKETS } from './queries';
@@ -78,7 +79,7 @@ export default function GrievancePage() {
 
   return (
     <SupportShell title={t('grievance.title')} backTo="/support">
-      <Stack spacing={2}>
+      <Stack spacing={2} sx={{ pb: sent ? 0 : PINNED_BAR_ROOM }}>
         {sent ? (
           <>
             <Alert data-testid="grievance-sent" severity="success">

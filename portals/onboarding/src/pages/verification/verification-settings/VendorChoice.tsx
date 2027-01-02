@@ -18,7 +18,7 @@ export default function VendorChoice({ status }: Readonly<{ status: KycVendorSta
       control={<Radio slotProps={{ input: { 'aria-describedby': status.aadhaar_otp ? undefined : hintId } }} />}
       data-testid={`kyc-vendor-${status.vendor}`}
       label={
-        <Stack spacing={0.5} sx={{ py: 0.75 }}>
+        <Stack spacing={0.5} sx={{ py: 1 }}>
           <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap', gap: 0.5 }}>
             <Typography sx={{ fontWeight: 700 }}>{tv(logVendorKey(status.vendor))}</Typography>
             <Chip size="small" color={status.configured ? 'success' : 'default'} label={status.configured ? t(`${page}.configured`) : t(`${page}.notConfigured`)} />

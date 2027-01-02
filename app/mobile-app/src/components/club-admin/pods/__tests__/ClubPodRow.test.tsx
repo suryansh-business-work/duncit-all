@@ -54,36 +54,36 @@ describe('ClubPodRow', () => {
 
   it('shows spots, attended and the ticket price', () => {
     mount(podOf());
-    expect(screen.getByTestId('row-spots')).toHaveTextContent('mweb.studioPods.spots6 / 10');
-    expect(screen.getByTestId('row-attended')).toHaveTextContent('mweb.studioPods.attended4 / 6');
+    expect(screen.getByTestId('row-spots')).toHaveTextContent('6 / 10mweb.studioPods.spots');
+    expect(screen.getByTestId('row-attended')).toHaveTextContent('4 / 6mweb.studioPods.attended');
     expect(screen.getByTestId('row-ticket')).toHaveTextContent(
-      `mweb.studioPods.ticket${formatMoney(250, { symbol: '₹' })}`,
+      `${formatMoney(250, { symbol: '₹' })}mweb.studioPods.ticket`,
     );
   });
 
   it('does not report a confident zero when attendance was never recorded', () => {
     mount(podOf({ attendance: { recorded: false, attended_seats: 0, booked_seats: 6 } }));
     expect(screen.getByTestId('row-attended')).toHaveTextContent(
-      'mweb.studioPods.attendedmweb.studioPods.attendedNone',
+      'mweb.studioPods.attendedNonemweb.studioPods.attended',
     );
   });
 
   it('reads a free pod as free, not as a zero price', () => {
     mount(podOf({ pod_type: 'FREE', pod_amount: 0 }));
     expect(screen.getByTestId('row-ticket')).toHaveTextContent(
-      'mweb.studioPods.ticketmweb.podDetails.free',
+      'mweb.podDetails.freemweb.studioPods.ticket',
     );
   });
 
   it('lists the hosts, skipping blank names', () => {
     mount(podOf({ host_names: ['Asha', '', 'Bo'] }));
-    expect(screen.getByTestId('row-hosts')).toHaveTextContent('mweb.studioPods.hostsAsha, Bo');
+    expect(screen.getByTestId('row-hosts')).toHaveTextContent('mweb.studioPods.hosts: Asha, Bo');
   });
 
   it('says there are no hosts', () => {
     mount(podOf({ host_names: [] }));
     expect(screen.getByTestId('row-hosts')).toHaveTextContent(
-      'mweb.studioPods.hostsmweb.studioPods.hostsNone',
+      'mweb.studioPods.hosts: mweb.studioPods.hostsNone',
     );
   });
 

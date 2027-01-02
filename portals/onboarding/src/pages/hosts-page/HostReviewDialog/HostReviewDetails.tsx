@@ -46,7 +46,7 @@ function Section({ title, children }: Readonly<{ title: string; children: ReactN
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
           columnGap: 3,
-          rowGap: 0.75,
+          rowGap: 1,
         }}
       >
         {children}

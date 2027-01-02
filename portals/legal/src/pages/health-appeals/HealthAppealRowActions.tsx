@@ -23,7 +23,7 @@ export default function HealthAppealRowActions({ appeal, onDecide }: Readonly<Pr
   const decided = appeal.status !== 'PENDING';
 
   return (
-    <Stack direction="row" spacing={0.25} component="span" data-testid={`appeal-actions-${appeal.id}`}>
+    <Stack direction="row" spacing={0.5} component="span" data-testid={`appeal-actions-${appeal.id}`}>
       <Tooltip title={t('healthAppeals.acceptNamed', { vars })}>
         {/* The span keeps the tooltip working while the button is disabled. */}
         <span>

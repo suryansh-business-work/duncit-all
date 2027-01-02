@@ -21,30 +21,33 @@ export default function HostApplyBanner() {
 
   return (
     <Card data-testid="host-apply-banner">
-      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', p: 2 }}>
-        <Box
-          sx={{
-            width: 44,
-            height: 44,
-            borderRadius: '50%',
-            flexShrink: 0,
-            display: 'grid',
-            placeItems: 'center',
-            color: 'secondary.main',
-            bgcolor: 'action.hover',
-          }}
-        >
-          <AddBusinessRoundedIcon />
-        </Box>
-        <Typography sx={{ flex: 1, minWidth: 0, fontSize: '1rem', fontWeight: 600, lineHeight: 1.3 }}>
-          Ready to Host More Experiences?
-        </Typography>
+      <Stack spacing={2} sx={{ p: 2 }}>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+          <Box
+            sx={{
+              width: 44,
+              height: 44,
+              borderRadius: '50%',
+              flexShrink: 0,
+              display: 'grid',
+              placeItems: 'center',
+              color: 'secondary.main',
+              bgcolor: 'action.hover',
+            }}
+          >
+            <AddBusinessRoundedIcon />
+          </Box>
+          <Typography sx={{ flex: 1, minWidth: 0, fontSize: '1rem', fontWeight: 600, lineHeight: 1.3 }}>
+            Ready to Host More Experiences?
+          </Typography>
+        </Stack>
         <DuncitButton
           data-testid={buttonTestId}
           variant="contained"
+          size="large"
+          fullWidth
           disabled={disabled}
           onClick={() => navigate('/host/apply')}
-          sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}
         >
           {label}
         </DuncitButton>

@@ -16,7 +16,7 @@ export default function HowItWorks({ overview }: Readonly<{ overview: LimitsOver
   ];
   return (
     <SectionCard title={t('ai.limits.how.title')}>
-      <Stack component="ol" spacing={0.75} sx={{ m: 0, pl: 2.5 }}>
+      <Stack component="ol" spacing={1} sx={{ m: 0, pl: 2.5 }}>
         {rules.map((rule) => (
           <Typography component="li" variant="body2" key={rule}>
             {rule}

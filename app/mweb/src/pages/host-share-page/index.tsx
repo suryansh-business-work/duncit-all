@@ -5,6 +5,7 @@ import StudioPageHeader from '../../components/StudioPageHeader';
 import HostShareCard from '../host-manage-page/HostShareCard';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useUserInfo } from '../../user-info/useUserInfo';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Host Options → Host Share: every completion payout the host has earned, with
@@ -18,7 +19,7 @@ export default function HostSharePage() {
   if (!loading && !isHost) return <Navigate to="/" replace />;
 
   return (
-    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="host-share-page">
+    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }} data-testid="host-share-page">
       <StudioPageHeader icon={<PaidRoundedIcon fontSize="small" />} title={t('mweb.studioOptions.hostShare')} info={t('studioMenu.info.hostShare')} />
       {loading ? <Skeleton variant="rounded" height={200} data-testid="host-share-page-loading" /> : <HostShareCard />}
     </Stack>

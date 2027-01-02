@@ -109,7 +109,7 @@ export function OnboardingSurvey({ kind, title, subtitle, icon }: Readonly<Props
         {(flow.phase === 'survey' || flow.phase === 'meeting') && (
           <CategorySummaryBanner labels={flow.labels} onChange={flow.goToCategory} />
         )}
-        <KeyboardScreen flush>
+        <KeyboardScreen flush rise>
           {flow.phase === 'intro' && (
             <IntroPhase
               html={flow.introHtml}

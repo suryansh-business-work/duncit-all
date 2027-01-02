@@ -75,7 +75,7 @@ export default function MinimumAmountField({
             variant="contained"
             disabled={!dirty || saving}
             onClick={() => onSave(role)}
-            sx={{ mt: { xs: 0, sm: 0.25 } }}
+            sx={{ mt: { xs: 0, sm: 0.5 } }}
           >
             Save
           </DuncitButton>

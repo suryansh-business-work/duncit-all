@@ -8,6 +8,7 @@ import { MEMBERSHIP_PRICING, type MembershipPricingData } from './queries';
 import PageHeader from '../../components/PageHeader';
 import { useUserInfo } from '../../user-info/useUserInfo';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** The calm "Coming soon" pill: green text on the tonal green fill. */
 const SOON_SX = {
@@ -70,7 +71,7 @@ export default function MembershipPage() {
     <Stack
       spacing={3}
       data-testid="membership-page"
-      sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}
+      sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }}
     >
       <PageHeader testId="membership-header" title={t('mweb.membership.title')} />
 

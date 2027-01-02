@@ -144,7 +144,7 @@ export default function PolicyVersionsDialog({ policy, onClose }: Readonly<Props
       );
     }
     return (
-      <Stack spacing={1.25}>
+      <Stack spacing={1.5}>
         {versions.map((version) => (
           <VersionRow
             key={version.id}

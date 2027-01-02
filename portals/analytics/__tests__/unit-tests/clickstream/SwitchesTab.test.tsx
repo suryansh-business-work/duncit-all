@@ -77,6 +77,8 @@ describe('Global tracking switches', () => {
     expect(copy('analytics.clickstream.switches.names.mcp_access')).toBe('MCP Analytics Access');
     expect(row.textContent).toContain('MCP Analytics Access');
     expect(row.textContent).toContain('mcp_access');
+    const about = document.getElementById(switchInput('mcp_access').getAttribute('aria-describedby') ?? '');
+    expect(about?.textContent).toBe('Lets AI assistants connected through MCP read clickstream analytics.');
     await click(switchInput('mcp_access'));
     await waitUntil(() => expect(queryTestId('clickstream-toggle-form')).not.toBeNull());
     expect(document.body.textContent).toContain(copy('analytics.clickstream.switches.turnOn', { key: 'MCP Analytics Access' }));

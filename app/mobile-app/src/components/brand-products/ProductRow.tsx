@@ -102,7 +102,7 @@ export function ProductRow({
       <XStack gap={8} flexWrap="wrap" alignItems="center">
         <ListingStateChip product={product} />
         <DeletionChip request={request} />
-        <Text fontSize={14} fontWeight="700" color="$color">
+        <Text marginLeft="auto" fontSize={14} fontWeight="700" color="$color">
           {formatINR(product.unit_cost)}
         </Text>
       </XStack>

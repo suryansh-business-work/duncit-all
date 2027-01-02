@@ -1,16 +1,15 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
-import { DuncitButton } from '@/components/DuncitButton';
+import { DeskPrimaryAction } from '@/components/brand-studio/DeskPrimaryAction';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { RowGroup } from '@/components/host-manage/RowGroup';
 import { VenueListRow } from '@/components/studio-options/VenueListRow';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { useMyVenues } from '@/hooks/useMyVenues';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 
@@ -21,7 +20,7 @@ import type { RootStackParamList } from '@/navigation/types';
  */
 export function VenueListScreen() {
   const { t } = useTranslation();
-  const { onPrimary } = useThemeColors();
+  const barRoom = useMeasuredHeight();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { venues, venueId, selectVenue, isLoading, error } = useMyVenues();
 
@@ -37,16 +36,10 @@ export function VenueListScreen() {
         contentContainerStyle={{
           padding: 16,
           paddingHorizontal: spacing.screen,
-          paddingBottom: 48,
+          paddingBottom: 48 + barRoom.height,
         }}
       >
         <YStack gap={spacing.sectionGap}>
-          <DuncitButton
-            testID="venue-list-add"
-            label={t('mweb.studioOptions.addVenue')}
-            icon={<MaterialIcons name="add" size={18} color={onPrimary} />}
-            onPress={() => navigation.navigate('VenueForm', { venueId: 'new' })}
-          />
           {isLoading && venues.length === 0 ? (
             <Spinner
               testID="venue-list-loading"
@@ -80,6 +73,12 @@ export function VenueListScreen() {
           ) : null}
         </YStack>
       </RefreshScrollView>
+      <DeskPrimaryAction
+        label={t('mweb.studioOptions.addVenue')}
+        testID="venue-list-add"
+        onPress={() => navigation.navigate('VenueForm', { venueId: 'new' })}
+        onLayout={barRoom.onLayout}
+      />
     </StackScreen>
   );
 }

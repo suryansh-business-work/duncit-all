@@ -1,7 +1,9 @@
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { PodAttendanceLabels, PodAttendanceRow, PodAttendanceViewer } from '@duncit/utils';
 
 import { AttendanceRow } from '@/components/attendance/AttendanceRow';
+import { SurfaceCard } from '@/components/SurfaceCard';
 
 interface Props {
   /** Distinct per list — the attendance screen renders the unmarked and the marked roster. */
@@ -35,29 +37,35 @@ export function AttendanceRosterSection({
 }: Readonly<Props>) {
   if (rows.length === 0) return null;
   return (
-    <YStack gap={8} testID={testID}>
+    <YStack gap={spacing.sm} testID={testID}>
       <Text
         testID={`${testID}-count`}
-        fontSize={12}
-        fontWeight="600"
-        letterSpacing={0.6}
-        color="$muted"
-        textTransform="uppercase"
+        accessibilityRole="header"
+        fontSize={18}
+        fontWeight="700"
+        color="$color"
       >
         {heading} · {rows.length}
       </Text>
-      {rows.map((row) => (
-        <AttendanceRow
-          key={row.membership_id}
-          row={row}
-          labels={labels}
-          canMark={canMark}
-          viewer={viewer}
-          busy={busyId === row.membership_id}
-          formatDateTime={formatDateTime}
-          onMark={onMark ?? noop}
-        />
-      ))}
+      <SurfaceCard paddingVertical={spacing.xs}>
+        {rows.map((row, index) => (
+          <YStack
+            key={row.membership_id}
+            borderTopWidth={index === 0 ? 0 : 1}
+            borderColor="$borderColor"
+          >
+            <AttendanceRow
+              row={row}
+              labels={labels}
+              canMark={canMark}
+              viewer={viewer}
+              busy={busyId === row.membership_id}
+              formatDateTime={formatDateTime}
+              onMark={onMark ?? noop}
+            />
+          </YStack>
+        ))}
+      </SurfaceCard>
     </YStack>
   );
 }

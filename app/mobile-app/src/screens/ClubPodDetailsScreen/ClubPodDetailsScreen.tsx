@@ -1,11 +1,13 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Spinner, Text, YStack } from 'tamagui';
+import { MaterialIcons } from '@expo/vector-icons';
+import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
+import { PRESS_STYLE } from '@duncit/buttons-native';
 
-import { DuncitButton } from '@/components/DuncitButton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { NavRow } from '@/components/club-admin/NavRow';
 import {
@@ -15,11 +17,11 @@ import {
   PodDetailHosts,
   PodDetailOverview,
   PodDetailPayments,
-  PodDetailSection,
   PodDetailTimeline,
   PodDetailViewers,
 } from '@/components/club-admin/pod-details';
 import { useClubPodDetail } from '@/hooks/useClubPodDetail';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 
@@ -46,14 +48,26 @@ export function ClubPodDetailsScreen() {
   const detail = useClubPodDetail(podId);
   const pod = detail.pod;
   const missing = !detail.isLoading && !detail.hasError && !pod;
+  const { color: ink } = useThemeColors();
 
   const editAction = (
-    <DuncitButton
+    <XStack
       testID="club-pod-detail-edit"
-      label={t('clubAdmin.pods.editPod')}
-      size="sm"
+      role="button"
+      tabIndex={0}
+      aria-label={t('clubAdmin.pods.editPod')}
+      hitSlop={2}
       onPress={() => navigation.navigate('ClubPodEdit', { clubId, podId })}
-    />
+      width={40}
+      height={40}
+      alignItems="center"
+      justifyContent="center"
+      borderRadius={20}
+      backgroundColor="$surface"
+      pressStyle={PRESS_STYLE.control}
+    >
+      <MaterialIcons name="edit" size={20} color={ink} />
+    </XStack>
   );
 
   return (
@@ -98,17 +112,14 @@ export function ClubPodDetailsScreen() {
                   the existing board rather than a roster of its own: one
                   screen writes attendance, and it already knows the caller is
                   a club admin rather than the host. */}
-              <PodDetailSection
-                title={t('clubAdmin.pods.podAttendance')}
-                testID="club-pod-detail-attendance"
-              >
+              <SurfaceCard testID="club-pod-detail-attendance" padding={0} overflow="hidden">
                 <NavRow
                   testID="club-pod-detail-attendance-link"
                   icon="how-to-reg"
                   label={t('clubAdmin.pods.podAttendance')}
                   onPress={() => navigation.navigate('PodAttendance', { podId: pod.id })}
                 />
-              </PodDetailSection>
+              </SurfaceCard>
             </>
           ) : null}
         </YStack>

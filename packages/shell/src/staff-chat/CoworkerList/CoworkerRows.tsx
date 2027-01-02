@@ -32,7 +32,7 @@ function RoleChips({ roles }: Readonly<{ roles: string[] }>) {
       useFlexGap
       sx={{
         flexWrap: "wrap",
-        mt: 0.25
+        mt: 0.5
       }}>
       {roles.slice(0, 3).map((role) => (
         <Chip key={role} size="small" variant="outlined" label={roleLabel(role, t)} />

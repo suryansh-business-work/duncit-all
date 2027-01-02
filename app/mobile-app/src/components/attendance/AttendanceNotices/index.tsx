@@ -1,7 +1,2 @@
-export {
-  AttendanceSummary,
-  DeadlineNotice,
-  EarningsNotice,
-  LockedNotice,
-} from './AttendanceNotices';
+export { AttendanceSummary, LockedNotice } from './AttendanceNotices';
 export { ClubAdminHelpCard } from './ClubAdminHelpCard';

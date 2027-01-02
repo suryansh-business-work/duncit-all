@@ -19,6 +19,7 @@ import DashboardKpiGroups from './DashboardKpiGroups';
 import DashboardTrendCard from './DashboardTrendCard';
 import { MWEB_CLUB_ADMIN_DASHBOARD } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Club Admin Dashboard — pods, bookings, community and revenue across every
@@ -42,7 +43,7 @@ export default function ClubAdminDashboardPage() {
   const pending = loading && !data;
 
   return (
-    <Stack data-testid="club-admin-dashboard-page" spacing={3} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
+    <Stack data-testid="club-admin-dashboard-page" spacing={3} sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }}>
       <StudioPageHeader
         icon={<SpaceDashboardRoundedIcon fontSize="small" />}
         title={t('clubAdmin.dashboard.title')}

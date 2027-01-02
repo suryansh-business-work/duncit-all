@@ -41,7 +41,7 @@ export function BlockerCell({
   }
   const step = row.provision_step ? provisionLabels[row.provision_step] : null;
   return (
-    <Stack spacing={0.75} sx={{ alignItems: 'flex-start', py: 0.5 }}>
+    <Stack spacing={1} sx={{ alignItems: 'flex-start', py: 0.5 }}>
       <StatusChip
         status="BLOCKED"
         label={row.blocker}

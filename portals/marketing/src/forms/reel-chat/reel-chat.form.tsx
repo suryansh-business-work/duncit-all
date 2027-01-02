@@ -123,7 +123,7 @@ export default function ReelChatForm({ busy, savedPrompts, onSend }: Readonly<Re
                 </DuncitIconButton>
               </span>
             </Tooltip>
-            <Stack direction="row" sx={{ ml: 'auto', alignItems: 'center', gap: 0.75 }}>
+            <Stack direction="row" sx={{ ml: 'auto', alignItems: 'center', gap: 1 }}>
               <ChatMicButton voice={voice} disabled={voice.speaking} />
               <ChatSendButton canSend={formState.isValid && !voice.speaking} sending={busy} testId="reel-chat-send" />
             </Stack>

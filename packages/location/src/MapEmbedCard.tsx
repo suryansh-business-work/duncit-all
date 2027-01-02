@@ -46,7 +46,7 @@ export interface MapEmbedCardProps {
   allowFullScreen?: boolean;
   /** Root Box sx. Default { mt: 1.5 }. */
   sx?: Sx;
-  /** Header Stack sx. Default { mb: 0.75 }. */
+  /** Header Stack sx. Default { mb: 1 }. */
   stackSx?: Sx;
   stackSpacing?: number;
   /** iframe Box sx. Replaces the default frame styling entirely when given. */
@@ -128,7 +128,7 @@ export function MapEmbedCard({
         sx={[{
           alignItems: "center",
           justifyContent: "space-between"
-        }, ...(Array.isArray(stackSx) ? stackSx : [stackSx ?? { mb: 0.75 }])]}>
+        }, ...(Array.isArray(stackSx) ? stackSx : [stackSx ?? { mb: 1 }])]}>
         {typeof headingNode === 'string' ? (
           <Typography variant={headingVariant} color={headingColor} sx={headingSx}>
             {headingNode}

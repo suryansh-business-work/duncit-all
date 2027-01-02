@@ -49,7 +49,7 @@ export default function PodProductOrdersCard({ podId }: Readonly<{ podId?: strin
             {t('mweb.podHistory.trackingRefreshError')}
           </Alert>
         )}
-        <Stack spacing={1.25}>
+        <Stack spacing={1.5}>
           {orders.map((o) => (
             <PodProductOrderItem key={o.id} order={o} />
           ))}

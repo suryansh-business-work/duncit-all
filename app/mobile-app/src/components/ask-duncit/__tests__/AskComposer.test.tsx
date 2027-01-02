@@ -21,6 +21,7 @@ const attachments = (items: unknown[] = []) => ({
   pick: jest.fn().mockResolvedValue(undefined),
   remove: jest.fn(),
   clear: jest.fn(),
+  restore: jest.fn(),
 });
 
 const dictation = (phase: DictationPhase = 'IDLE') => ({
@@ -482,5 +483,38 @@ describe('AskSuggestionBubbles', () => {
       <AskSuggestionBubbles suggestions={[]} layout="scroll" disabled={false} onPick={onPick} />,
     );
     expect(screen.queryByLabelText('Suggested questions')).toBeNull();
+  });
+});
+
+describe('a message the server did not take', () => {
+  const file = { url: 'https://ik.test/a.pdf', kind: 'PDF', name: 'a.pdf' };
+
+  it('goes back in the box with its file', async () => {
+    const held = attachments([file]);
+    jest
+      .mocked(useAskAttachments)
+      .mockReturnValue(held as unknown as ReturnType<typeof useAskAttachments>);
+    const p = props();
+    p.onSend.mockResolvedValue(false);
+    renderWithProviders(<AskComposer {...p} />);
+    type('find pods');
+    await act(async () => fireEvent.press(screen.getByTestId('ask-duncit-send')));
+    expect(input().props.value).toBe('find pods');
+    expect(held.restore).toHaveBeenCalledWith([file]);
+  });
+
+  it('leaves what was typed since alone, and a taken one gone', async () => {
+    let answer: (taken: boolean) => void = () => undefined;
+    const p = props();
+    p.onSend.mockReturnValueOnce(new Promise<boolean>((resolve) => (answer = resolve)));
+    renderWithProviders(<AskComposer {...p} />);
+    type('find pods');
+    fireEvent.press(screen.getByTestId('ask-duncit-send'));
+    type('clubs');
+    await act(async () => answer(false));
+    expect(input().props.value).toBe('clubs');
+    p.onSend.mockResolvedValue(true);
+    await act(async () => fireEvent.press(screen.getByTestId('ask-duncit-send')));
+    expect(input().props.value).toBe('');
   });
 });

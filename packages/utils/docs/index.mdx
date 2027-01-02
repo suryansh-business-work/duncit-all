@@ -6093,8 +6093,14 @@ and later updates in place) → `applyFinal` or `applyFailure`. Older pages load
 
 Switching conversation never mixes two of them: `openAskDuncitThread` empties the thread first,
 `acceptTurn` ignores a reply for a conversation no longer on screen, `applyFinal` adds a message it
-does not hold only when its `conversation_id` is the open one, and `loadOlderAskDuncit` drops a page
-that arrives late.
+does not hold only when its `conversation_id` is the open one, `applyActionEvent` keeps another
+conversation's new proposal off the streaming answer, and `loadOlderAskDuncit` drops a page that
+arrives late.
+
+What fails is put back: `restoreUnsentAskDuncit` returns an unsent message to the composer,
+`rateAskDuncitAnswer` takes back a thumb the server did not save, and `refreshAskDuncitAction` reads
+a proposal again after a failed approval or undo, since it may have gone through or been decided on
+another device.
 
 Every word is a translation key: `roleLabelKey`, `suggestionText` (an operator's own label wins over
 its key), `alertText` (fills `{placeholders}` from the alert's JSON params), `unavailableKey`,
@@ -6130,6 +6136,7 @@ pageContextFromPath('/pod/6650abc'); // { route: '/pod/6650abc', entity_type: 'P
 | `addOptimisticQuestion` / `acceptTurn` / `rejectTurn` | state transitions | The question before, after and instead of the server's acceptance. |
 | `applyDelta` / `applyToolEvent` / `applyActionEvent` | state transitions | Streamed text, tool progress, proposed changes. |
 | `applyFinal` / `applyFailure` | state transitions | The stored message replaces the stream; or the failure with its code. |
+| `applyRating` | `(state, messageId, rating)` | The thumb on one answer (`null` clears it). |
 | `prependOlder` | `(state, older, hasMore)` | Older page above, de-duplicated. |
 | `pageContextFromPath` | `(path) => AskDuncitPageContext` | The entity on screen. A pod on its club's page is `club/pod`. |
 | `visibleToolCalls` / `runningToolTitle` | `(calls) => calls` / `(calls) => string \| null` | What the assistant did for the person (its own plumbing left out), and what it is doing now. |
@@ -6142,6 +6149,9 @@ pageContextFromPath('/pod/6650abc'); // { route: '/pod/6650abc', entity_type: 'P
 | `tempMessageId` | `() => string` | A client-only id for the optimistic question. |
 | `openAskDuncitThread` | `(conversationId, current, fetchPage, io) => cancel` | Opens a conversation: its newest page replaces the thread, the one already on screen is kept. Returns the effect cleanup. |
 | `loadOlderAskDuncit` | `(current, busy, fetchPage, io) => Promise<void>` | Loads the page above the oldest stored message (never a temporary id). |
+| `refreshAskDuncitAction` | `(current, actionId, fetchMessage, io) => Promise<status \| null>` | Reads the answer carrying a proposal again; `null` when it could not. |
+| `rateAskDuncitAnswer` | `(messageId, rating, save, io) => Promise<void>` | Optimistic rating, taken back when `save` fails. |
+| `restoreUnsentAskDuncit` | `(sent, restore)` | Calls `restore` when a send resolves `false` or rejects. |
 | `startAskDuncitDictation` / `endAskDuncitDictation` | `(start)` / `(end, voice, box)` | The mic button starts listening; the recording bar's Cancel, Stop and edit, Stop and send finish it (see Dictation below). Each resolves to the error copy key, or null. |
 | `DICTATION_KEYS` | `{ cancel, done, send, listening, reading }` | Copy keys for the recording bar's buttons and its spoken status. |
 | `DICTATION_MODE_KEYS` | `{ open, title, unavailable, LIVE: { label, hint }, LIVE_ACCURATE: { label, hint } }` | Copy keys for the voice typing options behind the arrow beside the mic. |
@@ -6902,4 +6912,17 @@ podShopReturnText(terms, { t, formatPrice }); // "Returnable within 7 days of de
 podShopDeliveryText(terms, { t, formatPrice }); // '' for a courier product with no fee on record
 podShopRowText(terms, { t, formatPrice }); // returns · delivery, the one line under a shop row
 podShopDisclosureRows(terms, { t }); // [{ key, label, value }]
+```
+
+## Checkout summary rows
+
+The subtitles of the checkout's contact, billing, GST and price rows, and the once-per-change
+hand-over of the saved delivery address, shared by mWeb and native.
+
+```ts
+import { checkoutDetailLines, handOverPickedAddress, priceDetailLines } from '@duncit/utils';
+
+checkoutDetailLines(contact, formValues, { contactLoading, deliveryPhone }, t); // { contact, billing, gst }
+priceDetailLines(bill.discounts, breakup.gstPct, roundOff, t); // null when there is nothing to open
+handOverPickedAddress(selected, handedRef, onPick); // calls onPick only when the id changes
 ```

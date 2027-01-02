@@ -21,6 +21,21 @@ const mount = (mocks: MockedResponse[], route = '/clubs/club-1/hosts/host-1') =>
     { mocks, route },
   );
 
+describe('ClubHostDetailView member look', () => {
+  it('titles each block over its own card, the past months included', async () => {
+    renderWithProviders(
+      <ClubHostDetailView clubId="club-1" userId="host-1" hostsPath="/clubs/club-1/hosts" renderPods={renderPods} appearance="member" />,
+      { mocks: [detailMock()], route: '/clubs/club-1/hosts/host-1' },
+    );
+    await screen.findByRole('heading', { level: 1, name: 'Ravi Kumar' });
+    for (const name of ['Contact details', 'Performance this month', 'Previous months', 'Engagement status']) {
+      expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument();
+    }
+    expect(within(screen.getByTestId('club-host-history')).getByTestId('club-host-history-2026-10')).toHaveTextContent('4 / 8 pods');
+    expect(within(screen.getByTestId('club-host-score')).queryByTestId('club-host-history-2026-10')).toBeNull();
+  });
+});
+
 describe('ClubHostDetailView', () => {
   it('shows a skeleton first, then warns about an inactive host with reach-out buttons that dial', async () => {
     mount([detailMock()]);

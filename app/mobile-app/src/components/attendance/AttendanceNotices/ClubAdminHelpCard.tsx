@@ -1,9 +1,11 @@
 import { Linking } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { PodAttendanceClubAdmin, PodAttendanceLabels } from '@duncit/utils';
 
 import { AttendeeAvatar } from '@/components/attendance/AttendeeAvatar';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -82,14 +84,7 @@ export function ClubAdminHelpCard({
   labels,
 }: Readonly<{ admins: readonly PodAttendanceClubAdmin[]; labels: PodAttendanceLabels }>) {
   return (
-    <YStack
-      testID="attendance-club-admin-card"
-      gap={12}
-      padding={16}
-      borderRadius={16}
-      borderWidth={1}
-      borderColor="$borderColor"
-    >
+    <SurfaceCard testID="attendance-club-admin-card" gap={spacing.md}>
       <YStack gap={4}>
         <Text fontSize={15} fontWeight="600" color="$color">
           {labels.clubAdminTitle}
@@ -105,6 +100,6 @@ export function ClubAdminHelpCard({
       ) : (
         admins.map((admin) => <ClubAdminRow key={admin.id} admin={admin} labels={labels} />)
       )}
-    </YStack>
+    </SurfaceCard>
   );
 }

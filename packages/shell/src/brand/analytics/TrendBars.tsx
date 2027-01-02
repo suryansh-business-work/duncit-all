@@ -24,7 +24,7 @@ export function TrendBars({ analytics }: Readonly<{ analytics: BrandAnalytics }>
         sx={{
           display: 'flex',
           alignItems: 'flex-end',
-          gap: 0.25,
+          gap: 0.5,
           height: (theme) => theme.spacing(15),
           borderBottom: 1,
           borderColor: 'divider',

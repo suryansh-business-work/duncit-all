@@ -76,6 +76,22 @@ describe('parseIssue — GraphQL errors from Apollo', () => {
   });
 });
 
+describe('parseIssue — Apollo Client 4 errors', () => {
+  const errors = [{ message: 'You have reached your Ask Duncit limit for now', extensions: { code: 'ASK_DUNCIT_QUOTA' } }];
+
+  it('reads the server’s code from a CombinedGraphQLErrors', () => {
+    const thrown = Object.assign(new Error('joined messages'), { name: 'CombinedGraphQLErrors', errors });
+
+    expect(parseIssue(thrown)).toMatchObject({ kind: 'SERVER', code: 'ASK_DUNCIT_QUOTA', message: errors[0].message });
+  });
+
+  it('does not take another error’s `errors` list for the server’s answer', () => {
+    const thrown = Object.assign(new Error('All attempts failed'), { name: 'AggregateError', errors });
+
+    expect(parseIssue(thrown)).toMatchObject({ kind: 'UNKNOWN', code: null, message: 'All attempts failed' });
+  });
+});
+
 describe('parseIssue — the native ApiError shape', () => {
   it('reads extensions.code carried directly on the thrown error', () => {
     const issue = parseIssue(

@@ -196,7 +196,7 @@ async function ecommReleaseRows(
     status: { $in: ['PENDING', 'APPROVED'] },
   });
   if (already) return [];
-  // Dynamic, like sendProductInvoices below: productInvoice.service pulls in
+  // Dynamic, like sendSellerProductInvoice below: productInvoice.service pulls in
   // the inventory + order models, which this module must not load eagerly.
   const { computeSellerPayoutsForPod, sellerTotals } = await import('./productInvoice.service');
   const bySeller = await computeSellerPayoutsForPod(pod, await getFinanceSettings());
@@ -409,7 +409,7 @@ const WA_PAYOUT_EVENT: Record<PaymentReleaseKind, string> = {
   VENUE_BILLING: 'VENUE_PAYMENT_SENT',
   CLUB_ADMIN: 'CLUB_ADMIN_PAYMENT_SENT',
   // Never actually sent from here — the seller's ECOMM_PAYMENT_SENT WhatsApp
-  // rides their product invoice instead (see notifyApproval). Mapped because
+  // rides their product invoice instead (see sendSellerProductInvoice). Mapped because
   // the Record is exhaustive over the kind union.
   ECOMM_PAYMENT: 'ECOMM_PAYMENT_SENT',
   // Venue money either way: the venue's own payout scenario announces it.
@@ -490,9 +490,9 @@ const mailPayee = async (mail: Parameters<typeof sendEmail>[0]) => {
 async function notifyApproval(doc: IPaymentRelease) {
   if (doc.status !== 'APPROVED') return;
   // A seller is told about this money ONCE, by their product invoice —
-  // sendProductInvoicesForPod already emails the PDF and fires
-  // ECOMM_PAYMENT_SENT for the same net amount this release credits. Sending a
-  // payout statement here too would bill one sale twice in the seller's inbox.
+  // sendSellerProductInvoice already emails the PDF and fires
+  // ECOMM_PAYMENT_SENT for what this release credits. Sending a payout
+  // statement here too would bill one sale twice in the seller's inbox.
   if (doc.kind === 'ECOMM_PAYMENT') return;
   try {
     const fs = await getFinanceSettings();
@@ -643,61 +643,49 @@ function parseReviewInput(doc: IPaymentRelease, input: any) {
   return { status, approvalType, amount, reason };
 }
 
-// Host approval = pod completed: email each product seller their invoice.
-async function sendProductInvoices(doc: IPaymentRelease) {
+/**
+ * The seller's money on a pod settled by hand. completePod normally raises
+ * these requests already (and the guard inside makes this a no-op), but a pod
+ * settled through the legacy manual-release flow reaches an approved host
+ * payment without ever passing through it — and used to leave every seller
+ * unpaid. A held one stays PENDING, and its seller hears nothing until it is paid.
+ */
+async function paySellersWithHost(doc: IPaymentRelease) {
   try {
     const pod = await PodModel.findById(doc.pod_id).select('pod_title product_requests');
-    if (pod && (pod as any).product_requests?.length) {
-      const fs = await getFinanceSettings();
-      const { sendProductInvoicesForPod } = await import('./productInvoice.service');
-      await sendProductInvoicesForPod(pod, fs);
-      // The seller's money, not just their invoice. completePod normally makes
-      // these already (and the guard inside makes this a no-op), but a pod
-      // settled through the legacy manual-release flow reaches an approved host
-      // payment without ever passing through it — and used to leave every
-      // seller invoiced and unpaid.
-      const actorId = doc.reviewed_by ? String(doc.reviewed_by) : String(doc.requested_by ?? '');
-      if (actorId) {
-        const rows = await ecommReleaseRows(pod, actorId, doc.notes);
-        for (const release of (await PaymentReleaseModel.insertMany(rows)) as IPaymentRelease[]) {
-          await autoApprove(release, actorId);
-        }
-      }
+    const actorId = doc.reviewed_by ? String(doc.reviewed_by) : String(doc.requested_by ?? '');
+    if (!pod || !(pod as any).product_requests?.length || !actorId) return;
+    const rows = await ecommReleaseRows(pod, actorId, doc.notes);
+    for (const release of (await PaymentReleaseModel.insertMany(rows)) as IPaymentRelease[]) {
+      await autoApprove(release, actorId);
     }
   } catch (e) {
-    logs.server.warn('paymentRelease', 'sendProductInvoices', { error: e, msg: 'product invoices failed' });
+    logs.server.warn('paymentRelease', 'paySellersWithHost', { error: e, msg: 'seller payouts failed' });
   }
 }
 
 /**
- * The seller invoices of a FREE pod.
- *
- * On a paid pod they ride the host payment's approval (sendProductInvoices). A
- * free pod completes with no host payment, so the first approved ECOMM_PAYMENT
- * on it carries them instead — otherwise its sellers would be paid with no
- * invoice. A legacy free pod that still has a host release keeps the old path,
- * and a second approved seller release finds the first and sends nothing.
- * Best-effort, like the paid path.
+ * A seller's product invoice and "payment sent" message, raised by their own
+ * approved release — the moment their wallet is credited. A held payout
+ * therefore says nothing until it is released, and a release is approved only
+ * once. Best-effort: the money is saved before anybody is told.
  */
-async function sendFreePodProductInvoices(doc: IPaymentRelease) {
+async function sendSellerProductInvoice(doc: IPaymentRelease) {
   try {
     const pod = await PodModel.findById(doc.pod_id)
-      .select('pod_type pod_title product_requests')
-      .setOptions({ includeDeleted: true });
-    if (!pod || !isFreePod(pod) || !(pod as any).product_requests?.length) return;
-    const carried = await PaymentReleaseModel.exists({
-      pod_id: doc.pod_id,
-      _id: { $ne: doc._id },
-      $or: [
-        { kind: 'HOST_PAYMENT', status: { $in: ['PENDING', 'APPROVED'] } },
-        { kind: 'ECOMM_PAYMENT', status: 'APPROVED' },
-      ],
+      .select('pod_title product_requests')
+      .setOptions({ includeDeleted: true })
+      .orFail();
+    const partial = doc.approval_type === 'PARTIAL';
+    const { sendSellerPayoutInvoice } = await import('./productInvoice.service');
+    await sendSellerPayoutInvoice(pod, await getFinanceSettings(), {
+      sellerId: String(doc.host_user_id),
+      paid: releasePayout(doc),
+      approvalType: partial ? 'PARTIAL' : 'FULL',
+      reason: partial ? String(doc.approval_reason) : '',
     });
-    if (carried) return;
-    const { sendProductInvoicesForPod } = await import('./productInvoice.service');
-    await sendProductInvoicesForPod(pod, await getFinanceSettings());
-  } catch (e) {
-    logs.server.warn('paymentRelease', 'sendFreePodProductInvoices', { error: e, msg: 'product invoices failed' });
+  } catch (error) {
+    logs.server.warn('paymentRelease', 'sendSellerProductInvoice', { error, release_id: doc.release_id });
   }
 }
 
@@ -804,7 +792,7 @@ async function assertPayoutNotHeld(id: unknown, approvedAmount: number, session:
     session,
   });
   if (!pending) return;
-  // Dynamic for the same reason as the product invoices below: it loads the order and inventory models.
+  // Dynamic for the same reason as the product invoices: it loads the order and inventory models.
   const { assertSellerPayoutDue } = await import('./sellerPayoutHold');
   const keptCommission = await assertSellerPayoutDue(pending, approvedAmount, session);
   // Goods went back after the request was raised: the commission invoice is for the sales that stayed.
@@ -844,8 +832,8 @@ async function decideRelease(id: unknown, decision: AnyKeys<IPaymentRelease>): P
   });
   if (!doc) return null;
   if (completedPod) await onCompletedByApproval(doc);
-  if (doc.status === 'APPROVED' && doc.kind === 'HOST_PAYMENT') await sendProductInvoices(doc);
-  if (doc.status === 'APPROVED' && doc.kind === 'ECOMM_PAYMENT') await sendFreePodProductInvoices(doc);
+  if (doc.status === 'APPROVED' && doc.kind === 'HOST_PAYMENT') await paySellersWithHost(doc);
+  if (doc.status === 'APPROVED' && doc.kind === 'ECOMM_PAYMENT') await sendSellerProductInvoice(doc);
   await notifyApproval(doc);
   await notifyRejection(doc);
   return doc;

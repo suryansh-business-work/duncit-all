@@ -21,7 +21,7 @@ export function StepProgressBar({ steps, current, label }: Readonly<Props>) {
     <Stack
       data-testid="step-progress-bar"
       direction="row"
-      spacing={0.75}
+      spacing={1}
       role="progressbar"
       aria-label={label}
       aria-valuemin={1}

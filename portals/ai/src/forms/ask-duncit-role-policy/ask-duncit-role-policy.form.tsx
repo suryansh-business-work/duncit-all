@@ -78,11 +78,11 @@ export default function AskDuncitRolePolicyForm({ initialValues, categories, dis
             render={({ field }) => {
               const toggle = (key: string) => field.onChange(field.value.includes(key) ? field.value.filter((k) => k !== key) : [...field.value, key]);
               return (
-                <Stack spacing={0.75}>
+                <Stack spacing={1}>
                   <Typography id="ask-duncit-categories" variant="subtitle2" sx={{ color: 'text.secondary' }}>
                     {t('ai.askDuncit.control.categories')}
                   </Typography>
-                  <Stack direction="row" useFlexGap role="group" aria-labelledby="ask-duncit-categories" sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+                  <Stack direction="row" useFlexGap role="group" aria-labelledby="ask-duncit-categories" sx={{ flexWrap: 'wrap', gap: 1 }}>
                     <Chip label={t('ai.askDuncit.control.allCategories')} color={field.value.includes(ALL) ? 'primary' : 'default'} aria-pressed={field.value.includes(ALL)} disabled={disabled} onClick={() => toggle(ALL)} />
                     {categories.map((c) => (
                       <Chip key={c.key} label={c.label} color={field.value.includes(c.key) ? 'primary' : 'default'} aria-pressed={field.value.includes(c.key)} disabled={disabled} onClick={() => toggle(c.key)} />

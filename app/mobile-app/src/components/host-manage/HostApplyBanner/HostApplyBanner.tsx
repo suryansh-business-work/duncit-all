@@ -3,6 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useMe } from '@/hooks/useMe';
@@ -13,7 +14,6 @@ import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
-import { hitSlopFor } from '@/utils/hit-slop';
 
 /**
  * Host Studio card inviting an approved host to apply to host in another
@@ -38,31 +38,34 @@ export function HostApplyBanner() {
   const { label, disabled } = applyButtonState(request);
 
   return (
-    <SurfaceCard testID="host-apply-banner" flexDirection="row" alignItems="center" gap={12}>
-      <YStack
-        width={44}
-        height={44}
-        borderRadius={22}
-        alignItems="center"
-        justifyContent="center"
-        backgroundColor="$soft"
-      >
-        <MaterialIcons name="add-business" size={22} color={accent} />
-      </YStack>
-      <Text
-        testID="host-apply-banner-title"
-        role="heading"
-        flex={1}
-        fontSize={16}
-        fontWeight="600"
-        color="$color"
-      >
-        Ready to Host More Experiences?
-      </Text>
+    <SurfaceCard testID="host-apply-banner" gap={spacing.lg}>
+      <XStack alignItems="center" gap={spacing.md}>
+        <YStack
+          width={44}
+          height={44}
+          borderRadius={22}
+          alignItems="center"
+          justifyContent="center"
+          backgroundColor="$soft"
+        >
+          <MaterialIcons name="add-business" size={22} color={accent} />
+        </YStack>
+        <Text
+          testID="host-apply-banner-title"
+          role="heading"
+          flex={1}
+          fontSize={16}
+          fontWeight="600"
+          color="$color"
+        >
+          Ready to Host More Experiences?
+        </Text>
+      </XStack>
       {disabled ? (
         <XStack
           testID="host-apply-applied"
-          height={40}
+          height={52}
+          justifyContent="center"
           paddingHorizontal={16}
           alignItems="center"
           borderRadius={999}
@@ -74,13 +77,13 @@ export function HostApplyBanner() {
         </XStack>
       ) : (
         <XStack
-          hitSlop={hitSlopFor(40)}
           testID="host-apply-cta"
           tabIndex={0}
           role="button"
           aria-label={t('mweb.hostManage.applyNow')}
           onPress={() => navigation.navigate('HostApply')}
-          height={40}
+          height={52}
+          justifyContent="center"
           paddingHorizontal={16}
           alignItems="center"
           borderRadius={999}

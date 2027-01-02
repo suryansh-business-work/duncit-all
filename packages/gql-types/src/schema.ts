@@ -56703,6 +56703,8 @@ export type PublicFinanceSettings = {
   /** Duncit is GST-registered, so a buyer may ask for a GSTIN on their invoice. */
   gst_registered: Scalars['Boolean']['output'];
   platform_fee_pct: Scalars['Float']['output'];
+  /** The GST percents a product listing can carry: Finance's slabs and shop category rates, lowest first. */
+  product_gst_rates: Array<Scalars['Float']['output']>;
   razorpay_enabled: Scalars['Boolean']['output'];
   /** The most days a refund takes to go out. */
   refund_processing_days: Scalars['Int']['output'];

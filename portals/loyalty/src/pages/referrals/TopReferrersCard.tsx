@@ -26,7 +26,7 @@ export default function TopReferrersCard({ rows, loading }: Readonly<Props>) {
       <List dense disablePadding>
         {rows.map((row, index) => (
           <ListItem key={row.user_id} disableGutters divider={index < rows.length - 1}>
-            <Stack spacing={0.75} sx={{ width: '100%', minWidth: 0, py: 0.5 }}>
+            <Stack spacing={1} sx={{ width: '100%', minWidth: 0, py: 0.5 }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
                 <Box sx={{ minWidth: 0 }}>
                   <Typography variant="body2" noWrap sx={{ fontWeight: 700 }}>

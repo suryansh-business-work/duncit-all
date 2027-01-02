@@ -6,6 +6,7 @@ import {
   type VenueFoodOrder,
 } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { DietMark } from '@/components/details/venue-food/DietMark';
 import { FoodTotals } from '@/components/details/venue-food/FoodTotals';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -91,7 +92,7 @@ export function FoodOrderSummary({ order }: Readonly<{ order: VenueFoodOrder }>)
       />
       <YStack height={1} backgroundColor="$borderColor" />
       <SectionHeader testID="food-order-details-header" title={t('mweb.venueFood.order.details')} />
-      <YStack gap={6}>
+      <YStack gap={spacing.sm}>
         <Detail
           label={t('mweb.venueFood.order.paymentStatus')}
           value={t(FOOD_PAYMENT_STATUS_KEYS[order.payment_status])}

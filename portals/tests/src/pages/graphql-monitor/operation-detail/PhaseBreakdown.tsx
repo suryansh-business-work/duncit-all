@@ -57,8 +57,8 @@ export default function PhaseBreakdown({ numbers }: Readonly<Props>) {
       </Box>
       <Box sx={{ display: 'grid', gap: 1.5, mt: 2, gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' } }}>
         {phases.map((phase, index) => (
-          <Stack key={phase.id} spacing={0.25} data-testid={`graphql-monitor-phase-${phase.id}`}>
-            <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+          <Stack key={phase.id} spacing={0.5} data-testid={`graphql-monitor-phase-${phase.id}`}>
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
               <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: colorOf(index) }} />
               <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 {phase.label}

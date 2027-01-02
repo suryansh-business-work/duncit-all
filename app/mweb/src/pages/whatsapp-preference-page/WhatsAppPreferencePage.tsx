@@ -9,6 +9,7 @@ import { AuthMessagesCard } from '../account-page/comm-preference';
 import NoWhatsAppNumberCard from './NoWhatsAppNumberCard';
 import WhatsAppPreferenceSection from './WhatsAppPreferenceSection';
 import { useWhatsAppPreferences } from './useWhatsAppPreferences';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * WhatsApp Preference — every kind of WhatsApp message Duncit sends, and which
@@ -75,7 +76,7 @@ export default function WhatsAppPreferencePage() {
   );
 
   return (
-    <Stack spacing={2} sx={{ maxWidth: 640, mx: 'auto', pb: 4 }} data-testid="whatsapp-preference-page">
+    <Stack spacing={2} sx={{ maxWidth: 640, mx: 'auto', pb: 4, ...RISE_CHILDREN_SX }} data-testid="whatsapp-preference-page">
       <Stack spacing={0.5}>
         <Typography component="h1" sx={{ fontSize: 20, fontWeight: 600 }}>
           {t('whatsappPreference.title')}

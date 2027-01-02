@@ -20,7 +20,7 @@ function VariableRow({
         label={`{{${position}}}`}
         sx={{ fontFamily: 'monospace', minWidth: 56 }}
       />
-      <Stack spacing={0.25} sx={{ flex: 1, minWidth: 0 }}>
+      <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
         <Typography
           variant="body2"
           color={filled ? 'text.primary' : 'text.secondary'}

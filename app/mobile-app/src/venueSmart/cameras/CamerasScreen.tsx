@@ -10,6 +10,7 @@ import {
   venueCameraPurposeLabelKey,
 } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -42,9 +43,9 @@ function CameraRow({ camera, onOpen }: Readonly<{ camera: CameraListItem; onOpen
       onPress={onOpen}
       pressStyle={PRESS_STYLE.row}
       alignItems="center"
-      gap={14}
+      gap={spacing.md}
       minHeight={64}
-      paddingVertical={10}
+      paddingVertical={spacing.sm}
     >
       <MaterialIcons name={status.icon} size={24} color={accent} />
       <YStack flex={1} gap={4}>

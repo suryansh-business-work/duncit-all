@@ -90,7 +90,7 @@ export default function PodFeedbackSection({ podId }: Readonly<{ podId: string }
               }}>
               {summary.overall_average.toFixed(1)}
             </Typography>
-            <Stack spacing={0.25}>
+            <Stack spacing={0.5}>
               <Rating value={summary.overall_average} precision={0.1} readOnly />
               <Typography variant="caption" sx={{
                 color: "text.secondary"
@@ -100,7 +100,7 @@ export default function PodFeedbackSection({ podId }: Readonly<{ podId: string }
             </Stack>
           </Stack>
           <Divider />
-          <Stack spacing={1.25}>
+          <Stack spacing={1.5}>
             {aspects.map((row) => (
               <AspectAverage key={row.aspect} row={row} />
             ))}

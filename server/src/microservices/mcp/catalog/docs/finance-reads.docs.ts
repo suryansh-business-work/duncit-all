@@ -111,7 +111,7 @@ export const FINANCE_READ_DOCS: FieldDocs = {
   },
   'QUERY:publicFinanceSettings': {
     summary:
-      'The finance settings a shopper sees: platform fee, the GST charged now (0 while Duncit is not GST-registered), the default back-out deduction, the currency and whether payments run live. No sign-in needed.',
+      'The finance settings a shopper sees: platform fee, the GST charged now (0 while Duncit is not GST-registered), the default back-out deduction, the currency, whether payments run live and the GST rates a product listing can carry. No sign-in needed.',
   },
   'QUERY:withdrawalMinimums': {
     summary: `The smallest withdrawal each partner role may ask for, in rupees: host, venue owner, e-commerce manager and club admin. ${FINANCE_ONLY}`,

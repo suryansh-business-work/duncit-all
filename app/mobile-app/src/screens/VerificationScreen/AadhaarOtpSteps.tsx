@@ -8,6 +8,7 @@ import {
 } from '@duncit/verification';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { FormTextField } from '@/components/FormTextField';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -78,7 +79,7 @@ export function AadhaarOtpStep(props: Readonly<OtpStepViewProps>) {
         maxLength={6}
         required
       />
-      <XStack gap={10} flexWrap="wrap">
+      <XStack gap={spacing.sm} flexWrap="wrap">
         <KycPill
           testID={`${testIdPrefix}-verify-otp`}
           label={busy ? t('verification.verifyingOtp') : t('verification.verifyOtp')}

@@ -1,4 +1,5 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { ScrollView } from 'react-native';
 
 import { PodFeedbackScreen } from '@/screens/PodFeedbackScreen';
 import { useBouncer } from '@/hooks/useBouncer';
@@ -181,6 +182,18 @@ describe('PodFeedbackScreen — rating', () => {
     await waitFor(() => expect(screen.getByTestId('pod-feedback-error')).toBeOnTheScreen());
     expect(screen.queryByTestId('pod-feedback-saved')).toBeNull();
     expect(isChecked('pod-feedback-OVERALL-star-4')).toBe(true);
+  });
+
+  it('pins Close and Submit under the scroll, which keeps room for them', async () => {
+    await loaded(form());
+    const bar = screen.getByTestId('pod-feedback-bar');
+    expect(bar).toContainElement(screen.getByTestId('pod-feedback-submit'));
+    expect(bar).toContainElement(screen.getByTestId('pod-feedback-skip'));
+    const padding = () =>
+      screen.UNSAFE_getAllByType(ScrollView)[0]?.props.contentContainerStyle.paddingBottom;
+    const before = padding();
+    fireEvent(bar, 'layout', { nativeEvent: { layout: { height: 110 } } });
+    expect(padding()).toBe(before + 110);
   });
 
   it('leaves through the back navigation', async () => {

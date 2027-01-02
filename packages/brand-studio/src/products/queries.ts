@@ -174,6 +174,15 @@ export interface ProductListingRow {
   updated_at?: string | null;
 }
 
+/** The GST rates Finance has set, for the listing's GST picker. */
+export const PRODUCT_GST_RATES: TypedDocumentNode<{ publicFinanceSettings: { product_gst_rates: number[] } }> = gql`
+  query ProductGstRates {
+    publicFinanceSettings {
+      product_gst_rates
+    }
+  }
+`;
+
 /** Finance's choice for GST on Duncit's commission, shown under the commission field. */
 export const COMMISSION_GST_TERMS: TypedDocumentNode<{ commissionGstTerms: CommissionGstTerms }> = gql`
   query CommissionGstTerms {

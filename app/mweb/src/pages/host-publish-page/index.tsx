@@ -5,6 +5,7 @@ import { PublishPageCard } from '@duncit/public-page';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useUserInfo } from '../../user-info/useUserInfo';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Host Options → Publish Your Host Page: the host's public page, link, QR code
@@ -19,7 +20,7 @@ export default function HostPublishPage() {
   if (!loading && !isHost) return <Navigate to="/" replace />;
 
   return (
-    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="host-publish-page">
+    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }} data-testid="host-publish-page">
       <StudioPageHeader icon={<PublicRoundedIcon fontSize="small" />} title={t('mweb.studioOptions.publishHost')} />
       {loading ? (
         <Skeleton variant="rounded" height={200} data-testid="host-publish-loading" />

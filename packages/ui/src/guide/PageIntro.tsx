@@ -66,7 +66,7 @@ export function PageIntro({ id, summary, steps, onStartTour, storageKey, dismiss
   return (
     <Paper variant="outlined" data-testid="page-intro" sx={mergeSx({ p: 2, borderRadius: 2 }, sx)}>
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'flex-start' }}>
-        <InfoOutlinedIcon color="info" fontSize="small" aria-hidden sx={{ mt: 0.25 }} />
+        <InfoOutlinedIcon color="info" fontSize="small" aria-hidden sx={{ mt: 0.5 }} />
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography variant="body2">{summary}</Typography>
           {(hasSteps || onStartTour) && (

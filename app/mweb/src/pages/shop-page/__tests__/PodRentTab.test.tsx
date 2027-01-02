@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { radii } from '@duncit/auth-tokens';
 import { RENTABLE_PODS_QUERY } from '@duncit/utils';
 import PodRentTab from '../PodRentTab';
+import { isAnimated } from '../../../components/motion/__tests__/isAnimated';
 
 const navigate = vi.fn();
 vi.mock('react-router', () => ({ useNavigate: () => navigate }));
@@ -37,6 +38,7 @@ describe('PodRentTab', () => {
     const row = await screen.findByTestId('shop-rent-pod-r1');
     const cover = row.querySelector('img') as HTMLImageElement;
     expect(getComputedStyle(cover.parentElement as HTMLElement).borderRadius).toBe(`${radii.xs}px`);
+    expect(isAnimated(row)).toBe(true);
     fireEvent.click(row);
     expect(navigate).toHaveBeenCalledWith('/club/club-one/pod/jam-night?selectedtab_podshop=rent');
   });

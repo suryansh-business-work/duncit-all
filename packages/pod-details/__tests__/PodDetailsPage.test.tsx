@@ -133,6 +133,14 @@ describe('PodDetailsPage', () => {
     expect(await screen.findByText('Sunday Badminton')).toBeInTheDocument();
   });
 
+  it('draws the member look when asked, with the pencil to edit', async () => {
+    mount({ appearance: 'member', scope: 'CLUB_ADMIN', editTo: (id) => `/pods/${id}/edit` });
+    await settle();
+
+    expect(await screen.findByRole('button', { name: 'Edit pod' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Timeline' })).toBeInTheDocument();
+  });
+
   it('survives a pod the server refuses to return', async () => {
     const { container } = mount({}, [
       { request: { query: POD_DETAIL, variables: { id: POD_ID } }, result: { data: { pod: null } } },

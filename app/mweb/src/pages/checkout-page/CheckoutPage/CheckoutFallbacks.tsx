@@ -17,10 +17,8 @@ export function CheckoutSkeleton() {
     <Box sx={{ maxWidth: 720, mx: 'auto' }} data-testid="checkout-loading" role="progressbar" aria-busy aria-label={t('mweb.a11y.loading')}>
       <Stack spacing={2}>
         <Skeleton variant="text" width="40%" height={40} />
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
-          <Skeleton variant="rounded" height={260} sx={{ flex: 1 }} />
-          <Skeleton variant="rounded" height={420} sx={{ flex: 1 }} />
-        </Stack>
+        <Skeleton variant="rounded" height={260} />
+        <Skeleton variant="rounded" height={420} />
       </Stack>
     </Box>
   );

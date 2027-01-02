@@ -54,7 +54,7 @@ export default function OtpLoginPanel({
 
   if (!open) {
     return (
-      <Stack spacing={1.25}>
+      <Stack spacing={1.5}>
         <Divider>
           <Typography variant="caption" sx={{
             color: "text.secondary"

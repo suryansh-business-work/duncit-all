@@ -6,7 +6,7 @@ import { AttendeeAvatar } from '@/components/attendance/AttendeeAvatar';
 import type { ClubHostRow as ClubHostRowData } from '@/hooks/useClubHosts';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { MetricCell } from '../MetricCell';
+import { StatStrip } from '../StatStrip';
 import { ToneChip } from '../ToneChip';
 import { HostContactPills } from './HostContactPills';
 import { ScoreBar } from './ScoreBar';
@@ -21,25 +21,18 @@ interface Props {
 }
 
 /**
- * One host of the club, as a row of the hosts card — the console table's
- * columns stacked for a phone: avatar and name (with Inactive on the hosts who
- * need a call), how to reach them, last pod, this month against the target,
- * upcoming pods, the score bar and the engagement status. An inactive host's
- * row carries an amber edge, as the console tints the row.
+ * One host of the club — the console table's columns stacked for a phone:
+ * avatar and name (with Inactive on the hosts who need a call), how to reach
+ * them, last pod, this month against the target, upcoming pods, the score bar
+ * and the engagement status. The list draws the card, edged amber for an
+ * inactive host.
  */
 export function ClubHostRow({ host, lastPod, testID, onOpen }: Readonly<Props>) {
   const { t } = useTranslation();
   const { muted, warning } = useThemeColors();
 
   return (
-    <YStack
-      testID={testID}
-      gap={10}
-      paddingHorizontal={16}
-      paddingVertical={14}
-      borderLeftWidth={host.is_inactive ? 4 : 0}
-      borderLeftColor="$warning"
-    >
+    <YStack testID={testID} gap={10} paddingHorizontal={16} paddingVertical={14}>
       <XStack
         testID={`${testID}-open`}
         tabIndex={0}
@@ -68,25 +61,27 @@ export function ClubHostRow({ host, lastPod, testID, onOpen }: Readonly<Props>) 
         <MaterialIcons name="chevron-right" size={22} color={muted} />
       </XStack>
       <HostContactPills contact={host} testID={`${testID}-contact`} />
-      <XStack gap={10}>
-        <MetricCell
-          testID={`${testID}-last-pod`}
-          label={t('clubAdmin.hosts.colLastPod')}
-          value={lastPod || t('clubAdmin.hosts.noPodYet')}
-        />
-        <MetricCell
-          testID={`${testID}-month`}
-          label={t('clubAdmin.hosts.colThisMonth')}
-          value={t('clubAdmin.hosts.monthProgress', {
-            vars: { done: host.completed_this_month, target: host.monthly_target },
-          })}
-        />
-        <MetricCell
-          testID={`${testID}-upcoming`}
-          label={t('clubAdmin.hosts.colUpcoming')}
-          value={String(host.upcoming_count)}
-        />
-      </XStack>
+      <StatStrip
+        stats={[
+          {
+            testID: `${testID}-last-pod`,
+            label: t('clubAdmin.hosts.colLastPod'),
+            value: lastPod || t('clubAdmin.hosts.noPodYet'),
+          },
+          {
+            testID: `${testID}-month`,
+            label: t('clubAdmin.hosts.colThisMonth'),
+            value: t('clubAdmin.hosts.monthProgress', {
+              vars: { done: host.completed_this_month, target: host.monthly_target },
+            }),
+          },
+          {
+            testID: `${testID}-upcoming`,
+            label: t('clubAdmin.hosts.colUpcoming'),
+            value: String(host.upcoming_count),
+          },
+        ]}
+      />
       <YStack gap={4}>
         <Text fontSize={12} fontWeight="500" color="$muted">
           {t('clubAdmin.hosts.colScore')}

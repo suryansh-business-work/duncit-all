@@ -23,13 +23,13 @@ import {
   type BrandWarehouse,
 } from '../../brand/brand-settings/warehouse.queries';
 import type { ProductListingValues } from './list-products.types';
-import { GST_RATE_OPTIONS } from './list-products.map';
 import CategoryRows from './CategoryRows';
 import OptionsEditor from './OptionsEditor';
 import VariantTabs from './VariantTabs';
 import ListProductsPreview from './ListProductsPreview';
 import PackagingSection from './PackagingSection';
 import CommissionGstNote from './CommissionGstNote';
+import GstRateField from './GstRateField';
 import { useTranslation } from '@duncit/app-settings';
 
 interface StepProps {
@@ -57,22 +57,7 @@ export function StepBody({ step, brandId, control, watch, setValue, onPickImage 
           hint={t('partners.listProductsPage.titleHint')}
         />
         <PackagingSection control={control} setValue={setValue} productFields note={t('packaging.intro')} />
-        <RhfTextField
-          control={control}
-          name="tax_percent"
-          label={t('partners.listProductsPage.taxPercent')}
-          select
-          required
-          hint={t('partners.listProductsPage.taxPercentHint')}
-          sx={{ maxWidth: 240 }}
-          data-testid="product-tax-percent"
-        >
-          {GST_RATE_OPTIONS.map((rate) => (
-            <MenuItem key={rate} value={rate}>
-              {rate}%
-            </MenuItem>
-          ))}
-        </RhfTextField>
+        <GstRateField control={control} />
       </Stack>
     );
   }

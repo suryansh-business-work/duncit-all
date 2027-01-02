@@ -98,7 +98,7 @@ describe('control overrides', () => {
   it('pads icon buttons from the spacing scale', () => {
     const slots = iconButton(ctx)?.styleOverrides;
     expect(run(slots?.sizeSmall).padding).toBe(theme.spacing(0.5));
-    expect(run(slots?.sizeMedium).padding).toBe(theme.spacing(0.75));
+    expect(run(slots?.sizeMedium).padding).toBe(theme.spacing(1));
   });
 
   it('inverts the tooltip against the page in each mode', () => {

@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
 import { Share } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
+import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedBottomBar } from '@/components/PinnedBottomBar';
 import { SearchPill } from '@/components/pod-list/SearchPill';
 import { StackScreen } from '@/components/StackScreen';
 import {
@@ -18,14 +20,13 @@ import {
   type IdeaStatusFilterValue,
   type CategoryScope,
 } from '@/components/pod-ideas';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { usePodIdeas, type PodIdea } from '@/hooks/usePodIdeas';
 import { useThemeColors } from '@/hooks/useThemeColors';
-import { hitSlopFor } from '@/utils/hit-slop';
 import { ideaMatchesScope } from '@/utils/idea-category';
 import { shareUrl } from '@/services/share-link';
 import { POD_WEB_BASE } from '@/utils/pod-format';
 import { useTranslation } from '@/hooks/useTranslation';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 
 /** Pod Ideas board — searchable community ideas with submit, like, share and a
@@ -33,6 +34,7 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
 export function PodIdeasScreen() {
   const { t } = useTranslation();
   const { onPrimary } = useThemeColors();
+  const barRoom = useMeasuredHeight();
   const [search, setSearch] = useState('');
   const [filterScope, setFilterScope] = useState<CategoryScope>(EMPTY_CATEGORY_SCOPE);
   const [statusFilter, setStatusFilter] = useState<IdeaStatusFilterValue>('ALL');
@@ -95,31 +97,8 @@ export function PodIdeasScreen() {
     }
   };
 
-  const shareButton = (
-    <XStack
-      hitSlop={hitSlopFor(40)}
-      testID="pod-ideas-add"
-      role="button"
-      tabIndex={0}
-      aria-label={t('mweb.podIdeas.shareAnIdea')}
-      onPress={() => setComposerOpen(true)}
-      alignItems="center"
-      gap={5}
-      paddingHorizontal={16}
-      height={40}
-      borderRadius={999}
-      backgroundColor="$primary"
-      pressStyle={PRESS_STYLE.solid}
-    >
-      <MaterialIcons name="add" size={16} color={onPrimary} />
-      <Text fontSize={14} fontWeight="600" color="$onPrimary">
-        Share
-      </Text>
-    </XStack>
-  );
-
   return (
-    <StackScreen title={t('mweb.podIdeas.podIdeas')} testID="pod-ideas-screen" right={shareButton}>
+    <StackScreen title={t('mweb.podIdeas.podIdeas')} testID="pod-ideas-screen">
       <XStack marginHorizontal={spacing.screen} marginTop={4}>
         <SearchPill
           testID="pod-ideas-search"
@@ -135,7 +114,7 @@ export function PodIdeasScreen() {
           padding: 16,
           paddingHorizontal: spacing.screen,
           paddingTop: 12,
-          paddingBottom: 32,
+          paddingBottom: 32 + barRoom.height,
         }}
       >
         {/* The two filter groups and the list are one stack with a real gap:
@@ -165,6 +144,19 @@ export function PodIdeasScreen() {
           onDelete={setConfirmDeleteId}
         />
       </RefreshScrollView>
+
+      <PinnedBottomBar testID="pod-ideas-share-bar" onLayout={barRoom.onLayout}>
+        <YStack flex={1}>
+          <DuncitButton
+            testID="pod-ideas-add"
+            label={t('mweb.podIdeas.shareAnIdea')}
+            size="lg"
+            fullWidth
+            icon={<MaterialIcons name="add" size={18} color={onPrimary} />}
+            onPress={() => setComposerOpen(true)}
+          />
+        </YStack>
+      </PinnedBottomBar>
 
       <IdeaComposerSheet
         open={composerOpen}

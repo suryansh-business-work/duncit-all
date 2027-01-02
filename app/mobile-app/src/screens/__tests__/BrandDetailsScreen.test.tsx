@@ -53,8 +53,8 @@ describe('BrandDetailsScreen', () => {
     expect(screen.getByTestId('brand-details-header')).toHaveTextContent(/BR-1/);
     expect(screen.getByTestId('brand-go-live')).toHaveTextContent(/rzp_live_9/);
     expect(screen.getByTestId('brand-completion')).toHaveTextContent(/90%/);
-    expect(screen.getByTestId('brand-completion')).toHaveTextContent(/Pets, Toys/);
-    expect(screen.getByTestId('brand-completion')).toHaveTextContent(/Looks good/);
+    expect(screen.getByTestId('brand-facts')).toHaveTextContent(/Pets, Toys/);
+    expect(screen.getByTestId('brand-facts')).toHaveTextContent(/Looks good/);
     expect(screen.getByTestId('brand-details-products')).toBeTruthy();
   });
 
@@ -91,7 +91,9 @@ describe('BrandDetailsScreen', () => {
     expect(await screen.findByTestId('brand-go-live-status')).toBeTruthy();
     expect(screen.queryByTestId('brand-details-products')).toBeNull();
     expect(screen.queryByTestId('brand-details-connect')).toBeNull();
-    expect(screen.getByTestId('brand-completion')).not.toHaveTextContent(/Looks good/);
+    expect(screen.getByTestId('brand-facts')).not.toHaveTextContent(/Looks good/);
+    // No logo: the avatar is the name's first letter.
+    expect(screen.getByTestId('brand-details-header')).toHaveTextContent(/^PPaws/);
     expect(screen.getByTestId('brand-completion')).toHaveTextContent(/0%/);
   });
 

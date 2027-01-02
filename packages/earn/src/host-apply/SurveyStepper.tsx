@@ -87,7 +87,7 @@ export function SurveyStepper({
       {sections.length > 1 && (
         <StepProgressBar steps={sections.map((s) => s.title)} current={step + 1} label={active.title} />
       )}
-      <Stack spacing={1.75}>
+      <Stack spacing={2}>
         <Typography sx={{ fontSize: 17, fontWeight: 600 }}>{active.title}</Typography>
         {active.help && <Typography variant="body2" sx={{
           color: "text.secondary"

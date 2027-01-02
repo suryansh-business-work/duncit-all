@@ -27,7 +27,7 @@ function PointCard({ point, names }: Readonly<PointProps>) {
         </Stack>
       }
     >
-      <Stack spacing={1.25} data-testid="analysis-point">
+      <Stack spacing={1.5} data-testid="analysis-point">
         {named.length > 0 && (
           <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
             {named.map(({ owner_id, name }) => (

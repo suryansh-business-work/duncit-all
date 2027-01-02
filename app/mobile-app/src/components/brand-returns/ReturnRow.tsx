@@ -28,18 +28,22 @@ export function ReturnRow({ row, onOpen }: Readonly<{ row: BrandReturn; onOpen: 
       label={title}
       onOpen={onOpen}
       title={title}
-      chip={<ReturnStatusChip status={row.status} testID={`brand-return-status-${row.id}`} />}
       trailing={
         <Text fontSize={14} fontWeight="700" color="$color">
           {formatMoney(row.gross, { decimals: 2 })}
         </Text>
       }
+      footer={{
+        chip: <ReturnStatusChip status={row.status} testID={`brand-return-status-${row.id}`} />,
+        meta: (
+          <Text fontSize={12} color="$muted">
+            {t('partners.returns.colOrder')}: {row.order_no} · {formatDate(row.created_at) || '—'}
+          </Text>
+        ),
+      }}
     >
       <Text fontSize={13} color="$muted" numberOfLines={1}>
         {row.buyer_name} · {brandReturnItemsSummary(t, row.items)}
-      </Text>
-      <Text fontSize={12} color="$muted">
-        {t('partners.returns.colOrder')}: {row.order_no} · {formatDate(row.created_at) || '—'}
       </Text>
     </DeskRow>
   );

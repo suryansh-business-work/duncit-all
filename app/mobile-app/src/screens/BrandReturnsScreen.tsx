@@ -9,7 +9,6 @@ import { DeskPager } from '@/components/brand-studio/DeskPager';
 import { DeskSearch } from '@/components/brand-studio/DeskSearch';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useBrandReturns } from '@/hooks/useBrandReturns';
 import { useTranslation } from '@/hooks/useTranslation';
 import { RiseItem } from '@/animations/RiseItem';
@@ -35,15 +34,15 @@ export function BrandReturnsScreen() {
         }}
       >
         <YStack gap={16}>
-          <Text fontSize={13} color="$muted">
-            {t('partners.returns.intro')}
-          </Text>
           <DeskSearch
             value={desk.search}
             onChange={desk.setSearch}
             label={t('partners.returns.searchPlaceholder')}
             testID="brand-returns-search"
           />
+          <Text fontSize={13} color="$muted">
+            {t('partners.returns.intro')}
+          </Text>
           {selected ? null : <DeskNotice notice={desk.notice} testID="brand-returns-notice" />}
           <DeskBody
             isLoading={desk.isLoading}
@@ -54,20 +53,13 @@ export function BrandReturnsScreen() {
             onRetry={desk.reload}
             testID="brand-returns"
           >
-            <SurfaceCard
-              testID="brand-returns-list"
-              padding={0}
-              paddingVertical={4}
-              overflow="hidden"
-            >
+            <YStack gap={spacing.cardGap} testID="brand-returns-list">
               {desk.rows.map((row, index) => (
                 <RiseItem key={row.id} index={index}>
-                  <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
-                    <ReturnRow row={row} onOpen={() => desk.open(row)} />
-                  </YStack>
+                  <ReturnRow row={row} onOpen={() => desk.open(row)} />
                 </RiseItem>
               ))}
-            </SurfaceCard>
+            </YStack>
             <DeskPager
               page={desk.page}
               pages={desk.pages}

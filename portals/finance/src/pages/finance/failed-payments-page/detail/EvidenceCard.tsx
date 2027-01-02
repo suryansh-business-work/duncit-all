@@ -56,7 +56,7 @@ export default function EvidenceCard({ detail, formatDateTime }: Readonly<Props>
       )}
       <Stack spacing={1.5} divider={<Divider flexItem />}>
         {detail.claims.map((claim) => (
-          <Stack key={`${claim.evidence_type}-${claim.submitted_at}`} spacing={0.75}>
+          <Stack key={`${claim.evidence_type}-${claim.submitted_at}`} spacing={1}>
             <Typography variant="body2" sx={{ fontWeight: 600 }}>
               {labelOf(labels, claim.evidence_type)} · {formatDateTime(claim.submitted_at)}
             </Typography>

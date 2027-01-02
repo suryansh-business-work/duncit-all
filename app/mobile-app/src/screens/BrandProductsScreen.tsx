@@ -95,13 +95,9 @@ export function BrandProductsScreen() {
             onRetry={desk.reload}
             testID="brand-products"
           >
-            <SurfaceCard padding={0} paddingVertical={4} overflow="hidden">
-              {desk.rows.map((product, index) => (
-                <YStack
-                  key={product.id}
-                  borderTopWidth={index === 0 ? 0 : 1}
-                  borderColor="$borderColor"
-                >
+            <YStack gap={spacing.cardGap} testID="brand-products-list">
+              {desk.rows.map((product) => (
+                <SurfaceCard key={product.id} padding={0} overflow="hidden">
                   <ProductRow
                     product={product}
                     request={desk.deletionFor(product)}
@@ -114,9 +110,9 @@ export function BrandProductsScreen() {
                       fireAndForget(desk.saveQuantity(product, quantity))
                     }
                   />
-                </YStack>
+                </SurfaceCard>
               ))}
-            </SurfaceCard>
+            </YStack>
             <DeskPager
               page={desk.page}
               pages={desk.pages}

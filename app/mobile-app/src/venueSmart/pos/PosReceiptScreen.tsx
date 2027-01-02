@@ -2,8 +2,9 @@ import { Share } from 'react-native';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
-import { Text, YStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { VenuePosOrderStatus, VenuePosPaymentStatus } from '@/generated/graphql/graphql';
@@ -31,9 +32,9 @@ function Payments({ bill, symbol }: Readonly<{ bill: PosBillView; symbol?: strin
     (payment) => payment.status === VenuePosPaymentStatus.Confirmed,
   );
   return (
-    <YStack gap={6} testID="pos-receipt-payments">
+    <YStack gap={spacing.sm} testID="pos-receipt-payments">
       {paid.map((payment) => (
-        <YStack key={payment.id} gap={2}>
+        <YStack key={payment.id} gap={spacing.xs}>
           <MoneyRow
             label={t(`venueSmartPos.method.${payment.method}`)}
             value={money(payment.amount_paise, symbol)}
@@ -65,7 +66,7 @@ function ReceiptView({
   return (
     <>
       <PosScroll>
-        <YStack alignItems="center" gap={6}>
+        <SurfaceCard alignItems="center" gap={spacing.sm}>
           <MaterialIcons name="check-circle" size={48} color={success} />
           <Text
             testID="pos-receipt-received"
@@ -78,10 +79,10 @@ function ReceiptView({
               vars: { amount: money(bill.paid_paise, symbol) },
             })}
           </Text>
-        </YStack>
-        <SurfaceCard gap={14} testID="pos-receipt">
+        </SurfaceCard>
+        <SurfaceCard gap={spacing.md} testID="pos-receipt">
           {bill.receipt ? (
-            <YStack alignItems="center" gap={2}>
+            <YStack alignItems="center" gap={spacing.xs}>
               <Text fontSize={18} fontWeight="800" color="$color">
                 {bill.receipt.venue_name}
               </Text>
@@ -111,23 +112,32 @@ function ReceiptView({
         ) : null}
       </PosScroll>
       <PosFooter>
-        <DuncitButton
-          testID="pos-receipt-share"
-          label={t('venueSmartPos.receipt.share')}
-          variant="outline"
-          tone="neutral"
-          fullWidth
-          onPress={() =>
-            fireAndForget(Share.share({ message: receiptText(t, bill), title: billTitle(t, bill) }))
-          }
-        />
-        <DuncitButton
-          testID="pos-receipt-new"
-          label={t('venueSmartPos.receipt.newBill')}
-          size="lg"
-          fullWidth
-          onPress={backToPos}
-        />
+        <XStack gap={spacing.sm}>
+          <YStack flex={1}>
+            <DuncitButton
+              testID="pos-receipt-share"
+              label={t('venueSmartPos.receipt.share')}
+              variant="outline"
+              tone="neutral"
+              size="lg"
+              fullWidth
+              onPress={() =>
+                fireAndForget(
+                  Share.share({ message: receiptText(t, bill), title: billTitle(t, bill) }),
+                )
+              }
+            />
+          </YStack>
+          <YStack flex={1}>
+            <DuncitButton
+              testID="pos-receipt-new"
+              label={t('venueSmartPos.receipt.newBill')}
+              size="lg"
+              fullWidth
+              onPress={backToPos}
+            />
+          </YStack>
+        </XStack>
       </PosFooter>
     </>
   );

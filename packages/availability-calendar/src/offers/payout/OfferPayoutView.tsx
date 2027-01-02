@@ -35,7 +35,7 @@ function PayoutCard({ label, amount, caption, sure, testId }: Readonly<CardProps
         minWidth: 0,
         borderRadius: 1.5,
         px: 1.5,
-        py: 1.25,
+        py: 1.5,
         bgcolor: sure ? alpha(theme.palette[tone].main, 0.1) : 'action.hover',
       })}
     >
@@ -70,8 +70,8 @@ export default function OfferPayoutView({ payout, loading = false, minPaidGuests
 
   return (
     <Paper variant="outlined" sx={{ p: 1.5 }} role="group" aria-label={t('availability.agreement.payoutTitle')} data-testid="offer-payout">
-      <Stack spacing={0.75}>
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+      <Stack spacing={1}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <LockOutlinedIcon fontSize="small" color="action" aria-hidden />
           <Typography variant="subtitle2" component="p" sx={{ fontWeight: 800 }}>
             {t('availability.agreement.payoutTitle')}

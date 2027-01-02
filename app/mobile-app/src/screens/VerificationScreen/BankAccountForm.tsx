@@ -11,6 +11,7 @@ import {
 } from '@duncit/verification';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { FormTextField } from '@/components/FormTextField';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formResolver } from '../../utils/form-resolver';
@@ -133,7 +134,7 @@ export function BankAccountForm({
           {error}
         </Text>
       ) : null}
-      <XStack gap={10} flexWrap="wrap">
+      <XStack gap={spacing.sm} flexWrap="wrap">
         <KycPill
           testID="verification-bank-submit"
           label={busy ? t('verification.verifyingBank') : t('verification.verifyBank')}

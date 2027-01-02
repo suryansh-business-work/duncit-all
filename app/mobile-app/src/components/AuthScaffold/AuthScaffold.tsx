@@ -4,6 +4,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { XStack, YStack } from 'tamagui';
 import { auth, radii, spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { AuthBackground, AuthHero, useAuthHeroMedia } from '@/components/AuthBackground';
 import { AuthTopEntry } from '@/components/AuthTopEntry';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
@@ -91,14 +92,16 @@ export function AuthScaffold({
               paddingHorizontal={spacing.screen}
               paddingTop={hasHero ? gap : 0}
             >
-              <YStack
-                width="100%"
-                maxWidth={COLUMN_MAX_WIDTH}
-                alignSelf="center"
-                gap={size(FIT.gap * (2 / 3))}
-              >
-                {children}
-              </YStack>
+              <RiseItem index={0}>
+                <YStack
+                  width="100%"
+                  maxWidth={COLUMN_MAX_WIDTH}
+                  alignSelf="center"
+                  gap={size(FIT.gap * (2 / 3))}
+                >
+                  {children}
+                </YStack>
+              </RiseItem>
             </YStack>
             {/* Side by side, or one under the other when the words do not fit. */}
             <XStack

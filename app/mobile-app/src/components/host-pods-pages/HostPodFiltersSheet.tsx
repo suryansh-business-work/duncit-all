@@ -74,7 +74,8 @@ export function HostPodFiltersSheet({ open, initial, onApply, onClose }: Readonl
           <YStack flex={1}>
             <DuncitButton
               label={t('studioMenu.pods.reset')}
-              variant="outline"
+              variant="soft"
+              tone="neutral"
               onPress={() => setDraft(DEFAULT_HOST_POD_FILTERS)}
               testID="host-pod-filters-reset"
               fullWidth

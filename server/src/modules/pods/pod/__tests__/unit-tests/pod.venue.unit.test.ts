@@ -146,8 +146,10 @@ describe('notifyVenueSlotRequested', () => {
 
   it('drops a silent in-app note on the venue owner and sends the countdown push in its place', async () => {
     notifCreate.mockResolvedValue({});
-    const held = { start_at: start, owner_user_id: new Types.ObjectId(OTHER) };
-    await notifyVenueSlotRequested({ pod_title: 'Sunrise Yoga' }, held);
+    const asRead = { _id: SLOT, status: 'AVAILABLE', start_at: start, owner_user_id: new Types.ObjectId(OTHER) };
+    const held = { ...asRead, status: 'PENDING', booked_by_pod_id: new Types.ObjectId() };
+    slots.findById.mockResolvedValueOnce(held);
+    await notifyVenueSlotRequested({ pod_title: 'Sunrise Yoga' }, asRead);
 
     expect(notifCreate).toHaveBeenCalledWith({
       title: 'New slot booking request',
@@ -156,7 +158,20 @@ describe('notifyVenueSlotRequested', () => {
       target_user_ids: [OTHER],
       silent: true,
     });
+    expect(slots.findById).toHaveBeenCalledWith(SLOT);
     expect(requestPush).toHaveBeenCalledWith(held, { podTitle: 'Sunrise Yoga' });
+  });
+
+  it('sends no push for a slot that is gone by then', async () => {
+    notifCreate.mockResolvedValue({});
+    slots.findById.mockResolvedValueOnce(null);
+    requestPush.mockClear();
+    logError.mockClear();
+
+    await notifyVenueSlotRequested({ pod_title: 'X' }, { _id: SLOT, start_at: start, owner_user_id: OTHER });
+
+    expect(requestPush).not.toHaveBeenCalled();
+    expect(logError).not.toHaveBeenCalled();
   });
 
   it('logs and swallows a failed note — it is best-effort', async () => {

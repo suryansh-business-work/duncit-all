@@ -1,6 +1,7 @@
 import { Stack } from '@mui/material';
 import { spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
+import { FLOATING_BAR_BOTTOM, floatingSurfaceSx } from '@duncit/ui/floating-bar';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { BrandWizardFrameProps } from './frame.types';
 
@@ -13,7 +14,11 @@ export default function WizardFooter(props: Readonly<BrandWizardFrameProps['acti
   const editing = !locked && !isLast;
   const submitStep = editing && (stepKey === 'review' || stepKey === 'consent');
   return (
-    <Stack spacing={`${spacing.sm}px`}>
+    <Stack
+      spacing={`${spacing.sm}px`}
+      data-testid="brand-wizard-footer"
+      sx={[floatingSurfaceSx, { position: 'sticky', bottom: FLOATING_BAR_BOTTOM, zIndex: 5, p: `${spacing.md}px` }]}
+    >
       {submitStep ? (
         <DuncitButton variant="contained" size="large" fullWidth disabled={busy || !canSubmit} onClick={props.onSubmit} data-testid="brand-wizard-submit">
           {t('partners.brandWizard.submit')}

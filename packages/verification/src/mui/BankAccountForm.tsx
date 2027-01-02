@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useContext, useMemo, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { Controller, useForm, useWatch, type Control } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { MenuItem, Stack, TextField, Typography } from '@mui/material';
+import { Chip, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 
 import { submissionErrorMessage } from '../error-message';
@@ -10,6 +10,7 @@ import { BANK_METHOD_LABEL_KEYS, BANK_METHODS, buildBankInput, makeBankSchema } 
 import type { BankValues } from '../types';
 import { useTranslation, type Translate } from './i18n';
 import { SUBMIT_BANK_VERIFICATION } from './queries';
+import { CardSurfaceContext } from './appearance';
 
 interface Props {
   defaultValues: BankValues;
@@ -59,6 +60,36 @@ function BankField({ name, control, t }: Readonly<{ name: TextName; control: Con
   );
 }
 
+/** The member web's method picker: one chip per method (native twin: KycPill radios). */
+function MethodChips({ control, t }: Readonly<{ control: Control<BankValues>; t: Translate }>) {
+  return (
+    <Controller
+      name="payout_method"
+      control={control}
+      render={({ field }) => (
+        <Stack spacing={1}>
+          <Typography variant="subtitle2" component="span">
+            {t('verification.payoutMethod')}
+          </Typography>
+          <Stack direction="row" role="radiogroup" aria-label={t('verification.payoutMethod')} sx={{ flexWrap: 'wrap', gap: 1 }}>
+            {BANK_METHODS.map((value) => (
+              <Chip
+                key={value}
+                role="radio"
+                aria-checked={field.value === value}
+                label={t(BANK_METHOD_LABEL_KEYS[value])}
+                color={field.value === value ? 'primary' : 'default'}
+                onClick={() => field.onChange(value)}
+                data-testid={`verification-bank-method-${value}`}
+              />
+            ))}
+          </Stack>
+        </Stack>
+      )}
+    />
+  );
+}
+
 /** The bank account / UPI form that starts Razorpay's ₹1 check. */
 export default function BankAccountForm({ defaultValues, exhausted, onChanged, onError, onCancel }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -66,6 +97,7 @@ export default function BankAccountForm({ defaultValues, exhausted, onChanged, o
   const { control, handleSubmit } = useForm<BankValues>({ resolver: zodResolver(schema), defaultValues });
   const method = useWatch({ control, name: 'payout_method' });
   const [busy, setBusy] = useState(false);
+  const chips = useContext(CardSurfaceContext) !== null;
   const [submit] = useMutation(SUBMIT_BANK_VERIFICATION);
 
   const send = async (values: BankValues) => {
@@ -87,26 +119,30 @@ export default function BankAccountForm({ defaultValues, exhausted, onChanged, o
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {t('verification.bankNote')}
       </Typography>
-      <Controller
-        name="payout_method"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            select
-            size="small"
-            label={t('verification.payoutMethod')}
-            sx={{ maxWidth: 280 }}
-            slotProps={{ htmlInput: { 'data-testid': 'verification-bank-method' } }}
-          >
-            {BANK_METHODS.map((value) => (
-              <MenuItem key={value} value={value}>
-                {t(BANK_METHOD_LABEL_KEYS[value])}
-              </MenuItem>
-            ))}
-          </TextField>
-        )}
-      />
+      {chips ? (
+        <MethodChips control={control} t={t} />
+      ) : (
+        <Controller
+          name="payout_method"
+          control={control}
+          render={({ field }) => (
+            <TextField
+              {...field}
+              select
+              size="small"
+              label={t('verification.payoutMethod')}
+              sx={{ maxWidth: 280 }}
+              slotProps={{ htmlInput: { 'data-testid': 'verification-bank-method' } }}
+            >
+              {BANK_METHODS.map((value) => (
+                <MenuItem key={value} value={value}>
+                  {t(BANK_METHOD_LABEL_KEYS[value])}
+                </MenuItem>
+              ))}
+            </TextField>
+          )}
+        />
+      )}
       <BankField name="account_holder_name" control={control} t={t} />
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
         {destination.map((name) => (

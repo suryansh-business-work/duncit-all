@@ -130,7 +130,10 @@ export async function notifyVenueSlotRequested(pod: any, slot: any) {
       silent: true,
     });
     const { startVenueRequestPush } = await import('@modules/venues/venueOffer/venueRequestPush');
-    await startVenueRequestPush(slot, { podTitle: pod.pod_title });
+    // Callers pass the slot as read before the hold went on it (still AVAILABLE),
+    // which the push would take for a request nobody is waiting on.
+    const held = await VenueSlotModel.findById(slot._id);
+    if (held) await startVenueRequestPush(held, { podTitle: pod.pod_title });
   } catch (err) {
     logs.server.error('pod', 'notifyVenueSlotRequested', {
       error: err,

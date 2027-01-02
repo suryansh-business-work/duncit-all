@@ -6,6 +6,7 @@ import { BRAND_WIZARD_STEPS, type BrandWizardStepKey } from '@duncit/utils';
 
 import { DeskNotice } from '@/components/brand-studio/DeskNotice';
 import { DuncitDialog } from '@/components/DuncitDialog';
+import { PinnedActions } from '@/components/PinnedActions';
 import { useScrollTopOnChange } from '@/components/ScreenScroll';
 import { EcommBrandStatus } from '@/generated/graphql/graphql';
 import type { BrandWizardRecord, WizardBrand } from '@/hooks/useBrandWizard';
@@ -98,17 +99,19 @@ export function BrandWizardForm(props: Readonly<Props>) {
           onChanged={onChanged}
         />
         <DeskNotice notice={state.notice} testID="brand-wizard-notice" />
-        <WizardActions
-          index={active}
-          locked={locked}
-          busy={busy}
-          canSubmit={states.every((step) => !REVIEW_STEPS.has(step.key) || step.complete)}
-          onBack={() => open(active - 1)}
-          onSaveDraft={() => fireAndForget(state.saveDraft())}
-          onNext={() => fireAndForget(goNext())}
-          onSubmit={() => fireAndForget(submit())}
-          onFinish={() => props.onFinish(brand?.id)}
-        />
+        <PinnedActions testID="brand-wizard-footer">
+          <WizardActions
+            index={active}
+            locked={locked}
+            busy={busy}
+            canSubmit={states.every((step) => !REVIEW_STEPS.has(step.key) || step.complete)}
+            onBack={() => open(active - 1)}
+            onSaveDraft={() => fireAndForget(state.saveDraft())}
+            onNext={() => fireAndForget(goNext())}
+            onSubmit={() => fireAndForget(submit())}
+            onFinish={() => props.onFinish(brand?.id)}
+          />
+        </PinnedActions>
       </YStack>
       <DuncitDialog
         open={sheetOpen}

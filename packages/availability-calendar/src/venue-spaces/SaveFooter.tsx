@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { Alert, Stack } from '@mui/material';
 import SaveRoundedIcon from '@mui/icons-material/SaveRounded';
 import { useTranslation } from '@duncit/app-settings';
@@ -9,11 +10,28 @@ interface Props {
   status: SaveState;
   /** Nothing changed since the last save: Save stays off. */
   dirty: boolean;
+  /** The form Save submits when it is drawn outside it. */
+  formId?: string;
+  /** Where Save is drawn instead of here, on the page's pinned bar; null until that place exists. */
+  slot?: Element | null;
 }
 
 /** The foot of a setup form: what the last save said, and its Save button. */
-export default function SaveFooter({ testId, status, dirty }: Readonly<Props>) {
+export default function SaveFooter({ testId, status, dirty, formId, slot }: Readonly<Props>) {
   const { t } = useTranslation();
+  const save = (
+    <DuncitButton
+      type="submit"
+      form={formId}
+      variant="contained"
+      startIcon={<SaveRoundedIcon />}
+      loading={status.saving}
+      disabled={status.saving || !dirty}
+      data-testid={`${testId}-save`}
+    >
+      {t('partners.venueSetup.save')}
+    </DuncitButton>
+  );
   return (
     <Stack spacing={1}>
       {status.error && (
@@ -26,18 +44,13 @@ export default function SaveFooter({ testId, status, dirty }: Readonly<Props>) {
           {t('partners.venueSetup.saved')}
         </Alert>
       )}
-      <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
-        <DuncitButton
-          type="submit"
-          variant="contained"
-          startIcon={<SaveRoundedIcon />}
-          loading={status.saving}
-          disabled={status.saving || !dirty}
-          data-testid={`${testId}-save`}
-        >
-          {t('partners.venueSetup.save')}
-        </DuncitButton>
-      </Stack>
+      {slot === undefined ? (
+        <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
+          {save}
+        </Stack>
+      ) : (
+        slot && createPortal(save, slot)
+      )}
     </Stack>
   );
 }

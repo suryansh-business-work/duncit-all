@@ -1,6 +1,8 @@
 /** "Your spaces": the list, the drawer that adds or edits one, and the Type & Capacity page around them. */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { PinnedActionProvider } from '@duncit/ui/pinned-action';
 import { venueSpacesOf, type VenueSpaceSource, type VenueSpaceValues } from '@duncit/forms/schemas';
 import VenueSpacesEditor, { type VenueSpacesEditorProps } from '../src/venue-spaces/VenueSpacesEditor';
 import VenueTypeSpaces from '../src/venue-spaces/VenueTypeSpaces';
@@ -320,5 +322,23 @@ describe('the Type & Capacity page', () => {
     answers.VenueSpaces = { myVenue: venue() };
     fireEvent.click(screen.getByRole('button', { name: /retry|try again/i }));
     expect(await screen.findByTestId('space-0')).toHaveTextContent('Main hall');
+  });
+
+  it('sets the type’s Save beside Add space where the page pins its actions', async () => {
+    const sent: SentOperation[] = [];
+    const Bar = ({ children, testId }: Readonly<{ children: ReactNode; testId: string }>) => <div data-testid={testId}>{children}</div>;
+    renderScripted(
+      <PinnedActionProvider bar={Bar}>
+        <VenueTypeSpaces venueId="v1" surface="MWEB" />
+      </PinnedActionProvider>,
+      { VenueSpaces: { myVenue: venue() }, VenueSpacesConfig: CONFIG, UpdateVenueSpaces: { updateVenueSetup: venue({ venue_type: 'Studio' }) } },
+      sent,
+    );
+    await pickType('Studio');
+    const bar = screen.getByTestId('space-add-bar');
+    expect(within(bar).getByTestId('space-add')).toBeInTheDocument();
+    fireEvent.click(within(bar).getByTestId('venue-type-save'));
+    expect(await screen.findByTestId('venue-type-saved')).toHaveTextContent('Saved.');
+    expect(sent.filter((op) => op.name === 'UpdateVenueSpaces').map((op) => op.variables)).toEqual([{ venue_id: 'v1', input: { venue_type: 'Studio' } }]);
   });
 });

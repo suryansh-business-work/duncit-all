@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import {
@@ -27,6 +27,9 @@ const TONE_TOKEN: Record<VerificationTone, string> = {
   error: '$danger',
 };
 
+/** True on a check's own page: its card starts open, even once verified. */
+export const CardOpenContext = createContext(false);
+
 /** One verification type as its own accordion on a plain card: the name, the
  * status at the top right and a chevron. A done one starts closed (nothing to
  * do), an open one starts expanded so the action is right there — the mWeb twin
@@ -41,7 +44,7 @@ export function VerificationCard({
   const { t } = useTranslation();
   const { muted } = useThemeColors();
   const verified = isVerificationSettled(item.status);
-  const [open, setOpen] = useState(!verified);
+  const [open, setOpen] = useState(useContext(CardOpenContext) || !verified);
   const meta = STATUS_META[item.status];
   const reason = rejectReasonOf(item);
   const vendorNote = vendorCheckNoteKey(item);

@@ -13,7 +13,7 @@ import {
   VERIFICATION_LABEL_KEYS,
   vendorCheckNoteKey,
 } from '../labels';
-import { CardSurfaceContext } from './appearance';
+import { CardOpenContext, CardSurfaceContext } from './appearance';
 import type { Verification } from '../types';
 import { useTranslation } from './i18n';
 
@@ -51,6 +51,7 @@ export default function VerificationCardShell({ item, children }: Readonly<Props
   const id = `verification-${item.type}`;
   const surface = useContext(CardSurfaceContext);
   const calm = surface !== null;
+  const startOpen = useContext(CardOpenContext);
   const chip = (
     <Chip
       size="small"
@@ -63,7 +64,7 @@ export default function VerificationCardShell({ item, children }: Readonly<Props
 
   return (
     <Accordion
-      defaultExpanded={!settled}
+      defaultExpanded={startOpen || !settled}
       disableGutters
       variant="outlined"
       data-testid={id}

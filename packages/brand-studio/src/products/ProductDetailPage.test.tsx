@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { GraphQLError } from 'graphql';
 import ProductDetailPage from './ProductDetailPage';
@@ -126,6 +126,18 @@ describe('ProductDetailPage in an app frame', () => {
     renderFramed([ECOMM_MANAGER]);
     fireEvent.click(await screen.findByRole('button', { name: 'Own edit' }));
     expect(screen.getByTestId('location').textContent).toBe('/ecomm-brand/b1/products/p1');
+  });
+
+  it('opens analytics and reviews from their rows, and closes them again', async () => {
+    renderFramed([ECOMM_MANAGER]);
+    const row = await screen.findByRole('button', { name: /Analytics/ });
+    expect(screen.queryByText('Analytics for p1')).toBeNull();
+    fireEvent.click(row);
+    expect(screen.getByText('Analytics for p1')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByText('Analytics for p1')).toBeNull());
+    fireEvent.click(screen.getByRole('button', { name: /Ratings/ }));
+    expect(screen.getByRole('dialog')).toBeTruthy();
   });
 
   it('gives a partner without the role no edit action', async () => {

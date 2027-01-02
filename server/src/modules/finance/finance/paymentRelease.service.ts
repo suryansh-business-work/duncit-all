@@ -655,6 +655,11 @@ async function paySellersWithHost(doc: IPaymentRelease) {
     const pod = await PodModel.findById(doc.pod_id).select('pod_title product_requests');
     const actorId = doc.reviewed_by ? String(doc.reviewed_by) : String(doc.requested_by ?? '');
     if (!pod || !(pod as any).product_requests?.length || !actorId) return;
+    // Requests still waiting from before sellers were invoiced on their own approval.
+    await PaymentReleaseModel.updateMany(
+      { pod_id: doc.pod_id, kind: 'ECOMM_PAYMENT', status: 'PENDING', sale_gross_amount: null },
+      { $set: { invoice_due: true } }
+    );
     const rows = await ecommReleaseRows(pod, actorId, doc.notes);
     for (const release of (await PaymentReleaseModel.insertMany(rows)) as IPaymentRelease[]) {
       await autoApprove(release, actorId);
@@ -665,6 +670,16 @@ async function paySellersWithHost(doc: IPaymentRelease) {
 }
 
 /**
+ * A host's approval used to invoice every seller of the pod. A request raised
+ * then (no sale recorded on it), on a pod whose host was paid then, has had its
+ * invoice: approving it now must not send a second one.
+ */
+async function invoicedWithHost(doc: IPaymentRelease): Promise<boolean> {
+  if (typeof doc.sale_gross_amount === 'number' || doc.invoice_due) return false;
+  return !!(await PaymentReleaseModel.exists({ pod_id: doc.pod_id, kind: 'HOST_PAYMENT', status: 'APPROVED' }));
+}
+
+/**
  * A seller's product invoice and "payment sent" message, raised by their own
  * approved release — the moment their wallet is credited. A held payout
  * therefore says nothing until it is released, and a release is approved only
@@ -672,6 +687,7 @@ async function paySellersWithHost(doc: IPaymentRelease) {
  */
 async function sendSellerProductInvoice(doc: IPaymentRelease) {
   try {
+    if (await invoicedWithHost(doc)) return;
     const pod = await PodModel.findById(doc.pod_id)
       .select('pod_title product_requests')
       .setOptions({ includeDeleted: true })

@@ -141,6 +141,9 @@ export interface IPaymentRelease extends Document {
   sale_gross_amount?: number | null;
   /** On ECOMM_PAYMENT: Duncit's commission on that sale, as taken off at creation. */
   sale_commission_amount?: number | null;
+  /** On an ECOMM_PAYMENT raised before the sale was recorded: the host was paid
+   * since, without invoicing the seller, so this request's approval still must. */
+  invoice_due?: boolean;
   /** Duncit's tax invoice for that commission, issued at approval. Null when none was. */
   commission_invoice?: ICommissionInvoice | null;
   /** TDS and TCS withheld, frozen at approval. Null while neither was switched on. */
@@ -238,6 +241,7 @@ const paymentReleaseSchema = new Schema<IPaymentRelease>(
     breakdown: { type: releaseBreakdownSchema, default: null },
     sale_gross_amount: { type: Number, default: null, min: 0 },
     sale_commission_amount: { type: Number, default: null, min: 0 },
+    invoice_due: { type: Boolean, default: false },
     commission_invoice: { type: commissionInvoiceSchema, default: null },
     tax: { type: releaseTaxSchema, default: null },
   },

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useId, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Stack } from '@mui/material';
@@ -17,11 +17,14 @@ interface Props {
   /** An approved venue keeps its type; the server refuses a change too. */
   locked: boolean;
   onSave: (venueType: string) => Promise<void>;
+  /** Draws Save on the page's pinned bar instead of under the field. */
+  saveSlot?: Element | null;
 }
 
 /** What kind of place the venue is, saved on its own. */
-export default function VenueTypeForm({ venueType, types, locked, onSave }: Readonly<Props>) {
+export default function VenueTypeForm({ venueType, types, locked, onSave, saveSlot }: Readonly<Props>) {
   const { t } = useTranslation();
+  const formId = useId();
   const schema = useMemo(() => makeVenueTypeSchema(t), [t]);
   const { control, handleSubmit, reset, formState } = useForm<VenueTypeValues>({
     resolver: zodResolver(schema),
@@ -36,6 +39,7 @@ export default function VenueTypeForm({ venueType, types, locked, onSave }: Read
   return (
     <Stack
       component="form"
+      id={formId}
       noValidate
       spacing={1.5}
       onSubmit={(event) => fireAndForget(submit(event), setupLog, 'venueSpaces', 'saveType')}
@@ -55,7 +59,7 @@ export default function VenueTypeForm({ venueType, types, locked, onSave }: Read
         disabled={locked}
         required
       />
-      {!locked && <SaveFooter testId="venue-type" status={status} dirty={formState.isDirty} />}
+      {!locked && <SaveFooter testId="venue-type" status={status} dirty={formState.isDirty} formId={formId} slot={saveSlot} />}
     </Stack>
   );
 }

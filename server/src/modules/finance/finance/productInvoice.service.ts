@@ -188,7 +188,7 @@ async function sendSellerInvoice(payment: SellerPayment, bucket: SellerBucket, p
       payout_label: 'Your Payout',
       payout_amount: `${cur}${payment.paid.toFixed(2)}`,
       approval_type: payment.approvalType,
-      reason: payment.reason || tmpl.note,
+      reason: payment.reason || (tmpl.note ?? ''),
     },
     attachments: [
       {

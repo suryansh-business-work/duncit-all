@@ -115,6 +115,7 @@ export default function BrandWizardPage({ brandId, Frame }: Readonly<Props>) {
       onJump={(target) => setActiveStep(stepIndex(target))}
       ensureBrandId={actions.ensureBrandId}
       onChanged={reload}
+      appLayout={Boolean(Frame)}
     />
   );
   const stepActions = (key: BrandWizardStepKey, index: number) => ({

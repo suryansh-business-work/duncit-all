@@ -6,6 +6,7 @@
  * never the UI).
  */
 export { default as VerificationCards } from './VerificationCards';
+export { default as VerificationRows } from './VerificationRows';
 export { default as VerificationCardShell } from './VerificationCardShell';
 export { default as IdentityCard } from './IdentityCard';
 export { default as AddressCard } from './AddressCard';

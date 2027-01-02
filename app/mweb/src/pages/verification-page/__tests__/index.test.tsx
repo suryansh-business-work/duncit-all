@@ -66,10 +66,10 @@ const optionsMock = (aadhaar_otp: boolean, pan_auto_check: boolean): MockedRespo
   result: { data: { myVerificationOptions: { __typename: 'VerificationOptions', aadhaar_otp, pan_auto_check } } },
 });
 
-const mount = (mocks: MockedResponse[]) =>
+const mount = (mocks: MockedResponse[], url = '/verification?check=PAN') =>
   render(
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={[url]}>
         <VerificationPage />
       </MemoryRouter>
     </MockedProvider>,
@@ -83,13 +83,31 @@ describe('mWeb VerificationPage', () => {
   });
 
   it('hands the cards what the active KYC vendor can check', async () => {
-    mount([rowsMock([]), optionsMock(true, true)]);
+    mount([rowsMock([{ type: 'PAN', status: 'NOT_SUBMITTED' }]), optionsMock(true, true)]);
     await waitFor(() => expect(screen.getByTestId('options').textContent).toBe('otp:true,pan:true'));
   });
 
   it('keeps the cards on manual review when the options cannot be read', async () => {
-    mount([rowsMock([]), { request: { query: VERIFICATION_OPTIONS }, error: new Error('down') }]);
+    mount([rowsMock([{ type: 'PAN', status: 'NOT_SUBMITTED' }]), { request: { query: VERIFICATION_OPTIONS }, error: new Error('down') }]);
     expect((await screen.findByTestId('options')).textContent).toBe('manual');
+  });
+
+  it('lists every check as a row that opens its own page', async () => {
+    mount(
+      [
+        rowsMock([
+          { type: 'PAN', status: 'NOT_SUBMITTED' },
+          { type: 'ADDRESS', status: 'PENDING' },
+          { type: 'IDENTITY', status: 'REJECTED' },
+          { type: 'EMAIL', status: 'VERIFIED_BY_APP' },
+        ]),
+        optionsMock(false, false),
+      ],
+      '/verification',
+    );
+    fireEvent.click(await screen.findByTestId('verification-row-ADDRESS'));
+    expect(screen.getByTestId('items').textContent).toBe('ADDRESS:PENDING');
+    expect(screen.queryByTestId('verification-rows')).not.toBeInTheDocument();
   });
 
   it('shows the server message when the rows cannot be read', async () => {
@@ -98,7 +116,7 @@ describe('mWeb VerificationPage', () => {
   });
 
   it('confirms a submission and shows a card failure, each dismissable', async () => {
-    mount([rowsMock([]), optionsMock(false, false)]);
+    mount([rowsMock([{ type: 'PAN', status: 'NOT_SUBMITTED' }]), optionsMock(false, false)]);
     fireEvent.click(await screen.findByRole('button', { name: 'card changed' }));
     expect(await screen.findByTestId('verification-page-snack')).toHaveTextContent('Submitted for review.');
 

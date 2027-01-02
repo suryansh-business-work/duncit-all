@@ -225,6 +225,9 @@ describe('opening the wizard', () => {
     expect(screen.getByTestId('brand-wizard-screen-title')).toHaveTextContent('New brand');
     expect(screen.getByTestId('field-contact_email').props.value).toBe('me@paws.in');
     expect(screen.getByTestId('brand-wizard-back')).toBeDisabled();
+    expect(
+      within(screen.getByTestId('brand-wizard-footer')).getByTestId('brand-wizard-next'),
+    ).toBeTruthy();
     expect(screen.queryByTestId('brand-danger-zone')).toBeNull();
     expect(calls(BrandWizardDocument)[0][1]).toEqual({ id: '', saved: false });
   });

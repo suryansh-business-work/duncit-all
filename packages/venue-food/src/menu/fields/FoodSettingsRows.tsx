@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
 import { get, useFormState, useWatch, type FieldValues, type Path } from 'react-hook-form';
 import { Box } from '@mui/material';
+import PaymentsOutlinedIcon from '@mui/icons-material/PaymentsOutlined';
+import QrCode2Icon from '@mui/icons-material/QrCode2';
+import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined';
 import { useTranslation } from '@duncit/app-settings';
 import { parseFoodTables, type VenueFoodLicences } from '@duncit/utils';
 import FoodSectionRow from './FoodSectionRow';
@@ -42,6 +45,7 @@ export default function FoodSettingsRows<T extends FieldValues, TOut = T>({
     <Box data-testid={`${idPrefix}-food-rows`}>
       <FoodSectionRow
         testId={`${idPrefix}-food-row-licences`}
+        icon={<VerifiedOutlinedIcon color="primary" aria-hidden />}
         title={t('venueFoodOwner.licences.title')}
         summary={licenceNames}
         invalid={refused('food_licences')}
@@ -50,6 +54,7 @@ export default function FoodSettingsRows<T extends FieldValues, TOut = T>({
       </FoodSectionRow>
       <FoodSectionRow
         testId={`${idPrefix}-food-row-ordering`}
+        icon={<PaymentsOutlinedIcon color="primary" aria-hidden />}
         title={t('venueFoodOwner.menu.orderingTitle')}
         summary={t(ordersOn ? 'venueFoodOwner.menu.orderingOn' : 'venueFoodOwner.menu.orderingOff')}
         invalid={refused('food_ordering') || refused('gstin')}
@@ -58,6 +63,7 @@ export default function FoodSettingsRows<T extends FieldValues, TOut = T>({
       </FoodSectionRow>
       <FoodSectionRow
         testId={`${idPrefix}-food-row-tables`}
+        icon={<QrCode2Icon color="primary" aria-hidden />}
         title={t('venueFoodOwner.tables.title')}
         summary={tableCount}
         invalid={refused('food_tables')}

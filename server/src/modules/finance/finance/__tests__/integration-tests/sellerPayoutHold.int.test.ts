@@ -408,6 +408,65 @@ describe('a seller hears about money only once it has been paid', () => {
     });
   });
 
+  /** The host's payment as it stood when it was approved before this release of the server. */
+  const seedPaidHost = async (podId: unknown) =>
+    PaymentReleaseModel.create({
+      release_id: `rel_hold${++seq}`,
+      kind: 'HOST_PAYMENT',
+      status: 'APPROVED',
+      pod_id: podId,
+      pod_title: 'Dog Park Pod',
+      host_user_id: (await seedUser())._id,
+      beneficiary_name: 'Host',
+      beneficiary_email: 'host@x.com',
+      amount_requested: 500,
+    });
+
+  it('does not invoice again a seller who was invoiced when the host was paid', async () => {
+    const send = sendWhatsapp();
+    const { seller, product, pod } = await seedStall();
+    await seedOrder(pod._id, [{ product }]);
+    await seedPaidHost(pod._id);
+    const release = await seedRelease(pod._id, seller._id, 90);
+
+    await svc.review(String(release._id), APPROVE, reviewer);
+
+    expect(await balanceOf(seller._id)).toBe(90);
+    expect(invoicesTo(seller.auth.email)).toEqual([]);
+    expect(toldOnWhatsapp(send)).toEqual([]);
+  });
+
+  it('invoices a request that recorded its sale, though the host was paid first', async () => {
+    const send = sendWhatsapp();
+    const { seller, product, pod } = await seedStall();
+    await seedOrder(pod._id, [{ product }]);
+    await seedPaidHost(pod._id);
+    const release = await seedRelease(pod._id, seller._id, 90);
+    await PaymentReleaseModel.updateOne({ _id: release._id }, { sale_gross_amount: 100, sale_commission_amount: 10 });
+
+    await svc.review(String(release._id), APPROVE, reviewer);
+
+    expect(invoicesTo(seller.auth.email)).toHaveLength(1);
+    expect(toldOnWhatsapp(send)).toHaveLength(1);
+  });
+
+  it('still invoices an older request whose host is only paid now', async () => {
+    const send = sendWhatsapp();
+    const { seller, product, pod } = await seedStall();
+    await seedOrder(pod._id, [{ product }]);
+    const release = await seedRelease(pod._id, seller._id, 90);
+    const request = await svc.create(
+      { kind: 'HOST_PAYMENT', amount_requested: 500, pod_id: pod._id, evidence_media: [{ url: 'https://cdn.test/p.jpg' }] },
+      reviewer
+    );
+
+    await svc.review(request.id, APPROVE, reviewer);
+    await svc.review(String(release._id), APPROVE, reviewer);
+
+    expect(invoicesTo(seller.auth.email)).toHaveLength(1);
+    expect(toldOnWhatsapp(send)).toHaveLength(1);
+  });
+
   it('raises no seller payout for a host payment nobody is named on', async () => {
     const { product, pod } = await seedStall();
     await seedOrder(pod._id, [{ product }]);

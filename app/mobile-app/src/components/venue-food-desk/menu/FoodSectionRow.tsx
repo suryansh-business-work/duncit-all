@@ -6,6 +6,8 @@ import { spacing } from '@duncit/auth-tokens';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
 interface Props {
+  /** The section's mark, before its title. */
+  icon: keyof typeof MaterialIcons.glyphMap;
   title: string;
   /** What the section holds now, shown under its title. */
   summary: string;
@@ -19,6 +21,7 @@ interface Props {
 
 /** One Food Settings section as a row of the list card, opened on a press. */
 export function FoodSectionRow({
+  icon,
   title,
   summary,
   invalid,
@@ -27,7 +30,7 @@ export function FoodSectionRow({
   children,
 }: Readonly<Props>) {
   const [open, setOpen] = useState(false);
-  const { muted } = useThemeColors();
+  const { muted, primary } = useThemeColors();
   const expanded = open || invalid;
 
   return (
@@ -41,6 +44,7 @@ export function FoodSectionRow({
         gap={spacing.sm}
         paddingVertical={spacing.md}
       >
+        <MaterialIcons name={icon} size={22} color={primary} />
         <YStack flex={1}>
           <Text fontSize={15} fontWeight="700" color="$color">
             {title}

@@ -11,8 +11,18 @@ jest.mock('@/hooks/useVerifications', () => ({ useVerifications: jest.fn() }));
 jest.mock('@/hooks/useKycActions', () => ({ useKycActions: jest.fn() }));
 jest.mock('@/hooks/useVerificationOptions', () => ({ useVerificationOptions: jest.fn() }));
 jest.mock('@/hooks/useNumberVerification', () => ({ useNumberVerification: jest.fn() }));
+const mockPush = jest.fn();
+/** The check whose own page is open; undefined is the list of rows. */
+let mockCheck: string | undefined;
 jest.mock('@react-navigation/native', () => ({
-  useNavigation: () => ({ canGoBack: () => true, navigate: jest.fn(), goBack: jest.fn() }),
+  useNavigation: () => ({
+    canGoBack: () => true,
+    navigate: jest.fn(),
+    goBack: jest.fn(),
+    push: mockPush,
+  }),
+  useRoute: () => ({ params: mockCheck ? { check: mockCheck } : undefined }),
+  useFocusEffect: (effect: () => void) => effect(),
 }));
 
 const mockedVerifications = useVerifications as jest.Mock;
@@ -81,6 +91,7 @@ function setup(over: Record<string, unknown> = {}) {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockCheck = 'IDENTITY';
   mockedKyc.mockReturnValue(kyc);
   mockedOptions.mockReturnValue(null);
   mockedNumbers.mockReturnValue(numbers);
@@ -98,6 +109,7 @@ const kycRow = (type: string, over: Record<string, unknown> = {}) => ({
 
 describe('VerificationScreen — Aadhaar, PAN and the bank account', () => {
   it('gives each KYC type its card, wired to the actions, on the screen reload', async () => {
+    mockCheck = 'PAN';
     setup({
       items: [
         kycRow('AADHAAR'),
@@ -105,11 +117,9 @@ describe('VerificationScreen — Aadhaar, PAN and the bank account', () => {
         kycRow('BANK_ACCOUNT', { status: 'PENDING', bank_check: { state: 'IN_PROGRESS' } }),
       ],
     });
-    renderWithProviders(<VerificationScreen />);
+    const page = renderWithProviders(<VerificationScreen />);
     expect(mockedKyc).toHaveBeenCalledWith(reload);
-    expect(screen.getByText('Aadhaar')).toBeOnTheScreen();
-    expect(screen.getByText('PAN')).toBeOnTheScreen();
-    expect(screen.getByText('Bank account / UPI')).toBeOnTheScreen();
+    expect(screen.queryByTestId('verification-BANK_ACCOUNT')).toBeNull();
 
     await act(async () => {
       fireEvent.press(screen.getByTestId('verification-pan-photo'));
@@ -129,6 +139,9 @@ describe('VerificationScreen — Aadhaar, PAN and the bank account', () => {
       ),
     );
 
+    page.unmount();
+    mockCheck = 'BANK_ACCOUNT';
+    renderWithProviders(<VerificationScreen />);
     await act(async () => {
       fireEvent.press(screen.getByTestId('verification-bank-check-status'));
     });
@@ -136,6 +149,7 @@ describe('VerificationScreen — Aadhaar, PAN and the bank account', () => {
   });
 
   it('sends the Aadhaar number as AADHAAR', async () => {
+    mockCheck = 'AADHAAR';
     setup({ items: [kycRow('AADHAAR')] });
     renderWithProviders(<VerificationScreen />);
     await act(async () => {
@@ -155,6 +169,7 @@ describe('VerificationScreen — Aadhaar, PAN and the bank account', () => {
   });
 
   it('offers the Aadhaar OTP when the vendor has it, wired to the OTP actions', async () => {
+    mockCheck = 'AADHAAR';
     mockedOptions.mockReturnValue({ aadhaar_otp: true, pan_auto_check: false });
     setup({ items: [kycRow('AADHAAR')] });
     renderWithProviders(<VerificationScreen />);
@@ -171,6 +186,7 @@ describe('VerificationScreen — Aadhaar, PAN and the bank account', () => {
   });
 
   it('sends the Aadhaar card from the OTP card when the person switches to it', async () => {
+    mockCheck = 'AADHAAR';
     mockedOptions.mockReturnValue({ aadhaar_otp: true, pan_auto_check: false });
     setup({ items: [kycRow('AADHAAR')] });
     renderWithProviders(<VerificationScreen />);
@@ -194,12 +210,16 @@ describe('VerificationScreen — Aadhaar, PAN and the bank account', () => {
   });
 
   it('verifies the PAN without a card when the vendor checks it', async () => {
+    mockCheck = 'AADHAAR';
     mockedOptions.mockReturnValue({ aadhaar_otp: false, pan_auto_check: true });
     setup({ items: [kycRow('AADHAAR'), kycRow('PAN')] });
-    renderWithProviders(<VerificationScreen />);
+    const page = renderWithProviders(<VerificationScreen />);
     expect(screen.getByTestId('verification-aadhaar-submit')).toHaveTextContent(
       'Submit for review',
     );
+    page.unmount();
+    mockCheck = 'PAN';
+    renderWithProviders(<VerificationScreen />);
     expect(screen.getByTestId('verification-pan-submit')).toHaveTextContent('Verify PAN');
     fireEvent.changeText(
       within(screen.getByTestId('verification-PAN')).getByTestId('field-value'),
@@ -214,20 +234,28 @@ describe('VerificationScreen — Aadhaar, PAN and the bank account', () => {
   });
 
   it('shows the busy card for the action that is running', () => {
+    mockCheck = 'AADHAAR';
     mockedKyc.mockReturnValue({ ...kyc, busyType: 'AADHAAR' });
     setup({ items: [kycRow('AADHAAR'), kycRow('PAN')] });
-    renderWithProviders(<VerificationScreen />);
+    const page = renderWithProviders(<VerificationScreen />);
     expect(screen.getByTestId('verification-aadhaar-submit')).toHaveTextContent('Submitting…');
+    page.unmount();
+    mockCheck = 'PAN';
+    renderWithProviders(<VerificationScreen />);
     expect(screen.getByTestId('verification-pan-submit')).toHaveTextContent('Submit for review');
   });
 
   it('gives the phone and WhatsApp numbers their code cards, wired to the number actions', async () => {
+    mockCheck = 'WHATSAPP';
     mockedNumbers.mockReturnValue({ ...numbers, busyField: 'WHATSAPP' });
     const contact = (type: string) => ({ ...kycRow(type), contact_number: '+91 ******5678' });
     setup({ items: [contact('PHONE'), contact('WHATSAPP')] });
-    renderWithProviders(<VerificationScreen />);
+    const page = renderWithProviders(<VerificationScreen />);
     expect(mockedNumbers).toHaveBeenCalledWith(reload);
     expect(screen.getByTestId('verification-whatsapp-send-code')).toHaveTextContent('Sending…');
+    page.unmount();
+    mockCheck = 'PHONE';
+    renderWithProviders(<VerificationScreen />);
     await act(async () => {
       fireEvent.press(screen.getByTestId('verification-phone-send-code'));
     });
@@ -242,13 +270,39 @@ describe('VerificationScreen', () => {
     expect(screen.getByTestId('verification-loading')).toBeOnTheScreen();
   });
 
-  it('renders the three type cards with their labels and status chips', () => {
+  it('lists every check as a row that opens its own page, re-reading on focus', () => {
+    mockCheck = undefined;
     renderWithProviders(<VerificationScreen />);
     expect(screen.getByText('Identity')).toBeOnTheScreen();
     expect(screen.getByText('Address')).toBeOnTheScreen();
     expect(screen.getByText('Email')).toBeOnTheScreen();
     expect(screen.getByText('Verified by the App')).toBeOnTheScreen();
     expect(screen.getAllByText('Not Verified')).toHaveLength(2);
+    expect(reload).toHaveBeenCalled();
+    fireEvent.press(screen.getByTestId('verification-row-ADDRESS'));
+    expect(mockPush).toHaveBeenCalledWith('Verification', { check: 'ADDRESS' });
+  });
+
+  it('marks where each check stands on its row', () => {
+    mockCheck = undefined;
+    setup({
+      items: [
+        kycRow('IDENTITY', { status: 'APPROVED' }),
+        kycRow('ADDRESS', { status: 'PENDING' }),
+        kycRow('PAN', { status: 'REJECTED' }),
+        kycRow('BANK_ACCOUNT', { bank: null }),
+      ],
+    });
+    renderWithProviders(<VerificationScreen />);
+    expect(screen.getByTestId('verification-rows')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Identity, Verified')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Address, Under review')).toBeOnTheScreen();
+  });
+
+  it("opens a verified check's card on its own page", () => {
+    setup({ items: [kycRow('IDENTITY', { status: 'APPROVED' })] });
+    renderWithProviders(<VerificationScreen />);
+    expect(screen.getByTestId('verification-IDENTITY-toggle')).toHaveProp('aria-expanded', true);
   });
 
   it('uploads an identity photo and PDF (swallowing rejections)', async () => {
@@ -310,6 +364,7 @@ describe('VerificationScreen', () => {
   });
 
   it('validates and submits the address form', async () => {
+    mockCheck = 'ADDRESS';
     // A rejected submit is swallowed by the screen's catch handler.
     submitAddress.mockRejectedValueOnce(new Error('nope'));
     renderWithProviders(<VerificationScreen />);
@@ -338,6 +393,7 @@ describe('VerificationScreen', () => {
   });
 
   it('prefills the address form and hides it once approved', () => {
+    mockCheck = 'ADDRESS';
     setup({
       items: [
         baseItems[0],
@@ -373,6 +429,7 @@ describe('VerificationScreen', () => {
   };
 
   it('takes the form away while an address is under review', () => {
+    mockCheck = 'ADDRESS';
     setup({
       items: [
         baseItems[0],
@@ -394,6 +451,7 @@ describe('VerificationScreen', () => {
   });
 
   it('offers an update with the values prefilled once an address is rejected', () => {
+    mockCheck = 'ADDRESS';
     setup({
       items: [
         baseItems[0],
@@ -414,6 +472,7 @@ describe('VerificationScreen', () => {
   });
 
   it('shows Not Verified for an unverified email', () => {
+    mockCheck = 'EMAIL';
     setup({
       items: [
         baseItems[0],
@@ -429,7 +488,7 @@ describe('VerificationScreen', () => {
     });
     renderWithProviders(<VerificationScreen />);
     expect(screen.getByText(/verified when you sign in/)).toBeOnTheScreen();
-    expect(screen.getAllByText('Not Verified')).toHaveLength(3);
+    expect(screen.getAllByText('Not Verified')).toHaveLength(1);
   });
 
   it('shows busy spinners on the identity buttons and the address submit', () => {
@@ -439,11 +498,13 @@ describe('VerificationScreen', () => {
     expect(screen.getByTestId('verification-upload-photo')).toBeOnTheScreen();
 
     setup({ busyType: 'ADDRESS' });
+    mockCheck = 'ADDRESS';
     rerender(<VerificationScreen />);
     expect(screen.getByTestId('address-busy')).toBeOnTheScreen();
   });
 
   it('coalesces null address fields to empty strings in the form', () => {
+    mockCheck = 'ADDRESS';
     setup({
       items: [
         baseItems[0],

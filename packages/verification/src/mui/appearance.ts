@@ -7,3 +7,6 @@ import { createContext } from 'react';
  * keeps its tinted rows.
  */
 export const CardSurfaceContext = createContext<Readonly<Record<string, string>> | null>(null);
+
+/** True on a check's own page: its card starts open, even once verified. */
+export const CardOpenContext = createContext(false);

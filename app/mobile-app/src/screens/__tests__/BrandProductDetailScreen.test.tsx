@@ -101,11 +101,15 @@ describe('BrandProductDetailScreen', () => {
     // The variant has no parcel of its own: it ships in the product's.
     expect(screen.getByTestId('product-variant-0')).toHaveTextContent(/20 × 10 × 5 cm · 0\.4 kg/);
     expect(screen.queryByTestId('product-review-notes')).toBeNull();
+    expect(screen.queryByTestId('product-analytics')).toBeNull();
+    press('product-insight-analytics');
     await waitFor(() =>
       expect(screen.getByTestId('product-analytics')).toHaveTextContent(/₹2,994/),
     );
     expect(screen.getByTestId('product-analytics')).toHaveTextContent(/Sold: 6 · Orders: 4/);
     expect(screen.getByTestId('product-analytics')).toHaveTextContent(/Pune: 6 sold/);
+    fireEvent.press(screen.getByTestId('product-insight-sheet-close'));
+    expect(screen.queryByTestId('product-analytics')).toBeNull();
     press('product-detail-edit');
     expect(mockNavigate).toHaveBeenCalledWith('BrandProductEditor', {
       brandId: 'b1',
@@ -147,6 +151,7 @@ describe('BrandProductDetailScreen', () => {
     expect(screen.getByTestId('product-variant-0')).toHaveTextContent(/Variant 1/);
     expect(screen.getByTestId('product-variant-0')).toHaveTextContent(/₹0 · 0 in stock/);
     expect(screen.getByTestId('product-facts')).toHaveTextContent(/Category/);
+    press('product-insight-analytics');
     await waitFor(() => expect(screen.getByTestId('product-analytics')).toHaveTextContent(/120/));
     expect(screen.queryByText('By variant')).toBeNull();
     expect(screen.queryByText('Purchase locations')).toBeNull();
@@ -162,6 +167,8 @@ describe('BrandProductDetailScreen', () => {
       return { replyToProductReview: { id: 'r1' } };
     });
     renderWithProviders(<BrandProductDetailScreen />);
+    await screen.findByTestId('product-facts');
+    press('product-insight-reviews');
     expect(await screen.findByTestId('product-reviews-summary')).toHaveTextContent(
       '4.2 · 2 reviews',
     );
@@ -186,17 +193,21 @@ describe('BrandProductDetailScreen', () => {
     handlers.set(BrandProductAnalyticsDocument, fail('No numbers'));
     handlers.set(BrandProductReviewsDocument, fail('No reviews service'));
     renderWithProviders(<BrandProductDetailScreen />);
+    await screen.findByTestId('product-facts');
+    press('product-insight-analytics');
     expect(await screen.findByTestId('product-analytics-body-error')).toHaveTextContent(
       /No numbers/,
     );
+    handlers.set(BrandProductAnalyticsDocument, numbers!);
+    press('product-analytics-body-retry');
+    await waitFor(() => expect(screen.getByTestId('product-analytics')).toHaveTextContent(/120/));
+    press('product-insight-sheet-close');
+    press('product-insight-reviews');
     expect(await screen.findByTestId('product-reviews-body-error')).toBeTruthy();
     reviews = [];
-    handlers.set(BrandProductAnalyticsDocument, numbers!);
     handlers.set(BrandProductReviewsDocument, words!);
-    press('product-analytics-body-retry');
     press('product-reviews-body-retry');
     expect(await screen.findByTestId('product-reviews-body-empty')).toBeTruthy();
-    await waitFor(() => expect(screen.getByTestId('product-analytics')).toHaveTextContent(/120/));
     expect(screen.queryByTestId('product-reviews-summary')).toBeNull();
   });
 

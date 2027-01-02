@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { Alert, CircularProgress, Stack, Typography } from '@mui/material';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import { DuncitRoundButton } from '@duncit/buttons';
@@ -9,8 +9,9 @@ import {
   useTranslation as useVerificationTranslation,
   VERIFICATION_OPTIONS,
   VerificationCards,
+  VerificationRows,
 } from '@duncit/verification/mui';
-import { ALL_VERIFICATION_TYPES, type Verification, type VerificationOptions } from '@duncit/verification';
+import { ALL_VERIFICATION_TYPES, VERIFICATION_LABEL_KEYS, type Verification, type VerificationOptions } from '@duncit/verification';
 import { useTranslation } from '../../i18n/useTranslation';
 import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import { SURFACE_SX } from '../../theme';
@@ -29,6 +30,8 @@ export default function VerificationPage() {
   const { t } = useTranslation();
   const { t: tv } = useVerificationTranslation();
   const navigate = useNavigate();
+  // `?check=<TYPE>` is one check's own page; without it the page lists them all.
+  const [params, setParams] = useSearchParams();
   const { data, loading, error, refetch } = useQuery<any>(MY_VERIFICATIONS, {
     variables: { types: ALL_VERIFICATION_TYPES },
     fetchPolicy: 'cache-and-network',
@@ -53,6 +56,7 @@ export default function VerificationPage() {
   if (error) return <Alert severity="error" data-testid="verification-page-error">{error.message}</Alert>;
 
   const verifications: Verification[] = data?.myVerifications ?? [];
+  const selected = verifications.find((item) => item.type === params.get('check'));
 
   return (
     <Stack spacing={2.5} sx={{ maxWidth: 640, mx: 'auto', width: '100%', pb: 4, ...RISE_CHILDREN_SX }} data-testid="verification-page">
@@ -66,11 +70,15 @@ export default function VerificationPage() {
           <ArrowBackRoundedIcon />
         </DuncitRoundButton>
         <Typography component="h1" noWrap sx={{ flex: 1, minWidth: 0, fontSize: '1.0625rem', fontWeight: 600 }}>
-          {tv('verification.title')}
+          {tv(selected ? VERIFICATION_LABEL_KEYS[selected.type] : 'verification.title')}
         </Typography>
       </Stack>
 
-      <VerificationCards surfaceSx={SURFACE_SX} items={verifications} options={optionsData?.myVerificationOptions} onChanged={onChanged} onError={setSnack} />
+      {selected ? (
+        <VerificationCards open surfaceSx={SURFACE_SX} items={[selected]} options={optionsData?.myVerificationOptions} onChanged={onChanged} onError={setSnack} />
+      ) : (
+        <VerificationRows surfaceSx={SURFACE_SX} items={verifications} onSelect={(check) => setParams({ check })} />
+      )}
 
       {snack && (
         <Alert severity="info" onClose={() => setSnack(null)} data-testid="verification-page-snack">

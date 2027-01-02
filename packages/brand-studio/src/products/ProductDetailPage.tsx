@@ -8,6 +8,7 @@ import { DuncitButton } from '@duncit/buttons';
 import ProductDetailView from './ProductDetailView';
 import ProductAnalyticsPanel from './ProductAnalyticsPanel';
 import ProductReviewsPanel from './ProductReviewsPanel';
+import ProductInsightRows from './ProductInsightRows';
 import { MY_PRODUCT_LISTINGS } from './queries';
 import type { ProductDetailFrameProps } from './listings.types';
 import {
@@ -65,8 +66,14 @@ export default function ProductDetailPage({
       {canManageProducts && product && (
         <>
           <ProductDetailView product={product} />
-          <ProductAnalyticsPanel productId={product.id} />
-          <ProductReviewsPanel productId={product.id} />
+          {Frame ? (
+            <ProductInsightRows productId={product.id} />
+          ) : (
+            <>
+              <ProductAnalyticsPanel productId={product.id} />
+              <ProductReviewsPanel productId={product.id} />
+            </>
+          )}
         </>
       )}
     </>

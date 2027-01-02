@@ -1,39 +1,21 @@
-import { useMemo } from 'react';
-import { useForm } from 'react-hook-form';
 import { Text } from 'tamagui';
-import { makeVenueTypeSchema, type VenueTypeValues } from '@duncit/forms/schemas';
-import { isVenueTypeLocked } from '@duncit/utils';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { LoadedSetup } from '@/components/venue-setup/VenueSetupBody';
-import { SetupSaveBar } from '@/components/venue-setup/SetupSaveBar';
-import { useSetupSave } from '@/components/venue-setup/useSetupSave';
 import { useTranslation } from '@/hooks/useTranslation';
-import { fireAndForget } from '@/utils/fire-and-forget';
-import { formResolver } from '@/utils/form-resolver';
+import type { VenueTypeFormState } from './useVenueTypeForm';
 import { VenueTypeField } from './VenueTypeField';
 
 /**
- * What kind of place the venue is, saved on its own. An approved venue keeps
- * its type (the server refuses a change too). Web twin: VenueTypeForm in
- * `@duncit/availability-calendar`.
+ * What kind of place the venue is; its Save sits on the screen's pinned bar.
+ * Web twin: VenueTypeForm in `@duncit/availability-calendar`.
  */
-export function VenueTypeCard({ venue, config, save }: Readonly<LoadedSetup>) {
+export function VenueTypeCard({
+  config,
+  typeForm,
+}: Readonly<Pick<LoadedSetup, 'config'> & { typeForm: VenueTypeFormState }>) {
   const { t } = useTranslation();
-  const schema = useMemo(() => makeVenueTypeSchema(t), [t]);
-  const form = useForm<VenueTypeValues, unknown, VenueTypeValues>({
-    resolver: formResolver<VenueTypeValues>(schema),
-    defaultValues: { venue_type: venue.venue_type ?? '' },
-  });
-  const status = useSetupSave();
-  const locked = isVenueTypeLocked(venue);
-
-  const submit = form.handleSubmit((values) =>
-    status.run(async () => {
-      await save({ venue_type: values.venue_type });
-      form.reset(values);
-    }),
-  );
+  const { form, status, locked } = typeForm;
 
   return (
     <SurfaceCard gap={16} testID="venue-type-capacity">
@@ -43,16 +25,16 @@ export function VenueTypeCard({ venue, config, save }: Readonly<LoadedSetup>) {
         </Text>
       ) : null}
       <VenueTypeField control={form.control} types={config.venue_types} locked={locked} />
-      {locked ? null : (
-        <SetupSaveBar
-          testID="venue-type"
-          saving={status.saving}
-          saved={status.saved && !form.formState.isDirty}
-          error={status.error}
-          dirty={form.formState.isDirty}
-          onSave={() => fireAndForget(submit())}
-        />
-      )}
+      {status.error ? (
+        <Text role="alert" testID="venue-type-error" fontSize={13} color="$danger">
+          {status.error}
+        </Text>
+      ) : null}
+      {status.saved && !form.formState.isDirty ? (
+        <Text role="status" testID="venue-type-saved" fontSize={13} color="$success">
+          {t('partners.venueSetup.saved')}
+        </Text>
+      ) : null}
     </SurfaceCard>
   );
 }

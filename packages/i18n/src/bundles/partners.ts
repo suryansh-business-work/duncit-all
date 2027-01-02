@@ -443,6 +443,7 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
       reviewNotes: 'Review notes: {notes}',
       variantsCount: 'Variants ({count})',
       analytics: 'Analytics',
+      analyticsHint: 'Views, clicks, sales, locations',
       byVariant: 'By variant',
       sold: 'Sold',
       purchaseLocations: 'Purchase locations',

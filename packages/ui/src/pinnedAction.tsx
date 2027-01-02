@@ -14,6 +14,11 @@ export function PinnedActionProvider({ bar, children }: Readonly<{ bar: PinnedAc
   return <PinnedBarContext.Provider value={bar}>{children}</PinnedBarContext.Provider>;
 }
 
+/** Whether a host above pins main actions, so a shared form can gather them on its one bar. */
+export function useHasPinnedBar(): boolean {
+  return useContext(PinnedBarContext) !== null;
+}
+
 /** A screen's main action: on the host's pinned bar, or in place where no host pins (the portals). */
 export function PinnedAction({ children, testId }: Readonly<{ children: ReactNode; testId: string }>) {
   const Bar = useContext(PinnedBarContext);

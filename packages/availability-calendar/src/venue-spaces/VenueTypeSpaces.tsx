@@ -1,12 +1,13 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { Alert, Card, CardContent, Stack } from '@mui/material';
+import { Alert, Box, Card, CardContent, Stack } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { toVenueSpaceInput, venueSpacesOf } from '@duncit/forms/schemas';
 import { fireAndForget } from '@duncit/logs';
 import type { UploadSurface } from '@duncit/media-picker';
 import { Loader } from '@duncit/ui';
+import { useHasPinnedBar } from '@duncit/ui/pinned-action';
 import { isVenueTypeLocked, parseApiError } from '@duncit/utils';
 import { setupLog } from './log';
 import { UPDATE_VENUE_SPACES, VENUE_SPACES, VENUE_SPACES_CONFIG, type VenueSpacesInput } from './queries';
@@ -25,6 +26,9 @@ interface Props {
  */
 export default function VenueTypeSpaces({ venueId, surface }: Readonly<Props>) {
   const { t } = useTranslation();
+  const pinned = useHasPinnedBar();
+  // The type's Save sits beside "Add space" where the page pins its actions.
+  const [saveSlot, setSaveSlot] = useState<HTMLElement | null>(null);
   const venueQuery = useQuery(VENUE_SPACES, { variables: { venue_id: venueId }, fetchPolicy: 'cache-and-network' });
   const configQuery = useQuery(VENUE_SPACES_CONFIG);
   const [update] = useMutation(UPDATE_VENUE_SPACES);
@@ -44,6 +48,7 @@ export default function VenueTypeSpaces({ venueId, surface }: Readonly<Props>) {
   const retry = () => Promise.all([venueQuery.refetch(), configQuery.refetch()]);
 
   if (venue && config) {
+    const locked = isVenueTypeLocked(venue);
     return (
       <Stack spacing={1.5} data-testid="venue-type-capacity">
         <Card variant="outlined">
@@ -51,8 +56,9 @@ export default function VenueTypeSpaces({ venueId, surface }: Readonly<Props>) {
             <VenueTypeForm
               venueType={venue.venue_type ?? ''}
               types={config.venue_types}
-              locked={isVenueTypeLocked(venue)}
+              locked={locked}
               onSave={(venue_type) => save({ venue_type })}
+              saveSlot={pinned ? saveSlot : undefined}
             />
           </CardContent>
         </Card>
@@ -62,6 +68,7 @@ export default function VenueTypeSpaces({ venueId, surface }: Readonly<Props>) {
               spaces={spaces}
               limits={config}
               surface={surface}
+              barAction={pinned && !locked ? <Box ref={setSaveSlot} sx={{ display: 'contents' }} /> : undefined}
               onChange={(next) => save({ capacity_items: next.map((space) => toVenueSpaceInput(space)) })}
             />
           </CardContent>

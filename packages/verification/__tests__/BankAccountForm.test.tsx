@@ -10,6 +10,7 @@ import { describe, expect, it, vi } from 'vitest';
 const { default: BankAccountForm } = await import('../src/mui/BankAccountForm');
 const { SUBMIT_BANK_VERIFICATION } = await import('../src/mui/queries');
 const { bankValuesFrom } = await import('../src');
+const { CardSurfaceContext } = await import('../src/mui/appearance');
 
 const done = (state: string) => ({ data: { submitBankVerification: { type: 'BANK_ACCOUNT', status: 'APPROVED', bank_check: { state } } } });
 
@@ -56,6 +57,23 @@ function chooseMethod(label: string) {
 }
 
 describe('BankAccountForm', () => {
+  it('picks the method by chip on the member web, showing that method’s fields', () => {
+    render(
+      <MockedProvider mocks={[]}>
+        <CardSurfaceContext.Provider value={{}}>
+          <BankAccountForm defaultValues={bankValuesFrom({ bank: null })} exhausted={false} onChanged={vi.fn()} onError={vi.fn()} />
+        </CardSurfaceContext.Provider>
+      </MockedProvider>,
+    );
+    expect(screen.queryByRole('combobox')).toBeNull();
+    const bank = screen.getByTestId('verification-bank-method-IMPS');
+    fireEvent.click(bank);
+    expect(bank.getAttribute('aria-checked')).toBe('true');
+    expect(screen.getByTestId('verification-bank-account_number')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('verification-bank-method-UPI'));
+    expect(screen.getByTestId('verification-bank-upi_id')).toBeTruthy();
+  });
+
   it('starts on UPI and sends the UPI ID with the holder name', async () => {
     const { onChanged, onError } = setup([upiMock]);
     expect(screen.queryByTestId('verification-bank-account_number')).not.toBeInTheDocument();

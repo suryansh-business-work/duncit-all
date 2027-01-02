@@ -31,6 +31,7 @@ describe('BrandWizardStudioPage', () => {
     expect(screen.queryByTestId('brand-wizard-stepper')).toBeNull();
     expect(screen.queryByTestId('brand-wizard-steps')).toBeNull();
     expect(button('brand-wizard-back').disabled).toBe(true);
+    expect(screen.getByTestId('brand-wizard-footer')).toHaveStyle({ position: 'sticky' });
 
     press('brand-wizard-all-steps');
     expect(screen.getByText(/Ten short steps/)).toBeInTheDocument();

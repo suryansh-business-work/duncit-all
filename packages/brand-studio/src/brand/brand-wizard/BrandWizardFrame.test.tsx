@@ -53,4 +53,45 @@ describe('BrandWizardRoute with an app Frame', () => {
     expect(screen.getByTestId('app-frame-state').textContent).toContain('1/10/');
     expect(screen.getByTestId('app-frame-state').textContent).toContain('/business');
   });
+
+  const openStep = (step: string) =>
+    renderWithProviders(
+      <Routes>
+        <Route path="/ecomm-brand/:brandId/edit" element={<BrandWizardRoute Frame={Frame} />} />
+      </Routes>,
+      {
+        route: `/ecomm-brand/b1/edit?step=${step}`,
+        link: scriptedLink(
+          {
+            BrandWizardAccount: { me: { __typename: 'User', user_id: 'u1', email: 'asha@brand.example.com' } },
+            MyEcommBrand: {
+              myEcommBrand: wizardBrand({
+                product_categories: ['Dog treats'],
+                documents: [{ __typename: 'BrandDocument', type: 'GST', url: 'https://cdn.example.com/gst.pdf' }],
+              }),
+            },
+            BrandConsentPolicy: policy(),
+            MyPartnerIntegrations: { myPartnerIntegrations: [] },
+          },
+          [],
+        ),
+      },
+    );
+
+  it('draws the categories as rows that can be removed', async () => {
+    openStep('categories');
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove, Dog treats' }));
+    expect(screen.queryByTestId('brand-wizard-category-list')).toBeNull();
+  });
+
+  it('draws each document as a card that links, renames and removes it', async () => {
+    openStep('documents');
+    expect((await screen.findByRole('link', { name: 'Uploaded, GST' })).getAttribute('href')).toBe(
+      'https://cdn.example.com/gst.pdf',
+    );
+    fireEvent.change(screen.getByDisplayValue('GST'), { target: { value: 'Trademark' } });
+    expect(screen.getByDisplayValue('Trademark')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('brand-wizard-document-remove'));
+    expect(screen.queryByTestId('brand-wizard-document-list')).toBeNull();
+  });
 });

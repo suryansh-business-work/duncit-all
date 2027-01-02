@@ -40805,6 +40805,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "partners.listProductsPage.aiCheckTitle": "AI content check",
   "partners.listProductsPage.aiMonitoring": "AI monitoring",
   "partners.listProductsPage.analytics": "Analytics",
+  "partners.listProductsPage.analyticsHint": "Views, clicks, sales, locations",
   "partners.listProductsPage.backToBrands": "Back to brands",
   "partners.listProductsPage.brandAdName": "Discover {name}",
   "partners.listProductsPage.brandProducts": "Brand products",

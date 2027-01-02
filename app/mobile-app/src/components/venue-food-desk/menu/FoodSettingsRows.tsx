@@ -37,6 +37,7 @@ export function FoodSettingsRows({ control, licences, ordering, tables }: Readon
     <YStack backgroundColor="$surface" borderRadius={radii.lg} paddingHorizontal={spacing.md}>
       <FoodSectionRow
         testID="food-row-licences"
+        icon="verified"
         title={t('venueFoodOwner.licences.title')}
         summary={licenceNames}
         invalid={Boolean(errors.food_licences)}
@@ -46,6 +47,7 @@ export function FoodSettingsRows({ control, licences, ordering, tables }: Readon
       </FoodSectionRow>
       <FoodSectionRow
         testID="food-row-ordering"
+        icon="payments"
         title={t('venueFoodOwner.menu.orderingTitle')}
         summary={t(ordersOn ? 'venueFoodOwner.menu.orderingOn' : 'venueFoodOwner.menu.orderingOff')}
         invalid={Boolean(errors.food_ordering ?? errors.gstin)}
@@ -55,6 +57,7 @@ export function FoodSettingsRows({ control, licences, ordering, tables }: Readon
       </FoodSectionRow>
       <FoodSectionRow
         testID="food-row-tables"
+        icon="qr-code-2"
         title={t('venueFoodOwner.tables.title')}
         summary={tableCount}
         invalid={Boolean(errors.food_tables)}

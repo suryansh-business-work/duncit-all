@@ -319,6 +319,13 @@ green and closed once `isVerificationSettled(status)`, yellow and open while the
 something to do. The details stay mounted while closed, so a half-typed form survives a collapse.
 Tests can read `data-state="verified" | "unverified"` on `verification-${type}`.
 
+## Summary rows and check pages
+
+mWeb and the native app list every check with `VerificationRows`; a row opens
+that check's own page (`/verification?check=<TYPE>`, or the `Verification`
+screen's `check` param). That page renders `VerificationCards` with `open`, so a
+verified card does not start closed. `/verification` itself is unchanged.
+
 ## Vendor checks (Sandbox, Cashfree, Surepass)
 
 Onboarding › Verification › Settings picks **one** KYC vendor, or none (manual review). The keys

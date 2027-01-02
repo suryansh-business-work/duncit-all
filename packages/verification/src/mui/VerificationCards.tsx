@@ -3,7 +3,7 @@ import { Stack } from '@mui/material';
 import type { Verification, VerificationOptions } from '../types';
 import AadhaarOtpCard from './AadhaarOtpCard';
 import AddressCard from './AddressCard';
-import { CardSurfaceContext } from './appearance';
+import { CardOpenContext, CardSurfaceContext } from './appearance';
 import { isContactField } from '../labels';
 import BankAccountCard from './BankAccountCard';
 import ContactNumberCard from './ContactNumberCard';
@@ -20,6 +20,8 @@ interface Props {
   options?: VerificationOptions | null;
   /** The member web's card (native twin: VerificationCard): calm rows on it. */
   surfaceSx?: Readonly<Record<string, string>>;
+  /** Starts every card open — for a page that shows one check alone. */
+  open?: boolean;
 }
 
 /**
@@ -35,8 +37,10 @@ export default function VerificationCards({
   onError,
   options,
   surfaceSx,
+  open = false,
 }: Readonly<Props>) {
   return (
+    <CardOpenContext.Provider value={open}>
     <CardSurfaceContext.Provider value={surfaceSx ?? null}>
       <Stack spacing={2} data-testid="verification-cards-list">
         {items.map((item) => {
@@ -75,5 +79,6 @@ export default function VerificationCards({
         })}
       </Stack>
     </CardSurfaceContext.Provider>
+    </CardOpenContext.Provider>
   );
 }

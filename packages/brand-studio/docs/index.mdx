@@ -105,3 +105,10 @@ and `/test-link` are its Apollo fixtures, shared with the two apps' own route te
 ## The wizard's `Frame`
 
 `BrandWizardRoute` draws its own stepper page. An app with another layout passes `Frame` (`BrandWizardFrameProps`: title, status, percent, activeStep, states, problems, locked, onJump, body, actions, dangerZone). The wizard keeps the data, saves, rules and media picker. mWeb uses it for a progress card with a step sheet.
+
+## The app look
+
+When a surface passes an app frame (the member app's mobile web), the wizard's
+steps and the product details use the app's layout: a pinned footer, category and
+document cards, and Analytics and Ratings & reviews as two rows that open in a
+dialog. Without a frame (the partners portal) nothing changes.

@@ -3,6 +3,8 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Accordion, AccordionDetails, AccordionSummary, Stack, Typography } from '@mui/material';
 
 interface Props {
+  /** The section's mark, before its title. */
+  icon: ReactNode;
   title: string;
   /** What the section holds now, shown under its title. */
   summary: string;
@@ -13,7 +15,7 @@ interface Props {
 }
 
 /** One Food Settings section as a row of the list card, opened on a tap. */
-export default function FoodSectionRow({ title, summary, invalid, testId, children }: Readonly<Props>) {
+export default function FoodSectionRow({ icon, title, summary, invalid, testId, children }: Readonly<Props>) {
   const [open, setOpen] = useState(false);
   return (
     <Accordion
@@ -24,7 +26,9 @@ export default function FoodSectionRow({ title, summary, invalid, testId, childr
       data-testid={testId}
     >
       <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-        <Stack>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+          {icon}
+          <Stack>
           <Typography variant="subtitle2" component="span" sx={{ fontWeight: 800 }}>
             {title}
           </Typography>
@@ -33,6 +37,7 @@ export default function FoodSectionRow({ title, summary, invalid, testId, childr
               {summary}
             </Typography>
           )}
+          </Stack>
         </Stack>
       </AccordionSummary>
       <AccordionDetails>{children}</AccordionDetails>

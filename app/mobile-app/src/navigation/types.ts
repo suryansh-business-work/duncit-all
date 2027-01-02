@@ -66,7 +66,8 @@ export type RootStackParamList = {
   MarketingPreference: undefined;
   /** Profile → SMS Preference, mWeb's /account/sms-preference. */
   SmsPreference: undefined;
-  Verification: undefined;
+  /** `check` names the one check whose own page this is; without it, the list. */
+  Verification: { check?: string } | undefined;
   VenueHealth: { venueId: string };
   Saved: undefined;
   /** Your Contacts on Duncit, mWeb's /contacts. */

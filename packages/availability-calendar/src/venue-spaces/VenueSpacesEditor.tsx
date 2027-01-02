@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Alert, Chip, Drawer, Stack, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { radii } from '@duncit/auth-tokens';
@@ -28,6 +28,8 @@ export interface VenueSpacesEditorProps {
   surface?: UploadSurface;
   /** Staff may leave a venue without spaces; an owner's venue keeps at least one. */
   mayBeEmpty?: boolean;
+  /** The page's own main action, set beside "Add space" on the pinned bar. */
+  barAction?: ReactNode;
 }
 
 type Open = { index: number | null; space: VenueSpaceValues };
@@ -36,7 +38,7 @@ type Open = { index: number | null; space: VenueSpaceValues };
 const LIST_SX = { listStyle: 'none', p: 0, m: 0, border: 1, borderColor: 'divider', borderRadius: `${radii.md}px`, '& > li + li': { borderTop: 1, borderColor: 'divider' } } as const;
 
 /** "Your spaces": every table, hall or area of a venue, each added and edited in its own drawer. */
-export default function VenueSpacesEditor({ spaces, limits, onChange, surface = 'PORTALS', mayBeEmpty = false }: Readonly<VenueSpacesEditorProps>) {
+export default function VenueSpacesEditor({ spaces, limits, onChange, surface = 'PORTALS', mayBeEmpty = false, barAction }: Readonly<VenueSpacesEditorProps>) {
   const { t } = useTranslation();
   const [open, setOpen] = useState<Open | null>(null);
   const [removing, setRemoving] = useState<{ index: number; name: string } | null>(null);
@@ -59,6 +61,19 @@ export default function VenueSpacesEditor({ spaces, limits, onChange, surface = 
     setRemoving(null);
     return save(withoutSpace(spaces, index));
   };
+
+  const addButton = (
+    <DuncitButton
+      variant="outlined"
+      startIcon={<AddIcon />}
+      disabled={full || saving}
+      onClick={() => show({ index: null, space: BLANK_VENUE_SPACE })}
+      sx={{ alignSelf: 'flex-start' }}
+      data-testid="space-add"
+    >
+      {t('partners.venueSpaces.add')}
+    </DuncitButton>
+  );
 
   return (
     <Stack spacing={1.5} data-testid="venue-spaces">
@@ -96,16 +111,14 @@ export default function VenueSpacesEditor({ spaces, limits, onChange, surface = 
         </Stack>
       )}
       <PinnedAction testId="space-add-bar">
-        <DuncitButton
-          variant="outlined"
-          startIcon={<AddIcon />}
-          disabled={full || saving}
-          onClick={() => show({ index: null, space: BLANK_VENUE_SPACE })}
-          sx={{ alignSelf: 'flex-start' }}
-          data-testid="space-add"
-        >
-          {t('partners.venueSpaces.add')}
-        </DuncitButton>
+        {barAction ? (
+          <Stack direction="row" spacing={1}>
+            {addButton}
+            {barAction}
+          </Stack>
+        ) : (
+          addButton
+        )}
       </PinnedAction>
       {full && (
         <Typography variant="caption" role="status" sx={{ color: 'text.secondary' }}>

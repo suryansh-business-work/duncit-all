@@ -1,9 +1,8 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-import { ProductAnalytics } from '@/components/brand-products/detail/ProductAnalytics';
 import { ProductFacts } from '@/components/brand-products/detail/ProductFacts';
-import { ProductReviews } from '@/components/brand-products/detail/ProductReviews';
+import { ProductInsights } from '@/components/brand-products/detail/ProductInsights';
 import { ProductPage } from '@/components/brand-products/ProductPage';
 import { DuncitButton } from '@/components/DuncitButton';
 import { useBrandProduct } from '@/hooks/useBrandProduct';
@@ -43,8 +42,7 @@ export function BrandProductDetailScreen() {
       {(product) => (
         <>
           <ProductFacts product={product} />
-          <ProductAnalytics productId={product.id} />
-          <ProductReviews productId={product.id} />
+          <ProductInsights productId={product.id} />
         </>
       )}
     </ProductPage>

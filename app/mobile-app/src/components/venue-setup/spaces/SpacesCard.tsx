@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, YStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 import { radii, spacing } from '@duncit/auth-tokens';
 import {
   BLANK_VENUE_SPACE,
@@ -34,7 +34,12 @@ type Open = { index: number | null; space: VenueSpaceValues };
  * in its own sheet and saved there and then. Web twin: VenueSpacesEditor in
  * `@duncit/availability-calendar`.
  */
-export function SpacesCard({ venue, config, save }: Readonly<LoadedSetup>) {
+export function SpacesCard({
+  venue,
+  config,
+  save,
+  barAction,
+}: Readonly<LoadedSetup & { barAction?: ReactNode }>) {
   const { t } = useTranslation();
   const { color } = useThemeColors();
   const spaces = useMemo(() => venueSpacesOf(venue), [venue]);
@@ -110,16 +115,21 @@ export function SpacesCard({ venue, config, save }: Readonly<LoadedSetup>) {
         ))}
       </YStack>
       <PinnedActions>
-        <DuncitButton
-          testID="space-add"
-          label={t('partners.venueSpaces.add')}
-          icon={<MaterialIcons name="add" size={20} color={color} />}
-          variant="outline"
-          size="lg"
-          fullWidth
-          disabled={full || status.saving}
-          onPress={() => show({ index: null, space: BLANK_VENUE_SPACE })}
-        />
+        <XStack gap={spacing.sm}>
+          <YStack flex={1}>
+            <DuncitButton
+              testID="space-add"
+              label={t('partners.venueSpaces.add')}
+              icon={<MaterialIcons name="add" size={20} color={color} />}
+              variant="outline"
+              size="lg"
+              fullWidth
+              disabled={full || status.saving}
+              onPress={() => show({ index: null, space: BLANK_VENUE_SPACE })}
+            />
+          </YStack>
+          {barAction ? <YStack flex={1}>{barAction}</YStack> : null}
+        </XStack>
       </PinnedActions>
       {full ? (
         <Text role="status" testID="venue-spaces-limit" fontSize={12} color="$muted">

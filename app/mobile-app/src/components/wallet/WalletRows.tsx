@@ -1,20 +1,17 @@
 import type { ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
+import { walletTransactionView, walletWithdrawalView } from '@duncit/utils';
 
 import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { LedgerRow } from '@/components/wallet/LedgerRow';
+import { PayoutStatementButton } from '@/components/wallet/PayoutStatementButton';
 import { WithdrawalPayoutRefs } from '@/components/wallet/WithdrawalPayoutRefs';
+import { useLedgerFormat } from '@/hooks/useLedgerFormat';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import type { WalletTxn, Withdrawal } from '@/hooks/useWallet';
 import { formatDate } from '@/utils/date-format';
-
-/** Withdrawal status → its pill fill (semantic tokens, readable in both modes). */
-const STATUS_BG: Record<string, string> = {
-  PENDING: '$warning',
-  PAID: '$success',
-  REJECTED: '$danger',
-};
 
 type RowIcon = 'account-balance' | 'call-received' | 'call-made';
 
@@ -63,88 +60,43 @@ export function WalletSection({
   );
 }
 
-/** One ledger line — green for money in, ink for money out. */
+/** One ledger line: what it was, its gross, deductions and net where recorded,
+ * its reference, and the payout statement where one exists. */
 export function TxnRow({
   txn,
   symbol,
   divided,
 }: Readonly<{ txn: WalletTxn; symbol: string; divided: boolean }>) {
-  const credit = txn.type === 'CREDIT';
-  const testID = `wallet-txn-row-${txn.id}`;
+  const format = useLedgerFormat(symbol);
   return (
-    <XStack
-      testID={testID}
-      alignItems="center"
-      gap={12}
-      paddingVertical={12}
-      borderTopWidth={divided ? 1 : 0}
-      borderColor="$borderColor"
+    <LedgerRow
+      testID={`wallet-txn-row-${txn.id}`}
+      view={walletTransactionView(txn, format)}
+      divided={divided}
+      icon={<IconDisc name={txn.type === 'CREDIT' ? 'call-received' : 'call-made'} />}
     >
-      <IconDisc name={credit ? 'call-received' : 'call-made'} />
-      <YStack flex={1} minWidth={0}>
-        <Text fontSize={14} fontWeight="600" color="$color" numberOfLines={1}>
-          {txn.reason || txn.source}
-        </Text>
-        <Text fontSize={12} color="$muted">
-          {fmtDate(txn.created_at)}
-        </Text>
-      </YStack>
-      <Text
-        testID={`${testID}-amount`}
-        fontSize={14}
-        fontWeight="700"
-        color={credit ? '$success' : '$color'}
-      >
-        {credit ? '+' : '-'}
-        {symbol}
-        {txn.amount.toFixed(2)}
-      </Text>
-    </XStack>
+      {txn.has_payout_statement ? <PayoutStatementButton transactionId={txn.id} /> : null}
+    </LedgerRow>
   );
 }
 
-/** One withdrawal: amount · method, when it was requested (and why it was
- * rejected), its payout references once Razorpay has them, and its status pill. */
+/** One withdrawal: what was asked for and approved, where it goes, when it is
+ * due or was paid, and its payout references once Razorpay has them. */
 export function WithdrawalRow({
   w,
   symbol,
   divided,
 }: Readonly<{ w: Withdrawal; symbol: string; divided: boolean }>) {
+  const format = useLedgerFormat(symbol);
   const testID = `wallet-withdrawal-row-${w.id}`;
   return (
-    <XStack
+    <LedgerRow
       testID={testID}
-      alignItems="center"
-      gap={12}
-      paddingVertical={12}
-      borderTopWidth={divided ? 1 : 0}
-      borderColor="$borderColor"
+      view={walletWithdrawalView(w, format)}
+      divided={divided}
+      icon={<IconDisc name="account-balance" />}
     >
-      <IconDisc name="account-balance" />
-      <YStack flex={1} minWidth={0}>
-        <Text fontSize={14} fontWeight="600" color="$color">
-          {symbol}
-          {w.amount.toFixed(2)} · {w.payout_method}
-        </Text>
-        <Text fontSize={12} color="$muted" numberOfLines={1}>
-          {fmtDate(w.created_at)}
-          {w.reject_reason ? ` · ${w.reject_reason}` : ''}
-        </Text>
-        <WithdrawalPayoutRefs paymentId={w.razorpay_payout_id} utr={w.payout_utr} testID={testID} />
-      </YStack>
-      <XStack
-        testID={`${testID}-status`}
-        height={24}
-        paddingHorizontal={10}
-        alignItems="center"
-        borderRadius={999}
-        backgroundColor={STATUS_BG[w.status] ?? '$muted'}
-      >
-        {/* onSemantic ink: the text colour every semantic fill takes in this mode. */}
-        <Text fontSize={11} fontWeight="600" color="$onSuccess">
-          {w.status}
-        </Text>
-      </XStack>
-    </XStack>
+      <WithdrawalPayoutRefs paymentId={w.razorpay_payout_id} utr={w.payout_utr} testID={testID} />
+    </LedgerRow>
   );
 }

@@ -19,6 +19,9 @@ const wallet = (choice: string | null) => ({
   next_payout_at: '2026-12-21T12:30:00.000Z',
   min_withdrawal_amount: 0,
   can_withdraw: true,
+  on_hold_amount: 0,
+  pending_payouts_amount: 0,
+  verified_payout_accounts: [],
 });
 const walletMock = (choice: string | null): MockedResponse => ({
   request: { query: MY_WALLET },

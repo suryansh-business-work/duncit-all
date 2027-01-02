@@ -2,6 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 
 import { WalletScreen } from '@/screens/WalletScreen';
 import { useWallet } from '@/hooks/useWallet';
+import { fallbackT } from '@/i18n/fallback';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/components/AppHeader', () => {
@@ -224,5 +225,49 @@ describe('WalletScreen', () => {
     });
     expect(hookApi.refetch).toHaveBeenCalledTimes(2);
     expect(screen.getByTestId('wallet-screen')).toBeOnTheScreen();
+  });
+
+  it('shows what an earning was made of, offers its statement, and says what is held', () => {
+    const earning = {
+      id: 't9',
+      type: 'CREDIT',
+      amount: 900,
+      source: 'POD_COMPLETION',
+      reason: 'Payout',
+      created_at: '2026-06-13',
+      reference: 'REF-9',
+      status: 'CREDITED',
+      pod_title: 'Sunday Jam',
+      payout_kind: 'HOST_PAYMENT',
+      gross_amount: 1000,
+      deductions: [{ type: 'COMMISSION', pct: 10, amount: 100 }],
+      has_payout_statement: true,
+    };
+    mockedUse.mockReturnValue(
+      api({
+        wallet: {
+          ...wallet,
+          on_hold_amount: 250,
+          pending_payouts_amount: 0,
+          verified_payout_accounts: [],
+        },
+        transactions: [earning, ...transactions],
+      }),
+    );
+    renderWithProviders(<WalletScreen />);
+    expect(screen.getByTestId('wallet-txn-row-t9-amount')).toHaveTextContent('+₹900.00');
+    expect(screen.getByTestId('wallet-txn-row-t9-status')).toHaveTextContent(
+      fallbackT('withdraw.ledger.status.CREDITED'),
+    );
+    expect(screen.getByText(fallbackT('withdraw.ledger.kind.HOST_PAYMENT'))).toBeOnTheScreen();
+    expect(screen.getByText('Sunday Jam')).toBeOnTheScreen();
+    expect(screen.getByText('₹1000.00')).toBeOnTheScreen();
+    expect(screen.getByText('−₹100.00')).toBeOnTheScreen();
+    expect(screen.getByTestId('wallet-txn-row-t9-statement')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wallet-txn-row-t1-statement')).toBeNull();
+    expect(screen.getByTestId('wallet-hold-onHold')).toHaveTextContent('₹250.00', { exact: false });
+    expect(screen.getByTestId('wallet-hold-account')).toHaveTextContent(
+      fallbackT('withdraw.ledger.account.none'),
+    );
   });
 });

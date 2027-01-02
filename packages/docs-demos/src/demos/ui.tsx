@@ -19,6 +19,7 @@ import { defineDemo, defineDemos } from '../types';
 // Each rendered demo's component and mock shape live beside this file.
 import { SeeMoreFoldDemo, StatCardsDemo, type FoldMock, type TilesMock } from './ui/StatCardsDemo';
 import { payoutRowDemo } from './ui/PayoutRowDemo';
+import { walletLedgerDemo } from './ui/WalletLedgerDemo';
 import { RowsAndChipsDemo, type RowsMock } from './ui/RowsAndChipsDemo';
 import { SpotsDemo, type SpotsMock } from './ui/SpotsDemo';
 import { cartControlDemo } from './ui/CartControlDemo';
@@ -91,6 +92,8 @@ export default defineDemos('ui', [
   }),
 
   payoutRowDemo,
+
+  walletLedgerDemo,
 
   defineDemo<RowsMock>({
     id: 'rows-and-chips',

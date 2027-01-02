@@ -3,13 +3,15 @@ import { useQuery } from '@apollo/client/react';
 import { Alert, Card, CircularProgress, Stack, Typography } from '@mui/material';
 import DownloadIcon from '@mui/icons-material/Download';
 import { DuncitButton } from '@duncit/buttons';
-import { formatMoney } from '@duncit/utils';
+import { WalletHoldCard } from '@duncit/ui';
+import { formatMoney, walletHoldView } from '@duncit/utils';
 import PageHeader from '../../components/PageHeader';
 import RollingNumber from '../../components/motion/RollingNumber';
 import { useTranslation } from '../../i18n/useTranslation';
 import { MY_WALLET } from './queries';
 import { StatementForm } from './statement';
 import PayoutCycleCard from './PayoutCycleCard';
+import { useLedgerFormat } from './useLedgerFormat';
 import { WithdrawForm } from './withdraw';
 import { fmtDate, TxnRow, WalletSection, WithdrawalRow } from './WalletRows';
 
@@ -24,6 +26,7 @@ export default function WalletPage() {
   const [open, setOpen] = useState(false);
   const [statementOpen, setStatementOpen] = useState(false);
   const { t } = useTranslation();
+  const format = useLedgerFormat(data?.myWallet?.currency_symbol ?? '₹');
 
   if (loading && !data) {
     return (
@@ -103,6 +106,10 @@ export default function WalletPage() {
           {t('withdraw.statement.title')}
         </DuncitButton>
       </Card>
+
+      {wallet && (
+        <WalletHoldCard testId="wallet-hold" title={t('withdraw.ledger.hold.title')} view={walletHoldView(wallet, format)} />
+      )}
 
       {wallet && (
         <PayoutCycleCard

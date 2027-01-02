@@ -45,6 +45,9 @@ jest.mock('@utils/mongoTransaction', () => ({
 jest.mock('@modules/finance/payout/withdrawal.state', () => ({ withdrawalStatePub: () => ({}) }));
 const withdrawalAccount = jest.fn();
 jest.mock('../../withdrawal.account', () => ({ withdrawalAccount: (...a: unknown[]) => withdrawalAccount(...a) }));
+// What the wallet screens read back is not part of requesting a withdrawal.
+jest.mock('../../walletEntries.service', () => ({ ledgerEntryDetails: jest.fn() }));
+jest.mock('../../walletStatement.service', () => ({ maskAccountNumber: () => '', maskUpiId: () => '' }));
 
 import { walletService } from '../../wallet.service';
 

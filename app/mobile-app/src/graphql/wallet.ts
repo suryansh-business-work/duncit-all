@@ -12,6 +12,13 @@ export const MyWalletDocument = gql(`
       next_payout_at
       min_withdrawal_amount
       can_withdraw
+      on_hold_amount
+      pending_payouts_amount
+      verified_payout_accounts {
+        id
+        payout_method
+        destination_masked
+      }
     }
     myWalletTransactions {
       id
@@ -20,9 +27,21 @@ export const MyWalletDocument = gql(`
       source
       reason
       created_at
+      reference
+      status
+      pod_title
+      payout_kind
+      gross_amount
+      deductions {
+        type
+        pct
+        amount
+      }
+      has_payout_statement
     }
     myWithdrawals {
       id
+      withdrawal_id
       amount
       status
       payout_method
@@ -31,6 +50,24 @@ export const MyWalletDocument = gql(`
       created_at
       razorpay_payout_id
       payout_utr
+      display_status
+      requested_amount
+      approved_amount
+      decision_reason
+      payout_failure_reason
+      destination_masked
+      paid_at
+    }
+  }
+`);
+
+/** The payout statement PDF behind one of the caller's own earnings. */
+export const PayoutStatementFileDocument = gql(`
+  query MobilePayoutStatementFile($transaction_id: ID!) {
+    myPayoutStatementFile(transaction_id: $transaction_id) {
+      filename
+      mime
+      content_base64
     }
   }
 `);

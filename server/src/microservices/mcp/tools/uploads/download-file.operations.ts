@@ -144,6 +144,17 @@ export const DOWNLOAD_OPERATIONS: Readonly<Record<string, DownloadOperation>> = 
       return { fileName: statement.filename, mime: statement.mime, base64: statement.content_base64 };
     },
   },
+  myPayoutStatementFile: {
+    what: 'the payout statement PDF behind one of your own wallet earnings (has_payout_statement)',
+    args: z.object({ transaction_id: id('The wallet transaction id.') }).strict(),
+    document: parse(
+      'query DownloadFile($transaction_id: ID!) { myPayoutStatementFile(transaction_id: $transaction_id) { filename mime content_base64 } }'
+    ),
+    file: (value) => {
+      const statement = value as { filename: string; mime: string; content_base64: string };
+      return { fileName: statement.filename, mime: statement.mime, base64: statement.content_base64 };
+    },
+  },
 };
 
 export const DOWNLOAD_OPERATION_NAMES = Object.keys(DOWNLOAD_OPERATIONS) as [string, ...string[]];

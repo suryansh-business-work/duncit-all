@@ -7,6 +7,13 @@
  */
 export { SeeMoreFold, StatCard, usageColor } from './stat-card';
 export { PayoutBreakdownRow } from './payout-row';
+export { PayoutStatementButton, WalletHoldCard, WalletLedgerRow } from './wallet-ledger';
+export type {
+  PayoutStatementButtonProps,
+  PayoutStatementFile,
+  WalletHoldCardProps,
+  WalletLedgerRowProps,
+} from './wallet-ledger';
 export type { PayoutBreakdownRowProps, PayoutRowLine } from './payout-row';
 export type { SeeMoreFoldProps, StatCardBarColor, StatCardIconBox, StatCardLayout, StatCardProps } from './stat-card';
 export { STATUS_CHIP_COLORS, StatusChip } from './StatusChip';

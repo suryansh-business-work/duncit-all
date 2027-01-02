@@ -11,6 +11,8 @@ import {
 } from './wallet.model';
 import { defaultPayoutMode, payoutChoiceOf, writePayoutCycle, type PayoutCycleMode } from './payoutCycle.service';
 import { withdrawalAccount } from './withdrawal.account';
+import { ledgerEntryDetails } from './walletEntries.service';
+import { maskAccountNumber, maskUpiId } from './walletStatement.service';
 import { announceWithdrawalRequested } from '@modules/finance/finance/finance.slack';
 import {
   getFinanceSettings,
@@ -222,6 +224,7 @@ export const withdrawalPub = (w: IWalletWithdrawal) => ({
   account_number: w.account_number ?? '',
   ifsc_code: w.ifsc_code ?? '',
   upi_id: w.upi_id ?? '',
+  destination_masked: w.payout_method === 'UPI' ? maskUpiId(w.upi_id) : maskAccountNumber(w.account_number),
   scheduled_for: w.scheduled_for?.toISOString?.() ?? '',
   reject_reason: w.reject_reason ?? '',
   requested_at: w.requested_at?.toISOString?.() ?? '',
@@ -425,7 +428,8 @@ export const walletService = {
     const docs = await WalletTransactionModel.find({ user_id: new Types.ObjectId(userId) })
       .sort({ created_at: -1 })
       .limit(200);
-    return docs.map(txnPub);
+    const details = await ledgerEntryDetails(new Types.ObjectId(userId), docs);
+    return docs.map((doc, index) => ({ ...txnPub(doc), ...details[index] }));
   },
 
   async listMyWithdrawals(userId: string) {

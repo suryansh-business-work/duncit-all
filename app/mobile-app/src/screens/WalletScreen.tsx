@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
+import { walletHoldView } from '@duncit/utils';
 
 import { RollingNumber } from '@/animations/RollingNumber';
 import { DuncitButton } from '@/components/DuncitButton';
@@ -12,7 +13,9 @@ import { PayoutCycleCard } from '@/components/wallet/PayoutCycleCard';
 import { WithdrawCta } from '@/components/wallet/WithdrawCta';
 import { StatementDialog } from '@/components/wallet/StatementDialog';
 import { WithdrawDialog } from '@/components/wallet/WithdrawDialog';
+import { WalletHoldCard } from '@/components/wallet/WalletHoldCard';
 import { fmtDate, TxnRow, WalletSection, WithdrawalRow } from '@/components/wallet/WalletRows';
+import { useLedgerFormat } from '@/hooks/useLedgerFormat';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useWallet } from '@/hooks/useWallet';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -34,6 +37,7 @@ export function WalletScreen() {
   const loadingRegion = useLoadingRegion();
   const symbol = wallet?.currency_symbol ?? '₹';
   const balance = wallet?.balance ?? 0;
+  const ledgerFormat = useLedgerFormat(symbol);
   // Eligibility is decided by the server (role-wise Minimum Withdrawal Amount)
   // and never re-derived here — the app only words the number it is sent.
   const eligible = wallet?.can_withdraw === true;
@@ -96,6 +100,14 @@ export function WalletScreen() {
               />
             </XStack>
           </SurfaceCard>
+
+          {wallet ? (
+            <WalletHoldCard
+              testID="wallet-hold"
+              title={t('withdraw.ledger.hold.title')}
+              view={walletHoldView(wallet, ledgerFormat)}
+            />
+          ) : null}
 
           {wallet ? (
             <PayoutCycleCard

@@ -1,17 +1,15 @@
 import type { ReactNode } from 'react';
-import { Box, Card, Chip, Stack, Typography } from '@mui/material';
+import { Box, Card, Stack, Typography } from '@mui/material';
 import AccountBalanceOutlinedIcon from '@mui/icons-material/AccountBalanceOutlined';
 import CallMadeRoundedIcon from '@mui/icons-material/CallMadeRounded';
 import CallReceivedRoundedIcon from '@mui/icons-material/CallReceivedRounded';
+import { WalletLedgerRow } from '@duncit/ui';
+import { walletTransactionView, walletWithdrawalView } from '@duncit/utils';
 import SectionHeader from '../../components/SectionHeader';
 import { formatDate } from '../../utils/dateFormat';
+import PayoutStatementDownload from './PayoutStatementDownload';
+import { useLedgerFormat } from './useLedgerFormat';
 import WithdrawalPayoutRefs from './WithdrawalPayoutRefs';
-
-const STATUS_COLOR: Record<string, 'warning' | 'success' | 'error'> = {
-  PENDING: 'warning',
-  PAID: 'success',
-  REJECTED: 'error',
-};
 
 /** The row's icon: a 40px soft disc. */
 const DISC_SX = {
@@ -25,8 +23,6 @@ const DISC_SX = {
   color: 'text.secondary',
   '& svg': { fontSize: 20 },
 } as const;
-
-const ROW_SX = { alignItems: 'center', py: 1.5, '& + &': { borderTop: 1, borderColor: 'divider' } } as const;
 
 export const fmtDate = (iso: string) => {
   const d = new Date(iso);
@@ -57,50 +53,38 @@ export function WalletSection({
   );
 }
 
-/** One withdrawal: amount · method, when it was requested (and why it was
- * rejected), its payout references once Razorpay has them, and its status pill. */
+/** One withdrawal: what was asked for and approved, where it goes, when it is
+ * due or was paid, and its payout references once Razorpay has them. */
 export function WithdrawalRow({ w, currency }: Readonly<{ w: any; currency: string }>) {
+  const format = useLedgerFormat(currency);
+  const testId = `wallet-withdrawal-${w.id}`;
   return (
-    <Stack direction="row" spacing={1.5} sx={ROW_SX} data-testid={`wallet-withdrawal-${w.id}`}>
-      <Box sx={DISC_SX}>
-        <AccountBalanceOutlinedIcon />
-      </Box>
-      <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography variant="body2" sx={{ fontWeight: 600 }}>
-          {currency}
-          {w.amount.toFixed(2)} · {w.payout_method}
-        </Typography>
-        <Typography variant="caption" noWrap sx={{ color: 'text.secondary', display: 'block' }}>
-          Requested {fmtDate(w.created_at)}
-          {w.reject_reason ? ` · ${w.reject_reason}` : ''}
-        </Typography>
-        <WithdrawalPayoutRefs paymentId={w.razorpay_payout_id} utr={w.payout_utr} testId={`wallet-withdrawal-${w.id}`} />
-      </Box>
-      <Chip size="small" color={STATUS_COLOR[w.status] ?? 'default'} label={w.status} />
-    </Stack>
+    <WalletLedgerRow
+      testId={testId}
+      view={walletWithdrawalView(w, format)}
+      icon={
+        <Box sx={DISC_SX}>
+          <AccountBalanceOutlinedIcon />
+        </Box>
+      }
+    >
+      <WithdrawalPayoutRefs paymentId={w.razorpay_payout_id} utr={w.payout_utr} testId={testId} />
+    </WalletLedgerRow>
   );
 }
 
-/** One ledger line: a credit arrow in / debit arrow out, what it was for, the
- * date, and the amount — green for money in, ink for money out. */
+/** One ledger line: what it was, its gross, deductions and net where recorded,
+ * its reference, and the payout statement where one exists. */
 export function TxnRow({ txn, currency }: Readonly<{ txn: any; currency: string }>) {
+  const format = useLedgerFormat(currency);
   const credit = txn.type === 'CREDIT';
   return (
-    <Stack direction="row" spacing={1.5} sx={ROW_SX} data-testid={`wallet-transaction-${txn.id}`}>
-      <Box sx={DISC_SX}>{credit ? <CallReceivedRoundedIcon /> : <CallMadeRoundedIcon />}</Box>
-      <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>
-          {txn.reason || txn.source}
-        </Typography>
-        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-          {fmtDate(txn.created_at)}
-        </Typography>
-      </Box>
-      <Typography variant="body2" sx={{ fontWeight: 700, color: credit ? 'success.main' : 'text.primary' }}>
-        {credit ? '+' : '−'}
-        {currency}
-        {txn.amount.toFixed(2)}
-      </Typography>
-    </Stack>
+    <WalletLedgerRow
+      testId={`wallet-transaction-${txn.id}`}
+      view={walletTransactionView(txn, format)}
+      icon={<Box sx={DISC_SX}>{credit ? <CallReceivedRoundedIcon /> : <CallMadeRoundedIcon />}</Box>}
+    >
+      {txn.has_payout_statement ? <PayoutStatementDownload transactionId={txn.id} /> : null}
+    </WalletLedgerRow>
   );
 }

@@ -9,14 +9,14 @@ import { VenueModel } from '@modules/venues/venue/venue.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { sendEmail } from '@services/email/email.service';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
-import { getFinanceSettings, partyTemplateOf } from './finance.model';
+import { getFinanceSettings } from './finance.model';
+import { payoutStatementPdf, releasePayout } from './payoutStatement';
 import {
   venueUsageOf,
   computePodSettlement,
   SETTLEMENT_ENGINE_VERSION,
   type PodSettlement,
 } from './settlement.service';
-import { generatePayoutPdf } from '@services/payout/payout.pdf';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { releaseOffersQuietly, settleOffersOfPod } from '@modules/engagement/commissionOffer/commissionOffer.usage';
 import { appDate, appTime } from '@utils/app-time';
@@ -394,20 +394,6 @@ function payoutLabel(kind: PaymentReleaseKind): string {
   return 'Your Payout';
 }
 
-/**
- * The money a release actually moves — ONE definition, because the same number
- * is quoted to the beneficiary by {@link notifyApproval} and credited to their
- * wallet by {@link creditBeneficiary}.
- *
- * They used to compute it separately: the statement fell through
- * `breakdown.payout_amount` and the wallet did not. A release with no
- * `approved_amount` whose breakdown disagreed with the request therefore mailed
- * a statement — and a PDF — for a number that was never credited.
- */
-export function releasePayout(doc: Pick<IPaymentRelease, 'approved_amount' | 'amount_requested'>): number {
-  return doc.approved_amount ?? doc.amount_requested;
-}
-
 /** The WhatsApp scenario each kind of payout announces. */
 const WA_PAYOUT_EVENT: Record<PaymentReleaseKind, string> = {
   HOST_PAYMENT: 'HOST_PAYMENT_SENT',
@@ -505,47 +491,12 @@ async function notifyApproval(doc: IPaymentRelease) {
     const money = (n: number) => `${cur}${(Number(n) || 0).toFixed(2)}`;
     const isHost = doc.kind === 'HOST_PAYMENT';
     const isClubAdmin = doc.kind === 'CLUB_ADMIN';
-    // Through the shared accessor: `label` is this PDF's title, and a row the
-    // old partial-save bug stripped would have printed an undefined one.
-    const tmpl = partyTemplateOf(fs, isHost ? 'host' : 'venue');
     const b = doc.breakdown;
     const payout = releasePayout(doc);
     const attachments = [];
     // The payout PDF renders HOST/VENUE statements; the club-admin cut ships as
     // a plain statement email (no PDF template for it).
-    if (b && !isClubAdmin) {
-      const pdf = await generatePayoutPdf({
-        statement_type: isHost ? 'HOST' : 'VENUE',
-        title: tmpl.label,
-        release_id: doc.release_id,
-        statement_date: doc.reviewed_at ?? new Date(),
-        pod_title: doc.pod_title,
-        beneficiary_name: doc.beneficiary_name,
-        beneficiary_email: doc.beneficiary_email,
-        business_name: fs.business_name,
-        business_address: fs.business_address,
-        business_gstin: fs.business_gstin,
-        currency_symbol: cur,
-        collected_total: b.collected_total,
-        venue_bill: b.venue_bill,
-        gst_pct: b.gst_pct,
-        gst_amount: b.gst_amount,
-        duncit_pct: b.duncit_pct,
-        duncit_amount: b.duncit_amount,
-        payout_pct: b.payout_pct,
-        payout_amount: payout,
-        invoice_logo_url: fs.invoice_logo_url,
-        invoice_support_email: fs.invoice_support_email,
-        invoice_support_phone: fs.invoice_support_phone,
-        invoice_footer_note: tmpl.footer || fs.invoice_footer_note,
-        invoice_terms: tmpl.terms,
-      });
-      attachments.push({
-        filename: `payout-${doc.release_id.replace(/[^A-Za-z0-9_-]+/g, '-')}.pdf`,
-        content: pdf,
-        contentType: 'application/pdf',
-      });
-    }
+    if (b && !isClubAdmin) attachments.push(await payoutStatementPdf(doc, b, fs));
     await mailPayee({
       to: doc.beneficiary_email,
       subject: `Payout approved · ${doc.pod_title}`,

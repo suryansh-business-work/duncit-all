@@ -9,6 +9,7 @@ import { ConfirmDialog, notifyError, notifySuccess } from '@duncit/dialogs';
 import { parseApiError } from '@duncit/utils';
 import InventoryDeleteDialog, { type InventoryDeleteIntent } from './InventoryDeleteDialog';
 import InventoryTable from './InventoryTable';
+import PodShopGapsAlert from '../catalog-brands/pod-shop-policy/PodShopGapsAlert';
 import { SET_INVENTORY_PRODUCT_ACTIVE } from './inventory-product-page/productQueries';
 import { INVENTORY_PRODUCTS_TABLE, type InventoryProductRow } from './queries';
 
@@ -68,6 +69,8 @@ export default function InventoryPage() {
           Manage Duncit products, available units, and requested counts.
         </Typography>
       </Box>
+
+      <PodShopGapsAlert />
 
       <InventoryTable
         fetchRows={fetchRows}

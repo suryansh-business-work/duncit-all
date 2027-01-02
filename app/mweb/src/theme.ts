@@ -297,6 +297,9 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
               flexShrink: 0,
             },
           },
+          // One line, until a full-width button has less room than its label
+          // needs (a 320px screen, a large font): then it wraps, never spills.
+          fullWidth: { whiteSpace: 'normal', textAlign: 'center' },
           sizeLarge: { paddingInline: 24, paddingBlock: 15, fontSize: '0.95rem' },
           sizeSmall: { paddingInline: 12, paddingBlock: 6, fontSize: '0.78rem' },
           outlined: {
@@ -563,6 +566,9 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
       // `color="primary"` on text means red TEXT, so it renders in the AA accent
       // (the CTA fill #d92d2d reads 4.32:1 on the page ground, 3.59:1 on a dark card).
       MuiLink: {
+        // A link that acts as a button ("Resend", "Change") is drawn as small
+        // text; the touch area round it is still a full target.
+        styleOverrides: { button: HIT_AREA },
         variants: [{ props: { color: 'primary' }, style: { color: ACCENT } }],
       },
       MuiTypography: {

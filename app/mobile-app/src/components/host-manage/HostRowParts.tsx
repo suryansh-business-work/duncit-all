@@ -3,6 +3,7 @@ import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE, withAlpha } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { hitSlopFor } from '@/utils/hit-slop';
 import type { VenueApprovalChip } from '@/utils/venue-approval';
 
 /** Tint of a warning note — the same 14% mWeb's standard warning Alert draws. */
@@ -94,6 +95,7 @@ export function OverflowButton({
   const { color: ink } = useThemeColors();
   return (
     <XStack
+      hitSlop={hitSlopFor(40)}
       testID={testID}
       tabIndex={0}
       role="button"

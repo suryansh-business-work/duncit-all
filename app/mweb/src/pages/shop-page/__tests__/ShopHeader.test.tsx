@@ -21,4 +21,10 @@ describe('ShopHeader', () => {
     fireEvent.click(cart);
     expect(navigate).toHaveBeenCalledWith('/cart');
   });
+
+  it('opens the buyer’s shop orders from My Orders', () => {
+    render(<ShopHeader />);
+    fireEvent.click(screen.getByRole('button', { name: 'My Orders' }));
+    expect(navigate).toHaveBeenCalledWith('/orders');
+  });
 });

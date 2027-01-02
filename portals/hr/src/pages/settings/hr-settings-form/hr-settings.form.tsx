@@ -55,7 +55,7 @@ export default function HrSettingsForm({ settings, onSubmit }: Readonly<HrSettin
             hint={t('hrEmployee.settings.prefixHint')}
             slotProps={{ htmlInput: { maxLength: L.prefixMax, 'data-testid': 'hr-settings-prefix' } }}
           />
-          <RhfTextField control={control} name="employee_code_digits" label={t('hrEmployee.settings.digits')} type="number" slotProps={{ htmlInput: { min: L.digitsMin, max: L.digitsMax, 'data-testid': 'hr-settings-digits' } }} />
+          <RhfTextField control={control} name="employee_code_digits" hint={t('hrEmployee.settings.digitsAbout')} label={t('hrEmployee.settings.digits')} type="number" slotProps={{ htmlInput: { min: L.digitsMin, max: L.digitsMax, 'data-testid': 'hr-settings-digits' } }} />
           <Typography variant="body2" sx={{ alignSelf: 'center', color: 'text.secondary' }} data-testid="hr-settings-next-code">
             {t('hrEmployee.settings.nextCode', { vars: { code: nextCode } })}
           </Typography>
@@ -63,9 +63,9 @@ export default function HrSettingsForm({ settings, onSubmit }: Readonly<HrSettin
       </SectionCard>
       <SectionCard title={t('hrEmployee.settings.defaultsTitle')}>
         <Box sx={grid}>
-          <RhfTextField control={control} name="default_currency" label={t('hrEmployee.settings.currency')} slotProps={{ htmlInput: { maxLength: 3, 'data-testid': 'hr-settings-currency' } }} />
-          <RhfTextField control={control} name="default_notice_period_days" label={t('hrEmployee.settings.noticeDays')} type="number" slotProps={{ htmlInput: { min: 0, max: L.noticeDaysMax, 'data-testid': 'hr-settings-notice' } }} />
-          <RhfTextField control={control} name="default_probation_months" label={t('hrEmployee.settings.probationMonths')} type="number" slotProps={{ htmlInput: { min: 0, max: L.probationMonthsMax, 'data-testid': 'hr-settings-probation' } }} />
+          <RhfTextField control={control} name="default_currency" hint={t('hrEmployee.settings.currencyAbout')} label={t('hrEmployee.settings.currency')} slotProps={{ htmlInput: { maxLength: 3, 'data-testid': 'hr-settings-currency' } }} />
+          <RhfTextField control={control} name="default_notice_period_days" hint={t('hrEmployee.settings.noticeAbout')} label={t('hrEmployee.settings.noticeDays')} type="number" slotProps={{ htmlInput: { min: 0, max: L.noticeDaysMax, 'data-testid': 'hr-settings-notice' } }} />
+          <RhfTextField control={control} name="default_probation_months" hint={t('hrEmployee.settings.probationAbout')} label={t('hrEmployee.settings.probationMonths')} type="number" slotProps={{ htmlInput: { min: 0, max: L.probationMonthsMax, 'data-testid': 'hr-settings-probation' } }} />
         </Box>
       </SectionCard>
       <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>

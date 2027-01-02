@@ -33,8 +33,27 @@ export const bookingTermsTypeDefs = /* GraphQL */ `
     suppliers: [BookingSupplier!]!
   }
 
+  """
+  The venue a food guest is buying from, and the company the order is placed
+  through. A field nobody has filled in is blank.
+  """
+  type FoodSellerTerms {
+    "Blank, with the other venue fields, when the venue sells no food to the public."
+    venue_name: String!
+    venue_address: String!
+    "Blank while the venue has given no GST number."
+    venue_gstin: String!
+    venue_fssai: String!
+    booked_through: String!
+    booked_through_address: String!
+    support_email: String!
+    support_phone: String!
+  }
+
   extend type Query {
     "Public: the terms shown before a pod booking, a pod shop order, or both."
     bookingTerms(pod_id: ID, product_ids: [ID!]): BookingTerms!
+    "Public: who sells a food order, shown before paying for it."
+    foodSellerTerms(venue_id: ID!): FoodSellerTerms!
   }
 `;

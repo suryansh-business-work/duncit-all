@@ -205,6 +205,8 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['markRentalRefunded', 'retired: rental refunds are sent through Razorpay, never marked paid by hand'],
   // Retired and always refused: staff set a host's switches (setHostPricingInclusion).
   ['setMyVenuePricingInclusion', "retired: a host's venue-offer pricing is set by Duncit staff"],
+  // Every payee's whole PAN. Finance downloads it in the console; taxDeductionReport masks it.
+  ['taxDeductionReportFile', "returns payees' whole PANs: Finance downloads the file in the console"],
   // A person's full bank account number and PAN. HR reads them in the console,
   // where every reveal is written to the worker history; never into a chat.
   ['hrEmployeeBankDetails', 'returns a full bank account number and PAN'],

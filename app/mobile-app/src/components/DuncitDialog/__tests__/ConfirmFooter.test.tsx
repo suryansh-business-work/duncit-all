@@ -1,4 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 
 import { ConfirmFooter } from '@/components/DuncitDialog/ConfirmFooter';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -48,5 +49,14 @@ describe('ConfirmFooter', () => {
     fireEvent.press(screen.getByTestId('footer-cancel'));
     expect(onConfirm).not.toHaveBeenCalled();
     expect(onCancel).not.toHaveBeenCalled();
+  });
+
+  it('sizes both pills as a floor, so a large font grows them', () => {
+    mount();
+    for (const id of ['footer-cancel', 'footer-confirm']) {
+      const drawn = StyleSheet.flatten(screen.getByTestId(id).props.style);
+      expect(drawn.minHeight).toBe(48);
+      expect(drawn.height).toBeUndefined();
+    }
   });
 });

@@ -42,4 +42,10 @@ describe('FormActionsRow', () => {
     expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
   });
+
+  it('lets the buttons take a second line on a narrow screen instead of clipping', () => {
+    render(inForm(<FormActionsRow submitLabel="Create pod" />));
+    const row = screen.getByRole('button', { name: 'Create pod' }).parentElement as HTMLElement;
+    expect(getComputedStyle(row).flexWrap).toBe('wrap');
+  });
 });

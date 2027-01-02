@@ -81,6 +81,16 @@ function renderPreview(props: Partial<React.ComponentProps<typeof PodCommercePre
 }
 
 describe('PodCommercePreview', () => {
+  it('says under each product whether it can be returned and what delivery costs', () => {
+    const terms = { returnable: true, return_window_days: 7, ships: true, delivery_fee: 40, free_delivery_above: null };
+    renderPreview({ pod: makePod({ product_requests: [{ ...requestA, pod_shop_terms: terms }, requestB] }) });
+    const line = screen.getByTestId('pod-shop-terms-p1');
+    expect(line).toHaveTextContent('7');
+    expect(line).toHaveTextContent('₹40');
+    // A row the server sent no terms for says nothing rather than guessing.
+    expect(screen.queryByTestId('pod-shop-terms-p2')).not.toBeInTheDocument();
+  });
+
   it('renders the header, Available chip and filters out nameless requests', () => {
     renderPreview();
     // The header is the section title alone — the "Products" eyebrow was dropped.

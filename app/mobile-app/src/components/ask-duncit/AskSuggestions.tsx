@@ -9,6 +9,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AskDuncitBootstrap } from '@/hooks/useAskDuncit';
 import { AskOrb } from './AskOrb';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 type Bootstrap = NonNullable<AskDuncitBootstrap>;
 
@@ -33,6 +34,7 @@ export function AskSuggestionBubbles({
     const text = suggestionText(s, t);
     return (
       <XStack
+        hitSlop={hitSlopFor(40)}
         key={s.id}
         testID={`ask-duncit-suggestion-${s.id}`}
         role="button"

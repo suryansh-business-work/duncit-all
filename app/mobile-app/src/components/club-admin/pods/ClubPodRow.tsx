@@ -10,6 +10,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { MetricCell } from '../MetricCell';
 import { ToneChip } from '../ToneChip';
 import { useToneColors } from '../tone';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   pod: ClubAdminPodRow;
@@ -80,6 +81,7 @@ export function ClubPodRow({ pod, when, testID, onOpen, onActions }: Readonly<Pr
         </YStack>
         {onActions ? (
           <XStack
+            hitSlop={hitSlopFor(40)}
             testID={`${testID}-actions`}
             tabIndex={0}
             role="button"

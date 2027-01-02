@@ -6,6 +6,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import { useDateFormat } from '../../utils/dateFormat';
 import type { CoinBalance } from './queries';
 import RollingNumber from '../../components/motion/RollingNumber';
+import { AMOUNT_SX } from '../../utils/lineSx';
 
 interface Props {
   balance: CoinBalance | null;
@@ -77,7 +78,7 @@ export default function CoinBalanceCard({ balance, currencySymbol }: Readonly<Pr
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           {t('mweb.coin.lifetimeLabel')}
         </Typography>
-        <Typography variant="body2" sx={{ fontWeight: 600 }}>
+        <Typography variant="body2" sx={{ ...AMOUNT_SX, fontWeight: 600 }}>
           {balance?.lifetime_earned ?? 0}
         </Typography>
       </Stack>

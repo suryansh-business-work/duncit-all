@@ -9,6 +9,7 @@ import {
 } from '@duncit/forms/schemas';
 import { NEARBY_PODS_LIMITS } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { AppSlider } from '@/components/AppSlider';
 import { DuncitButton } from '@/components/DuncitButton';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -30,8 +31,8 @@ function SliderField({ control, name, label, valueText, min, max }: Readonly<Sli
       name={name}
       render={({ field: { value, onChange }, fieldState }) => (
         <YStack gap={8}>
-          <XStack justifyContent="space-between" alignItems="baseline">
-            <Text fontSize={14} fontWeight="600" color="$color">
+          <XStack gap={spacing.sm} justifyContent="space-between" alignItems="baseline">
+            <Text flexShrink={1} fontSize={14} fontWeight="600" color="$color">
               {label}
             </Text>
             <Text testID={`nearby-filter-${name}-value`} fontSize={13} color="$muted">

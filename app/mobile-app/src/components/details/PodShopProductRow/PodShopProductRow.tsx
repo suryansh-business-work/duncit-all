@@ -6,6 +6,8 @@ import { CartQuantityControl } from '@/components/cart/CartQuantityControl';
 import { cartControlLabels } from '@/components/cart/cartControlLabels';
 import { useCartControlNotice } from '@/hooks/useCartControlNotice';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { formatRupees } from '@/utils/product-specs';
+import { podShopRowText } from '@duncit/utils';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -59,6 +61,11 @@ export function PodShopProductRow({
             Available {maxQuantity}
           </Text>
         )}
+        {!isExpired && product.pod_shop_terms ? (
+          <Text testID={`pod-shop-terms-${product.product_id}`} fontSize={12} color="$muted">
+            {podShopRowText(product.pod_shop_terms, { t, formatPrice: formatRupees })}
+          </Text>
+        ) : null}
         {comingSoon && !readOnly ? (
           <Text
             testID={`pod-shop-soon-${product.product_id}`}

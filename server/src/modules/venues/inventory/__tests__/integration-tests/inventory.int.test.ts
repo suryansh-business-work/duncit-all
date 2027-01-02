@@ -278,6 +278,35 @@ describe('inventoryService integration', () => {
     expect(updated.listing_review_status).toBe('APPROVED');
   });
 
+  it('updateMyProductSettings records the country of origin and importer, and keeps them when an older app leaves them out', async () => {
+    const userId = new Types.ObjectId();
+    await UserModel.collection.insertOne({
+      _id: userId,
+      auth: { email: 'origin@example.com' },
+      metadata: { role_keys: ['ECOMM_MANAGER'], status: 'ACTIVE' },
+    } as never);
+    const productId = new Types.ObjectId();
+    await InventoryProductModel.collection.insertOne({
+      _id: productId,
+      product_name: 'Origin kit',
+      sku: 'ORG-1',
+      unit_cost: 10,
+      inventory_count: 1,
+      listing_submitted_by_id: String(userId),
+      listing_review_status: 'APPROVED',
+    } as never);
+    const seller = { id: String(userId), email: 'origin@example.com' } as never;
+
+    const set = await inventoryService.updateMyProductSettings(String(productId), 1, false, seller, null, {
+      country_of_origin: ' China ',
+      importer_details: 'Acme Imports, Pune',
+    });
+    expect(set).toMatchObject({ country_of_origin: 'China', importer_details: 'Acme Imports, Pune' });
+
+    const kept = await inventoryService.updateMyProductSettings(String(productId), 2, false, seller);
+    expect(kept).toMatchObject({ country_of_origin: 'China', importer_details: 'Acme Imports, Pune' });
+  });
+
   it('myProductAnalytics aggregates orders/units/earnings + records views and clicks', async () => {
     const owner = new Types.ObjectId();
     await UserModel.collection.insertOne({

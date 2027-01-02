@@ -25,11 +25,11 @@ interface Props {
 function Fact({
   label,
   value,
-  flex,
+  grow,
   testID,
-}: Readonly<{ label: string; value: string; flex: number; testID?: string }>) {
+}: Readonly<{ label: string; value: string; grow: number; testID?: string }>) {
   return (
-    <YStack testID={testID} flex={flex} flexBasis={0}>
+    <YStack testID={testID} flexGrow={grow}>
       <Text fontSize={13} color="$muted">
         {label}
       </Text>
@@ -70,22 +70,24 @@ export function BookingFacts({ item, ticket, payment, priceCaption, past }: Read
 
   return (
     <>
-      <XStack gap={spacing.sm} marginTop={14}>
+      {/* Four across when they fit; a narrow screen or a large font moves the
+          last ones down rather than breaking a price over two lines. */}
+      <XStack flexWrap="wrap" gap={spacing.sm} marginTop={14}>
         <Fact
           testID="ph-summary-date"
-          flex={1.2}
+          grow={1.2}
           label={t('mweb.podHistory.dateLabel')}
           value={when ? formatter.formatPattern(when, 'EEE, d MMM') : noDate}
         />
         <Fact
-          flex={1}
+          grow={1}
           label={t('mweb.podHistory.timeLabel')}
           value={when ? formatTime(when) : '—'}
         />
-        <Fact flex={0.7} label={t('mweb.podHistory.seatsLabel')} value={String(item.seats ?? 1)} />
+        <Fact grow={0.7} label={t('mweb.podHistory.seatsLabel')} value={String(item.seats ?? 1)} />
         <Fact
           testID="ph-summary-price"
-          flex={0.8}
+          grow={0.8}
           label={payment ? t('mweb.podHistory.paidLabel') : t('mweb.podHistory.priceLabel')}
           value={
             payment ? formatMoney(payment.total, { symbol: payment.currency_symbol }) : priceCaption

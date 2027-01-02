@@ -49,6 +49,8 @@ export const MyProductOrderDocument = gql(`
       }
       line_items {
         product_id
+        brand_id
+        brand_name
         variant_id
         variant_label
         name

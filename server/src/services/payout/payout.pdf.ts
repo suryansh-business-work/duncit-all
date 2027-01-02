@@ -30,14 +30,8 @@ export interface PayoutStatementData {
   business_address: string;
   business_gstin: string;
   currency_symbol: string;
-  collected_total: number;
-  venue_bill: number;
-  gst_pct: number;
-  gst_amount: number;
-  duncit_pct: number;
-  duncit_amount: number;
-  payout_pct: number;
-  payout_amount: number;
+  /** The money lines in the order they are printed (finance/payoutStatement.lines). */
+  lines: readonly PayoutRow[];
   // Branding (shared with the invoice generator). All optional.
   invoice_logo_url?: string;
   invoice_support_email?: string;
@@ -48,45 +42,17 @@ export interface PayoutStatementData {
   invoice_terms?: string;
 }
 
-interface PayoutRow {
+export interface PayoutRow {
   label: string;
   value: number;
+  /** '+' adds, '-' takes off, '=' is the payout itself. */
   sign: '+' | '-' | '=';
-}
-
-/**
- * The GST line. With no GSTIN on file the statement may not name GST: nothing
- * to deduct prints nothing, and tax taken by an older settlement stays in the
- * waterfall as a deduction so the figures still add up.
- */
-function gstRows(d: PayoutStatementData): PayoutRow[] {
-  if (hasGstin(d.business_gstin)) return [{ label: `GST (${pctLabel(d.gst_pct)})`, value: d.gst_amount, sign: '-' }];
-  return d.gst_amount > 0 ? [{ label: 'Other deductions', value: d.gst_amount, sign: '-' }] : [];
-}
-
-/** The reconciled lines for a host statement; venue uses a leaner waterfall. */
-function buildRows(d: PayoutStatementData): PayoutRow[] {
-  if (d.statement_type === 'HOST') {
-    return [
-      { label: 'Total collected', value: d.collected_total, sign: '+' },
-      { label: 'Venue bill', value: d.venue_bill, sign: '-' },
-      ...gstRows(d),
-      { label: `Duncit Taken (${d.duncit_pct}%)`, value: d.duncit_amount, sign: '-' },
-      { label: `Your Commission (${d.payout_pct}%)`, value: d.payout_amount, sign: '=' },
-    ];
-  }
-  return [
-    { label: 'Venue bill', value: d.venue_bill, sign: '+' },
-    ...gstRows(d),
-    { label: `Duncit Cut (${d.duncit_pct}%)`, value: d.duncit_amount, sign: '-' },
-    { label: `Your Payout (${d.payout_pct}%)`, value: d.payout_amount, sign: '=' },
-  ];
 }
 
 /** The waterfall: every deduction in the table, the payout itself on the totals band. */
 function drawBreakdown(sheet: Sheet, d: PayoutStatementData, top: number): number {
   const fmt = moneyFormat(d.currency_symbol);
-  const rows = buildRows(d);
+  const rows = d.lines;
   const end = drawTable(
     sheet,
     {

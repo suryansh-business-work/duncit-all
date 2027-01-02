@@ -96,6 +96,13 @@ describe('inventory product form mappers', () => {
     expect(blankProductForm.delivery_target).toBe('HOST');
   });
 
+  it('round-trips the country of origin and importer, blank when the product has none', () => {
+    const values = toFormValues({ id: 'p1', country_of_origin: 'China', importer_details: 'Acme, Pune' });
+    expect(values).toMatchObject({ country_of_origin: 'China', importer_details: 'Acme, Pune' });
+    expect(toSubmitInput(values)).toMatchObject({ country_of_origin: 'China', importer_details: 'Acme, Pune' });
+    expect(toFormValues({ id: 'p1' })).toMatchObject({ country_of_origin: '', importer_details: '' });
+  });
+
   it('submits the delivery method for a Duncit product and withholds it for a brand one', () => {
     const duncit = toSubmitInput({
       ...blankProductForm,

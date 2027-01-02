@@ -11,6 +11,7 @@ import { useDateFormat } from '@/hooks/useDateFormat';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { formatMoney } from '@/utils/checkout-math';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   podId?: string;
@@ -70,6 +71,7 @@ export function BookingTermsCard({
         </YStack>
       ))}
       <XStack
+        hitSlop={hitSlopFor(20)}
         role="link"
         tabIndex={0}
         onPress={() => navigation.navigate('Policy', { slug: REFUND_POLICY_SLUG })}

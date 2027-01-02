@@ -8,6 +8,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { Field } from '@/components/Field';
 import { CouponsSheet } from '@/components/checkout/CouponsSheet';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   code: string;
@@ -65,6 +66,7 @@ export function CouponField({
           </Text>
         </XStack>
         <XStack
+          hitSlop={hitSlopFor(20)}
           testID="coupon-remove"
           role="button"
           tabIndex={0}
@@ -123,6 +125,7 @@ export function CouponField({
       </Field>
       {available.length > 0 ? (
         <XStack
+          hitSlop={hitSlopFor(20)}
           testID="coupon-view-available"
           role="button"
           tabIndex={0}

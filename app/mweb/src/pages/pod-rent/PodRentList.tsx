@@ -7,6 +7,7 @@ import RentalItemRow from './RentalItemRow';
 import type { PodRentalPicks } from './usePodRentalPicks';
 import type { PodRentals } from './usePodRentals';
 import RollingNumber from '../../components/motion/RollingNumber';
+import { AMOUNT_SX } from '../../utils/lineSx';
 
 interface Props {
   rentals: PodRentals;
@@ -87,7 +88,7 @@ function SummaryRow({ label, amount, testId, strong = false }: Readonly<{ label:
       <Typography variant={strong ? 'subtitle2' : 'caption'} sx={{ color: strong ? 'text.primary' : 'text.secondary', fontWeight: strong ? 700 : undefined }}>
         {label}
       </Typography>
-      <Typography variant={strong ? 'subtitle2' : 'caption'} sx={{ fontWeight: strong ? 700 : 600 }}>
+      <Typography variant={strong ? 'subtitle2' : 'caption'} sx={{ ...AMOUNT_SX, fontWeight: strong ? 700 : 600 }}>
         {strong ? <RollingNumber value={amount} /> : amount}
       </Typography>
     </Stack>

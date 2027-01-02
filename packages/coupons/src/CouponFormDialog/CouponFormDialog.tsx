@@ -87,7 +87,7 @@ export default function CouponFormDialog({ open, onClose, onSaved, initial, lock
             multiline
             minRows={2}
           />
-          <Stack direction="row" spacing={2}>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
             <RhfTextField
               control={control}
               name="discount_pct"
@@ -110,7 +110,7 @@ export default function CouponFormDialog({ open, onClose, onSaved, initial, lock
             <CouponDateField control={control} name="valid_from" label={t('shell.coupons.validFrom')} />
             <CouponDateField control={control} name="valid_until" label={t('shell.coupons.validUntil')} />
           </Stack>
-          <Stack direction="row" spacing={2}>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
             <RhfTextField
               control={control}
               name="max_uses"

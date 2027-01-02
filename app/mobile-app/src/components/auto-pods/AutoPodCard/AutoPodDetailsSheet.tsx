@@ -32,7 +32,7 @@ function Fact({ label, value }: Readonly<{ label: string; value: string }>) {
       <Text fontSize={14} color="$muted">
         {label}
       </Text>
-      <Text fontSize={14} fontWeight="700" color="$color">
+      <Text flexShrink={1} textAlign="right" fontSize={14} fontWeight="700" color="$color">
         {value}
       </Text>
     </XStack>

@@ -8,6 +8,7 @@ import { railLayout } from '@/utils/explore-rail';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
 
@@ -83,6 +84,7 @@ export function ExploreActionRail({ actions, availableHeight }: Readonly<Explore
             >
               {hidden.map((action) => (
                 <XStack
+                  hitSlop={hitSlopFor(40)}
                   key={action.key}
                   testID={`reel-more-${action.key}`}
                   role="button"

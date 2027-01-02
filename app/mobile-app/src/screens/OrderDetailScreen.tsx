@@ -9,6 +9,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
 import {
   OrderActionsCard,
+  OrderCheckoutSection,
   OrderDetailTimeline,
   OrderItemsSection,
   OrderShipmentCard,
@@ -31,8 +32,8 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 
 /**
  * My Product Orders → one order (orders/:orderId): where it is and every scan
- * that got it there, how it reaches the buyer, what was bought and paid, its
- * cancellation / refund and returns, the invoices and a way to ask for help.
+ * that got it there, how it reaches the buyer, what was bought and paid, the
+ * checkout it was part of, its cancellation / refund and returns, the invoices and a way to ask for help.
  * What the last action did is said at the top. mWeb twin: pages/order-detail-page.
  */
 export function OrderDetailScreen() {
@@ -93,6 +94,13 @@ export function OrderDetailScreen() {
         </SurfaceCard>
         <SurfaceCard>
           <OrderItemsSection order={order} />
+        </SurfaceCard>
+        <SurfaceCard>
+          <OrderCheckoutSection
+            order={order}
+            returns={desk.returns}
+            onOpen={(id) => navigation.push('OrderDetail', { orderId: id })}
+          />
         </SurfaceCard>
         {desk.returnsError ? (
           <Text role="alert" fontSize={13} color="$danger" testID="order-returns-error">

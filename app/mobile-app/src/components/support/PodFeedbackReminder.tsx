@@ -3,6 +3,7 @@ import { POD_FEEDBACK_REMINDER_OPTIONS, type PodFeedbackReminderChoice } from '@
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface ButtonProps {
   label: string;
@@ -15,6 +16,7 @@ interface ButtonProps {
 function ReminderButton({ label, primary, testID, onPress }: Readonly<ButtonProps>) {
   return (
     <YStack
+      hitSlop={hitSlopFor(42)}
       pressStyle={PRESS_STYLE.control}
       testID={testID}
       role="button"

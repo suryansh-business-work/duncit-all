@@ -570,6 +570,8 @@ export const STRATEGIC_BUNDLE: NestedCatalogue = {
         another: 'Choose another PDF',
       },
       settings: {
+        onAbout: 'Nearby lists refresh by themselves on the schedule below.',
+        everyAbout: 'Days between two automatic refreshes.',
         title: 'Automatic update',
         hint: 'Makes every nearby list again from the CRM, so new leads and status changes show up by themselves.',
         on: 'Update automatically',

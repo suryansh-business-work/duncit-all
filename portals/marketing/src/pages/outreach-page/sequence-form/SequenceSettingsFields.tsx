@@ -1,5 +1,5 @@
 import { Controller, useFormContext } from 'react-hook-form';
-import { FormControlLabel, Grid, MenuItem, Switch } from '@mui/material';
+import { FormControlLabel, FormHelperText, Grid, MenuItem, Switch } from '@mui/material';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/app-settings';
 import { HOURS } from '../../agents-page/copy';
@@ -24,7 +24,7 @@ export default function SequenceSettingsFields({ disabled }: Readonly<{ disabled
   return (
     <Grid container spacing={2}>
       <Grid size={{ xs: 12, sm: 6 }}>
-        <RhfTextField control={control} name="name" label={t('marketing.outreach.name')} disabled={disabled} fullWidth />
+        <RhfTextField control={control} name="name" hint={t('marketing.outreach.nameAbout')} label={t('marketing.outreach.name')} disabled={disabled} fullWidth />
       </Grid>
       <Grid size={{ xs: 12, sm: 6 }}>
         <RhfTextField control={control} name="pipeline" select label={t('marketing.outreach.pipeline')} hint={t('marketing.outreach.pipelineHint')} disabled={disabled} fullWidth>
@@ -37,7 +37,7 @@ export default function SequenceSettingsFields({ disabled }: Readonly<{ disabled
         </RhfTextField>
       </Grid>
       <Grid size={12}>
-        <RhfTextField control={control} name="description" label={t('marketing.outreach.description')} disabled={disabled} fullWidth multiline minRows={2} />
+        <RhfTextField control={control} name="description" hint={t('marketing.outreach.descriptionAbout')} label={t('marketing.outreach.description')} disabled={disabled} fullWidth multiline minRows={2} />
       </Grid>
       <Grid size={{ xs: 12, sm: 4 }}>
         <RhfTextField
@@ -57,17 +57,20 @@ export default function SequenceSettingsFields({ disabled }: Readonly<{ disabled
           control={control}
           name="stop_on_reply"
           render={({ field }) => (
-            <FormControlLabel
-              label={t('marketing.outreach.stopOnReply')}
-              control={
-                <Switch
-                  checked={field.value}
-                  disabled={disabled}
-                  onChange={(event) => field.onChange(event.target.checked)}
-                  data-testid="sequence-stop-on-reply"
-                />
-              }
-            />
+            <>
+              <FormControlLabel
+                label={t('marketing.outreach.stopOnReply')}
+                control={
+                  <Switch
+                    checked={field.value}
+                    disabled={disabled}
+                    onChange={(event) => field.onChange(event.target.checked)}
+                    data-testid="sequence-stop-on-reply"
+                  />
+                }
+              />
+              <FormHelperText>{t('marketing.outreach.stopOnReplyAbout')}</FormHelperText>
+            </>
           )}
         />
       </Grid>

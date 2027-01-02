@@ -45,7 +45,7 @@ export function NotifyHost() {
   useEffect(() => {
     const handler = (e: Event) => {
       const detail = (e as CustomEvent<Payload>).detail;
-      if (!detail?.message) return;
+      if (!detail?.message?.trim()) return;
       setItem(detail);
       setOpen(true);
     };

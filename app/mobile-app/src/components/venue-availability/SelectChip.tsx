@@ -1,6 +1,8 @@
 import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { hitSlopFor } from '@/utils/hit-slop';
+
 interface Props {
   testID: string;
   label: string;
@@ -27,6 +29,7 @@ export function SelectChip({
 }: Readonly<Props>) {
   return (
     <XStack
+      hitSlop={hitSlopFor(36)}
       testID={testID}
       tabIndex={0}
       role={role}

@@ -1,5 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react-native';
-import { Linking } from 'react-native';
+import { Linking, StyleSheet } from 'react-native';
 
 import { PodHistoryDetails, PodHistorySections } from '@/components/pod-history';
 import { BookingFacts } from '@/components/pod-history/PodHistoryDetails/BookingFacts';
@@ -119,6 +119,15 @@ describe('a booking still to come', () => {
     expect(openURL).toHaveBeenCalledWith(DIRECTIONS);
     expect(screen.queryByTestId('ph-payment')).toBeNull();
     expect(screen.queryByTestId('ph-rate')).toBeNull();
+  });
+
+  it('lets the facts take the room their words need, so a price stays on one line', () => {
+    mockFacts = { ticket: TICKET, payment: PAYMENT };
+    details(coming());
+    const price = screen.getByTestId('ph-summary-price');
+    // Grown from its own width, never squeezed to an equal share of the row.
+    expect(price).toHaveStyle({ flexGrow: 0.8 });
+    expect(StyleSheet.flatten(price.props.style).flexBasis).toBeUndefined();
   });
 
   it('admits one on a one-seat ticket and draws no map without a venue', () => {

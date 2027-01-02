@@ -2,6 +2,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { FieldLabel } from '@/components/Field';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 export interface MultiChipOption {
   value: string;
@@ -50,6 +51,7 @@ export function MultiChipField({
           const selected = value.includes(option.value);
           return (
             <XStack
+              hitSlop={hitSlopFor(36)}
               key={option.value}
               testID={`${testID}-${option.value}`}
               tabIndex={0}

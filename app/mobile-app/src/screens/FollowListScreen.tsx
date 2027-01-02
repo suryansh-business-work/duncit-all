@@ -15,6 +15,7 @@ import { useMe } from '@/hooks/useMe';
 import type { RootStackParamList } from '@/navigation/types';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 const TABS: FollowTab[] = ['followers', 'following'];
 const TAB_LABELS: Record<FollowTab, string> = { followers: 'Followers', following: 'Following' };
@@ -120,6 +121,7 @@ export function FollowListScreen() {
           const selected = tab === value;
           return (
             <XStack
+              hitSlop={hitSlopFor(40)}
               key={value}
               testID={`follow-tab-${value}`}
               role="tab"

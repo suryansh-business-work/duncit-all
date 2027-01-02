@@ -44,6 +44,9 @@ vi.mock('../../orders-history-page/OrderReturnsSection', () => ({
     </div>
   ),
 }));
+vi.mock('../OrderCheckoutSection', () => ({
+  default: (p: { returns: unknown[] }) => <div data-testid="checkout-section" data-count={p.returns.length} />,
+}));
 vi.mock('../../orders-history-page/OrderStatusNotes', () => ({ default: () => <div data-testid="notes" /> }));
 vi.mock('../../orders-history-page/PodShopReturnDialog', () => ({
   default: (p: { order: unknown; onClose: () => void; onRequested: () => void }) => (p.order ? <div data-testid="return-dialog"><button data-testid="return-requested" onClick={p.onRequested} /><button data-testid="return-close" onClick={p.onClose} /></div> : null),
@@ -219,6 +222,22 @@ describe('OrderItemsCard', () => {
     expect(screen.queryByTestId('order-coins')).not.toBeInTheDocument();
   });
 
+  it('groups the lines under the brand that sold them and calls the figure the order total', () => {
+    render(
+      <OrderItemsCard
+        order={order({
+          line_items: [
+            { product_id: 'p1', brand_id: 'b1', brand_name: 'Paw Co', name: 'Tee', qty: 1, unit_cost: 450, gross: 450, image_url: '' },
+            { product_id: 'p2', brand_id: null, brand_name: '', name: 'Mug', qty: 1, unit_cost: 450, gross: 450, image_url: '' },
+          ],
+        }) as never}
+      />
+    );
+    expect(screen.getByRole('list', { name: 'Sold by Paw Co' })).toHaveTextContent('Tee');
+    expect(screen.getByRole('list', { name: 'Sold by Duncit' })).toHaveTextContent('Mug');
+    expect(screen.getByTestId('order-price')).toHaveTextContent(fallbackT('mweb.podShopOrders.orderTotal'));
+  });
+
   it('shows a discount, coins used and cash on delivery, and hides delivery for a collected order', () => {
     render(
       <OrderItemsCard
@@ -387,6 +406,11 @@ describe('OrderDetailPage', () => {
     expect(screen.getByTestId('order-items')).toBeInTheDocument();
     expect(screen.getByTestId('order-actions')).toBeInTheDocument();
     expect(screen.queryByTestId('order-returns-error')).not.toBeInTheDocument();
+  });
+
+  it('shows the checkout the order belongs to, handing it every return', () => {
+    page(loaded(order()), { data: { myPodShopReturns: [{ id: 'r9', order_id: 'other' }] }, error: undefined, refetch: vi.fn() });
+    expect(screen.getByTestId('checkout-section')).toHaveAttribute('data-count', '1');
   });
 
   it('omits the pod line for an order with no pod, and warns when the returns could not be read', () => {

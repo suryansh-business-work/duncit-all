@@ -13,6 +13,8 @@ import type { usePodCheckoutBill } from '../usePodCheckoutBill';
 import { PaymentFailureDialog, type usePaymentFailure } from '../../../components/payment-failure';
 import { IssueNotice, type useServerIssue } from '../../../components/issue-notice';
 import BookingTermsCard from '../../../components/booking-terms/BookingTermsCard';
+import CheckoutDisclosures from '../../../components/booking-terms/CheckoutDisclosures';
+import RentalRefundRules from '../../pod-rent/RentalRefundRules';
 import ExternalVenueNotice from '../../../components/pod-details/ExternalVenueNotice';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { RentalBillRows, RentalTermsConsent } from '../../pod-rent/RentalCheckoutBlock';
@@ -120,7 +122,9 @@ export default function CheckoutView({
               <>
                 {pod?.host_venue && <ExternalVenueNotice venue={pod.host_venue} compact />}
                 <BookingTermsCard podId={pod?.id} spotPrice={unitAmount} currency={breakup.currency} atCheckout />
+                <RentalRefundRules rentals={rentals} paidSpot={unitAmount > 0} />
                 <RentalTermsConsent rentals={rentals} />
+                <CheckoutDisclosures gstCharged={breakup.gstPct > 0} />
               </>
             }
           />

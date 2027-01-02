@@ -11,6 +11,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import type { CounterFormValues } from './counter-offer.types';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** One attached photo's remove control, under its thumbnail. */
 function RemovePhoto({ index, onRemove }: Readonly<{ index: number; onRemove: () => void }>) {
@@ -65,6 +66,7 @@ export function CounterImagesField({ control }: Readonly<{ control: Control<Coun
       ) : null}
       {photos.full ? null : (
         <XStack
+          hitSlop={hitSlopFor(40)}
           testID="venue-offer-counter-image-add"
           role="button"
           tabIndex={0}

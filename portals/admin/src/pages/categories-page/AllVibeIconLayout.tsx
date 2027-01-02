@@ -37,7 +37,7 @@ export default function AllVibeIconLayout({ layout, onChange }: Readonly<Props>)
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
-      <Stack direction="row" spacing={2}>
+      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
         <TextField
           label={t('admin.categories.iconWidth')}
           type="number"

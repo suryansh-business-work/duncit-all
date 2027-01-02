@@ -151,7 +151,8 @@ export function BackHeader({
           noWrap={titleNoWrap}
           data-testid="back-header-title"
           sx={[{
-            fontWeight: titleWeight
+            fontWeight: titleWeight,
+            overflowWrap: 'anywhere'
           }, ...(Array.isArray(titleSx) ? titleSx : [titleSx])]}>
           {title}
         </Typography>

@@ -7,6 +7,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { SelectChip } from './SelectChip';
 import type { CalendarView } from './availability-grid';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 const VIEWS: readonly CalendarView[] = ['day', 'week', 'month'];
 
@@ -23,6 +24,7 @@ interface ArrowProps {
 function PeriodArrow({ testID, label, icon, enabled, tint, onPress }: Readonly<ArrowProps>) {
   return (
     <XStack
+      hitSlop={hitSlopFor(40)}
       testID={testID}
       tabIndex={0}
       role="button"

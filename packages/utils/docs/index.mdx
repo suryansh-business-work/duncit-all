@@ -136,6 +136,13 @@ exports:
   - 'ThemeTokenSettings'
   - 'ThemeTokenSource'
   - 'buildOrderTimeline'
+  - 'checkoutPaymentFacts'
+  - 'checkoutPaymentNotes'
+  - 'checkoutRefunds'
+  - 'deliveryEstimate'
+  - 'groupLinesByBrand'
+  - 'groupOrdersByCheckout'
+  - 'otherCheckoutOrders'
   - 'statusLabel'
   - 'fulfilmentLabel'
   - 'fulfilmentFlow'
@@ -4145,6 +4152,24 @@ The "Return items" form pairs `returnFormDefaults(order)` (one empty row per lin
 go back) with `toReturnInput(orderId, values, reasonText)` (only picked lines, trimmed comments)
 and the Zod schema `makePodShopReturnSchema` in [@duncit/forms](/packages/forms).
 
+## One checkout, several shipments — `pod-shop-orders`
+
+The server records one product order per (pod, fulfilment method, warehouse), so one payment can
+be several orders. My Orders and the order detail page put them back together in both apps.
+
+```ts
+groupOrdersByCheckout(orders); // [{ key, paymentId, orders }] — one entry per payment, list order kept
+otherCheckoutOrders(orders, order); // the other shipments paid with this one
+groupLinesByBrand(order.line_items); // [{ key, seller: { key: 'mweb.podShopOrders.soldBy', vars }, lines }]
+deliveryEstimate(order); // the courier's `etd` while a shipment is on its way, else ''
+checkoutPaymentFacts(payment, money, date); // amount, date, method, references, coins, coupon rows
+checkoutPaymentNotes(payment); // keys: the payment also covered a pod booking / was refunded
+checkoutRefunds(orders, returns); // every refund recorded against these orders and their returns
+```
+
+Nothing here derives a figure: the amount is the payment's `total`, a refund is a stored record,
+and a date or reference that was never recorded gets no row.
+
 ## A member's gift card order — `gift-card-orders`
 
 mWeb and the native app show a gift card order the same way. `giftCardOrderHeadline(order)` is the line under the order number — the payment while it is not paid (`mweb.giftCards.payment*`), then where the cards are (`GIFT_CARD_ORDER_STATUS_KEYS`), with a tone (`success`, `info`, `warning`, `error`, `neutral`) each app maps to its own colours. `giftCardOrderSteps(order)` is the progress strip: placed → paid → emailed for a digital order, or placed → paid → printed → shipped → out for delivery → delivered for a printed one (a failed attempt or a return keeps "shipped" done and nothing after). `isGiftCardOrderLive(order)` says whether the order can still change — an open order page re-reads it every `GIFT_CARD_ORDER_POLL_MS` (30 s) while it is live, so the courier's moves show without a refresh.
@@ -6850,4 +6875,19 @@ import { compareByInterest, matchingFirst, preferMatching } from '@duncit/utils'
 matchingFirst(nearbyPods); // marked first, each half in the order it had
 clubs.sort((a, b) => compareByInterest(a, b) || a.club_name.localeCompare(b.club_name));
 preferMatching(unfollowedClubs); // what a suggestion is drawn from
+```
+
+## What a Pod Shop buyer is told — `pod-shop-terms`
+
+The returns, delivery, seller, country-of-origin and Grievance Officer lines of a Pod Shop product,
+worded the same on mWeb and native from the server's `pod_shop_terms`. Nothing is filled in: a
+field nobody has recorded produces no row.
+
+```ts
+import { podShopDeliveryText, podShopDisclosureRows, podShopReturnText, podShopRowText } from '@duncit/utils';
+
+podShopReturnText(terms, { t, formatPrice }); // "Returnable within 7 days of delivery"
+podShopDeliveryText(terms, { t, formatPrice }); // '' for a courier product with no fee on record
+podShopRowText(terms, { t, formatPrice }); // returns · delivery, the one line under a shop row
+podShopDisclosureRows(terms, { t }); // [{ key, label, value }]
 ```

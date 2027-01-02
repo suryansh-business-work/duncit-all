@@ -56,6 +56,14 @@ describe('ProductFacts', () => {
     expect(screen.queryByTestId('product-fact-seller')).not.toBeInTheDocument();
   });
 
+  it('says before the quote what the brand charges and when delivery is free', () => {
+    renderFacts({ terms: { ships: true, delivery_fee: 40, free_delivery_above: 500 } });
+    const delivery = screen.getByTestId('product-fact-delivery');
+    expect(delivery).toHaveTextContent('40');
+    expect(delivery).toHaveTextContent('500');
+    expect(delivery).not.toHaveTextContent('Same amount at checkout');
+  });
+
   it('opens the brand from the seller row', () => {
     const onBrand = renderFacts();
     fireEvent.click(screen.getByTestId('product-detail-brand'));

@@ -122,6 +122,9 @@ export const TAN = /^[A-Z]{4}\d{5}[A-Z]$/;
 /** A GST SAC (Services Accounting Code): 6 digits starting 99 (restaurant 996331). */
 export const SAC_CODE = /^99\d{4}$/;
 
+/** What a tax invoice serial number may hold: letters, numerals, hyphens and slashes (CGST Rules, rule 46(b)). */
+export const INVOICE_SERIAL_CHARS = /^[A-Za-z0-9/-]*$/;
+
 /**
  * The name on a bank account, as a payout form takes it: words of letters, one space
  * apart. Stricter than PERSON_NAME on purpose: no dots, digits or apostrophes.

@@ -12,8 +12,8 @@ import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { selectCartCount, useCartStore } from '@/stores/cart.store';
 
-/** The Pod Shop's own top bar: back, the title over the delivery place, and the
- * cart with its count. RN twin of mWeb's ShopHeader. */
+/** The Pod Shop's own top bar: back, the title over the delivery place, the
+ * buyer's orders and the cart with its count. RN twin of mWeb's ShopHeader. */
 export function ShopHeader({
   onPincodeChange,
 }: Readonly<{ onPincodeChange?: (pincode: string) => void }>) {
@@ -64,6 +64,21 @@ export function ShopHeader({
         </XStack>
         <DeliveryAddressBar onPincodeChange={onPincodeChange} />
       </YStack>
+      <XStack
+        testID="shop-header-orders"
+        role="button"
+        tabIndex={0}
+        aria-label={t('mweb.podShopOrders.myOrders')}
+        onPress={() => navigation.navigate('OrdersHistory')}
+        width={44}
+        height={44}
+        alignItems="center"
+        justifyContent="center"
+        borderRadius={999}
+        pressStyle={PRESS_STYLE.control}
+      >
+        <MaterialIcons name="receipt-long" size={24} color={ink} />
+      </XStack>
       <XStack
         testID="shop-header-cart"
         role="button"

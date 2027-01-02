@@ -113,6 +113,64 @@ describe('bookingTerms', () => {
   });
 });
 
+describe('foodSellerTerms', () => {
+  const sell = (venue_id: string) => bookingTermsResolvers.Query.foodSellerTerms(null, { venue_id });
+  const foodVenue = async (over: Record<string, unknown> = {}) => {
+    const _id = new Types.ObjectId();
+    await VenueModel.collection.insertOne({
+      _id,
+      venue_name: 'Dek Cafe',
+      status: 'APPROVED',
+      is_active: true,
+      offers_food: true,
+      gstin: '09AAAAA0000A1Z5',
+      food_licences: { fssai_number: '12345678901234' },
+      address_line1: '1 Mall Road',
+      city: 'Lucknow',
+      state: 'UP',
+      postal_code: '226001',
+      ...over,
+    } as never);
+    return String(_id);
+  };
+
+  it('names the venue as its invoice prints it, and the company the order goes through', async () => {
+    await LegalInfoModel.create({
+      key: 'default', legal_name: 'Duncit Co', registered_address: '2 Office Road', support_email: 'help@example.test',
+    });
+    expect(await sell(await foodVenue())).toMatchObject({
+      venue_name: 'Dek Cafe',
+      venue_address: '1 Mall Road, Lucknow, UP, 226001',
+      venue_gstin: '09AAAAA0000A1Z5',
+      venue_fssai: '12345678901234',
+      booked_through: 'Duncit Co',
+      booked_through_address: '2 Office Road',
+      support_email: 'help@example.test',
+    });
+  });
+
+  it('leaves blank what a venue has not given', async () => {
+    const id = await foodVenue({ venue_name: null, gstin: null, food_licences: null });
+    expect(await sell(id)).toMatchObject({
+      venue_name: '', venue_address: '1 Mall Road, Lucknow, UP, 226001', venue_gstin: '', venue_fssai: '',
+    });
+  });
+
+  it.each([
+    ['not approved', { status: 'PENDING' }],
+    ['switched off', { is_active: false }],
+    ['selling no food', { offers_food: false }],
+  ])('gives away nothing about a venue that is %s', async (_label, over) => {
+    const terms = await sell(await foodVenue(over));
+    expect(terms).toMatchObject({ venue_name: '', venue_address: '', venue_gstin: '', venue_fssai: '' });
+    expect(terms.booked_through).not.toBe('');
+  });
+
+  it('answers a malformed venue id with the company alone', async () => {
+    expect(await sell('nope')).toMatchObject({ venue_name: '', venue_gstin: '' });
+  });
+});
+
 describe('the invoice of a payment that kept its terms', () => {
   const payment = (metadata: Record<string, unknown>) =>
     ({ metadata, user_name: 'Riya', user_email: 'r@example.test', subtotal: 500, gst_pct: 0, gst_amount: 0, total: 500, description: 'Pod' }) as unknown as IPayment;

@@ -2,6 +2,7 @@ import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import type { UploadCropPreset } from '@/hooks/useUploadSettings';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface ChipsProps {
   options: readonly UploadCropPreset[];
@@ -24,6 +25,7 @@ export function CropPresetChips({
         const suffix = preset.key === suggestedKey ? ' · Suggested' : '';
         return (
           <XStack
+            hitSlop={hitSlopFor(36)}
             key={preset.key}
             testID={`crop-preset-${preset.key}`}
             role="button"

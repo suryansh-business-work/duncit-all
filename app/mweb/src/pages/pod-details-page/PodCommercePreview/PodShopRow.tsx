@@ -3,6 +3,7 @@ import { Box, Stack, Typography } from '@mui/material';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBagOutlined';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { radii } from '@duncit/auth-tokens';
+import { podShopRowText, type PodShopTermsView } from '@duncit/utils';
 import { DuncitIconButton } from '@duncit/buttons';
 import { CartControlNoticeChip, CartQuantityControl, useCartControlNotice } from '@duncit/ui';
 import { useCartControlLabels } from '../../../components/cart/useCartControlLabels';
@@ -19,6 +20,8 @@ export interface PodShopItem {
   quantity?: number | null;
   image_url?: string | null;
   images?: string[] | null;
+  /** Returns and delivery, as the server states them for this product. */
+  pod_shop_terms?: PodShopTermsView | null;
 }
 
 interface Props {
@@ -66,6 +69,11 @@ export default function PodShopRow({ item, quantity, readOnly, isExpired = false
         <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>{item.product_name}</Typography>
         {!isExpired && (
           <Typography variant="caption" sx={{ color: 'text.secondary' }} noWrap>{t('mweb.podDetails.shopAvailable', { vars: { count: maxQuantity } })}</Typography>
+        )}
+        {!isExpired && item.pod_shop_terms && (
+          <Typography variant="caption" data-testid={`pod-shop-terms-${item.product_id}`} sx={{ display: 'block', color: 'text.secondary' }}>
+            {podShopRowText(item.pod_shop_terms, { t, formatPrice: priceFormat })}
+          </Typography>
         )}
         {/* Sold out takes the "+" away, but what is already in the cart can still be taken out. */}
         {comingSoon && !readOnly && (

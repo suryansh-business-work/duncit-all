@@ -55,6 +55,7 @@ const REASONS_BY_CLASS: Readonly<Record<ExposureClass, readonly string[]>> = {
     'returns TURN relay credentials',
     'returns a carrier calling token that can place billed calls',
     'returns a full bank account number and PAN',
+    "returns payees' whole PANs: Finance downloads the file in the console",
     'returns a full bank account number and a signed link to a private bank document',
     'returns a link to a full database archive',
     'returns a new API key once: a person creates it in Onboarding › Settings › APIs & Integrations',

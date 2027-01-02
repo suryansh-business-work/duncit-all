@@ -3,6 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { bannerKitPhotoEntries, type BannerKitValues } from '@duncit/forms/schemas';
 
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@/components/DuncitButton';
 import { MediaUploadField } from '@/components/create-pod/MediaUploadField';
 import { splitLines } from '@/components/create-pod/MediaUploadField/mediaUploadHelpers';
@@ -38,8 +39,8 @@ export function BannerKitPhotosField(props: Readonly<Props>) {
 
   return (
     <YStack gap={8} testID={testID}>
-      <XStack justifyContent="space-between" alignItems="baseline">
-        <Text fontSize={14} fontWeight="600" color="$color" role="heading">
+      <XStack gap={spacing.sm} justifyContent="space-between" alignItems="baseline">
+        <Text flexShrink={1} fontSize={14} fontWeight="600" color="$color" role="heading">
           {label}
         </Text>
         <Text testID={`${testID}-count`} fontSize={12} color="$muted">

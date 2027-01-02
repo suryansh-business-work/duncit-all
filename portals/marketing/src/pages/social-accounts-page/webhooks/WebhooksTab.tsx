@@ -69,7 +69,7 @@ export default function WebhooksTab() {
       {apps.map((app) => (
         <WebhookAppCard key={app.app_id} app={app} canRegister={canManage} onChanged={() => refetch(setup.refetch)} />
       ))}
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
         <Typography variant="h6" component="h2">
           {t('marketing.socialWebhooks.deliveriesTitle')}
         </Typography>

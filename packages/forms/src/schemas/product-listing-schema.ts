@@ -198,6 +198,8 @@ export const makeProductSettingsSchema = (t: Translate) => {
       .int(returnWindowInvalid)
       .min(0, returnWindowInvalid)
       .max(RETURN_WINDOW_MAX_DAYS, returnWindowInvalid),
+    country_of_origin: z.string().trim().max(80, t('partners.productSettings.originTooLong', { vars: { max: 80 } })).default(''),
+    importer_details: z.string().trim().max(500, t('partners.productSettings.originTooLong', { vars: { max: 500 } })).default(''),
   });
 };
 

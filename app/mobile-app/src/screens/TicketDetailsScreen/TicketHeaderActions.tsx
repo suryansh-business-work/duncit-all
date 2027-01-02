@@ -4,6 +4,7 @@ import { XStack } from 'tamagui';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   /** Show the resolve action (ticket is OPEN/PENDING). */
@@ -25,6 +26,7 @@ interface IconButtonProps {
 function IconButton({ testID, label, icon, color, onPress }: Readonly<IconButtonProps>) {
   return (
     <XStack
+      hitSlop={hitSlopFor(32)}
       pressStyle={PRESS_STYLE.surface}
       testID={testID}
       role="button"

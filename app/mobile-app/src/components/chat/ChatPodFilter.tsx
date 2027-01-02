@@ -5,6 +5,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import type { Translate } from '@/i18n/fallback';
 import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 export type ChatPodFilterValue = 'ALL' | 'UPCOMING' | 'PREVIOUS';
 
@@ -36,6 +37,7 @@ export function ChatPodFilter({ value, onChange }: Readonly<Props>) {
         const selected = option.value === value;
         return (
           <XStack
+            hitSlop={hitSlopFor(36)}
             key={option.value}
             testID={`chat-filter-${option.value}`}
             role="button"

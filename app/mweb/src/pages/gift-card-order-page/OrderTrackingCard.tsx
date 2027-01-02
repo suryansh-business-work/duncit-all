@@ -2,6 +2,7 @@ import { Card, Divider, List, ListItem, ListItemText, Stack, Typography } from '
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { GiftCardOrder } from './queries';
+import { LONG_VALUE_SX } from '../../utils/lineSx';
 
 function Fact({ label, value, testId }: Readonly<{ label: string; value: string; testId: string }>) {
   return (
@@ -9,7 +10,7 @@ function Fact({ label, value, testId }: Readonly<{ label: string; value: string;
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         {label}
       </Typography>
-      <Typography variant="body2" sx={{ fontWeight: 600, textAlign: 'right' }}>
+      <Typography variant="body2" sx={{ ...LONG_VALUE_SX, fontWeight: 600 }}>
         {value}
       </Typography>
     </Stack>

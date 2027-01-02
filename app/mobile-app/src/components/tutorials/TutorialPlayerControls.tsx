@@ -12,6 +12,7 @@ import {
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { TutorialCaptions } from '@/hooks/useTutorialCaptions';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
 
@@ -28,6 +29,7 @@ function ControlChip({ testID, label, icon, pressed, onPress, children }: Readon
   const { color } = useThemeColors();
   return (
     <XStack
+      hitSlop={hitSlopFor(32)}
       testID={testID}
       role="button"
       tabIndex={0}

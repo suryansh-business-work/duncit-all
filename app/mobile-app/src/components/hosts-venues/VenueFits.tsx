@@ -4,6 +4,7 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /**
  * Green "Fits your category" on a Venues list card the host may pick for a pod
@@ -47,6 +48,7 @@ export function VenueFitsToggle({
   const label = t('availability.hostTerms.onlyMyCategories');
   return (
     <XStack
+      hitSlop={hitSlopFor(36)}
       testID="venues-only-my-categories"
       role="button"
       aria-label={label}

@@ -68,6 +68,24 @@ const product = (over: Record<string, unknown> = {}) => ({
   mrp: 1799,
   expiry_date: null,
   return_window_days: 7,
+  pod_shop_terms: {
+    returnable: true,
+    return_window_days: 7,
+    ships: true,
+    delivery_fee: null,
+    free_delivery_above: null,
+    country_of_origin: 'India',
+    importer_details: '',
+    seller: {
+      business_name: 'Acme Goods LLP',
+      address: '1 Mill Road, Pune',
+      gstin: '',
+      phone: '',
+      email: 'care@acme.example',
+      website: '',
+    },
+    grievance_officer: null,
+  },
   variants: [
     {
       id: 'v1',
@@ -162,6 +180,8 @@ describe('ProductDetailScreen', () => {
     expect(screen.getByTestId('product-detail-mrp')).toHaveTextContent('MRP ₹1,799');
     expect(screen.getByText('A non-slip mat.')).toBeOnTheScreen();
     expect(screen.getByTestId('product-detail-specs')).toBeOnTheScreen();
+    // Who sells it and where it is from, as on record.
+    expect(screen.getByTestId('product-seller-seller')).toHaveTextContent(/Acme Goods LLP/);
     expect(mockRequest).toHaveBeenCalledWith(
       RecordProductViewDocument,
       { productDocId: 'p1' },
@@ -396,6 +416,14 @@ describe('ProductDetailScreen', () => {
     expect(screen.queryByTestId('product-detail-brand-name')).toBeNull();
     expect(screen.getByText('Delivery')).toBeOnTheScreen();
     expect(screen.getByText('The charge shows at checkout')).toBeOnTheScreen();
+  });
+
+  it('says the brand’s delivery fee and free-delivery offer under the delivery row', async () => {
+    await renderPage(
+      product({ pod_shop_terms: { ships: true, delivery_fee: 40, free_delivery_above: 500 } }),
+    );
+    expect(screen.getByTestId('product-fact-delivery')).toHaveTextContent(/₹40.*₹500/);
+    expect(screen.queryByText('The charge shows at checkout')).toBeNull();
   });
 
   it('spins while loading, with a way back', () => {

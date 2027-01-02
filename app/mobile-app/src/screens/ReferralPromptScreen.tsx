@@ -10,6 +10,7 @@ import { useAuthStore } from '@/stores/auth.store';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 /**
  * The referral question for accounts Google finished on its own. mWeb's twin.
@@ -86,6 +87,7 @@ export function ReferralPromptScreen() {
           fontSize={14}
           fontWeight="600"
           color="$accent"
+          {...TEXT_TARGET}
         >
           {t('mweb.referral.skip')}
         </Text>

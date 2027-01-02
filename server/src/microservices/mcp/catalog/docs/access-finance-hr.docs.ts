@@ -320,6 +320,28 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
       'input.specified_premises.restaurant_rate': pct('Food GST percent at specified premises, a whole number up to 28.', 28),
     },
   },
+  'MUTATION:updateTaxDeductionSettings': {
+    summary:
+      "Super Admin or Finance Manager (not a City Admin): change TDS on e-commerce participants and GST TCS, which are held back from partner payouts. Only what is sent changes, and it applies to payouts approved afterwards. Both are off until a CA has confirmed the rules: never switch one on, or change a rate, without the user's own figures and confirmation.",
+    args: {
+      input: 'Only the fields sent change. Never fill a number or a confirmation the user has not given.',
+      'input.tds_enabled': 'true: deduct TDS from payouts. Needs ca_confirmation and Duncit’s TAN on file.',
+      'input.tds_rate_pct': pct('TDS percent of the sale, 0 to 5.', 5),
+      'input.tds_no_pan_rate_pct': pct('TDS percent for a payee with no PAN on file, 0 to 20.', 20),
+      'input.tds_threshold': {
+        text: 'Rupees a financial year: an individual or HUF with a PAN has no TDS while their sales stay at or under it.',
+        minimum: 0,
+        maximum: 1_000_000_000,
+      },
+      'input.tds_catch_up': 'true: the payout that crosses the threshold also carries TDS on the year’s earlier sales.',
+      'input.tds_payout_kinds': 'Which payouts carry TDS. The list sent replaces the stored one.',
+      'input.tcs_enabled': 'true: collect TCS from payees with a GSTIN. Needs ca_confirmation and Duncit’s GSTIN on file.',
+      'input.tcs_rate_pct': pct('TCS percent of the net taxable supply, 0 to 2.', 2),
+      'input.tcs_payout_kinds': 'Which payouts carry TCS. The list sent replaces the stored one.',
+      'input.host_base': 'HOST_SHARE: a host is taxed on their own share. TICKET_SALES: on all the ticket money before GST.',
+      'input.ca_confirmation': 'Who confirmed these rules and when, 10 to 300 characters. Required while either tax is on.',
+    },
+  },
   'MUTATION:updateFoodTaxDefaults': {
     summary:
       'Finance roles: set the default tax mode and GST percent on venue food orders; venues that override it keep their own. While the RESTAURANT_ORDER type is switched on in updateGstSetup, its rate is charged instead of the percent saved here.',

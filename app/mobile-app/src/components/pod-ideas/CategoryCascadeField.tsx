@@ -4,6 +4,7 @@ import { useCategoryLevel } from '@/hooks/useCategoryLevel';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { type CategoryOption } from '@/graphql/onboarding-survey';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 export interface CategoryScope {
   super_category_id: string;
@@ -70,6 +71,7 @@ export function CategoryCascadeField({
     const selected = value[level] === id;
     return (
       <XStack
+        hitSlop={hitSlopFor(36)}
         key={`${level}-${id || 'all'}`}
         testID={`${idPrefix}-${level}-${id || 'all'}`}
         role="button"

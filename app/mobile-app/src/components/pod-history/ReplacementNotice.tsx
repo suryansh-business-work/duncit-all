@@ -5,6 +5,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   deductionPct: number;
@@ -26,6 +27,7 @@ export function ReplacementNotice({ deductionPct }: Readonly<Props>) {
           {t('mweb.podHistory.findingReplacement')}
         </Text>
         <XStack
+          hitSlop={hitSlopFor(20)}
           pressStyle={PRESS_STYLE.surface}
           testID="ph-replacement-info"
           role="button"

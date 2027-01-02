@@ -8,6 +8,7 @@ import {
 } from '@duncit/utils';
 
 import { useTranslation } from '@/hooks/useTranslation';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 interface Props {
   channel: PasswordRecoveryChannel;
@@ -35,6 +36,7 @@ export function LoginForgotLink({ channel, read, onPick }: Readonly<Props>) {
         fontWeight="600"
         color="$accent"
         onPress={() => onPick(recoveryHandoffFrom(channel, read()))}
+        {...TEXT_TARGET}
       >
         {t('mweb.login.forgotPassword')}
       </Text>

@@ -8,37 +8,37 @@ import { RiseItem } from '@/animations/RiseItem';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
 import {
-  OrderCardHeader,
-  OrderReturnsSection,
+  CheckoutCard,
   PodShopReturnSheet,
   PodShopReturnWithdrawDialog,
 } from '@/components/orders-history';
-import { PodProductOrderItem } from '@/components/pod-history';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useCancelPodShopReturn } from '@/hooks/useCancelPodShopReturn';
 import { useOrdersHistory } from '@/hooks/useOrdersHistory';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
-import { groupReturnsByOrder } from '@duncit/utils';
-import type { HistoryOrder, PodShopReturn } from '@/utils/product-orders';
+import { groupOrdersByCheckout, groupReturnsByOrder } from '@duncit/utils';
+import type { HistoryOrder } from '@/utils/product-orders';
 
-const NO_RETURNS: readonly PodShopReturn[] = [];
-
-/** My Product Order History — every product order the buyer has placed across
- * all pods (newest first), each in its own card with its date and total, the
- * way into its detail screen, fulfilment tracking, its cancellation/refund
- * state, and its returns. RN twin of mWeb's OrdersHistoryPage. */
+/** My Orders — every Pod Shop order the buyer has placed across all pods
+ * (newest first), one card per checkout: its payment, then each shipment with
+ * its date and total, the way into its detail screen, fulfilment tracking,
+ * cancellation/refund state and returns. RN twin of mWeb's OrdersHistoryPage. */
 export function OrdersHistoryScreen() {
   const loadingRegion = useLoadingRegion();
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { orders, returns, isLoading, error, returnsError, reload } = useOrdersHistory();
+  const desk = useOrdersHistory();
+  const { orders, returns, isLoading, error, returnsError, reload } = desk;
   const [returnOrder, setReturnOrder] = useState<HistoryOrder | null>(null);
   const [notice, setNotice] = useState('');
   const byOrder = useMemo(() => groupReturnsByOrder(returns), [returns]);
+  const paymentById = useMemo(
+    () => new Map(desk.payments.map((payment) => [payment.id, payment])),
+    [desk.payments],
+  );
   const cancel = useCancelPodShopReturn(() => {
     setNotice(t('mweb.podShopReturns.cancelled'));
     reload().catch(() => undefined);
@@ -89,26 +89,21 @@ export function OrdersHistoryScreen() {
   } else {
     body = (
       <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen}>
-        {orders.map((order, index) => (
-          <RiseItem key={order.id} index={index}>
-            <SurfaceCard gap={8} testID={`orders-history-order-${order.id}`}>
-              {order.pod?.pod_title ? (
-                <Text fontSize={12} fontWeight="600" color="$muted" numberOfLines={1}>
-                  {order.pod.pod_title}
-                </Text>
-              ) : null}
-              <OrderCardHeader
-                order={order}
-                onOpen={() => navigation.navigate('OrderDetail', { orderId: order.id })}
-              />
-              <PodProductOrderItem order={order} />
-              <OrderReturnsSection
-                order={order}
-                returns={byOrder.get(order.id) ?? NO_RETURNS}
-                onReturn={setReturnOrder}
-                onCancelReturn={cancel.ask}
-              />
-            </SurfaceCard>
+        {groupOrdersByCheckout(orders).map((checkout, index) => (
+          <RiseItem key={checkout.key} index={index}>
+            <CheckoutCard
+              checkout={checkout}
+              payment={paymentById.get(checkout.paymentId)}
+              paymentLoading={desk.paymentsLoading}
+              paymentFailed={desk.paymentsFailed}
+              onRetryPayment={() => {
+                reload().catch(() => undefined);
+              }}
+              returnsByOrder={byOrder}
+              onOpen={(orderId) => navigation.navigate('OrderDetail', { orderId })}
+              onReturn={setReturnOrder}
+              onCancelReturn={cancel.ask}
+            />
           </RiseItem>
         ))}
       </YStack>

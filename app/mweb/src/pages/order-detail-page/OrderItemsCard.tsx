@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Avatar, Divider, Stack, Typography } from '@mui/material';
 import { formatMoney } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import BrandLineGroups from '../pod-history-page/BrandLineGroups';
 import type { OrderDetail } from './queries';
 
 function Row({ label, value, strong, testId }: Readonly<{ label: string; value: string; strong?: boolean; testId: string }>) {
@@ -33,8 +34,9 @@ export default function OrderItemsCard({
   return (
     <Stack spacing={1.25} data-testid="order-items">
       <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.orderDetail.items')}</Typography>
-      <Stack component="ul" spacing={1} sx={{ listStyle: 'none', m: 0, p: 0 }}>
-        {order.line_items.map((line) => (
+      <BrandLineGroups
+        lines={order.line_items}
+        renderLine={(line) => (
           <Stack key={`${line.product_id}-${line.variant_id || 'base'}`} component="li" spacing={0.5} sx={{ alignItems: 'flex-start' }}>
             <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', alignSelf: 'stretch' }}>
               <Avatar alt="" src={line.image_url || undefined} variant="rounded" sx={{ width: 48, height: 48, bgcolor: 'action.hover' }} />
@@ -51,8 +53,8 @@ export default function OrderItemsCard({
             </Stack>
             {lineAction?.(line)}
           </Stack>
-        ))}
-      </Stack>
+        )}
+      />
       <Divider />
       <Stack spacing={0.75} data-testid="order-price">
         <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.orderDetail.priceDetails')}</Typography>
@@ -66,7 +68,7 @@ export default function OrderItemsCard({
         {order.coins_share > 0 && (
           <Row label={t('mweb.orderDetail.coinsUsed')} value={String(order.coins_share)} testId="order-coins" />
         )}
-        <Row label={t('mweb.orderDetail.totalPaid')} value={money(order.total)} strong testId="order-total" />
+        <Row label={t('mweb.podShopOrders.orderTotal')} value={money(order.total)} strong testId="order-total" />
         <Row
           label={t('mweb.orderDetail.paymentMethod')}
           value={t(cod ? 'mweb.orderDetail.paymentCod' : 'mweb.orderDetail.paymentPrepaid')}

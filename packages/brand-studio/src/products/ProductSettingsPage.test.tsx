@@ -40,6 +40,8 @@ const listingRow = (over: Record<string, unknown> = {}) => ({
   low_stock_alert: 4,
   notify_low_stock: true,
   return_window_days: 3,
+  country_of_origin: '',
+  importer_details: '',
   unit_cost: 499,
   commission_pct: 10,
   delivery_target: 'HOST',
@@ -152,7 +154,7 @@ describe('ProductSettingsPage', () => {
         {
           request: {
             query: UPDATE_PRODUCT_SETTINGS,
-            variables: { product_doc_id: 'p1', low_stock_alert: 12, notify_low_stock: false, return_window_days: 3 },
+            variables: { product_doc_id: 'p1', low_stock_alert: 12, notify_low_stock: false, return_window_days: 3, country_of_origin: '', importer_details: '' },
           },
           result: (variables) => {
             sent = variables as Record<string, unknown>;
@@ -172,7 +174,7 @@ describe('ProductSettingsPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save settings' }));
 
     expect(await screen.findByText('Settings saved.')).toBeTruthy();
-    expect(sent).toEqual({ product_doc_id: 'p1', low_stock_alert: 12, notify_low_stock: false, return_window_days: 3 });
+    expect(sent).toEqual({ product_doc_id: 'p1', low_stock_alert: 12, notify_low_stock: false, return_window_days: 3, country_of_origin: '', importer_details: '' });
   });
 
   it('opens a listing with no return window on zero days', async () => {
@@ -188,7 +190,7 @@ describe('ProductSettingsPage', () => {
         {
           request: {
             query: UPDATE_PRODUCT_SETTINGS,
-            variables: { product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 10 },
+            variables: { product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 10, country_of_origin: '', importer_details: '' },
           },
           result: (variables) => {
             sent = variables as Record<string, unknown>;
@@ -203,7 +205,39 @@ describe('ProductSettingsPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save settings' }));
 
     expect(await screen.findByText('Settings saved.')).toBeTruthy();
-    expect(sent).toEqual({ product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 10 });
+    expect(sent).toEqual({ product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 10, country_of_origin: '', importer_details: '' });
+  });
+
+  it('sends the country of origin and importer the brand enters', async () => {
+    let sent: Record<string, unknown> | null = null;
+    const variables = {
+      product_doc_id: 'p1',
+      low_stock_alert: 4,
+      notify_low_stock: true,
+      return_window_days: 3,
+      country_of_origin: 'China',
+      importer_details: 'Acme Imports, Pune',
+    };
+    renderPage(
+      [
+        accessMock(['ECOMM_MANAGER']),
+        {
+          request: { query: UPDATE_PRODUCT_SETTINGS, variables },
+          result: (given) => {
+            sent = given as Record<string, unknown>;
+            return { data: { updateMyProductSettings: listingRow({ country_of_origin: 'China' }) } };
+          },
+        },
+      ],
+      listingRow(),
+    );
+
+    fireEvent.change(await screen.findByLabelText('Country of origin'), { target: { value: ' China ' } });
+    fireEvent.change(screen.getByLabelText('Importer name and address'), { target: { value: 'Acme Imports, Pune' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save settings' }));
+
+    expect(await screen.findByText('Settings saved.')).toBeTruthy();
+    expect(sent).toEqual(variables);
   });
 
   it('refuses an absurd threshold and never reaches the server', async () => {
@@ -214,7 +248,7 @@ describe('ProductSettingsPage', () => {
         {
           request: {
             query: UPDATE_PRODUCT_SETTINGS,
-            variables: { product_doc_id: 'p1', low_stock_alert: 1000001, notify_low_stock: true, return_window_days: 3 },
+            variables: { product_doc_id: 'p1', low_stock_alert: 1000001, notify_low_stock: true, return_window_days: 3, country_of_origin: '', importer_details: '' },
           },
           result: () => {
             called = true;
@@ -254,7 +288,7 @@ describe('ProductSettingsPage', () => {
         {
           request: {
             query: UPDATE_PRODUCT_SETTINGS,
-            variables: { product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 3 },
+            variables: { product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 3, country_of_origin: '', importer_details: '' },
           },
           result: { errors: [new GraphQLError('Threshold above stock cap')] },
         },

@@ -3,6 +3,7 @@ import { Text, XStack } from 'tamagui';
 import type { OtpTimerView } from '@/hooks/useOtpTimer';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   index: number;
@@ -44,6 +45,7 @@ export function CompanionSendButton({
 
   return (
     <XStack
+      hitSlop={hitSlopFor(36)}
       testID={`companion-otp-send-${index}`}
       tabIndex={0}
       role="button"

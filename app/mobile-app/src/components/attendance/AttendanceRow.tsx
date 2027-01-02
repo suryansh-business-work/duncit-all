@@ -12,6 +12,7 @@ import {
 import { AttendeeAvatar } from '@/components/attendance/AttendeeAvatar';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** What the second line says — how they were marked, or how to reach them. */
 function captionFor(
@@ -62,6 +63,7 @@ function MarkButton({ row, labels, state, busy, onMark }: Readonly<MarkButtonPro
     <XStack alignItems="center" gap={6}>
       <MaterialIcons name="radio-button-unchecked" size={18} color={muted} />
       <XStack
+        hitSlop={hitSlopFor(36)}
         testID={`attendance-mark-${row.membership_id}`}
         tabIndex={0}
         role="button"

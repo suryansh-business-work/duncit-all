@@ -8,6 +8,7 @@ import { useReportProblemConfig } from '@/hooks/useReportProblemConfig';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { useLoadingRegion } from '@/components/Skeleton';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface FeedbackValues {
   category: string;
@@ -91,6 +92,7 @@ export function FeedbackForm({ submitting, errorMessage, onSubmit }: Readonly<Pr
               const selected = option.label === category;
               return (
                 <XStack
+                  hitSlop={hitSlopFor(36)}
                   key={option.key || option.label}
                   testID={`feedback-cat-${option.label}`}
                   role="button"

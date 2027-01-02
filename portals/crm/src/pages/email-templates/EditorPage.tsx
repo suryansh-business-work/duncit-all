@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Alert, Box, CircularProgress, Snackbar, Stack, Typography } from '@mui/material';
-import { BackButton } from '@duncit/ui';
+import { BackButton, useHeldValue } from '@duncit/ui';
 import { useEmailTemplateEditor } from './useEmailTemplateEditor';
 import TemplateEditorPanel from './TemplateEditorPanel';
 import SendTestDialog from './SendTestDialog';
@@ -14,6 +14,7 @@ export default function EmailTemplateEditorPage() {
   const { id = '' } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const editor = useEmailTemplateEditor(id);
+  const snack = useHeldValue(editor.snack);
   const [testOpen, setTestOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -98,7 +99,7 @@ export default function EmailTemplateEditorPage() {
       />
 
       <Snackbar open={!!editor.snack} autoHideDuration={4000} onClose={() => editor.setSnack(null)} anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}>
-        {editor.snack ? <Alert severity={editor.snack.kind} onClose={() => editor.setSnack(null)}>{editor.snack.msg}</Alert> : undefined}
+        {snack ? <Alert severity={snack.kind} onClose={() => editor.setSnack(null)}>{snack.msg}</Alert> : undefined}
       </Snackbar>
     </Stack>
   );

@@ -1194,8 +1194,13 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
     productSettings: {
       returnWindowLabel: 'Return window (days)',
       returnWindowHint:
-        'Buyers can ask to return this product within this many days of delivery, and the return pickup is booked through ShipRocket. 0 means the product cannot be returned.',
+        'Buyers can ask to return this product within this many days of delivery, and the return pickup is booked through ShipRocket. 0 means the product cannot be returned. A returns rule Duncit has set for your whole brand is used instead.',
       returnWindowInvalid: 'Enter a whole number of days from 0 to {max}.',
+      originLabel: 'Country of origin',
+      originHint: 'Where this product was made. Buyers see it before paying.',
+      importerLabel: 'Importer name and address',
+      importerHint: 'Only for a product made outside India. Buyers see it before paying.',
+      originTooLong: 'Use {max} characters or fewer.',
     },
 
     // Pod-shop buyer returns on the partner's own brands.

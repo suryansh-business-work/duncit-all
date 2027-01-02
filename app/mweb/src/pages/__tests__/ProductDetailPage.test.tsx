@@ -35,6 +35,24 @@ const fullProduct = {
   mrp: 1799,
   expiry_date: '2027-01-31T00:00:00.000Z',
   return_window_days: 7,
+  pod_shop_terms: {
+    returnable: true,
+    return_window_days: 7,
+    ships: true,
+    delivery_fee: 40,
+    free_delivery_above: 500,
+    country_of_origin: 'India',
+    importer_details: '',
+    seller: {
+      business_name: 'Acme Goods LLP',
+      address: '1 Mill Road, Pune',
+      gstin: '27ABCDE1234F1Z5',
+      phone: '',
+      email: 'care@acme.example',
+      website: '',
+    },
+    grievance_officer: null,
+  },
   variants: [
     {
       id: 'var-1',
@@ -150,6 +168,9 @@ describe('ProductDetailPage', () => {
     expect(screen.getByTestId('product-fact-delivery')).toHaveTextContent('Delivery');
     expect(screen.getByTestId('product-fact-return')).toHaveTextContent('7 day return');
     expect(screen.getByTestId('product-fact-seller')).toHaveTextContent('Sold by FitCo');
+    // Who sells it and where it is from, as on record.
+    expect(screen.getByTestId('product-seller-seller')).toHaveTextContent('Acme Goods LLP');
+    expect(screen.getByTestId('product-seller-countryOfOrigin')).toHaveTextContent('India');
     // Description
     expect(screen.getByText('A premium non-slip yoga mat.')).toBeInTheDocument();
     // Spec rows

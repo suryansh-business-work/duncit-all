@@ -24,6 +24,7 @@ import { useCountPodView, useMirrorLikeToExplore } from './podDetailsEffects';
 import { PodDetailsContent } from './PodDetailsContent';
 import { PodDetailsOverlays } from './PodDetailsOverlays';
 import { usePodDetailActions } from './usePodDetailActions';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** Pod details — hero gallery + overview card + schedule/map + social bar + pod
  * shop + the accordion stack. Mirrors mWeb's PodDetailsPage. */
@@ -135,6 +136,7 @@ export function PodDetailsScreen() {
           {t('mweb.podDetails.notFound')}
         </Text>
         <XStack
+          hitSlop={hitSlopFor(20)}
           pressStyle={PRESS_STYLE.surface}
           role="button"
           tabIndex={0}

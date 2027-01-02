@@ -363,6 +363,13 @@ describe('SuccessReceiptCard', () => {
     expect(screen.queryByTestId('checkout-success-smart-incentive')).not.toBeInTheDocument();
   });
 
+  it('keeps the amount on one line and wraps a long id inside its own column', () => {
+    render(<SuccessReceiptCard payment={payment()} />);
+    expect(screen.getByText('₹1180.00')).toHaveStyle({ whiteSpace: 'nowrap', flexShrink: '0' });
+    expect(screen.getByText('pay_1')).toHaveStyle({ overflowWrap: 'anywhere' });
+    expect(screen.getByText('pay_1')).not.toHaveStyle({ whiteSpace: 'nowrap' });
+  });
+
   it('shows the Smart Incentive the booking got', () => {
     render(<SuccessReceiptCard payment={payment({ smart_incentive_amount: 100 })} />);
     expect(screen.getByTestId('checkout-success-smart-incentive')).toHaveTextContent('− ₹100.00');

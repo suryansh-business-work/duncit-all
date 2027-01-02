@@ -6,6 +6,8 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 import { MonthNav } from './MonthNav';
 import { WeekdayHeader } from './WeekdayHeader';
 
+import { hitSlopFor } from '@/utils/hit-slop';
+
 export interface SlotMonthGridProps {
   monthKey: string;
   onMonthChange: (monthKey: string) => void;
@@ -71,6 +73,7 @@ export default function SlotMonthGrid({
             return (
               <YStack key={dayKey} flex={1} alignItems="center" paddingVertical={2}>
                 <YStack
+                  hitSlop={hitSlopFor(36)}
                   testID={`slot-day-${dayKey}`}
                   role="button"
                   aria-label={dayKey}

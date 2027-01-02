@@ -19,6 +19,7 @@ import {
 } from './podShopReturn.model';
 import { RETURN_STATUS_WORDS, returnableLines, type ReturnableLine } from './podShopReturn.rules';
 import { bookPodShopReturnPickup } from './podShopReturn.pickup';
+import { brandPoliciesOf } from '@modules/commerce/podShopPolicy/podShopPolicy.lookup';
 import { roundAmount as round2 } from '@utils/money';
 
 /**
@@ -75,6 +76,7 @@ export const toReturnPub = (r: IPodShopReturn) => ({
   status: r.status,
   gross: r.gross,
   decision_note: r.decision_note,
+  commission_returned_on_refund: r.commission_returned_on_refund ?? null,
   events: r.events.map((e) => ({ status: e.status, note: e.note, by: e.by, at: e.at.toISOString() })),
   pickup: {
     awb: r.pickup.awb,
@@ -248,6 +250,7 @@ export const podShopReturnService = {
       await ProductOrderModel.updateOne({ _id: order._id }, { $inc: { returns_rev: 1 } }, { session });
       await assertReturnable(order, asked, session);
       if (groups.size === 0) bad('Pick at least one item to return');
+      const policies = await brandPoliciesOf([...groups.keys()], session);
       const rows = [...groups].map(([brand, items]) => ({
         return_no: newReturnNo(),
         order_id: order._id,
@@ -261,6 +264,7 @@ export const podShopReturnService = {
         reason: reason.slice(0, 200),
         comments: String(input.comments ?? '').trim().slice(0, 2000),
         gross: round2(items.reduce((s, i) => s + i.unit_cost * i.qty, 0)),
+        commission_returned_on_refund: policies.get(brand)?.commission_returned_on_refund ?? null,
         events: [{ status: 'REQUESTED' as const, note: reason.slice(0, 1000), by: 'Buyer', at: new Date() }],
       }));
       return PodShopReturnModel.create(rows, { session, ordered: true });

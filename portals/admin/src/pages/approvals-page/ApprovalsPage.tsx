@@ -4,6 +4,7 @@ import { Alert, Box, Snackbar, Stack, Typography } from '@mui/material';
 import FactCheckIcon from '@mui/icons-material/FactCheck';
 import { useApolloTableFetch } from '@duncit/table';
 import { useDateFormat } from '@duncit/app-settings';
+import { useHeldValue } from '@duncit/ui';
 import { APPROVAL_REQUESTS_TABLE, APPROVE_REQUEST, DENY_REQUEST } from './queries';
 import { type ApprovalRequest, type ApprovalStatus } from './helpers';
 import ApprovalsToolbar from './ApprovalsToolbar';
@@ -14,6 +15,7 @@ export default function ApprovalsPage() {
   const [status, setStatus] = useState<'' | ApprovalStatus>('PENDING');
   const [active, setActive] = useState<ApprovalRequest | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const shownToast = useHeldValue(toast);
   const [opError, setOpError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const { formatDateTime } = useDateFormat();
@@ -117,7 +119,7 @@ export default function ApprovalsPage() {
         onClose={() => setToast(null)}
       >
         <Alert severity="success" onClose={() => setToast(null)} variant="filled" data-testid="approvals-toast">
-          {toast}
+          {shownToast}
         </Alert>
       </Snackbar>
     </Stack>

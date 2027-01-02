@@ -8,6 +8,7 @@ import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useDateFormat } from '../../utils/dateFormat';
 import { formatMoney } from './checkoutMath';
+import { AMOUNT_SX, LONG_VALUE_SX } from '../../utils/lineSx';
 
 /** One label · value line of the receipt card. */
 export function SuccessRow({ label, value, bold, mono, testId }: Readonly<{ label: string; value: string; bold?: boolean; mono?: boolean; testId?: string }>) {
@@ -18,7 +19,7 @@ export function SuccessRow({ label, value, bold, mono, testId }: Readonly<{ labe
       </Typography>
       <Typography
         variant={bold ? 'subtitle1' : 'body2'}
-        sx={[{ fontWeight: bold ? 700 : 600, textAlign: 'right', overflowWrap: 'anywhere' }, mono ? { fontFamily: 'monospace' } : false]}
+        sx={[{ fontWeight: bold ? 700 : 600 }, mono ? { ...LONG_VALUE_SX, fontFamily: 'monospace' } : AMOUNT_SX]}
       >
         {value}
       </Typography>

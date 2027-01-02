@@ -28,8 +28,8 @@ export default function NearbySettingsForm({ initialValues, onSubmit }: Readonly
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         {t('strategic.nearby.settings.hint')}
       </Typography>
-      <RhfSwitch control={control} name="auto_refresh" label={t('strategic.nearby.settings.on')} />
-      <NumberField control={control} name="every_days" label={t('strategic.nearby.settings.every')} limits={NEARBY_EVERY_DAYS} testId="nearby-every-days" />
+      <RhfSwitch control={control} name="auto_refresh" hint={t('strategic.nearby.settings.onAbout')} label={t('strategic.nearby.settings.on')} />
+      <NumberField control={control} name="every_days" label={t('strategic.nearby.settings.every')} hint={t('strategic.nearby.settings.everyAbout')} limits={NEARBY_EVERY_DAYS} testId="nearby-every-days" />
       <TimeOfDayField control={control} name="run_time" label={t('strategic.nearby.settings.time')} testId="nearby-run-time" />
       <RadiusField control={control} name="default_radius_km" label={t('strategic.nearby.settings.radius')} />
       <Typography variant="subtitle2" component="h3">

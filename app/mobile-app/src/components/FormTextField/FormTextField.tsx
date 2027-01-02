@@ -10,6 +10,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { trackFormField } from '@/services/product-analytics';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** The RN TextInput props the auth forms pass through (Tamagui's <Input> styles
  * the rest); spreading the full TextInputProps clashes with Tamagui's typing. */
@@ -164,6 +165,7 @@ export function FormTextField<T extends FieldValues>({
         />
         {isSecure ? (
           <XStack
+            hitSlop={hitSlopFor(40)}
             testID={`toggle-${name}`}
             role="button"
             aria-label={toggleLabel}

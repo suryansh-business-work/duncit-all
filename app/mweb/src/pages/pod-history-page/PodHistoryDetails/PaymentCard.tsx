@@ -4,10 +4,11 @@ import { formatMoney } from '@duncit/utils';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { SURFACE_SX } from '../../../theme';
 import type { BookingPayment } from '../queries';
+import { AMOUNT_SX } from '../../../utils/lineSx';
 
 function Line({ label, value, strong = false }: Readonly<{ label: string; value: string; strong?: boolean }>) {
   return (
-    <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
+    <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between' }}>
       <Typography
         sx={{
           fontSize: 15,
@@ -17,7 +18,7 @@ function Line({ label, value, strong = false }: Readonly<{ label: string; value:
       >
         {label}
       </Typography>
-      <Typography sx={{ fontSize: 15, fontWeight: 700 }}>{value}</Typography>
+      <Typography sx={{ ...AMOUNT_SX, fontSize: 15, fontWeight: 700 }}>{value}</Typography>
     </Stack>
   );
 }

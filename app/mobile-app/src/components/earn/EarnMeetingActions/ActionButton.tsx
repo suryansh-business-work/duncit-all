@@ -3,6 +3,7 @@ import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface ActionButtonProps {
   label: string;
@@ -24,6 +25,7 @@ export function ActionButton({
   const { primary, danger: dangerInk } = useThemeColors();
   return (
     <XStack
+      hitSlop={hitSlopFor(36)}
       testID={testID}
       tabIndex={0}
       role="button"

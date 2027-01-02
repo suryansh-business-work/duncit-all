@@ -9,6 +9,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import type { PlaceChargesDialogProps, PlaceChargesReport } from './usePlaceChargesConfirm';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** The one-tap support line under the charges: a button until the ticket is
  * raised, then the ticket number. Announced as it changes (live region). */
@@ -43,6 +44,7 @@ function ReportLine({
         {t('mweb.podDetails.placeChargesWrongPrompt')}
       </Text>
       <XStack
+        hitSlop={hitSlopFor(34)}
         testID="place-charges-report"
         role="button"
         tabIndex={0}

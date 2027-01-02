@@ -34,6 +34,8 @@ export function ProductSettingsForm({ product }: Readonly<{ product: BrandProduc
       low_stock_alert: product.low_stock_alert ?? DEFAULT_LOW_STOCK,
       notify_low_stock: product.notify_low_stock ?? false,
       return_window_days: product.return_window_days ?? 0,
+      country_of_origin: product.country_of_origin ?? '',
+      importer_details: product.importer_details ?? '',
     },
   });
   const notify = useWatch({ control, name: 'notify_low_stock' });
@@ -81,6 +83,19 @@ export function ProductSettingsForm({ product }: Readonly<{ product: BrandProduc
         hint={t('partners.productSettings.returnWindowHint')}
         keyboardType="number-pad"
         digitsOnly
+      />
+      <FormTextField
+        control={control}
+        name="country_of_origin"
+        label={t('partners.productSettings.originLabel')}
+        hint={t('partners.productSettings.originHint')}
+      />
+      <FormTextField
+        control={control}
+        name="importer_details"
+        label={t('partners.productSettings.importerLabel')}
+        hint={t('partners.productSettings.importerHint')}
+        multiline
       />
       <DeskNotice notice={notice} testID="product-settings-notice" />
       <DuncitButton

@@ -4,6 +4,8 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import type { ScannedAttendee } from '../scan.types';
 
+import { hitSlopFor } from '@/utils/hit-slop';
+
 type IconName = keyof typeof MaterialIcons.glyphMap;
 
 interface DetailRowProps {
@@ -22,6 +24,7 @@ function DetailRow({ icon, value, tint, href }: Readonly<DetailRowProps>) {
     : undefined;
   return (
     <XStack
+      hitSlop={hitSlopFor(20)}
       alignItems="flex-start"
       gap={8}
       tabIndex={href ? 0 : undefined}

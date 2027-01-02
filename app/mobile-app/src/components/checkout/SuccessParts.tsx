@@ -4,6 +4,7 @@ import { Spinner, Text, XStack } from 'tamagui';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { spacing } from '@duncit/auth-tokens';
 
 interface ActionButtonProps {
   testID: string;
@@ -40,7 +41,8 @@ export function ActionButton({
       justifyContent="center"
       gap={8}
       alignSelf="stretch"
-      height={52}
+      minHeight={52}
+      paddingVertical={spacing.xs}
       borderRadius={999}
       borderWidth={filled ? 0 : 1}
       borderColor="$primary"
@@ -53,7 +55,13 @@ export function ActionButton({
       ) : (
         <MaterialIcons name={iconName} size={18} color={filled ? onPrimary : primary} />
       )}
-      <Text fontSize={15} fontWeight="600" color={filled ? onPrimary : '$accent'}>
+      <Text
+        flexShrink={1}
+        textAlign="center"
+        fontSize={15}
+        fontWeight="600"
+        color={filled ? onPrimary : '$accent'}
+      >
         {busy ? t('mweb.checkout.preparing') : label}
       </Text>
     </XStack>
@@ -68,10 +76,22 @@ export function Row({
 }: Readonly<{ label: string; value: string; bold?: boolean }>) {
   return (
     <XStack justifyContent="space-between" alignItems="center" gap={12}>
-      <Text fontSize={13} fontWeight={bold ? '700' : '500'} color={bold ? '$color' : '$muted'}>
+      <Text
+        flexShrink={1}
+        fontSize={13}
+        fontWeight={bold ? '700' : '500'}
+        color={bold ? '$color' : '$muted'}
+      >
         {label}
       </Text>
-      <Text fontSize={bold ? 16 : 13} fontWeight={bold ? '700' : '600'} color="$color">
+      {/* An amount stays on one line; an id or a date may wrap in its own column. */}
+      <Text
+        flexShrink={bold ? 0 : 1}
+        textAlign="right"
+        fontSize={bold ? 16 : 13}
+        fontWeight={bold ? '700' : '600'}
+        color="$color"
+      >
         {value}
       </Text>
     </XStack>

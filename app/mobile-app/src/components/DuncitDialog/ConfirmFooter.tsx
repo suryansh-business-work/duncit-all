@@ -2,6 +2,7 @@ import { Spinner, Text, XStack } from 'tamagui';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { spacing } from '@duncit/auth-tokens';
 
 interface Props {
   cancelLabel: string;
@@ -51,7 +52,8 @@ export function ConfirmFooter({
         tabIndex={0}
         onPress={busy ? undefined : onCancel}
         flex={1}
-        height={PILL_HEIGHT}
+        minHeight={PILL_HEIGHT}
+        padding={spacing.xs}
         alignItems="center"
         justifyContent="center"
         borderRadius={999}
@@ -60,7 +62,7 @@ export function ConfirmFooter({
         opacity={busy ? 0.6 : 1}
         pressStyle={PRESS_STYLE.control}
       >
-        <Text fontSize={15} fontWeight="600" color="$color">
+        <Text flexShrink={1} textAlign="center" fontSize={15} fontWeight="600" color="$color">
           {cancelLabel}
         </Text>
       </XStack>
@@ -73,7 +75,8 @@ export function ConfirmFooter({
         tabIndex={0}
         onPress={blocked ? undefined : onConfirm}
         flex={1}
-        height={PILL_HEIGHT}
+        minHeight={PILL_HEIGHT}
+        padding={spacing.xs}
         gap={8}
         alignItems="center"
         justifyContent="center"
@@ -83,7 +86,7 @@ export function ConfirmFooter({
         pressStyle={PRESS_STYLE.solid}
       >
         {busy ? <Spinner size="small" color={onPrimary} /> : null}
-        <Text fontSize={15} fontWeight="600" color={onPrimary}>
+        <Text flexShrink={1} textAlign="center" fontSize={15} fontWeight="600" color={onPrimary}>
           {confirmText ?? confirmLabel}
         </Text>
       </XStack>

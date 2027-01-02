@@ -5,6 +5,7 @@ import { radii } from '@duncit/auth-tokens';
 import { formatMoney, type ReportableLine } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
+import { BrandLineGroups } from '@/components/pod-history/BrandLineGroups';
 import { OrderPaymentMethod } from '@/generated/graphql/graphql';
 import type { OrderDetail } from '@/hooks/useOrderDetail';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -54,44 +55,47 @@ export function OrderItemsCard({
       <Text role="heading" fontSize={14} fontWeight="700" color="$color">
         {t('mweb.orderDetail.items')}
       </Text>
-      {order.line_items.map((line) => (
-        <YStack key={`${line.product_id}-${line.variant_id || 'base'}`} gap={4}>
-          <XStack gap={10} alignItems="center">
-            {line.image_url ? (
-              <AppImage
-                source={{ uri: line.image_url }}
-                style={{ width: 48, height: 48, borderRadius: radii.xs }}
-              />
-            ) : (
-              <YStack
-                width={48}
-                height={48}
-                borderRadius={radii.xs}
-                backgroundColor="$soft"
-                alignItems="center"
-                justifyContent="center"
-              >
-                <MaterialIcons name="shopping-bag" size={20} color={muted} />
+      <BrandLineGroups
+        lines={order.line_items}
+        renderLine={(line) => (
+          <YStack key={`${line.product_id}-${line.variant_id || 'base'}`} gap={4}>
+            <XStack gap={10} alignItems="center">
+              {line.image_url ? (
+                <AppImage
+                  source={{ uri: line.image_url }}
+                  style={{ width: 48, height: 48, borderRadius: radii.xs }}
+                />
+              ) : (
+                <YStack
+                  width={48}
+                  height={48}
+                  borderRadius={radii.xs}
+                  backgroundColor="$soft"
+                  alignItems="center"
+                  justifyContent="center"
+                >
+                  <MaterialIcons name="shopping-bag" size={20} color={muted} />
+                </YStack>
+              )}
+              <YStack flex={1}>
+                <Text fontSize={13} fontWeight="600" color="$color">
+                  {line.name}
+                  {line.variant_label ? ` — ${line.variant_label}` : ''}
+                </Text>
+                <Text fontSize={11.5} color="$muted">
+                  {t('mweb.orderDetail.qtyPrice', {
+                    vars: { qty: String(line.qty), price: money(line.unit_cost) },
+                  })}
+                </Text>
               </YStack>
-            )}
-            <YStack flex={1}>
-              <Text fontSize={13} fontWeight="600" color="$color">
-                {line.name}
-                {line.variant_label ? ` — ${line.variant_label}` : ''}
+              <Text fontSize={13} fontWeight="700" color="$color">
+                {money(line.gross)}
               </Text>
-              <Text fontSize={11.5} color="$muted">
-                {t('mweb.orderDetail.qtyPrice', {
-                  vars: { qty: String(line.qty), price: money(line.unit_cost) },
-                })}
-              </Text>
-            </YStack>
-            <Text fontSize={13} fontWeight="700" color="$color">
-              {money(line.gross)}
-            </Text>
-          </XStack>
-          {lineAction ? <YStack alignSelf="flex-end">{lineAction(line)}</YStack> : null}
-        </YStack>
-      ))}
+            </XStack>
+            {lineAction ? <YStack alignSelf="flex-end">{lineAction(line)}</YStack> : null}
+          </YStack>
+        )}
+      />
       <YStack height={1} backgroundColor="$borderColor" />
       <YStack gap={6} testID="order-price">
         <Text role="heading" fontSize={14} fontWeight="700" color="$color">
@@ -124,7 +128,7 @@ export function OrderItemsCard({
           />
         ) : null}
         <Row
-          label={t('mweb.orderDetail.totalPaid')}
+          label={t('mweb.podShopOrders.orderTotal')}
           value={money(order.total)}
           strong
           testID="order-total"

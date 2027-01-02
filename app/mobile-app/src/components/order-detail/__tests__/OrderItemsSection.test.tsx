@@ -219,4 +219,15 @@ describe('OrderItemsCard', () => {
     expect(screen.getByText('Bowl — L')).toBeOnTheScreen();
     expect(screen.queryByTestId('item-report-p1')).toBeNull();
   });
+
+  it('heads the lines with their seller and calls the sum the order total', () => {
+    renderWithProviders(
+      <OrderItemsCard
+        order={order({ line_items: [line({ brand_id: 'b1', brand_name: 'Acme' })] })}
+      />,
+    );
+    expect(screen.getByText('Sold by Acme')).toBeOnTheScreen();
+    expect(screen.getByText('Order total')).toBeOnTheScreen();
+    expect(screen.queryByText('Total paid')).toBeNull();
+  });
 });

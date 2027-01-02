@@ -6,10 +6,12 @@ import { AppImage } from '@/components/AppImage';
 import { OrderStatusNotes } from '@/components/orders-history/OrderStatusNotes';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { BrandLineGroups } from './BrandLineGroups';
 import { OrderTrackingTimeline } from './OrderTrackingTimeline';
 import { radii } from '@duncit/auth-tokens';
 import {
   buildOrderTimeline,
+  deliveryEstimate,
   formatMoney,
   fulfilmentLabel,
   statusLabel,
@@ -33,7 +35,7 @@ function Chip({ label, filled }: Readonly<{ label: string; filled?: boolean }>) 
   );
 }
 
-/** One product order: fulfilment/status chips, line items, the ship/pickup
+/** One product order: fulfilment/status chips, line items by brand, the ship/pickup
  * tracking block, then the fulfilment timeline. RN twin of mWeb's
  * PodProductOrderItem. */
 export function PodProductOrderItem({ order }: Readonly<{ order: ProductOrder }>) {
@@ -42,6 +44,7 @@ export function PodProductOrderItem({ order }: Readonly<{ order: ProductOrder }>
   const isShip = order.fulfilment_method === 'SHIP';
   const track = trackingUrl(order.shiprocket.awb);
   const steps = buildOrderTimeline(order, t);
+  const estimate = deliveryEstimate(order);
 
   return (
     <YStack
@@ -61,35 +64,43 @@ export function PodProductOrderItem({ order }: Readonly<{ order: ProductOrder }>
       </XStack>
 
       <OrderStatusNotes order={order} />
+      {estimate ? (
+        <Text testID={`po-estimate-${order.id}`} fontSize={11} color="$muted">
+          {t('mweb.podShopOrders.courierEstimate', { vars: { date: estimate } })}
+        </Text>
+      ) : null}
 
-      {order.line_items.map((li) => (
-        <XStack key={`${li.product_id}-${li.variant_id || 'base'}`} gap={8} alignItems="center">
-          {li.image_url ? (
-            <AppImage
-              source={{ uri: li.image_url }}
-              style={{ width: 34, height: 34, borderRadius: radii.xs }}
-            />
-          ) : (
-            <YStack
-              width={34}
-              height={34}
-              borderRadius={radii.xs}
-              backgroundColor="$surface"
-              alignItems="center"
-              justifyContent="center"
-            >
-              <MaterialIcons name="shopping-bag" size={16} color={muted} />
-            </YStack>
-          )}
-          <Text flex={1} fontSize={13} color="$color" numberOfLines={1}>
-            {li.name}
-            {li.variant_label ? ` — ${li.variant_label}` : ''} × {li.qty}
-          </Text>
-          <Text fontSize={13} fontWeight="600" color="$color">
-            {formatMoney(li.gross, { symbol: order.currency_symbol })}
-          </Text>
-        </XStack>
-      ))}
+      <BrandLineGroups
+        lines={order.line_items}
+        renderLine={(li) => (
+          <XStack key={`${li.product_id}-${li.variant_id || 'base'}`} gap={8} alignItems="center">
+            {li.image_url ? (
+              <AppImage
+                source={{ uri: li.image_url }}
+                style={{ width: 34, height: 34, borderRadius: radii.xs }}
+              />
+            ) : (
+              <YStack
+                width={34}
+                height={34}
+                borderRadius={radii.xs}
+                backgroundColor="$surface"
+                alignItems="center"
+                justifyContent="center"
+              >
+                <MaterialIcons name="shopping-bag" size={16} color={muted} />
+              </YStack>
+            )}
+            <Text flex={1} fontSize={13} color="$color" numberOfLines={1}>
+              {li.name}
+              {li.variant_label ? ` — ${li.variant_label}` : ''} × {li.qty}
+            </Text>
+            <Text fontSize={13} fontWeight="600" color="$color">
+              {formatMoney(li.gross, { symbol: order.currency_symbol })}
+            </Text>
+          </XStack>
+        )}
+      />
 
       {isShip ? (
         <YStack gap={4}>

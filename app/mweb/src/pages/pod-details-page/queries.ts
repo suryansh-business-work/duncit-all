@@ -96,6 +96,13 @@ export const POD_DETAILS = gql`
         available_count
         total_cost
         free_delivery_above
+        pod_shop_terms {
+          returnable
+          return_window_days
+          ships
+          delivery_fee
+          free_delivery_above
+        }
       }
       product_cost_total
       like_count
@@ -239,6 +246,30 @@ export const PUBLIC_PRODUCT = gql`
       mrp
       expiry_date
       return_window_days
+      pod_shop_terms {
+        returnable
+        return_window_days
+        ships
+        delivery_fee
+        free_delivery_above
+        country_of_origin
+        importer_details
+        seller {
+          business_name
+          address
+          gstin
+          phone
+          email
+          website
+        }
+        grievance_officer {
+          name
+          designation
+          email
+          phone
+          address
+        }
+      }
       variants {
         id
         option_label

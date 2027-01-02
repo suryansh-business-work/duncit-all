@@ -92,7 +92,22 @@ describe('makeProductSettingsSchema', () => {
       low_stock_alert: 5,
       notify_low_stock: true,
       return_window_days: 7,
+      country_of_origin: '',
+      importer_details: '',
     });
+  });
+
+  it('trims the country of origin and importer, and caps their length', () => {
+    const base = { low_stock_alert: 0, notify_low_stock: false, return_window_days: 0 };
+    expect(schema.parse({ ...base, country_of_origin: ' India ', importer_details: ' Acme ' })).toMatchObject({
+      country_of_origin: 'India',
+      importer_details: 'Acme',
+    });
+    const long = schema.safeParse({ ...base, country_of_origin: 'x'.repeat(81), importer_details: 'x'.repeat(501) });
+    expect(long.success ? [] : long.error.issues.map((issue) => issue.message)).toEqual([
+      `partners.productSettings.originTooLong:${JSON.stringify({ max: 80 })}`,
+      `partners.productSettings.originTooLong:${JSON.stringify({ max: 500 })}`,
+    ]);
   });
 
   it('accepts the boundaries: 0 alert, 0 and the max return window', () => {

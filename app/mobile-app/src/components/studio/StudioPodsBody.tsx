@@ -13,6 +13,7 @@ import { StudioPodRow } from './StudioPodRow';
 import type { StudioPodsState } from './useStudioPods';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { RiseItem } from '@/animations/RiseItem';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /**
  * The per-pod actions a studio may offer.
@@ -78,6 +79,7 @@ export function StudioPodsBody({
           {t('mweb.studioPods.error')}
         </Text>
         <XStack
+          hitSlop={hitSlopFor(36)}
           testID={`${testID}-retry`}
           tabIndex={0}
           role="button"

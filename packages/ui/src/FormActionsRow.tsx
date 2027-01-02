@@ -45,7 +45,7 @@ export function FormActionsRow({
         </Grid>
       ) : null}
       <Grid size={12}>
-        <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ justifyContent: 'flex-end', flexWrap: 'wrap' }}>
           {secondaryAction}
           <DuncitButton
             type="submit"

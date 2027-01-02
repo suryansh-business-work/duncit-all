@@ -7,6 +7,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { TutorialItem } from '@/hooks/useTutorialFeed';
 import { TutorialGlass } from './TutorialGlass';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** How tall an opened description may grow before it scrolls inside itself. */
 const OPEN_TEXT_MAX = 160;
@@ -68,6 +69,7 @@ export function TutorialCaption({ item, topicLabel, open, onOpenChange }: Readon
         </XStack>
       ) : null}
       <XStack
+        hitSlop={hitSlopFor(40)}
         testID={`tutorial-more-text-${item.id}`}
         role="button"
         tabIndex={0}

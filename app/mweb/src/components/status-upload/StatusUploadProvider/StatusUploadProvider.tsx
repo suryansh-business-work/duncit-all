@@ -3,6 +3,7 @@ import { Snackbar } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
 import { useUploadCaps, type CropRect, type VideoTrim } from '@duncit/media-picker';
+import { useHeldValue } from '@duncit/ui';
 import { apolloClient } from '../../../apollo';
 import { ADD_POD_STATUS, CREATE_STATUS_POST } from '../queries';
 import StatusCropDialog from '../StatusCropDialog';
@@ -28,6 +29,7 @@ export function StatusUploadProvider({ children }: Readonly<{ children: React.Re
   const [accept, setAccept] = useState('image/*');
   const [upload, setUpload] = useState<StatusUploadState>(IDLE);
   const [notice, setNotice] = useState<string | null>(null);
+  const shownNotice = useHeldValue(notice);
   // Image picks pause here for the crop step.
   const [cropPick, setCropPick] = useState<{ file: File; pending: PendingPick } | null>(null);
   // Story-video picks pause here for the preview / 15s-trim step.
@@ -145,7 +147,7 @@ export function StatusUploadProvider({ children }: Readonly<{ children: React.Re
         open={!!notice}
         autoHideDuration={3200}
         onClose={() => setNotice(null)}
-        message={notice ?? ''}
+        message={shownNotice ?? ''}
         action={
           <DuncitButton data-testid="status-upload-notice-ok" color="inherit" size="small" onClick={() => setNotice(null)}>
             OK

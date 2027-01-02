@@ -32,6 +32,8 @@ export const MY_PRODUCT_ORDERS_FOR_POD = gql`
       }
       line_items {
         product_id
+        brand_id
+        brand_name
         variant_id
         variant_label
         name
@@ -52,6 +54,7 @@ export const MY_PRODUCT_ORDERS_FOR_POD = gql`
         courier_name
         tracking_status
         label_url
+        etd
       }
       tracking_events {
         status
@@ -70,6 +73,7 @@ export const MY_PRODUCT_ORDERS = gql`
     myProductOrders {
       id
       order_no
+      payment_id
       fulfilment_method
       fulfilment_status
       currency_symbol
@@ -99,6 +103,8 @@ export const MY_PRODUCT_ORDERS = gql`
       }
       line_items {
         product_id
+        brand_id
+        brand_name
         variant_id
         variant_label
         name
@@ -119,6 +125,7 @@ export const MY_PRODUCT_ORDERS = gql`
         courier_name
         tracking_status
         label_url
+        etd
       }
       tracking_events {
         status
@@ -144,6 +151,9 @@ export { trackingUrl } from '@duncit/utils';
 
 export interface ProductOrderLine {
   product_id: string;
+  /** Null for Duncit's own product. */
+  brand_id?: string | null;
+  brand_name?: string | null;
   variant_id?: string;
   variant_label?: string;
   name: string;
@@ -173,6 +183,8 @@ export interface ReturnableLine {
 export interface ProductOrder {
   id: string;
   order_no: string;
+  /** The checkout this order was paid in — on the all-orders history query. */
+  payment_id?: string;
   fulfilment_method: 'SHIP' | 'PICKUP';
   fulfilment_status: string;
   currency_symbol: string;
@@ -198,6 +210,13 @@ export interface ProductOrder {
     state: string;
     pincode: string;
   } | null;
-  shiprocket: { awb: string; courier_name: string; tracking_status: string; label_url: string };
+  shiprocket: {
+    awb: string;
+    courier_name: string;
+    tracking_status: string;
+    label_url: string;
+    /** The courier's delivery estimate, as it phrased it — '' when it gave none. */
+    etd?: string;
+  };
   tracking_events: Array<{ status: string; location: string; note: string; at: string }>;
 }

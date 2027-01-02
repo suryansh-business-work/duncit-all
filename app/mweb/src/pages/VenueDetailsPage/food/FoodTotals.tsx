@@ -2,6 +2,7 @@ import { Divider, Stack, Typography } from '@mui/material';
 import { formatFoodMoney, type FoodTaxLine } from '@duncit/utils';
 import { useTranslation } from '../../../i18n/useTranslation';
 import RollingNumber from '../../../components/motion/RollingNumber';
+import { AMOUNT_SX } from '../../../utils/lineSx';
 
 interface Props {
   subtotal: number;
@@ -22,7 +23,7 @@ function Row({ label, value, strong, testId }: Readonly<{ label: string; value: 
       <Typography variant="body2" sx={{ color: strong ? 'text.primary' : 'text.secondary', fontWeight: strong ? 700 : 400 }}>
         {label}
       </Typography>
-      <Typography variant="body2" sx={{ fontWeight: strong ? 700 : 600, textAlign: 'right' }} data-testid={testId}>
+      <Typography variant="body2" sx={{ ...AMOUNT_SX, fontWeight: strong ? 700 : 600 }} data-testid={testId}>
         {strong ? <RollingNumber value={value} /> : value}
       </Typography>
     </Stack>

@@ -3,6 +3,7 @@ import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 export interface PillTab<T extends string> {
   key: T;
@@ -97,6 +98,7 @@ export function PillTabs<T extends string>({
         const selected = value === tab.key;
         return (
           <XStack
+            hitSlop={hitSlopFor(40)}
             key={tab.key}
             testID={`${testIDPrefix}-${tab.key}`}
             role="tab"

@@ -37,7 +37,7 @@ export default function MentionsTab() {
   return (
     <Stack spacing={2} data-testid="mentions-tab">
       <PageIntro id="marketing.socialMentions" summary={t('marketing.socialMentions.intro')} dismissible />
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
         <Typography variant="h6" component="h2">
           {t('marketing.socialMentions.title')}
         </Typography>

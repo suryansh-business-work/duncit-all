@@ -4,6 +4,8 @@ import { spacing } from '@duncit/auth-tokens';
 import type { NotificationChip, NotificationFilterKey } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { hitSlopFor } from '@/utils/hit-slop';
+
 interface Props {
   chips: NotificationChip[];
   value: NotificationFilterKey;
@@ -27,6 +29,7 @@ export function NotificationFilterChips({ chips, value, onChange }: Readonly<Pro
         const active = value === chip.key;
         return (
           <XStack
+            hitSlop={hitSlopFor(36)}
             key={chip.key}
             testID={`notif-chip-${chip.key}`}
             role="button"

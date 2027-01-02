@@ -1664,6 +1664,9 @@ changeRequests: {
     },
 
     settings: {
+      dateFormatAbout: 'How dates are written across the apps and portals.',
+      timeFormatAbout: 'How times are written across the apps and portals.',
+      timeZoneAbout: 'Dates and times are shown in this zone.',
       title: 'Settings',
       timeTitle: 'Time zone &amp; source',
       timeZone: 'Time zone',
@@ -1707,6 +1710,8 @@ changeRequests: {
       switches on without reading.
     */
     accountDeletion: {
+      frequencyAbout: 'How often the scheduled deletion run starts.',
+      weekdayAbout: 'The day a weekly run starts on.',
       title: 'Account deletion',
       intro:
         'How long an account stays after its owner asks for it to go, and when the job that carries the request out runs. Filing a request signs the member out everywhere and closes the account to further sign-ins straight away — the window is time for the decision to be reversed, not time to keep using it.',

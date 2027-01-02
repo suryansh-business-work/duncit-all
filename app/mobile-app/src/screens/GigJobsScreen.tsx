@@ -28,6 +28,7 @@ import { useLocations } from '@/hooks/useLocations';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** Gig Jobs advertises the Gig Jobs app (hidden inside it — see useStudioAppPromo). */
 const GIG_APP_TARGET: StudioAppTarget = { studio: GIG_STUDIO_APP };
@@ -65,6 +66,7 @@ export function GigJobsScreen() {
       ) : null}
       {viewer?.is_freelancer ? (
         <XStack
+          hitSlop={hitSlopFor(40)}
           testID="gig-freelancer"
           role="button"
           tabIndex={0}

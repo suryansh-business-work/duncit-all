@@ -36,6 +36,11 @@ type IdArgs = { id: string };
 type NoteArgs = { id: string; note?: string | null };
 
 export const podShopReturnResolvers = {
+  PodShopReturn: {
+    // A term between Duncit and the brand: buyers never read it.
+    commission_returned_on_refund: (parent: { commission_returned_on_refund: boolean | null }, _a: unknown, ctx: GraphQLContext) =>
+      ctx.user && hasRole(ctx.user, STAFF) ? parent.commission_returned_on_refund : null,
+  },
   ProductOrder: {
     // Worked out from the order already loaded — only its returns are read (by indexed order_id).
     returnable: async (parent: OrderParent) => {

@@ -13,6 +13,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 
 import { venueAddress, venueMapQuery } from './venue-address';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 type ActionProps = Readonly<{
   label: string;
@@ -25,6 +26,7 @@ type ActionProps = Readonly<{
 function CardAction({ label, onPress, testID, role, expanded }: ActionProps) {
   return (
     <XStack
+      hitSlop={hitSlopFor(32)}
       testID={testID}
       role={role}
       tabIndex={0}

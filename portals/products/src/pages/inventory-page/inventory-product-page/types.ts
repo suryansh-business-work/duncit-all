@@ -39,6 +39,8 @@ export interface InventoryProductFormValues {
 
   category_id: string;
   brand_name: string;
+  country_of_origin: string;
+  importer_details: string;
   product_type: ProductType;
   unit_type: UnitType;
 
@@ -106,6 +108,8 @@ export const blankProductForm: InventoryProductFormValues = {
   description: '',
   category_id: '',
   brand_name: '',
+  country_of_origin: '',
+  importer_details: '',
   product_type: 'CONSUMABLE',
   unit_type: 'PIECE',
   image_url: '',
@@ -169,6 +173,8 @@ export function toFormValues(product: any): InventoryProductFormValues {
     description: product.description ?? '',
     category_id: product.category_id ?? '',
     brand_name: product.brand_name ?? '',
+    country_of_origin: product.country_of_origin ?? '',
+    importer_details: product.importer_details ?? '',
     product_type: (product.product_type as ProductType) ?? 'CONSUMABLE',
     unit_type: (product.unit_type as UnitType) ?? 'PIECE',
     image_url: product.image_url ?? '',

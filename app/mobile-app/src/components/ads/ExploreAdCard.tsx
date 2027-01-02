@@ -12,6 +12,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface ExploreAdCardProps {
   ad: ActiveAd;
@@ -53,6 +54,7 @@ export function ExploreAdCard({ ad, width, height, isActive }: Readonly<ExploreA
         </Text>
         {redirect ? (
           <XStack
+            hitSlop={hitSlopFor(40)}
             testID={`ad-reel-${ad.id}-cta`}
             role="button"
             aria-label={t('mweb.ads.learnMore')}

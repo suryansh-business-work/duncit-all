@@ -17,6 +17,8 @@ import { loadUserActors } from '@modules/access/user/user.loaders';
 import { userService } from '@modules/access/user/user.service';
 import { resolvePodPlace } from './pod.place';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
+import { brandPolicyOf } from '@modules/commerce/podShopPolicy/podShopPolicy.lookup';
+import { freeDeliveryFrom } from '@modules/commerce/podShopPolicy/podShopPolicy.rules';
 import { PodMemberModel } from '@modules/pods/podMember/podMember.model';
 import { podMatchesViewer, rankPodsForViewer, type InterestPod } from './pod.interests';
 import { primePodRelations } from './pod.loaders';
@@ -245,10 +247,11 @@ export const podResolvers = {
       if (!Types.ObjectId.isValid(id)) return null;
       const cache = getProductThresholdCache(ctx);
       if (!cache.has(id)) {
-        cache.set(id, InventoryProductModel.findById(id).select('free_delivery_above').lean().exec());
+        cache.set(id, InventoryProductModel.findById(id).select('free_delivery_above brand_id').lean().exec());
       }
       const product = await cache.get(id);
-      return product?.free_delivery_above ?? null;
+      if (!product) return null;
+      return freeDeliveryFrom(product.free_delivery_above, await brandPolicyOf(product.brand_id));
     },
   },
   PodComment: {

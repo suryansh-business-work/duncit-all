@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, render, renderHook, screen, fireEvent } from '@testing-library/react';
+import { act, render, renderHook, screen, fireEvent, waitFor } from '@testing-library/react';
 import { notify, notifyError, notifySuccess, NotifyHost, NotifyProvider, useNotify } from '../../src/notify';
 
 afterEach(() => {
@@ -37,13 +37,15 @@ describe('NotifyHost', () => {
     expect(screen.getByText('shown')).toBeInTheDocument();
   });
 
-  it('keeps the message on clickaway but closes via the Alert button', () => {
+  it('keeps the message on clickaway but closes via the Alert button', async () => {
     render(<NotifyHost />);
     act(() => notify('sticky'));
     fireEvent.click(document.body); // clickaway → ignored
     expect(screen.getByText('sticky')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /close/i }));
-    expect(screen.queryByText('sticky')).toBeNull();
+    // Still written while it fades out: never a close button beside no words.
+    expect(screen.getByText('sticky')).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText('sticky')).toBeNull());
   });
 
   it('auto-hides after the duration elapses', () => {
@@ -51,8 +53,21 @@ describe('NotifyHost', () => {
     render(<NotifyHost />);
     act(() => notify('temp', 'info', 50));
     expect(screen.getByText('temp')).toBeInTheDocument();
-    act(() => vi.advanceTimersByTime(200));
+    act(() => vi.advanceTimersByTime(50));
+    act(() => vi.advanceTimersByTime(1000));
     expect(screen.queryByText('temp')).toBeNull();
+  });
+});
+
+describe('NotifyHost with nothing to say', () => {
+  it('opens no toast for a message of spaces, or for an event carrying none', () => {
+    render(<NotifyHost />);
+    act(() => notify('   '));
+    act(() => {
+      window.dispatchEvent(new CustomEvent('duncit:notify', { detail: { severity: 'info' } }));
+      window.dispatchEvent(new CustomEvent('duncit:notify'));
+    });
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 });
 

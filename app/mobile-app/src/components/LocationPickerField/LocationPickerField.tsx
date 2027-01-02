@@ -10,6 +10,7 @@ import { LocationDialog } from '@/components/LocationDialog';
 import { useLocations } from '@/hooks/useLocations';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import type { LocationItem } from '@/stores/location.store';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 /** The field's words, already translated by the caller — each form owns its copy. */
 export interface LocationPickerCopy {
@@ -130,7 +131,7 @@ export function LocationPickerField({
           fontSize={13}
           fontWeight="600"
           color="$accent"
-          paddingVertical={4}
+          {...TEXT_TARGET}
         >
           {copy.clear}
         </Text>

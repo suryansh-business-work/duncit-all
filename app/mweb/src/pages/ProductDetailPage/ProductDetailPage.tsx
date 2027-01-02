@@ -16,6 +16,7 @@ import ProductGallery from '../product-detail-page/ProductGallery';
 import ProductInfoCard from '../product-detail-page/ProductInfoCard';
 import ProductBuyBar from '../product-detail-page/ProductBuyBar';
 import ProductFacts from '../product-detail-page/ProductFacts';
+import ProductSellerInfo from '../product-detail-page/ProductSellerInfo';
 import ProductTopBar from '../product-detail-page/ProductTopBar';
 import ProductHeadline from '../product-detail-page/ProductHeadline';
 import { useProductCartLine } from '../product-detail-page/useProductCartLine';
@@ -148,6 +149,7 @@ export default function ProductDetailPage() {
                 : null
             }
             returnDays={product.return_window_days}
+            terms={product.pod_shop_terms}
             brand={brand}
             onBrand={setBrandOpen}
           />
@@ -156,6 +158,7 @@ export default function ProductDetailPage() {
           description={product.description || product.short_description || t('mweb.productDetailPage.noDescription')}
           specs={specs}
         />
+        <ProductSellerInfo terms={product.pod_shop_terms} />
         {comingSoon ? (
           <Alert severity="info" data-testid="product-detail-coming-soon">
             <strong>{t('mweb.shop.comingSoon')}.</strong> {t('mweb.shop.comingSoonNote')}

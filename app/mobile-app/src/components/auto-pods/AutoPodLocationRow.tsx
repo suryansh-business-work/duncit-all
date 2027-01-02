@@ -7,6 +7,7 @@ import { LocationDialog } from '@/components/LocationDialog';
 import { useLocations } from '@/hooks/useLocations';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   labels: AutoPodLabels;
@@ -48,6 +49,7 @@ export function AutoPodLocationRow({ labels }: Readonly<Props>) {
           {`${labels.locationLabel}: ${value}`}
         </Text>
         <XStack
+          hitSlop={hitSlopFor(36)}
           testID="auto-pods-change-location"
           tabIndex={0}
           role="button"

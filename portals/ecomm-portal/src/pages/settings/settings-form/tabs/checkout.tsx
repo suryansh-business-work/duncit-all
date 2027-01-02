@@ -72,7 +72,7 @@ function CheckoutFields({ control }: Readonly<{ control: Control<CheckoutValues>
       <RhfSwitch control={control} name="guest_checkout_enabled" label={t('ecommPortal.settings.guestCheckout')} hint={t('ecommPortal.settings.guestCheckoutHint')} />
       <Box sx={TWO_COLUMNS}>
         <RhfNumberField control={control} name="min_order_value" label={t('ecommPortal.settings.minOrder')} hint={noLimit} />
-        <RhfNumberField control={control} name="max_qty_per_line" label={t('ecommPortal.settings.maxQty')} whole required />
+        <RhfNumberField control={control} name="max_qty_per_line" hint={t('ecommPortal.settings.maxQtyAbout')} label={t('ecommPortal.settings.maxQty')} whole required />
         <RhfNumberField
           control={control}
           name="prepaid_discount_pct"
@@ -84,9 +84,9 @@ function CheckoutFields({ control }: Readonly<{ control: Control<CheckoutValues>
       <Divider />
       <RazorpayAccountField control={control} name="razorpay_account" />
       <Divider />
-      <RhfSwitch control={control} name="cod_enabled" label={t('ecommPortal.settings.codEnabled')} />
+      <RhfSwitch control={control} name="cod_enabled" hint={t('ecommPortal.settings.codEnabledAbout')} label={t('ecommPortal.settings.codEnabled')} />
       <Box sx={TWO_COLUMNS}>
-        <RhfNumberField control={control} name="cod_fee" label={t('ecommPortal.orders.codFee')} />
+        <RhfNumberField control={control} name="cod_fee" hint={t('ecommPortal.settings.codFeeAbout')} label={t('ecommPortal.orders.codFee')} />
         <RhfNumberField control={control} name="cod_min_order" label={t('ecommPortal.settings.codMin')} hint={noLimit} />
         <RhfNumberField control={control} name="cod_max_order" label={t('ecommPortal.settings.codMax')} hint={noLimit} />
       </Box>

@@ -127,6 +127,7 @@ function SummaryRow({
   return (
     <XStack justifyContent="space-between" alignItems="center" gap={8} testID={testID}>
       <Text
+        flexShrink={1}
         fontSize={strong ? 13.5 : 12}
         fontWeight={strong ? '700' : '400'}
         color={strong ? '$color' : '$muted'}

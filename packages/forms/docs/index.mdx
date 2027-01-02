@@ -1125,7 +1125,8 @@ The Partner app's Add Product wizard and the native Brand Studio's product edito
   needs its parcel (inside `PACKAGING_LIMITS`) and an `HSN_CODE` (4–8 digits). A variant's own parcel
   is optional but must stay in bounds, and MRP may not sit below the price.
 - `makeProductSettingsSchema(t)` covers one product's low-stock alert and its return window, which runs
-  from 0 to `RETURN_WINDOW_MAX_DAYS` (30). `isLowStock(product)` is true when available stock is at or
+  from 0 to `RETURN_WINDOW_MAX_DAYS` (30). It also takes the product's `country_of_origin` (80
+  characters) and `importer_details` (500), both optional and blank by default. `isLowStock(product)` is true when available stock is at or
   below the alert, and only if the product turned alerts on.
 
 ```ts

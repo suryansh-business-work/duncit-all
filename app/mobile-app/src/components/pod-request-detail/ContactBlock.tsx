@@ -12,6 +12,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 type Detail = ReturnType<typeof usePodRequestDetail>;
 
@@ -72,6 +73,7 @@ export function ContactBlock({ request, pod }: Readonly<Props>) {
                 pressStyle={PRESS_STYLE.inline}
                 onPress={() => fireAndForget(Linking.openURL(row.href))}
                 testID={`pod-request-contact-${row.key}`}
+                {...TEXT_TARGET}
               >
                 {row.value}
               </Text>

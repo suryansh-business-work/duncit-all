@@ -152,7 +152,7 @@ export default function ChatSearchPanel({
         />
       </Stack>
 
-      <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ mt: 1 }}>
         <DatePicker
           label={t('shell.chat.search.after')}
           value={after}

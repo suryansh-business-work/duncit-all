@@ -114,7 +114,7 @@ export default function StartupDashboardPage() {
           Founder KPIs across revenue, growth, customers and operations.
         </Typography>
       </Box>
-      <Stack direction="row" spacing={1.5}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
         <DatePicker
           label={t('finance.startupDashboard.from')}
           value={from}

@@ -7,6 +7,7 @@ import { DuncitDialog } from '@/components/DuncitDialog/DuncitDialog';
 import type { CheckoutRentals } from '@/hooks/useCheckoutRentals';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 import { stripHtml } from '@/utils/html';
 
 /**
@@ -24,6 +25,7 @@ export function RentalTermsConsent({ rentals }: Readonly<{ rentals: CheckoutRent
   return (
     <XStack alignItems="center" gap={8} flexWrap="wrap" testID="checkout-rental-consent">
       <XStack
+        hitSlop={hitSlopFor(22)}
         role="checkbox"
         aria-checked={rentals.agreed}
         aria-label={`${t('venueRentals.guest.agreeLead')} ${t('venueRentals.guest.termsLink')}`}
@@ -45,6 +47,7 @@ export function RentalTermsConsent({ rentals }: Readonly<{ rentals: CheckoutRent
       </XStack>
       {terms || venueTerms ? (
         <XStack
+          hitSlop={hitSlopFor(20)}
           role="link"
           tabIndex={0}
           onPress={() => setOpen(true)}

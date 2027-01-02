@@ -7,6 +7,7 @@ import { DuncitDialog } from '@/components/DuncitDialog';
 import { usePodStatusUpload } from '@/hooks/usePodStatusUpload';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   podId: string;
@@ -29,6 +30,7 @@ export function PodHostStatus({ podId, onAdded }: Readonly<Props>) {
   return (
     <YStack testID="pod-host-status" alignItems="flex-end" gap={4} flexShrink={0}>
       <XStack
+        hitSlop={hitSlopFor(36)}
         testID="pod-overview-add-status"
         role="button"
         tabIndex={0}

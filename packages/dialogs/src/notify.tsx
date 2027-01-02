@@ -41,13 +41,17 @@ export function useNotify(): NotifyApi {
 
 /** Mount once near the app root to render queued notifications. */
 export function NotifyHost() {
+  // The text is kept after closing: the Snackbar still draws it while it fades
+  // out, and clearing it there leaves the close button with no message.
   const [item, setItem] = useState<Payload | null>(null);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const handler = (e: Event) => {
       const detail = (e as CustomEvent<Payload>).detail;
-      if (!detail?.message) return;
+      if (!detail?.message?.trim()) return;
       setItem(detail);
+      setOpen(true);
     };
     globalThis.window.addEventListener(EVENT, handler);
     return () => globalThis.window.removeEventListener(EVENT, handler);
@@ -55,12 +59,12 @@ export function NotifyHost() {
 
   return (
     <Snackbar
-      open={!!item}
+      open={open}
       autoHideDuration={item?.duration ?? 4000}
       onClose={(_, reason) => {
         /* v8 ignore next -- MUI clickaway path, not reproducible in jsdom */
         if (reason === 'clickaway') return;
-        setItem(null);
+        setOpen(false);
       }}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       // Clear of the console's taskbar, where there is one.
@@ -69,7 +73,7 @@ export function NotifyHost() {
       <Alert
         severity={item?.severity ?? 'info'}
         data-testid={`notify-${item?.severity ?? 'info'}`}
-        onClose={() => setItem(null)}
+        onClose={() => setOpen(false)}
         variant="filled"
         sx={{ width: '100%' }}
       >

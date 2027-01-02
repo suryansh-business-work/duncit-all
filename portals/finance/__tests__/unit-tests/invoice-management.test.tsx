@@ -87,6 +87,26 @@ describe('InvoiceManagementPage', () => {
   });
 });
 
+describe('InvoiceManagementPage tax guidance', () => {
+  it('names the rule and what each setting does, and warns on a risky GSTIN or prefix', async () => {
+    renderWithProviders(<InvoiceManagementPage />, { mocks: [invoiceSettingsMock(nullInvoiceSettings())] });
+    await screen.findByText('Invoice Management');
+    expect(screen.getByText(/^Rule: a tax invoice must show.*CGST Rules rule 46/)).toBeInTheDocument();
+    expect(screen.getByText('Starts every new invoice number.')).toBeInTheDocument();
+    expect(screen.getByText(/Dummy mode records payments without charging anyone/)).toBeInTheDocument();
+    expect(screen.getByText(/^No GSTIN: a tax invoice must carry it/)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('GSTIN'), { target: { value: '27AAAAA' } });
+    expect(screen.getByText(/not a valid 15-character GSTIN/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('GSTIN'), { target: { value: '27AAAAA0000A1Z5' } });
+    expect(screen.queryByText(/a tax invoice must carry it|not a valid 15-character GSTIN/)).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Invoice prefix'), { target: { value: 'DUN CIT' } });
+    expect(screen.getByText(/Use at most 4 characters\./)).toBeInTheDocument();
+    expect(screen.getByText(/only letters, numbers, hyphens and slashes/)).toBeInTheDocument();
+  });
+});
+
 describe('InvoicePreview', () => {
   it('renders the empty-state defaults', () => {
     renderWithProviders(<InvoicePreview value={EMPTY_INVOICE_SETTINGS} />);

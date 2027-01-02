@@ -3427,7 +3427,6 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       paymentTermsHint: 'Refund policy, cancellation, tax info.',
       // Venue-side charges settled at the door — never part of the online price.
       placeCharges: 'Place charges',
-      // mWeb only — the native charges field carries no helper line.
       placeChargesHint:
         'Charges guests pay at the venue (entry, table, etc.). Say who pays each one.',
       chargeLabel: 'Label',
@@ -5522,6 +5521,34 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       sent: 'Sent to support. You can follow the replies on your ticket.',
       loadFailed: 'We could not check your earlier reports for this order.',
     },
+    // Pod Shop orders put back together by checkout — My Orders and one order's
+    // page. Both surfaces render every key (@duncit/utils pod-shop-orders).
+    podShopOrders: {
+      myOrders: 'My Orders',
+      checkoutTitle: 'Payment for this checkout',
+      amountPaid: 'Amount paid',
+      paidOn: 'Paid on',
+      methodRazorpay: 'Online (Razorpay)',
+      methodCoins: 'Duncit Coins',
+      methodCoupon: 'Coupon',
+      methodCash: 'Cash',
+      methodTest: 'Test payment',
+      razorpayId: 'Razorpay payment ID',
+      couponDiscount: 'Coupon discount',
+      includesPodBooking: 'This payment also covered your pod booking.',
+      paymentRefunded: 'This payment was refunded.',
+      refunds: 'Refunds',
+      returnNo: 'Return {returnNo}',
+      paymentLoading: 'Loading payment details',
+      paymentLoadFailed: 'We could not load the payment details.',
+      invoice: 'Download invoice',
+      partOf: 'Order {index} of {count} in this checkout',
+      alsoInCheckout: 'Also in this checkout',
+      soldBy: 'Sold by {brand}',
+      soldByDuncit: 'Sold by Duncit',
+      courierEstimate: 'Courier estimate: {date}',
+      orderTotal: 'Order total',
+    },
     // Pod-shop returns — asked for from a delivered order on My Product Orders.
     // Both surfaces render every key.
     podShopReturns: {
@@ -5649,6 +5676,27 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       quantity: 'Quantity',
       quantityLess: 'One less',
       quantityMore: 'One more',
+    },
+    // What a Pod Shop buyer is told before paying (mWeb + native).
+    podShopTerms: {
+      returnWithinOneDay: 'Returnable within 1 day of delivery',
+      returnWithinDays: 'Returnable within {days} days of delivery',
+      notReturnable: 'Not returnable',
+      deliveryFee: 'Delivery {price} per parcel',
+      freeFrom: 'Free delivery from {price}',
+      freeDelivery: 'Free delivery',
+      atCheckout: 'Delivery charge shows at checkout',
+      collect: 'No delivery fee, collected at the pod',
+      sellerTitle: 'Seller details',
+      seller: 'Seller',
+      address: 'Address',
+      gstin: 'GSTIN',
+      customerCare: 'Customer care',
+      email: 'Email',
+      website: 'Website',
+      countryOfOrigin: 'Country of origin',
+      importer: 'Imported by',
+      grievanceOfficer: 'Grievance Officer',
     },
     productsManage: {
       avgPrice: 'Avg price',

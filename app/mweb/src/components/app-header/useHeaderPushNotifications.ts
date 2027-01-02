@@ -29,7 +29,7 @@ export function useHeaderPushNotifications(refetchNotifs: () => Promise<unknown>
     const handler = (event: MessageEvent) => {
       const msg = event.data;
       if (msg?.type === 'PUSH_RECEIVED') {
-        setToast({ title: msg.payload?.title ?? 'Duncit', body: msg.payload?.body ?? '' });
+        setToast({ title: msg.payload?.title?.trim() || 'Duncit', body: msg.payload?.body ?? '' });
         refetchNotifs().catch(() => undefined);
       }
     };

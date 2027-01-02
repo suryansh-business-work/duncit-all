@@ -49,6 +49,16 @@ describe('FoodMenuDefaultsPage', () => {
     expect(sent).toEqual([{ tax_mode: 'EXCLUSIVE', gst_pct: 18 }]);
   });
 
+  it('names the rule, and warns once the percent is not a restaurant rate', async () => {
+    renderWithProviders(<FoodMenuDefaultsPage />, { mocks: [foodTaxDefaultsMock()] });
+    await waitFor(() => expect(gst().value).toBe('5'));
+    expect(screen.getByText(/^Rule: restaurant service is 5%/)).toBeInTheDocument();
+    expect(screen.queryByText(/This is not a restaurant rate/)).not.toBeInTheDocument();
+
+    fireEvent.change(gst(), { target: { value: '12' } });
+    expect(screen.getByText(/This is not a restaurant rate/)).toBeInTheDocument();
+  });
+
   it('refuses a percent outside 0 to 28 without asking the server', async () => {
     const sent: FoodTaxDefaultsInput[] = [];
     renderWithProviders(<FoodMenuDefaultsPage />, { mocks: [foodTaxDefaultsMock(), updateFoodTaxDefaultsMock(sent)] });

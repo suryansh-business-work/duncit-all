@@ -12,6 +12,7 @@ import { InventoryProductModel } from '@modules/venues/inventory/inventory.model
 import { BrandPickupLocationModel } from '@modules/venues/brandPickupLocation/brandPickupLocation.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { roundAmount as round2 } from '@utils/money';
+import { brandPoliciesOf } from '@modules/commerce/podShopPolicy/podShopPolicy.lookup';
 
 export interface ShipQuoteLine {
   /** The pod this shipment group belongs to ('' when the cart line had no pod). */
@@ -21,7 +22,7 @@ export interface ShipQuoteLine {
   courier_name: string;
   charge: number;
   quoted: boolean;
-  /** True when every line in this (pod, warehouse) group met its product's free-delivery threshold. */
+  /** True when this (pod, warehouse) group ships free: the brand's minimum or every line's product threshold was met, or the brand charges nothing. */
   free: boolean;
 }
 
@@ -37,6 +38,11 @@ interface ShipGroup {
   parcel_lines: ParcelLine[];
   manual: number;
   free: boolean;
+  /** Goods value in the parcel, and whose goods they are — what a brand's own delivery rule reads. */
+  goods: number;
+  brands: Set<string>;
+  /** The brand's flat fee per parcel; null when it has set none. */
+  flat_fee: number | null;
 }
 
 interface CartLineSelection {
@@ -115,11 +121,16 @@ function productParcelLines(product: any, lines: CartLineSelection[]): ParcelLin
   }));
 }
 
+/** What one unit costs at checkout: the chosen variant's live unit_cost, else
+ * the pod snapshot's (live product price only when no snapshot exists). */
+function lineUnitCost(product: any, line: CartLineSelection, snapshotUnitCost: number | undefined): number {
+  const variant = findVariant(product, line.variant_id);
+  return Number(variant ? variant.unit_cost : (snapshotUnitCost ?? product.unit_cost));
+}
+
 /** Free-delivery rule (per cart line): a line qualifies when its goods value
- * (qty × unit price) meets the product's free_delivery_above threshold. The
- * unit price mirrors what the checkout charges: the chosen variant's live
- * unit_cost, else the pod snapshot's unit_cost (live product price only when
- * no snapshot exists). No threshold = never qualifies. */
+ * (qty × unit price) meets the product's free_delivery_above threshold. No
+ * threshold = never qualifies. */
 function productLinesQualifyFree(
   product: any,
   lines: CartLineSelection[],
@@ -127,16 +138,7 @@ function productLinesQualifyFree(
 ): boolean {
   const threshold = product.free_delivery_above;
   if (threshold === null || threshold === undefined) return false;
-  return lines.every((line) => {
-    const variant = findVariant(product, line.variant_id);
-    let unitCost: number;
-    if (variant) {
-      unitCost = Number(variant.unit_cost);
-    } else {
-      unitCost = Number(snapshotUnitCost ?? product.unit_cost);
-    }
-    return unitCost * line.quantity >= Number(threshold);
-  });
+  return lines.every((line) => lineUnitCost(product, line, snapshotUnitCost) * line.quantity >= Number(threshold));
 }
 
 /** Bucket only SHIPROCKET-delivered products by (pod, warehouse), accumulating
@@ -159,15 +161,31 @@ function buildShipGroups(
     if (product?.delivery_target !== 'SHIPROCKET') continue;
     const warehouseId = product.pickup_location_id ? String(product.pickup_location_id) : '';
     const key = `${podId}|${warehouseId}`;
-    const group =
-      groups.get(key) ?? { pod_id: podId, warehouse_id: warehouseId, parcel_lines: [], manual: 0, free: true };
+    const group: ShipGroup =
+      groups.get(key) ??
+      { pod_id: podId, warehouse_id: warehouseId, parcel_lines: [], manual: 0, free: true, goods: 0, brands: new Set(), flat_fee: null };
+    const snapshot = snapshotUnitCosts.get(`${podId}|${productId}`);
     group.parcel_lines.push(...productParcelLines(product, lines));
     group.manual = Math.max(group.manual, Number(product.delivery_charge || 0));
-    group.free =
-      group.free && productLinesQualifyFree(product, lines, snapshotUnitCosts.get(`${podId}|${productId}`));
+    group.free = group.free && productLinesQualifyFree(product, lines, snapshot);
+    group.goods = round2(group.goods + lines.reduce((sum, line) => sum + lineUnitCost(product, line, snapshot) * line.quantity, 0));
+    group.brands.add(String(product.brand_id ?? ''));
     groups.set(key, group);
   }
   return groups;
+}
+
+/** A brand's own delivery rule replaces the product's for a parcel holding only
+ * that brand's goods. A parcel of mixed brands, or a brand with nothing set, is
+ * charged as before. */
+async function applyBrandDeliveryRules(groups: Map<string, ShipGroup>): Promise<void> {
+  const policies = await brandPoliciesOf([...groups.values()].flatMap((group) => [...group.brands]));
+  for (const group of groups.values()) {
+    const policy = group.brands.size === 1 ? policies.get([...group.brands][0]) : undefined;
+    if (!policy) continue;
+    if (policy.free_delivery_min !== null) group.free = group.goods >= policy.free_delivery_min;
+    group.flat_fee = policy.delivery_fee;
+  }
 }
 
 /** The account a group is rated on, and whether a live rate can be asked for at all. */
@@ -192,8 +210,8 @@ async function brandRating(brandId: string, platformConfigured: boolean): Promis
   }
 }
 
-/** Quote one (pod, warehouse) bucket: free when every line qualified, else the
- * live ShipRocket rate, else the manual charge. */
+/** Quote one (pod, warehouse) bucket: free when it qualified, else the brand's
+ * flat fee, else the live ShipRocket rate, else the manual charge. */
 async function quoteShipGroup(
   group: ShipGroup,
   pickupPincode: string,
@@ -210,6 +228,17 @@ async function quoteShipGroup(
       charge: 0,
       quoted: true,
       free: true,
+    };
+  }
+  if (group.flat_fee !== null) {
+    return {
+      pod_id: group.pod_id,
+      warehouse_id: group.warehouse_id,
+      pickup_pincode: pickupPincode,
+      courier_name: '',
+      charge: round2(group.flat_fee),
+      quoted: true,
+      free: group.flat_fee === 0,
     };
   }
   const fallback: ShipQuoteLine = {
@@ -269,11 +298,12 @@ export const shiprocketService = {
     if (productIds.length === 0) return { total: 0, breakup: [], all_quoted: true };
 
     const products = await InventoryProductModel.find({ _id: { $in: productIds } }).select(
-      'pickup_location_id delivery_target delivery_charge weight_kg length_cm breadth_cm height_cm free_delivery_above unit_cost variants',
+      'pickup_location_id delivery_target delivery_charge weight_kg length_cm breadth_cm height_cm free_delivery_above unit_cost variants brand_id',
     );
     const snapshotUnitCosts = await loadSnapshotUnitCosts(rows.map((r) => r.pod_id));
     const groups = buildShipGroups(products, linesByPodProduct, snapshotUnitCosts);
     if (groups.size === 0) return { total: 0, breakup: [], all_quoted: true };
+    await applyBrandDeliveryRules(groups);
 
     const warehouseIds = [
       ...new Set([...groups.values()].map((g) => g.warehouse_id)),

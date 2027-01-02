@@ -2,6 +2,8 @@ import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import Chip from '@mui/material/Chip';
 import { radii } from '@duncit/auth-tokens';
 import { ScrollRail } from '@duncit/ui';
+import type { PodShopTermsView } from '@duncit/utils';
+import ProductSellerInfo from '../../product-detail-page/ProductSellerInfo';
 import ProductReviews from '../ProductReviews';
 import { formatRupees, type ProductSpec } from '../product-specs';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -10,7 +12,7 @@ import ProductSpecsTable from './ProductSpecsTable';
 import type { ProductVariantOption } from './types';
 
 interface Props {
-  product: { id: string; product_name: string; brand_name?: string | null };
+  product: { id: string; product_name: string; brand_name?: string | null; pod_shop_terms?: PodShopTermsView | null };
   images: string[];
   specs: ProductSpec[];
   price: number;
@@ -118,6 +120,7 @@ export default function ProductDetailBody({
         {description || 'No description provided.'}
       </Typography>
       <ProductSpecsTable specs={specs} />
+      <ProductSellerInfo terms={product.pod_shop_terms} withDelivery />
       <ProductReviews productId={product.id} />
     </Stack>
   );

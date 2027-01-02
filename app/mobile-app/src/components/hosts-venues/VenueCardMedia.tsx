@@ -8,6 +8,7 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 import { AppImage } from '@/components/AppImage';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** The same 16:9 frame as pod and club covers, capped so a wide screen does not
  * turn the photo into a banner. mWeb twin (VenueCardMedia) uses the same ratio. */
@@ -27,6 +28,7 @@ function Arrow({
   const { onPrimary } = useThemeColors();
   return (
     <XStack
+      hitSlop={hitSlopFor(30)}
       position="absolute"
       top="50%"
       left={side === 'left' ? 8 : undefined}

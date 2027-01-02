@@ -6,6 +6,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { IconDisc } from './IconDisc';
 import type { PendingRequest } from './DeletionRequestPanel';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   pending: PendingRequest;
@@ -52,6 +53,7 @@ export function DeletionPendingNotice({
         </YStack>
       </XStack>
       <XStack
+        hitSlop={hitSlopFor(40)}
         testID="withdraw-deletion"
         role="button"
         aria-label={t('mweb.account.deletion.withdraw')}

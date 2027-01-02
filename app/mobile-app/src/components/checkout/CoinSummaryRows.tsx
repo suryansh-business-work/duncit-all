@@ -2,14 +2,15 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import type { CoinCheckoutSummary } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { COIN_GOLD_TINT } from '@/constants/coin-gold';
 import { useCoinGold } from '@/hooks/useCoins';
 import { useTranslation } from '@/hooks/useTranslation';
 
 function CoinRow({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <XStack justifyContent="space-between" alignItems="center">
-      <Text fontSize={12} color="$muted">
+    <XStack gap={spacing.sm} justifyContent="space-between" alignItems="center">
+      <Text flexShrink={1} fontSize={12} color="$muted">
         {label}
       </Text>
       <Text fontSize={12} fontWeight="700" color="$color">

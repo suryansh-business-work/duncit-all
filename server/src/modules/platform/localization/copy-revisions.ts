@@ -992,4 +992,8 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "email.venueOffer.help": [
     "Unanswered offers expire at the time above. Per-guest money is settled on the people who come, never fewer than the minimum.",
   ],
+  // A returns rule set for the whole brand now replaces a product's own window.
+  "partners.productSettings.returnWindowHint": [
+    "Buyers can ask to return this product within this many days of delivery, and the return pickup is booked through ShipRocket. 0 means the product cannot be returned.",
+  ],
 };

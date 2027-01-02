@@ -15,6 +15,7 @@ import type { HomeClub, HomePod } from '@/hooks/useHomeFeed';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { clubMetaText } from '@/utils/club-format';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   club: HomeClub;
@@ -108,6 +109,7 @@ export function ClubCard({
             <ClubPodRow pod={nextPod} hideThumb onPress={() => onOpenPod?.(nextPod)} />
           </YStack>
           <XStack
+            hitSlop={hitSlopFor(20)}
             testID={`club-card-${club.club_id}-pods`}
             role="button"
             aria-label={`${club.club_name}, ${count}`}

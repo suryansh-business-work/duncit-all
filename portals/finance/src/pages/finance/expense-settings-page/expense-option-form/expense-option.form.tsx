@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useForm, Controller, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Alert, FormControlLabel, MenuItem, Stack, Switch, TextField } from '@mui/material';
+import { Alert, FormControlLabel, FormHelperText, MenuItem, Stack, Switch, TextField } from '@mui/material';
 import { RhfTextField } from '@duncit/forms';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
@@ -100,6 +100,7 @@ export default function ExpenseOptionForm({
             />
           )}
         />
+        <FormHelperText sx={{ mt: 0 }}>{t('finance.expenseConfig.offeredAbout')}</FormHelperText>
 
         <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
           <DuncitButton onClick={onCancel} disabled={busy}>

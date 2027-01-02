@@ -4,6 +4,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useInRowGroup } from '@/components/host-manage/RowGroup';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 export type ActionIconName = keyof typeof MaterialIcons.glyphMap;
 
@@ -94,6 +95,7 @@ export function RowIconButton({
 }: Readonly<RowIconButtonProps>) {
   return (
     <XStack
+      hitSlop={hitSlopFor(40)}
       testID={testID}
       tabIndex={0}
       role="button"

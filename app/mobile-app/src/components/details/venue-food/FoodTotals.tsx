@@ -25,7 +25,12 @@ function Row({
 }: Readonly<{ label: string; value: string; strong?: boolean; testID: string }>) {
   return (
     <XStack justifyContent="space-between" gap={8}>
-      <Text fontSize={14} fontWeight={strong ? '700' : '400'} color={strong ? '$color' : '$muted'}>
+      <Text
+        flexShrink={1}
+        fontSize={14}
+        fontWeight={strong ? '700' : '400'}
+        color={strong ? '$color' : '$muted'}
+      >
         {label}
       </Text>
       {strong ? (

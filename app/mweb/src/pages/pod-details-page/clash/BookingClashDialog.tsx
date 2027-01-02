@@ -2,6 +2,7 @@ import { Link as RouterLink } from 'react-router';
 import { Alert, Dialog, DialogActions, DialogContent, DialogTitle, Link, Stack, Typography } from '@mui/material';
 import EventBusyRoundedIcon from '@mui/icons-material/EventBusyRounded';
 import { DuncitButton } from '@duncit/buttons';
+import { layout } from '@duncit/auth-tokens';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { formatDateTime, formatTime } from '../../../utils/dateFormat';
 import { podUrl } from '../../../utils/seoUrls';
@@ -53,6 +54,7 @@ export default function BookingClashDialog({ guard }: Readonly<Props>) {
                         component={RouterLink}
                         to={href}
                         variant="body2"
+                        sx={{ display: 'inline-flex', alignItems: 'center', minHeight: layout.touchTargetIos }}
                         onClick={() => answer(false)}
                         data-testid={`booking-clash-open-${pod.pod_id}`}
                       >

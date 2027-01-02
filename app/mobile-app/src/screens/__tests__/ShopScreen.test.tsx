@@ -134,6 +134,12 @@ describe('ShopScreen', () => {
     expect(mockNavigate).toHaveBeenCalledWith('ProductDetail', { productId: 'p1' });
   });
 
+  it('opens My Orders from the shop’s header', async () => {
+    await renderShop([product()]);
+    fireEvent.press(screen.getByLabelText('My Orders'));
+    expect(mockNavigate).toHaveBeenCalledWith('OrdersHistory');
+  });
+
   it('is view only with "Coming soon" until shop ordering opens', async () => {
     mockOrdering.open = false;
     try {

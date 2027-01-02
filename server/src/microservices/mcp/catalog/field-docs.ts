@@ -47,6 +47,7 @@ import { LEARNING_ASK_DOCS } from './docs/learning-ask.docs';
 import { LEARNING_DOCS } from './docs/learning.docs';
 import { MARKETING_CONSENT_DOCS } from './docs/marketing-consent.docs';
 import { LEGAL_REDRESS_DOCS } from './docs/legal-redress.docs';
+import { POD_SHOP_POLICY_DOCS } from './docs/pod-shop-policy.docs';
 import { META_ADS_DOCS } from './docs/meta-ads.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
@@ -138,6 +139,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...LEARNING_ASK_DOCS,
     ...LEARNING_DOCS,
     ...LEGAL_REDRESS_DOCS,
+    ...POD_SHOP_POLICY_DOCS,
   })
 );
 

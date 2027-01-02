@@ -8,6 +8,7 @@ import {
 import { PodFeedbackFields } from '@/components/support/PodFeedbackFields';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   podTitle: string;
@@ -82,6 +83,7 @@ export function PodFeedbackCard({
 
       <XStack gap={8} justifyContent="flex-end">
         <XStack
+          hitSlop={hitSlopFor(42)}
           pressStyle={PRESS_STYLE.control}
           testID="pod-feedback-skip"
           role="button"
@@ -101,6 +103,7 @@ export function PodFeedbackCard({
           </Text>
         </XStack>
         <XStack
+          hitSlop={hitSlopFor(42)}
           pressStyle={PRESS_STYLE.control}
           testID="pod-feedback-submit"
           role="button"

@@ -3,9 +3,10 @@ import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Stack } from '@mui/material';
 import { RhfSwitch, RhfTextField } from '@duncit/forms';
-import { GST_REGISTRATION_PCT_MAX, makeGstRegistrationSchema } from '@duncit/forms/schemas';
+import { GST_REGISTRATION_PCT_MAX, makeGstRegistrationSchema, ticketGstAdvice } from '@duncit/forms/schemas';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
+import TaxRule from '../../../../components/TaxRule';
 import WithInfo from '../../../../components/WithInfo';
 import type { GstRegistrationFormProps, GstRegistrationOutput, GstRegistrationValues } from './gst-registration.types';
 
@@ -73,6 +74,7 @@ export default function GstRegistrationForm({ values, busy, errorMessage, onSubm
             data-testid="gst-registration-rate"
           />
         </WithInfo>
+        <TaxRule rule="finance.taxRules.ticket.rule" warnings={[ticketGstAdvice(registered, pct)]} />
         {switchChange && (
           <Alert severity="warning" data-testid="gst-registration-change">
             {switchChange}

@@ -6,6 +6,7 @@ import { ProfileAvatar } from '@/components/profile/ProfileAvatar';
 import type { AccountMe } from '@/hooks/useAccount';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 import { shareProfile } from '@/utils/share';
 
 export interface AccountProfileHeaderProps {
@@ -47,6 +48,7 @@ export function AccountProfileHeader({
         ) : null}
       </YStack>
       <XStack
+        hitSlop={hitSlopFor(40)}
         testID="account-share"
         role="button"
         aria-label={t('mweb.common.shareProfile')}
@@ -63,6 +65,7 @@ export function AccountProfileHeader({
         <MaterialIcons name="share" size={18} color={color} />
       </XStack>
       <XStack
+        hitSlop={hitSlopFor(40)}
         testID="account-edit"
         role="button"
         aria-label={t('mweb.account.editProfile')}

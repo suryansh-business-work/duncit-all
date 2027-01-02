@@ -21,6 +21,7 @@ import {
   type PodShopReturn,
 } from '../orders-history-page/podShopReturns.queries';
 import OrderActionsCard from './OrderActionsCard';
+import OrderCheckoutSection from './OrderCheckoutSection';
 import OrderDetailTimeline from './OrderDetailTimeline';
 import OrderItemsSection from './OrderItemsSection';
 import OrderShipmentCard from './OrderShipmentCard';
@@ -31,8 +32,8 @@ const NO_RETURNS: readonly PodShopReturn[] = [];
 
 /**
  * My Product Orders → one order (/orders/:orderId): where it is and every scan
- * that got it there, how it reaches the buyer, what was bought and paid, its
- * cancellation / refund and returns, the invoices and a way to ask for help.
+ * that got it there, how it reaches the buyer, what was bought and paid, the
+ * checkout it was part of, its cancellation / refund and returns, the invoices and a way to ask for help.
  * Native twin: OrderDetailScreen.
  */
 export default function OrderDetailPage() {
@@ -105,6 +106,9 @@ export default function OrderDetailPage() {
         </Stack>
         <Stack sx={SECTION_SX}>
           <OrderItemsSection order={order} />
+        </Stack>
+        <Stack sx={SECTION_SX}>
+          <OrderCheckoutSection order={order} returns={returns.data?.myPodShopReturns ?? NO_RETURNS} />
         </Stack>
         {returns.error && (
           <Alert severity="warning" data-testid="order-returns-error">{t('mweb.podShopReturns.loadFailed')}</Alert>

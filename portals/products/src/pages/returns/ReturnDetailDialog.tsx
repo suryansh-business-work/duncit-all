@@ -62,6 +62,11 @@ export default function ReturnDetailDialog({ row, onClose, onChanged }: Readonly
           {fact(t('products.returns.colBuyer'), `${row.buyer_name} · ${row.buyer_email}`)}
           {fact(t('products.returns.colItems'), returnItemsText(row))}
           {fact(t('products.returns.colValue'), formatMoney(row.gross, { decimals: 2 }))}
+          {typeof row.commission_returned_on_refund === 'boolean' &&
+            fact(
+              t('products.returns.commission'),
+              t(row.commission_returned_on_refund ? 'products.returns.commissionReturned' : 'products.returns.commissionKept'),
+            )}
           {fact(t('products.returns.reason'), row.reason)}
           {row.comments && fact(t('products.returns.comments'), row.comments)}
           {row.decision_note && fact(t('products.returns.decisionNote'), row.decision_note)}

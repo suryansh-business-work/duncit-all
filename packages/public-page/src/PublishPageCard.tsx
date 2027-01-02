@@ -13,6 +13,7 @@ import PublicRounded from '@mui/icons-material/PublicRounded';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { publicPageErrorKey, type PublicPageKind } from '@duncit/utils';
+import { useHeldValue } from '@duncit/ui';
 import { PublishedLinkPanel } from './PublishedLinkPanel';
 import { PublicPageStatsPanel } from './PublicPageStatsPanel';
 import { PageTrackingRow } from './PageTrackingRow';
@@ -45,6 +46,7 @@ export function PublishPageCard({ kind, refId, title }: Readonly<PublishPageCard
     title,
     offersFood: page.insights?.offers_food === true,
   });
+  const notice = useHeldValue(actions.notice);
   const link = page.insights?.link ?? null;
 
   const body = () => {
@@ -140,11 +142,11 @@ export function PublishPageCard({ kind, refId, title }: Readonly<PublishPageCard
         anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       >
         <Alert
-          severity={actions.notice?.severity ?? 'success'}
+          severity={notice?.severity ?? 'success'}
           onClose={actions.clearNotice}
           variant="filled"
         >
-          {actions.notice?.message}
+          {notice?.message}
         </Alert>
       </Snackbar>
     </Card>

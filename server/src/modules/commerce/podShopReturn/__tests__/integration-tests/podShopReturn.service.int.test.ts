@@ -17,6 +17,7 @@ import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.m
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
 import { bookPodShopReturnPickup } from '../../podShopReturn.pickup';
+import { podShopReturnResolvers } from '../../podShopReturn.resolver';
 import { PodShopReturnModel } from '../../podShopReturn.model';
 import { podShopReturnService as svc, type ReturnActor } from '../../podShopReturn.service';
 
@@ -160,6 +161,30 @@ describe('request', () => {
     expect(mockNotify.mock.calls[0][1]).toMatchObject({ status: 'REQUESTED', status_label: expect.stringContaining('requested') });
   });
 
+  it('records the brand’s commission rule on the return it was raised under, and nothing for an unset one', async () => {
+    const brand = await EcommBrandModel.create({
+      owner_user_id: nextId(),
+      brand_name: 'Commission rule',
+      pod_shop_policy: { commission_returned_on_refund: false },
+    });
+    const { order, buyerId } = await seedOrder({}, [
+      { product_id: nextId(), name: 'Leash', qty: 1, unit_cost: 100, gross: 100, brand_id: brand._id, return_window_days: 7 },
+      { product_id: nextId(), name: 'Bowl', qty: 1, unit_cost: 200, gross: 200, brand_id: null, return_window_days: 7 },
+    ]);
+    const out = await svc.request(buyerId, {
+      order_id: String(order._id),
+      items: [
+        { ...lineOf(order, 0), qty: 1 },
+        { ...lineOf(order, 1), qty: 1 },
+      ],
+      reason: 'Damaged',
+    });
+    expect(out.find((r) => r.brand_ids.length === 1)?.commission_returned_on_refund).toBe(false);
+    expect(out.find((r) => r.brand_ids.length === 0)?.commission_returned_on_refund).toBeNull();
+    // Nothing about the money itself changes with the rule.
+    expect(out.find((r) => r.brand_ids.length === 1)?.gross).toBe(100);
+  });
+
   it('stops a second request from taking units already on a live return', async () => {
     const { order, buyerId } = await seedOrder();
     const items = [{ ...lineOf(order, 0), qty: 2 }];
@@ -168,6 +193,17 @@ describe('request', () => {
       'already being returned'
     );
     expect((await PodShopReturnModel.findOne({ order_id: order._id }))?.comments).toBe('too big');
+  });
+});
+
+describe('the commission rule on a return', () => {
+  it('is read by staff only', () => {
+    const read = podShopReturnResolvers.PodShopReturn.commission_returned_on_refund;
+    const parent = { commission_returned_on_refund: true };
+    const as = (roles: string[]) => ({ user: { id: nextId().toHexString(), roles } }) as never;
+    expect(read(parent, {}, as(['PRODUCTS_MANAGER']))).toBe(true);
+    expect(read(parent, {}, as(['USER']))).toBeNull();
+    expect(read(parent, {}, { user: null } as never)).toBeNull();
   });
 });
 

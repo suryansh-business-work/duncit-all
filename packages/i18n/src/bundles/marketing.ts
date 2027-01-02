@@ -1926,6 +1926,9 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       empty: 'Nothing waiting on you. New approvals and follow-ups will appear here.',
     },
     outreach: {
+      nameAbout: 'Only your team sees this name.',
+      descriptionAbout: 'A note on what this sequence is for.',
+      stopOnReplyAbout: 'No further step is sent to somebody who has replied.',
       title: 'Sequences',
       subtitle: 'Step-by-step outreach to your leads, stopped by a reply or an opt-out.',
       introSummary:

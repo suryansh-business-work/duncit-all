@@ -4,6 +4,7 @@ import { Text, XStack } from 'tamagui';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   filterCount: number;
@@ -20,6 +21,7 @@ export function PodHistoryToolbar({ filterCount, onFilter, onSort }: Readonly<Pr
   return (
     <XStack gap={8} alignItems="center">
       <XStack
+        hitSlop={hitSlopFor(40)}
         testID="pod-history-filter-button"
         role="button"
         tabIndex={0}

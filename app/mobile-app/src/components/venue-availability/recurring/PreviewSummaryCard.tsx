@@ -2,6 +2,7 @@ import { Text, XStack } from 'tamagui';
 import { formatMoney } from '@duncit/utils';
 import type { PreviewSummary } from '@duncit/slots';
 
+import { spacing } from '@duncit/auth-tokens';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { Translate } from '@/i18n/fallback';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -66,8 +67,8 @@ export function PreviewSummaryCard({ summary, maxAdvanceDays }: Readonly<Props>)
           </Text>
         </XStack>
       ))}
-      <XStack justifyContent="space-between" alignItems="center">
-        <Text fontSize={12} fontWeight="600" color="$muted">
+      <XStack gap={spacing.sm} justifyContent="space-between" alignItems="center">
+        <Text flexShrink={1} fontSize={12} fontWeight="600" color="$muted">
           {t('availability.recurring.preview.totalRevenue')}
         </Text>
         <Text testID="recurring-preview-revenue" fontSize={18} fontWeight="700" color="$color">

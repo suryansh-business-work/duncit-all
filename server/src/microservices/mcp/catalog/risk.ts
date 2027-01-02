@@ -207,10 +207,14 @@ const CONFIRM_FIELDS = new Set([
   'updateGstRegistration',
   // Which GST rate every new bill of each kind is charged, and Duncit's GSTIN and TAN.
   'updateGstSetup',
+  // How much TDS and TCS is held back from every partner's payout.
+  'updateTaxDeductionSettings',
   'setHostDeductions',
   'setVenueDeductions',
   'setClubAdminCommission',
   'setBrandCommission',
+  // What buyers are charged for delivery, and what they may send back.
+  'saveBrandPodShopPolicy',
   // Powers handed to a person.
   'assignUserRoles',
   'addUserRole',

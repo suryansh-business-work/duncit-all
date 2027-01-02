@@ -131,6 +131,7 @@ export default function TimeSourceSection({ onToast }: Readonly<Props>) {
             <TextField
               select
               label={t('admin.settings.timeZone')}
+              helperText={t('admin.settings.timeZoneAbout')}
               value={TIME_ZONES.includes(zone) ? zone : '__custom__'}
               onChange={(e) => setZone(e.target.value === '__custom__' ? zone : e.target.value)}
               fullWidth

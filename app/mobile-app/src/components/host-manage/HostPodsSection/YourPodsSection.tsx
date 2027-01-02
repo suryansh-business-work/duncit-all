@@ -5,6 +5,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import type { HostPod } from '@/hooks/useHostPods';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 import {
   DEFAULT_HOST_PODS_FILTERS,
   activeHostFilterCount,
@@ -46,6 +47,7 @@ export function YourPodsSection({ pods, isLoading, notice, onOpen, onActions }: 
     <YStack gap={12} testID="host-pods-section">
       <HostSectionHeader title={t('mweb.common.yourPods')} count={visible.length}>
         <XStack
+          hitSlop={hitSlopFor(36)}
           testID="host-pods-filter-open"
           tabIndex={0}
           role="button"

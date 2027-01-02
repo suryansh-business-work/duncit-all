@@ -4,6 +4,7 @@ import { Input, Text, XStack, YStack } from 'tamagui';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface YearPickerProps {
   testID: string;
@@ -62,6 +63,7 @@ export function YearPicker({
             const selected = y === selectedYear;
             return (
               <YStack
+                hitSlop={hitSlopFor(32)}
                 pressStyle={PRESS_STYLE.control}
                 key={y}
                 testID={`${testID}-year-${y}`}

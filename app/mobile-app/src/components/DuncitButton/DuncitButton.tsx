@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Spinner, Text, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   buttonSpec,
   PRESS_STYLE,
@@ -104,7 +105,10 @@ export function DuncitButton({
       justifyContent="center"
       gap={spec.gap}
       width={spec.width}
-      height={spec.height}
+      // A floor, not a fixed height: a label that wraps (a narrow screen, a
+      // large font) grows the button instead of spilling out of it.
+      minHeight={spec.height}
+      paddingVertical={spacing.xs}
       paddingHorizontal={spec.paddingHorizontal}
       borderRadius={radius ?? spec.borderRadius}
       borderWidth={spec.borderWidth}
@@ -124,7 +128,13 @@ export function DuncitButton({
       ) : (
         <>
           {icon}
-          <Text color={spec.color} fontSize={spec.fontSize} fontWeight="600">
+          <Text
+            color={spec.color}
+            fontSize={spec.fontSize}
+            fontWeight="600"
+            flexShrink={1}
+            textAlign="center"
+          >
             {label}
           </Text>
           {iconAfter}

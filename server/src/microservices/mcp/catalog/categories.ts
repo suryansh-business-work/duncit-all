@@ -228,6 +228,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   hostRequestTypeDefs: 'hosts',
 
   financeTypeDefs: 'finance',
+  taxDeductionTypeDefs: 'finance',
   paymentTypeDefs: 'finance',
   bookingTermsTypeDefs: 'finance',
   failedPaymentTypeDefs: 'finance',
@@ -264,6 +265,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   productOrderTypeDefs: 'partner-brand',
   productCartTypeDefs: 'partner-brand',
   podShopReturnTypeDefs: 'partner-brand',
+  podShopPolicyTypeDefs: 'partner-brand',
   catalogDeletionTypeDefs: 'partner-brand',
   brandPickupLocationTypeDefs: 'partner-brand',
   ecommBrandTypeDefs: 'partner-brand',

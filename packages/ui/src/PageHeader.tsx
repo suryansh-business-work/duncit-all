@@ -38,7 +38,7 @@ export function PageHeader({ title, subtitle, actions, icon, titleVariant = 'h5'
     <Box sx={{ minWidth: 0 }}>
       {/* The page's one h1 whatever size it is drawn at: the variant is how it
           looks, the element is what a screen reader navigates by (WCAG 1.3.1). */}
-      <Typography variant={titleVariant} component="h1" data-testid="page-header-title" sx={{ fontWeight: titleWeight }}>
+      <Typography variant={titleVariant} component="h1" data-testid="page-header-title" sx={{ fontWeight: titleWeight, overflowWrap: 'anywhere' }}>
         {title}
       </Typography>
       {subtitle != null && (

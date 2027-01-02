@@ -74,6 +74,13 @@ describe('NotifyHost', () => {
     expect(document.querySelector('.MuiSnackbar-root')).not.toBeInTheDocument();
   });
 
+  it('ignores a message of spaces, so no bar opens with only its button', () => {
+    render(<NotifyHost />);
+    fire({ message: '   ', severity: 'error', action: { label: 'Fix', onClick: vi.fn() } });
+    fire({ severity: 'error' });
+    expect(document.querySelector('.MuiSnackbar-root')).not.toBeInTheDocument();
+  });
+
   it('ignores events with no detail', () => {
     render(<NotifyHost />);
     fire(undefined);

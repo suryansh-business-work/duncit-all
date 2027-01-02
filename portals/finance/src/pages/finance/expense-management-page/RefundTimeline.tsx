@@ -93,7 +93,7 @@ export default function RefundTimeline({ expense, onAdd, onRemove }: Readonly<Pr
       }}>
         Record a refund (max ₹{remaining.toFixed(2)})
       </Typography>
-      <Stack direction="row" spacing={1}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
         <DatePicker label={t('finance.expenseManagement.refundDate')} value={date} onChange={setDate} slotProps={{ textField: { size: 'small', fullWidth: true } }} />
         <TextField label={t('finance.common.amount')} required size="small" type="number" value={amount} onChange={(e) => setAmount(e.target.value)} sx={{ width: 160 }} slotProps={{
           input: { startAdornment: <InputAdornment position="start">₹</InputAdornment> }

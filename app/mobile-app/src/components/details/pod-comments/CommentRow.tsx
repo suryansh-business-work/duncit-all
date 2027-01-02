@@ -10,6 +10,7 @@ import type { PodComment } from '@/hooks/useDetails';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 function relativeTime(iso: string): string {
   const date = new Date(iso);
@@ -116,6 +117,7 @@ export function CommentRow({
         </Text>
       </YStack>
       <XStack
+        hitSlop={hitSlopFor(20)}
         testID={`comment-like-${comment.id}`}
         role="button"
         tabIndex={0}

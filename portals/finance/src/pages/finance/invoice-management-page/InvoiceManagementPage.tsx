@@ -7,6 +7,7 @@ import {
   CardContent,
   CircularProgress,
   FormControlLabel,
+  FormHelperText,
   Stack,
   Switch,
   Typography,
@@ -116,6 +117,7 @@ export default function InvoiceManagementPage() {
                   control={<Switch checked={dummyMode} onChange={(e) => setDummyMode(e.target.checked)} />}
                   label={dummyMode ? 'Dummy payment mode (no live charges)' : 'Live payment mode (Razorpay)'}
                 />
+                <FormHelperText>{t('finance.invoiceHints.paymentMode')}</FormHelperText>
               </CardContent>
             </Card>
           </Stack>

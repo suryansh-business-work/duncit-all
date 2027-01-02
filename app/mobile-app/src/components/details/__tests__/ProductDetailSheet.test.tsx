@@ -316,6 +316,43 @@ describe('ProductDetailSheet', () => {
   });
 });
 
+describe('Pod Shop terms', () => {
+  const terms = {
+    returnable: true,
+    return_window_days: 7,
+    ships: true,
+    delivery_fee: 40,
+    free_delivery_above: null,
+  };
+
+  it('says under a pod product whether it can be returned and what delivery costs', () => {
+    const pod = {
+      products_enabled: true,
+      product_requests: [
+        { product_id: 'pr1', product_name: 'Drum sticks', available_count: 5, unit_cost: 200, pod_shop_terms: terms },
+      ],
+    } as never;
+    renderWithProviders(<PodShop pod={pod} selectedProducts={{}} onSelectionChange={jest.fn()} />);
+    expect(screen.getByTestId('pod-shop-terms-pr1')).toHaveTextContent(/7.*₹40/);
+  });
+
+  it('tells the sheet buyer the delivery charge and the seller before adding', async () => {
+    mockRequest.mockResolvedValue({
+      publicInventoryProduct: product({
+        pod_shop_terms: {
+          ...terms,
+          country_of_origin: 'India',
+          seller: { business_name: 'Acme Goods LLP', address: '', gstin: '', phone: '', email: '', website: '' },
+        },
+      }),
+    });
+    renderWithProviders(<ProductDetailSheet productId="pr1" onClose={jest.fn()} />);
+    await waitFor(() => expect(screen.getByTestId('product-seller-info')).toBeOnTheScreen());
+    expect(screen.getByTestId('product-seller-delivery')).toHaveTextContent(/40/);
+    expect(screen.getByTestId('product-seller-seller')).toHaveTextContent(/Acme Goods LLP/);
+  });
+});
+
 describe('PodShop → ProductDetailSheet', () => {
   const podWith = () =>
     ({

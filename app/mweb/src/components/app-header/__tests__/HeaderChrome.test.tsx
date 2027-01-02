@@ -140,6 +140,12 @@ describe('HeaderToast', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the title and body written while it fades out', () => {
+    const { rerender } = render(<HeaderToast toast={{ title: 'Hi', body: 'There' }} onClose={vi.fn()} />);
+    rerender(<HeaderToast toast={null} onClose={vi.fn()} />);
+    expect(screen.getByTestId('header-toast-alert')).toHaveTextContent('HiThere');
+  });
+
   it('renders nothing while there is no toast', () => {
     render(<HeaderToast toast={null} onClose={vi.fn()} />);
     expect(screen.queryByTestId('header-toast-alert')).not.toBeInTheDocument();

@@ -6,6 +6,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { formatRelative } from '@/utils/date-format';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   comment: PodIdeaComment;
@@ -50,6 +51,7 @@ export function IdeaCommentRow({ comment, canDelete, onDelete }: Readonly<Props>
       </YStack>
       {canDelete ? (
         <XStack
+          hitSlop={hitSlopFor(26)}
           testID={`idea-comment-delete-${comment.id}`}
           role="button"
           tabIndex={0}

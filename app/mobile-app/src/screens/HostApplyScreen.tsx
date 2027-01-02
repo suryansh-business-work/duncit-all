@@ -16,6 +16,7 @@ import { useGoBack } from '@/hooks/useGoBack';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** Host applies to host in a new category: category → survey → request submitted. */
 export function HostApplyScreen() {
@@ -48,6 +49,7 @@ export function HostApplyScreen() {
         ) : null}
         <XStack alignItems="center" gap={12} paddingHorizontal={spacing.screen} paddingVertical={8}>
           <XStack
+            hitSlop={hitSlopFor(40)}
             testID="host-apply-back"
             tabIndex={0}
             role="button"

@@ -7,6 +7,7 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   title: string;
@@ -73,6 +74,7 @@ export function InsightCard({
         </Text>
         {info ? (
           <XStack
+            hitSlop={hitSlopFor(36)}
             testID={`${testID}-info`}
             tabIndex={0}
             role="button"

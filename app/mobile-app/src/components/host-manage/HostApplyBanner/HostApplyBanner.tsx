@@ -13,6 +13,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /**
  * Host Studio card inviting an approved host to apply to host in another
@@ -73,6 +74,7 @@ export function HostApplyBanner() {
         </XStack>
       ) : (
         <XStack
+          hitSlop={hitSlopFor(40)}
           testID="host-apply-cta"
           tabIndex={0}
           role="button"

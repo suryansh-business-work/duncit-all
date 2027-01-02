@@ -6,6 +6,7 @@ import SupportAgentIcon from '@mui/icons-material/SupportAgent';
 import SupportForm, { toContactInput, type SupportFormValues } from '../../forms/support';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
+import { useHeldValue } from '@duncit/ui';
 
 const SUPPORT_PAGE = gql`
   query PartnerSupportPage {
@@ -24,6 +25,7 @@ export default function SupportPage() {
   const { data, loading: loadingAccount } = useQuery<any>(SUPPORT_PAGE, { fetchPolicy: 'cache-first' });
   const [submitSupport, { loading }] = useMutation<any>(SUBMIT_SUPPORT);
   const [message, setMessage] = useState<string | null>(null);
+  const shownMessage = useHeldValue(message);
   const [error, setError] = useState<string | null>(null);
   const me = data?.me;
   const name = me?.full_name || [me?.first_name, me?.last_name].filter(Boolean).join(' ');
@@ -75,7 +77,7 @@ export default function SupportPage() {
         </CardContent>
       </Card>
       <Snackbar open={!!message} autoHideDuration={5000} onClose={() => setMessage(null)}>
-        <Alert severity="success" onClose={() => setMessage(null)}>{message}</Alert>
+        <Alert severity="success" onClose={() => setMessage(null)}>{shownMessage}</Alert>
       </Snackbar>
     </Stack>
   );

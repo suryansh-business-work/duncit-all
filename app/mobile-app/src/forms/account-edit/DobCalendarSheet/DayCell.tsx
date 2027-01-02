@@ -2,6 +2,8 @@ import { Text, YStack } from 'tamagui';
 
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { hitSlopFor } from '@/utils/hit-slop';
+
 /** Day cell — hoisted to module scope (S6478). */
 export function DayCell({
   testID,
@@ -22,6 +24,7 @@ export function DayCell({
   const ink = selected ? '$onPrimary' : '$color';
   return (
     <YStack
+      hitSlop={hitSlopFor(38)}
       pressStyle={PRESS_STYLE.surface}
       testID={testID}
       role="radio"

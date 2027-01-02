@@ -88,7 +88,7 @@ export default function PlanFormDialog({
               minRows={2}
               size="small"
             />
-            <Stack direction="row" spacing={2}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
               <RhfTextField
                 control={control}
                 name="price_label"
@@ -104,7 +104,7 @@ export default function PlanFormDialog({
                 size="small"
               />
             </Stack>
-            <Stack direction="row" spacing={2}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
               <RhfTextField
                 control={control}
                 name="badge_label"
@@ -121,7 +121,7 @@ export default function PlanFormDialog({
                 size="small"
               />
             </Stack>
-            <Stack direction="row" spacing={2}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
               <RhfTextField
                 control={control}
                 name="cta_label"

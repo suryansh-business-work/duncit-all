@@ -134,6 +134,9 @@ const TAN = /^[A-Z]{4}\d{5}[A-Z]$/;
 
 /** GST SAC — 6 digits starting 99. See regex.mjs. */
 const SAC_CODE = /^99\d{4}$/;
+
+/** Characters of a tax invoice serial number. See regex.mjs. */
+const INVOICE_SERIAL_CHARS = /^[A-Za-z0-9/-]*$/;
 /** The name on a bank account. See regex.mjs. */
 const ACCOUNT_HOLDER_NAME = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
 
@@ -348,6 +351,7 @@ module.exports = {
   PAN,
   TAN,
   SAC_CODE,
+  INVOICE_SERIAL_CHARS,
   ACCOUNT_HOLDER_NAME,
   AADHAAR,
   DRIVING_LICENCE,

@@ -3,6 +3,7 @@ import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   title: string;
@@ -27,6 +28,7 @@ function MonthArrow({ testID, label, enabled, icon, onPress }: Readonly<ArrowPro
   const { color: ink } = useThemeColors();
   return (
     <XStack
+      hitSlop={hitSlopFor(40)}
       testID={testID}
       role="button"
       aria-label={label}

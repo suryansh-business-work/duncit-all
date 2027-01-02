@@ -28,7 +28,7 @@ export default function PayEditor({ control, currencyLabel }: Readonly<{ control
                   <DeleteOutlinedIcon />
                 </DuncitIconButton>
               </Stack>
-              <Stack direction="row" spacing={1}>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
                 <RhfTextField select control={control} name={`pay.${index}.kind`} label={t('hr.teamStructure.pay.kind')} size="small">
                   {PAY_KINDS.map((k) => (
                     <MenuItem key={k} value={k}>{t(`hr.teamStructure.pay.kinds.${k}`)}</MenuItem>
@@ -40,7 +40,7 @@ export default function PayEditor({ control, currencyLabel }: Readonly<{ control
                   ))}
                 </RhfTextField>
               </Stack>
-              <Stack direction="row" spacing={1}>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
                 <RhfTextField
                   control={control}
                   name={`pay.${index}.amount`}

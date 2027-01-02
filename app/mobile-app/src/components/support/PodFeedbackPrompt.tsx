@@ -16,6 +16,7 @@ import { useKeyboardInset } from '@/hooks/useKeyboardInset';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** Scrim padding — the bottom edge also has to clear the on-screen keyboard. */
 const SCRIM_PADDING = 24;
@@ -140,6 +141,7 @@ export function PodFeedbackPrompt() {
 
           <XStack gap={8} justifyContent="flex-end">
             <XStack
+              hitSlop={hitSlopFor(42)}
               pressStyle={PRESS_STYLE.control}
               testID="pod-feedback-skip"
               role="button"
@@ -159,6 +161,7 @@ export function PodFeedbackPrompt() {
               </Text>
             </XStack>
             <XStack
+              hitSlop={hitSlopFor(42)}
               pressStyle={PRESS_STYLE.control}
               testID="pod-feedback-submit"
               role="button"

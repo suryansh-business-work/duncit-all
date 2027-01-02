@@ -6,6 +6,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 const SCOPES: ContactsScope[] = ['all', 'nearby', 'invite'];
 
@@ -34,6 +35,7 @@ export function ContactsFilters({ scope, onScope, search, onSearch }: Readonly<P
           const selected = scope === value;
           return (
             <XStack
+              hitSlop={hitSlopFor(40)}
               key={value}
               testID={`contacts-scope-${value}`}
               role="tab"

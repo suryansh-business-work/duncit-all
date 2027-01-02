@@ -6,6 +6,7 @@ import type { PodIdea } from '@/hooks/usePodIdeas';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
 
@@ -32,6 +33,7 @@ function CountAction({
 }: Readonly<CountProps>) {
   return (
     <XStack
+      hitSlop={hitSlopFor(20)}
       testID={testID}
       role="button"
       tabIndex={0}

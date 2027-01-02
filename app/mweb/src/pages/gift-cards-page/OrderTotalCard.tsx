@@ -2,6 +2,7 @@ import { Card, Divider, Stack, Typography } from '@mui/material';
 import { formatMoney } from '@duncit/utils';
 import type { GiftCardPurchaseTotals } from '@duncit/forms/schemas';
 import { useTranslation } from '../../i18n/useTranslation';
+import { AMOUNT_SX } from '../../utils/lineSx';
 
 interface Row {
   testId: string;
@@ -12,9 +13,9 @@ interface Row {
 
 function TotalRow({ testId, label, value, bold = false }: Readonly<Row>) {
   return (
-    <Stack data-testid={testId} direction="row" sx={{ justifyContent: 'space-between' }}>
+    <Stack data-testid={testId} direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
       <Typography sx={{ fontWeight: bold ? 700 : 500, color: bold ? 'text.primary' : 'text.secondary' }}>{label}</Typography>
-      <Typography data-testid={`${testId}-value`} sx={{ fontWeight: bold ? 700 : 600 }}>
+      <Typography data-testid={`${testId}-value`} sx={{ ...AMOUNT_SX, fontWeight: bold ? 700 : 600 }}>
         {value}
       </Typography>
     </Stack>

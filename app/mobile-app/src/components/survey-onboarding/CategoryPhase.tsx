@@ -10,6 +10,7 @@ import { type CategoryOption } from '@/graphql/onboarding-survey';
 import type { CategoryLabels, Scope } from './useOnboardingFlow';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { LoadingIndicator } from '@/components/LoadingIndicator/LoadingIndicator';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 const EMPTY_SCOPE: Scope = { super_category_id: '', category_id: '', sub_category_id: '' };
 
@@ -94,6 +95,7 @@ export function CategoryPhase({
             const heldDisabled = disabledSet.has(c.id);
             return (
               <XStack
+                hitSlop={hitSlopFor(40)}
                 key={c.id}
                 testID={`cat-${c.id}`}
                 role="radio"

@@ -877,6 +877,9 @@ export const LOYALTY_BUNDLE: NestedCatalogue = {
       addressSaved: 'Address updated',
     },
     giftSettings: {
+      physicalAbout: 'Buyers can order printed cards that are couriered to them.',
+      maxQuantityAbout: 'The most cards one order can hold.',
+      parcelAbout: 'Used by the courier to price the packed envelope.',
       title: 'Gift Card Settings',
       deliveryTitle: 'Quantity and delivery',
       deliveryBody:

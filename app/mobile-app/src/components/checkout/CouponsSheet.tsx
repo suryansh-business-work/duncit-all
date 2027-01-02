@@ -10,6 +10,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AvailableCoupon } from '@/hooks/useCheckout';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** The coupon's minimum order as the sheet has always printed it — symbol then
  * amount, hoisted so the row below never nests one template inside another. */
@@ -60,6 +61,7 @@ export function CouponsSheet({ open, coupons, currency, onClose, onPick }: Reado
                     {t('mweb.checkout.couponsTitle')}
                   </Text>
                   <XStack
+                    hitSlop={hitSlopFor(22)}
                     testID="coupons-sheet-close"
                     role="button"
                     tabIndex={0}

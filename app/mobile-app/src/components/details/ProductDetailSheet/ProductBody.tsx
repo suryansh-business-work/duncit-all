@@ -4,6 +4,7 @@ import { productTermRows } from '@duncit/utils';
 
 import { ProductQuantityBar } from '@/components/details/ProductQuantityBar';
 import { ProductReviews } from '@/components/details/ProductReviews';
+import { ProductSellerInfo } from '@/components/product-page/ProductSellerInfo';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formatDate } from '@/utils/date-format';
@@ -107,6 +108,7 @@ export function ProductBody({
             description={description || t('mweb.productDetailPage.noDescription')}
             specs={specs}
           />
+          <ProductSellerInfo terms={product.pod_shop_terms} withDelivery />
           {notice}
           <ProductReviews productId={product.id} />
         </YStack>

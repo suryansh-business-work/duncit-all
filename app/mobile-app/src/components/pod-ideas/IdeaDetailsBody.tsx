@@ -8,6 +8,7 @@ import { formatRelative } from '@/utils/date-format';
 import { IdeaCommentRow } from './IdeaCommentRow';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   idea: PodIdeaDetail;
@@ -58,6 +59,7 @@ export function IdeaDetailsBody({ idea, myId, onToggleLike, onDeleteComment }: R
 
       <XStack alignItems="center" gap={18} paddingVertical={14}>
         <XStack
+          hitSlop={hitSlopFor(20)}
           testID="idea-details-like"
           role="button"
           tabIndex={0}

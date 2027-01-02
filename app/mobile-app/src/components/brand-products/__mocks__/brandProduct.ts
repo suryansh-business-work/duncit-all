@@ -47,6 +47,8 @@ export const PRODUCT = {
   low_stock_alert: 5,
   notify_low_stock: false,
   return_window_days: 7,
+  country_of_origin: '',
+  importer_details: '',
   unit_cost: 499,
   commission_pct: 15,
   delivery_target: ProductListingDeliveryTarget.Shiprocket,

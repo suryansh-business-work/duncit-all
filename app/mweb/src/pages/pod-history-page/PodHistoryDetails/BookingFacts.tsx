@@ -1,7 +1,7 @@
 import { Box, Link, Stack, Typography } from '@mui/material';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import { ambientDateFormatter } from '@duncit/app-settings';
-import { spacing } from '@duncit/auth-tokens';
+import { layout, spacing } from '@duncit/auth-tokens';
 import { formatMoney, mapDirectionsUrl } from '@duncit/utils';
 import { useDateFormat } from '../../../utils/dateFormat';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -19,11 +19,11 @@ interface Props {
   past: boolean;
 }
 
-function Fact({ label, value, testId }: Readonly<{ label: string; value: string; testId?: string }>) {
+function Fact({ label, value, grow, testId }: Readonly<{ label: string; value: string; grow: number; testId?: string }>) {
   return (
-    <Box data-testid={testId}>
+    <Box data-testid={testId} sx={{ flexGrow: grow }}>
       <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>{label}</Typography>
-      <Typography sx={{ fontSize: 15, fontWeight: 700 }}>{value}</Typography>
+      <Typography sx={{ fontSize: 15, fontWeight: 700, whiteSpace: 'nowrap' }}>{value}</Typography>
     </Box>
   );
 }
@@ -51,23 +51,27 @@ export default function BookingFacts({ item, ticket, payment, dateText, priceCap
 
   return (
     <>
+      {/* Four across when they fit; a narrow screen or a large font moves the
+          last ones down rather than breaking a price over two lines. */}
       <Box
         sx={{
-          display: 'grid',
-          gridTemplateColumns: '1.2fr 1fr 0.7fr 0.8fr',
+          display: 'flex',
+          flexWrap: 'wrap',
           gap: `${spacing.sm}px`,
           mt: '14px',
         }}
       >
         <Fact
+          grow={1.2}
           testId="ph-summary-date"
           label={t('mweb.podHistory.dateLabel')}
           value={when ? formatter.formatPattern(when, 'EEE, d MMM') : dateText}
         />
-        <Fact label={t('mweb.podHistory.timeLabel')} value={when ? formatTime(when) : '—'} />
-        <Fact label={t('mweb.podHistory.seatsLabel')} value={String(item.seats ?? 1)} />
+        <Fact grow={1} label={t('mweb.podHistory.timeLabel')} value={when ? formatTime(when) : '—'} />
+        <Fact grow={0.7} label={t('mweb.podHistory.seatsLabel')} value={String(item.seats ?? 1)} />
         {payment ? (
           <Fact
+            grow={0.8}
             testId="ph-summary-price"
             label={t('mweb.podHistory.paidLabel')}
             value={formatMoney(payment.total, {
@@ -75,7 +79,7 @@ export default function BookingFacts({ item, ticket, payment, dateText, priceCap
             })}
           />
         ) : (
-          <Fact testId="ph-summary-price" label={t('mweb.podHistory.priceLabel')} value={priceCaption} />
+          <Fact grow={0.8} testId="ph-summary-price" label={t('mweb.podHistory.priceLabel')} value={priceCaption} />
         )}
       </Box>
       {place && (
@@ -97,7 +101,13 @@ export default function BookingFacts({ item, ticket, payment, dateText, priceCap
               rel="noopener noreferrer"
               underline="none"
               data-testid="ph-map"
-              sx={{ fontWeight: 700, fontSize: 14, minHeight: 24 }}
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                minHeight: layout.touchTargetIos,
+                fontWeight: 700,
+                fontSize: 14,
+              }}
             >
               {t('mweb.podHistory.mapLink')}
             </Link>

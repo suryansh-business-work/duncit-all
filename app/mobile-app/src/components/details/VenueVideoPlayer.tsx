@@ -7,6 +7,7 @@ import type { FileVideo, VenueVideo, YoutubeVideo } from '@duncit/forms/schemas'
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 interface Props {
   video: VenueVideo;
@@ -48,6 +49,7 @@ function YoutubePlayer({
         color="$primary"
         onPress={() => fireAndForget(Linking.openURL(video.watchUrl))}
         testID={`${testID}-open`}
+        {...TEXT_TARGET}
       >
         {t('mweb.venueFood.watchOnYoutube')}
       </Text>

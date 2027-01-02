@@ -9,6 +9,7 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 const ID = 'public-profile-actions';
 
@@ -28,6 +29,7 @@ export function ProfileActionsTrigger({ open, busy, busyLabel, onPress }: Readon
   const { color } = useThemeColors();
   return (
     <XStack
+      hitSlop={hitSlopFor(40)}
       testID={`${ID}-trigger`}
       role="button"
       tabIndex={0}

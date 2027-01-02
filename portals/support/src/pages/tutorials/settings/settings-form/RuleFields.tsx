@@ -27,7 +27,7 @@ export default function RuleFields({ control }: Readonly<Props>) {
           <Grid size={{ xs: 12, sm: 6 }}>
             <RhfTextField
               control={control}
-              name="max_video_mb"
+              name="max_video_mb" hint={t('support.tutorialSettings.maxMbAbout')}
               type="number"
               label={t('support.tutorialSettings.fieldMaxMb')}
               slotProps={{ htmlInput: { min: 1, max: MAX_VIDEO_MB, 'data-testid': 'tutorial-settings-max-mb' } }}
@@ -36,7 +36,7 @@ export default function RuleFields({ control }: Readonly<Props>) {
           <Grid size={{ xs: 12, sm: 6 }}>
             <RhfSelect
               control={control}
-              name="allowed_video_formats"
+              name="allowed_video_formats" hint={t('support.tutorialSettings.formatsAbout')}
               multiple
               options={FORMAT_OPTIONS}
               label={t('support.tutorialSettings.fieldFormats')}
@@ -45,7 +45,7 @@ export default function RuleFields({ control }: Readonly<Props>) {
           <Grid size={{ xs: 12, sm: 6 }}>
             <RhfTextField
               control={control}
-              name="min_duration_sec"
+              name="min_duration_sec" hint={t('support.tutorialSettings.minLengthAbout')}
               type="number"
               label={t('support.tutorialSettings.fieldMinLength')}
               slotProps={{ htmlInput: { min: 0, max: MAX_LENGTH_SEC, 'data-testid': 'tutorial-settings-min-length' } }}
@@ -54,16 +54,16 @@ export default function RuleFields({ control }: Readonly<Props>) {
           <Grid size={{ xs: 12, sm: 6 }}>
             <RhfTextField
               control={control}
-              name="max_duration_sec"
+              name="max_duration_sec" hint={t('support.tutorialSettings.maxLengthAbout')}
               type="number"
               label={t('support.tutorialSettings.fieldMaxLength')}
               slotProps={{ htmlInput: { min: 1, max: MAX_LENGTH_SEC, 'data-testid': 'tutorial-settings-max-length' } }}
             />
           </Grid>
         </Grid>
-        <RhfSwitch control={control} name="require_vertical" label={t('support.tutorialSettings.fieldVertical')} />
-        <RhfSwitch control={control} name="require_thumbnail" label={t('support.tutorialSettings.fieldNeedThumbnail')} />
-        <RhfSwitch control={control} name="require_description" label={t('support.tutorialSettings.fieldNeedDescription')} />
+        <RhfSwitch control={control} name="require_vertical" hint={t('support.tutorialSettings.verticalAbout')} label={t('support.tutorialSettings.fieldVertical')} />
+        <RhfSwitch control={control} name="require_thumbnail" hint={t('support.tutorialSettings.thumbnailAbout')} label={t('support.tutorialSettings.fieldNeedThumbnail')} />
+        <RhfSwitch control={control} name="require_description" hint={t('support.tutorialSettings.descriptionAbout')} label={t('support.tutorialSettings.fieldNeedDescription')} />
       </Stack>
     </SectionCard>
   );

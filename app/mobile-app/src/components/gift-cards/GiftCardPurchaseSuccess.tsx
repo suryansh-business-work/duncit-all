@@ -13,6 +13,7 @@ import { formatMoney } from '@/utils/checkout-math';
 import { formatDateTime } from '@/utils/date-format';
 import { toErrorMessage } from '@/utils/errors';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { spacing } from '@duncit/auth-tokens';
 
 interface Props {
   payment: NonNullable<GiftCardPayment>;
@@ -116,7 +117,8 @@ export function GiftCardPurchaseSuccess({
           alignItems="center"
           justifyContent="center"
           gap={8}
-          height={52}
+          minHeight={52}
+          paddingVertical={spacing.xs}
           borderRadius={999}
           borderWidth={1}
           borderColor="$borderColor"
@@ -128,7 +130,7 @@ export function GiftCardPurchaseSuccess({
           ) : (
             <MaterialIcons name="download" size={18} color={ink} />
           )}
-          <Text fontSize={15} fontWeight="600" color="$color">
+          <Text flexShrink={1} textAlign="center" fontSize={15} fontWeight="600" color="$color">
             {busy ? t('mweb.checkout.preparing') : invoiceLabel}
           </Text>
         </XStack>

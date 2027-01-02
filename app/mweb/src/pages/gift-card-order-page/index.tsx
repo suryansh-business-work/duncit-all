@@ -10,14 +10,15 @@ import OrderStatusChip from './OrderStatusChip';
 import OrderProgress from './OrderProgress';
 import OrderTrackingCard from './OrderTrackingCard';
 import { MY_GIFT_CARD_ORDER, type GiftCardOrder } from './queries';
+import { AMOUNT_SX, LONG_VALUE_SX } from '../../utils/lineSx';
 
-function Line({ label, value, testId, bold = false }: Readonly<{ label: string; value: string; testId: string; bold?: boolean }>) {
+function Line({ label, value, testId, bold = false, long = false }: Readonly<{ label: string; value: string; testId: string; bold?: boolean; long?: boolean }>) {
   return (
-    <Stack data-testid={testId} direction="row" sx={{ justifyContent: 'space-between' }}>
+    <Stack data-testid={testId} direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
       <Typography variant="body2" sx={{ color: bold ? 'text.primary' : 'text.secondary', fontWeight: bold ? 700 : 500 }}>
         {label}
       </Typography>
-      <Typography variant="body2" sx={{ fontWeight: bold ? 700 : 600 }}>
+      <Typography variant="body2" sx={{ ...(long ? LONG_VALUE_SX : AMOUNT_SX), fontWeight: bold ? 700 : 600 }}>
         {value}
       </Typography>
     </Stack>
@@ -93,7 +94,7 @@ export default function GiftCardOrderPage() {
                 <Line testId="gift-card-order-cards" label={t('mweb.giftCards.totalCards', { vars: { n: order.quantity, amount: money(order.amount) } })} value={money(order.cards_value)} />
                 {order.shipping_fee > 0 && <Line testId="gift-card-order-fee" label={t('mweb.giftCards.totalDelivery')} value={money(order.shipping_fee)} />}
                 <Line testId="gift-card-order-total" bold label={t('mweb.giftCards.checkoutTotal')} value={money(order.total)} />
-                {order.recipient_email && <Line testId="gift-card-order-sent-to" label={t('mweb.giftCards.sentTo')} value={order.recipient_email} />}
+                {order.recipient_email && <Line long testId="gift-card-order-sent-to" label={t('mweb.giftCards.sentTo')} value={order.recipient_email} />}
               </Stack>
             </Card>
             {order.delivery_mode === 'PHYSICAL' && <OrderTrackingCard order={order} />}

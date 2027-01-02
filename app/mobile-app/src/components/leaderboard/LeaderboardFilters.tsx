@@ -12,6 +12,7 @@ import {
 } from '@duncit/utils';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 type ChipTone = '$onPrimary' | '$color';
 
@@ -36,6 +37,7 @@ export function FilterChip({
   const rest = segment ? 'transparent' : '$surface';
   return (
     <XStack
+      hitSlop={hitSlopFor(36)}
       testID={testID}
       role="tab"
       aria-label={label}

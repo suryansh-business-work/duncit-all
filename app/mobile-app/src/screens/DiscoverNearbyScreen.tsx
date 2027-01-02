@@ -18,6 +18,7 @@ import { useNearbyCentre } from '@/hooks/useNearbyCentre';
 import { useNearbyPods } from '@/hooks/useNearbyPods';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /**
  * Discover pods near you: a radar while it finds the member and the pods, then
@@ -112,6 +113,7 @@ export function DiscoverNearbyScreen() {
       testID="discover-nearby-screen"
       right={
         <XStack
+          hitSlop={hitSlopFor(40)}
           testID="nearby-filter-open"
           role="button"
           aria-label={filterLabel}

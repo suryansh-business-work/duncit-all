@@ -8,6 +8,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formatDateTime, formatTime } from '@/utils/date-format';
 import type { BookingClashGuard } from '@/screens/PodDetailsScreen/useBookingClashGuard';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 interface Props {
   guard: Pick<BookingClashGuard, 'pods' | 'answer'>;
@@ -84,6 +85,7 @@ export function BookingClashDialog({ guard, onOpenPod }: Readonly<Props>) {
                     cancel();
                     onOpenPod(pod.club_slug, pod.pod_slug);
                   }}
+                  {...TEXT_TARGET}
                 >
                   {t('mweb.bookingClash.openPod')}
                 </Text>

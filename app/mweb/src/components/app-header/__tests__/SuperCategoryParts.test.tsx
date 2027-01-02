@@ -206,6 +206,9 @@ describe('useHeaderPushNotifications', () => {
     act(() => listeners[0]({ data: { type: 'PUSH_RECEIVED', payload: {} } } as MessageEvent));
     await waitFor(() => expect(refetch).toHaveBeenCalled());
     expect(result.current.toast).not.toBeNull();
+    // A push with a blank title still names who it is from: never an empty toast.
+    act(() => listeners[0]({ data: { type: 'PUSH_RECEIVED', payload: { title: '  ' } } } as MessageEvent));
+    expect(result.current.toast).toEqual({ title: 'Duncit', body: '' });
     unmount();
     Reflect.deleteProperty(navigator, 'serviceWorker');
   });

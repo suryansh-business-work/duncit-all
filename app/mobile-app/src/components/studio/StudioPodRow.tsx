@@ -11,6 +11,7 @@ import {
   podPriceLabel,
   type StudioPod,
 } from './studio-pods';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface RowMetricProps {
   label: string;
@@ -108,6 +109,7 @@ export function StudioPodRow({
         </XStack>
         {onOpenActions ? (
           <XStack
+            hitSlop={hitSlopFor(36)}
             testID={`${testID}-actions`}
             tabIndex={0}
             role="button"

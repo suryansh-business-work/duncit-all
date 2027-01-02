@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
+import { MyCheckoutPaymentsDocument } from '@/graphql/checkout-orders';
 import { MyPodShopReturnsDocument } from '@/graphql/pod-shop-returns';
 import { OrdersHistoryScreen } from '@/screens/OrdersHistoryScreen';
 import { graphqlRequest } from '@/services/graphql.client';
@@ -76,15 +77,29 @@ const podShopReturn = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
-/** Answer each document the screen asks for: its orders, then its returns. */
-const respond = (orders: unknown[], returns: unknown[] = []) =>
-  mockRequest.mockImplementation((doc: unknown) =>
-    Promise.resolve(
-      doc === MyPodShopReturnsDocument
-        ? { myPodShopReturns: returns }
-        : { myProductOrders: orders },
-    ),
-  );
+const payment = (over: Record<string, unknown> = {}) => ({
+  id: 'pay-1',
+  payment_id: 'PAY-100',
+  razorpay_payment_id: 'pay_rzp',
+  gateway: 'RAZORPAY',
+  status: 'PAID',
+  target_type: 'PRODUCT',
+  total: 400,
+  coins_redeemed: 0,
+  coupon_discount: 0,
+  currency_symbol: '₹',
+  invoice_no: 'INV-1',
+  paid_at: '2026-07-20T10:00:00.000Z',
+  ...over,
+});
+
+/** Answer each document the screen asks for: its orders, returns and payments. */
+const respond = (orders: unknown[], returns: unknown[] = [], payments: unknown[] = []) =>
+  mockRequest.mockImplementation((doc: unknown) => {
+    if (doc === MyPodShopReturnsDocument) return Promise.resolve({ myPodShopReturns: returns });
+    if (doc === MyCheckoutPaymentsDocument) return Promise.resolve({ myPayments: payments });
+    return Promise.resolve({ myProductOrders: orders });
+  });
 
 beforeEach(() => {
   mockRequest.mockReset();
@@ -107,6 +122,60 @@ describe('OrdersHistoryScreen', () => {
     expect(screen.getByTestId('orders-history-meta-o1')).toHaveTextContent(/Total ₹200/);
     fireEvent.press(screen.getByLabelText('View details of order #ord_1'));
     expect(mockNavigate).toHaveBeenCalledWith('OrderDetail', { orderId: 'o1' });
+  });
+
+  it('reads one checkout as one card: its payment, then each brand’s shipment', async () => {
+    const [hoodie] = order().line_items;
+    respond(
+      [
+        order({
+          payment_id: 'pay-1',
+          fulfilment_method: 'SHIP',
+          fulfilment_status: 'SHIPPED',
+          line_items: [{ ...hoodie, brand_id: 'b1', brand_name: 'Acme' }],
+          shiprocket: {
+            awb: 'AWB1',
+            courier_name: 'Delhivery',
+            tracking_status: '',
+            label_url: '',
+            etd: '27 Jul',
+          },
+        }),
+        order({
+          id: 'o2',
+          order_no: 'ord_2',
+          payment_id: 'pay-1',
+          line_items: [{ ...hoodie, brand_id: null, brand_name: '' }],
+        }),
+      ],
+      [],
+      [payment()],
+    );
+    renderWithProviders(<OrdersHistoryScreen />);
+    await waitFor(() => expect(screen.getByTestId('checkout-amount')).toHaveTextContent('₹400'));
+    expect(screen.getByTestId('orders-history-checkout-pay-1')).toBeOnTheScreen();
+    expect(screen.getByText('Order 1 of 2 in this checkout')).toBeOnTheScreen();
+    expect(screen.getByText('Order 2 of 2 in this checkout')).toBeOnTheScreen();
+    expect(screen.getByText('Sold by Acme')).toBeOnTheScreen();
+    expect(screen.getByText('Sold by Duncit')).toBeOnTheScreen();
+    expect(screen.getByText('Courier estimate: 27 Jul')).toBeOnTheScreen();
+    expect(screen.getByTestId('checkout-invoice-pay-1')).toBeOnTheScreen();
+  });
+
+  it('keeps the orders when the payments cannot be read, and retries them', async () => {
+    respond([order({ payment_id: 'pay-1' })], [], [payment()]);
+    const answer = mockRequest.getMockImplementation()!;
+    let down = true;
+    mockRequest.mockImplementation((doc: unknown) =>
+      doc === MyCheckoutPaymentsDocument && down ? Promise.reject(new Error('down')) : answer(doc),
+    );
+    renderWithProviders(<OrdersHistoryScreen />);
+    await waitFor(() => expect(screen.getByTestId('checkout-payment-error')).toBeOnTheScreen());
+    expect(screen.getByText('Sunset Jam')).toBeOnTheScreen();
+    down = false;
+    fireEvent.press(screen.getByTestId('checkout-payment-retry'));
+    await waitFor(() => expect(screen.getByTestId('checkout-amount')).toHaveTextContent('₹400'));
+    expect(screen.queryByTestId('checkout-payment-error')).toBeNull();
   });
 
   it('shows the empty state when there are no orders', async () => {

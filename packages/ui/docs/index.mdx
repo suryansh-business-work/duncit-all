@@ -57,6 +57,7 @@ exports:
   - 'getInFlightRequests'
   - 'FormActionsRow'
   - 'useDebouncedValue'
+  - 'useHeldValue'
   - 'useRouteFocus'
   - 'playMessagePing'
   - 'mergeSx'
@@ -557,6 +558,7 @@ row, keep using `actionsColumn` from `@duncit/table`.
 | `ModerationBlockedDialog` | `({ violations, onJump, onClose, title?, description? })` | `violations: BlockedViolation[]` = `{ id, message, type, stepIndex, stepTitle }`. Open state is derived — it renders when `violations.length > 0`. `onJump(stepIndex)` moves the wizard. |
 | `useRouteFocus` | `(target: RefObject<HTMLElement \| null>) => void` | Called once by the portal shell and the mWeb app layout: on a pathname change it focuses `<main tabIndex={-1}>` unless focus is already inside it (WCAG 2.4.3). |
 | `useDebouncedValue` | `<T>(value: T, delayMs = 300) => T` | Standalone filter inputs only — `DuncitTable` already debounces its own search. |
+| `useHeldValue` | `<T>(value: T) => T` | The last non-empty value. Draw a toast's text from it and keep `open` on the live value, so the text does not blank while the Snackbar fades out. |
 | `usageColor` | `(percent: number) => 'success' \| 'warning' \| 'error'` | `error` ≥ 90, `warning` ≥ 75, else `success`. |
 | `mergeSx` | `(defaults: SxProps<Theme>, override?: SxProps<Theme>) => SxProps<Theme>` | Returns `defaults` untouched when `override` is falsy. |
 | `floatingSurfaceSx` | `(theme: Theme) => SxObject` | The bottom menu's floating, rounded surface. See below. |

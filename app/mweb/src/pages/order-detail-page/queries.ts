@@ -46,6 +46,8 @@ export const MY_PRODUCT_ORDER: TypedDocumentNode<MyProductOrderData, { id: strin
       }
       line_items {
         product_id
+        brand_id
+        brand_name
         variant_id
         variant_label
         name

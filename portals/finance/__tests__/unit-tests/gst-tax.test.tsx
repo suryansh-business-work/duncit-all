@@ -312,4 +312,21 @@ describe('GstTaxPage — hotel premises', () => {
     expect(screen.getByText('Restaurant GST must be a whole number from 0 to 28')).toBeInTheDocument();
     expect(update.sent).toEqual([]);
   });
+
+  it('names the notification, and warns on a figure that differs from it', async () => {
+    open('premises', [gstSetupMock()]);
+    await form();
+    expect(screen.getByText(/^Rule: specified premises means.*05\/2025/)).toBeInTheDocument();
+    expect(screen.queryByText(/sets the limit at ₹7,500/)).not.toBeInTheDocument();
+
+    type(threshold(), '5000');
+    type(rate(), '5');
+    expect(screen.getByText(/sets the limit at ₹7,500/)).toBeInTheDocument();
+    expect(screen.getByText(/Have your CA confirm another rate/)).toBeInTheDocument();
+  });
+
+  it('names the rule behind the category rates', async () => {
+    open('categories', [gstSetupMock(), gstCategoriesMock()]);
+    expect(await screen.findByText(/^Rule: services carry a SAC/)).toBeInTheDocument();
+  });
 });

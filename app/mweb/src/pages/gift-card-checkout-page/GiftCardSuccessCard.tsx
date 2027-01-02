@@ -7,6 +7,7 @@ import { formatMoney } from '@duncit/utils';
 import TwoToneHeading from '../../components/TwoToneHeading';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { CheckoutPaymentRow } from '../checkout-page/queries';
+import { AMOUNT_SX } from '../../utils/lineSx';
 
 interface GiftCardSuccessCardProps {
   payment: CheckoutPaymentRow;
@@ -52,11 +53,11 @@ export default function GiftCardSuccessCard({ payment, gift, recipientEmail, pri
       </Stack>
       <Card sx={{ p: 2, textAlign: 'left' }}>
         <Stack spacing={1}>
-          <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
+          <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               {t('mweb.checkout.amountPaid')}
             </Typography>
-            <Typography sx={{ fontWeight: 700 }}>
+            <Typography sx={{ ...AMOUNT_SX, fontWeight: 700 }}>
               {formatMoney(payment.total, { symbol: payment.currency_symbol })}
             </Typography>
           </Stack>

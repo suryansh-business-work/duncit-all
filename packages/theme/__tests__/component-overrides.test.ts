@@ -43,6 +43,15 @@ describe('overlay overrides', () => {
     expect(fullScreen[phone]).toEqual({ margin: 0, width: '100%', maxHeight: '100%' });
   });
 
+  it('lets a dialog title take more lines on a phone instead of clipping', () => {
+    const title = run(dialogTitle(ctx)?.styleOverrides?.root);
+    expect(title.overflowWrap).toBe('anywhere');
+    expect(title[phone]).toEqual({
+      padding: theme.spacing(2, 2, 1),
+      '& > .MuiStack-root': { flexWrap: 'wrap', rowGap: theme.spacing(1), minWidth: 0 },
+    });
+  });
+
   it('spaces the dialog title, content and footer band from the 8px scale', () => {
     expect(run(dialogTitle(ctx)?.styleOverrides?.root).padding).toBe(theme.spacing(2, 2.5, 1));
     const content = dialogContent(ctx)?.styleOverrides;

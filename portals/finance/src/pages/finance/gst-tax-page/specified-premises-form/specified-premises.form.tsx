@@ -1,10 +1,11 @@
 import { useEffect, useMemo } from 'react';
-import { useForm, type Resolver } from 'react-hook-form';
+import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Typography } from '@mui/material';
 import { RhfTextField } from '@duncit/forms';
-import { makeSpecifiedPremisesSchema } from '@duncit/forms/schemas';
+import { makeSpecifiedPremisesSchema, specifiedPremisesAdvice } from '@duncit/forms/schemas';
 import { useTranslation } from '@duncit/app-settings';
+import TaxRule from '../../../../components/TaxRule';
 import SaveRow from '../SaveRow';
 import type {
   SpecifiedPremisesFormProps,
@@ -21,6 +22,8 @@ export default function SpecifiedPremisesForm({ values, busy, errorMessage, onSu
     resolver: zodResolver(schema) as unknown as Resolver<SpecifiedPremisesValues, unknown, SpecifiedPremisesOutput>,
     mode: 'onBlur',
   });
+
+  const [threshold, rate] = useWatch({ control, name: ['tariff_threshold', 'restaurant_rate'] });
 
   useEffect(() => {
     reset(values);
@@ -53,6 +56,7 @@ export default function SpecifiedPremisesForm({ values, busy, errorMessage, onSu
           label={t('finance.gstSetup.premises.rate')}
           hint={t('finance.gstSetup.premises.rateHint')}
         />
+        <TaxRule rule="finance.taxRules.premises.rule" warnings={specifiedPremisesAdvice(threshold, rate)} />
         <SaveRow busy={busy} dirty={formState.isDirty} errorMessage={errorMessage} />
       </Stack>
     </form>

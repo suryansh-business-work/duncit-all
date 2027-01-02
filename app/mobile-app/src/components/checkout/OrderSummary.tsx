@@ -1,10 +1,8 @@
-import { useState } from 'react';
-
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
-import { VenueChargesSheet } from '@/components/checkout/VenueChargesSheet';
+import { VenueChargesRow } from '@/components/checkout/VenueChargesRow';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { CheckoutPod } from '@/hooks/useCheckout';
@@ -15,7 +13,6 @@ import { SummaryRow as Row } from '@/components/checkout/SummaryRow';
 import type { CheckoutBreakup } from '@/utils/checkout-math';
 import { formatMoney } from '@/utils/checkout-math';
 import { formatDateTime } from '@/utils/date-format';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 import { PodCoverBox } from '@/components/WholePicture';
 
 /** One line of money taken off the bill — the Smart Incentive, a coupon, redeemed coins. */
@@ -60,7 +57,7 @@ export function OrderSummary({
   /** What rounding the charge up to a whole rupee adds, on top of `breakup`. Zero hides the row. */
   roundOff?: number;
 }>) {
-  const { primary, muted } = useThemeColors();
+  const { primary } = useThemeColors();
   const { t } = useTranslation();
   // The buyer chose this on Pod Details and the ticket price is × it, so the
   // number has to be visible here — a silent multiplier reads as a wrong price.
@@ -77,11 +74,6 @@ export function OrderSummary({
   const bill = exclusiveOfGstBill(gross, discounts, breakup.subtotal, breakup.gstPct);
   // No GST is charged while Duncit is not GST-registered: the bill then has no tax rows at all.
   const taxed = breakup.gstPct > 0;
-  // Venue charges are paid at the venue — shown for transparency, never added to
-  // the online "Total payable".
-  const venueCharges = pod?.place_charges ?? [];
-  const venueTotal = venueCharges.reduce((sum, charge) => sum + charge.amount, 0);
-  const [venueInfoOpen, setVenueInfoOpen] = useState(false);
 
   return (
     <SurfaceCard testID="order-summary" gap={8}>
@@ -161,47 +153,8 @@ export function OrderSummary({
         />
         <IncludedInTicket breakup={breakup} />
         <CoinSummaryRows coins={coins} />
-        {venueCharges.length > 0 ? (
-          <YStack
-            testID="venue-charges-row"
-            marginTop={8}
-            padding={12}
-            borderRadius={16}
-            backgroundColor="$soft"
-            gap={4}
-          >
-            <XStack justifyContent="space-between" alignItems="center">
-              <XStack alignItems="center" gap={6}>
-                <Text fontSize={13} fontWeight="700" color="$color">
-                  {t('mweb.checkout.venueCharges')}
-                </Text>
-                <XStack
-                  testID="venue-charges-info"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={t('mweb.checkout.venueChargesAbout')}
-                  onPress={() => setVenueInfoOpen(true)}
-                  pressStyle={PRESS_STYLE.inline}
-                >
-                  <MaterialIcons name="info-outline" size={16} color={muted} />
-                </XStack>
-              </XStack>
-              <Text fontSize={13} fontWeight="600" color="$color">
-                {fmt(venueTotal)}
-              </Text>
-            </XStack>
-            <Text fontSize={11.5} color="$muted">
-              {t('mweb.checkout.venuePayAtVenue')}
-            </Text>
-          </YStack>
-        ) : null}
+        <VenueChargesRow charges={pod?.place_charges ?? []} currency={breakup.currency} />
       </YStack>
-      <VenueChargesSheet
-        open={venueInfoOpen}
-        charges={venueCharges}
-        currency={breakup.currency}
-        onClose={() => setVenueInfoOpen(false)}
-      />
     </SurfaceCard>
   );
 }

@@ -6,6 +6,7 @@ import { Input, Spinner, XStack, YStack } from 'tamagui';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   value: string;
@@ -76,6 +77,7 @@ export function CommentComposer({
         onSubmitEditing={onSubmit}
       />
       <XStack
+        hitSlop={hitSlopFor(42)}
         testID="pod-comment-send"
         role="button"
         tabIndex={0}

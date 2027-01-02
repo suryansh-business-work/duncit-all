@@ -69,6 +69,8 @@ export interface IPodShopReturn extends Document {
   /** Goods value being returned at the order's prices (incl. GST) — what the refund is a share of. */
   gross: number;
   decision_note: string;
+  /** The brand's setting when the return was asked for; null when unset. Recorded only. */
+  commission_returned_on_refund?: boolean | null;
   events: IPodShopReturnEvent[];
   pickup: IReturnPickup;
   refund: IOrderRefund;
@@ -117,6 +119,7 @@ const podShopReturnSchema = new Schema<IPodShopReturn>(
     gross: { type: Number, default: 0, min: 0 },
     decision_note: { type: String, default: '', trim: true, maxlength: 2000 },
     events: { type: [eventSchema], default: [] },
+    commission_returned_on_refund: { type: Boolean, default: null },
     pickup: { type: returnPickupSchema, default: () => ({}) },
     refund: { type: orderRefundSchema, default: () => ({}) },
   },

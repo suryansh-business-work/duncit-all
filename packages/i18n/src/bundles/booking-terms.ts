@@ -30,6 +30,42 @@ export const BOOKING_TERMS_BUNDLE: NestedCatalogue = {
     },
     policyLink: 'Read the refund and cancellation policy',
     agree: 'By paying, you agree to these terms.',
+    // Right above Pay: what the amount on the button covers.
+    price: {
+      includesGst: 'The amount on the Pay button is all you pay online. It includes GST.',
+      noGst: 'The amount on the Pay button is all you pay online. No GST is charged.',
+    },
+    // Said where personal details are collected, before they are sent.
+    privacy: {
+      booking: 'We use your contact and billing details for this booking, its ticket, its updates and its invoice.',
+      link: 'Read the privacy policy',
+    },
+    grievance: {
+      title: 'Grievance Officer',
+      raise: 'Raise a grievance',
+    },
+    // Items rented from the venue with a pod booking. The rent rule follows the Finance setting.
+    rental: {
+      title: 'Refunds on rented items',
+      provided: 'The venue provides the rented items.',
+      cancelled: 'If the pod is cancelled, you get the rent and any deposit back.',
+      leftRent: 'If you back out of all your spots and they are taken, you get the rent and any deposit back.',
+      leftNoRent: 'If you back out of all your spots and they are taken, you get any deposit back but not the rent.',
+      freeRent: 'If you give up your spot, you get the rent and any deposit back.',
+      freeNoRent: 'If you give up your spot, you get any deposit back but not the rent.',
+      unfilled: 'If nobody takes your spot, the rented items stay on your booking and the rent is not refunded.',
+    },
+    // A food order at a venue, read before paying.
+    food: {
+      soldBy: 'Sold and prepared by',
+      payee: 'Your payment goes to the venue.',
+      noCancel: 'You cannot cancel an order once you have paid.',
+      venueCancel: 'If the venue cancels your order, you get the full amount back the way you paid.',
+      noGst: 'No GST is charged on this order.',
+      invoice: 'You can download the invoice from your order page after you pay.',
+      privacy:
+        'We use your name and mobile number to prepare this order, message you about it and make the invoice. The venue receives these details. To see or delete them, or to complain, contact the Grievance Officer.',
+    },
     // A pod that moved to another time or venue after the guest paid.
     moved: {
       title: 'This pod has changed',

@@ -1,9 +1,11 @@
 import type { ParsedIssue } from '@duncit/errors';
 
 import { BookingTermsCard } from '@/components/booking-terms/BookingTermsCard';
+import { CheckoutDisclosures } from '@/components/booking-terms/CheckoutDisclosures';
 import { ExternalVenueNotice } from '@/components/details/ExternalVenueNotice';
 import { CheckoutSavingsCard, OrderSummary } from '@/components/checkout';
 import { RentalCheckoutCard } from '@/components/checkout/RentalCheckoutCard';
+import { RentalRefundRules } from '@/components/checkout/RentalRefundRules';
 import { RentalTermsConsent } from '@/components/checkout/RentalTermsConsent';
 import { IssueNotice } from '@/components/issue-notice/IssueNotice';
 import { FormPageScroll } from '@/components/Field';
@@ -84,7 +86,9 @@ export function CheckoutPayForm({ s, actions, breakup }: Readonly<CheckoutPayFor
               currency={breakup.currency}
               atCheckout
             />
+            <RentalRefundRules rentals={s.rentals} paidSpot={Number(pod?.pod_amount) > 0} />
             <RentalTermsConsent rentals={s.rentals} />
+            <CheckoutDisclosures gstCharged={breakup.gstPct > 0} />
           </>
         }
         onSubmit={actions.submit}

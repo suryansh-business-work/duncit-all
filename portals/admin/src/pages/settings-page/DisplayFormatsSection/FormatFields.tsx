@@ -19,6 +19,7 @@ export default function FormatFields({ dateFmt, timeFmt, setDateFmt, setTimeFmt 
         <TextField
           select
           label={t('admin.settings.dateFormat')}
+          helperText={t('admin.settings.dateFormatAbout')}
           value={DATE_PRESETS.includes(dateFmt) ? dateFmt : '__custom__'}
           onChange={(e) =>
             setDateFmt(e.target.value === '__custom__' ? dateFmt : e.target.value)
@@ -36,6 +37,7 @@ export default function FormatFields({ dateFmt, timeFmt, setDateFmt, setTimeFmt 
         <TextField
           select
           label={t('admin.settings.timeFormat')}
+          helperText={t('admin.settings.timeFormatAbout')}
           value={TIME_PRESETS.includes(timeFmt) ? timeFmt : '__custom__'}
           onChange={(e) =>
             setTimeFmt(e.target.value === '__custom__' ? timeFmt : e.target.value)

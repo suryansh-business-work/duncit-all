@@ -86,6 +86,7 @@ export default function ScheduleFields({
               size="small"
               disabled={!enabled}
               label={t('admin.accountDeletion.frequency')}
+              helperText={t('admin.accountDeletion.frequencyAbout')}
               value={field.value}
               onChange={(event) => field.onChange(event.target.value)}
               onBlur={field.onBlur}
@@ -127,6 +128,7 @@ export default function ScheduleFields({
               size="small"
               disabled={!enabled}
               label={t('admin.accountDeletion.weekday')}
+              helperText={t('admin.accountDeletion.weekdayAbout')}
               sx={{ maxWidth: 260 }}
               value={field.value}
               onChange={(event) => field.onChange(Number(event.target.value))}

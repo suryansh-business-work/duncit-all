@@ -35,6 +35,8 @@ export const MyProductOrdersForPodDocument = gql(`
       }
       line_items {
         product_id
+        brand_id
+        brand_name
         variant_id
         variant_label
         name
@@ -55,6 +57,7 @@ export const MyProductOrdersForPodDocument = gql(`
         courier_name
         tracking_status
         label_url
+        etd
       }
       tracking_events {
         status
@@ -73,6 +76,7 @@ export const MyProductOrdersDocument = gql(`
     myProductOrders {
       id
       order_no
+      payment_id
       fulfilment_method
       fulfilment_status
       currency_symbol
@@ -102,6 +106,8 @@ export const MyProductOrdersDocument = gql(`
       }
       line_items {
         product_id
+        brand_id
+        brand_name
         variant_id
         variant_label
         name
@@ -122,6 +128,7 @@ export const MyProductOrdersDocument = gql(`
         courier_name
         tracking_status
         label_url
+        etd
       }
       tracking_events {
         status

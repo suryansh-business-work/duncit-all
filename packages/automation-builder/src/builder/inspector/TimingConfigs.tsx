@@ -40,7 +40,7 @@ export function DelayConfig({ nodeId, config, onChange }: Readonly<ConfigProps>)
   const { control } = useNodeForm(nodeId, schema, values, (next) => onChange({ ...config, amount: Number(next.amount), unit: next.unit }));
   return (
     <Stack spacing={2}>
-      <Stack direction="row" spacing={1}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
         <RhfTextField
           control={control}
           name="amount"

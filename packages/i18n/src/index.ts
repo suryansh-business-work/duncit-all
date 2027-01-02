@@ -184,7 +184,16 @@ export {
   type CaptchaTranslate,
 } from './captcha';
 export {
+  bookingPrivacyCopy,
   bookingTermsCopy,
+  foodSellerCopy,
+  grievanceContactCopy,
+  payTotalNote,
+  rentalRefundCopy,
+  type FoodSellerFacts,
+  type GrievanceContactFacts,
+  type NoticeRule,
+  type RentalRefundFacts,
   type BookingTermsCopy,
   type BookingTermsFacts,
   type BookingTermsRule,

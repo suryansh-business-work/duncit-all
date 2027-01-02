@@ -5,6 +5,7 @@ import { MEDIA_SCRIM } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { giftCardGradient } from './giftCardTheme';
 import GiftCardScratch from './GiftCardScratch';
+import { AMOUNT_SX } from '../../utils/lineSx';
 
 const INK = '#fff';
 const COVER_SX = { position: 'absolute', inset: 0, width: '100%', height: '100%' } as const;
@@ -65,7 +66,7 @@ export default function GiftCardBack({ seed, artworkUrl, amountLabel, code, seal
           <Typography component="span" sx={{ fontWeight: 700, fontSize: 17 }}>
             {t('mweb.giftCards.wordmark')}
           </Typography>
-          <Typography component="span" sx={{ fontWeight: 700, fontSize: 17 }}>
+          <Typography component="span" sx={{ ...AMOUNT_SX, fontWeight: 700, fontSize: 17 }}>
             {amountLabel}
           </Typography>
         </Stack>

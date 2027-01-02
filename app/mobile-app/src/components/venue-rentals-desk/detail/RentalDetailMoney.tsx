@@ -63,7 +63,7 @@ function RefundAttempts({ detail }: Readonly<{ detail: RentalDetail }>) {
           testID={`rental-detail-refund-${refund.id}`}
         >
           <XStack justifyContent="space-between" gap={8}>
-            <Text fontSize={13} fontWeight="600" color="$color">
+            <Text flexShrink={1} fontSize={13} fontWeight="600" color="$color">
               {t(rentalRefundSourceKey(refund.source))}
             </Text>
             <Text fontSize={13} fontWeight="700" color="$color">

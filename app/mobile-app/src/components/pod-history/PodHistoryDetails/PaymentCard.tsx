@@ -12,8 +12,13 @@ function Line({
   strong = false,
 }: Readonly<{ label: string; value: string; strong?: boolean }>) {
   return (
-    <XStack justifyContent="space-between">
-      <Text fontSize={15} fontWeight={strong ? '700' : '500'} color={strong ? '$color' : '$muted'}>
+    <XStack gap={spacing.sm} justifyContent="space-between">
+      <Text
+        flexShrink={1}
+        fontSize={15}
+        fontWeight={strong ? '700' : '500'}
+        color={strong ? '$color' : '$muted'}
+      >
         {label}
       </Text>
       <Text fontSize={15} fontWeight="700" color="$color">

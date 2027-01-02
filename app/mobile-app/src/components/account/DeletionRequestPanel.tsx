@@ -22,6 +22,7 @@ import { DeletionPendingNotice } from './DeletionPendingNotice';
 import { DeletionSubmittedDialog } from './DeletionSubmittedDialog';
 import { IconDisc } from './IconDisc';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   onDone: (message: string) => void;
@@ -42,7 +43,7 @@ const errMsg = (e: unknown, t: Translate) =>
  * Two states, never both: the member has an open request, or they can file
  * one. The banner replaces the row rather than sitting beside it, because a
  * "Request deletion" row under a "Deletion requested" notice reads as an
- * invitation to ask twice.
+ * invitation to ask twice. The row is danger-coloured, never a filled button.
  */
 export function DeletionRequestPanel({ onDone }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -152,8 +153,8 @@ export function DeletionRequestPanel({ onDone }: Readonly<Props>) {
 
   return (
     <YStack gap={10}>
-      {/* The danger corner: one row in the danger colour, never a filled button. */}
       <XStack
+        hitSlop={hitSlopFor(40)}
         testID="open-delete-account"
         role="button"
         aria-label={t('mweb.account.deletion.action')}
@@ -170,7 +171,6 @@ export function DeletionRequestPanel({ onDone }: Readonly<Props>) {
         <MaterialIcons name="chevron-right" size={22} color={muted} />
       </XStack>
       {errorLine}
-
       <ConfirmDialog
         open={step === 'CONFIRM'}
         title={t('mweb.account.deletion.confirmTitle')}

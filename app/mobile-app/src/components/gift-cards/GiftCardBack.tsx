@@ -78,8 +78,8 @@ export function GiftCardBack({
         minHeight={minHeight}
         justifyContent="space-between"
       >
-        <XStack alignItems="center" justifyContent="space-between">
-          <Text color={INK} fontSize={17} fontWeight="700">
+        <XStack gap={spacing.sm} alignItems="center" justifyContent="space-between">
+          <Text flexShrink={1} color={INK} fontSize={17} fontWeight="700">
             {t('mweb.giftCards.wordmark')}
           </Text>
           <Text color={INK} fontSize={17} fontWeight="700">

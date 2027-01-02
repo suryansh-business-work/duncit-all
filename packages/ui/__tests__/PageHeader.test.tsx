@@ -87,4 +87,9 @@ describe('PageHeader', () => {
     expect(screen.getByTestId('page-header')).toContainElement(screen.getByTestId('lead-icon'));
     expect(screen.getByRole('heading', { level: 1, name: 'Logs' })).toBeInTheDocument();
   });
+
+  it('breaks a long unbroken title rather than running off a phone', () => {
+    render(<PageHeader title="averyveryverylongportalidentifierwithoutspaces" />);
+    expect(getComputedStyle(screen.getByRole('heading', { level: 1 })).overflowWrap).toBe('anywhere');
+  });
 });

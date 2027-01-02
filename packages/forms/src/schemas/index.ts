@@ -257,6 +257,33 @@ export {
   type GstRegistrationOutput,
   type GstRegistrationValues,
 } from './gst-registration';
+// Warnings for a tax value that is accepted but risky under its rule.
+export {
+  INVOICE_NUMBER_MAX,
+  INVOICE_PREFIX_MAX,
+  SPECIFIED_PREMISES_TARIFF,
+  foodGstAdvice,
+  invoiceGstinAdvice,
+  invoicePrefixAdvice,
+  specifiedPremisesAdvice,
+  ticketGstAdvice,
+} from './tax-advice';
+// Finance › GST & tax › TDS & TCS: what is held back from partner payouts.
+export {
+  TAX_CONFIRMATION_MAX,
+  TAX_CONFIRMATION_MIN,
+  TAX_HOST_BASE_OPTIONS,
+  TAX_PAYOUT_KIND_OPTIONS,
+  TCS_RATE_MAX,
+  TDS_NO_PAN_RATE_MAX,
+  TDS_RATE_MAX,
+  TDS_THRESHOLD_MAX,
+  makeTaxDeductionSchema,
+  tcsAdvice,
+  tdsAdvice,
+  type TaxDeductionOutput,
+  type TaxDeductionValues,
+} from './tax-deductions';
 // Finance › GST & tax: Duncit's tax identity and the GST rate per kind of payment.
 export {
   GST_SETUP_MAX_ROWS,

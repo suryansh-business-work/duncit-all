@@ -45,7 +45,7 @@ export default function PayrollSettingsForm({ settings, onSubmit }: Readonly<Pay
       <SectionCard title={t('hrOps.payroll.settings.scheduleTitle')} subtitle={t('hrOps.payroll.settings.scheduleHint')}>
         <RhfSwitch control={control} name="scheduler_enabled" label={t('hrOps.payroll.settings.scheduler')} hint={t('hrOps.payroll.settings.schedulerHint')} />
         <Box sx={{ ...grid, mt: 2 }}>
-          <RhfSelect control={control} name="pay_timing" label={t('hrOps.payroll.settings.payTiming')} options={hrOptions(HR_PAY_TIMINGS, HR_PAY_TIMING_KEYS, t)} />
+          <RhfSelect control={control} name="pay_timing" hint={t('hrOps.payroll.settings.payTimingAbout')} label={t('hrOps.payroll.settings.payTiming')} options={hrOptions(HR_PAY_TIMINGS, HR_PAY_TIMING_KEYS, t)} />
           <NumberField
             control={control}
             name="pay_day"
@@ -62,7 +62,7 @@ export default function PayrollSettingsForm({ settings, onSubmit }: Readonly<Pay
             whole
             testId="hr-payroll-settings-lead-days"
           />
-          <RhfSelect control={control} name="payout_mode" label={t('hrOps.payroll.settings.payoutMode')} options={hrOptions(HR_PAYOUT_MODES, PAYOUT_MODE_KEYS, t)} />
+          <RhfSelect control={control} name="payout_mode" hint={t('hrOps.payroll.settings.payoutModeAbout')} label={t('hrOps.payroll.settings.payoutMode')} options={hrOptions(HR_PAYOUT_MODES, PAYOUT_MODE_KEYS, t)} />
         </Box>
         {upcoming && (
           <Typography variant="body2" sx={{ color: 'text.secondary' }} data-testid="hr-payroll-upcoming">

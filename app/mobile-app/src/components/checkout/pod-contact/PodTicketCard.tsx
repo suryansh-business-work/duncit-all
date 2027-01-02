@@ -8,6 +8,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { PodContactGate } from './usePodContactGate';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 interface Props {
   gate: PodContactGate;
@@ -132,10 +133,10 @@ export function PodTicketCard({ gate, paying }: Readonly<Props>) {
           tabIndex={0}
           onPress={gate.verifyWhatsapp}
           pressStyle={PRESS_STYLE.inline}
-          paddingVertical={8}
           fontSize={13}
           fontWeight="700"
           color="$accent"
+          {...TEXT_TARGET}
         >
           {t('mweb.checkout.wantWhatsapp')}
         </Text>

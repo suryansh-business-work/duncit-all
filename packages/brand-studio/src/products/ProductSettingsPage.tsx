@@ -24,6 +24,7 @@ import {
 } from '@duncit/forms/schemas';
 import { parseApiError } from '@duncit/utils';
 import { MY_PRODUCT_LISTINGS, UPDATE_PRODUCT_SETTINGS } from './queries';
+import ProductOriginFields from './ProductOriginFields';
 import {
   PRODUCT_ACCESS_MESSAGE_KEY,
   PRODUCT_LISTING_ACCESS,
@@ -56,7 +57,7 @@ export default function ProductSettingsPage() {
   const settingsSchema = useMemo(() => makeSettingsSchema(t), [t]);
   const { control, handleSubmit, reset } = useForm<SettingsValues, any, SettingsValues>({
     resolver: zodResolver(settingsSchema) as unknown as Resolver<SettingsValues, any, SettingsValues>,
-    defaultValues: { low_stock_alert: 5, notify_low_stock: false, return_window_days: 0 },
+    defaultValues: { low_stock_alert: 5, notify_low_stock: false, return_window_days: 0, country_of_origin: '', importer_details: '' },
   });
 
   useEffect(() => {
@@ -65,6 +66,8 @@ export default function ProductSettingsPage() {
         low_stock_alert: Number(product.low_stock_alert ?? 5),
         notify_low_stock: Boolean(product.notify_low_stock),
         return_window_days: Number(product.return_window_days ?? 0),
+        country_of_origin: product.country_of_origin ?? '',
+        importer_details: product.importer_details ?? '',
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -162,6 +165,7 @@ export default function ProductSettingsPage() {
                 sx={{ maxWidth: 420 }}
                 data-testid="product-settings-return-window"
               />
+              <ProductOriginFields control={control} />
               <DuncitButton type="submit" variant="contained" loading={saving} sx={{ alignSelf: 'flex-start' }}>
                 {saving ? t('partners.listProductsPage.saving') : t('partners.listProductsPage.saveSettings')}
               </DuncitButton>

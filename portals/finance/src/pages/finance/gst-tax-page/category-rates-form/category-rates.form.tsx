@@ -5,6 +5,7 @@ import { Stack } from '@mui/material';
 import { RhfSelect, RhfTextField } from '@duncit/forms';
 import { makeGstCategoriesSchema } from '@duncit/forms/schemas';
 import { useTranslation } from '@duncit/app-settings';
+import TaxRule from '../../../../components/TaxRule';
 import SaveRow from '../SaveRow';
 import CategoryRows from './CategoryRows';
 import type { CategoryRatesFormProps, GstCategoriesOutput, GstCategoriesValues } from './category-rates.types';
@@ -63,6 +64,7 @@ export default function CategoryRatesForm({ values, categoryOptions, busy, error
             </>
           )}
         />
+        <TaxRule rule="finance.taxRules.categories.rule" />
         <SaveRow busy={busy} dirty={formState.isDirty} errorMessage={errorMessage} />
       </Stack>
     </form>

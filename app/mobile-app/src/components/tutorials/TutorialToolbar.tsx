@@ -11,6 +11,7 @@ import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { TutorialTopic } from '@/hooks/useTutorialFeed';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   filters: TutorialFilters;
@@ -27,6 +28,7 @@ function TopicChip({
 }: Readonly<{ label: string; selected: boolean; testID: string; onPress: () => void }>) {
   return (
     <XStack
+      hitSlop={hitSlopFor(36)}
       testID={testID}
       role="button"
       aria-pressed={selected}

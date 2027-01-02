@@ -7,6 +7,7 @@ import { useCoinGold } from '@/hooks/useCoins';
 import type { CoinRedemption } from '@/hooks/useCoinRedemption';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface RowProps {
   gold: string;
@@ -66,6 +67,7 @@ export function CoinRedeemField({ coins }: Readonly<{ coins: CoinRedemption }>) 
         caption={t('mweb.coin.checkoutApplied', { vars: { coins: coins.applied } })}
       >
         <XStack
+          hitSlop={hitSlopFor(20)}
           testID="coin-remove"
           role="button"
           tabIndex={0}
@@ -90,6 +92,7 @@ export function CoinRedeemField({ coins }: Readonly<{ coins: CoinRedemption }>) 
       caption={t('mweb.coin.checkoutAvailable', { vars: { coins: coins.balance } })}
     >
       <XStack
+        hitSlop={hitSlopFor(36)}
         testID="coin-apply"
         role="button"
         tabIndex={0}

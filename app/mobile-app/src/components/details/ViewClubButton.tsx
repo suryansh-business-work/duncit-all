@@ -4,6 +4,7 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** The hairline "View club" pill the Club section shows when the pod carries no club card. */
 export function ViewClubButton({ onOpenClub }: Readonly<{ onOpenClub: () => void }>) {
@@ -11,6 +12,7 @@ export function ViewClubButton({ onOpenClub }: Readonly<{ onOpenClub: () => void
   const { t } = useTranslation();
   return (
     <XStack
+      hitSlop={hitSlopFor(36)}
       testID="pod-view-club"
       role="button"
       tabIndex={0}

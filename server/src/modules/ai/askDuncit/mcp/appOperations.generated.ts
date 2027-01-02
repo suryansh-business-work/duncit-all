@@ -565,6 +565,7 @@ export const APP_OPERATIONS: ReadonlySet<string> = new Set([
   'QUERY:myPartnerIntegrations',
   'QUERY:myPartnerMcpConnectors',
   'QUERY:myPayment',
+  'QUERY:myPayments',
   'QUERY:myPayoutAccounts',
   'QUERY:myPayoutStatementFile',
   'QUERY:myPendingPodFeedback',

@@ -9,6 +9,7 @@ import {
   shellHostPodLabels,
   type MediaFieldRenderProps,
 } from '@duncit/host-pod-actions';
+import { useHeldValue } from '@duncit/ui';
 import { urlConfigs } from '../config/url-configs';
 
 interface Toast {
@@ -32,6 +33,7 @@ interface Toast {
 export default function HostPodActionsBridge({ children }: Readonly<{ children: ReactNode }>) {
   const { t } = useTranslation();
   const [toast, setToast] = useState<Toast | null>(null);
+  const shownToast = useHeldValue(toast);
   const labels = useMemo(() => shellHostPodLabels(t), [t]);
   const slotLabels = useMemo(() => buildSlotLabels(t, 'shell.slots'), [t]);
   const podMediaLabels = useMemo(() => shellPodMediaLabels(t), [t]);
@@ -81,12 +83,12 @@ export default function HostPodActionsBridge({ children }: Readonly<{ children: 
         anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       >
         <Alert
-          severity={toast?.severity ?? 'success'}
+          severity={shownToast?.severity ?? 'success'}
           variant="filled"
           onClose={() => setToast(null)}
           data-testid="host-pod-actions-toast"
         >
-          {toast?.message}
+          {shownToast?.message}
         </Alert>
       </Snackbar>
     </HostPodActionsProvider>

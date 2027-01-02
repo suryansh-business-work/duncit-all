@@ -28,6 +28,7 @@ import {
 } from './checkout.types';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import type { DeliveryQuoteStatus } from '@duncit/utils';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 export interface CheckoutFormProps {
   initialValues?: Partial<CheckoutFormValues>;
@@ -136,6 +137,7 @@ export function CheckoutForm({
 
       {dummyMode ? (
         <XStack
+          hitSlop={hitSlopFor(22)}
           testID="simulate-failure"
           role="switch"
           aria-checked={simulate.field.value}

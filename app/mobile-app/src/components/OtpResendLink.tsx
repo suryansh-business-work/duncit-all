@@ -2,6 +2,7 @@ import { Text } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import type { OtpTimerView } from '@/hooks/useOtpTimer';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 interface Props {
   testID: string;
@@ -37,6 +38,7 @@ export function OtpResendLink({
       textAlign="center"
       color={off ? '$muted' : '$accent'}
       onPress={off ? undefined : onResend}
+      {...TEXT_TARGET}
     >
       {busy ? busyLabel : timer.resendText(label)}
     </Text>

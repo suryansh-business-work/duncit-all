@@ -16,6 +16,7 @@ import { ProductBuyBar } from '@/components/product-page/ProductBuyBar';
 import { ProductFacts } from '@/components/product-page/ProductFacts';
 import { ProductHeadline } from '@/components/product-page/ProductHeadline';
 import { ProductPageGallery } from '@/components/product-page/ProductPageGallery';
+import { ProductSellerInfo } from '@/components/product-page/ProductSellerInfo';
 import { ProductTopBar } from '@/components/product-page/ProductTopBar';
 import { ProductVariantPills } from '@/components/product-page/ProductVariantPills';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -153,6 +154,7 @@ export function ProductDetailScreen() {
                   : null
               }
               returnDays={product.return_window_days}
+              terms={product.pod_shop_terms}
               brand={brand}
               onBrand={setBrandOpen}
             />
@@ -164,6 +166,7 @@ export function ProductDetailScreen() {
               }
               specs={specs}
             />
+            <ProductSellerInfo terms={product.pod_shop_terms} />
             {notice}
             <ProductReviews productId={product.id} />
           </YStack>

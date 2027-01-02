@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router';
 import { Badge, Box, Typography } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import { DuncitIconButton } from '@duncit/buttons';
 import { useCart } from '../../components/cart/CartContext';
@@ -8,8 +9,8 @@ import HeaderDeliveryAddress from '../../components/app-header/HeaderDeliveryAdd
 import PodOrderingInfo from '../../components/pod-ordering/PodOrderingInfo';
 import { useTranslation } from '../../i18n/useTranslation';
 
-/** The Pod Shop's own top bar: back, the title over the delivery place, and the
- * cart with its count. Native twin: components/shop/ShopHeader. */
+/** The Pod Shop's own top bar: back, the title over the delivery place, the
+ * buyer's orders and the cart with its count. Native twin: components/shop/ShopHeader. */
 export default function ShopHeader() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -51,6 +52,15 @@ export default function ShopHeader() {
         </Box>
         <HeaderDeliveryAddress signedIn={!!localStorage.getItem('token')} />
       </Box>
+      <DuncitIconButton
+        data-testid="shop-header-orders"
+        aria-label={t('mweb.podShopOrders.myOrders')}
+        title={t('mweb.podShopOrders.myOrders')}
+        onClick={() => navigate('/orders')}
+        sx={{ width: 44, height: 44, color: 'text.primary' }}
+      >
+        <ReceiptLongOutlinedIcon sx={{ fontSize: 24 }} />
+      </DuncitIconButton>
       <DuncitIconButton
         data-testid="shop-header-cart"
         aria-label={t('mweb.shop.openCart', { vars: { count } })}

@@ -2,6 +2,7 @@ import { Input, Text, XStack, YStack } from 'tamagui';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   index: number;
@@ -53,6 +54,7 @@ export function CompanionCodeEntry({
       />
       <XStack gap={8}>
         <XStack
+          hitSlop={hitSlopFor(38)}
           testID={`companion-otp-verify-${index}`}
           tabIndex={0}
           role="button"
@@ -73,6 +75,7 @@ export function CompanionCodeEntry({
           </Text>
         </XStack>
         <XStack
+          hitSlop={hitSlopFor(38)}
           testID={`companion-otp-cancel-${index}`}
           tabIndex={0}
           role="button"

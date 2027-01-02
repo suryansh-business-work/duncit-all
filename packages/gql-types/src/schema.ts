@@ -6667,6 +6667,32 @@ export type BrandPickupUsage = {
   products: Array<PickupProductRef>;
 };
 
+/** A brand's own Pod Shop rules. A null field is unset: the product behaves as it did without it. */
+export type BrandPodShopPolicy = {
+  __typename?: 'BrandPodShopPolicy';
+  /** Recorded for Finance. No amount is calculated or moved by it. */
+  commission_returned_on_refund?: Maybe<Scalars['Boolean']['output']>;
+  customer_care_email: Scalars['String']['output'];
+  customer_care_phone: Scalars['String']['output'];
+  /** Flat delivery fee per parcel; null = the courier rate or the product's own charge. */
+  delivery_fee?: Maybe<Scalars['Float']['output']>;
+  /** Goods value per parcel from which delivery is free; null = the product's own threshold. */
+  free_delivery_min?: Maybe<Scalars['Float']['output']>;
+  return_window_days?: Maybe<Scalars['Int']['output']>;
+  /** null = each product's own return window; false = no returns; true = return_window_days for every product. */
+  returns_allowed?: Maybe<Scalars['Boolean']['output']>;
+};
+
+export type BrandPodShopPolicyInput = {
+  commission_returned_on_refund?: InputMaybe<Scalars['Boolean']['input']>;
+  customer_care_email?: InputMaybe<Scalars['String']['input']>;
+  customer_care_phone?: InputMaybe<Scalars['String']['input']>;
+  delivery_fee?: InputMaybe<Scalars['Float']['input']>;
+  free_delivery_min?: InputMaybe<Scalars['Float']['input']>;
+  return_window_days?: InputMaybe<Scalars['Int']['input']>;
+  returns_allowed?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
 export type BrandRazorpayInput = {
   key_id: Scalars['String']['input'];
   /** Omitted or blank keeps the secret already on file. */
@@ -21228,6 +21254,24 @@ export type FollowingFeedSource =
   | 'CLUBS'
   | 'PEOPLE';
 
+/**
+ * The venue a food guest is buying from, and the company the order is placed
+ * through. A field nobody has filled in is blank.
+ */
+export type FoodSellerTerms = {
+  __typename?: 'FoodSellerTerms';
+  booked_through: Scalars['String']['output'];
+  booked_through_address: Scalars['String']['output'];
+  support_email: Scalars['String']['output'];
+  support_phone: Scalars['String']['output'];
+  venue_address: Scalars['String']['output'];
+  venue_fssai: Scalars['String']['output'];
+  /** Blank while the venue has given no GST number. */
+  venue_gstin: Scalars['String']['output'];
+  /** Blank, with the other venue fields, when the venue sells no food to the public. */
+  venue_name: Scalars['String']['output'];
+};
+
 /** Finance's default GST on venue food orders, for every venue that does not set its own. */
 export type FoodTaxDefaults = {
   __typename?: 'FoodTaxDefaults';
@@ -26057,6 +26101,8 @@ export type InventoryProduct = {
   chargeable_weight_kg: Scalars['Float']['output'];
   color: Scalars['String']['output'];
   commission_pct: Scalars['Float']['output'];
+  /** Where the product was made; blank until stated. */
+  country_of_origin: Scalars['String']['output'];
   created_at: Scalars['String']['output'];
   damaged_count: Scalars['Int']['output'];
   delivery_available: Scalars['Boolean']['output'];
@@ -26073,6 +26119,8 @@ export type InventoryProduct = {
   id: Scalars['ID']['output'];
   image_url: Scalars['String']['output'];
   images: Array<Scalars['String']['output']>;
+  /** The importer's name and address, for a product made outside India. */
+  importer_details: Scalars['String']['output'];
   inventory_count: Scalars['Int']['output'];
   is_active: Scalars['Boolean']['output'];
   is_duncit_delivery_partner: Scalars['Boolean']['output'];
@@ -26104,6 +26152,7 @@ export type InventoryProduct = {
   pod_available: Scalars['Boolean']['output'];
   /** Units currently available across all live pods stocking this product (0 = out of stock in pods). Only meaningful on the Pod Shop list. */
   pod_available_count: Scalars['Int']['output'];
+  pod_shop_terms: PodShopTerms;
   product_name: Scalars['String']['output'];
   product_type: ProductType;
   purchase_price: Scalars['Float']['output'];
@@ -26145,6 +26194,7 @@ export type InventoryProductInput = {
   brand_name?: InputMaybe<Scalars['String']['input']>;
   breadth_cm?: InputMaybe<Scalars['Float']['input']>;
   category_id?: InputMaybe<Scalars['ID']['input']>;
+  country_of_origin?: InputMaybe<Scalars['String']['input']>;
   damaged_count?: InputMaybe<Scalars['Int']['input']>;
   delivery_available?: InputMaybe<Scalars['Boolean']['input']>;
   delivery_charge?: InputMaybe<Scalars['Float']['input']>;
@@ -26160,6 +26210,7 @@ export type InventoryProductInput = {
   hsn_code?: InputMaybe<Scalars['String']['input']>;
   image_url?: InputMaybe<Scalars['String']['input']>;
   images?: InputMaybe<Array<Scalars['String']['input']>>;
+  importer_details?: InputMaybe<Scalars['String']['input']>;
   inventory_count?: InputMaybe<Scalars['Int']['input']>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
   is_fragile?: InputMaybe<Scalars['Boolean']['input']>;
@@ -33567,6 +33618,8 @@ export type Mutation = {
   /** Create or update a flow. A draft may be incomplete; the returned issues say what is left. */
   saveAutomationFlow: AutomationFlow;
   saveBrandPickupLocation: BrandPickupLocation;
+  /** Replaces the brand's Pod Shop rules. A field left out is cleared. */
+  saveBrandPodShopPolicy: BrandPodShopPolicy;
   /** Save the rows given; a network left out keeps what it had. Read brandSocialLinkSettings first. */
   saveBrandSocialLinks: BrandSocialLinkSettings;
   /** Save the caller's own chat theme, for every chat and device. It changes nobody else's. */
@@ -35080,6 +35133,8 @@ export type Mutation = {
   /** Replace a studio app's boot splash (Admin > Branding). */
   updateStudioSplash: StudioSplash;
   updateSurvey: Survey;
+  /** Platform-wide Finance admins: change TDS and TCS rules. Applies to payouts approved afterwards. */
+  updateTaxDeductionSettings: TaxDeductionSettings;
   updateTelemetrySettings: TelemetrySettings;
   updateTestsSettings: TestsSettings;
   /** Set a ticket's priority flag (High/Medium/Low) — support agents only. */
@@ -42011,6 +42066,12 @@ export type MutationSaveBrandPickupLocationArgs = {
 };
 
 
+export type MutationSaveBrandPodShopPolicyArgs = {
+  brand_doc_id: Scalars['ID']['input'];
+  input: BrandPodShopPolicyInput;
+};
+
+
 export type MutationSaveBrandSocialLinksArgs = {
   links: Array<BrandSocialLinkInput>;
 };
@@ -45895,6 +45956,8 @@ export type MutationUpdateMyProductListingQuantityArgs = {
 
 
 export type MutationUpdateMyProductSettingsArgs = {
+  country_of_origin?: InputMaybe<Scalars['String']['input']>;
+  importer_details?: InputMaybe<Scalars['String']['input']>;
   low_stock_alert: Scalars['Int']['input'];
   notify_low_stock: Scalars['Boolean']['input'];
   product_doc_id: Scalars['ID']['input'];
@@ -46264,6 +46327,11 @@ export type MutationUpdateStudioSplashArgs = {
 export type MutationUpdateSurveyArgs = {
   id: Scalars['ID']['input'];
   input: UpdateSurveyInput;
+};
+
+
+export type MutationUpdateTaxDeductionSettingsArgs = {
+  input: TaxDeductionSettingsInput;
 };
 
 
@@ -49528,6 +49596,8 @@ export type OrderItemIssueType =
 export type OrderLineItem = {
   __typename?: 'OrderLineItem';
   brand_id?: Maybe<Scalars['ID']['output']>;
+  /** The selling partner brand's name. Empty for a Duncit product, and for a brand no longer on record. */
+  brand_name?: Maybe<Scalars['String']['output']>;
   breadth_cm: Scalars['Float']['output'];
   gross: Scalars['Float']['output'];
   height_cm: Scalars['Float']['output'];
@@ -50643,6 +50713,8 @@ export type PaymentReleaseRequest = {
   /** Who funds this release's funding_shortfall, as the approving reviewer stated it. Empty when there was none. */
   shortfall_funding_note: Scalars['String']['output'];
   status: PaymentReleaseStatus;
+  /** TDS and TCS withheld from this payout at approval. Null while neither applied. */
+  tax?: Maybe<PayoutTax>;
   updated_at: Scalars['String']['output'];
   venue_id?: Maybe<Scalars['ID']['output']>;
 };
@@ -51020,6 +51092,13 @@ export type PayoutSubject =
   | 'PAYROLL'
   | 'SEND_MONEY'
   | 'WITHDRAWAL';
+
+export type PayoutTax = {
+  __typename?: 'PayoutTax';
+  tcs_amount: Scalars['Float']['output'];
+  tds_amount: Scalars['Float']['output'];
+  total_amount: Scalars['Float']['output'];
+};
 
 /** ON_HOLD and NOT_PAYABLE are not being paid in this run; SCHEDULED waits for the pay day. */
 export type PayslipStatus =
@@ -53822,6 +53901,8 @@ export type PodProductRequest = {
   free_delivery_above?: Maybe<Scalars['Float']['output']>;
   image_url: Scalars['String']['output'];
   images: Array<Scalars['String']['output']>;
+  /** Null when the product is no longer in the catalogue. */
+  pod_shop_terms?: Maybe<PodShopTerms>;
   product_id: Scalars['ID']['output'];
   product_name: Scalars['String']['output'];
   quantity: Scalars['Int']['output'];
@@ -54539,6 +54620,25 @@ export type PodSettlementStatus =
   | 'PENDING_APPROVAL'
   | 'SETTLED';
 
+/** One thing a buyer must be shown that is not on record yet. */
+export type PodShopGap = {
+  __typename?: 'PodShopGap';
+  /** SELLER_NAME, SELLER_ADDRESS, SELLER_GSTIN, CUSTOMER_CARE, COUNTRY_OF_ORIGIN or GRIEVANCE_OFFICER. */
+  code: Scalars['String']['output'];
+  /** Products affected, for COUNTRY_OF_ORIGIN; 1 otherwise. */
+  count: Scalars['Int']['output'];
+};
+
+/** Duncit's Grievance Officer, who answers for the Pod Shop marketplace. */
+export type PodShopGrievanceOfficer = {
+  __typename?: 'PodShopGrievanceOfficer';
+  address: Scalars['String']['output'];
+  designation: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+};
+
 /** What buyer apps read to show Coming soon in the pod shop. */
 export type PodShopOrdering = {
   __typename?: 'PodShopOrdering';
@@ -54555,6 +54655,8 @@ export type PodShopReturn = {
   buyer_id?: Maybe<Scalars['ID']['output']>;
   buyer_name: Scalars['String']['output'];
   comments: Scalars['String']['output'];
+  /** Staff only: whether Duncit's commission goes back with this refund. Recorded, never calculated. Null when unset. */
+  commission_returned_on_refund?: Maybe<Scalars['Boolean']['output']>;
   created_at: Scalars['String']['output'];
   decision_note: Scalars['String']['output'];
   events: Array<PodShopReturnEvent>;
@@ -54624,6 +54726,17 @@ export type PodShopReturnTablePage = {
   total: Scalars['Int']['output'];
 };
 
+/** Who sells a product, as a buyer is shown it. A field nobody has filled in is blank. */
+export type PodShopSeller = {
+  __typename?: 'PodShopSeller';
+  address: Scalars['String']['output'];
+  business_name: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  gstin: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  website: Scalars['String']['output'];
+};
+
 /** One media item in the global Pod Shop top slider (image or video). */
 export type PodShopSliderMedia = {
   __typename?: 'PodShopSliderMedia';
@@ -54645,6 +54758,27 @@ export type PodShopSliderMediaInput = {
   subheading?: InputMaybe<Scalars['String']['input']>;
   type?: InputMaybe<CategoryMediaType>;
   url: Scalars['String']['input'];
+};
+
+/** What a buyer is told about a Pod Shop product before paying. */
+export type PodShopTerms = {
+  __typename?: 'PodShopTerms';
+  country_of_origin: Scalars['String']['output'];
+  /** The brand's flat fee per parcel; null = worked out at checkout from the address. */
+  delivery_fee?: Maybe<Scalars['Float']['output']>;
+  /** Goods value from which delivery is free; null = no such offer. */
+  free_delivery_above?: Maybe<Scalars['Float']['output']>;
+  /** Null until Legal has named one. */
+  grievance_officer?: Maybe<PodShopGrievanceOfficer>;
+  /** Importer's name and address, for a product made outside India. */
+  importer_details: Scalars['String']['output'];
+  /** Days after delivery; 0 when it cannot be returned. */
+  return_window_days: Scalars['Int']['output'];
+  returnable: Scalars['Boolean']['output'];
+  /** Null while nothing about the seller is on record. */
+  seller?: Maybe<PodShopSeller>;
+  /** Courier-delivered: only then is there a delivery charge. */
+  ships: Scalars['Boolean']['output'];
 };
 
 /** A pod page's Smart Incentive for the signed-in member. */
@@ -57061,6 +57195,7 @@ export type Query = {
   brandPickupLocationUsage: BrandPickupUsage;
   /** Pickup addresses of a Duncit or brand owner (Products portal). */
   brandPickupLocations: Array<BrandPickupLocation>;
+  brandPodShopPolicy: BrandPodShopPolicy;
   /** Partner: one order of the caller's own brands. */
   brandProductOrder?: Maybe<ProductOrder>;
   /** Partner: pod-shop orders of the caller's own brands (one brand when brand_id is given). */
@@ -57821,6 +57956,8 @@ export type Query = {
   followingFeed: Array<Post>;
   /** People the given user follows (their public profiles). */
   followingOf: Array<PublicProfile>;
+  /** Public: who sells a food order, shown before paying for it. */
+  foodSellerTerms: FoodSellerTerms;
   /** Finance roles: the default GST on venue food orders (Finance → Food Menu Defaults). */
   foodTaxDefaults: FoodTaxDefaults;
   /** Founder/Startup dashboard: every KPI for the date range, computed + manual. */
@@ -59154,6 +59291,8 @@ export type Query = {
    * (gst_amount) is the government's and is never Duncit's.
    */
   podSettlementPreview: PodSettlement;
+  /** What is still missing for one brand's products; without a brand, for Duncit's own products. */
+  podShopDisclosureGaps: Array<PodShopGap>;
   /** Public: whether the pod shop takes orders. */
   podShopOrdering: PodShopOrdering;
   /** Products team: every return (optionally one brand's). Partner: their own brands' returns. */
@@ -60231,6 +60370,12 @@ export type Query = {
   targetAssignableEmployees: Array<EmployeeTargetAssignee>;
   /** Targets console: the dashboard's numbers: this month's employee targets, the review queue and the newest growth plan. */
   targetsDashboard: TargetsDashboard;
+  /** Platform-wide Finance roles: TDS and TCS recorded in one month (YYYY-MM). */
+  taxDeductionReport: TaxDeductionReport;
+  /** Platform-wide Finance roles: the same month as a CSV file. */
+  taxDeductionReportFile: TaxDeductionReportFile;
+  /** Finance roles: the TDS and TCS settings. */
+  taxDeductionSettings: TaxDeductionSettings;
   /** HR console: one structure with all its seats and pay. */
   teamStructure: TeamStructureView;
   /** HR console: share links of a structure. */
@@ -61573,6 +61718,11 @@ export type QueryBrandPickupLocationUsageArgs = {
 export type QueryBrandPickupLocationsArgs = {
   brand_doc_id?: InputMaybe<Scalars['ID']['input']>;
   owner_kind?: InputMaybe<PickupOwnerKind>;
+};
+
+
+export type QueryBrandPodShopPolicyArgs = {
+  brand_doc_id: Scalars['ID']['input'];
 };
 
 
@@ -63192,6 +63342,11 @@ export type QueryFollowingFeedArgs = {
 
 export type QueryFollowingOfArgs = {
   user_id: Scalars['ID']['input'];
+};
+
+
+export type QueryFoodSellerTermsArgs = {
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -65780,6 +65935,11 @@ export type QueryPodSettlementPreviewArgs = {
 };
 
 
+export type QueryPodShopDisclosureGapsArgs = {
+  brand_doc_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
 export type QueryPodShopReturnsTableArgs = {
   brand_id?: InputMaybe<Scalars['ID']['input']>;
   query?: InputMaybe<TableQueryInput>;
@@ -67790,6 +67950,16 @@ export type QueryTableChangeLogsArgs = {
 
 export type QueryTargetAssignableEmployeesArgs = {
   search?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryTaxDeductionReportArgs = {
+  month: Scalars['String']['input'];
+};
+
+
+export type QueryTaxDeductionReportFileArgs = {
+  month: Scalars['String']['input'];
 };
 
 
@@ -84375,6 +84545,96 @@ export type TargetsMonthCounts = {
   total: Scalars['Int']['output'];
 };
 
+export type TaxDeductionReport = {
+  __typename?: 'TaxDeductionReport';
+  gross_total: Scalars['Float']['output'];
+  month: Scalars['String']['output'];
+  rows: Array<TaxDeductionReportRow>;
+  taxable_total: Scalars['Float']['output'];
+  tcs_total: Scalars['Float']['output'];
+  tds_total: Scalars['Float']['output'];
+};
+
+/** The month's report as a CSV file, with whole PANs for the returns. */
+export type TaxDeductionReportFile = {
+  __typename?: 'TaxDeductionReportFile';
+  content_base64: Scalars['String']['output'];
+  filename: Scalars['String']['output'];
+  mime: Scalars['String']['output'];
+};
+
+/** One approved payout and what was withheld from it. The PAN is masked. */
+export type TaxDeductionReportRow = {
+  __typename?: 'TaxDeductionReportRow';
+  approved_at: Scalars['String']['output'];
+  beneficiary_name: Scalars['String']['output'];
+  gross_amount: Scalars['Float']['output'];
+  gst_excluded_amount: Scalars['Float']['output'];
+  kind: PaymentReleaseKind;
+  net_paid: Scalars['Float']['output'];
+  payee_gstin: Scalars['String']['output'];
+  payee_pan: Scalars['String']['output'];
+  pod_title: Scalars['String']['output'];
+  release_id: Scalars['String']['output'];
+  taxable_amount: Scalars['Float']['output'];
+  tcs_amount: Scalars['Float']['output'];
+  tcs_rate_pct: Scalars['Float']['output'];
+  tcs_status: Scalars['String']['output'];
+  tds_amount: Scalars['Float']['output'];
+  tds_rate_pct: Scalars['Float']['output'];
+  tds_status: Scalars['String']['output'];
+};
+
+/** TDS on e-commerce participants and GST TCS. Both are off until Finance switches them on. */
+export type TaxDeductionSettings = {
+  __typename?: 'TaxDeductionSettings';
+  /** Who confirmed these rules, and when. */
+  ca_confirmation: Scalars['String']['output'];
+  /** Duncit's GSTIN is on file; TCS cannot be switched on without it. */
+  has_gstin: Scalars['Boolean']['output'];
+  /** Duncit's TAN is on file; TDS cannot be switched on without it. */
+  has_tan: Scalars['Boolean']['output'];
+  host_base: TaxHostBase;
+  tcs_enabled: Scalars['Boolean']['output'];
+  tcs_payout_kinds: Array<TaxPayoutKind>;
+  tcs_rate_pct: Scalars['Float']['output'];
+  /** Once the threshold is crossed, also take TDS on the year's earlier sales under it. */
+  tds_catch_up: Scalars['Boolean']['output'];
+  tds_enabled: Scalars['Boolean']['output'];
+  /** The TDS rate on a payee with no PAN on file. */
+  tds_no_pan_rate_pct: Scalars['Float']['output'];
+  tds_payout_kinds: Array<TaxPayoutKind>;
+  tds_rate_pct: Scalars['Float']['output'];
+  /** An individual or HUF with a PAN has no TDS while the year's sales stay at or under this. */
+  tds_threshold: Scalars['Float']['output'];
+};
+
+/** Only what is sent changes. */
+export type TaxDeductionSettingsInput = {
+  ca_confirmation?: InputMaybe<Scalars['String']['input']>;
+  host_base?: InputMaybe<TaxHostBase>;
+  tcs_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  tcs_payout_kinds?: InputMaybe<Array<TaxPayoutKind>>;
+  tcs_rate_pct?: InputMaybe<Scalars['Float']['input']>;
+  tds_catch_up?: InputMaybe<Scalars['Boolean']['input']>;
+  tds_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  tds_no_pan_rate_pct?: InputMaybe<Scalars['Float']['input']>;
+  tds_payout_kinds?: InputMaybe<Array<TaxPayoutKind>>;
+  tds_rate_pct?: InputMaybe<Scalars['Float']['input']>;
+  tds_threshold?: InputMaybe<Scalars['Float']['input']>;
+};
+
+/** What a host is taxed on: their own share of a pod, or all its ticket sales. */
+export type TaxHostBase =
+  | 'HOST_SHARE'
+  | 'TICKET_SALES';
+
+/** The payouts that can carry TDS or TCS. */
+export type TaxPayoutKind =
+  | 'ECOMM_PAYMENT'
+  | 'HOST_PAYMENT'
+  | 'VENUE_BILLING';
+
 export type TeamEmploymentType =
   | 'ADVISOR'
   | 'AI_AGENT'
@@ -87742,6 +88002,7 @@ export type UpdateInventoryProductInput = {
   brand_name?: InputMaybe<Scalars['String']['input']>;
   breadth_cm?: InputMaybe<Scalars['Float']['input']>;
   category_id?: InputMaybe<Scalars['ID']['input']>;
+  country_of_origin?: InputMaybe<Scalars['String']['input']>;
   damaged_count?: InputMaybe<Scalars['Int']['input']>;
   delivery_available?: InputMaybe<Scalars['Boolean']['input']>;
   delivery_charge?: InputMaybe<Scalars['Float']['input']>;
@@ -87757,6 +88018,7 @@ export type UpdateInventoryProductInput = {
   hsn_code?: InputMaybe<Scalars['String']['input']>;
   image_url?: InputMaybe<Scalars['String']['input']>;
   images?: InputMaybe<Array<Scalars['String']['input']>>;
+  importer_details?: InputMaybe<Scalars['String']['input']>;
   inventory_count?: InputMaybe<Scalars['Int']['input']>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
   is_fragile?: InputMaybe<Scalars['Boolean']['input']>;
@@ -95281,6 +95543,10 @@ export type WalletDeductionType =
   | 'DUNCIT_SHARE'
   | 'GST'
   | 'NOT_APPROVED'
+  /** GST tax collected at source from a registered supplier. */
+  | 'TCS'
+  /** Income tax deducted at source from an e-commerce participant. */
+  | 'TDS'
   | 'VENUE_BILL';
 
 /**

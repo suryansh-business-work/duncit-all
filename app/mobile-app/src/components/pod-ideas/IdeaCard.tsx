@@ -5,6 +5,7 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import type { PodIdea } from '@/hooks/usePodIdeas';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { formatRelative } from '@/utils/date-format';
+import { hitSlopFor } from '@/utils/hit-slop';
 import { categoryPathLabel } from '@/utils/idea-category';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -110,6 +111,7 @@ export function IdeaCard({
         ) : null}
         {isMine ? (
           <XStack
+            hitSlop={hitSlopFor(26)}
             testID={`idea-delete-${idea.id}`}
             role="button"
             tabIndex={0}

@@ -18,6 +18,7 @@ import type { Translate } from '@/i18n/fallback';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 const TABS: FeedSource[] = ['PEOPLE', 'CLUBS'];
 const TAB_LABELS: Record<FeedSource, string> = { PEOPLE: 'People', CLUBS: 'Clubs' };
@@ -71,6 +72,7 @@ export function FollowingScreen() {
           const selected = tab === value;
           return (
             <XStack
+              hitSlop={hitSlopFor(40)}
               key={value}
               testID={`following-tab-${value.toLowerCase()}`}
               role="tab"

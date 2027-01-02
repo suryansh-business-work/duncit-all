@@ -20,6 +20,7 @@ import {
 } from '@/components/pod-ideas';
 import { usePodIdeas, type PodIdea } from '@/hooks/usePodIdeas';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { hitSlopFor } from '@/utils/hit-slop';
 import { ideaMatchesScope } from '@/utils/idea-category';
 import { shareUrl } from '@/services/share-link';
 import { POD_WEB_BASE } from '@/utils/pod-format';
@@ -96,6 +97,7 @@ export function PodIdeasScreen() {
 
   const shareButton = (
     <XStack
+      hitSlop={hitSlopFor(40)}
       testID="pod-ideas-add"
       role="button"
       tabIndex={0}

@@ -5,7 +5,7 @@ import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined
 import ReplayIcon from '@mui/icons-material/Replay';
 import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
 import { DuncitButton } from '@duncit/buttons';
-import { REFUND_POLICY_SLUG } from '@duncit/utils';
+import { podShopDeliveryText, REFUND_POLICY_SLUG, type PodShopTermsView } from '@duncit/utils';
 import { useDeliveryAddress } from '../../hooks/useDeliveryAddress';
 import { useTranslation } from '../../i18n/useTranslation';
 import { formatRupees } from '../pod-details-page/product-specs';
@@ -16,12 +16,14 @@ interface Props {
   /** The cart line a delivery quote would ship, or null while no pod stocks it. */
   line: { product_id: string; pod_id: string; variant_id?: string } | null;
   returnDays?: number | null;
+  /** The brand's delivery terms; left out, the row reads as the quote alone. */
+  terms?: PodShopTermsView | null;
   brand?: { id?: string | null; name: string } | null;
   onBrand: (brandId: string) => void;
 }
 
 /** Delivery, return and seller, each one line with the detail behind it. */
-export default function ProductFacts({ line, returnDays, brand, onBrand }: Readonly<Props>) {
+export default function ProductFacts({ line, returnDays, terms, brand, onBrand }: Readonly<Props>) {
   const { t } = useTranslation();
   const { selected } = useDeliveryAddress();
   const pincode = selected?.pincode ?? '';
@@ -35,6 +37,7 @@ export default function ProductFacts({ line, returnDays, brand, onBrand }: Reado
         ? t('mweb.productDetailPage.deliveryTo', { vars: { price: formatRupees(quote.total), pincode } })
         : t('mweb.productDetailPage.deliveryFreeTo', { vars: { pincode } });
   }
+  const deliveryTerms = terms ? podShopDeliveryText(terms, { t, formatPrice: formatRupees }) : '';
   const returns = returnDays
     ? t('mweb.productDetailPage.returnDays', { vars: { days: returnDays } })
     : t('mweb.productDetailPage.noReturn');
@@ -45,7 +48,9 @@ export default function ProductFacts({ line, returnDays, brand, onBrand }: Reado
         testId="product-fact-delivery"
         icon={<LocalShippingOutlinedIcon />}
         title={delivery}
-        subtitle={t(quote ? 'mweb.productDetailPage.sameAtCheckout' : 'mweb.productDetailPage.deliveryAtCheckout')}
+        subtitle={
+          deliveryTerms || t(quote ? 'mweb.productDetailPage.sameAtCheckout' : 'mweb.productDetailPage.deliveryAtCheckout')
+        }
       >
         <Link component={RouterLink} to="/address-book" variant="body2" sx={{ fontWeight: 700 }}>
           {t('mweb.productDetailPage.changeAddress')}

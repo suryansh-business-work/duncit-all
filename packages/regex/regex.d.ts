@@ -65,6 +65,8 @@ export const PAN: RegExp;
 export const TAN: RegExp;
 /** GST SAC — 6 digits starting 99. */
 export const SAC_CODE: RegExp;
+/** Characters of a tax invoice serial number: letters, numerals, hyphen and slash. */
+export const INVOICE_SERIAL_CHARS: RegExp;
 /** The name on a bank account: words of letters, one space apart. */
 export const ACCOUNT_HOLDER_NAME: RegExp;
 /** Aadhaar number shape — 12 digits, first 2–9. Use isAadhaar for the checksum too. */

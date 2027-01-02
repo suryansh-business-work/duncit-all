@@ -15,14 +15,13 @@ const base: PayoutStatementData = {
   business_address: '1 Test Street',
   business_gstin: '29ABCDE1234F1Z5',
   currency_symbol: '₹',
-  collected_total: 5000,
-  venue_bill: 1500,
-  gst_pct: 18,
-  gst_amount: 630,
-  duncit_pct: 70,
-  duncit_amount: 2009,
-  payout_pct: 30,
-  payout_amount: 861,
+  lines: [
+    { label: 'Total collected', value: 5000, sign: '+' },
+    { label: 'Venue bill', value: 1500, sign: '-' },
+    { label: 'GST (18%)', value: 630, sign: '-' },
+    { label: 'Duncit Taken (70%)', value: 2009, sign: '-' },
+    { label: 'Your Payout', value: 861, sign: '=' },
+  ],
 };
 
 describe('generatePayoutPdf', () => {
@@ -32,16 +31,11 @@ describe('generatePayoutPdf', () => {
     expect(pdf.subarray(0, 4).toString()).toBe('%PDF');
   });
 
-  it('renders a venue payout statement (leaner waterfall)', async () => {
+  it('renders a venue payout statement', async () => {
     const pdf = await generatePayoutPdf({
       ...base,
       statement_type: 'VENUE',
       beneficiary_name: 'Sunset Cafe',
-      duncit_pct: 20,
-      duncit_amount: 246,
-      payout_pct: 80,
-      payout_amount: 984,
-      gst_amount: 270,
       invoice_support_email: 'help@duncit.com',
       invoice_support_phone: '+91 99999 99999',
     });
@@ -148,27 +142,14 @@ describe('generatePayoutPdf header logo', () => {
 describe('generatePayoutPdf without a GSTIN', () => {
   const texts = async (data: PayoutStatementData) =>
     (await capturePdfText(() => generatePayoutPdf(data))).map((entry) => entry.text);
-  const unregistered: PayoutStatementData = { ...base, business_gstin: '', title: 'HOST TAX INVOICE' };
 
-  it('names no GST and no tax invoice', async () => {
-    const text = await texts({ ...unregistered, gst_pct: 0, gst_amount: 0 });
+  it('names no tax invoice until there is a GSTIN, and keeps the admin title once there is', async () => {
+    const unregistered = await texts({ ...base, business_gstin: '', title: 'HOST TAX INVOICE' });
+    expect(unregistered).toContain('INVOICE');
+    expect(unregistered.some((t) => /tax invoice/i.test(t))).toBe(false);
 
-    expect(text).toContain('INVOICE');
-    expect(text.some((t) => /gst|tax invoice/i.test(t))).toBe(false);
-    expect(text).not.toContain('Other deductions');
-  });
-
-  it('keeps tax taken by an older settlement as a plain deduction, so the figures add up', async () => {
-    const text = await texts(unregistered);
-
-    expect(text).toEqual(expect.arrayContaining(['Other deductions', '- INR 630.00']));
-    expect(text.some((t) => t.startsWith('GST'))).toBe(false);
-  });
-
-  it('names the GST line and keeps the admin title once there is a GSTIN', async () => {
-    const text = await texts({ ...base, title: 'HOST TAX INVOICE' });
-
-    expect(text).toEqual(expect.arrayContaining(['HOST TAX INVOICE', 'GST (18%)', 'GSTIN: 29ABCDE1234F1Z5']));
+    const registered = await texts({ ...base, title: 'HOST TAX INVOICE' });
+    expect(registered).toEqual(expect.arrayContaining(['HOST TAX INVOICE', 'GSTIN: 29ABCDE1234F1Z5']));
   });
 });
 
@@ -179,14 +160,13 @@ describe('generatePayoutPdf titles, terms and footer', () => {
   it('titles a host statement and labels the host as the payee', async () => {
     const text = await texts(base);
 
-    expect(text).toEqual(expect.arrayContaining(['HOST PAYOUT', 'PAYABLE TO · HOST', 'Your Commission (30%)']));
+    expect(text).toEqual(expect.arrayContaining(['HOST PAYOUT', 'PAYABLE TO · HOST', 'Your Payout']));
   });
 
   it('titles a venue statement and labels the venue owner as the payee', async () => {
     const text = await texts({ ...base, statement_type: 'VENUE' });
 
-    expect(text).toEqual(expect.arrayContaining(['VENUE PAYOUT', 'PAYABLE TO · VENUE OWNER', 'Your Payout (30%)']));
-    expect(text).not.toContain('Total collected');
+    expect(text).toEqual(expect.arrayContaining(['VENUE PAYOUT', 'PAYABLE TO · VENUE OWNER', 'Your Payout']));
   });
 
   it('prefers the per-party template title, terms and footer note', async () => {
@@ -228,9 +208,8 @@ describe('generatePayoutPdf titles, terms and footer', () => {
 });
 
 describe('generatePayoutPdf failure', () => {
-  it('rejects instead of hanging when a breakdown amount is missing', async () => {
-    await expect(
-      generatePayoutPdf({ ...base, collected_total: undefined as unknown as number })
-    ).rejects.toBeInstanceOf(TypeError);
+  it('rejects instead of hanging when a line amount is missing', async () => {
+    const lines = [{ label: 'Total collected', value: undefined as unknown as number, sign: '+' as const }];
+    await expect(generatePayoutPdf({ ...base, lines })).rejects.toBeInstanceOf(TypeError);
   });
 });

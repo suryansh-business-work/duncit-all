@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, YStack } from 'tamagui';
-import { REFUND_POLICY_SLUG } from '@duncit/utils';
+import { podShopDeliveryText, REFUND_POLICY_SLUG, type PodShopTermsView } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { ProductFactRow } from '@/components/product-page/ProductFactRow';
@@ -17,6 +17,8 @@ interface Props {
   /** The cart line a delivery quote would ship, or null while no pod stocks it. */
   line: { product_id: string; pod_id: string; variant_id?: string } | null;
   returnDays?: number | null;
+  /** The brand's delivery terms; left out, the row reads as the quote alone. */
+  terms?: PodShopTermsView | null;
   brand?: { id?: string | null; name: string } | null;
   onBrand: (brandId: string) => void;
 }
@@ -47,7 +49,7 @@ function FactLink({
 
 /** Delivery, return and seller, each one line with the detail behind it. RN
  * twin of mWeb's ProductFacts. */
-export function ProductFacts({ line, returnDays, brand, onBrand }: Readonly<Props>) {
+export function ProductFacts({ line, returnDays, terms, brand, onBrand }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { isAuthenticated } = useSession();
@@ -67,6 +69,9 @@ export function ProductFacts({ line, returnDays, brand, onBrand }: Readonly<Prop
           })
         : t('mweb.productDetailPage.deliveryFreeTo', { vars: { pincode } });
   }
+  const deliveryTerms = terms
+    ? podShopDeliveryText(terms, { t, formatPrice: formatRupees })
+    : '';
   const returns = returnDays
     ? t('mweb.productDetailPage.returnDays', { vars: { days: returnDays } })
     : t('mweb.productDetailPage.noReturn');
@@ -78,11 +83,14 @@ export function ProductFacts({ line, returnDays, brand, onBrand }: Readonly<Prop
         testID="product-fact-delivery"
         icon="local-shipping"
         title={delivery}
-        subtitle={t(
-          quote
-            ? 'mweb.productDetailPage.sameAtCheckout'
-            : 'mweb.productDetailPage.deliveryAtCheckout',
-        )}
+        subtitle={
+          deliveryTerms ||
+          t(
+            quote
+              ? 'mweb.productDetailPage.sameAtCheckout'
+              : 'mweb.productDetailPage.deliveryAtCheckout',
+          )
+        }
       >
         <FactLink
           testID="product-fact-change-address"

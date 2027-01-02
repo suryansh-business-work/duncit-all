@@ -1,5 +1,6 @@
 import { Text, XStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { RollingNumber } from '@/animations/RollingNumber';
 
 export type SummaryRowProps = Readonly<{
@@ -17,8 +18,13 @@ export type SummaryRowProps = Readonly<{
 export function SummaryRow({ label, value, bold, tone, testID, rolls }: SummaryRowProps) {
   const labelColor = tone ?? (bold ? '$color' : '$muted');
   return (
-    <XStack testID={testID} justifyContent="space-between" alignItems="center">
-      <Text fontSize={bold ? 15 : 13} fontWeight={bold ? '700' : '500'} color={labelColor}>
+    <XStack gap={spacing.sm} testID={testID} justifyContent="space-between" alignItems="center">
+      <Text
+        flexShrink={1}
+        fontSize={bold ? 15 : 13}
+        fontWeight={bold ? '700' : '500'}
+        color={labelColor}
+      >
         {label}
       </Text>
       {rolls ? (

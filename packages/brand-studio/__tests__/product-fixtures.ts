@@ -30,6 +30,8 @@ export const listingRow = (over: Record<string, unknown> = {}) => ({
   available_count: 12,
   low_stock_alert: 3,
   notify_low_stock: false,
+  country_of_origin: '',
+  importer_details: '',
   unit_cost: 499,
   commission_pct: 12,
   delivery_target: 'SHIPROCKET',

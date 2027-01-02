@@ -2,6 +2,7 @@ import Snackbar from '@mui/material/Snackbar';
 import MuiAlert from '@mui/material/Alert';
 import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
 import { Typography } from '@mui/material';
+import { useHeldValue } from '@duncit/ui';
 
 interface HeaderToastProps {
   toast: { title?: string; body?: string } | null;
@@ -9,6 +10,7 @@ interface HeaderToastProps {
 }
 
 export default function HeaderToast({ toast, onClose }: Readonly<HeaderToastProps>) {
+  const shown = useHeldValue(toast);
   return (
     <Snackbar
       data-testid="header-toast"
@@ -25,8 +27,8 @@ export default function HeaderToast({ toast, onClose }: Readonly<HeaderToastProp
         icon={<NotificationsActiveIcon />}
         sx={{ width: '100%' }}
       >
-        <Typography variant="subtitle2">{toast?.title}</Typography>
-        <Typography variant="caption">{toast?.body}</Typography>
+        <Typography variant="subtitle2">{shown?.title}</Typography>
+        <Typography variant="caption">{shown?.body}</Typography>
       </MuiAlert>
     </Snackbar>
   );

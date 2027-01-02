@@ -153,6 +153,8 @@ export const HR_OPS_BUNDLE: NestedCatalogue = {
         note: 'Note (optional)',
       },
       settings: {
+        payTimingAbout: 'Whether a month’s salary is paid inside that month or in the next one.',
+        payoutModeAbout: 'The bank transfer method Finance uses for salary payouts.',
         saved: 'Payroll settings saved',
         payoutsUnconfigured: 'Salaries cannot be paid yet: set the Razorpay keys and the RazorpayX account number in the Tech portal.',
         scheduleTitle: 'Schedule',

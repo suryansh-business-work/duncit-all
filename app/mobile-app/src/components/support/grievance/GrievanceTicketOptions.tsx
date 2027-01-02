@@ -1,6 +1,6 @@
 import type { GrievanceSupportTicketOption } from '@duncit/utils';
 import { Text, XStack, YStack } from 'tamagui';
-import { PRESS_STYLE } from '@duncit/buttons-native';
+import { PRESS_STYLE, TOUCH_TARGET } from '@duncit/buttons-native';
 
 interface RowProps {
   option: GrievanceSupportTicketOption;
@@ -29,6 +29,8 @@ function GrievanceTicketOptionRow({ option, selected, onPick }: Readonly<RowProp
       onPress={() => onPick(option.value)}
       paddingHorizontal={12}
       paddingVertical={11}
+      minHeight={TOUCH_TARGET}
+      alignItems="center"
       backgroundColor={background}
       pressStyle={PRESS_STYLE.control}
     >

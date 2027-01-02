@@ -231,6 +231,8 @@ describe('BrandProductSettingsScreen', () => {
     type('low_stock_alert', '3');
     fireEvent(screen.getByTestId('product-settings-notify-switch'), 'valueChange', true);
     type('return_window_days', '10');
+    type('country_of_origin', ' China ');
+    type('importer_details', 'Acme Imports, Pune');
     press('product-settings-save');
     await waitFor(() => expect(calls(UpdateProductSettingsDocument)).toHaveLength(1));
     expect(screen.getByTestId('product-settings-save')).toBeDisabled();
@@ -243,6 +245,8 @@ describe('BrandProductSettingsScreen', () => {
       low_stock_alert: 3,
       notify_low_stock: true,
       return_window_days: 10,
+      country_of_origin: 'China',
+      importer_details: 'Acme Imports, Pune',
     });
   });
 

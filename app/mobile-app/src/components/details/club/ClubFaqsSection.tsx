@@ -6,6 +6,7 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Faq {
   question: string;
@@ -26,6 +27,7 @@ export function ClubFaqsSection({ faqs }: Readonly<{ faqs: Faq[] }>) {
         return (
           <SurfaceCard key={faq.question} paddingVertical={14}>
             <XStack
+              hitSlop={hitSlopFor(20)}
               pressStyle={PRESS_STYLE.surface}
               testID={`club-faq-${faq.question}`}
               role="button"

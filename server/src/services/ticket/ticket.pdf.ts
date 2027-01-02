@@ -1,7 +1,7 @@
 import PDFDocument from 'pdfkit';
 import QRCode from 'qrcode';
-import fs from 'node:fs';
-import path from 'node:path';
+import { PDF_PALETTE } from '@services/pdf/document';
+import { WORDMARK_WHITE, fitText } from '@services/pdf/money-layout';
 
 export interface TicketPdfData {
   brand: string;
@@ -22,18 +22,11 @@ export interface TicketPdfData {
 
 /** The ticket's brand colour — the wallet passes wear it too. */
 export const TICKET_ACCENT = '#F82D2F';
-const ACCENT = TICKET_ACCENT;
-const INK = '#111827';
-const MUTED = '#6b7280';
 
-// Bundled white brand mark shown on the ticket band (loaded once).
-const BRAND_MARK: Buffer | null = (() => {
-  try {
-    return fs.readFileSync(path.resolve(__dirname, '../_assets/duncit-mark-white.png'));
-  } catch {
-    return null;
-  }
-})();
+const { accent, accentSoft, accentLine, ink, muted, paper, success } = PDF_PALETTE;
+const BAND = 64;
+const STUB_WIDTH = 200;
+const LEFT = 28;
 
 /** The ticket's page size. Exported so a document that opens WITH a ticket
   * starts at the right size before anything is drawn. */
@@ -44,6 +37,57 @@ export const ticketQr = (token: string) =>
   QRCode.toBuffer(token, { margin: 1, width: 320, errorCorrectionLevel: 'M' });
 
 /**
+ * `text` in the current font, cut with an ellipsis after `lines` lines: a
+ * ticket is one small page, so a long name must never push the rest off it.
+ * Returns the height it took.
+ */
+function clamped(doc: PDFKit.PDFDocument, text: string, y: number, width: number, lines: number): number {
+  const max = doc.currentLineHeight(true) * lines;
+  const height = Math.min(doc.heightOfString(text, { width }), max);
+  doc.text(text, LEFT, y, { width, height: max + 1, ellipsis: true });
+  return height;
+}
+
+/** The brand band: the Duncit wordmark, or the business name when it cannot be drawn. */
+function drawTicketBand(doc: PDFKit.PDFDocument, brand: string): void {
+  doc.rect(0, 0, doc.page.width, BAND).fill(accent);
+  let drawn = false;
+  if (WORDMARK_WHITE) {
+    try {
+      doc.image(WORDMARK_WHITE, LEFT, 17, { fit: [120, 30], valign: 'center' });
+      drawn = true;
+    } catch {
+      drawn = false;
+    }
+  }
+  doc.fillColor(paper).font('Helvetica-Bold').fontSize(20);
+  if (!drawn) doc.text(fitText(doc, brand, doc.page.width / 2), LEFT, 22, { lineBreak: false });
+  doc.fontSize(12).text('EVENT TICKET', doc.page.width / 2, 27, { width: doc.page.width / 2 - LEFT, align: 'right' });
+}
+
+/** The half the door keeps: the QR, the code, the status and how many it admits. */
+function drawStub(doc: PDFKit.PDFDocument, data: TicketPdfData, qrPng: Buffer, seats: number): void {
+  const stubX = doc.page.width - STUB_WIDTH;
+  doc.rect(stubX, BAND, STUB_WIDTH, doc.page.height - BAND).fill(accentSoft);
+
+  // Perforation
+  doc.save();
+  doc.lineWidth(1).dash(4, { space: 4 }).strokeColor(accentLine);
+  doc.moveTo(stubX, BAND).lineTo(stubX, doc.page.height).stroke();
+  doc.restore();
+
+  const qrSize = 150;
+  const qrX = stubX + (STUB_WIDTH - qrSize) / 2;
+  const centred = { width: STUB_WIDTH, align: 'center' as const };
+  doc.image(qrPng, qrX, 88, { width: qrSize, height: qrSize });
+  doc.fillColor(muted).fontSize(8).font('Helvetica').text('SCAN AT ENTRY', stubX, 248, centred);
+  doc.fillColor(ink).fontSize(13).font('Helvetica-Bold').text(data.ticket_code, stubX, 262, centred);
+  doc.fillColor(data.status === 'CHECKED_IN' ? success : accent).fontSize(9).text(data.status, stubX, 282, centred);
+  // How many people it lets in has to be readable without opening anything.
+  if (seats > 1) doc.fillColor(ink).fontSize(11).text(`ADMITS ${seats}`, stubX, 298, centred);
+}
+
+/**
  * Draw the ticket onto the CURRENT page of a document.
  *
  * Split out from the single-file export so the same ticket can be page one of
@@ -51,66 +95,35 @@ export const ticketQr = (token: string) =>
  * two, without a second renderer that could drift from this one.
  */
 export function drawTicket(doc: PDFKit.PDFDocument, data: TicketPdfData, qrPng: Buffer): void {
-  const W = doc.page.width;
-  const H = doc.page.height;
-  const stubX = W - 200;
-
-  // Background + accent band (brand mark + name)
-  doc.rect(0, 0, W, H).fill('#ffffff');
-  doc.rect(0, 0, W, 64).fill(ACCENT);
-  let brandX = 28;
-  if (BRAND_MARK) {
-    try {
-      doc.image(BRAND_MARK, 28, 16, { fit: [32, 32], valign: 'center' });
-      brandX = 68;
-    } catch {
-      brandX = 28;
-    }
-  }
-  doc.fillColor('#ffffff').fontSize(20).font('Helvetica-Bold').text(data.brand, brandX, 18);
-  doc.fontSize(10).font('Helvetica').text('EVENT TICKET', brandX, 42);
+  doc.rect(0, 0, doc.page.width, doc.page.height).fill(paper);
+  drawTicketBand(doc, data.brand);
 
   // Left: event details
-  const leftX = 28;
-  let y = 92;
-  doc.fillColor(MUTED).fontSize(9).font('Helvetica').text('EVENT', leftX, y);
+  const width = doc.page.width - STUB_WIDTH - LEFT - 24;
+  let y = 88;
+  doc.fillColor(muted).fontSize(9).font('Helvetica').text('EVENT', LEFT, y);
   y += 14;
-  doc.fillColor(INK).fontSize(18).font('Helvetica-Bold').text(data.event_title, leftX, y, { width: stubX - leftX - 24 });
-  y = doc.y + 10;
+  doc.fillColor(ink).fontSize(18).font('Helvetica-Bold');
+  // A long name steps down a size and takes a third line before it is ever cut.
+  const long = doc.heightOfString(data.event_title, { width }) > doc.currentLineHeight(true) * 2;
+  if (long) doc.fontSize(15);
+  y += clamped(doc, data.event_title, y, width, long ? 3 : 2) + 12;
 
-  const row = (label: string, value: string) => {
-    doc.fillColor(MUTED).fontSize(8.5).font('Helvetica').text(label, leftX, y);
-    doc.fillColor(INK).fontSize(11).font('Helvetica-Bold').text(value || '—', leftX, y + 11, { width: stubX - leftX - 24 });
-    y = doc.y + 8;
+  const row = (label: string, value: string, lines = 1) => {
+    doc.fillColor(muted).fontSize(8.5).font('Helvetica').text(label, LEFT, y);
+    doc.fillColor(ink).fontSize(11).font('Helvetica-Bold');
+    y += 11 + clamped(doc, value || '—', y + 11, width, lines) + 8;
   };
+  const virtual = data.mode === 'VIRTUAL';
   row('WHEN', data.date_label);
-  row(data.mode === 'VIRTUAL' ? 'MEETING' : 'VENUE', data.mode === 'VIRTUAL' ? data.meeting_platform || 'Online' : data.venue_name || '—');
-  if (data.mode !== 'VIRTUAL' && data.venue_address) row('ADDRESS', data.venue_address);
-  row('ATTENDEE', `${data.attendee_name}  ·  ${data.attendee_email}`);
-  // Only when it admits more than the buyer, so a single-seat ticket keeps
-  // the layout it has today.
+  row(virtual ? 'MEETING' : 'VENUE', virtual ? data.meeting_platform || 'Online' : data.venue_name || '—', 2);
+  if (!virtual && data.venue_address) row('ADDRESS', data.venue_address, 2);
+  row('ATTENDEE', `${data.attendee_name}  ·  ${data.attendee_email}`, 3);
+  // Only when it admits more than the buyer, so a single-seat ticket stays short.
   const seats = Math.max(1, Math.floor(Number(data.seats) || 1));
   if (seats > 1) row('ADMITS', `${seats} people`);
 
-  // Perforation
-  doc.save();
-  doc.lineWidth(1).dash(4, { space: 4 }).strokeColor('#d1d5db');
-  doc.moveTo(stubX, 64).lineTo(stubX, H).stroke();
-  doc.restore();
-
-  // Right stub: QR + code + status
-  const qrSize = 150;
-  const qrX = stubX + (200 - qrSize) / 2;
-  doc.image(qrPng, qrX, 84, { width: qrSize, height: qrSize });
-  doc.fillColor(MUTED).fontSize(8).font('Helvetica').text('SCAN AT ENTRY', stubX, 240, { width: 200, align: 'center' });
-  doc.fillColor(INK).fontSize(13).font('Helvetica-Bold').text(data.ticket_code, stubX, 254, { width: 200, align: 'center' });
-  doc.fillColor(data.status === 'CHECKED_IN' ? '#16a34a' : ACCENT).fontSize(9).font('Helvetica-Bold').text(data.status, stubX, 274, { width: 200, align: 'center' });
-  // The stub is the half the door keeps, so how many people it lets in has
-  // to be readable without opening anything.
-  if (seats > 1) {
-    doc.fillColor(INK).fontSize(11).font('Helvetica-Bold').text(`ADMITS ${seats}`, stubX, 290, { width: 200, align: 'center' });
-  }
-
+  drawStub(doc, data, qrPng, seats);
 }
 
 /** Renders a single, designed event-ticket PDF with an embedded verifiable QR. */

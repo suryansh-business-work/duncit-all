@@ -36,7 +36,8 @@ export async function generateTicketWithInvoicePdf(
 
   return new Promise((resolve, reject) => {
     try {
-      const doc = new PDFDocument(TICKET_PAGE);
+      // Buffered so the invoice pages can be numbered once they all exist.
+      const doc = new PDFDocument({ ...TICKET_PAGE, bufferPages: true });
       const chunks: Buffer[] = [];
       doc.on('data', (chunk: Buffer) => chunks.push(chunk));
       doc.on('end', () => resolve(Buffer.concat(chunks)));

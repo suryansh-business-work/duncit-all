@@ -8,6 +8,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import PDFDocument from 'pdfkit';
 import { capturePdfText, drawnOnce, helveticaHeight } from '@test/pdf-text';
 import { generateProductInvoicePdf, type ProductInvoiceData } from '../../product-invoice.pdf';
 
@@ -31,8 +32,9 @@ const base: ProductInvoiceData = {
 };
 
 // A4 is 595.28pt wide and the invoice keeps a 48pt margin on each side.
-const RIGHT_EDGE = 595.28 - 48;
-const NAME_WIDTH = 196;
+const RIGHT_EDGE = 595.28 - 44;
+// What the product column is left once the four figure columns and the gaps are taken out.
+const NAME_WIDTH = 595.28 - 88 - 16 - (30 + 84 + 66 + 84) - 4 * 8;
 const LONG_NAME =
   'Hand-thrown stoneware coffee mug with a speckled glaze, gift wrapped with a card and a set of two coasters';
 
@@ -132,9 +134,19 @@ describe('generateProductInvoicePdf', () => {
 describe('generateProductInvoicePdf header logo', () => {
   const realFetch = globalThis.fetch;
   const LOGO_URL = 'https://cdn.example/seller-logo.png';
-  /** The business name as the header wordmark (the meta block prints it again lower down). */
-  const wordmark = (text: readonly { text: string; y: number }[]) =>
-    text.filter((entry) => entry.text === 'Duncit' && entry.y === 30);
+  const asset = (name: string) => fs.readFileSync(path.resolve(__dirname, '../../../_assets', name));
+  const wordmark = asset('duncit-wordmark-white.png');
+  const prototype = (PDFDocument as unknown as { prototype: PDFKit.PDFDocument }).prototype;
+  /** The bytes of every image pdfkit was asked to draw. */
+  const images = async (data: ProductInvoiceData) => {
+    const image = jest.spyOn(prototype, 'image');
+    try {
+      await generateProductInvoicePdf(data);
+      return image.mock.calls.map((call) => call[0]);
+    } finally {
+      image.mockRestore();
+    }
+  };
   const serve = (bytes: Buffer) =>
     jest.fn().mockResolvedValue({
       ok: true,
@@ -146,27 +158,29 @@ describe('generateProductInvoicePdf header logo', () => {
   });
 
   it('embeds a fetched logo instead of the wordmark', async () => {
-    const png = fs.readFileSync(path.resolve(__dirname, '../../../_assets/duncit-mark-white.png'));
+    const png = asset('duncit-mark-white.png');
     const fetchMock = serve(png);
     globalThis.fetch = fetchMock as unknown as typeof fetch;
 
-    const text = await drawn({ ...base, invoice_logo_url: LOGO_URL });
-
+    expect(await images({ ...base, invoice_logo_url: LOGO_URL })).toEqual([png]);
     expect(fetchMock).toHaveBeenCalledWith(LOGO_URL);
-    expect(wordmark(text)).toHaveLength(0);
   });
 
-  it('falls back to the wordmark when the fetched bytes are not an image', async () => {
-    globalThis.fetch = serve(Buffer.from('<html>not a logo</html>')) as unknown as typeof fetch;
+  it('falls back to the Duncit wordmark when the fetched bytes are not an image', async () => {
+    const junk = Buffer.from('<html>not a logo</html>');
+    globalThis.fetch = serve(junk) as unknown as typeof fetch;
 
-    const text = await drawn({ ...base, invoice_logo_url: LOGO_URL });
-
-    expect(wordmark(text)).toHaveLength(1);
+    expect(await images({ ...base, invoice_logo_url: LOGO_URL })).toEqual([junk, wordmark]);
   });
 
-  it('draws the wordmark when no logo is configured', async () => {
-    const text = await drawn(base);
+  it('draws the Duncit wordmark when no logo is configured', async () => {
+    expect(await images(base)).toEqual([wordmark]);
+  });
 
-    expect(wordmark(text)).toHaveLength(1);
+  it('names no GSTIN and no tax invoice when the business has no GSTIN', async () => {
+    const text = (await drawn({ ...base, title: 'TAX INVOICE', business_gstin: 'NA' })).map((entry) => entry.text);
+
+    expect(text).toContain('INVOICE');
+    expect(text.some((t) => /gst|tax invoice/i.test(t))).toBe(false);
   });
 });

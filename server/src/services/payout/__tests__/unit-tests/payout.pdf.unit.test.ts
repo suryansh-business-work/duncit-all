@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import PDFDocument from 'pdfkit';
 import { capturePdfText, drawnOnce } from '@test/pdf-text';
 import { generatePayoutPdf, type PayoutStatementData } from '../../payout.pdf';
 
@@ -50,7 +51,7 @@ describe('generatePayoutPdf', () => {
 
 describe('generatePayoutPdf currency', () => {
   // A4 is 595.28pt wide and the statement keeps a 48pt margin on each side.
-  const RIGHT_EDGE = 595.28 - 48;
+  const RIGHT_EDGE = 595.28 - 44;
   const drawn = (data: PayoutStatementData) => capturePdfText(() => generatePayoutPdf(data));
 
   it('prints every amount as INR text, never the ₹ glyph Helvetica cannot draw', async () => {
@@ -88,11 +89,20 @@ describe('generatePayoutPdf currency', () => {
 describe('generatePayoutPdf header logo', () => {
   const realFetch = globalThis.fetch;
   const LOGO_URL = 'https://cdn.example/logo.png';
-  const png = fs.readFileSync(path.resolve(__dirname, '../../../_assets/duncit-mark-white.png'));
-  const drawn = (data: PayoutStatementData) => capturePdfText(() => generatePayoutPdf(data));
-  /** The business name as the header wordmark (the meta block prints it again lower down). */
-  const wordmark = (text: readonly { text: string; y: number }[]) =>
-    text.filter((entry) => entry.text === 'Duncit' && entry.y === 30);
+  const asset = (name: string) => fs.readFileSync(path.resolve(__dirname, '../../../_assets', name));
+  const png = asset('duncit-mark-white.png');
+  const wordmark = asset('duncit-wordmark-white.png');
+  const prototype = (PDFDocument as unknown as { prototype: PDFKit.PDFDocument }).prototype;
+  /** The bytes of every image pdfkit was asked to draw. */
+  const drawn = async (data: PayoutStatementData) => {
+    const image = jest.spyOn(prototype, 'image');
+    try {
+      await generatePayoutPdf(data);
+      return image.mock.calls.map((call) => call[0]);
+    } finally {
+      image.mockRestore();
+    }
+  };
   const serve = (bytes: Buffer) =>
     jest.fn().mockResolvedValue({
       ok: true,
@@ -107,44 +117,58 @@ describe('generatePayoutPdf header logo', () => {
     const fetchMock = serve(png);
     globalThis.fetch = fetchMock as unknown as typeof fetch;
 
-    const text = await drawn({ ...base, invoice_logo_url: LOGO_URL });
-
+    expect(await drawn({ ...base, invoice_logo_url: LOGO_URL })).toEqual([png]);
     expect(fetchMock).toHaveBeenCalledWith(LOGO_URL);
-    expect(wordmark(text)).toHaveLength(0);
   });
 
-  it('falls back to the wordmark when the fetched bytes are not an image', async () => {
-    globalThis.fetch = serve(Buffer.from('<html>not a logo</html>')) as unknown as typeof fetch;
+  it('falls back to the Duncit wordmark when the fetched bytes are not an image', async () => {
+    const junk = Buffer.from('<html>not a logo</html>');
+    globalThis.fetch = serve(junk) as unknown as typeof fetch;
 
-    const text = await drawn({ ...base, invoice_logo_url: LOGO_URL });
-
-    expect(wordmark(text)).toHaveLength(1);
+    expect(await drawn({ ...base, invoice_logo_url: LOGO_URL })).toEqual([junk, wordmark]);
   });
 
-  it('falls back to the wordmark when the logo URL answers non-OK', async () => {
+  it('falls back to the Duncit wordmark when the logo URL answers non-OK or throws', async () => {
     globalThis.fetch = jest.fn().mockResolvedValue({ ok: false }) as unknown as typeof fetch;
+    expect(await drawn({ ...base, invoice_logo_url: LOGO_URL })).toEqual([wordmark]);
 
-    const text = await drawn({ ...base, invoice_logo_url: LOGO_URL });
-
-    expect(wordmark(text)).toHaveLength(1);
-  });
-
-  it('falls back to the wordmark when the logo fetch throws', async () => {
     globalThis.fetch = jest.fn().mockRejectedValue(new Error('DNS')) as unknown as typeof fetch;
-
-    const text = await drawn({ ...base, invoice_logo_url: LOGO_URL });
-
-    expect(wordmark(text)).toHaveLength(1);
+    expect(await drawn({ ...base, invoice_logo_url: LOGO_URL })).toEqual([wordmark]);
   });
 
   it('does not fetch at all when no logo URL is configured', async () => {
     const fetchMock = jest.fn();
     globalThis.fetch = fetchMock as unknown as typeof fetch;
 
-    const text = await drawn(base);
-
+    expect(await drawn(base)).toEqual([wordmark]);
     expect(fetchMock).not.toHaveBeenCalled();
-    expect(wordmark(text)).toHaveLength(1);
+  });
+});
+
+describe('generatePayoutPdf without a GSTIN', () => {
+  const texts = async (data: PayoutStatementData) =>
+    (await capturePdfText(() => generatePayoutPdf(data))).map((entry) => entry.text);
+  const unregistered: PayoutStatementData = { ...base, business_gstin: '', title: 'HOST TAX INVOICE' };
+
+  it('names no GST and no tax invoice', async () => {
+    const text = await texts({ ...unregistered, gst_pct: 0, gst_amount: 0 });
+
+    expect(text).toContain('INVOICE');
+    expect(text.some((t) => /gst|tax invoice/i.test(t))).toBe(false);
+    expect(text).not.toContain('Other deductions');
+  });
+
+  it('keeps tax taken by an older settlement as a plain deduction, so the figures add up', async () => {
+    const text = await texts(unregistered);
+
+    expect(text).toEqual(expect.arrayContaining(['Other deductions', '- INR 630.00']));
+    expect(text.some((t) => t.startsWith('GST'))).toBe(false);
+  });
+
+  it('names the GST line and keeps the admin title once there is a GSTIN', async () => {
+    const text = await texts({ ...base, title: 'HOST TAX INVOICE' });
+
+    expect(text).toEqual(expect.arrayContaining(['HOST TAX INVOICE', 'GST (18%)', 'GSTIN: 29ABCDE1234F1Z5']));
   });
 });
 

@@ -34,16 +34,29 @@ export function renderPdf(
   });
 }
 
-/** The Duncit brand palette every PDF draws with — the values the invoice,
- * payout and policy documents already print, named once for new documents. */
+/**
+ * The Duncit theme every PDF draws with. These are the design tokens of
+ * packages/auth-tokens/tokens.json, restated because server/src imports no
+ * @duncit/* package; a unit test keeps the two equal.
+ */
 export const PDF_PALETTE = {
-  accent: '#ff4f73',
-  accentSoft: '#fff1f4',
+  /** light.brand: the red of the Duncit wordmark. */
+  accent: '#f82c2e',
+  /** brand.50 */
+  accentSoft: '#fff1f1',
+  /** brand.200 */
+  accentLine: '#ffc7c7',
+  /** neutral.900 */
   ink: '#111827',
+  /** neutral.500 */
   muted: '#6b7280',
+  /** neutral.200 */
   line: '#e5e7eb',
-  /** The tint on every other row of a table. */
-  stripe: '#f9fafb',
+  /** neutral.50: the tint on every other row of a table. */
+  stripe: '#fafafa',
+  /** semantic.success */
+  success: '#16833f',
+  /** light.surface */
   paper: '#ffffff',
 } as const;
 
@@ -147,6 +160,8 @@ export interface PdfFooterOptions {
   note: string;
   /** Contact line under the note; nothing is printed when it is empty. */
   support?: string;
+  /** The buffered page this document starts on, when it follows another in the same file. */
+  from?: number;
 }
 
 /**
@@ -157,10 +172,14 @@ export interface PdfFooterOptions {
  * is why the document must be opened with `bufferPages`. The wallet statement
  * and the Payment Logs export each had their own copy of this loop (rule 40).
  */
-export function drawPdfFooters(doc: PDFKit.PDFDocument, { left, right, zone, note, support }: PdfFooterOptions): void {
+export function drawPdfFooters(
+  doc: PDFKit.PDFDocument,
+  { left, right, zone, note, support, from = 0 }: PdfFooterOptions
+): void {
   const range = doc.bufferedPageRange();
-  for (let index = 0; index < range.count; index += 1) {
-    doc.switchToPage(range.start + index);
+  const total = range.count - from;
+  for (let index = 0; index < total; index += 1) {
+    doc.switchToPage(range.start + from + index);
     const y = doc.page.height - zone + 14;
     doc
       .moveTo(left, y - 8)
@@ -170,6 +189,6 @@ export function drawPdfFooters(doc: PDFKit.PDFDocument, { left, right, zone, not
     doc.fillColor(PDF_PALETTE.muted).fontSize(8).font('Helvetica');
     doc.text(note, left, y, { width: right - left - 90, lineBreak: false });
     if (support) doc.text(support, left, y + 12, { width: right - left - 90, lineBreak: false });
-    doc.text(`Page ${index + 1} of ${range.count}`, right - 90, y, { width: 90, align: 'right', lineBreak: false });
+    doc.text(`Page ${index + 1} of ${total}`, right - 90, y, { width: 90, align: 'right', lineBreak: false });
   }
 }

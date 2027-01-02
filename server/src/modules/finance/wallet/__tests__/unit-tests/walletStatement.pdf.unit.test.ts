@@ -62,6 +62,8 @@ const statement = (rows: WalletStatementRow[], over: Partial<WalletStatement> = 
   ...over,
 });
 
+/** The embedded images in the file; the Duncit wordmark alone is one image and its alpha mask. */
+const images = (pdf: Buffer) => (pdf.toString('latin1').match(/\/Subtype \/Image/g) ?? []).length;
 const pages = (pdf: Buffer) => Number(/\/Type \/Pages[\s\S]*?\/Count (\d+)/.exec(pdf.toString('latin1'))?.[1]);
 const rowsOf = (n: number) => Array.from({ length: n }, (_, i) => row(i + 1));
 const fetchMock = jest.fn();
@@ -77,7 +79,8 @@ describe('walletStatementPdf', () => {
     const pdf = await walletStatementPdf(statement(rowsOf(3)), branding());
     expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
     expect(pages(pdf)).toBe(1);
-    expect(pdf.toString('latin1')).not.toContain('/Subtype /Image');
+    // With no logo configured the bundled Duncit wordmark heads the statement.
+    expect(images(pdf)).toBeGreaterThan(0);
   });
 
   it('prints an empty period, with no address or GSTIN when the business has none', async () => {
@@ -121,15 +124,16 @@ describe('walletStatementPdf', () => {
     expect(pdf.toString('latin1')).toContain('/Subtype /Image');
   });
 
-  it('falls back to the business name when the logo is not an image, or cannot be fetched', async () => {
+  it('falls back to the Duncit wordmark when the logo is not an image, or cannot be fetched', async () => {
+    const plain = await walletStatementPdf(statement(rowsOf(1)), branding());
     const junk = Buffer.from('this is not an image');
     fetchMock.mockResolvedValue({ ok: true, arrayBuffer: async () => junk.buffer.slice(junk.byteOffset, junk.byteOffset + junk.byteLength) });
     const broken = await walletStatementPdf(statement(rowsOf(1)), branding({ logo_url: 'https://cdn.duncit.test/x.png' }));
     expect(pages(broken)).toBe(1);
-    expect(broken.toString('latin1')).not.toContain('/Subtype /Image');
+    expect(images(broken)).toBe(images(plain));
 
     fetchMock.mockRejectedValue(new Error('network down'));
     const offline = await walletStatementPdf(statement(rowsOf(1)), branding({ logo_url: 'https://cdn.duncit.test/x.png' }));
-    expect(pages(offline)).toBe(1);
+    expect(images(offline)).toBe(images(plain));
   });
 });

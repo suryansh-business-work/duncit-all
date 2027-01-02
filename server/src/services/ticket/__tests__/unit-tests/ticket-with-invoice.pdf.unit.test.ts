@@ -66,7 +66,7 @@ describe('generateTicketWithInvoicePdf', () => {
     const invoiceAt = text.indexOf('DUN/2627/000777');
     expect(ticketAt).toBeGreaterThanOrEqual(0);
     expect(invoiceAt).toBeGreaterThan(ticketAt);
-    expect(text).toContain('Payment ID: pay_ticket');
+    expect(text.slice(invoiceAt)).toEqual(expect.arrayContaining(['Payment ID', 'pay_ticket']));
   });
 
   it('is the ticket alone for a free pod, without fetching any logo', async () => {
@@ -78,7 +78,7 @@ describe('generateTicketWithInvoicePdf', () => {
 
     expect(pageCount(pdf)).toBe(1);
     expect(text).toContain('TCK-000123');
-    expect(text.some((t) => t.startsWith('Payment ID:'))).toBe(false);
+    expect(text.includes('Payment ID')).toBe(false);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

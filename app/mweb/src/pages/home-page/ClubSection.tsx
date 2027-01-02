@@ -10,6 +10,7 @@ import { openPod } from '../../lib/open-pod';
 import { clubImageUrl, clubMetaText } from '../../utils/clubMeta';
 import { clubUrl } from '../../utils/seoUrls';
 import ClubPodRow from './ClubPodRow';
+import { mediaScrimSx } from '../../theme/mediaScrim';
 
 interface ClubSectionProps {
   club: any;
@@ -21,7 +22,6 @@ interface ClubSectionProps {
 
 /** The pods a card names; the club's own page has the rest. */
 const PODS_SHOWN = 2;
-const SHADE = 'linear-gradient(180deg, transparent, rgba(0,0,0,.8))';
 
 /** One club on Home: its photo with its name over it (opens the club), then its
  * next pods and a link to the club for the rest. Native twin: ClubSection. */
@@ -34,6 +34,8 @@ export default function ClubSection({ club, clubPods, categoryLabelOf, categoryI
   const [firstPod] = clubPods;
   const category = firstPod ? categoryLabelOf?.(firstPod) : null;
   const open = () => navigate(clubUrl(club.club_id));
+  const hidden = clubPods.length - PODS_SHOWN;
+  const more = hidden === 1 ? t('mweb.home.clubMorePodsOne') : t('mweb.home.clubMorePodsMany', { count: hidden });
 
   return (
     <Card
@@ -47,7 +49,6 @@ export default function ClubSection({ club, clubPods, categoryLabelOf, categoryI
           position: 'relative',
           width: '100%',
           height: 144,
-          p: 2,
           alignItems: 'flex-end',
           justifyContent: 'flex-start',
           textAlign: 'left',
@@ -64,9 +65,8 @@ export default function ClubSection({ club, clubPods, categoryLabelOf, categoryI
             sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
           />
         )}
-        <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: SHADE }} />
         {category && <CategoryPill label={category} icon={categoryIconOf?.(firstPod)} />}
-        <Box sx={{ position: 'relative', minWidth: 0 }}>
+        <Box sx={{ position: 'relative', width: '100%', minWidth: 0, px: 2, pb: 1.5, ...mediaScrimSx('bottom') }}>
           <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
             <Typography
               data-testid={`${testId}-header-title`}
@@ -90,17 +90,19 @@ export default function ClubSection({ club, clubPods, categoryLabelOf, categoryI
         {clubPods.slice(0, PODS_SHOWN).map((pod) => (
           <ClubPodRow key={pod.id} pod={pod} onOpen={() => openPod(navigate, pod)} />
         ))}
-        <DuncitButton
-          data-testid={`${testId}-more`}
-          fullWidth
-          variant="text"
-          aria-label={`${club.club_name}, ${t('mweb.home.clubMorePods')}`}
-          endIcon={<ChevronRightRoundedIcon />}
-          onClick={open}
-          sx={{ height: 48, px: 2, justifyContent: 'flex-start', color: 'accent.main', '& .MuiButton-endIcon': { ml: 0 } }}
-        >
-          {t('mweb.home.clubMorePods')}
-        </DuncitButton>
+        {hidden > 0 && (
+          <DuncitButton
+            data-testid={`${testId}-more`}
+            fullWidth
+            variant="text"
+            aria-label={`${club.club_name}, ${more}`}
+            endIcon={<ChevronRightRoundedIcon />}
+            onClick={open}
+            sx={{ height: 48, px: 2, justifyContent: 'flex-start', color: 'accent.main', '& .MuiButton-endIcon': { ml: 0 } }}
+          >
+            {more}
+          </DuncitButton>
+        )}
       </Box>
     </Card>
   );

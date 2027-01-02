@@ -7,6 +7,7 @@ import SectionHeader from '../../components/SectionHeader';
 import { AIRY } from '../../components/ui-standard';
 import { SURFACE_SX } from '../../theme';
 import { useStudioCopy } from '../useStudioCopy';
+import IconDisc from '../IconDisc';
 
 type Open = (item: StudioOptionItem) => void;
 
@@ -29,11 +30,9 @@ export function AttentionCard({ waiting, onOpen }: Readonly<{ waiting: readonly 
             data-testid={`attention-${item.key}`}
             aria-label={`${t(item.labelKey)}, ${count}`}
             onClick={() => onOpen(item)}
-            sx={{ width: '100%', minHeight: 56, px: 2, gap: 1.5, textAlign: 'left' }}
+            sx={{ width: '100%', minHeight: 68, px: 2, py: 1.5, gap: 2, textAlign: 'left', '& + &': { borderTop: 1, borderColor: 'divider' } }}
           >
-            <Box aria-hidden sx={{ display: 'grid', color: 'accent.main' }}>
-              {profileIcon(STUDIO_OPTION_ICON[item.icon])}
-            </Box>
+            <IconDisc>{profileIcon(STUDIO_OPTION_ICON[item.icon])}</IconDisc>
             <Typography sx={{ flex: 1, fontSize: 15, fontWeight: 600 }}>{t(item.labelKey)}</Typography>
             <Badge badgeContent={count} color="error" max={99} sx={{ mr: 1.5 }} />
             <ChevronRightIcon aria-hidden sx={{ color: 'text.secondary' }} />
@@ -57,11 +56,9 @@ export function QuickActions({ actions, onOpen }: Readonly<{ actions: readonly S
             key={item.key}
             data-testid={`quick-action-${item.key}`}
             onClick={() => onOpen(item)}
-            sx={{ ...SURFACE_SX, minHeight: 96, p: 1.5, gap: 1, flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', textAlign: 'left', borderRadius: 1.25 }}
+            sx={{ ...SURFACE_SX, minHeight: 96, px: 1, py: 2, gap: 1, flexDirection: 'column', justifyContent: 'flex-start', textAlign: 'center', borderRadius: 1.25 }}
           >
-            <Box aria-hidden sx={{ width: 40, height: 40, borderRadius: '50%', display: 'grid', placeItems: 'center', bgcolor: 'action.hover', color: 'accent.main', '& svg': { fontSize: 20 } }}>
-              {profileIcon(STUDIO_OPTION_ICON[item.icon])}
-            </Box>
+            <IconDisc>{profileIcon(STUDIO_OPTION_ICON[item.icon])}</IconDisc>
             <Typography component="span" sx={{ fontSize: 13, fontWeight: 600, lineHeight: '16px' }}>
               {t(item.labelKey)}
             </Typography>

@@ -1,8 +1,11 @@
+import type { ReactNode } from 'react';
 import { ButtonBase, Stack, Typography } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 
 interface Props {
   title: string;
+  /** Sits right after the title's words (an ⓘ about the section). */
+  titleAfter?: ReactNode;
   /** Right-hand link text, e.g. "See all". Needs `onAction`. */
   actionLabel?: string;
   onAction?: () => void;
@@ -19,6 +22,7 @@ interface Props {
  */
 export default function SectionHeader({
   title,
+  titleAfter,
   actionLabel,
   onAction,
   testId = 'section-header',
@@ -30,14 +34,17 @@ export default function SectionHeader({
       direction="row"
       sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1, minHeight: 28 }}
     >
-      <Typography
-        data-testid={`${testId}-title`}
-        component="h2"
-        noWrap
-        sx={{ fontSize: '1.1875rem', fontWeight: 700, letterSpacing: '-0.01em', minWidth: 0 }}
-      >
-        {title}
-      </Typography>
+      <Stack direction="row" sx={{ alignItems: 'center', gap: 0.5, minWidth: 0 }}>
+        <Typography
+          data-testid={`${testId}-title`}
+          component="h2"
+          noWrap
+          sx={{ fontSize: '1.1875rem', fontWeight: 700, letterSpacing: '-0.01em', minWidth: 0 }}
+        >
+          {title}
+        </Typography>
+        {titleAfter}
+      </Stack>
       {actionLabel && onAction ? (
         <ButtonBase
           data-testid={actionTestId ?? `${testId}-action`}

@@ -1,17 +1,24 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { Box, CircularProgress, Divider, Drawer, List, ListItemButton, ListItemText, Stack, TextField, Typography } from '@mui/material';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
-import CloseIcon from '@mui/icons-material/Close';
-import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
+import { Box, Drawer, Stack, Typography } from '@mui/material';
 import { useConfirm } from '@duncit/dialogs';
-import { SEARCH_DEBOUNCE_MS, roleLabelKey } from '@duncit/utils';
+import { DuncitTabs, tabPanelProps, useTabParam, type DuncitTabItem } from '@duncit/tabs';
+import { SEARCH_DEBOUNCE_MS } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
-import { useDateFormat } from '../../utils/dateFormat';
 import { notifyError } from '../../components/notify';
+import AskBackButton from './AskBackButton';
+import HistoryChats from './HistoryChats';
+import HistoryMemory from './HistoryMemory';
+import { askGroundSx } from './askSurface';
 import { ASK_DUNCIT_CONVERSATIONS, ASK_DUNCIT_MEMORY, DELETE_ASK_DUNCIT_CONVERSATION, FORGET_ASK_DUNCIT_FACT, type ConversationItem } from './queries';
+
+type HistoryTab = 'chats' | 'memory';
+
+/** The URL key of the chats / memory strip: the page itself has no tabs. */
+const TAB_KEY = 'selectedtab_ask';
+const TAB_IDS = 'ask-duncit-history';
 
 interface Props {
   open: boolean;
@@ -20,12 +27,11 @@ interface Props {
   onClose: () => void;
 }
 
-/** Chat history (search, open, delete) and what Ask Duncit remembers about the person. */
+/** Chat history (search, open, delete) and what Ask Duncit remembers about the person. Native twin: AskHistorySheet. */
 export default function HistoryDrawer({ open, activeId, showMemory, onClose }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const confirm = useConfirm();
-  const { formatDateTime } = useDateFormat();
   const [search, setSearch] = useState('');
   const settled = useDebouncedValue(search.trim(), SEARCH_DEBOUNCE_MS);
   const list = useQuery<{ askDuncitConversations: { items: ConversationItem[]; has_more: boolean } }>(ASK_DUNCIT_CONVERSATIONS, {
@@ -38,6 +44,13 @@ export default function HistoryDrawer({ open, activeId, showMemory, onClose }: R
   const [forget] = useMutation(FORGET_ASK_DUNCIT_FACT);
   const items = list.data?.askDuncitConversations.items ?? [];
   const page = list.data?.askDuncitConversations;
+  const facts = memory.data?.askDuncitMemory ?? [];
+  const tabItems: DuncitTabItem<HistoryTab>[] = [
+    { value: 'chats', label: `${t('askDuncit.history.chatsTab')} ${items.length}${page?.has_more ? '+' : ''}` },
+    { value: 'memory', label: `${t('askDuncit.history.memoryTab')} ${facts.length}` },
+  ];
+  const tabs = useTabParam<HistoryTab>({ items: tabItems, fallback: 'chats', param: TAB_KEY });
+  const shownTab = showMemory ? tabs.value : 'chats';
 
   const openConversation = (id: string) => {
     navigate(`/ask-duncit/${id}`);
@@ -72,71 +85,49 @@ export default function HistoryDrawer({ open, activeId, showMemory, onClose }: R
       .catch(() => notifyError(t('askDuncit.errors.INTERNAL')));
   };
 
+  const onForget = (id: string) => {
+    forget({ variables: { id } })
+      .then(() => memory.refetch())
+      .catch(() => notifyError(t('askDuncit.errors.INTERNAL')));
+  };
+
   return (
-    <Drawer anchor="right" open={open} onClose={onClose} slotProps={{ paper: { sx: { width: { xs: '100%', sm: 380 } } } }}>
-      <Stack direction="row" sx={{ alignItems: 'center', p: 1.5 }}>
+    <Drawer
+      anchor="right"
+      open={open}
+      onClose={onClose}
+      slotProps={{ paper: { sx: [{ width: { xs: '100%', sm: 420 }, bgcolor: 'background.default' }, askGroundSx] } }}
+    >
+      <Stack direction="row" sx={{ alignItems: 'center', gap: 1.5, px: 2, py: 1.5 }}>
+        <AskBackButton onClick={onClose} />
         <Typography variant="h6" component="h2" sx={{ flex: 1, fontWeight: 700 }}>
           {t('askDuncit.history.title')}
         </Typography>
-        <DuncitIconButton aria-label={t('askDuncit.close')} onClick={onClose}>
-          <CloseIcon />
-        </DuncitIconButton>
       </Stack>
-      <Box sx={{ px: 1.5, pb: 1 }}>
-        <TextField fullWidth size="small" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('askDuncit.history.search')} slotProps={{ htmlInput: { 'aria-label': t('askDuncit.history.search') } }} />
-      </Box>
-      {list.loading && !items.length && <CircularProgress size={20} sx={{ mx: 'auto', my: 2 }} aria-label={t('askDuncit.loading')} />}
-      {!list.loading && !items.length && (
-        <Typography variant="body2" sx={{ color: 'text.secondary', px: 2, py: 1 }}>
-          {t('askDuncit.history.empty')}
-        </Typography>
-      )}
-      <List dense sx={{ flex: 1, overflowY: 'auto' }}>
-        {items.map((item) => (
-          <ListItemButton key={item.id} selected={item.id === activeId} onClick={() => openConversation(item.id)}>
-            <ListItemText
-              primary={item.title || t('askDuncit.history.untitled')}
-              secondary={`${t(roleLabelKey(item.role_key))}${item.last_message_at ? ` · ${formatDateTime(item.last_message_at)}` : ''}`}
-              slotProps={{ primary: { noWrap: true } }}
-            />
-            <DuncitIconButton edge="end" aria-label={t('askDuncit.history.delete')} onClick={(e) => { e.stopPropagation(); onDelete(item).catch(() => undefined); }}>
-              <DeleteOutlineIcon fontSize="small" />
-            </DuncitIconButton>
-          </ListItemButton>
-        ))}
-        {page?.has_more && (
-          <Box sx={{ textAlign: 'center', py: 1 }}>
-            <DuncitButton size="small" onClick={loadMore}>
-              {t('askDuncit.history.more')}
-            </DuncitButton>
-          </Box>
-        )}
-      </List>
       {showMemory && (
-        <>
-          <Divider />
-          <Box sx={{ p: 1.5, maxHeight: 220, overflowY: 'auto' }}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 0.5 }}>
-              {t('askDuncit.memory.title')}
-            </Typography>
-            {(memory.data?.askDuncitMemory ?? []).length === 0 && (
-              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                {t('askDuncit.memory.empty')}
-              </Typography>
-            )}
-            {(memory.data?.askDuncitMemory ?? []).map((fact) => (
-              <Stack key={fact.id} direction="row" sx={{ alignItems: 'center' }}>
-                <Typography variant="body2" sx={{ flex: 1 }}>
-                  {fact.text}
-                </Typography>
-                <DuncitIconButton size="small" aria-label={t('askDuncit.memory.forget')} onClick={() => { forget({ variables: { id: fact.id } }).then(() => memory.refetch()).catch(() => notifyError(t('askDuncit.errors.INTERNAL'))); }}>
-                  <DeleteOutlineIcon fontSize="small" />
-                </DuncitIconButton>
-              </Stack>
-            ))}
-          </Box>
-        </>
+        <Box sx={{ px: 2 }}>
+          <DuncitTabs {...tabs} idPrefix={TAB_IDS} variant="fullWidth" />
+        </Box>
       )}
+      <Box {...(showMemory ? tabPanelProps(TAB_IDS, shownTab) : {})} sx={{ flex: 1, overflowY: 'auto', p: 2 }}>
+        {shownTab === 'chats' ? (
+          <HistoryChats
+            items={items}
+            loading={list.loading}
+            hasMore={Boolean(page?.has_more)}
+            activeId={activeId}
+            search={search}
+            onSearch={setSearch}
+            onOpen={openConversation}
+            onDelete={(item) => {
+              onDelete(item).catch(() => undefined);
+            }}
+            onMore={loadMore}
+          />
+        ) : (
+          <HistoryMemory facts={facts} onForget={onForget} />
+        )}
+      </Box>
     </Drawer>
   );
 }

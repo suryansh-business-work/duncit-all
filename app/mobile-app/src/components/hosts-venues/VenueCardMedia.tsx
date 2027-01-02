@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { MEDIA_SCRIM, POD_COVER_RATIO } from '@duncit/utils';
 import { FlatList, type LayoutChangeEvent } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { XStack, YStack } from 'tamagui';
@@ -8,18 +9,13 @@ import { AppImage } from '@/components/AppImage';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
-/** A 3:2 frame, capped so a wide screen does not turn the photo into a banner.
- * The card used to give the cover a flat 120px band, which sliced a venue photo
- * down to a strip — this keeps the subject in view and the text below it. mWeb
- * twin (VenueCardMedia) uses the same ratio. */
-const RATIO = 3 / 2;
+/** The same 16:9 frame as pod and club covers, capped so a wide screen does not
+ * turn the photo into a banner. mWeb twin (VenueCardMedia) uses the same ratio. */
 const MAX_HEIGHT = 300;
 // The frame pins `width="100%"`: with only an aspect ratio, Yoga meets the
 // height cap by shrinking the width too, so on a tablet the photo stopped at
 // 450px and left the rest of the card empty. A fixed width keeps it full-bleed
 // and lets the cap trim the height alone.
-/** Media inside a card carries its own 18px corners. */
-const MEDIA_RADIUS = 18;
 
 /** A round glassy arrow over the photo — the mouse's way through the slider on
  * Native Web, where there is nothing to swipe. */
@@ -41,7 +37,7 @@ function Arrow({
       borderRadius={15}
       alignItems="center"
       justifyContent="center"
-      backgroundColor="rgba(0,0,0,0.4)"
+      backgroundColor={MEDIA_SCRIM.control}
       role="button"
       tabIndex={0}
       aria-label={label}
@@ -74,7 +70,7 @@ export function VenueCardMedia({ images, venueName, onOpen }: Readonly<Props>) {
   const [width, setWidth] = useState(0);
   const [index, setIndex] = useState(0);
 
-  const height = Math.min(width / RATIO, MAX_HEIGHT);
+  const height = Math.min(width / POD_COVER_RATIO, MAX_HEIGHT);
   const onLayout = (e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width);
 
   const goTo = (next: number) => {
@@ -87,9 +83,8 @@ export function VenueCardMedia({ images, venueName, onOpen }: Readonly<Props>) {
     return (
       <YStack
         width="100%"
-        aspectRatio={RATIO}
+        aspectRatio={POD_COVER_RATIO}
         maxHeight={MAX_HEIGHT}
-        borderRadius={MEDIA_RADIUS}
         backgroundColor="$soft"
         alignItems="center"
         justifyContent="center"
@@ -104,10 +99,9 @@ export function VenueCardMedia({ images, venueName, onOpen }: Readonly<Props>) {
     <YStack
       testID="venue-card-media"
       width="100%"
-      aspectRatio={RATIO}
+      aspectRatio={POD_COVER_RATIO}
       maxHeight={MAX_HEIGHT}
       backgroundColor="#000000"
-      borderRadius={MEDIA_RADIUS}
       overflow="hidden"
       onLayout={onLayout}
     >

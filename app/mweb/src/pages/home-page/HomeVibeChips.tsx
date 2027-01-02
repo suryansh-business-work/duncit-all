@@ -57,8 +57,8 @@ interface VibeChipProps {
   onClick: () => void;
 }
 
-/** A pill for a sub-category in the second row. */
-function VibeChip({ testId, label, icon, selected, onClick }: Readonly<VibeChipProps>) {
+/** A compact pill: a sub-category in the second row, a category in the pinned bar. */
+export function VibeChip({ testId, label, icon, selected, onClick }: Readonly<VibeChipProps>) {
   const restSx = selected
     ? null
     : { bgcolor: 'background.paper', border: '1px solid var(--duncit-card-border)', '&:hover': { bgcolor: 'action.hover' } };
@@ -79,7 +79,7 @@ function VibeChip({ testId, label, icon, selected, onClick }: Readonly<VibeChipP
               display: 'grid',
               placeItems: 'center',
               bgcolor: selected ? 'background.paper' : 'action.hover',
-              color: 'text.primary',
+              color: 'accent.main',
               // An admin image fills the circle, as on the category chips (VibeTab).
               '& img': { width: '100%', height: '100%', objectFit: 'cover', borderRadius: 0 },
             }}

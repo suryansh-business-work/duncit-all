@@ -29,6 +29,8 @@ interface AccordionProps {
   error?: boolean;
   /** A bare row on the page ground: no card and no icon (the pod page). */
   plain?: boolean;
+  /** One line under the title saying what is folded inside. */
+  hint?: string;
 }
 
 /** A single collapsible section: a 24px surface card whose header is an icon
@@ -42,6 +44,7 @@ export function Accordion({
   testID,
   error = false,
   plain = false,
+  hint,
 }: Readonly<AccordionProps>) {
   const { accent, danger, muted } = useThemeColors();
   const borderTint = error ? '$danger' : '$cardBorder';
@@ -53,7 +56,7 @@ export function Accordion({
         testID={testID ? `${testID}-header` : undefined}
         role="button"
         tabIndex={0}
-        aria-label={title}
+        aria-label={hint ? `${title}. ${hint}` : title}
         aria-expanded={open}
         onPress={onToggle}
         alignItems="center"
@@ -74,14 +77,16 @@ export function Accordion({
             <MaterialIcons name={icon} size={20} color={error ? danger : accent} />
           </YStack>
         )}
-        <Text
-          flex={1}
-          fontSize={plain ? 16 : 17}
-          fontWeight={plain ? '500' : '600'}
-          color={titleTint}
-        >
-          {title}
-        </Text>
+        <YStack flex={1} paddingVertical={8} gap={2}>
+          <Text fontSize={plain ? 16 : 17} fontWeight={plain ? '500' : '600'} color={titleTint}>
+            {title}
+          </Text>
+          {hint ? (
+            <Text fontSize={13} color="$muted" numberOfLines={1}>
+              {hint}
+            </Text>
+          ) : null}
+        </YStack>
         <MaterialIcons
           name="expand-more"
           size={22}

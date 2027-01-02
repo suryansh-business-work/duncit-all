@@ -124,7 +124,9 @@ describe('MediaUrlsField', () => {
     const addTile = screen.getByLabelText('Add media');
     fireEvent.keyDown(addTile, { key: 'Enter' });
     fireEvent.click(screen.getByText('pick-video'));
-    expect(onChangeSpy).toHaveBeenCalledWith('https://ik.example/a.jpg\nhttps://ik.example/clip.mp4');
+    expect(onChangeSpy).toHaveBeenCalledWith(
+      'https://ik.example/a.jpg\nhttps://ik.example/clip.mp4',
+    );
     // Now one image + one video icon rendered.
     expect(screen.getByAltText('Pod media')).toBeInTheDocument();
     expect(screen.getByTestId('VideocamIcon')).toBeInTheDocument();
@@ -154,5 +156,29 @@ describe('MediaUrlsField', () => {
   it('renders the error helper text and applies error styling to the empty dropzone', () => {
     render(<Harness error="Cover image is required" />);
     expect(screen.getByText('Cover image is required')).toBeInTheDocument();
+  });
+});
+
+describe('MediaUrlsField as one button', () => {
+  const renderButton = (value: string) =>
+    render(
+      <MediaUrlsField value={value} onChange={vi.fn()} label="Add photos" appearance="button" />,
+    );
+
+  it('uses the label on the button alone and opens the picker from it', () => {
+    renderButton('');
+    // One mention of the label: the button, with no field heading above it.
+    expect(screen.getAllByText('Add photos')).toHaveLength(1);
+    expect(screen.getByText(/Min 800×400px/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Upload an image' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Add photos' }));
+    expect(screen.getByTestId('picker')).toBeInTheDocument();
+  });
+
+  it('shows the thumbnails and the add tile once something is in it', () => {
+    renderButton('https://ik.example/a.jpg');
+    expect(screen.getByTestId('media-thumb-https://ik.example/a.jpg')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Add media' })).toBeInTheDocument();
+    expect(screen.queryByText('Add photos')).not.toBeInTheDocument();
   });
 });

@@ -13,7 +13,7 @@ export default function SalesToday({ sales }: Readonly<{ sales: TodaySales }>) {
   const symbol = useCurrencySymbol();
   const inRupees = (paise: number) => showPaise(paise, symbol);
   return (
-    <HomeCard title={t('venueSmart.home.salesTitle')} testId="venue-smart-home-sales">
+    <HomeCard title={t('venueSmart.home.salesTitle')} titleInside testId="venue-smart-home-sales">
       <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25 }}>
         <Figure testId="venue-smart-home-sales-total" label={t('venueSmartCameras.insights.sales.total')} value={inRupees(sales.total_paise)} strong />
         <Figure testId="venue-smart-home-sales-orders" label={t('venueSmart.home.orders')} value={sales.paid_orders} />

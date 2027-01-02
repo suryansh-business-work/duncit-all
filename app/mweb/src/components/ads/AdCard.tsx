@@ -5,6 +5,7 @@ import { adClickProps, sponsoredLabel } from './adClick';
 import type { PublicAd } from './useActiveAds';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
+import { mediaScrimSx } from '../../theme/mediaScrim';
 
 export type AdCardVariant = 'banner' | 'card';
 
@@ -58,24 +59,11 @@ export default function AdCard({ ad, variant = 'banner', sx }: Readonly<AdCardPr
         }}
       />
       {ad.ad_title && (
-        <Typography
-          variant="caption"
-          noWrap
-          sx={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            bottom: 0,
-            px: 1.5,
-            pt: 3,
-            pb: 1,
-            fontWeight: 600,
-            color: 'common.white',
-            background: 'linear-gradient(transparent, rgba(0,0,0,0.7))',
-          }}
-        >
-          {ad.ad_title}
-        </Typography>
+        <Box sx={{ position: 'absolute', left: 0, right: 0, bottom: 0, px: 1.5, pb: 1, ...mediaScrimSx('bottom') }}>
+          <Typography variant="caption" noWrap component="p" sx={{ fontWeight: 600, color: 'common.white' }}>
+            {ad.ad_title}
+          </Typography>
+        </Box>
       )}
     </Paper>
   );

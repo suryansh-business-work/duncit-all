@@ -72,7 +72,7 @@ describe('BannerKitCard', () => {
     render(<BannerKitCard entity="VENUE" venueId="v1" />);
     expect(queryOptions.get(OWNER_VENUE_BANNER_KIT)).toMatchObject({ skip: false, variables: { venue_id: 'v1' } });
     expect(queryOptions.get(OWNER_HOST_BANNER_KIT)).toMatchObject({ skip: true });
-    expect(screen.getByText('Banner kit')).toBeInTheDocument();
+    expect(screen.getByTestId('banner-kit-card')).toBeInTheDocument();
     expect(screen.getByTestId('form')).toHaveAttribute('data-name', 'Blue Tokai');
   });
 

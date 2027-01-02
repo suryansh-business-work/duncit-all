@@ -1,10 +1,15 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import { Animated } from 'react-native';
 import { Text } from 'tamagui';
+import { motion } from '@duncit/auth-tokens';
 import { PRESS } from '@duncit/buttons-native';
 
 import { PressScale, pressedOpacityStyle } from '@/animations/PressScale';
 import { Reveal } from '@/animations/Reveal';
+import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { renderWithProviders } from '@/utils/test-utils';
+
+jest.mock('@/hooks/useReduceMotion', () => ({ useReduceMotion: jest.fn(() => false) }));
 
 describe('Reveal', () => {
   it('renders children inside the animated entry view', () => {
@@ -25,6 +30,39 @@ describe('Reveal', () => {
     );
     expect(screen.getByTestId('reveal-card')).toBeOnTheScreen();
     expect(screen.getByText('card')).toBeOnTheScreen();
+  });
+});
+
+describe('Reveal entrance', () => {
+  const entrance = (enter: number) =>
+    renderWithProviders(
+      <Reveal testID="reveal-enter" enter={enter}>
+        <Text>here</Text>
+      </Reveal>,
+    );
+
+  it.each([
+    [0, 0],
+    [2, 2 * motion.stagger],
+    [40, 5 * motion.stagger],
+  ])('starts place %s after its turn, on the native driver', (enter, delay) => {
+    const timing = jest.spyOn(Animated, 'timing');
+    entrance(enter);
+    expect(timing).toHaveBeenLastCalledWith(
+      expect.anything(),
+      expect.objectContaining({ toValue: 1, duration: motion.base, delay, useNativeDriver: true }),
+    );
+    expect(screen.getByText('here', { includeHiddenElements: true })).toBeOnTheScreen();
+    timing.mockRestore();
+  });
+
+  it('is just there for a reader who asked for less motion', () => {
+    jest.mocked(useReduceMotion).mockReturnValueOnce(true);
+    const timing = jest.spyOn(Animated, 'timing');
+    entrance(0);
+    expect(timing).not.toHaveBeenCalled();
+    expect(screen.getByText('here')).toBeVisible();
+    timing.mockRestore();
   });
 });
 

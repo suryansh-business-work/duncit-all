@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Box, CircularProgress, Divider, Stack, Typography } from '@mui/material';
+import { Alert, CircularProgress, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { useHostPodActionsConfig } from '../HostPodActionsProvider';
 import { splitMediaLines } from '../media-text';
@@ -79,14 +79,9 @@ export default function PodMediaView({ podId }: Readonly<Props>) {
 
   return (
     <Stack spacing={2} data-testid="pod-media-view">
-      <Box>
-        <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
-          {board.pod_title}
-        </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {isHost ? labels.hostIntro : labels.guestIntro}
-        </Typography>
-      </Box>
+      <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
+        {board.pod_title}
+      </Typography>
 
       {board.viewer === 'NONE' && (
         <Alert severity="info" data-testid="pod-media-view-not-invited">
@@ -99,9 +94,6 @@ export default function PodMediaView({ podId }: Readonly<Props>) {
         </Alert>
       )}
 
-      {/* Only the host hands the link out — a guest already has it. */}
-      {isHost && <PodMediaShareCard podId={board.pod_id} podTitle={board.pod_title} />}
-
       {board.can_upload && (
         <>
           {renderMediaField({
@@ -112,6 +104,7 @@ export default function PodMediaView({ podId }: Readonly<Props>) {
             // A pod's own media is a photograph of something that happened —
             // a stock library is the wrong answer here, so it is not offered.
             deviceOnly: true,
+            appearance: 'button',
           })}
           {busy && (
             <Stack
@@ -129,7 +122,8 @@ export default function PodMediaView({ podId }: Readonly<Props>) {
         </>
       )}
 
-      <Divider />
+      {/* Only the host hands the link out — a guest already has it. */}
+      {isHost && <PodMediaShareCard podId={board.pod_id} podTitle={board.pod_title} />}
 
       <Typography
         variant="subtitle2"
@@ -144,6 +138,9 @@ export default function PodMediaView({ podId }: Readonly<Props>) {
         onRemove={board.can_upload ? (url) => remove(url).catch(() => undefined) : undefined}
         busy={busy}
       />
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+        {isHost ? labels.hostIntro : labels.guestIntro}
+      </Typography>
     </Stack>
   );
 }

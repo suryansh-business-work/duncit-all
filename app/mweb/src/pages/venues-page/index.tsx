@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
+import { sharedVenueCity } from '@duncit/utils';
 import { Box, Chip, CircularProgress, Stack, Typography } from '@mui/material';
 import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
@@ -25,6 +26,7 @@ export const VENUES_EXPLORE = gql`
       gallery
       city
       locality
+      amenities
       pod_count
     }
   }
@@ -33,7 +35,7 @@ export const VENUES_EXPLORE = gql`
 const VENUES_GRID_SX = {
   display: 'grid',
   gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))' },
-  gap: 1.5,
+  gap: 2,
 } as const;
 
 /** Resolves the header tile's slug to the id `publicVenues` filters on. Same
@@ -96,6 +98,7 @@ export default function VenuesPage({ locationId, superCategorySlug }: Readonly<P
   const [onlyMine, setOnlyMine] = useState(false);
   const suitable = venues.filter((venue) => hostTerms.get(venue.id)?.suits_host);
   const shown = onlyMine && suitable.length > 0 ? suitable : venues;
+  const city = sharedVenueCity(shown);
 
   return (
     <Stack
@@ -142,6 +145,16 @@ export default function VenuesPage({ locationId, superCategorySlug }: Readonly<P
           icon={<StorefrontOutlinedIcon />}
           title={t('mweb.venues.empty')}
         />
+      )}
+      {shown.length > 0 && (
+        <Stack direction="row" data-testid="venues-heading" sx={{ alignItems: 'baseline', justifyContent: 'space-between', gap: 1, pt: 1 }}>
+          <Typography component="h2" sx={{ fontSize: '1.125rem', fontWeight: 700 }}>
+            {city ? t('mweb.venues.inCity', { vars: { city } }) : t('mweb.nav.venues')}
+          </Typography>
+          <Typography sx={{ fontSize: 13, fontWeight: 600, color: 'accent.main', flex: '0 0 auto' }}>
+            {t('mweb.venues.venueCount', { count: shown.length })}
+          </Typography>
+        </Stack>
       )}
       {/* One card a row on a phone, two from `sm` up (tablets, foldables,
           desktop); a sponsored banner spans the whole row. Native twin:

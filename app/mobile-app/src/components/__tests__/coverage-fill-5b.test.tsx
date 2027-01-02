@@ -1,7 +1,6 @@
-import { screen, fireEvent } from '@testing-library/react-native';
+import { screen } from '@testing-library/react-native';
 
 import { HostCard } from '@/components/hosts-venues/HostCard';
-import { ProfilePanels } from '@/components/profile/ProfilePanels';
 import { VenueCard } from '@/components/hosts-venues/VenueCard';
 import { renderWithProviders } from '@/utils/test-utils';
 
@@ -43,25 +42,5 @@ describe('VenueCard without capacity', () => {
       />,
     );
     expect(screen.getByTestId('venue-card-v1')).toBeOnTheScreen();
-  });
-});
-
-describe('ProfilePanels pet without age/bio', () => {
-  it('renders a pet accordion missing the optional fields', () => {
-    renderWithProviders(
-      <ProfilePanels
-        me={
-          {
-            roles: [],
-            profile_links: [],
-            pet_profile: { name: 'Rex', species: 'Dog', breed: null, age: null, bio: null },
-          } as never
-        }
-        onOpenHost={jest.fn()}
-        onOpenVenue={jest.fn()}
-      />,
-    );
-    fireEvent.press(screen.getByTestId('accordion-pet-header'));
-    expect(screen.getByText('Rex')).toBeOnTheScreen();
   });
 });

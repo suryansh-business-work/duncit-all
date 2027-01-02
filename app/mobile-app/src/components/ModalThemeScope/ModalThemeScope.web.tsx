@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
 import { Theme } from 'tamagui';
 import { typography } from '@duncit/auth-tokens';
 
+import { ColorSubThemeContext } from '@/components/ColorThemeLayer';
 import { useEffectiveScheme } from '@/hooks/useEffectiveScheme';
 
 /**
@@ -13,9 +14,12 @@ import { useEffectiveScheme } from '@/hooks/useEffectiveScheme';
  */
 export function ModalThemeScope({ children }: Readonly<{ children: ReactNode }>) {
   const scheme = useEffectiveScheme();
+  const colourTheme = useContext(ColorSubThemeContext);
   return (
     <Theme name={scheme}>
-      <div style={{ display: 'contents', fontFamily: typography.fontFamily }}>{children}</div>
+      <Theme name={colourTheme}>
+        <div style={{ display: 'contents', fontFamily: typography.fontFamily }}>{children}</div>
+      </Theme>
     </Theme>
   );
 }

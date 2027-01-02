@@ -24,12 +24,6 @@ describe('the Home standard measurements', () => {
   it('keeps every airy step on the 8px grid', () => {
     for (const step of Object.values(AIRY_SPACE)) expect(step % 8).toBe(0);
   });
-
-  it('keeps the Home header compact: a 44px super-category switch, never under the 44px tap floor', () => {
-    expect(UI_SIZE.segmented).toBe(44);
-    expect(UI_SIZE.segmented).toBeLessThan(UI_SIZE.control);
-    expect(UI_SIZE.segmented).toBeGreaterThanOrEqual(UI_SIZE.iconButton);
-  });
 });
 
 describe('SquareTile', () => {

@@ -49,7 +49,7 @@ export default function MenuPanel({
 }: Readonly<Props>) {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { mode, lastStudio, setMode } = useStudioMode();
+  const { mode, setMode } = useStudioMode();
   const flags = useMenuFlags();
   // Unread lines across the member's pod and club rooms: the Chats tile's badge.
   const unreadChats = useChatUnreadTotal(Boolean(me));
@@ -98,7 +98,6 @@ export default function MenuPanel({
             me={me}
             roles={roles}
             mode={effectiveMode}
-            lastStudio={lastStudio}
             autoPodCounts={autoPods.counts}
             flags={flags}
             badgeCounts={{ chats: unreadChats }}

@@ -13,7 +13,7 @@ export default function BannerKitPage({ entity }: Readonly<{ entity: BannerKitEn
     <StudioOptionFrame
       entity={entity}
       titleKey="mweb.studioOptions.bannerKit"
-      hintKey={isVenue ? 'mweb.studioOptions.venueBannerKitHint' : 'mweb.studioOptions.hostBannerKitHint'}
+      hintKey="shell.bannerKit.subtitle"
       testId={isVenue ? 'venue-banner-kit-page' : 'host-banner-kit-page'}
     >
       {(venueId) => <BannerKitCard key={venueId} entity={entity} venueId={venueId} />}

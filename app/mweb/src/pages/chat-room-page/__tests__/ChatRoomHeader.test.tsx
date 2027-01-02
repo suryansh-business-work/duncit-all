@@ -3,43 +3,41 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import ChatRoomHeader from '../ChatRoomHeader';
 
+const mount = (over: Partial<Parameters<typeof ChatRoomHeader>[0]> = {}) => {
+  const props = { title: 'Weekend Ride', isClub: false, onBack: vi.fn(), onOpenPod: vi.fn(), ...over };
+  render(<ChatRoomHeader {...props} />);
+  return props;
+};
+
 describe('ChatRoomHeader', () => {
-  it('renders the provided title and pluralised message count', () => {
-    render(<ChatRoomHeader title="Weekend Ride" messageCount={5} onBack={vi.fn()} onOpenPod={vi.fn()} />);
+  it('shows the room’s initials, its name and what it is', () => {
+    mount();
+    expect(screen.getByText('WR')).toBeInTheDocument();
     expect(screen.getByText('Weekend Ride')).toBeInTheDocument();
-    expect(screen.getByText('5 messages')).toBeInTheDocument();
+    expect(screen.getByText('Pod chat · tap to open pod')).toBeInTheDocument();
     // The page's h1 wraps the tappable group name (a heading inside a button
     // would be flattened away by assistive tech).
     expect(screen.getByRole('heading', { level: 1 })).toContainElement(
-      screen.getByRole('button', { name: 'Open pod details for Weekend Ride' }),
+      screen.getByRole('button', { name: 'Weekend Ride, Pod chat · tap to open pod' }),
     );
   });
 
-  it('uses the singular "message" for a count of 1', () => {
-    render(<ChatRoomHeader title="Solo" messageCount={1} onBack={vi.fn()} onOpenPod={vi.fn()} />);
-    expect(screen.getByText('1 message')).toBeInTheDocument();
+  it('says a club room opens the club', () => {
+    mount({ isClub: true });
+    expect(screen.getByText('Club chat · tap to open club')).toBeInTheDocument();
   });
 
   it('falls back to "Chat" when no title is provided', () => {
-    render(<ChatRoomHeader messageCount={0} onBack={vi.fn()} onOpenPod={vi.fn()} />);
+    mount({ title: undefined });
     expect(screen.getByText('Chat')).toBeInTheDocument();
-    expect(screen.getByText('0 messages')).toBeInTheDocument();
-    expect(screen.getByLabelText('Open pod details for Chat')).toBeInTheDocument();
+    expect(screen.getByText('C')).toBeInTheDocument();
   });
 
-  it('fires onBack when the back button is clicked', () => {
-    const onBack = vi.fn();
-    render(<ChatRoomHeader title="Room" messageCount={2} onBack={onBack} onOpenPod={vi.fn()} />);
-    // The back IconButton is the first button in the header.
-    const buttons = screen.getAllByRole('button');
-    fireEvent.click(buttons[0]);
-    expect(onBack).toHaveBeenCalled();
-  });
-
-  it('fires onOpenPod when the group name button is clicked', () => {
-    const onOpenPod = vi.fn();
-    render(<ChatRoomHeader title="Room" messageCount={2} onBack={vi.fn()} onOpenPod={onOpenPod} />);
+  it('goes back, and opens the pod from its name', () => {
+    const { onBack, onOpenPod } = mount();
+    fireEvent.click(screen.getByTestId('chat-room-back'));
     fireEvent.click(screen.getByTestId('chat-room-open-pod'));
+    expect(onBack).toHaveBeenCalledTimes(1);
     expect(onOpenPod).toHaveBeenCalledTimes(1);
   });
 });

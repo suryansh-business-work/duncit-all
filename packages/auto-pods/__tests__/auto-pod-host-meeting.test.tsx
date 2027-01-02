@@ -267,6 +267,9 @@ describe('AutoPodCard mode and price', () => {
     const { container } = render(
       <AutoPodCard role="host" row={row()} labels={labels} formatWhen={formatWhen} formatMoney={formatMoney} />
     );
+    // The card says it needs no venue; the chip and the price note are in the sheet.
+    expect(container.textContent).toContain(labels.virtualPod);
+    fireEvent.click(screen.getByTestId('auto-pod-details-ap-1'));
     expect(screen.getByTestId('auto-pod-mode-tag')).toHaveTextContent(labels.modeVirtual);
     expect(screen.getByTestId('auto-pod-priced-by-host')).toHaveTextContent(labels.pricedByHost);
     expect(container.textContent).not.toContain('₹');
@@ -281,8 +284,11 @@ describe('AutoPodCard mode and price', () => {
         formatMoney={formatMoney}
       />
     );
+    fireEvent.click(screen.getByTestId('auto-pod-details-ap-1'));
+    const sheet = screen.getByRole('dialog');
     expect(screen.getByTestId('auto-pod-mode-tag')).toHaveTextContent(labels.modePhysical);
     expect(screen.queryByTestId('auto-pod-priced-by-host')).toBeNull();
-    expect(screen.getByText(`${labels.priceLabel}: ₹499`)).toBeInTheDocument();
+    expect(sheet.textContent).toContain(`${labels.priceLabel}₹499`);
+    expect(sheet.textContent).toContain(`${labels.spotsLabel}8`);
   });
 });

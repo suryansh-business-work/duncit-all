@@ -12,9 +12,10 @@ const mockPods = {
 };
 const mockRefetch = jest.fn();
 const mockMapProps = { current: undefined as undefined | Record<string, unknown> };
+const mockNavigate = jest.fn();
 
 jest.mock('@react-navigation/native', () => ({
-  useNavigation: () => ({ navigate: jest.fn(), canGoBack: () => true, goBack: jest.fn() }),
+  useNavigation: () => ({ navigate: mockNavigate, canGoBack: () => true, goBack: jest.fn() }),
 }));
 jest.mock('@/hooks/useNearbyCentre', () => ({
   useNearbyCentre: () => ({ ...mockCentre.current, retry: mockRetry }),
@@ -63,7 +64,18 @@ const row = (id: string, lat: number) => ({
   distance_km: 1.2,
   lat,
   lng: 80.95,
-  pod: { id, pod_id: id, pod_title: `Pod ${id}`, club_slug: 'club' },
+  pod: {
+    id,
+    pod_id: id,
+    pod_title: `Pod ${id}`,
+    club_slug: 'club',
+    pod_date_time: '2027-03-01T10:00:00.000Z',
+    pod_type: 'FREE',
+    pod_amount: 0,
+    no_of_spots: 10,
+    pod_attendees: [],
+    pod_images_and_videos: [] as { url: string; type: string }[],
+  },
 });
 
 beforeEach(() => {
@@ -75,6 +87,46 @@ beforeEach(() => {
 });
 
 describe('DiscoverNearbyScreen', () => {
+  it('lists the pods found under the map, and opens the one tapped', () => {
+    mockPods.current = {
+      rows: [row('a', 26.86), row('b', 26.87)],
+      loading: false,
+      failed: false,
+    };
+    renderWithProviders(<DiscoverNearbyScreen />);
+    expect(screen.getByText('Pod b')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('nearby-strip-a'));
+    expect(mockNavigate).toHaveBeenCalledWith(
+      'PodDetails',
+      expect.objectContaining({ podSlug: 'a' }),
+    );
+  });
+
+  it('shows a pod’s photo in the list, and never a video as one', () => {
+    const withMedia = (id: string, type: string, url: string) => {
+      const found = row(id, 26.86);
+      return { ...found, pod: { ...found.pod, pod_images_and_videos: [{ url, type }] } };
+    };
+    mockPods.current = {
+      rows: [
+        withMedia('p', 'IMAGE', 'https://img.test/a.jpg'),
+        withMedia('v', 'VIDEO', 'https://img.test/b.mp4'),
+      ],
+      loading: false,
+      failed: false,
+    };
+    renderWithProviders(<DiscoverNearbyScreen />);
+    const pictures = JSON.stringify(screen.toJSON());
+    expect(pictures).toContain('img.test/a.jpg');
+    expect(pictures).not.toContain('img.test/b.mp4');
+  });
+
+  it('has no list when nothing was found', () => {
+    mockPods.current = { rows: [], loading: false, failed: false };
+    renderWithProviders(<DiscoverNearbyScreen />);
+    expect(screen.queryByTestId('nearby-strip')).toBeNull();
+  });
+
   it('shows the radar while it finds the member, asking for no pods yet', () => {
     mockCentre.current = { status: 'locating' };
     renderWithProviders(<DiscoverNearbyScreen />);

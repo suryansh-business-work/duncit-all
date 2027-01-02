@@ -244,41 +244,34 @@ describe('SidebarUserContent — studios under the profile', () => {
       .getAllByTestId(/^sidebar-studio-[A-Z]+$/)
       .map((row) => String(row.props.testID).slice(15));
 
-  it('shows the last used studio and the rest on Show more, in the same order', () => {
-    renderContent({ me: ME, roles: ALL, lastStudio: 'CLUB', flags: { products: true } });
-    expect(rows()).toEqual(['CLUB']);
-    const toggle = screen.getByTestId('sidebar-studios-toggle');
-    expect(toggle).toBeCollapsed();
-    expect(toggle).toHaveTextContent(/Show more \(3\)/);
-    fireEvent.press(toggle);
-    expect(toggle).toBeExpanded();
-    expect(rows()).toEqual(['CLUB', 'HOST', 'VENUE', 'ECOMM']);
+  it('lists User first, then every studio held, with User in effect by default', () => {
+    renderContent({ me: ME, roles: ALL, flags: { products: true } });
+    expect(rows()).toEqual(['USER', 'HOST', 'VENUE', 'ECOMM', 'CLUB']);
+    expect(screen.getByRole('header', { name: 'Using Duncit as' })).toBeOnTheScreen();
+    expect(screen.getByText('Explore and join pods')).toBeOnTheScreen();
     expect(screen.getByText('Requests, slots and earnings')).toBeOnTheScreen();
-    fireEvent.press(toggle);
-    expect(rows()).toEqual(['CLUB']);
+    expect(screen.getByTestId('sidebar-studio-USER')).toBeSelected();
+    expect(screen.getByTestId(HOST_ROW)).not.toBeSelected();
+    // Nothing is folded away behind a "Show more".
+    expect(screen.queryByText(/Show more/)).toBeNull();
   });
 
-  it('has no Show more with one studio, and never lists the brand while products are off', () => {
+  it('never lists the brand while products are off', () => {
     renderContent({ me: ME, roles: ['HOST', 'ECOMM_MANAGER'], flags: { products: false } });
-    expect(rows()).toEqual(['HOST']);
-    expect(screen.queryByTestId('sidebar-studios-toggle')).toBeNull();
+    expect(rows()).toEqual(['USER', 'HOST']);
   });
 
-  it('marks the studio in effect, and the profile row while in User mode', () => {
+  it('marks the studio in effect, and goes back to User mode from its row', () => {
     const onSwitch = jest.fn();
     const onNavigate = renderContent({ me: ME, roles: ALL, mode: 'VENUE', onSwitch });
-    expect(rows()).toEqual(['VENUE']);
     expect(screen.getByTestId('sidebar-studio-VENUE')).toBeSelected();
-    // Inside a studio the profile row is the way back to User mode.
-    fireEvent.press(screen.getByLabelText('Switch to User'));
+    expect(screen.getByTestId('sidebar-studio-USER')).not.toBeSelected();
+    fireEvent.press(screen.getByTestId('sidebar-studio-USER'));
     expect(onSwitch).toHaveBeenCalledWith('USER');
-    expect(onNavigate).not.toHaveBeenCalled();
-
-    const openProfile = renderContent({ me: ME, roles: ALL });
-    expect(screen.getByTestId(HOST_ROW)).not.toBeSelected();
-    expect(within(screen.getByTestId('sidebar-identity')).getByText('User')).toBeOnTheScreen();
+    // The profile row opens the profile in every mode.
+    expect(within(screen.getByTestId('sidebar-identity')).getByText('a@x.com')).toBeOnTheScreen();
     fireEvent.press(screen.getByLabelText('Open your profile'));
-    expect(openProfile).toHaveBeenCalledWith('Profile');
+    expect(onNavigate).toHaveBeenCalledWith('Profile');
   });
 
   it('jumps into a studio on one tap', () => {
@@ -291,7 +284,6 @@ describe('SidebarUserContent — studios under the profile', () => {
   it('counts the Auto Pods waiting on a role, capped at 9+', () => {
     const autoPodCounts = { venue: 0, host: 12, club: 2 };
     renderContent({ me: ME, roles: ALL, autoPodCounts });
-    fireEvent.press(screen.getByTestId('sidebar-studios-toggle'));
     expect(screen.getByTestId('sidebar-studio-HOST-count')).toHaveTextContent('9+');
     expect(screen.getByTestId('sidebar-studio-CLUB-count')).toHaveTextContent('2');
     expect(screen.queryByTestId('sidebar-studio-VENUE-count')).toBeNull();
@@ -306,7 +298,6 @@ describe('SidebarUserContent — studios under the profile', () => {
       flags: { products: true },
       onSwitch,
     });
-    fireEvent.press(screen.getByTestId('sidebar-studios-toggle'));
     fireEvent.press(screen.getByTestId(HOST_ROW));
     expect(onSwitch).not.toHaveBeenCalled();
     fireEvent.press(screen.getByTestId('studio-email-gate-dialog-confirm'));

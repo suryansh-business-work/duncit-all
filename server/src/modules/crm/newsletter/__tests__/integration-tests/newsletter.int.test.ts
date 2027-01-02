@@ -55,6 +55,20 @@ describe('newsletterService integration', () => {
     expect(page2.page_size).toBe(1);
   });
 
+  it('shows the pet store only the people who signed up there, whatever is searched or filtered', async () => {
+    await newsletterService.subscribe({ email: 'shopper@duncit.com', source: 'ECOMM_STORE' });
+    await newsletterService.subscribe({ email: 'reader@duncit.com', source: 'WEBSITE_FOOTER' });
+
+    const store = await newsletterService.storeTable();
+    expect(store.rows.map((s) => s.email)).toEqual(['shopper@duncit.com']);
+    expect(store.total).toBe(1);
+    // Neither a search nor a filter for another source widens it.
+    expect((await newsletterService.storeTable({ search: 'reader' })).total).toBe(0);
+    const other = await newsletterService.storeTable({ filters: [{ field: 'source', op: 'eq', value: 'WEBSITE_FOOTER' }] });
+    expect(other.total).toBe(0);
+    expect((await newsletterService.table()).total).toBe(2);
+  });
+
   it('keeps the words of the box they ticked, until they tick a newer one', async () => {
     const email = 'yes@duncit.com';
     await newsletterService.subscribe({ email, consent_wording: '  Yes, email me.  ' });

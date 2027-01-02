@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import { StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -15,8 +16,9 @@ interface Props {
   onPress: () => void;
 }
 
-/** Dark enough at both ends for the white icon and label, whatever the photo. */
-const SHADE = ['rgba(0,0,0,0.55)', 'rgba(0,0,0,0.35)', 'rgba(0,0,0,0.75)'] as const;
+/** Dark enough for the white icon on top and the label in the lower half, whatever the photo. */
+const SHADE = [MEDIA_SCRIM.control, MEDIA_SCRIM.text] as const;
+const SHADE_STOPS = [0, 0.4] as const;
 
 /**
  * A way into another part of the app, as a small photo card: the icon on top,
@@ -41,7 +43,7 @@ export function PhotoTile({ testID, label, icon, image, onPress }: Readonly<Prop
       pressStyle={PRESS_STYLE.surface}
     >
       <AppImage source={image} style={StyleSheet.absoluteFill} />
-      <LinearGradient colors={SHADE} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={SHADE} locations={SHADE_STOPS} style={StyleSheet.absoluteFill} />
       <YStack flex={1} zIndex={1} justifyContent="space-between" padding={12}>
         <MaterialIcons name={icon} size={24} color="white" />
         <Text fontSize={13} lineHeight={16} fontWeight="600" color="white" numberOfLines={3}>

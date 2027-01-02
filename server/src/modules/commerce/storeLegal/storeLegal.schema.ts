@@ -42,7 +42,24 @@ export const storeLegalTypeDefs = /* GraphQL */ `
     support_email: String!
     support_phone: String!
     officer: StoreGrievanceOfficer!
+    dark_pattern_audit: StoreDarkPatternAudit!
     updated_at: String
+  }
+
+  "The yearly self-audit for dark patterns the E-Commerce Rules ask for."
+  type StoreDarkPatternAudit {
+    "yyyy-MM-dd; blank until an audit is recorded."
+    audited_on: String!
+    certified_by: String!
+    "True for a year from the day of the audit. Only then does the store show the certificate."
+    current: Boolean!
+  }
+
+  input StoreDarkPatternAuditInput {
+    "yyyy-MM-dd, not in the future."
+    audited_on: String!
+    "Name and designation of the person who signs that the store is free of dark patterns."
+    certified_by: String!
   }
 
   type StoreGrievanceEvent {
@@ -171,5 +188,6 @@ export const storeLegalTypeDefs = /* GraphQL */ `
     storeUpdateGrievance(id: ID!, input: StoreUpdateGrievanceInput!): StoreGrievance!
     storeSaveLegalInfo(input: StoreLegalInfoInput!): StoreLegalInfo!
     storeSaveGrievanceOfficer(input: StoreGrievanceOfficerInput!): StoreLegalInfo!
+    storeSaveDarkPatternAudit(input: StoreDarkPatternAuditInput!): StoreLegalInfo!
   }
 `;

@@ -219,6 +219,47 @@ export interface Layout {
   compactWidth: number;
 }
 
+/** The floating bar at the foot of the app: where it sits and how it is drawn. */
+export interface Dock {
+  /** Space under the bar and between its edges and the screen (px / dp). */
+  gap: number;
+  inset: number;
+  height: number;
+  radius: number;
+  padding: number;
+  /** The highlight that slides behind the open tab. */
+  pillRadius: number;
+  /** A tab's glyph, the box it sits in, and its name: together shorter than the highlight. */
+  icon: number;
+  iconBox: number;
+  labelSize: number;
+  labelLine: number;
+  /** Opacity of the bar's fill, and of the highlight per mode. */
+  surfaceAlpha: number;
+  pillAlphaLight: number;
+  pillAlphaDark: number;
+  blur: number;
+}
+
+/** A cubic-bezier as its four control numbers, for CSS and `Easing.bezier` alike. */
+export type Bezier = [number, number, number, number];
+
+/** How the app moves: durations in ms, distances in px / dp. */
+export interface Motion {
+  press: number;
+  fast: number;
+  base: number;
+  slide: number;
+  stagger: number;
+  rise: number;
+  pressScale: number;
+  /** How small and faint a sideways card is while it is off the reading place. */
+  depthScale: number;
+  depthFade: number;
+  standard: Bezier;
+  spring: Bezier;
+}
+
 export interface Radii {
   sm: number;
   md: number;
@@ -260,6 +301,8 @@ export const spacing: Spacing;
 export const layout: Layout;
 export const radii: Radii;
 export const typography: Typography;
+export const dock: Dock;
+export const motion: Motion;
 
 declare const tokens: {
   brand: ColorScale;
@@ -275,5 +318,7 @@ declare const tokens: {
   layout: Layout;
   radii: Radii;
   typography: Typography;
+  dock: Dock;
+  motion: Motion;
 };
 export default tokens;

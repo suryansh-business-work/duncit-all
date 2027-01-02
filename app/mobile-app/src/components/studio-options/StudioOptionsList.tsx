@@ -71,7 +71,7 @@ export function StudioOptionsList({
   if (sections.length === 0) return null;
 
   return (
-    <YStack gap={24} testID="studio-options-list">
+    <YStack gap={32} testID="studio-options-list">
       {searching && results.length === 0 ? (
         <Text role="alert" testID="studio-search-empty" fontSize={15} color="$muted">
           {t('studioMenu.search.noResults', { vars: { query: query.trim() } })}

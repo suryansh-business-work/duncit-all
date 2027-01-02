@@ -1,4 +1,5 @@
-import { Box, Stack, TextField } from '@mui/material';
+import type { ReactNode } from 'react';
+import { Box, Stack, TextField, useMediaQuery, useTheme } from '@mui/material';
 import ContentCopyRounded from '@mui/icons-material/ContentCopyRounded';
 import OpenInNewRounded from '@mui/icons-material/OpenInNewRounded';
 import PictureAsPdfRounded from '@mui/icons-material/PictureAsPdfRounded';
@@ -7,8 +8,9 @@ import TableRestaurantRounded from '@mui/icons-material/TableRestaurantRounded';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import type { PublicPageLink } from '@duncit/utils';
+import { PublishedLinkPhone } from './PublishedLinkPhone';
 
-interface Props {
+export interface PublishedLinkProps {
   link: PublicPageLink;
   title: string;
   posterLoading: boolean;
@@ -18,41 +20,63 @@ interface Props {
   /** Venues only: the table label. Absent for a host page, which has no tables. */
   tableLabelLoading?: boolean;
   onDownloadTableLabel?: () => void;
+  /** Phone only: present where the browser can open its share sheet. */
+  onShare?: () => void;
+  /** Phone only: more rows under the downloads. */
+  extraRows?: ReactNode;
 }
 
 /** The QR is a print target first; this size keeps it scannable off a phone screen too. */
 const QR_SIZE = 168;
 
 /** The published link, its QR, and what an owner does with them. */
-export function PublishedLinkPanel(props: Readonly<Props>) {
-  const { link, title, posterLoading, onCopy, onDownloadQr, onDownloadPoster, tableLabelLoading, onDownloadTableLabel } = props;
+export function PublishedLinkPanel(props: Readonly<PublishedLinkProps>) {
+  const {
+    link,
+    title,
+    posterLoading,
+    onCopy,
+    onDownloadQr,
+    onDownloadPoster,
+    tableLabelLoading,
+    onDownloadTableLabel,
+  } = props;
   const { t } = useTranslation();
+  const theme = useTheme();
+  const phone = useMediaQuery(theme.breakpoints.down('sm'), { noSsr: true });
+
+  const qr = (
+    <Box
+      component="img"
+      src={link.qr_data_url}
+      alt={t('publicPage.link.qrAlt', { vars: { name: title } })}
+      data-testid="public-page-qr"
+      sx={{
+        width: QR_SIZE,
+        height: QR_SIZE,
+        alignSelf: { xs: 'center', sm: 'flex-start' },
+        border: 1,
+        borderColor: 'divider',
+        borderRadius: 1,
+        bgcolor: 'common.white',
+        p: 1,
+      }}
+    />
+  );
+  if (phone) return <PublishedLinkPhone {...props} qr={qr} />;
 
   return (
     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} data-testid="public-page-link-panel">
-      <Box
-        component="img"
-        src={link.qr_data_url}
-        alt={t('publicPage.link.qrAlt', { vars: { name: title } })}
-        data-testid="public-page-qr"
-        sx={{
-          width: QR_SIZE,
-          height: QR_SIZE,
-          alignSelf: { xs: 'center', sm: 'flex-start' },
-          border: 1,
-          borderColor: 'divider',
-          borderRadius: 1,
-          bgcolor: 'common.white',
-          p: 1,
-        }}
-      />
+      {qr}
       <Stack spacing={1.5} sx={{ flex: 1, minWidth: 0 }}>
         <TextField
           label={t('publicPage.link.label')}
           value={link.url}
           size="small"
           fullWidth
-          slotProps={{ htmlInput: { readOnly: true, 'data-testid': 'public-page-link' } }}
+          slotProps={{
+            htmlInput: { readOnly: true, 'data-testid': 'public-page-link' },
+          }}
         />
         <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
           <DuncitButton
@@ -88,7 +112,9 @@ export function PublishedLinkPanel(props: Readonly<Props>) {
             loading={posterLoading}
             data-testid="public-page-download-poster"
           >
-            {posterLoading ? t('publicPage.link.preparingPoster') : t('publicPage.link.downloadPoster')}
+            {posterLoading
+              ? t('publicPage.link.preparingPoster')
+              : t('publicPage.link.downloadPoster')}
           </DuncitButton>
           {onDownloadTableLabel && (
             <DuncitButton
@@ -98,7 +124,9 @@ export function PublishedLinkPanel(props: Readonly<Props>) {
               loading={tableLabelLoading}
               data-testid="public-page-download-table-label"
             >
-              {tableLabelLoading ? t('publicPage.link.preparingTableLabel') : t('publicPage.link.downloadTableLabel')}
+              {tableLabelLoading
+                ? t('publicPage.link.preparingTableLabel')
+                : t('publicPage.link.downloadTableLabel')}
             </DuncitButton>
           )}
         </Stack>

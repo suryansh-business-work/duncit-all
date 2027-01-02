@@ -20,10 +20,17 @@ jest.mock('expo-image', () => ({
 
 // react-native-webview is a native module; render it as a plain host View so the
 // location map can mount in tests without the native runtime.
-jest.mock('react-native-webview', () => ({
-  __esModule: true,
-  WebView: (props) => require('react').createElement(require('react-native').View, props),
-}));
+// Its ref answers injectJavaScript, which a suite reads back from the mock.
+jest.mock('react-native-webview', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  const injectJavaScript = jest.fn();
+  const WebView = React.forwardRef(function WebViewStub(props, ref) {
+    React.useImperativeHandle(ref, () => ({ injectJavaScript }), []);
+    return React.createElement(View, props);
+  });
+  return { __esModule: true, WebView, injectJavaScript };
+});
 
 // NetInfo is a native module; default to a no-op subscription (online) so the
 // offline banner doesn't require the native runtime. Specs override as needed.

@@ -249,7 +249,7 @@ export const variant = (label: string, over: Partial<StoreVariant> = {}): StoreV
     ...over,
   });
 
-export const NO_FACTS = { seller: '', manufacturer: '', importer: '', country_of_origin: '', net_quantity: '', best_before: '', shelf_life_days: null, customer_care: '', return_shipping: '', ...typed('StoreProductFacts') };
+export const NO_FACTS = { seller: '', manufacturer: '', importer: '', country_of_origin: '', net_quantity: '', best_before: '', shelf_life_days: null, customer_care: '', return_shipping: '', warranty: '', ...typed('StoreProductFacts') };
 
 export const product = (over: Partial<StoreProduct> = {}): StoreProduct => ({
     ...card('puppy', { title: 'Puppy Chicken, Egg & Milk', price: 275, mrp: 290, discount_pct: 5, lowest_price_30d: 290 }),

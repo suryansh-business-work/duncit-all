@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
+import { EditAccountDialog } from '@/components/account/EditAccountDialog';
 import { AccountScreen } from '@/screens/AccountScreen';
 import { useAccount } from '@/hooks/useAccount';
 import { useLogout } from '@/hooks/useLogout';
@@ -104,7 +105,11 @@ describe('AccountScreen', () => {
     expect(screen.getByText('riya@duncit.com')).toBeOnTheScreen();
     expect(screen.getByText('Pune · Maharashtra · India')).toBeOnTheScreen();
     expect(screen.getByTestId('account-health')).toBeOnTheScreen();
+    // Connected accounts now opens from its row.
+    expect(screen.queryByTestId('connected-accounts')).toBeNull();
+    fireEvent.press(screen.getByTestId('settings-connected'));
     expect(screen.getByTestId('connected-accounts')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('settings-connected-sheet-close'));
     fireEvent.press(screen.getByTestId('account-health'));
     expect(mockNavigate).toHaveBeenCalledWith('AccountHealth');
 
@@ -130,6 +135,38 @@ describe('AccountScreen', () => {
     await waitFor(() => expect(screen.getByTestId('account-edit-submit')).toBeOnTheScreen());
     fireEvent.press(screen.getByTestId('edit-account-close'));
     await waitFor(() => expect(screen.queryByTestId('account-edit-submit')).toBeNull());
+  });
+
+  it('opens the attendee name and security sheets from their rows', () => {
+    renderWithProviders(<AccountScreen />);
+    fireEvent.press(screen.getByTestId('settings-attendee-name'));
+    expect(screen.getByTestId('attendee-name-card')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('settings-security'));
+    expect(screen.getByTestId('security-section')).toBeOnTheScreen();
+  });
+
+  it('opens the editor from a detail row and from Finish', async () => {
+    renderWithProviders(<AccountScreen />);
+    fireEvent.press(screen.getByTestId('account-info-row-Phone'));
+    await waitFor(() => expect(screen.getByTestId('account-edit-submit')).toBeOnTheScreen());
+    fireEvent.press(screen.getByTestId('edit-account-close'));
+    await waitFor(() => expect(screen.queryByTestId('account-edit-submit')).toBeNull());
+    fireEvent.press(screen.getByTestId('profile-completion-finish'));
+    await waitFor(() => expect(screen.getByTestId('account-edit-submit')).toBeOnTheScreen());
+  });
+
+  it('opens Communication Preferences from its row', () => {
+    renderWithProviders(<AccountScreen />);
+    fireEvent.press(screen.getByTestId('comm-preference-entry'));
+    expect(mockNavigate).toHaveBeenCalledWith('CommPreference');
+  });
+
+  it('reloads the account when a contact change is proved in the editor', async () => {
+    renderWithProviders(<AccountScreen />);
+    fireEvent.press(screen.getByTestId('account-edit'));
+    await waitFor(() => expect(screen.getByTestId('account-edit-submit')).toBeOnTheScreen());
+    screen.UNSAFE_getByType(EditAccountDialog).props.onContactChanged();
+    expect(refresh).toHaveBeenCalled();
   });
 
   it('ends Profile Settings on the Follow Duncit row', () => {

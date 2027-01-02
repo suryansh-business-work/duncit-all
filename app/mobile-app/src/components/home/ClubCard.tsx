@@ -1,42 +1,58 @@
-import { AppImage } from '@/components/AppImage';
+import { useWindowDimensions } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
-import { coverImageUrl } from '@duncit/utils';
+import { PRESS_STYLE } from '@duncit/buttons-native';
+import { coverImageUrl, POD_COVER_RATIO } from '@duncit/utils';
 
 import { PressScale } from '@/animations/PressScale';
-import { DuncitButton } from '@/components/DuncitButton';
-import { LocalityChip } from '@/components/LocalityChip';
+import { AppImage } from '@/components/AppImage';
 import { SurfaceCard } from '@/components/SurfaceCard';
-import type { HomeClub } from '@/hooks/useHomeFeed';
+import { ClubPodRow } from '@/components/home/ClubPodRow';
+import { ImagePill } from '@/components/home/PodCardParts';
+import type { HomeClub, HomePod } from '@/hooks/useHomeFeed';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { clubMetaText } from '@/utils/club-format';
 
 interface Props {
   club: HomeClub;
-  /** The club's live pods — the muted count beside its name. */
+  /** The club's live pods. */
   podCount?: number;
+  /** Its soonest pod still to come, named at the foot of the card. */
+  nextPod?: HomePod;
+  category?: { name: string; icon?: string | null };
   onPress?: () => void;
+  onOpenPod?: (pod: HomePod) => void;
 }
 
-/** A club on the Clubs tab: the cover inside the card's padding, the name, a
- * muted pod count and a green Open pill. mWeb twin: clubs-page/ClubListCard. */
-export function ClubCard({ club, podCount = 0, onPress }: Readonly<Props>) {
+/** A club on the Clubs tab: its cover edge to edge with the category on it, the
+ * name, where and how many, and its next pod. mWeb twin: clubs-page/ClubListCard. */
+export function ClubCard({
+  club,
+  podCount = 0,
+  nextPod,
+  category,
+  onPress,
+  onOpenPod,
+}: Readonly<Props>) {
   const { t } = useTranslation();
-  const { accent, onPrimary } = useThemeColors();
-  const image = coverImageUrl(club.club_feature_images_and_videos) ?? null;
+  const { accent } = useThemeColors();
+  const pillWidth = useWindowDimensions().width - 48;
+  const image = coverImageUrl(club.club_feature_images_and_videos);
+  const meta = clubMetaText(club, t);
+  const count = t('mweb.clubsPage.podCount', { count: podCount });
+  const verified = club.is_verified ? t('mweb.explore.verifiedClub') : '';
 
   return (
-    <PressScale
-      testID={`club-card-${club.club_id}`}
-      accessibilityLabel={club.club_name}
-      onPress={onPress}
-    >
-      <SurfaceCard padding={12}>
+    <SurfaceCard padding={0} borderWidth={0} overflow="hidden">
+      <PressScale
+        testID={`club-card-${club.club_id}`}
+        accessibilityLabel={[club.club_name, verified, meta].filter(Boolean).join(', ')}
+        onPress={onPress}
+      >
         <YStack
-          height={154}
-          borderRadius={18}
-          overflow="hidden"
+          aspectRatio={POD_COVER_RATIO}
           backgroundColor="$soft"
           alignItems="center"
           justifyContent="center"
@@ -50,32 +66,64 @@ export function ClubCard({ club, podCount = 0, onPress }: Readonly<Props>) {
           ) : (
             <MaterialIcons name="groups" size={40} color={accent} />
           )}
+          {category ? (
+            <ImagePill label={category.name} icon={category.icon} maxWidth={pillWidth} />
+          ) : null}
         </YStack>
-        <YStack gap={4} paddingTop={12}>
-          <XStack gap={8} alignItems="baseline">
-            <Text flex={1} fontSize={16} fontWeight="600" color="$color" numberOfLines={1}>
+        <YStack gap={4} padding={16}>
+          <XStack gap={6} alignItems="center">
+            <Text
+              flexShrink={1}
+              fontSize={18}
+              lineHeight={26}
+              fontWeight="700"
+              color="$color"
+              numberOfLines={1}
+            >
               {club.club_name}
             </Text>
-            <Text fontSize={12} fontWeight="500" color="$muted">
-              {t('mweb.clubsPage.podCount', { count: podCount })}
-            </Text>
+            {club.is_verified ? <MaterialIcons name="verified" size={16} color={accent} /> : null}
           </XStack>
-          <LocalityChip locality={club.locality} testID={`club-card-${club.club_id}-locality`} />
+          {meta ? (
+            <Text fontSize={13} color="$muted" numberOfLines={1}>
+              {meta}
+            </Text>
+          ) : null}
           {club.club_description ? (
-            <Text fontSize={14} lineHeight={20} minHeight={40} color="$muted" numberOfLines={2}>
+            <Text fontSize={14} lineHeight={20} color="$muted" numberOfLines={2}>
               {club.club_description}
             </Text>
           ) : null}
+          {nextPod ? null : (
+            <Text fontSize={13} fontWeight="600" color="$accent">
+              {count}
+            </Text>
+          )}
         </YStack>
-        <YStack marginTop={12}>
-          <DuncitButton
-            fullWidth
-            label={t('mweb.clubsPage.openClub')}
-            onPress={() => onPress?.()}
-            iconAfter={<MaterialIcons name="arrow-forward" size={18} color={onPrimary} />}
-          />
-        </YStack>
-      </SurfaceCard>
-    </PressScale>
+      </PressScale>
+      {nextPod ? (
+        <XStack borderTopWidth={1} borderColor="$borderColor" paddingVertical={4}>
+          <YStack flex={1} minWidth={0}>
+            <ClubPodRow pod={nextPod} hideThumb onPress={() => onOpenPod?.(nextPod)} />
+          </YStack>
+          <XStack
+            testID={`club-card-${club.club_id}-pods`}
+            role="button"
+            aria-label={`${club.club_name}, ${count}`}
+            tabIndex={0}
+            onPress={onPress}
+            alignItems="center"
+            minWidth={56}
+            justifyContent="flex-end"
+            paddingHorizontal={16}
+            pressStyle={PRESS_STYLE.row}
+          >
+            <Text fontSize={13} fontWeight="600" color="$accent">
+              {count}
+            </Text>
+          </XStack>
+        </XStack>
+      ) : null}
+    </SurfaceCard>
   );
 }

@@ -1,20 +1,19 @@
-import { Controller } from 'react-hook-form';
-import { Alert, FormHelperText, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import { Alert, FormHelperText, Stack, Typography } from '@mui/material';
 import VenueMapPreview from '../../../../components/VenueMapPreview';
 import { formatDurationBetween } from '../../../../utils/dateFormat';
 import type { FreePodVenueNotice, SpotsBounds } from '@duncit/utils';
 import FreeVenueNote from '../FreeVenueNote';
 import VenuePicker from '../VenuePicker';
 import VenueContactCard from '../VenueContactCard';
+import MoreOptionsSection from '../MoreOptionsSection';
+import VenueSpaceCard from './VenueSpaceCard';
 import VenueOfferPicker from './VenueOfferPicker';
 import RequestSlotPicker from './RequestSlotPicker';
 import { venueSpaces, type VenueSpace } from './venueSpaces';
 import VirtualMeetingFields from '../VirtualMeetingFields';
 import MinAdvanceNote from '../MinAdvanceNote';
 import { usePodMinAdvance } from '../usePodMinAdvance';
-import { requiredLabel } from '../../../../forms/components/requiredLabel';
 import { useTranslation } from '../../../../i18n/useTranslation';
-import { SURFACE_SX } from '../../../../theme';
 import type { CreatePodForm, CreatePodVenue } from '../create-pod.types';
 
 // Re-exported: the stepper's pricing query and its tests import them from here.
@@ -43,7 +42,6 @@ interface Props {
  * Money (VenueOfferStep). */
 export default function VenueSlotStep({ form, venues, clubVenueIds, venueNotice, spots, offerMinGuests = 0, venueLocked = false }: Readonly<Props>) {
   const {
-    control,
     watch,
     setValue,
     formState: { errors },
@@ -54,10 +52,6 @@ export default function VenueSlotStep({ form, venues, clubVenueIds, venueNotice,
   const locationId = watch('location_id');
   const venueId = watch('venue_id');
   const spaceLabel = watch('venue_space_label');
-  // Only the whole-venue pseudo-space carries copy of ours; a named capacity
-  // item is the venue partner's own wording and is shown as they typed it.
-  const spaceName = (space: VenueSpace) =>
-    space.slotSpaceLabel ? space.label : t('mweb.slots.wholeVenue');
 
   // Venues are scoped to the selected club's auto-matched venues (location +
   // category), then to the pod's city. A venue picked on Venue Details is the only one.
@@ -103,58 +97,35 @@ export default function VenueSlotStep({ form, venues, clubVenueIds, venueNotice,
       <VenuePicker venues={clubVenues} selectedId={venueId} onSelect={selectVenue} required />
       {clubVenues.length === 0 && <Alert data-testid="create-pod-no-venues" severity="info">{t('mweb.createPod.noVenues')}</Alert>}
       {errors.venue_id && <FormHelperText data-testid="venue_id-error" error>{errors.venue_id.message}</FormHelperText>}
-      {selectedVenue && (
-        <Stack spacing={1.5} sx={{ ...SURFACE_SX, p: 2 }}>
-          <Typography data-testid="create-pod-venue-capacity" variant="body2" sx={{ fontWeight: 600 }}>
-            {selectedVenue.venue_type ? `${selectedVenue.venue_type} · ` : ''}
-            {t('mweb.createPod.totalCapacity', { vars: { count: selectedVenue.capacity ?? 0 } })}
-          </Typography>
-          <Controller
-            control={control}
-            name="venue_space_label"
-            render={({ field }) => (
-              <TextField
-                data-testid="venue_space_label"
-                select
-                label={requiredLabel(t('mweb.createPod.spaceCapacity'), true)}
-                fullWidth
-                value={field.value}
-                onChange={(e) => pickSpace(e.target.value)}
-                error={!!errors.venue_space_label}
-                helperText={errors.venue_space_label?.message || t('mweb.createPod.spaceHint')}
-              >
-                {spaces.map((space) => (
-                  <MenuItem key={space.label} value={space.label} data-testid={`venue-space-option-${space.label}`}>
-                    {t('mweb.createPod.spaceOption', { vars: { label: spaceName(space), capacity: space.capacity } })}
-                  </MenuItem>
-                ))}
-              </TextField>
-            )}
-          />
-        </Stack>
-      )}
+      {selectedVenue && <VenueSpaceCard form={form} venue={selectedVenue} spaces={spaces} onPick={pickSpace} />}
       {selectedVenue && selectedSpace && <MinAdvanceNote minAdvance={minAdvance} />}
       {selectedVenue && selectedSpace && !fromRequest && (
         <VenueOfferPicker form={form} venueId={selectedVenue.id} spaceLabel={selectedSpace.label} spots={spots} minGuests={offerMinGuests} />
       )}
       {selectedVenue && selectedSpace && fromRequest && <RequestSlotPicker form={form} space={selectedSpace} />}
       <FreeVenueNote notice={venueNotice} />
-      {selectedVenue && <VenueContactCard venue={selectedVenue} />}
       {selectedVenue && (
-        <VenueMapPreview
-          title={selectedVenue.venue_name}
-          parts={[
-            selectedVenue.venue_name,
-            selectedVenue.address_line1,
-            selectedVenue.locality,
-            selectedVenue.city,
-            selectedVenue.state,
-            selectedVenue.postal_code,
-            selectedVenue.country,
-          ]}
-          lat={selectedVenue.lat}
-          lng={selectedVenue.lng}
-        />
+        <MoreOptionsSection
+          testId="create-pod-venue-contact-fold"
+          title={t('mweb.createPod.venueContact')}
+          hint={`${t('mweb.createPod.callVenue')} · ${t('mweb.createPod.getDirections')}`}
+        >
+          <VenueContactCard venue={selectedVenue} />
+          <VenueMapPreview
+            title={selectedVenue.venue_name}
+            parts={[
+              selectedVenue.venue_name,
+              selectedVenue.address_line1,
+              selectedVenue.locality,
+              selectedVenue.city,
+              selectedVenue.state,
+              selectedVenue.postal_code,
+              selectedVenue.country,
+            ]}
+            lat={selectedVenue.lat}
+            lng={selectedVenue.lng}
+          />
+        </MoreOptionsSection>
       )}
       {duration && (
         <Typography data-testid="create-pod-window-duration" variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>

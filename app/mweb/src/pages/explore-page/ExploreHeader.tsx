@@ -1,5 +1,5 @@
 import { Badge, Stack } from '@mui/material';
-import { alpha, type Theme } from '@mui/material/styles';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
 import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded';
 import { DuncitIconButton } from '@duncit/buttons';
@@ -16,17 +16,15 @@ interface ExploreHeaderProps {
 
 /** The dark translucent disc every control over the reel sits on — a black
  * scrim over media, legible on any frame in either theme. */
-const scrim = (theme: Theme) => alpha(theme.palette.common.black, 0.42);
-
-const HEADER_BTN_SX = (theme: Theme) => ({
+const HEADER_BTN_SX = {
   width: 40,
   height: 40,
   minHeight: 40,
-  bgcolor: scrim(theme),
+  bgcolor: MEDIA_SCRIM.control,
   color: 'common.white',
   backdropFilter: 'blur(8px)',
-  '&:hover': { bgcolor: alpha(theme.palette.common.black, 0.55) },
-});
+  '&:hover': { bgcolor: MEDIA_SCRIM.text },
+};
 
 export default function ExploreHeader({
   activeCount,

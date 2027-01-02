@@ -2,7 +2,8 @@ import '@testing-library/jest-dom/vitest';
 import type { ReactElement } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { MemoryRouter } from 'react-router';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const navigate = vi.fn();
 let params: Record<string, string | undefined> = { venueId: 'v1' };
@@ -17,7 +18,8 @@ vi.mock('react-router', async (importOriginal) => ({
 }));
 
 // Stub the pods section so it doesn't fire its own GraphQL query / pricing hook.
-vi.mock('../venues-page/VenuePodsSection', () => ({
+vi.mock('../venues-page/VenuePodsSection', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../venues-page/VenuePodsSection')>()),
   default: ({ venueId, venueName }: { venueId: string; venueName?: string }) => (
     <div data-testid="venue-pods-stub">
       pods-{venueId}|{venueName ?? 'no-name'}
@@ -30,6 +32,12 @@ vi.mock('../VenueDetailsPage/VenueDuncitRatingCard', () => ({
 }));
 // And the reels row, which runs its own pods query.
 vi.mock('../../components/public-page/PublicReelsSection', () => ({ default: () => null }));
+// The menu, its cart and its running orders have their own suites.
+vi.mock('../VenueDetailsPage/food/VenueFoodTabs', () => ({
+  default: () => <div data-testid="venue-food-tabs-stub">menu</div>,
+}));
+vi.mock('../VenueDetailsPage/food/FoodRunningOrders', () => ({ default: () => null }));
+vi.mock('../../hooks/usePricing', () => ({ usePricing: () => ({ currency: '₹' }) }));
 // Who is looking: a guest unless a test signs somebody in.
 const viewer = vi.hoisted(() => ({ me: undefined as { user_id: string } | undefined }));
 vi.mock('../../user-info/useUserInfo', () => ({ useUserInfo: () => ({ me: viewer.me }) }));
@@ -39,6 +47,7 @@ import VenueDetailsPage from '../VenueDetailsPage';
 // The page's own document: MockedProvider matches on the printed query AST, so
 // a copy drifts the day the selection grows (as it did with location_id).
 import { PUBLIC_VENUE } from '../VenueDetailsPage/queries';
+import { writeFoodCart } from '../VenueDetailsPage/food/foodStorage';
 
 const baseVenue = (over: Record<string, unknown> = {}) => ({
   id: 'v1',
@@ -49,7 +58,7 @@ const baseVenue = (over: Record<string, unknown> = {}) => ({
   description: 'A lovely spot',
   // No Location row, so the location-mismatch lookup stays skipped.
   location_id: null,
-  amenities: ['WiFi', 'Parking'],
+  amenities: ['WiFi', 'Parking', 'AC'],
   facilities: ['Stage'],
   security: ['CCTV'],
   cover_image_url: 'https://img/cover.jpg',
@@ -80,10 +89,10 @@ const venueMock = (venue: unknown, venueId = 'v1') => ({
   result: { data: { publicVenue: venue } },
 });
 
-const setup = (mocks: unknown[], ui: ReactElement) =>
+const setup = (mocks: unknown[], ui: ReactElement, url = '/venue/v1') =>
   render(
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks as never}>
-      {ui}
+      <MemoryRouter initialEntries={[url]}>{ui}</MemoryRouter>
     </MockedProvider>,
   );
 
@@ -105,7 +114,7 @@ describe('VenueDetailsPage', () => {
     expect(await screen.findByRole('heading', { name: 'Grand Hall', level: 2 })).toBeInTheDocument();
     // type + capacity + tag chips
     expect(screen.getByText('Banquet')).toBeInTheDocument();
-    expect(screen.getByText('300 capacity')).toBeInTheDocument();
+    expect(screen.getByText('Up to 300 people')).toBeInTheDocument();
     expect(screen.getByText('premium')).toBeInTheDocument();
     // description
     expect(screen.getByText('A lovely spot')).toBeInTheDocument();
@@ -113,9 +122,11 @@ describe('VenueDetailsPage', () => {
     expect(
       screen.getByText('Line 1, Line 2, Baner, Pune, MH, 411045, India'),
     ).toBeInTheDocument();
-    // chip sections
-    expect(screen.getByText('Amenities')).toBeInTheDocument();
+    // a short grid first, the three full groups behind "Show all"
     expect(screen.getByText('WiFi')).toBeInTheDocument();
+    expect(screen.queryByText('CCTV')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Show all 5' }));
+    expect(screen.getByText('Amenities')).toBeInTheDocument();
     expect(screen.getByText('Facilities')).toBeInTheDocument();
     expect(screen.getByText('Venue Security')).toBeInTheDocument();
     // extra gallery images section ( >1 image )
@@ -226,9 +237,81 @@ describe('VenueDetailsPage', () => {
       <VenueDetailsPage />,
     );
     await screen.findByRole('heading', { name: 'Grand Hall', level: 2 });
-    await waitFor(() => expect(screen.queryByText('Amenities')).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByTestId('venue-offers')).not.toBeInTheDocument());
     expect(screen.queryByText('A lovely spot')).not.toBeInTheDocument();
     expect(screen.queryByText('Images')).not.toBeInTheDocument();
+  });
+});
+
+describe('VenueDetailsPage — a venue that serves food', () => {
+  const dish = (id: string, over: Record<string, unknown> = {}) => ({
+    __typename: 'VenueFoodItem',
+    id,
+    name: `Dish ${id}`,
+    description: '',
+    category: 'Drinks',
+    price: 100,
+    original_price: null,
+    saving_display: 'PERCENT',
+    images: id === 'b' ? [] : [`https://img/${id}.jpg`],
+    videos: [],
+    diet: 'VEG',
+    spice_level: 'NONE',
+    is_available: id !== 'off',
+    ...over,
+  });
+  const served = () => baseVenue({ offers_food: true, food_menu: [dish('a'), dish('b'), dish('off')] });
+
+  beforeEach(() => localStorage.clear());
+
+  const renderServed = async (url = '/venue/v1') => {
+    setup([venueMock(served())], <VenueDetailsPage />, url);
+    await screen.findByTestId('venue-details-body');
+  };
+
+  it.each(['venue-order-food', 'venue-food-preview-a'])('opens the full menu from %s', async (control) => {
+    await renderServed();
+    expect(screen.getByTestId('venue-food-preview-b')).toBeInTheDocument();
+    expect(screen.queryByTestId('venue-food-preview-off')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('venue-food-tabs-stub')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId(control));
+    expect(screen.getByTestId('venue-food-tabs-stub')).toBeInTheDocument();
+    expect(screen.queryByTestId('venue-food-preview')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('venue-bottom-bar')).not.toBeInTheDocument();
+  });
+
+  it('brings the opened menu into view', async () => {
+    const scrollIntoView = vi.fn();
+    Object.defineProperty(Element.prototype, 'scrollIntoView', { value: scrollIntoView, configurable: true });
+    try {
+      await renderServed();
+      fireEvent.click(screen.getByTestId('venue-order-food'));
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+    } finally {
+      Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+    }
+  });
+
+  it('opens it from the "Full menu" link too', async () => {
+    await renderServed();
+    fireEvent.click(screen.getByRole('button', { name: /Full menu/ }));
+    expect(screen.getByTestId('venue-food-tabs-stub')).toBeInTheDocument();
+  });
+
+  it.each(['/venue/v1?table=T4', '/venue/v1?qr=tok', '/venue/v1?selectedtab=events'])(
+    'goes straight to the menu for %s',
+    async (url) => {
+      await renderServed(url);
+      expect(screen.getByTestId('venue-food-tabs-stub')).toBeInTheDocument();
+      expect(screen.queryByTestId('venue-bottom-bar')).not.toBeInTheDocument();
+    },
+  );
+
+  it('goes straight to the menu for a cart already started', async () => {
+    writeFoodCart('v1', { a: 2 });
+    await renderServed();
+    expect(screen.getByTestId('venue-food-tabs-stub')).toBeInTheDocument();
   });
 });
 

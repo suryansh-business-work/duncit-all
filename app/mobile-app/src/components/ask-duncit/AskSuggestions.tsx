@@ -1,14 +1,13 @@
 import type { ReactNode } from 'react';
 import { ScrollView } from 'react-native';
-import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
-import { alertText, suggestionText } from '@duncit/utils';
+import { alertText, suggestionText, type AskOrbState } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AskDuncitBootstrap } from '@/hooks/useAskDuncit';
+import { AskOrb } from './AskOrb';
 
 type Bootstrap = NonNullable<AskDuncitBootstrap>;
 
@@ -42,13 +41,11 @@ export function AskSuggestionBubbles({
         onPress={disabled ? undefined : () => onPick(text)}
         pressStyle={PRESS_STYLE.control}
         opacity={disabled ? 0.45 : 1}
-        borderWidth={1}
-        borderColor="$borderColor"
-        borderRadius={999}
+        borderRadius={22}
         backgroundColor="$surface"
         paddingHorizontal={16}
         paddingVertical={8}
-        minHeight={44}
+        minHeight={40}
         maxWidth="100%"
         alignItems="center"
       >
@@ -123,23 +120,33 @@ export function AskAlertsBar({
   );
 }
 
-/** The empty conversation, centred, with the questions to start from — the twin of mWeb's EmptyState. */
-export function AskEmptyState({ children }: Readonly<{ children?: ReactNode }>) {
+/** The empty conversation: who it is, a greeting by name, and the questions to start from — the twin of mWeb's EmptyState. */
+export function AskEmptyState({
+  name,
+  orb,
+  children,
+}: Readonly<{ name?: string | null; orb?: AskOrbState; children?: ReactNode }>) {
   const { t } = useTranslation();
-  const { primary } = useThemeColors();
   return (
     <ScrollView
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
     >
-      <YStack alignItems="center" gap={24} paddingVertical={16} paddingHorizontal={16}>
-        <YStack alignItems="center" gap={8}>
-          <MaterialIcons name="assistant" size={35} color={primary} />
-          <Text fontSize={20} fontWeight="700" color="$color" textAlign="center">
-            {t('askDuncit.empty.title')}
-          </Text>
+      <YStack alignItems="center" gap={16} paddingVertical={16} paddingHorizontal={16}>
+        <AskOrb state={orb} />
+        <YStack alignItems="center" gap={8} paddingHorizontal={8}>
+          <YStack alignItems="center">
+            <Text fontSize={24} fontWeight="700" color="$color" textAlign="center">
+              {name
+                ? t('askDuncit.empty.greeting', { vars: { name } })
+                : t('askDuncit.empty.greetingAnon')}
+            </Text>
+            <Text fontSize={24} fontWeight="700" color="$primary" textAlign="center">
+              {t('askDuncit.empty.ask')}
+            </Text>
+          </YStack>
           <Text fontSize={14} lineHeight={20} color="$muted" textAlign="center">
-            {t('askDuncit.empty.body')}
+            {t('askDuncit.empty.lead')}
           </Text>
         </YStack>
         {children}

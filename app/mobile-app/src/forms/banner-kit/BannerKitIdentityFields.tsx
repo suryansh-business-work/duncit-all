@@ -1,8 +1,7 @@
 import { useController, type Control } from 'react-hook-form';
 import { Text, YStack } from 'tamagui';
-import { BANNER_KIT_LIMITS, type BannerKitValues } from '@duncit/forms/schemas';
+import type { BannerKitValues } from '@duncit/forms/schemas';
 
-import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
 import { InfoTip } from '@/components/InfoTip';
 import { ToggleRow } from '@/components/ToggleRow';
@@ -16,12 +15,11 @@ interface Props {
   folder: string;
 }
 
-/** The kit's logo, Instagram account (and whether it may be invited to collab), tagline, bio and brand colour. */
+/** The kit's logo and Instagram account, and whether it may be invited to collab. */
 export function BannerKitIdentityFields({ control, folder }: Readonly<Props>) {
   const { t } = useTranslation();
   const logo = useController({ control, name: 'logo_url' });
   const collab = useController({ control, name: 'collab_opt_in' });
-  const color = useController({ control, name: 'brand_color' });
 
   return (
     <YStack gap={16}>
@@ -55,37 +53,6 @@ export function BannerKitIdentityFields({ control, folder }: Readonly<Props>) {
             testID="banner-kit-collab-info"
             title={t('shell.bannerKit.collab')}
             text={t('shell.bannerKit.collabHelp')}
-          />
-        }
-      />
-      <FormTextField
-        control={control}
-        name="tagline"
-        label={t('shell.bannerKit.tagline')}
-        maxLength={BANNER_KIT_LIMITS.tagline}
-      />
-      <FormTextField
-        control={control}
-        name="bio"
-        label={t('shell.bannerKit.bio')}
-        maxLength={BANNER_KIT_LIMITS.bio}
-        multiline
-        numberOfLines={3}
-      />
-      <FormTextField
-        control={control}
-        name="brand_color"
-        label={t('shell.bannerKit.brandColor')}
-        hint={t('shell.bannerKit.brandColorHint')}
-        autoCapitalize="none"
-        labelAction={
-          <DuncitButton
-            testID="banner-kit-clear-color"
-            label={t('shell.bannerKit.clearColor')}
-            onPress={() => color.field.onChange('')}
-            disabled={!color.field.value}
-            variant="ghost"
-            size="sm"
           />
         }
       />

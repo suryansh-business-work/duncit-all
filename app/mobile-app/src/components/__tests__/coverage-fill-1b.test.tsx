@@ -27,7 +27,6 @@ describe('AccountProfileHeader with a photo', () => {
           } as never
         }
         onEdit={jest.fn()}
-        onLogout={jest.fn()}
       />,
     );
     expect(screen.getByText('Riya Sharma')).toBeOnTheScreen();

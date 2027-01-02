@@ -44,7 +44,10 @@ export interface MapsApi {
   Map: new (element: HTMLElement, options: Record<string, unknown>) => GMap;
   Circle: new (options: Record<string, unknown>) => GCircle;
   LatLng: new (lat: number, lng: number) => unknown;
-  OverlayView: abstract new () => OverlayBase;
+  OverlayView: (abstract new () => OverlayBase) & {
+    /** Keeps an element's taps and drags from reaching the map, which would otherwise swallow a tap. */
+    preventMapHitsAndGesturesFrom?: (element: Element) => void;
+  };
   Geocoder: new () => {
     geocode(request: { address: string }): Promise<{ results: { geometry: { location: { lat(): number; lng(): number } } }[] }>;
   };

@@ -10,6 +10,7 @@ import {
   isPodDraftId,
   newPodDraftId,
   isDraftExpiringSoon,
+  nextPodByClub,
   hostPodSection,
   podPhase,
   sortBadgeProgress,
@@ -32,27 +33,32 @@ export const hostPodsDemos: PackageDemo[] = [
       "Host Studio's Complete Pod action opens 15 minutes before that crossing and stays " +
       'greyed (saying when it opens) until then. Scanning tickets is the mirror — ' +
       'the same crossing greys that row out, because a scanner belongs at a door that is ' +
-      'still open. Happening nearby lists only the upcoming pods starting within the admin window (a week by default).',
+      'still open. Happening nearby lists only the upcoming pods starting within the admin window (a week by default). ' +
+      'Each Clubs list card names its club’s soonest pod that has not ended.',
     mock: {
       now: '2026-08-25T19:30:00.000Z',
       pods: [
         {
           pod_id: 'DUN-POD-4821',
+          club_id: 'c-pottery',
           pod_date_time: '2026-08-26T13:00:00.000Z',
           pod_end_date_time: '2026-08-26T15:00:00.000Z',
         },
         {
           pod_id: 'DUN-POD-4977',
+          club_id: 'c-chess',
           pod_date_time: '2026-08-25T18:30:00.000Z',
           pod_end_date_time: '2026-08-25T20:30:00.000Z',
         },
         {
           pod_id: 'DUN-POD-5502',
+          club_id: 'c-chess',
           pod_date_time: '2026-08-25T17:00:00.000Z',
           pod_end_date_time: null,
         },
         {
           pod_id: 'DUN-POD-4310',
+          club_id: 'c-pottery',
           pod_date_time: '2026-08-24T13:00:00.000Z',
           pod_end_date_time: '2026-08-24T16:00:00.000Z',
         },
@@ -76,6 +82,10 @@ export const hostPodsDemos: PackageDemo[] = [
           ])
         ),
         'Home rails': counts,
+        'Next pod per club card':
+          Array.from(nextPodByClub(mock.pods, now), ([club, pod]) => `${club}: ${pod.pod_id}`).join(
+            '   ·   ',
+          ) || 'none',
         // The Home "Happening nearby" rail: upcoming pods starting within the admin's window.
         [`Happening nearby (next ${DEFAULT_HAPPENING_NEARBY_DAYS} days)`]:
           withinHappeningNearbyWindow(rails.upcoming, DEFAULT_HAPPENING_NEARBY_DAYS, now)

@@ -1,14 +1,12 @@
 import { useState } from 'react';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import NearMeIcon from '@mui/icons-material/NearMe';
-import { Box, Card, CardActionArea, CardContent, Chip, Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
-import { ScrollRail } from '@duncit/ui';
-import { Link as RouterLink } from 'react-router';
+import SectionHeader from '../../components/SectionHeader';
 import VenueMapPreview from '../../components/VenueMapPreview';
-import { venueUrl } from '../../utils/seoUrls';
-import { SURFACE_SX } from '../../theme';
+import { useTranslation } from '../../i18n/useTranslation';
 import { formatDistance, haversineKm } from '../../utils/distance';
+import ClubVenueRow from './ClubVenueRow';
 
 interface Props {
   venues: any[];
@@ -25,8 +23,11 @@ const addressParts = (venue: any) => [
   venue.country,
 ];
 
+/** "Where we meet": a row per venue that opens it, then the picked venue's
+ * address and map. Native twin: ClubMeetupVenuesSection. */
 export default function ClubMeetupVenuesSection({ venues }: Readonly<Props>) {
-  const [selectedId, setSelectedId] = useState<string | null>(venues[0]?.id ?? null);
+  const { t } = useTranslation();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [origin, setOrigin] = useState<{ lat: number; lng: number } | null>(null);
   const [locating, setLocating] = useState(false);
   if (venues.length === 0) return null;
@@ -51,82 +52,38 @@ export default function ClubMeetupVenuesSection({ venues }: Readonly<Props>) {
   };
 
   return (
-    <Box data-testid="club-venues" sx={{ ...SURFACE_SX, p: 2 }}>
-      <Stack
-        direction="row"
-        sx={{
-          alignItems: "center",
-          justifyContent: "space-between",
-          mb: 0.5
-        }}>
-        <Typography variant="h6" component="h2" sx={{
-          fontWeight: 600, fontSize: '1.0625rem'
-        }}>
-          We usually meet
-        </Typography>
+    <Box data-testid="club-venues">
+      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+        <SectionHeader testId="club-venues-header" title={t('mweb.clubDetails.whereWeMeet')} />
         {!origin && (
-          <DuncitButton data-testid="club-venues-locate" size="small" startIcon={<NearMeIcon fontSize="small" />} disabled={locating} onClick={locateMe}>
-            {locating ? 'Locating…' : 'Show distance'}
+          <DuncitButton
+            data-testid="club-venues-locate"
+            size="small"
+            variant="text"
+            startIcon={<NearMeIcon fontSize="small" />}
+            disabled={locating}
+            onClick={locateMe}
+            sx={{ color: 'accent.main' }}
+          >
+            {locating ? t('mweb.clubDetails.locating') : t('mweb.details.showDistance')}
           </DuncitButton>
         )}
       </Stack>
-      <ScrollRail testId="club-venues-scroll" gap={1.5}>
-        {venues.map((venue) => {
-          const distance = venueDistance(venue);
-          return (
-            <Card
-              key={venue.id}
-              data-testid={`club-venue-card-${venue.id}`}
-              elevation={0}
-              sx={{ minWidth: 220, flex: '0 0 auto', borderRadius: '16px', bgcolor: 'action.hover', border: 0, boxShadow: 'none' }}
-            >
-              <CardActionArea onClick={() => setSelectedId(venue.id)}>
-                <CardContent>
-                  <Typography variant="body2" noWrap sx={{
-                    fontWeight: 600
-                  }}>
-                    {venue.venue_name}
-                  </Typography>
-                  <Typography
-                    variant="caption"
-                    sx={{
-                      color: "text.secondary",
-                      display: "block"
-                    }}>
-                    {[venue.locality, venue.city].filter(Boolean).join(', ')}
-                  </Typography>
-                  {distance && (
-                    <Chip size="small" icon={<NearMeIcon sx={{ fontSize: 14 }} />} label={distance} sx={{ mt: 0.5, height: 22, fontWeight: 600 }} />
-                  )}
-                </CardContent>
-              </CardActionArea>
-              <Box sx={{ px: 2, pb: 1.5 }}>
-                <DuncitButton data-testid={`club-venue-details-${venue.id}`} component={RouterLink} to={venueUrl(venue.id)} size="small" endIcon={<OpenInNewIcon fontSize="small" />} sx={{ px: 0 }}>
-                  Venue details
-                </DuncitButton>
-              </Box>
-            </Card>
-          );
-        })}
-      </ScrollRail>
-      <Typography
-        data-testid="club-venue-address"
-        variant="body2"
-        sx={{
-          color: "text.secondary",
-          mt: 1
-        }}>
+      <Stack spacing={1.5} sx={{ mt: 1.5 }}>
+        {venues.map((venue) => (
+          <ClubVenueRow
+            key={venue.id}
+            venue={venue}
+            distance={venueDistance(venue)}
+            selected={venue.id === selected.id}
+            onShowMap={venues.length > 1 ? () => setSelectedId(venue.id) : undefined}
+          />
+        ))}
+      </Stack>
+      <Typography data-testid="club-venue-address" variant="body2" sx={{ color: 'text.secondary', mt: 2, mb: 1 }}>
         {addressParts(selected).filter(Boolean).join(', ')}
       </Typography>
-      <DuncitButton data-testid="club-venue-open-selected" component={RouterLink} to={venueUrl(selected.id)} size="small" endIcon={<OpenInNewIcon fontSize="small" />} sx={{ mt: 1 }}>
-        Open venue details
-      </DuncitButton>
-      <VenueMapPreview
-        title={selected.venue_name}
-        parts={addressParts(selected)}
-        lat={selected.lat}
-        lng={selected.lng}
-      />
+      <VenueMapPreview title={selected.venue_name} parts={addressParts(selected)} lat={selected.lat} lng={selected.lng} />
     </Box>
   );
 }

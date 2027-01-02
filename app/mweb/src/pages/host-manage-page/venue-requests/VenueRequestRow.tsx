@@ -1,10 +1,6 @@
-import type { ReactNode } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { Alert, Box, Chip, Stack, Typography } from '@mui/material';
-import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import PlaceIcon from '@mui/icons-material/Place';
-import ScheduleSendIcon from '@mui/icons-material/ScheduleSend';
 import { coverImageUrl, hasVenueChat } from '@duncit/utils';
 import {
   HostPodActionsMenu,
@@ -18,22 +14,6 @@ import VenueCounteredChip from '../VenueCounteredChip';
 import VenueRequestReach from './VenueRequestReach';
 import { formatDateTime } from '../../../utils/dateFormat';
 import { useTranslation } from '../../../i18n/useTranslation';
-
-/** One labelled fact on the row — the venue, and the two dates. */
-function RequestFact({
-  icon,
-  label,
-  value,
-}: Readonly<{ icon: ReactNode; label: string; value: string }>) {
-  return (
-    <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', minWidth: 0 }}>
-      <Box sx={{ color: 'text.secondary', display: 'flex' }}>{icon}</Box>
-      <Typography variant="caption" noWrap sx={{ color: 'text.secondary' }}>
-        {label}: <Box component="strong" sx={{ color: 'text.primary', fontWeight: 600 }}>{value}</Box>
-      </Typography>
-    </Stack>
-  );
-}
 
 interface Props extends HostPodRowActions {
   pod: any;
@@ -64,7 +44,7 @@ export default function VenueRequestRow({
   const venueName = pod.place_label || pod.zone_name || '—';
 
   return (
-    <Stack data-testid={`venue-request-row-${pod.id}`} spacing={1} sx={{ px: 2, py: 1.75 }}>
+    <Stack data-testid={`venue-request-row-${pod.id}`} spacing={1.5} sx={{ px: 2, py: 2 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
         <Box
           component={RouterLink}
@@ -81,47 +61,35 @@ export default function VenueRequestRow({
           }}
         >
           <PodThumb src={coverImageUrl(pod.pod_images_and_videos)} />
-          <Stack spacing={0.25} sx={{ minWidth: 0 }}>
-            <Typography noWrap sx={{ fontSize: '0.9375rem', fontWeight: 600 }}>
-              {pod.pod_title}
+          <Stack spacing={0.5} sx={{ minWidth: 0 }}>
+            <Typography sx={{ fontSize: '0.9375rem', fontWeight: 600 }}>{pod.pod_title}</Typography>
+            <Typography noWrap sx={{ fontSize: 13, color: 'text.secondary' }}>
+              {venueName}
             </Typography>
-            <RequestFact
-              icon={<PlaceIcon sx={{ fontSize: 14 }} />}
-              label={t('mweb.common.venue')}
-              value={venueName}
-            />
-            <RequestFact
-              icon={<ScheduleSendIcon sx={{ fontSize: 14 }} />}
-              label={t('mweb.hostManage.requestedOn')}
-              value={formatDateTime(pod.created_at) || '—'}
-            />
-            <RequestFact
-              icon={<EventAvailableIcon sx={{ fontSize: 14 }} />}
-              label={t('mweb.hostManage.eventDate')}
-              value={formatDateTime(pod.pod_date_time) || '—'}
-            />
-            {approvalChip && (
-              <Box sx={{ pt: 0.5 }}>
+            <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>
+              {t('mweb.hostManage.eventDate')}: {formatDateTime(pod.pod_date_time) || '—'}
+            </Typography>
+            <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1, pt: 0.5 }}>
+              <Chip
+                data-testid={`venue-request-type-${pod.id}`}
+                label={free ? t('mweb.podType.free') : t('mweb.podType.paid')}
+                sx={{ height: 24, bgcolor: 'action.hover', color: free ? 'success.main' : 'secondary.main', fontWeight: 600 }}
+              />
+              {approvalChip && (
                 <Chip
                   data-testid={`venue-request-approval-${pod.id}`}
                   label={approvalChip.label}
                   color={approvalChip.color}
                   sx={{ height: 24 }}
                 />
-              </Box>
-            )}
-            <VenueCounteredChip podId={pod.id} status={pod.venue_offer_status} />
+              )}
+              <VenueCounteredChip podId={pod.id} status={pod.venue_offer_status} />
+            </Stack>
           </Stack>
         </Box>
-        <Chip
-          data-testid={`venue-request-type-${pod.id}`}
-          label={free ? t('mweb.podType.free') : t('mweb.podType.paid')}
-          color={free ? 'success' : 'primary'}
-          variant="outlined"
-          sx={{ height: 24 }}
-        />
         <HostPodActionsMenu
           {...actions}
+          sheet={{ moreLabel: t('mweb.createPod.moreOptions') }}
           podId={pod.id}
           onClubAdmin={onClubAdmin}
           onSeeAttendance={onSeeAttendance}
@@ -132,6 +100,10 @@ export default function VenueRequestRow({
           chatWithVenueLabel={chatWithVenueLabel}
         />
       </Stack>
+
+      <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>
+        {t('mweb.hostManage.requestedOn')}: {formatDateTime(pod.created_at) || '—'}
+      </Typography>
 
       {rejected && (
         <Alert

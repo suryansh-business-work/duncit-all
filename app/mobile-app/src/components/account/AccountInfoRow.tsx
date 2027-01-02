@@ -1,39 +1,42 @@
-import type { ComponentProps } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
 
-import { IconDisc } from './IconDisc';
+import { useThemeColors } from '@/hooks/useThemeColors';
+import { useTranslation } from '@/hooks/useTranslation';
+import { SettingsRow, type SettingsIcon } from './SettingsRow';
 
-type IconName = ComponentProps<typeof MaterialIcons>['name'];
-
-/** Icon + label + value row — RN port of mWeb's <AccountInfoRow/>. */
+/** One of your details, opening the editor. RN twin of mWeb's <AccountInfoRow/>. */
 export function AccountInfoRow({
   icon,
   label,
   value,
+  verified = false,
+  onPress,
 }: Readonly<{
-  icon: IconName;
+  icon: SettingsIcon;
   label: string;
   value: string;
+  verified?: boolean;
+  onPress?: () => void;
 }>) {
-  const testID = `account-info-row-${label}`;
+  const { t } = useTranslation();
+  const { success } = useThemeColors();
   return (
-    <XStack
-      testID={testID}
-      alignItems="center"
-      gap={16}
-      paddingHorizontal={16}
-      paddingVertical={12}
-    >
-      <IconDisc icon={icon} />
-      <YStack flex={1}>
-        <Text fontSize={12} color="$muted">
-          {label}
-        </Text>
-        <Text fontSize={15} color="$color">
-          {value}
-        </Text>
-      </YStack>
-    </XStack>
+    <SettingsRow
+      testID={`account-info-row-${label}`}
+      icon={icon}
+      title={label}
+      subtitle={value}
+      onPress={onPress}
+      right={
+        verified ? (
+          <MaterialIcons
+            name="verified"
+            size={18}
+            color={success}
+            aria-label={t('mweb.account.verified')}
+          />
+        ) : null
+      }
+    />
   );
 }

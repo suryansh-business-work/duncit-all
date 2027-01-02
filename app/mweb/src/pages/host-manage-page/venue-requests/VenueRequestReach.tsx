@@ -40,25 +40,28 @@ export default function VenueRequestReach({ podId }: Readonly<{ podId: string }>
 
   return (
     <Stack spacing={0.75}>
-      <Stack direction="row" spacing={1}>
+      {/* Two equal halves: talk to the venue, or get its number. */}
+      <Stack direction="row" spacing={1.5}>
         <DuncitButton
-          size="small"
           variant="outlined"
+          color="secondary"
+          startIcon={<ChatBubbleOutlineIcon />}
+          onClick={() => navigate(venueChatPath(podId))}
+          data-testid={`venue-request-chat-${podId}`}
+          sx={{ flex: 1, bgcolor: 'action.hover' }}
+        >
+          {t('mweb.venueChat.chatWithVenue')}
+        </DuncitButton>
+        <DuncitButton
+          variant="outlined"
+          color="secondary"
           loading={loading}
           startIcon={<ContactPhoneOutlinedIcon />}
           onClick={showContact}
           data-testid={`venue-request-contact-${podId}`}
+          sx={{ flex: 1, bgcolor: 'action.hover' }}
         >
           {t('availability.offers.chat.contact')}
-        </DuncitButton>
-        <DuncitButton
-          size="small"
-          variant="outlined"
-          startIcon={<ChatBubbleOutlineIcon />}
-          onClick={() => navigate(venueChatPath(podId))}
-          data-testid={`venue-request-chat-${podId}`}
-        >
-          {t('mweb.venueChat.chatWithVenue')}
         </DuncitButton>
       </Stack>
       {error && (

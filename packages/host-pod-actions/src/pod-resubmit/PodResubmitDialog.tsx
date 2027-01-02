@@ -1,3 +1,4 @@
+import { POD_COVER_CROP_KEY } from '@duncit/utils';
 import { useEffect, useMemo } from 'react';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -146,6 +147,7 @@ export default function PodResubmitDialog({ pod, onClose, onSaved, offerPrefill 
                 onChange: field.onChange,
                 error: fieldState.error?.message,
                 label: labels.fieldMedia,
+                cropKey: POD_COVER_CROP_KEY,
               })
             }
           />

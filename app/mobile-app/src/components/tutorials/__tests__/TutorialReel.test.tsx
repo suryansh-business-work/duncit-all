@@ -72,6 +72,16 @@ function setup(
 const toggle = () => screen.getByTestId('tutorial-toggle-t1');
 
 describe('the video', () => {
+  it('fills the bare space around the video with a foggy copy of its cover', () => {
+    setup({ thumbnail_url: 'https://ik.imagekit.io/duncit/a.jpg' });
+    expect(screen.getByTestId('tutorial-backdrop')).toBeOnTheScreen();
+  });
+
+  it('keeps a plain card when the video has no cover', () => {
+    setup({ thumbnail_url: '' });
+    expect(screen.queryByTestId('tutorial-backdrop')).toBeNull();
+  });
+
   it('is never cropped', () => {
     setup();
     expect(screen.getByTestId('tutorial-video-t1')).toHaveProp('contentFit', 'contain');

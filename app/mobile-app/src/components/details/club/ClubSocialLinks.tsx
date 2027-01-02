@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { Linking } from 'react-native';
 import { Ionicons, MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 
+import { SectionHeader } from '@/components/SectionHeader';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -22,8 +23,9 @@ interface ClubChats {
 }
 
 /** The club's WhatsApp community and group chat as surface pills. mWeb twin:
- * club-details-page/ClubSocialLinks. Also used by create-pod's club details sheet. */
-export function ClubSocialLinks({ club }: Readonly<{ club: ClubChats }>) {
+ * club-details-page/ClubSocialLinks. Also used by create-pod's club details sheet,
+ * which heads its own sections and so passes no `title`. */
+export function ClubSocialLinks({ club, title }: Readonly<{ club: ClubChats; title?: string }>) {
   const { t } = useTranslation();
   const { color } = useThemeColors();
   const candidates: ChatLinkCandidate[] = [
@@ -43,7 +45,7 @@ export function ClubSocialLinks({ club }: Readonly<{ club: ClubChats }>) {
   const links = candidates.filter((link): link is ChatLink => !!link.href);
   if (links.length === 0) return null;
 
-  return (
+  const pills = (
     <XStack gap={8} flexWrap="wrap">
       {links.map((link) => (
         <XStack
@@ -70,5 +72,12 @@ export function ClubSocialLinks({ club }: Readonly<{ club: ClubChats }>) {
         </XStack>
       ))}
     </XStack>
+  );
+  if (!title) return pills;
+  return (
+    <YStack gap={10} testID="club-social-links">
+      <SectionHeader title={title} />
+      {pills}
+    </YStack>
   );
 }

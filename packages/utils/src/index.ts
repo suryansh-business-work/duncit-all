@@ -910,6 +910,10 @@ export {
   canCompletePod,
   canScanPodTickets,
   nothingUpcoming,
+  comingUpCount,
+  nextPodByClub,
+  clubCardFacts,
+  type ClubCardFacts,
   podPhase,
   podScanWindow,
   splitPodsByPhase,
@@ -920,6 +924,13 @@ export {
   type PodScanWindow,
   type PodsByPhase,
 } from './pod-phase';
+export { profilePostColumns, type ProfilePostTile } from './profile-grid';
+export {
+  PROFILE_PAST_PREVIEW,
+  profilePodTimeline,
+  seatFill,
+  type ProfilePodTimeline,
+} from './profile-pods';
 export {
   hostPodSection,
   splitHostPods,
@@ -1052,6 +1063,9 @@ export {
   addToSelection,
   coverCategoryName,
   coverSearchTerm,
+  podCoverHeight,
+  POD_COVER_RATIO,
+  POD_HERO_MAX_HEIGHT,
   coverSlotsLeft,
   pickerBatchSize,
   type CoverCategoryNames,
@@ -1182,8 +1196,16 @@ export {
   type MarketingChannel,
   type MarketingConsentState,
 } from './marketing-consent';
-export { podOrderingSections, type OrderingSection } from './pod-ordering';
+export {
+  podOrderingQuick,
+  podOrderingSections,
+  type OrderingList,
+  type OrderingQuick,
+  type OrderingReason,
+  type OrderingSection,
+} from './pod-ordering';
 export { coinTerms } from './coin-terms';
+export { howToBook, type BookingGuide, type BookingQuestion, type BookingStep } from './how-to-book';
 export {
   CONTACT_CHANNELS,
   CONTACT_NUMBER_FIELDS,
@@ -1707,6 +1729,10 @@ export {
   type StudioTrendBar,
 } from './studio-home';
 export {
+  MEDIA_SCRIM,
+  MEDIA_SCRIM_FADE,
+} from './media-scrim';
+export {
   hiddenVenueFlags,
   venueFeatureSections,
   type VenueFeatureRow,
@@ -1767,6 +1793,7 @@ export {
   type HostPayoutLine,
 } from './host-payout';
 export { venueImages, type VenueImageSource } from './venue-images';
+export { sharedVenueCity, venueCardFacts, type VenueCardFact, type VenueCardSource } from './venue-card';
 export {
   venueCancelDisabledText,
   venueCancelPenaltyHeadline,
@@ -2285,7 +2312,7 @@ export {
   heldStudioModes,
   studioModeFor,
   studioNeedsVerifiedEmail,
-  studioSwitchOrder,
+  studioSwitcherRows,
 } from './studio-switcher';
 export {
   buildDetailedOrderTimeline,
@@ -2629,6 +2656,24 @@ export {
   withoutVenueChatLine,
   type ReactionGroup,
 } from './venue-chat-lines';
+export {
+  chatBubbleCorners,
+  chatGroupEdges,
+  chatRoomInitials,
+  isNewerChatLine,
+  type ChatBubbleCorners,
+  type ChatGroupEdges,
+  type GroupableLine,
+} from './chat-grouping';
+export {
+  LOYALTY_TEASER_COLORS,
+  LOYALTY_TEASER_MS,
+  loyaltyTeaserSlides,
+  smallestGiftAmount,
+  splitAround,
+  type LoyaltyTeaserFace,
+  type LoyaltyTeaserSlide,
+} from './loyalty-teaser';
 export {
   CHAT_HISTORY_PAGE,
   CHAT_HISTORY_TRIGGER_PX,
@@ -4223,3 +4268,42 @@ export {
 export { duplicateCategoryRows, EMPTY_CATEGORY, isCompleteCategory, type AdminCategoryValue } from './category-rows';
 // The boot splash that suits the screen (mWeb + native).
 export { splashMediaFor, WIDE_SPLASH_RATIO, type SplashAsset } from './splash-media';
+
+export { BAR_SHOWN, barAfterScroll, type BarScrollState } from './bar-on-scroll';
+
+export {
+  SWIPE_MENU,
+  SWIPE_MIN_PX,
+  swipeDestination,
+  swipeDirection,
+  type SwipeDirection,
+} from './page-swipe';
+
+export { askDuncitSuggestionCard, type AskDuncitCardIcon, type AskDuncitSuggestionCard } from './ask-duncit-cards';
+export {
+  ASK_ORB_MOTION,
+  askOrbAnswerState,
+  askOrbChannels,
+  askOrbDocument,
+  askOrbStateScript,
+  askOrbVoiceState,
+  type AskOrbColors,
+  type AskOrbDocumentOptions,
+  type AskOrbState,
+} from './ask-duncit-orb';
+export {
+  GIG_FORM_STEPS,
+  gigCategoryIconKey,
+  gigCategoryShortTitle,
+  gigFormNextKey,
+  gigFormStepFields,
+  gigFormStepKeys,
+  gigFormStepMoves,
+  gigFormStepOf,
+  gigJobFormOptions,
+  gigRolesText,
+  type GigCategoryIconKey,
+} from './gig-jobs-ui';
+
+export { isLineIcon } from './line-icon';
+export { mapDirectionsUrl } from './map-links';

@@ -77,19 +77,22 @@ then `LIVE`. `AutoPodQueue` puts a role's own enrolments under that role's
 heading — the venue's **Assigned slot**, the host's **Assigned Auto Pods**,
 the club admin's **Final assigned Auto Pods** (`labels.assignedHeading(role)`).
 
-Every card carries `AutoPodTicks`: **Venue Enroll**, **Host Enroll**, **Club
-Admin Enroll**, always in that order. Each is amber and outlined while that
-partner has yet to enrol, and turns green and filled the moment they do — so
-the state of an offer reads at a glance. The order is presentation only: it is
-the same chips whichever partner went first, so a card never changes width as
-they enrol. A **VIRTUAL** offer (`row.pod_mode`) has no venue to enrol: it
-draws two ticks, carries a "Virtual pod — no venue needed" line, and never
-appears in a venue's queue.
+The card is compact: the pod's picture and title, its date and venue (or city),
+the "You could earn …" line with the calculator beside it, the countdown, the
+role's button and a **View details** link. A card the viewer is already enrolled
+on (`mine`) also says who it is still waiting on. Everything else is in the
+bottom sheet behind the link: the number and category, the mode, the enrolment
+list, the city, venue and slot, the price and spots, and the same buttons.
+
+`AutoPodTicks` is that enrolment list: **Venue Enroll**, **Host Enroll**, **Club
+Admin Enroll**, always in that order, each saying whether that partner has
+enrolled yet. The order is presentation only. A **VIRTUAL** offer
+(`row.pod_mode`) has no venue to enrol: it lists two, carries a "Virtual pod —
+no venue needed" line, and never appears in a venue's queue.
 
 The derivation itself is `autoPodTicks()` in `@duncit/utils`, so the Tamagui
-twin draws exactly the same ticks from exactly the same rule. Below the
-ticks the card says who is still missing — `labels.waitingFor(autoPodMissingRoles(row))`
-— and which city the offer belongs to.
+twin draws exactly the same list from exactly the same rule. Below it the sheet
+says who is still missing — `labels.waitingFor(autoPodMissingRoles(row))`.
 
 ```tsx
 import { AutoPodTicks } from '@duncit/auto-pods';
@@ -161,8 +164,8 @@ const { data, loading, error, refetch } = useQuery(HOST_AUTO_PODS, { variables }
 
 ## Potential earnings
 
-Every card carries a **View Potential Earnings** control under its details and a
-"You could earn …" line under its price. The figure is the one for the card's
+Every card carries a "You could earn …" line with the **View Potential
+Earnings** calculator icon beside it. The figure is the one for the card's
 own `role` — `autoPodRoleEarnings()` in `@duncit/utils` picks it — because the
 three partners are paid for different things and a venue used to be shown the
 HOST's payout by mistake:
@@ -283,11 +286,11 @@ still waiting. Given `onEnrolledClick(role)`, every green stop is a button
 (`data-testid="auto-pod-dependency-<role>"`) — the admin's way into the venue,
 the host or the club admin who took that place; a pending stop is never one.
 
-Every card wears its mode — `labels.modePhysical` / `labels.modeVirtual` as a
-chip beside the title — because a virtual offer waits on two partners and a
+Every details sheet wears the offer's mode — `labels.modePhysical` /
+`labels.modeVirtual` as a chip — because a virtual offer waits on two partners and a
 physical one on three. The template carries no price: until a host has set the
-ticket price and spots (`autoPodPriced(row)` in `@duncit/utils`) the card says
-`labels.pricedByHost` where the two chips would be, rather than "₹0".
+ticket price and spots (`autoPodPriced(row)` in `@duncit/utils`) the sheet says
+`labels.pricedByHost` where the two figures would be, rather than "₹0".
 
 `HostClaimDialog` **requires** `locationId` — the city selected at the top of
 the host's page (`''` when none) — and takes an optional `locationLabel` for

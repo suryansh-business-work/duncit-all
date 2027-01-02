@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { AppImage } from '@/components/AppImage';
 
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
@@ -17,6 +16,7 @@ import type { CheckoutBreakup } from '@/utils/checkout-math';
 import { formatMoney } from '@/utils/checkout-math';
 import { formatDateTime } from '@/utils/date-format';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { PodCoverBox } from '@/components/WholePicture';
 
 /** One line of money taken off the bill — the Smart Incentive, a coupon, redeemed coins. */
 export interface CheckoutDiscount {
@@ -85,13 +85,7 @@ export function OrderSummary({
 
   return (
     <SurfaceCard testID="order-summary" gap={8}>
-      {image ? (
-        <AppImage
-          source={{ uri: image }}
-          style={{ width: '100%', height: 140, borderRadius: 18, marginBottom: 4 }}
-          resizeMode="cover"
-        />
-      ) : null}
+      {image ? <PodCoverBox uri={image} marginBottom={4} /> : null}
       <YStack gap={8}>
         <Text fontSize={16} fontWeight="600" color="$color">
           {pod?.pod_title ?? t('mweb.checkout.podBooking')}

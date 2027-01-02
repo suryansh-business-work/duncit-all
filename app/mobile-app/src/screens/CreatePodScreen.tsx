@@ -132,6 +132,7 @@ export function CreatePodScreen() {
         <CreatePodStartGate
           fresh={fresh}
           hostCategories={hostCategories}
+          categoryIcons={categoryIcons}
           currencySymbol={finance.currency_symbol}
         >
           {(category) => (

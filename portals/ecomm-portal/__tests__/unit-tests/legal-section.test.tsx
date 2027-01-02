@@ -113,6 +113,7 @@ describe('business and officer details', () => {
       support_phone: '',
       updated_at: null,
       officer: { __typename: 'StoreGrievanceOfficer', name: '', designation: '', email: '', phone: '', address: '' },
+      dark_pattern_audit: { __typename: 'StoreDarkPatternAudit', audited_on: '', certified_by: '', current: false },
       ...over,
     },
   });
@@ -134,5 +135,58 @@ describe('business and officer details', () => {
     unmount();
     renderConsole(<LegalDetailsPage />, { StoreLegalInfo: new Error('offline') });
     expect((await screen.findByRole('alert')).textContent).toContain('offline');
+  });
+});
+
+describe('dark-pattern self-audit certificate', () => {
+  const answer = (audit: object) => ({
+    storeLegalInfo: {
+      __typename: 'StoreLegalInfo',
+      legal_name: '',
+      entity_type: '',
+      registration_no: '',
+      gstin: '',
+      registered_address: '',
+      business_address: '',
+      support_email: '',
+      support_phone: '',
+      updated_at: null,
+      officer: { __typename: 'StoreGrievanceOfficer', name: '', designation: '', email: '', phone: '', address: '' },
+      dark_pattern_audit: { __typename: 'StoreDarkPatternAudit', audited_on: '', certified_by: '', current: false, ...audit },
+    },
+  });
+  const publish = () => fireEvent.click(screen.getByRole('button', { name: 'ecommPortal.legalDetails.auditSave' }));
+
+  it('asks for the day and the signer before publishing', async () => {
+    const { asked } = renderConsole(<LegalDetailsPage />, { StoreLegalInfo: answer({}) });
+    await screen.findByTestId('audit-certificate-form');
+    publish();
+    expect(await screen.findByText('ecommPortal.legalDetails.auditNeededDate')).toBeTruthy();
+    expect(screen.getByText('ecommPortal.legalDetails.auditNeededName')).toBeTruthy();
+    expect(asked('StoreSaveDarkPatternAudit')).toHaveLength(0);
+  });
+
+  it('publishes the saved day with the signer, as a plain date', async () => {
+    const saved = answer({ audited_on: '2026-12-30', certified_by: 'Old Signer', current: true });
+    const { asked } = renderConsole(<LegalDetailsPage />, {
+      StoreLegalInfo: saved,
+      StoreSaveDarkPatternAudit: { storeSaveDarkPatternAudit: saved.storeLegalInfo },
+    });
+    expect(await screen.findByText('ecommPortal.legalDetails.auditCurrent')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(/legalDetails\.certifiedBy/), { target: { value: '  Asha Rao, Director ' } });
+    publish();
+    await waitFor(() => expect(notify.notifySuccess).toHaveBeenCalledWith('ecommPortal.legalDetails.auditSaved'));
+    expect(asked('StoreSaveDarkPatternAudit')[0]).toEqual({ input: { audited_on: '2026-12-30', certified_by: 'Asha Rao, Director' } });
+  });
+
+  it('warns when the audit is over a year old, and keeps the form when saving fails', async () => {
+    renderConsole(<LegalDetailsPage />, {
+      StoreLegalInfo: answer({ audited_on: '2025-01-01', certified_by: 'Old Signer' }),
+      StoreSaveDarkPatternAudit: new Error('offline'),
+    });
+    expect(await screen.findByText('ecommPortal.legalDetails.auditExpired')).toBeTruthy();
+    publish();
+    await waitFor(() => expect(notify.notifyError).toHaveBeenCalled());
+    expect(screen.getByTestId('audit-certificate-form')).toBeTruthy();
   });
 });

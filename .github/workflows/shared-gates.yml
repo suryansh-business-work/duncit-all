@@ -2,13 +2,11 @@ name: Shared Gates
 
 # The two compile-time contracts in CLAUDE.md rules 38 + 39 are enforced by
 # plain node scripts. They were chained into `pnpm test` of the packages that
-# own them, but NOTHING in CI runs a packages/* `test` script — the only
-# recursive invocation is sonar.yml's `test:coverage`, and that fires on `main`
-# only. So both gates were passing by never running.
+# own them, but nothing in CI ran a packages/* `test` script at the time, so
+# both gates were passing by never running.
 #
 # This job runs them directly, on every push and PR, with no path filter: the
-# bundles are shared, so a change anywhere can violate them. (The package
-# SUITES are the exception — see `plan` below.)
+# bundles are shared, so a change anywhere can violate them.
 on:
   push:
     branches: [main, master, develop, staging]
@@ -133,6 +131,12 @@ jobs:
       - name: Merge readiness rules
         run: node --test scripts/lib/merge-ready.test.mjs
 
+      # How CI splits and judges its work (sonar.yml, deploy.yml): which packages
+      # each runner takes, a part's results reaching the test-failure ratchet,
+      # and which images still need a typecheck before their build.
+      - name: CI helper rules
+        run: node --test scripts/lib/ci-affected.test.mjs scripts/lib/ci-coverage-run.test.mjs scripts/lib/test-baseline.test.mjs scripts/lib/ci-typecheck-needed.test.mjs
+
       # infra-retry.yml: which app build failures count as the machine or the
       # network (re-run) and which as the code (left red).
       - name: Infra retry rules
@@ -254,162 +258,9 @@ jobs:
           node --experimental-vm-modules node_modules/jest/bin/jest.js --selectProjects unit
           --testPathPatterns "microservices/mcp/__tests__/unit-tests/(coverage|coverage-gate|portal-parity|catalog-contract|instructions-contract|risk|denylist|categories|visibility|field-docs)\.unit\.test\.ts$"
 
-  # ---------------------------------------------------------------------------
-  # The shared packages hold the code every surface depends on, and until now no
-  # CI job ran their suites at all — apps-ci, portals-ci and websites-ci are each
-  # scoped to their own matrix, and sonar.yml's recursive run fires on `main`
-  # only AND swallows failures with continue-on-error. Nine tests were sitting
-  # broken on staging (pod-form x2, user-context x7) with every check green.
-  #
-  # These thresholds are the packages' own — this job only makes them count.
-  #
-  # Only the packages a change can reach are run: the ones whose files changed
-  # since this workflow last passed on the branch, plus everything that depends
-  # on them (scripts/ci-affected.mjs). Running all fifty serially took 23 minutes
-  # on every push, two thirds of which touched no package at all. Root config
-  # (lockfile, tsconfig.base.json, …) still selects every package.
-  # ---------------------------------------------------------------------------
-  plan:
-    name: Plan package suites
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: read
-      contents: read
-    outputs:
-      any: ${{ steps.plan.outputs.any }}
-      matrix: ${{ steps.plan.outputs.matrix }}
-      hashes: ${{ steps.plan.outputs.hashes }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      # The checkpoint (see portals-ci.yml): packages that already passed on
-      # identical content are not re-run after another package goes red.
-      - name: Restore pass ledger
-        uses: actions/cache/restore@v5
-        with:
-          path: .ci-ledger/packages.txt
-          key: ci-ledger-packages-${{ github.ref_name }}-${{ github.run_id }}
-          restore-keys: |
-            ci-ledger-packages-${{ github.ref_name }}-
-            ci-ledger-packages-${{ github.base_ref }}-
-
-      - name: Affected packages
-        id: plan
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node scripts/ci-affected.mjs plan --under packages/ --shards 4 --global .github/workflows/shared-gates.yml --ledger .ci-ledger/packages.txt
-
-  package-tests:
-    name: Package suites ${{ matrix.shard.name }} (tests + coverage thresholds)
-    needs: plan
-    if: needs.plan.outputs.any == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - uses: pnpm/action-setup@v4.4.0
-
-      - name: Setup Node
-        uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: pnpm
-
-      - name: Install
-        run: pnpm install --frozen-lockfile
-
-      # No --no-bail and no continue-on-error: a package that misses its own
-      # declared threshold must fail the build, which is the whole point.
-      #
-      # --workspace-concurrency=1 because running ~26 vitest instances at once,
-      # each with its own worker pool, intermittently killed the runner with
-      # "FATAL ERROR: v8::ToLocalChecked Empty MaybeLocal" — a V8 OOM, not a test
-      # failure. It was reproducible only by luck: the same commit passed on the
-      # push event and failed on the pull_request event. The parallelism comes
-      # from the shards instead — one vitest at a time on each runner.
-      #
-      # One package per iteration (still one vitest at a time) so each pass can
-      # be recorded on its own, and one red package no longer stops the rest of
-      # the shard from running and being recorded.
-      - name: Package suites + coverage thresholds
-        env:
-          HASHES: ${{ needs.plan.outputs.hashes }}
-        run: |
-          mkdir -p .ci-pass
-          failed=()
-          for dir in ${{ matrix.shard.dirs }}; do
-            echo "::group::$dir"
-            if pnpm --filter "./$dir" --if-present test:coverage; then
-              echo "::endgroup::"
-              echo "$dir $(jq -r --arg d "$dir" '.[$d]' <<< "$HASHES")" >> .ci-pass/passed.txt
-            else
-              echo "::endgroup::"
-              echo "::error::$dir failed its suite or its coverage threshold"
-              failed+=("$dir")
-            fi
-          done
-          if [ ${#failed[@]} -gt 0 ]; then
-            echo "Failed: ${failed[*]}"
-            echo "Push the fix: the next run re-runs only these, every other package here is recorded as passed."
-            exit 1
-          fi
-
-      - name: Hand passes to the ledger
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: ci-pass-packages-${{ strategy.job-index }}
-          path: .ci-pass/passed.txt
-          if-no-files-found: ignore
-          retention-days: 1
-
-  # Runs after every shard, red or green, so a red run still records what
-  # passed in it. One job writes, so parallel shards never race.
-  record-package-tests:
-    name: Record passed package suites
-    needs: [plan, package-tests]
-    if: always() && needs.plan.outputs.any == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-        with:
-          sparse-checkout: scripts
-
-      - name: Restore pass ledger
-        uses: actions/cache/restore@v5
-        with:
-          path: .ci-ledger/packages.txt
-          key: ci-ledger-packages-${{ github.ref_name }}-${{ github.run_id }}
-          restore-keys: |
-            ci-ledger-packages-${{ github.ref_name }}-
-            ci-ledger-packages-${{ github.base_ref }}-
-
-      - name: Collect passes
-        uses: actions/download-artifact@v6
-        with:
-          pattern: ci-pass-packages-*
-          path: .ci-pass
-
-      - name: Merge
-        run: |
-          mkdir -p .ci-ledger
-          node scripts/ci-affected.mjs ledger-merge .ci-ledger/packages.txt $(find .ci-pass -name passed.txt)
-
-      - name: Save pass ledger
-        uses: actions/cache/save@v5
-        with:
-          path: .ci-ledger/packages.txt
-          key: ci-ledger-packages-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+  # The shared packages' own suites and coverage thresholds run in sonar.yml's
+  # `Coverage — packages-1…4` jobs (strict: a missed threshold fails them). They
+  # used to run here AND there, about an hour of runner time twice per push.
 
   packages:
     name: Shared contracts (docs + GraphQL + WhatsApp + Ask Bot + prompts)

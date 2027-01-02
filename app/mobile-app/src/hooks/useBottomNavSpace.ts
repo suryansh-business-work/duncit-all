@@ -1,10 +1,11 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { dock } from '@duncit/auth-tokens';
 
 /**
- * Intrinsic height of the floating {@link BottomNav} bar, excluding the device
- * safe-area inset (icon bubble + label + the bar's own vertical padding).
+ * Room the floating {@link BottomNav} bar takes, excluding the device safe-area
+ * inset: the bar and the gap under it.
  */
-export const BOTTOM_NAV_BASE_HEIGHT = 74;
+export const BOTTOM_NAV_BASE_HEIGHT = dock.height + dock.gap;
 
 /**
  * The bottom system inset, in dp — on Android this IS the navigation bar, and

@@ -93,7 +93,8 @@ describe('AutoPodEarningsButton', () => {
 
     fireEvent.click(screen.getByTestId('auto-pod-view-earnings'));
 
-    expect(screen.getByTestId('auto-pod-view-earnings')).toHaveTextContent(labels.viewEarningsCta);
+    // An icon beside the figure now, so the words are its accessible name.
+    expect(screen.getByTestId('auto-pod-view-earnings')).toHaveAccessibleName(labels.viewEarningsCta);
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 });

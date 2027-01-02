@@ -41,6 +41,7 @@ export function WhatStep({
   return (
     <YStack gap={16} testID="create-pod-what-step">
       {venueLocked ? <PickedVenueNote venues={venues} venueId={form.watch('venue_id')} /> : null}
+      {venueLocked ? null : <PodModeField form={form} pinnedClub={pinnedClub} />}
       {pinnedClub ? null : (
         <TourAnchor tour="create-pod" anchor="create-pod-club">
           <SurfaceCard>
@@ -54,7 +55,6 @@ export function WhatStep({
           </SurfaceCard>
         </TourAnchor>
       )}
-      {venueLocked ? null : <PodModeField form={form} pinnedClub={pinnedClub} />}
       <HostLockedNote kind="schedule" />
     </YStack>
   );

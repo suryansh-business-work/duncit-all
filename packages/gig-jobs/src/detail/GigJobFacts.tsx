@@ -1,67 +1,81 @@
-import { Chip, Stack, Typography } from '@mui/material';
+import { Box, Card, CardContent, Chip, Stack, Typography, type SvgIconProps } from '@mui/material';
+import CurrencyRupeeRoundedIcon from '@mui/icons-material/CurrencyRupeeRounded';
+import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
+import GroupOutlinedIcon from '@mui/icons-material/GroupOutlined';
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
+import type { ComponentType, ReactNode } from 'react';
 import { useTranslation } from '@duncit/app-settings';
 import { formatDay } from '@duncit/datetime';
-import { gigBudgetText, gigEventTypeKey, gigPlaceText, gigPosterRoleKey, gigStatusKey, type GigJob } from '@duncit/utils';
+import { gigBudgetText, gigPlaceText, type GigJob } from '@duncit/utils';
+import GigIconTile from '../GigIconTile';
 
-function Fact({ label, value }: Readonly<{ label: string; value: string }>) {
+function Fact({ icon, label, value }: Readonly<{ icon: ComponentType<SvgIconProps>; label: string; value: string }>) {
   return (
-    <Stack spacing={0.25}>
-      <Typography variant="caption" color="text.secondary">
-        {label}
-      </Typography>
-      <Typography variant="body2">{value}</Typography>
+    <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', minWidth: 0 }}>
+      <GigIconTile icon={icon} size={40} />
+      <Box sx={{ minWidth: 0 }}>
+        <Typography variant="caption" color="text.secondary" component="p">
+          {label}
+        </Typography>
+        <Typography variant="body2" sx={{ fontWeight: 700, wordBreak: 'break-word' }}>
+          {value}
+        </Typography>
+      </Box>
     </Stack>
   );
 }
 
-/** What the gig is: title, roles, when, where, budget, openings and the poster's words. */
+function Section({ title, children }: Readonly<{ title: string; children: ReactNode }>) {
+  return (
+    <Card elevation={0} sx={{ borderRadius: 3 }}>
+      <CardContent>
+        <Stack spacing={1.5}>
+          <Typography variant="subtitle2" component="h2">
+            {title}
+          </Typography>
+          {children}
+        </Stack>
+      </CardContent>
+    </Card>
+  );
+}
+
+/** Budget, openings, when and where as a grid, then the roles and the poster's words. */
 export default function GigJobFacts({ job }: Readonly<{ job: GigJob }>) {
   const { t } = useTranslation();
   const when = job.event_date ? formatDay(job.event_date.slice(0, 10)) : t('gigJobs.card.noDate');
   const where = [job.location, gigPlaceText(job)].filter(Boolean).join(', ');
 
   return (
-    <Stack spacing={2}>
-      <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
-        <Chip size="small" label={t(gigStatusKey(job.status))} color={job.status === 'OPEN' ? 'success' : 'default'} />
-        <Chip size="small" label={t(gigEventTypeKey(job.event_type))} />
-      </Stack>
-      <Typography variant="h5" component="h1">
-        {job.title}
-      </Typography>
-      <Typography variant="body2" color="text.secondary">
-        {t('gigJobs.card.postedBy', { vars: { name: job.poster_name, role: t(gigPosterRoleKey(job.poster_role)) } })}
-      </Typography>
-
-      <Stack spacing={1}>
-        <Typography variant="subtitle2" component="h2">
-          {t('gigJobs.detail.roles')}
-        </Typography>
+    <>
+      <Card elevation={0} sx={{ borderRadius: 3 }}>
+        <CardContent>
+          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
+            <Fact
+              icon={CurrencyRupeeRoundedIcon}
+              label={t('gigJobs.detail.budget')}
+              value={gigBudgetText(job.budget) ?? t('gigJobs.card.budgetOpen')}
+            />
+            <Fact icon={GroupOutlinedIcon} label={t('gigJobs.detail.openings')} value={String(job.openings)} />
+            <Fact icon={EventOutlinedIcon} label={t('gigJobs.detail.when')} value={when} />
+            <Fact icon={PlaceOutlinedIcon} label={t('gigJobs.detail.where')} value={where} />
+          </Box>
+        </CardContent>
+      </Card>
+      <Section title={t('gigJobs.detail.roles')}>
         <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
           {job.roles.map((role) => (
-            <Chip key={role} label={role} variant="outlined" />
+            <Chip key={role} label={role} />
           ))}
         </Stack>
-      </Stack>
-
-      <Stack direction="row" spacing={3} sx={{ flexWrap: 'wrap', rowGap: 2 }}>
-        <Fact label={t('gigJobs.detail.category')} value={job.category_title} />
-        <Fact label={t('gigJobs.detail.when')} value={when} />
-        <Fact label={t('gigJobs.detail.where')} value={where} />
-        <Fact label={t('gigJobs.detail.budget')} value={gigBudgetText(job.budget) ?? t('gigJobs.card.budgetOpen')} />
-        <Fact label={t('gigJobs.detail.openings')} value={String(job.openings)} />
-      </Stack>
-
+      </Section>
       {job.description && (
-        <Stack spacing={0.5}>
-          <Typography variant="subtitle2" component="h2">
-            {t('gigJobs.detail.about')}
-          </Typography>
+        <Section title={t('gigJobs.detail.about')}>
           <Typography variant="body2" sx={{ whiteSpace: 'pre-line' }}>
             {job.description}
           </Typography>
-        </Stack>
+        </Section>
       )}
-    </Stack>
+    </>
   );
 }

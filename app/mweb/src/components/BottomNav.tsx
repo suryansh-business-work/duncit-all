@@ -6,12 +6,17 @@ import StoreIcon from '@mui/icons-material/Store';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import { useLocation, useNavigate } from 'react-router';
 import { useProductVisibility } from '@duncit/app-settings';
+import { SWIPE_MENU, swipeDestination } from '@duncit/utils';
 import BottomBar from './BottomBar';
 import BottomNavIcon from './BottomNavIcon';
+import { useBarOnScroll } from '../hooks/useBarOnScroll';
+import { usePageSwipe } from '../hooks/usePageSwipe';
 import { useCart } from './cart/CartContext';
 import { useTranslation } from '../i18n/useTranslation';
 
 const CART_PATH = '/cart';
+/** The lists that are read top to bottom: the bar steps aside while they move. */
+const READING_PAGES = new Set(['/', '/clubs', '/venues']);
 
 /** The four destinations that are always in the bar. Chats and Following moved
  * into the account menu; a visitor reaches a space to meet and their basket
@@ -50,6 +55,12 @@ export default function BottomNav() {
     return false;
   };
   const active = matchActive();
+  // A swipe steps along the bar, and past either end it opens the account menu.
+  usePageSwipe((way) => {
+    const to = swipeDestination(tabs.map((tab) => tab.value), pathname, way);
+    if (to) navigate(to === SWIPE_MENU ? '/menu' : to);
+  });
+  const hidden = useBarOnScroll(READING_PAGES.has(pathname), pathname);
   // The badge is a bare number; the tab's name says what it counts. It starts
   // with the visible label (WCAG 2.5.3), and an empty cart keeps the plain name.
   const cartCountLabel =
@@ -59,7 +70,7 @@ export default function BottomNav() {
   const cartLabel = totalCount > 0 ? cartCountLabel : undefined;
 
   return (
-    <BottomBar label={t('mweb.a11y.mainNavigation')} testId="bottom-nav" value={active} onChange={(value) => navigate(value)}>
+    <BottomBar label={t('mweb.a11y.mainNavigation')} testId="bottom-nav" hidden={hidden} value={active} onChange={(value) => navigate(value)}>
       {tabs.map((tab) => (
         <BottomNavigationAction
           key={tab.value}

@@ -84,6 +84,13 @@ jest.mock('@/components/host-manage/PodResubmitDialog', () => {
 
 const mockedUse = useHostPods as jest.Mock;
 
+/** Cancel sits behind "More options" in the actions sheet. */
+const cancelPod = (trigger: string) => {
+  fireEvent.press(screen.getByTestId(trigger));
+  fireEvent.press(screen.getByTestId('pod-action-more-header'));
+  fireEvent.press(screen.getByTestId('pod-action-cancel'));
+};
+
 // All three resolve to "Upcoming" (future / unparseable / missing date), so the
 // default Upcoming filter keeps every row visible.
 const pods = [
@@ -258,12 +265,12 @@ describe('HostPodsSection', () => {
     const hookApi = api();
     mockedUse.mockReturnValue(hookApi);
     renderWithProviders(<HostPodsSection />);
-    pickAction('host-pod-actions-p1', 'pod-action-cancel');
+    cancelPod('host-pod-actions-p1');
     expect(screen.getByTestId('mock-delete-dialog')).toBeOnTheScreen();
     fireEvent(screen.getByTestId('mock-delete-deleted'), 'touchEnd');
     expect(hookApi.refetch).toHaveBeenCalledTimes(1);
     expect(screen.queryByTestId('mock-delete-dialog')).toBeNull();
-    pickAction('host-pod-actions-p3', 'pod-action-cancel');
+    cancelPod('host-pod-actions-p3');
     fireEvent(screen.getByTestId('mock-delete-close'), 'touchEnd');
     expect(screen.queryByTestId('mock-delete-dialog')).toBeNull();
     expect(hookApi.refetch).toHaveBeenCalledTimes(1);
@@ -347,7 +354,7 @@ describe('HostPodsSection', () => {
     renderWithProviders(<HostPodsSection />);
     pickAction('host-pod-actions-p1', 'pod-action-edit');
     fireEvent(screen.getByTestId('mock-edit-saved'), 'touchEnd');
-    pickAction('host-pod-actions-p2', 'pod-action-cancel');
+    cancelPod('host-pod-actions-p2');
     fireEvent(screen.getByTestId('mock-delete-deleted'), 'touchEnd');
     pickAction('host-pod-actions-p6', 'pod-action-complete');
     fireEvent(screen.getByTestId('mock-complete-completed'), 'touchEnd');

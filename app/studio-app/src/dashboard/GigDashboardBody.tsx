@@ -29,15 +29,21 @@ export function GigDashboardBody({ studio }: Readonly<{ studio: StudioVariant }>
       </Text>
       <SurfaceCard padding={0} overflow="hidden">
         <YStack>
-          {studioQuickActions(linkOptionsOf(studio), studio.quickActions).map((item) => (
-            <StudioOptionRow
+          {studioQuickActions(linkOptionsOf(studio), studio.quickActions).map((item, index) => (
+            <YStack
               key={item.key}
-              testID={`quick-action-${item.key}`}
-              icon={STUDIO_OPTION_ICON[item.icon]}
-              title={t(item.labelKey)}
-              hint={t(item.hintKey)}
-              onPress={() => open(item)}
-            />
+              paddingVertical={8}
+              borderTopWidth={index === 0 ? 0 : 1}
+              borderColor="$borderColor"
+            >
+              <StudioOptionRow
+                testID={`quick-action-${item.key}`}
+                icon={STUDIO_OPTION_ICON[item.icon]}
+                title={t(item.labelKey)}
+                hint={t(item.hintKey)}
+                onPress={() => open(item)}
+              />
+            </YStack>
           ))}
         </YStack>
       </SurfaceCard>

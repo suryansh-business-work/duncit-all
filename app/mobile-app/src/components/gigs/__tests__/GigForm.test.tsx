@@ -9,6 +9,9 @@ import {
 
 import { renderWithProviders } from '@/utils/test-utils';
 import { FreelancerFormFields } from '../FreelancerFormFields';
+import { GigCategoryTiles } from '../gig-form/GigCategoryTiles';
+import { GigFormDock } from '../gig-form/GigFormDock';
+import { GigFormProgress } from '../gig-form/GigFormProgress';
 import { GigContactFields } from '../gig-form/GigContactFields';
 import { GigDateField } from '../gig-form/GigDateField';
 import { GigWhatFields } from '../gig-form/GigWhatFields';
@@ -363,6 +366,78 @@ describe('GigWhenWhereFields', () => {
     });
     expect(screen.getByText('Date is in the past')).toBeOnTheScreen();
     expect(mockPicker.mock.calls.at(-1)?.[0].error).toBe('Pick a city');
+  });
+});
+
+describe('GigCategoryTiles', () => {
+  const tiles = (count: number) =>
+    Array.from({ length: count }, (_, index) => ({
+      id: `c${index}`,
+      title: `Music ${index}`,
+      examples: [],
+    }));
+
+  it('marks the chosen tile and hands up the one pressed', () => {
+    const onChange = jest.fn();
+    renderWithProviders(
+      <GigCategoryTiles label="Category" categories={tiles(2)} value="c1" onChange={onChange} />,
+    );
+    expect(screen.getByTestId('gig-form-category-c1').props['aria-checked']).toBe(true);
+    expect(screen.getByTestId('gig-form-category-c0').props['aria-checked']).toBe(false);
+    fireEvent.press(screen.getByTestId('gig-form-category-c0'));
+    expect(onChange).toHaveBeenCalledWith('c0');
+    expect(screen.queryByTestId('gig-form-category-error')).toBeNull();
+  });
+
+  it('keeps a full last row as it is', () => {
+    renderWithProviders(
+      <GigCategoryTiles label="Category" categories={tiles(3)} value="" onChange={jest.fn()} />,
+    );
+    expect(screen.getAllByRole('radio')).toHaveLength(3);
+  });
+});
+
+describe('GigFormProgress', () => {
+  it('names the three steps and marks the current one', () => {
+    renderWithProviders(<GigFormProgress step={1} />);
+    expect(screen.getByText('gigJobs.form.stepWhat')).toBeOnTheScreen();
+    expect(screen.getByText('gigJobs.form.stepWhen')).toBeOnTheScreen();
+    expect(screen.getByText('gigJobs.form.contactSection')).toBeOnTheScreen();
+  });
+});
+
+describe('GigFormDock', () => {
+  const mount = (step: number, editing = false) => {
+    const handlers = { onForward: jest.fn(), onCancel: jest.fn(), onPrevious: jest.fn() };
+    renderWithProviders(<GigFormDock step={step} editing={editing} busy={false} {...handlers} />);
+    return handlers;
+  };
+
+  it('cancels on the first step and names the next one', () => {
+    const { onCancel, onForward } = mount(0);
+    fireEvent.press(screen.getByTestId('gig-form-back'));
+    fireEvent.press(screen.getByTestId('gig-form-submit'));
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(onForward).toHaveBeenCalledTimes(1);
+    expect(screen.getByLabelText('gigJobs.form.nextWhen')).toBeOnTheScreen();
+  });
+
+  it('goes back on a later step', () => {
+    const { onPrevious, onCancel } = mount(1);
+    expect(screen.getByLabelText('gigJobs.form.nextContact')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('gig-form-back'));
+    expect(onPrevious).toHaveBeenCalledTimes(1);
+    expect(onCancel).not.toHaveBeenCalled();
+  });
+
+  it('submits on the last step, worded for a new post or an edit', () => {
+    mount(2);
+    expect(screen.getByLabelText('gigJobs.form.submitCreate')).toBeOnTheScreen();
+  });
+
+  it('words the last step for an edit', () => {
+    mount(2, true);
+    expect(screen.getByLabelText('gigJobs.form.submitEdit')).toBeOnTheScreen();
   });
 });
 

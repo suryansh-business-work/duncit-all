@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -10,7 +11,7 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { useVenueDuncitRating } from '@/hooks/useVenueFeedback';
+import { useVenueDuncitRating, type VenueDuncitRating } from '@/hooks/useVenueFeedback';
 import type { RootStackParamList } from '@/navigation/types';
 import { formatDate } from '@/utils/date-format';
 
@@ -22,11 +23,21 @@ const RECENT_STAR_SIZE = 16;
  * few recent words, and opens the feedback form. Nothing shows while it loads
  * or when it cannot be read. Tamagui twin of mWeb's Duncit rating card.
  */
-export function VenueDuncitRatingCard({ venueId }: Readonly<{ venueId: string }>) {
+export function VenueDuncitRatingCard({
+  venueId,
+  onLoaded,
+}: Readonly<{
+  venueId: string;
+  /** Hands the rating up, so the venue's summary shows it without asking again. */
+  onLoaded?: (rating: VenueDuncitRating) => void;
+}>) {
   const { t } = useTranslation();
   const { warning } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const rating = useVenueDuncitRating(venueId);
+  useEffect(() => {
+    if (rating) onLoaded?.(rating);
+  }, [rating, onLoaded]);
   if (!rating) return null;
   const count = String(rating.count);
 

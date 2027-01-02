@@ -6,6 +6,7 @@ import {
   applyDelta,
   applyFinal,
   applyToolEvent,
+  askOrbAnswerState,
   canDecide,
   emptyThread,
   pageContextFromPath,
@@ -27,6 +28,13 @@ interface AskDuncitMock {
   blocked: boolean;
 }
 
+interface AskDuncitOrbMock {
+  streaming: boolean;
+  hasText: boolean;
+  runningStep: boolean;
+  speaking: boolean;
+}
+
 interface AskDuncitAnswerMock {
   /** Tools as `name:status`, comma-separated. */
   tools: string;
@@ -37,6 +45,14 @@ interface AskDuncitAnswerMock {
 }
 
 export const askDuncitDemos: PackageDemo[] = [
+  defineDemo<AskDuncitOrbMock>({
+    id: 'ask-duncit-orb',
+    title: 'ask-duncit-orb — what the orb beside an answer is doing',
+    note:
+      'Thinking before the first word and while a step runs, writing as words arrive, rippling while read aloud. null means the answer is at rest and gets a still mark.',
+    mock: { streaming: true, hasText: false, runningStep: false, speaking: false },
+    compute: (answer) => ({ state: askOrbAnswerState(answer) }),
+  }),
   defineDemo<AskDuncitAnswerMock>({
     id: 'ask-duncit-answer',
     title: 'ask-duncit — an answer being written, and where its links lead',

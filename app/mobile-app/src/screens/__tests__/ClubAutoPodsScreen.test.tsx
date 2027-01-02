@@ -47,6 +47,7 @@ jest.mock('@/components/PullToRefresh', () => ({
 }));
 
 const mockSeen: Record<string, Record<string, unknown>> = {};
+const mockDismiss = jest.fn();
 jest.mock('@/components/auto-pods', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { Pressable, Text, View } = require('react-native');
@@ -54,7 +55,7 @@ jest.mock('@/components/auto-pods', () => {
     AutoPodLocationRow: () => <Text testID="location-row">location</Text>,
     AutoPodQueue: (props: {
       rows: { id: string }[];
-      renderAction: (row: { id: string }) => unknown;
+      renderAction: (row: { id: string }, dismiss: () => void) => unknown;
       renderMineAction: (row: { id: string }) => unknown;
       onRetry: () => void;
       loading: boolean;
@@ -65,7 +66,7 @@ jest.mock('@/components/auto-pods', () => {
         <View>
           {props.rows.map((row) => (
             <View key={row.id} testID={`row-${row.id}`}>
-              {props.renderAction(row)}
+              {props.renderAction(row, mockDismiss)}
               {props.renderMineAction(row)}
             </View>
           ))}
@@ -185,6 +186,8 @@ describe('ClubAutoPodsScreen', () => {
     mount([row('r1')]);
     fireEvent.press(screen.getByTestId('auto-pod-claim-r1'));
     expect(screen.getByTestId('claim-row')).toHaveTextContent('r1|sub-r1');
+    // The card's details sheet is put away before the claim sheet opens.
+    expect(mockDismiss).toHaveBeenCalledTimes(1);
   });
 
   it('closes the claim sheet', () => {

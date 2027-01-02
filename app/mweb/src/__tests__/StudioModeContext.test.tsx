@@ -84,15 +84,13 @@ describe('StudioModeContext', () => {
       <StudioModeProvider>{children}</StudioModeProvider>
     );
     const { result } = renderHook(() => useStudioMode(), { wrapper });
-    expect(result.current).toMatchObject({ mode: 'USER', lastStudio: null });
+    expect(result.current.mode).toBe('USER');
     act(() => result.current.setMode('ECOMM'));
     expect(result.current.mode).toBe('ECOMM');
     expect(localStorage.getItem(STORAGE_KEY)).toBe('ECOMM');
-    expect(result.current.lastStudio).toBe('ECOMM');
-    // Back in User mode the last studio is kept, here and after a reload.
+    // Switching back is remembered across a reload too.
     act(() => result.current.setMode('USER'));
-    expect(result.current).toMatchObject({ mode: 'USER', lastStudio: 'ECOMM' });
     const reloaded = renderHook(() => useStudioMode(), { wrapper });
-    expect(reloaded.result.current).toMatchObject({ mode: 'USER', lastStudio: 'ECOMM' });
+    expect(reloaded.result.current.mode).toBe('USER');
   });
 });

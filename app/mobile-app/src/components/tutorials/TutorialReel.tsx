@@ -10,6 +10,7 @@ import { useTutorialCaptions } from '@/hooks/useTutorialCaptions';
 import { useTutorialPlayer } from '@/hooks/useTutorialPlayer';
 import type { TutorialPlayerPrefs } from '@/hooks/useTutorialPlayerPrefs';
 import { TutorialActionRail } from './TutorialActionRail';
+import { TutorialBackdrop } from './TutorialBackdrop';
 import { TutorialCaption } from './TutorialCaption';
 import { TutorialGlass } from './TutorialGlass';
 import { TutorialPlayerControls } from './TutorialPlayerControls';
@@ -103,6 +104,7 @@ export function TutorialReel({
         overflow="hidden"
         testID={`tutorial-reel-${item.id}`}
       >
+        {item.thumbnail_url ? <TutorialBackdrop uri={item.thumbnail_url} /> : null}
         <TutorialVideo
           id={item.id}
           title={item.title}

@@ -4,6 +4,10 @@ import type { ProfileMenuFlags } from '@duncit/utils';
 import { SidebarSections, type SidebarSectionsProps } from '@/components/Sidebar/SidebarSections';
 import { renderWithProviders } from '@/utils/test-utils';
 
+jest.mock('@/components/Sidebar/loyalty/useLoyaltyTeaser', () => ({
+  useLoyaltyTeaser: () => ({ line: null, moving: false, rest: jest.fn() }),
+}));
+
 const ALL_ON: ProfileMenuFlags = {
   pod_plans_section: true,
   leaderboard: true,

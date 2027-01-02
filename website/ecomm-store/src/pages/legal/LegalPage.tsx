@@ -11,6 +11,7 @@ import { STORE_LEGAL_INFO, type StoreLegalInfo } from '../../graphql/legal';
 import { useStoreT } from '../../i18n';
 import { paths } from '../../lib/paths';
 import { usePageSeo } from '../../lib/usePageSeo';
+import { AuditCertificate } from './AuditCertificate';
 import { DetailList } from './DetailList';
 import { HelplineNote } from './HelplineNote';
 import { LegalSection } from './LegalSection';
@@ -52,6 +53,7 @@ export function LegalPage() {
       {error ? <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert> : null}
       {info ? <BusinessSection info={info} /> : null}
       {info ? <OfficerSection officer={info.officer} /> : null}
+      {info ? <AuditCertificate audit={info.dark_pattern_audit} name={name} /> : null}
       <LegalSection title={t('ecommStore.legal.complainTitle')} body={t('ecommStore.legal.complainBody')} testId="legal-complain">
         <DuncitButton component={RouterLink} to={paths.grievance} variant="contained" sx={{ alignSelf: 'flex-start' }}>
           {t('ecommStore.legal.complainAction')}

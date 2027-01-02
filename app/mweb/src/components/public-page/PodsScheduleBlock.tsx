@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { Box, CircularProgress, Stack } from '@mui/material';
 import ClubPodsScheduleSection from '../../pages/club-details-page/ClubPodsScheduleSection';
 import SectionHeader from '../SectionHeader';
-import { usePricing } from '../../hooks/usePricing';
 import { nothingUpcoming } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useOpenPod } from './useOpenPod';
@@ -20,21 +19,20 @@ interface Props {
   testId: string;
   pods: SchedulePod[];
   loading: boolean;
-  /** Shown instead of the rails when there are no pods; the club copy otherwise. */
+  /** Shown instead of the lists when there are no pods; the club copy otherwise. */
   empty?: ReactNode;
-  /** Shown under the rails (or the empty state) when nothing is coming up —
+  /** Shown under the lists (or the empty state) when nothing is coming up —
    * the request-an-event card. */
   whenNothingUpcoming?: ReactNode;
 }
 
 /**
- * A public page's pods — Happening soon / Upcoming / Previous rails, the club
+ * A public page's pods — Happening soon / Upcoming / Previous lists, the club
  * page's look — for a venue or a host. A tap opens the pod (sign-in first when
  * signed out, carrying the pod through it).
  */
 export default function PodsScheduleBlock({ title, testId, pods, loading, empty, whenNothingUpcoming }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { format } = usePricing();
   const openPod = useOpenPod();
 
   const onOpen = (podDocId: string) => {
@@ -42,7 +40,7 @@ export default function PodsScheduleBlock({ title, testId, pods, loading, empty,
     if (pod) openPod(pod);
   };
 
-  let body: ReactNode = <ClubPodsScheduleSection pods={pods} priceFormat={format} onOpen={onOpen} />;
+  let body: ReactNode = <ClubPodsScheduleSection pods={pods} onOpen={onOpen} />;
   if (loading) {
     body = (
       <Box sx={{ display: 'grid', placeItems: 'center', py: 2 }}>

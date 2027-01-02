@@ -80,7 +80,7 @@ export function BreedLinks({ pet, menu, onNavigate }: Readonly<PartProps & { men
           <li key={breed.id}>
             <Link component={RouterLink} to={paths.petShelf(pet.slug, menu.breed_facet, breed.slug)} onClick={onNavigate} underline="hover" sx={{ display: 'block', color: T.ink, textAlign: 'center', fontSize: '0.875rem', lineHeight: 1.25 }}>
               <Box sx={{ aspectRatio: '1', borderRadius: '50%', overflow: 'hidden', bgcolor: T.brandTint, mb: '6px' }}>
-                <StoreImage src={breed.image_url} alt="" width={96} height={96} sx={{ objectFit: 'cover' }} />
+                <StoreImage src={breed.image_url} alt="" width={96} height={96} sx={{ objectFit: 'cover', objectPosition: '50% 20%' }} />
               </Box>
               {breed.name}
             </Link>

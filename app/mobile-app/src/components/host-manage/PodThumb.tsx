@@ -5,10 +5,10 @@ import { YStack } from 'tamagui';
 import { AppImage } from '@/components/AppImage';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
-const THUMB_STYLE = { width: 56, height: 56, borderRadius: 12 };
+const THUMB_STYLE = { width: 96, height: 54, borderRadius: 12 };
 
 /**
- * A pod's 56px cover thumbnail. A pod with no still — or one whose image fails
+ * A pod's 16:9 cover thumbnail. A pod with no still — or one whose image fails
  * to load — shows the event glyph on the soft fill instead. mWeb twin:
  * host-manage-page/PodThumb.
  */
@@ -22,6 +22,7 @@ export function PodThumb({ uri }: Readonly<{ uri?: string }>) {
         testID="pod-thumb"
         source={{ uri }}
         style={THUMB_STYLE}
+        resizeMode="contain"
         recyclingKey={uri}
         onError={() => setFailed(true)}
       />
@@ -30,9 +31,9 @@ export function PodThumb({ uri }: Readonly<{ uri?: string }>) {
   return (
     <YStack
       testID="pod-thumb-fallback"
-      width={56}
-      height={56}
-      borderRadius={12}
+      width={THUMB_STYLE.width}
+      height={THUMB_STYLE.height}
+      borderRadius={THUMB_STYLE.borderRadius}
       alignItems="center"
       justifyContent="center"
       backgroundColor="$soft"

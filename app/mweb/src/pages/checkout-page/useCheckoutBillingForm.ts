@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useMutation } from '@apollo/client/react';
-import { useForm, type Resolver } from 'react-hook-form';
+import { useForm, type Resolver, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   makeCheckoutSchema,
@@ -10,8 +10,16 @@ import {
   shouldPersistMainAddress,
 } from './checkout';
 import { useTranslation } from '../../i18n/useTranslation';
+import { showFirstErrorSoon } from '../../utils/showFirstError';
 import { UPDATE_MY_PROFILE, type CheckoutForm } from './queries';
 import type { PostalAddressParts } from './checkout';
+
+/** Where a checkout draws its field errors: the printed gift card's delivery
+ * address, then the contact and billing block every checkout shares. */
+export const CHECKOUT_ERROR_SCOPES = [
+  '[data-testid="gift-card-delivery-address"]',
+  '[data-testid="checkout-contact-fields"]',
+] as const;
 
 /** The CHECKOUT_ME fields the form is prefilled from. */
 export interface CheckoutBuyer {
@@ -40,11 +48,22 @@ export function useCheckoutBillingForm(me: CheckoutBuyer | null | undefined, req
     [requireAddress, t],
   );
 
-  const { control, handleSubmit, getValues, reset } = useForm<CheckoutForm, unknown, CheckoutForm>({
+  const {
+    control,
+    handleSubmit: submitForm,
+    getValues,
+    reset,
+  } = useForm<CheckoutForm, unknown, CheckoutForm>({
     defaultValues: checkoutDefaults,
     resolver: zodResolver(schema) as unknown as Resolver<CheckoutForm, unknown, CheckoutForm>,
     mode: 'onTouched',
+    // The refused-Pay handler below picks the field: the first on screen.
+    shouldFocusError: false,
   });
+
+  /** A refused Pay scrolls to what is missing, which is usually far above. */
+  const handleSubmit = (onValid: SubmitHandler<CheckoutForm>) =>
+    submitForm(onValid, () => showFirstErrorSoon(CHECKOUT_ERROR_SCOPES));
 
   const mainAddress = me?.address ?? null;
   const hasMainAddress = !!mainAddress?.line1?.trim();

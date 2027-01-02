@@ -65,7 +65,7 @@ export function BreedCircle({ breed, mine, locked = false, onToggle }: Readonly<
           className="breed-photo"
           sx={{ aspectRatio: '1', borderRadius: '50%', overflow: 'hidden', bgcolor: T.brandTint, border: 3, borderColor: mine ? T.brand : 'transparent', transition: 'border-color 160ms ease', ...(added > 0 ? withMotion(POP_SX) : {}) }}
         >
-          <StoreImage src={breed.image_url} alt="" width={200} height={200} sx={{ objectFit: 'cover' }} />
+          <StoreImage src={breed.image_url} alt="" width={200} height={200} sx={{ objectFit: 'cover', objectPosition: '50% 20%' }} />
         </Box>
         {added > 0 ? (
           <Box key={`plus-${added}`} aria-hidden sx={PLUS_SX}>

@@ -17,6 +17,8 @@ interface Props {
   liveSupported?: boolean;
   /** The last words are still being read: the mic waits for them. */
   busy?: boolean;
+  /** The only action on the right: drawn in the brand colour. */
+  filled?: boolean;
 }
 
 /**
@@ -31,6 +33,7 @@ export function AskMicButton({
   onModeChange,
   liveSupported = true,
   busy = false,
+  filled = false,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const [choosing, setChoosing] = useState(false);
@@ -41,6 +44,7 @@ export function AskMicButton({
       label={t('askDuncit.voice.start')}
       off={off}
       busy={busy}
+      filled={filled && !off}
       onPress={off ? explain : onStart}
     />
   );

@@ -1,9 +1,9 @@
-import { Avatar, Card, Chip, LinearProgress, Stack, Typography } from '@mui/material';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEventsOutlined';
+import { Card, Chip, LinearProgress, Stack, Typography } from '@mui/material';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import CheckCircleIcon from '@mui/icons-material/CheckCircleRounded';
 import { BADGE_GOAL_KEY, BADGE_WINDOW, BADGE_WINDOW_KEY, badgeProgressPercent } from '@duncit/utils';
 import type { BadgeProgressRow } from './queries';
+import BadgeArt from '../../components/badges/BadgeArt';
 import { formatDate } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -32,19 +32,12 @@ export default function BadgeProgressCard({ row }: Readonly<{ row: BadgeProgress
   return (
     <Card sx={{ p: 2, height: '100%' }} data-testid={`badge-card-${badge.id}`}>
       <Stack spacing={1} sx={{ alignItems: 'center', textAlign: 'center', height: '100%' }}>
-        <Avatar
-          src={badge.image_url || undefined}
-          alt=""
-          sx={{
-            width: 64,
-            height: 64,
-            bgcolor: 'action.hover',
-            color: row.achieved ? 'secondary.main' : 'text.secondary',
-            opacity: row.achieved ? 1 : 0.55,
-          }}
-        >
-          {!badge.image_url && <EmojiEventsIcon />}
-        </Avatar>
+        <BadgeArt
+          src={badge.image_url}
+          width={64}
+          color={row.achieved ? 'secondary.main' : 'text.secondary'}
+          opacity={row.achieved ? 1 : 0.55}
+        />
         <Typography component="h2" sx={{ fontSize: 13, fontWeight: 600, lineHeight: 1.3 }}>
           {badge.title}
         </Typography>

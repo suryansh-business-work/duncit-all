@@ -5,7 +5,7 @@ import { CheckoutSavingsCard, OrderSummary } from '@/components/checkout';
 import { RentalCheckoutCard } from '@/components/checkout/RentalCheckoutCard';
 import { RentalTermsConsent } from '@/components/checkout/RentalTermsConsent';
 import { IssueNotice } from '@/components/issue-notice/IssueNotice';
-import { RefreshScrollView } from '@/components/PullToRefresh';
+import { FormPageScroll } from '@/components/Field';
 import { formatMoney } from '@/utils/checkout-math';
 import { CheckoutForm } from '@/forms/checkout';
 
@@ -30,7 +30,7 @@ export function CheckoutPayForm({ s, actions, breakup }: Readonly<CheckoutPayFor
   const { t, checkout, coins } = s;
   const { pod, me } = checkout;
   return (
-    <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
+    <FormPageScroll>
       <OrderSummary
         pod={pod}
         breakup={s.payBreakup ?? breakup}
@@ -87,6 +87,6 @@ export function CheckoutPayForm({ s, actions, breakup }: Readonly<CheckoutPayFor
         }
         onSubmit={actions.submit}
       />
-    </RefreshScrollView>
+    </FormPageScroll>
   );
 }

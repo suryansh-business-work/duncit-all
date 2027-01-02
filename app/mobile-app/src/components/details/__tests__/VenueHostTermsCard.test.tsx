@@ -34,10 +34,31 @@ beforeEach(() => {
 
 afterAll(() => useAuthStore.setState({ token: null } as never));
 
+/** The card arrives folded; the fees and the button are behind its title. */
+const unfold = async () => fireEvent.press(await screen.findByTestId('venue-host-terms-toggle'));
+
 describe('VenueHostTermsCard', () => {
+  it('arrives folded, and folds again on a second tap', async () => {
+    mockRequest.mockResolvedValueOnce({ venueHostTerms: [terms()] });
+    renderWithProviders(<VenueHostTermsCard venueId="v1" />);
+
+    const toggle = await screen.findByTestId('venue-host-terms-toggle');
+    expect(toggle).toHaveProp('aria-expanded', false);
+    expect(screen.getByText('Hosting here?')).toBeTruthy();
+    expect(screen.queryByTestId('venue-pick-for-pod')).toBeNull();
+
+    fireEvent.press(toggle);
+    expect(screen.getByTestId('venue-host-terms-toggle')).toHaveProp('aria-expanded', true);
+    expect(screen.getByTestId('venue-pick-for-pod')).toBeTruthy();
+
+    fireEvent.press(screen.getByTestId('venue-host-terms-toggle'));
+    expect(screen.queryByTestId('venue-pick-for-pod')).toBeNull();
+  });
+
   it('keeps the terms but offers no button for a venue that hosts none of the host categories', async () => {
     mockRequest.mockResolvedValueOnce({ venueHostTerms: [terms({ suits_host: false })] });
     renderWithProviders(<VenueHostTermsCard venueId="v1" />);
+    await unfold();
 
     expect(await screen.findByTestId('venue-pick-not-your-category')).toBeTruthy();
     expect(
@@ -53,6 +74,7 @@ describe('VenueHostTermsCard', () => {
   it("shows a host the venue's minimums and fees, and picks it for a new pod", async () => {
     mockRequest.mockResolvedValueOnce({ venueHostTerms: [terms()] });
     renderWithProviders(<VenueHostTermsCard venueId="v1" />);
+    await unfold();
 
     expect(await screen.findByTestId('venue-host-terms')).toBeTruthy();
     expect(mockRequest).toHaveBeenCalledWith(
@@ -90,7 +112,8 @@ describe('VenueHostTermsCard', () => {
       ],
     });
     renderWithProviders(<VenueHostTermsCard venueId="v1" />);
-    expect(await screen.findByTestId('venue-host-terms-none')).toHaveTextContent(
+    await unfold();
+    expect(screen.getByTestId('venue-host-terms-none')).toHaveTextContent(
       'This venue sets no minimums or extra fees.',
     );
     expect(screen.getByTestId('venue-pick-for-pod')).toBeTruthy();
@@ -120,6 +143,6 @@ describe('VenueHostTermsCard', () => {
       await screen.findByText('Could not load this venue’s fees and minimum spend.'),
     ).toBeTruthy();
     fireEvent.press(screen.getByTestId('venue-host-terms-retry'));
-    expect(await screen.findByTestId('venue-host-terms')).toBeTruthy();
+    expect(await screen.findByTestId('venue-host-terms-toggle')).toBeTruthy();
   });
 });

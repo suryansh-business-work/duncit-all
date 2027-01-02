@@ -12,6 +12,8 @@ import { renderWithProviders } from '@/utils/test-utils';
 /** The native twins of mWeb's Composer, header and suggestion tests. */
 
 jest.mock('@/components/ask-duncit/useAskAttachments', () => ({ useAskAttachments: jest.fn() }));
+const mockGoBack = jest.fn();
+jest.mock('@/hooks/useGoBack', () => ({ useGoBack: () => mockGoBack }));
 
 const attachments = (items: unknown[] = []) => ({
   items,
@@ -406,7 +408,41 @@ describe('AskHeader', () => {
     expect(screen.getByTestId('ask-duncit-role')).toHaveTextContent('Host');
     expect(
       screen.getAllByRole('button').map((b) => b.props.accessibilityLabel ?? b.props['aria-label']),
-    ).toEqual(['Talk to a person', 'New chat', 'Chat history']);
+    ).toEqual(['Back', 'Talk to a person', 'New chat', 'Chat history']);
+    fireEvent.press(screen.getByTestId('ask-duncit-back'));
+    expect(mockGoBack).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('AskHeader without a role', () => {
+  it('shows no role line, and only the buttons the member can use', () => {
+    renderWithProviders(
+      <AskHeader
+        roleKey={null}
+        showHistory={false}
+        canHandOver={false}
+        onHistory={jest.fn()}
+        onNew={jest.fn()}
+        onHandOver={jest.fn()}
+      />,
+    );
+    expect(screen.queryByTestId('ask-duncit-role')).toBeNull();
+    expect(screen.queryByLabelText('Chat history')).toBeNull();
+    expect(screen.queryByLabelText('Talk to a person')).toBeNull();
+    expect(screen.getByLabelText('New chat')).toBeTruthy();
+  });
+});
+
+describe('AskEmptyState', () => {
+  it('greets the member by name, or plainly when there is none', () => {
+    const named = renderWithProviders(<AskEmptyState name="Asha" />);
+    expect(screen.getByText('Good to see you, Asha.')).toBeTruthy();
+    expect(screen.getByText('How can I help?')).toBeTruthy();
+    expect(screen.getByTestId('ask-duncit-orb', { includeHiddenElements: true })).toBeTruthy();
+    named.unmount();
+    renderWithProviders(<AskEmptyState name={null} />);
+    expect(screen.queryByText('Good to see you, Asha.')).toBeNull();
+    expect(screen.getByText('How can I help?')).toBeTruthy();
   });
 });
 

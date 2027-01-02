@@ -9,7 +9,10 @@ import { MyGigJobsScreen } from '@/screens/MyGigJobsScreen';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/hooks/useTranslation', () => {
-  const t = (key: string) => key;
+  const t = (key: string, options?: { count?: number; vars?: Record<string, string> }) => {
+    if (options?.vars) return `${key}|${options.count}|${Object.values(options.vars).join(',')}`;
+    return key;
+  };
   return { useTranslation: () => ({ t }) };
 });
 const mockNavigate = jest.fn();
@@ -18,16 +21,21 @@ jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: mockNavigate }),
   useRoute: () => ({ params: mockParams }),
 }));
-jest.mock('@/hooks/useLocations', () => ({ useLocations: () => ({ selectedId: 'loc1' }) }));
+let mockLocations: { id: string; city: string; location_name: string }[] = [];
+jest.mock('@/hooks/useLocations', () => ({
+  useLocations: () => ({ selectedId: 'loc1', locations: mockLocations }),
+}));
 jest.mock('@/components/gigs/useGigContext', () => ({ useGigContext: jest.fn() }));
 jest.mock('@/components/gigs/useGigJob', () => ({ useGigJob: jest.fn() }));
 jest.mock('@/components/gigs/usePagedGigs', () => ({ usePagedGigs: jest.fn() }));
 jest.mock('@/components/StackScreen', () => ({
   StackScreen: ({
     title,
+    right,
     testID,
     children,
   }: {
+    right?: unknown;
     title: string;
     testID: string;
     children: unknown;
@@ -37,6 +45,7 @@ jest.mock('@/components/StackScreen', () => ({
     return (
       <View testID={testID}>
         <Text testID="screen-title">{title}</Text>
+        {right}
         {children}
       </View>
     );
@@ -78,24 +87,9 @@ jest.mock('@/components/gigs/GigList', () => ({
       call(props, 'onOpen', 'g7');
     })(p),
 }));
-jest.mock('@/components/gigs/GigFacts', () => ({
-  GigFacts: (p: Record<string, unknown>) => mockStub('facts')(p),
-}));
-jest.mock('@/components/gigs/GigViewerActions', () => ({
-  GigViewerActions: (p: Record<string, unknown>) =>
-    mockStub('actions', (props) => call(props, 'onChanged', { id: 'next' }))(p),
-}));
-jest.mock('@/components/gigs/GigContactCard', () => ({
-  GigContactCard: (p: Record<string, unknown>) => mockStub('contact-card')(p),
-}));
-jest.mock('@/components/gigs/GigContactReveal', () => ({
-  GigContactReveal: (p: Record<string, unknown>) => mockStub('contact-reveal')(p),
-}));
-jest.mock('@/components/gigs/GigReportAction', () => ({
-  GigReportAction: (p: Record<string, unknown>) => mockStub('report')(p),
-}));
-jest.mock('@/components/gigs/GigInterestsList', () => ({
-  GigInterestsList: (p: Record<string, unknown>) => mockStub('interests')(p),
+jest.mock('@/components/gigs/GigJobView', () => ({
+  GigJobView: (p: Record<string, unknown>) =>
+    mockStub('view', (props) => call(props, 'onChanged', { id: 'next' }))(p),
 }));
 jest.mock('@/components/StudioAppCard', () => ({
   StudioAppCard: (p: Record<string, unknown>) => mockStub('studio-app')(p),
@@ -108,6 +102,7 @@ const pagedMock = jest.mocked(usePagedGigs);
 beforeEach(() => {
   jest.clearAllMocks();
   mockParams = { id: 'g1' };
+  mockLocations = [];
 });
 
 describe('GigJobsScreen', () => {
@@ -167,8 +162,9 @@ describe('GigJobsScreen', () => {
   it('offers no posting or profile buttons before the viewer is known', () => {
     mount(null);
     expect(screen.queryByTestId('gig-post')).toBeNull();
+    expect(screen.queryByTestId('gig-my-posts')).toBeNull();
     expect(screen.queryByTestId('gig-freelancer')).toBeNull();
-    expect(screen.queryByTestId('gig-freelancer-hint')).toBeNull();
+    expect(screen.queryByTestId('gig-freelancer-banner')).toBeNull();
   });
 
   it('lets a poster post a gig and open their posts', () => {
@@ -179,19 +175,36 @@ describe('GigJobsScreen', () => {
     expect(mockNavigate).toHaveBeenNthCalledWith(2, 'MyGigJobs');
   });
 
-  it('shows a freelancer a link to their profile and no hint', () => {
+  it('gives a freelancer a button to their profile and no invitation', () => {
     mount({ poster_roles: [], is_freelancer: true });
-    expect(screen.getByText('gigJobs.board.myProfile')).toBeOnTheScreen();
     expect(screen.queryByTestId('gig-post')).toBeNull();
-    expect(screen.queryByTestId('gig-freelancer-hint')).toBeNull();
-    fireEvent.press(screen.getByTestId('gig-freelancer'));
+    expect(screen.queryByTestId('gig-freelancer-banner')).toBeNull();
+    fireEvent.press(screen.getByLabelText('gigJobs.board.myProfile'));
     expect(mockNavigate).toHaveBeenCalledWith('FreelancerProfile');
   });
 
-  it('invites a member who is not a freelancer to join, with a hint', () => {
+  it('invites a member who is not a freelancer to join', () => {
     mount({ poster_roles: [], is_freelancer: false });
-    expect(screen.getByText('gigJobs.board.joinAsFreelancer')).toBeOnTheScreen();
-    expect(screen.getByTestId('gig-freelancer-hint')).toBeOnTheScreen();
+    expect(screen.getByText('gigJobs.board.joinTitle')).toBeOnTheScreen();
+    expect(screen.queryByTestId('gig-freelancer')).toBeNull();
+    fireEvent.press(screen.getByTestId('gig-freelancer-banner'));
+    expect(mockNavigate).toHaveBeenCalledWith('FreelancerProfile');
+  });
+
+  it('counts the open gigs, naming the city when one is picked', () => {
+    mount(null, paged({ total: 12 }));
+    expect(screen.getByTestId('gig-count')).toHaveTextContent('gigJobs.board.openCount');
+    screen.unmount();
+    mockLocations = [{ id: 'loc1', city: 'Lucknow', location_name: 'Lucknow' }];
+    mount(null, paged({ total: 12 }));
+    expect(screen.getByTestId('gig-count')).toHaveTextContent(
+      'gigJobs.board.openCountIn|12|Lucknow',
+    );
+  });
+
+  it('counts nothing on an empty board', () => {
+    mount(null, paged({ rows: [], total: 0 }));
+    expect(screen.queryByTestId('gig-count')).toBeNull();
   });
 
   it('ends with the card for the Gig Jobs app', () => {
@@ -232,7 +245,7 @@ describe('MyGigJobsScreen', () => {
       more: jest.fn(),
     } as unknown as ReturnType<typeof usePagedGigs>);
     renderWithProviders(<MyGigJobsScreen />);
-    fireEvent.press(screen.getByTestId('my-gigs-post'));
+    fireEvent.press(screen.getByTestId('gig-post'));
     expect(mockNavigate).toHaveBeenCalledWith('GigJobForm', {});
   });
 });
@@ -282,7 +295,7 @@ describe('GigJobDetailScreen', () => {
 
   it('keeps showing a gig already on screen when a later read fails', () => {
     mount({ job: jobOf(), failed: true });
-    expect(screen.getByTestId('stub-facts')).toBeOnTheScreen();
+    expect(screen.getByTestId('stub-view')).toBeOnTheScreen();
     expect(screen.queryByText('gigJobs.board.loadFailed')).toBeNull();
   });
 
@@ -291,36 +304,19 @@ describe('GigJobDetailScreen', () => {
     expect(screen.getByTestId('gig-not-found')).toBeOnTheScreen();
   });
 
-  it('shows what the gig is, and what this viewer can do, taking the answer back into the screen', () => {
+  it('shows the gig to this viewer, taking an answer back into the screen', () => {
     const state = mount({ job: jobOf() });
-    expect(mockSeen.facts?.job).toMatchObject({ id: 'g1' });
-    expect(mockSeen.actions).toMatchObject({ viewer: { is_freelancer: true } });
-    fireEvent.press(screen.getByTestId('stub-actions'));
+    expect(screen.getByTestId('screen-title')).toHaveTextContent('gigJobs.detail.title');
+    expect(mockSeen.view).toMatchObject({ job: { id: 'g1' }, viewer: { is_freelancer: true } });
+    expect(screen.queryByTestId('gig-edit')).toBeNull();
+    fireEvent.press(screen.getByTestId('stub-view'));
     expect(state.replace).toHaveBeenCalledWith({ id: 'next' });
   });
 
-  it('offers to reveal the poster contact on an open gig that is not the viewer own', () => {
-    mount({ job: jobOf() });
-    expect(mockSeen['contact-reveal']).toMatchObject({ jobId: 'g1' });
-    expect(screen.queryByTestId('stub-contact-card')).toBeNull();
-    expect(screen.queryByTestId('stub-interests')).toBeNull();
-  });
-
-  it('shows the contact once it is shared, with no reveal button', () => {
-    mount({ job: jobOf({ contact: { name: 'Asha', phone: '', email: '' } }) });
-    expect(screen.getByTestId('stub-contact-card')).toBeOnTheScreen();
-    expect(screen.queryByTestId('stub-contact-reveal')).toBeNull();
-  });
-
-  it('offers no reveal on a closed gig', () => {
-    mount({ job: jobOf({ status: 'CLOSED' }) });
-    expect(screen.queryByTestId('stub-contact-reveal')).toBeNull();
-  });
-
-  it('shows the poster who is interested, and never their own contact card', () => {
-    mount({ job: jobOf({ is_mine: true, contact: { name: 'Me', phone: '', email: '' } }) });
-    expect(mockSeen.interests).toMatchObject({ jobId: 'g1' });
-    expect(screen.queryByTestId('stub-contact-card')).toBeNull();
-    expect(screen.queryByTestId('stub-contact-reveal')).toBeNull();
+  it('titles the poster own gig and edits it from the header', () => {
+    mount({ job: jobOf({ is_mine: true }) });
+    expect(screen.getByTestId('screen-title')).toHaveTextContent('gigJobs.card.mine');
+    fireEvent.press(screen.getByTestId('gig-edit'));
+    expect(mockNavigate).toHaveBeenCalledWith('GigJobForm', { id: 'g1' });
   });
 });

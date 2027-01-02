@@ -286,8 +286,8 @@ describe('PodMediaGrid', () => {
 
     expect(screen.getByText(labels.byHost)).toBeInTheDocument();
     expect(screen.getByText(labels.byGuest)).toBeInTheDocument();
-    expect(screen.getByText('Asha Rao')).toBeInTheDocument();
-    expect(screen.getByText('Vikram S')).toBeInTheDocument();
+    expect(screen.getByText(labels.uploadedBy('Asha Rao'))).toBeInTheDocument();
+    expect(screen.getByText(labels.uploadedBy('Vikram S'))).toBeInTheDocument();
   });
 
   it('plays a clip inline rather than drawing it as a broken picture', () => {

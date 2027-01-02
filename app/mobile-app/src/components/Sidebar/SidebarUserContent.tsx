@@ -1,8 +1,7 @@
 import { YStack } from 'tamagui';
 import {
-  studioSwitchOrder,
+  studioSwitcherRows,
   type AutoPodActionCounts,
-  type PartnerStudioMode,
   type ProfileMenuFlags,
   type ProfileMenuKey,
 } from '@duncit/utils';
@@ -31,7 +30,6 @@ export function SidebarUserContent({
   accountLoading = false,
   roles,
   mode,
-  lastStudio = null,
   autoPodCounts,
   flags,
   badgeCounts,
@@ -49,8 +47,6 @@ export function SidebarUserContent({
   roles: readonly string[];
   /** Studio mode in effect: it carries the tick. */
   mode: StudioMode;
-  /** The studio opened last, listed first in User mode. */
-  lastStudio?: PartnerStudioMode | null;
   /** Auto Pods waiting per role: the red counts. */
   autoPodCounts?: AutoPodActionCounts;
   /** The server flags the menu is gated on (`useMenuFlags`). */
@@ -63,7 +59,7 @@ export function SidebarUserContent({
 }>) {
   const percent = profileCompletion(account ?? {});
   const showIncomplete = !accountLoading && percent < 100;
-  const studios = studioSwitchOrder(mode, lastStudio, roles, { products: flags.products === true });
+  const studios = studioSwitcherRows(roles, { products: flags.products === true });
   const inUserMode = mode === 'USER';
   // Host, Venue and Club Admin wait for a verified email: the row says so
   // instead of opening them.
@@ -73,8 +69,7 @@ export function SidebarUserContent({
       <TourAnchor tour="profile" anchor="profile-details">
         <SidebarProfileIdentity
           me={me}
-          inUserMode={inUserMode}
-          onPress={() => (inUserMode ? onNavigate('Profile') : onSwitch('USER'))}
+          onPress={() => onNavigate('Profile')}
           studios={
             studios.length > 0 ? (
               <SidebarStudioList

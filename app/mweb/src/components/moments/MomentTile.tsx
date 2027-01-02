@@ -1,4 +1,5 @@
 import { Box, ButtonBase } from '@mui/material';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutlined';
 
 interface Props {
@@ -49,7 +50,7 @@ export default function MomentTile({ url, type, size, aspect, index, total, onCl
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              bgcolor: 'rgba(0,0,0,0.25)',
+              bgcolor: MEDIA_SCRIM.control,
               color: 'common.white',
             }}
           >

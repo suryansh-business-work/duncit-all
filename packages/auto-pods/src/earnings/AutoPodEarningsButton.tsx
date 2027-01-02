@@ -1,5 +1,5 @@
-import InsightsOutlinedIcon from '@mui/icons-material/InsightsOutlined';
-import { DuncitButton } from '@duncit/buttons';
+import CalculateRoundedIcon from '@mui/icons-material/CalculateRounded';
+import { DuncitIconButton } from '@duncit/buttons';
 import type { AutoPodLabels } from '@duncit/utils';
 
 export interface AutoPodEarningsButtonProps {
@@ -10,19 +10,17 @@ export interface AutoPodEarningsButtonProps {
 /**
  * "View Potential Earnings" — the one control that opens a card's calculator,
  * written once so the venue's queue and the host's cannot drift on its wording
- * or its place under the card's details.
+ * or its place beside the card's earnings line.
  */
 export function AutoPodEarningsButton({ labels, onClick }: Readonly<AutoPodEarningsButtonProps>) {
   return (
-    <DuncitButton
-      size="small"
-      variant="text"
+    <DuncitIconButton
+      aria-label={labels.viewEarningsCta}
       onClick={onClick}
-      startIcon={<InsightsOutlinedIcon />}
+      color="primary"
       data-testid="auto-pod-view-earnings"
-      sx={{ alignSelf: 'flex-start', px: 0.5 }}
     >
-      {labels.viewEarningsCta}
-    </DuncitButton>
+      <CalculateRoundedIcon />
+    </DuncitIconButton>
   );
 }

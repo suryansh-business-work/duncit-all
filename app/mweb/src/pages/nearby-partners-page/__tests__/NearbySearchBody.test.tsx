@@ -140,6 +140,7 @@ describe('NearbySearchBody — where and what', () => {
   it('starts the category filter at the defaults; a chip toggles on and off and All categories clears it', async () => {
     renderBody({ defaults: ['cat-sports'] });
 
+    fireEvent.click(screen.getByTestId('nearby-category-open'));
     const music = await screen.findByTestId('nearby-category-cat-music');
     expect(screen.queryByTestId('nearby-category-cat-old')).not.toBeInTheDocument();
     expect(screen.getByTestId('nearby-category-cat-sports')).toHaveAttribute('aria-pressed', 'true');
@@ -147,17 +148,22 @@ describe('NearbySearchBody — where and what', () => {
 
     fireEvent.click(music);
     expect(search().category_ids).toEqual(['cat-sports', 'cat-music']);
+    // Several picks are counted on the pill; one is named.
+    expect(screen.getByTestId('nearby-category-open')).toHaveTextContent('· 2');
 
     fireEvent.click(screen.getByTestId('nearby-category-cat-sports'));
     expect(search().category_ids).toEqual(['cat-music']);
+    expect(screen.getByTestId('nearby-category-open')).toHaveTextContent('Music');
 
     fireEvent.click(screen.getByTestId('nearby-category-all'));
     expect(search().category_ids).toEqual([]);
     expect(screen.getByTestId('nearby-category-all')).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('re-runs the search at the radius the slider is let go at', () => {
+  it('re-runs the search at the radius the slider is let go at', async () => {
     renderBody();
+    expect(screen.queryByTestId('nearby-radius')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('nearby-radius-open'));
     const slider = within(screen.getByTestId('nearby-radius')).getByRole('slider');
     expect(slider).toHaveAttribute('aria-valuemax', '10');
     expect(search().radius_km).toBe(5);
@@ -165,6 +171,11 @@ describe('NearbySearchBody — where and what', () => {
     fireEvent.change(slider, { target: { value: 7.5 } });
 
     expect(search().radius_km).toBe(7.5);
+
+    // Closing the sheet leaves the choice on the pill.
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByTestId('nearby-radius')).not.toBeInTheDocument());
+    expect(screen.getByTestId('nearby-radius-open')).toHaveTextContent('7.5');
   });
 });
 
@@ -202,8 +213,8 @@ describe('NearbySearchBody — results', () => {
 
     const asha = screen.getByTestId('nearby-card-host-1');
     expect(within(asha).getByText('Asha')).toBeInTheDocument();
-    expect(within(asha).getByText('Running · Cycling')).toBeInTheDocument();
-    expect(within(asha).getByText(interpolatedCopy('', '1.3', 'km away'))).toBeInTheDocument();
+    expect(within(asha).getByText(/Running · Cycling/)).toBeInTheDocument();
+    expect(within(asha).getByText(/1\.3\D*km away/)).toBeInTheDocument();
     expect(screen.getByTestId('nearby-card-request-host-1')).toBeEnabled();
 
     const arena = screen.getByTestId('nearby-card-v-1');

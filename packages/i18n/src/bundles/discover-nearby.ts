@@ -13,6 +13,7 @@ export const DISCOVER_NEARBY_BUNDLE: NestedCatalogue = {
     entryHint: 'See live pods on a map around you',
     seeOnMap: 'See on Map',
     title: 'Pods near you',
+    podList: 'Pods on the map',
     back: 'Back',
     searching: 'Searching nearby pods…',
     searchingHint: 'Looking within {radius} km of you',

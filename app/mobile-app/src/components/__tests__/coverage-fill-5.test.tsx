@@ -1,8 +1,7 @@
-import { Linking, Modal } from 'react-native';
+import { Modal } from 'react-native';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { PodHistoryActions } from '@/components/pod-history/PodHistoryActions';
-import { ProfilePanels } from '@/components/profile/ProfilePanels';
 import { ProfilePostsGrid } from '@/components/profile/ProfilePostsGrid';
 import { PublicProfileBadges } from '@/components/public-profile/PublicProfileBadges';
 import { TicketForm } from '@/components/support/TicketForm';
@@ -39,36 +38,6 @@ describe('PodHistoryActions busy ticket', () => {
       />,
     );
     expect(screen.getByText('Downloading…')).toBeOnTheScreen();
-  });
-});
-
-describe('ProfilePanels', () => {
-  it('opens links + pet accordions and shows management labels', () => {
-    const openSpy = jest.spyOn(Linking, 'openURL').mockResolvedValue(true as never);
-    renderWithProviders(
-      <ProfilePanels
-        me={
-          {
-            roles: ['HOST', 'VENUE_OWNER'],
-            profile_links: [{ url: 'https://x.com', label: 'Website' }],
-            pet_profile: { name: 'Rex', species: 'Dog', breed: 'Lab', age: 3, bio: 'Good boy' },
-          } as never
-        }
-        onOpenHost={jest.fn()}
-        onOpenVenue={jest.fn()}
-      />,
-    );
-    expect(screen.getByText('Hosts Management')).toBeOnTheScreen();
-    expect(screen.getByText('Venue Management')).toBeOnTheScreen();
-
-    fireEvent.press(screen.getByTestId('accordion-links-header'));
-    fireEvent.press(screen.getByLabelText('Website'));
-    expect(openSpy).toHaveBeenCalledWith('https://x.com');
-
-    fireEvent.press(screen.getByTestId('accordion-pet-header'));
-    expect(screen.getByText('Good boy')).toBeOnTheScreen();
-    expect(screen.getByText(/3 yrs/)).toBeOnTheScreen();
-    openSpy.mockRestore();
   });
 });
 

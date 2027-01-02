@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom/vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import BottomNav from '../BottomNav';
@@ -70,6 +71,55 @@ describe('BottomNav', () => {
     expect(screen.getByTestId('tab-bar-cart-count')).toHaveTextContent('3');
   });
 
+  it.each([
+    ['/', '0'],
+    ['/explore', '1'],
+    ['/clubs', '2'],
+    ['/venue/v1', '3'],
+  ])('slides the highlight behind the open tab on %s', (path, index) => {
+    renderAt(path);
+    expect(screen.getByTestId('bottom-nav-highlight')).toHaveAttribute('data-index', index);
+    expect(screen.getByTestId('bottom-nav-highlight')).toHaveStyle({
+      width: 'calc((100% - 16px) / 4)',
+      transform: `translateX(${Number(index) * 100}%)`,
+    });
+  });
+
+  it('shares the bar with five once the cart is on it', () => {
+    visibility.visible = true;
+    renderAt('/cart');
+    expect(screen.getByTestId('bottom-nav-highlight')).toHaveStyle({
+      width: 'calc((100% - 16px) / 5)',
+      transform: 'translateX(400%)',
+    });
+  });
+
+  it('highlights nothing on a page that belongs to no tab', () => {
+    renderAt('/account');
+    expect(screen.queryByTestId('bottom-nav-highlight')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['light', 'rgba(156, 39, 176, 0.14)'],
+    ['dark', 'rgba(206, 147, 216, 0.26)'],
+  ] as const)('tints the highlight for %s mode', (mode, tint) => {
+    render(
+      <ThemeProvider theme={createTheme({ palette: { mode } })}>
+        <MemoryRouter>
+          <BottomNav />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+    expect(screen.getByTestId('bottom-nav-highlight')).toHaveStyle({ backgroundColor: tint });
+  });
+
+  it('floats clear of the screen edges', () => {
+    renderAt('/');
+    const frame = screen.getByTestId('bottom-nav').parentElement;
+    expect(frame).toHaveStyle({ position: 'fixed', paddingLeft: '16px', paddingRight: '16px', transform: 'none' });
+    expect(screen.getByTestId('bottom-nav')).toHaveStyle({ borderRadius: '24px' });
+  });
+
   it('sets CSS custom properties for the bottom-nav offsets on mount', () => {
     renderAt('/');
     const root = document.documentElement;
@@ -132,5 +182,118 @@ describe('BottomNav', () => {
       const button = screen.getByText(label).closest('button');
       expect(button).not.toHaveClass('Mui-selected');
     }
+  });
+});
+
+describe('BottomNav while a page is read', () => {
+  const mountPage = (path: string, scrollTop = 0) => {
+    const page = document.createElement('div');
+    page.id = 'main-scroll';
+    Object.defineProperties(page, {
+      scrollHeight: { value: 2000 },
+      clientHeight: { value: 800 },
+      scrollTop: { value: scrollTop, writable: true },
+    });
+    document.body.appendChild(page);
+    const view = renderAt(path);
+    const scrollTo = (y: number) =>
+      act(() => {
+        page.scrollTop = y;
+        page.dispatchEvent(new Event('scroll'));
+      });
+    return { ...view, page, scrollTo };
+  };
+  const bar = () => screen.getByTestId('bottom-nav');
+  const shift = () => document.documentElement.style.getPropertyValue('--duncit-bottom-nav-shift');
+
+  afterEach(() => {
+    document.getElementById('main-scroll')?.remove();
+  });
+
+  it.each(['/', '/clubs', '/venues'])('leaves on the way down %s and returns on the way up', (path) => {
+    const { scrollTo } = mountPage(path);
+
+    scrollTo(300);
+    expect(bar()).toHaveAttribute('data-hidden', 'true');
+    expect(shift()).toBe('var(--duncit-bottom-nav-height, 0px)');
+
+    scrollTo(250);
+    expect(bar()).not.toHaveAttribute('data-hidden');
+    expect(shift()).toBe('');
+  });
+
+  it.each(['/explore', '/cart', '/club/run'])('stays put on %s', (path) => {
+    const { scrollTo } = mountPage(path);
+
+    scrollTo(300);
+
+    expect(bar()).not.toHaveAttribute('data-hidden');
+  });
+
+  it('measures from where a restored page already is', () => {
+    const { scrollTo } = mountPage('/', 600);
+
+    scrollTo(605);
+
+    expect(bar()).not.toHaveAttribute('data-hidden');
+  });
+
+  it('stops listening, and gives the shift back, once the bar is gone', () => {
+    const { scrollTo, unmount, page } = mountPage('/');
+    const remove = vi.spyOn(page, 'removeEventListener');
+    scrollTo(300);
+
+    unmount();
+
+    expect(remove).toHaveBeenCalledWith('scroll', expect.any(Function));
+    expect(shift()).toBe('');
+  });
+});
+
+describe('BottomNav swipes', () => {
+  const swipe = (from: number, to: number) => {
+    const page = screen.getByTestId('page');
+    fireEvent.touchStart(page, { touches: [{ clientX: from, clientY: 300 }] });
+    fireEvent.touchEnd(page, { changedTouches: [{ clientX: to, clientY: 300 }] });
+  };
+  const renderWithPage = (path: string) =>
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <div id="main-scroll">
+          <p data-testid="page">page</p>
+        </div>
+        <BottomNav />
+      </MemoryRouter>,
+    );
+
+  it('steps to the next tab on a swipe left', () => {
+    renderWithPage('/');
+    swipe(320, 100);
+    expect(navigateMock).toHaveBeenCalledWith('/explore');
+  });
+
+  it('opens the menu on a swipe past the first tab', () => {
+    renderWithPage('/');
+    swipe(100, 320);
+    expect(navigateMock).toHaveBeenCalledWith('/menu');
+  });
+
+  it('counts the cart as the last tab only while it is on the bar', () => {
+    renderWithPage('/venues');
+    swipe(320, 100);
+    expect(navigateMock).toHaveBeenLastCalledWith('/menu');
+  });
+
+  it('goes on to the cart once products are visible', () => {
+    visibility.visible = true;
+    renderWithPage('/venues');
+    swipe(320, 100);
+    expect(navigateMock).toHaveBeenLastCalledWith('/cart');
+  });
+
+  it('does nothing on a page that is not a tab', () => {
+    renderWithPage('/club/c1');
+    swipe(320, 100);
+    expect(navigateMock).not.toHaveBeenCalled();
   });
 });

@@ -16,7 +16,7 @@ export default function BannersPage({ entity }: Readonly<{ entity: BannerKitEnti
     <StudioOptionFrame
       entity={entity}
       titleKey="mweb.studioOptions.banners"
-      hintKey="mweb.studioOptions.bannersHint"
+      hintKey="shell.podBanners.subtitle"
       testId={isVenue ? 'venue-banners-page' : 'host-banners-page'}
     >
       {(venueId) => (

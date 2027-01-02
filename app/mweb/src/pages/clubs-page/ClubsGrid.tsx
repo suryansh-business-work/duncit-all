@@ -1,8 +1,10 @@
 import { Box } from '@mui/material';
+import type { ClubCardFacts } from '@duncit/utils';
 import ClubListCard from './ClubListCard';
 import AdCard from '../../components/ads/AdCard';
 import { interleaveAds, isAdEntry } from '../../components/ads/AdSlot';
 import { useActiveAds } from '../../components/ads/useActiveAds';
+import type { CardPod } from '../../utils/cardTypes';
 
 const AD_EVERY_CLUBS = 6;
 
@@ -15,13 +17,14 @@ export const CLUBS_GRID_SX = {
 
 interface ClubsGridProps {
   clubs: any[];
-  podCounts: Map<string, number>;
+  facts: ClubCardFacts<CardPod, { id: string; name: string; icon?: string | null }>;
   onOpen: (club: any) => void;
+  onOpenPod: (pod: CardPod) => void;
 }
 
 /** The Clubs listing grid with a full-row sponsored banner woven in after
  * every 6 clubs (CLUB_LIST inventory; none → clubs only). */
-export default function ClubsGrid({ clubs, podCounts, onOpen }: Readonly<ClubsGridProps>) {
+export default function ClubsGrid({ clubs, facts, onOpen, onOpenPod }: Readonly<ClubsGridProps>) {
   const { ads } = useActiveAds('CLUB_LIST');
   return (
     <Box data-testid="clubs-grid" sx={CLUBS_GRID_SX}>
@@ -38,8 +41,11 @@ export default function ClubsGrid({ clubs, podCounts, onOpen }: Readonly<ClubsGr
           <ClubListCard
             key={club.id}
             club={club}
-            podCount={podCounts.get(club.id) ?? 0}
+            podCount={facts.podCounts.get(club.id) ?? 0}
+            nextPod={facts.nextPods.get(club.id)}
+            category={facts.categories.get(club.category_id)}
             onOpen={() => onOpen(club)}
+            onOpenPod={onOpenPod}
           />
         );
       })}

@@ -1,4 +1,5 @@
 import { Linking } from 'react-native';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -24,7 +25,7 @@ export function SlideOverlay({ media }: Readonly<{ media: SliderMedia }>) {
       right={0}
       justifyContent="center"
       padding={20}
-      backgroundColor="rgba(0,0,0,0.35)"
+      backgroundColor={MEDIA_SCRIM.text}
     >
       {media.heading ? (
         <Text role="heading" fontSize={24} fontWeight="600" color="#ffffff" maxWidth={260}>

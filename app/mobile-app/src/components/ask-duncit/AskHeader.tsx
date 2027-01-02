@@ -1,9 +1,9 @@
-import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { roleLabelKey } from '@duncit/utils';
 
-import { useThemeColors } from '@/hooks/useThemeColors';
+import { useGoBack } from '@/hooks/useGoBack';
 import { useTranslation } from '@/hooks/useTranslation';
+import { AskBackButton } from './AskBackButton';
 import { AskIconButton } from './AskIconButton';
 
 interface Props {
@@ -16,9 +16,9 @@ interface Props {
 }
 
 /**
- * Title bar with its Beta tag and, under it, the role the assistant acts for —
- * the twin of mWeb's AskDuncitHeader. Both are labels, not controls, so they
- * are drawn as text with room between them.
+ * The title bar: back, the assistant's name with its Beta tag, and under it the
+ * role it is acting for — the twin of mWeb's AskDuncitHeader. Both are labels,
+ * not controls, so they are drawn as text.
  */
 export function AskHeader({
   roleKey,
@@ -29,20 +29,12 @@ export function AskHeader({
   onHandOver,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { primary } = useThemeColors();
+  const goBack = useGoBack();
   return (
-    <XStack
-      alignItems="center"
-      gap={12}
-      paddingHorizontal={16}
-      paddingVertical={12}
-      borderBottomWidth={1}
-      borderColor="$borderColor"
-    >
-      {/* A third button takes the picture's place, so the title and the role keep theirs. */}
-      {canHandOver ? null : <MaterialIcons name="assistant" size={24} color={primary} />}
-      <YStack flex={1} minWidth={0} gap={4}>
-        <XStack alignItems="center" gap={8} minWidth={0}>
+    <XStack alignItems="center" gap={6} paddingHorizontal={16} paddingVertical={8}>
+      <AskBackButton onPress={goBack} />
+      <YStack flex={1} minWidth={0} paddingLeft={2}>
+        <XStack alignItems="center" gap={6} minWidth={0}>
           <Text
             fontSize={16}
             fontWeight="700"
@@ -60,9 +52,9 @@ export function AskHeader({
             fontSize={11}
             lineHeight={18}
             fontWeight="700"
-            color="$warning"
+            color="$color"
             backgroundColor="$soft"
-            borderRadius={8}
+            borderRadius={999}
             overflow="hidden"
             paddingHorizontal={8}
           >
@@ -78,19 +70,23 @@ export function AskHeader({
           </Text>
         ) : null}
       </YStack>
-      <XStack flexShrink={0}>
-        {canHandOver && (
-          <AskIconButton
-            icon="support-agent"
-            label={t('askDuncit.handover.open')}
-            onPress={onHandOver}
-          />
-        )}
-        <AskIconButton icon="add-comment" label={t('askDuncit.newChat')} onPress={onNew} />
-        {showHistory && (
-          <AskIconButton icon="history" label={t('askDuncit.history.open')} onPress={onHistory} />
-        )}
-      </XStack>
+      {canHandOver && (
+        <AskIconButton
+          ringed
+          icon="support-agent"
+          label={t('askDuncit.handover.open')}
+          onPress={onHandOver}
+        />
+      )}
+      <AskIconButton ringed icon="add-comment" label={t('askDuncit.newChat')} onPress={onNew} />
+      {showHistory && (
+        <AskIconButton
+          ringed
+          icon="history"
+          label={t('askDuncit.history.open')}
+          onPress={onHistory}
+        />
+      )}
     </XStack>
   );
 }

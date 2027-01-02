@@ -15,7 +15,8 @@
  * with `--update`, never add to the list by hand to get a push through.
  *
  * Input is the full per-workspace log that scripts/ci-coverage-run.sh writes
- * (one `<workspace>.log` per workspace), or `label=path` for a single log such
+ * (one `<workspace>.log` per workspace, or one `<workspace>.shard<i>.log` per
+ * part when the workspace ran in parts — read together), or `label=path` for a single log such
  * as the native app's jest output. jest and vitest both print `FAIL <file>`;
  * jest may put a project name (`unit`, `integration`) in front of the file.
  *
@@ -88,22 +89,30 @@ function annotateBaselined(label, files, log) {
   workflowCommand('warning', `Baselined failures: ${label}`, body);
 }
 
-/** `[label, file]` for every log the arguments name. */
+const PART = /\.shard\d+$/;
+
+/** `{ label, file, stem }` for one log in a directory; a part's label is its workspace's. */
+function dirLog(dir, name) {
+  const stem = path.basename(name, '.log');
+  return { label: stem.replace(PART, ''), file: path.join(dir, name), stem };
+}
+
+/** Every log the arguments name. `stem` is the name its results file was written under. */
 function logInputs(args) {
   return args.flatMap((arg) => {
     const eq = arg.indexOf('=');
-    if (eq > 0) return [[arg.slice(0, eq), arg.slice(eq + 1)]];
+    if (eq > 0) return [{ label: arg.slice(0, eq), file: arg.slice(eq + 1), stem: arg.slice(0, eq) }];
     if (!existsSync(arg)) return [];
-    if (!statSync(arg).isDirectory()) return [[path.basename(arg, '.log'), arg]];
+    if (!statSync(arg).isDirectory()) return [dirLog(path.dirname(arg), path.basename(arg))];
     return readdirSync(arg)
       .filter((name) => name.endsWith('.log'))
-      .map((name) => [path.basename(name, '.log'), path.join(arg, name)]);
+      .map((name) => dirLog(arg, name));
   });
 }
 
-/** One log against its baseline entry: what newly fails, and what passes again. */
-function compareLog(label, file, known) {
-  const log = readFileSync(file, 'utf8');
+/** One workspace's log(s) against its baseline entry: what newly fails, and what passes again. */
+function compareLog(label, files, known) {
+  const log = files.map((file) => readFileSync(file, 'utf8')).join('\n');
   const failing = failingFiles(log);
   const newlyFailing = failing.filter((f) => !known.has(f));
   for (const f of newlyFailing) annotate(label, f, log);
@@ -155,12 +164,15 @@ function main() {
     process.exit(1);
   }
   const baseline = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, 'utf8')) : {};
-  const results = inputs.map(([label, file]) => {
+  const labels = [...new Set(inputs.map((input) => input.label))];
+  const results = labels.map((label) => {
     const known = new Set(baseline[label] ?? []);
-    return { label, known, ...compareLog(label, file, known) };
+    const files = inputs.filter((input) => input.label === label).map((input) => input.file);
+    return { label, known, ...compareLog(label, files, known) };
   });
+  // Any part that died counts for its whole workspace.
   const deaths = new Map(
-    inputs.map(([label, file]) => [label, runnerDied(file, label)]).filter(([, why]) => why)
+    inputs.map(({ label, file, stem }) => [label, runnerDied(file, stem)]).filter(([, why]) => why)
   );
   // A run that died never reached most of its files, so their missing FAIL lines say nothing:
   // they are neither "passing again" nor dropped from the baseline.

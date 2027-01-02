@@ -42,6 +42,8 @@ export interface IStoreProductFacts {
   customer_care: string;
   /** Who pays for sending it back, and how much. */
   return_shipping: string;
+  /** Warranty or guarantee, when the product carries one. Never required to publish. */
+  warranty: string;
 }
 
 export interface IStoreListing {
@@ -120,6 +122,7 @@ const factsSchema = new Schema<IStoreProductFacts>(
     best_before: { type: String, default: '', trim: true, maxlength: 200 },
     customer_care: { type: String, default: '', trim: true, maxlength: 400 },
     return_shipping: { type: String, default: '', trim: true, maxlength: 200 },
+    warranty: { type: String, default: '', trim: true, maxlength: 200 },
   },
   { _id: false }
 );
@@ -169,6 +172,7 @@ export const EMPTY_PRODUCT_FACTS: IStoreProductFacts = {
   best_before: '',
   customer_care: '',
   return_shipping: '',
+  warranty: '',
 };
 
 /** A product with no listing yet reads as an empty one. */

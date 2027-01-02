@@ -41,7 +41,7 @@ export function DraftRow({ draft, expiring, onContinue, onDelete }: Readonly<Pro
       alignItems="center"
       gap={8}
       paddingHorizontal={16}
-      paddingVertical={14}
+      paddingVertical={16}
     >
       <YStack flex={1} gap={2}>
         <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
@@ -52,22 +52,9 @@ export function DraftRow({ draft, expiring, onContinue, onDelete }: Readonly<Pro
           {when ? ` · ${when}` : ''}
         </Text>
         {expiring ? (
-          <XStack
-            alignSelf="flex-start"
-            marginTop={6}
-            gap={4}
-            height={24}
-            paddingHorizontal={8}
-            alignItems="center"
-            borderRadius={999}
-            borderWidth={1}
-            borderColor={warning}
-          >
-            <MaterialIcons name="schedule" size={14} color={warning} />
-            <Text fontSize={12} fontWeight="600" color={warning}>
-              {countdown}
-            </Text>
-          </XStack>
+          <Text fontSize={13} fontWeight="700" color={warning} paddingTop={2}>
+            {countdown}
+          </Text>
         ) : null}
       </YStack>
       <XStack
@@ -76,17 +63,15 @@ export function DraftRow({ draft, expiring, onContinue, onDelete }: Readonly<Pro
         role="button"
         aria-label={t('mweb.hostManage.continueDraft')}
         onPress={() => onContinue(draft.id)}
-        height={36}
-        paddingHorizontal={14}
+        height={40}
+        paddingHorizontal={20}
         alignItems="center"
         justifyContent="center"
         borderRadius={999}
-        borderWidth={1}
-        borderColor={expiring ? warning : '$accent'}
-        backgroundColor={expiring ? warning : 'transparent'}
+        backgroundColor={expiring ? '$primary' : '$primarySoft'}
         pressStyle={PRESS_STYLE.control}
       >
-        <Text fontSize={13} fontWeight="600" color={expiring ? '$onDanger' : '$accent'}>
+        <Text fontSize={13} fontWeight="600" color={expiring ? '$onPrimary' : '$accent'}>
           {t('mweb.common.continue')}
         </Text>
       </XStack>

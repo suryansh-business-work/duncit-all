@@ -13,13 +13,13 @@ interface Props {
 }
 
 /**
- * The `@handle` under the name on your own profile — and the button that
- * copies the link it makes.
+ * The `@handle` that titles your own profile — and the button that copies the
+ * link it makes.
  *
  * The link belongs HERE rather than in Profile Settings. The handle is CHANGED
  * in Edit profile, beside the name it belongs to; what somebody wants from it
- * on the profile is to send it to a friend, and they go looking for that next
- * to the name and the Share button — not three screens into their account.
+ * on the profile is to send it to a friend, and they go looking for that at the
+ * top of the profile — not three screens into their account.
  */
 export default function ProfileHandleLink({ username, fallback }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -29,12 +29,9 @@ export default function ProfileHandleLink({ username, fallback }: Readonly<Props
     return (
       <Typography
         data-testid="profile-handle-link"
-        variant="body2"
+        component="h2"
         noWrap
-        sx={{
-          color: "text.secondary",
-          fontWeight: 500
-        }}>
+        sx={{ fontSize: 16, fontWeight: 700, textAlign: 'center' }}>
         {fallback}
       </Typography>
     );
@@ -78,14 +75,14 @@ export default function ProfileHandleLink({ username, fallback }: Readonly<Props
           borderRadius: 999,
           cursor: 'pointer',
           bgcolor: 'transparent',
-          color: 'text.secondary',
+          color: 'text.primary',
           font: 'inherit',
           '&:hover': { bgcolor: 'action.hover' }
         }}>
-        <Typography variant="body2" sx={{ fontWeight: 500 }} noWrap>
+        <Typography component="span" sx={{ fontSize: 16, fontWeight: 700 }} noWrap>
           {labels.handle(username)}
         </Typography>
-        <ContentCopyIcon sx={{ fontSize: 14 }} />
+        <ContentCopyIcon sx={{ fontSize: 14, color: 'text.secondary' }} />
       </Stack>
     </Tooltip>
   );

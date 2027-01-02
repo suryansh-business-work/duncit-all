@@ -12,6 +12,11 @@ export interface GigSurfaceConfig {
   go: (path: string) => void;
   /** Open the freelancer profile (join, or edit an existing one). */
   openFreelancerProfile: () => void;
+  /**
+   * One step back, for the round button every screen opens with. Left out, the
+   * surface has its own chrome: a gig's page still offers "back to gigs".
+   */
+  back?: () => void;
   /** The surface's logger — a failed background refresh is filed against the screen that started it. */
   logger: LevelFns;
   /**

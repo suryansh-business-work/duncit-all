@@ -10,6 +10,7 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import { useLogout } from '@/hooks/useLogout';
 import { useMe } from '@/hooks/useMe';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { IconDisc } from '@/studio/components/IconDisc';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
@@ -33,7 +34,7 @@ export const ACCOUNT_ROWS: readonly { route: AccountRoute; labelKey: string; ico
  */
 export function AccountTab() {
   const { t } = useStudioCopy();
-  const { accent, muted } = useThemeColors();
+  const { muted } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const me = useMe().data?.me;
   const logout = useLogout();
@@ -51,9 +52,9 @@ export function AccountTab() {
           </Text>
         ) : null}
       </YStack>
-      <SurfaceCard>
+      <SurfaceCard paddingVertical={8}>
         <YStack>
-          {ACCOUNT_ROWS.map((row) => (
+          {ACCOUNT_ROWS.map((row, index) => (
             <XStack
               key={row.route}
               testID={`studio-account-${row.route}`}
@@ -63,10 +64,13 @@ export function AccountTab() {
               onPress={() => navigation.navigate(row.route)}
               pressStyle={PRESS_STYLE.row}
               alignItems="center"
-              gap={14}
-              paddingVertical={14}
+              gap={16}
+              minHeight={68}
+              paddingVertical={12}
+              borderTopWidth={index === 0 ? 0 : 1}
+              borderColor="$borderColor"
             >
-              <MaterialIcons name={row.icon} size={22} color={accent} />
+              <IconDisc name={row.icon} />
               <Text flex={1} fontSize={15} fontWeight="600" color="$color">
                 {t(row.labelKey)}
               </Text>

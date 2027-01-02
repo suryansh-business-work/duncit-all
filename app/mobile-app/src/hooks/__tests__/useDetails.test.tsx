@@ -316,6 +316,39 @@ describe('usePodDetails / useClubDetails', () => {
     expect(result.current.categoryCrumbs).toEqual(['Sports', 'Racquet', 'Badminton']);
   });
 
+  it.each([
+    ['pod', usePodDetails, 'pod'],
+    ['club', useClubDetails, 'club'],
+  ] as const)(
+    'never says a %s is missing in the render where its id arrives',
+    async (_name, useHook, key) => {
+      mockRequest.mockImplementation((doc: unknown) =>
+        doc === PodPeopleDocument
+          ? Promise.resolve({ publicUsersByIds: [] })
+          : Promise.resolve({
+              pod: { id: 'x1', pod_attendees: [], pod_hosts_id: [] },
+              club: { id: 'x1' },
+              pods: [],
+              publicVenues: [],
+              locations: [],
+              categories: [],
+            }),
+      );
+      const seen: { id: string; loading: boolean; found: boolean }[] = [];
+      const { rerender } = renderHook(
+        ({ id }: { id: string }) => {
+          const state = useHook(id) as unknown as Record<string, unknown>;
+          seen.push({ id, loading: state.isLoading === true, found: Boolean(state[key]) });
+          return state;
+        },
+        { initialProps: { id: '' } },
+      );
+      rerender({ id: 'x1' });
+      await waitFor(() => expect(seen.at(-1)).toEqual({ id: 'x1', loading: false, found: true }));
+      expect(seen.filter((row) => row.id === 'x1' && !row.loading && !row.found)).toEqual([]);
+    },
+  );
+
   it('usePodDetails surfaces a load error', async () => {
     mockRequest.mockRejectedValueOnce(new Error('boom'));
     const { result } = renderHook(() => usePodDetails('p1'));

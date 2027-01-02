@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { ChatMessageBubble } from '@/components/chat/ChatMessageBubble';
@@ -43,6 +44,29 @@ describe('ChatMessageText', () => {
     expect(onOpenProfile).toHaveBeenCalledWith('u2');
     expect(screen.getByLabelText('Open the profile of Ravi Kumar')).toBeOnTheScreen();
     expect(screen.queryByTestId('chat-mention-undefined')).toBeNull();
+  });
+});
+
+describe('ChatMessageText colour', () => {
+  const colourOf = (label: string) =>
+    StyleSheet.flatten(screen.getByText(label, { exact: false }).props.style).color;
+
+  it('draws every part in the bubble’s ink, plain words and mentions alike', () => {
+    renderWithProviders(
+      <ChatMessageText
+        text="Hi @Ravi"
+        ink="$onPrimary"
+        mentioned={[{ user_id: 'u2', full_name: 'Ravi Kumar' }]}
+      />,
+    );
+    const plain = StyleSheet.flatten(screen.getByText('Hi ').props.style).color;
+    expect(plain).toBeDefined();
+    expect(colourOf('@Ravi')).toBe(plain);
+
+    screen.unmount();
+    renderWithProviders(<ChatMessageText text="Hi " ink="$color" mentioned={[]} />);
+    // On a plain bubble the ink is the page's own, never the tinted bubble's.
+    expect(StyleSheet.flatten(screen.getByText('Hi ').props.style).color).not.toBe(plain);
   });
 });
 

@@ -25,25 +25,24 @@ interface CardProps {
   onClick: () => void;
 }
 
-/** A selection tile: green with white ink when picked, the soft fill when not
+/** A selection tile: outlined, with the accent ring and a soft wash when picked
  * (native twin: TypeCard in PodTypeCards). */
 function TypeCard({ testId, label, caption, icon, selected, onClick }: Readonly<CardProps>) {
-  const ink = selected ? 'primary.contrastText' : 'text.primary';
   return (
     <Card
       data-testid={testId}
       sx={{
         borderRadius: '16px',
         boxShadow: 'none',
-        border: 0,
-        bgcolor: selected ? 'primary.main' : 'action.hover',
-        color: ink,
+        border: '2px solid',
+        borderColor: selected ? 'primary.main' : 'var(--duncit-card-border)',
+        bgcolor: selected ? 'action.selected' : 'background.paper',
       }}
     >
       <CardActionArea onClick={onClick} aria-label={label} aria-pressed={selected} sx={{ p: 2, display: 'grid', placeItems: 'center', gap: 0.5, textAlign: 'center', borderRadius: '16px' }}>
-        <Box sx={{ display: 'grid', placeItems: 'center' }}>{icon}</Box>
-        <Typography sx={{ fontSize: '1rem', fontWeight: 600, color: ink }}>{label}</Typography>
-        <Typography variant="caption" sx={{ color: selected ? 'primary.contrastText' : 'text.secondary' }}>
+        <Box sx={{ display: 'grid', placeItems: 'center', color: selected ? 'primary.main' : 'text.primary' }}>{icon}</Box>
+        <Typography sx={{ fontSize: '1rem', fontWeight: 600 }}>{label}</Typography>
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {caption}
         </Typography>
       </CardActionArea>

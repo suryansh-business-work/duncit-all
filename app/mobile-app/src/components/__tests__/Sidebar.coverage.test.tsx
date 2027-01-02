@@ -35,6 +35,9 @@ jest.mock('@react-navigation/native', () => ({
   // The menu pushes its pages as a dispatched action; the name is what matters.
   StackActions: { push: (...args: unknown[]) => mockPush(...args) },
 }));
+jest.mock('@/components/Sidebar/loyalty/useLoyaltyTeaser', () => ({
+  useLoyaltyTeaser: () => ({ line: null, moving: false, rest: jest.fn() }),
+}));
 jest.mock('@/hooks/useLogout', () => ({ useLogout: () => jest.fn() }));
 jest.mock('@/services/secure-storage', () => ({
   getItem: jest.fn(async () => null),
@@ -115,7 +118,6 @@ describe('Sidebar branch coverage', () => {
 
   it('jumps to the venue Studio screen after switching modes, keeping the card layout', () => {
     renderWithProviders(<Sidebar onClose={jest.fn()} />);
-    fireEvent.press(screen.getByTestId('sidebar-studios-toggle'));
     fireEvent.press(screen.getByTestId('sidebar-studio-VENUE'));
     // The unified card layout stays; switching jumps to the venue Studio screen.
     expect(screen.getByTestId('sidebar-grid-pod-history')).toBeOnTheScreen();

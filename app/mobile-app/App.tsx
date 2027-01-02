@@ -119,7 +119,7 @@ export default function App() {
   if (!booted) {
     return (
       <TamaguiProvider config={tamaguiConfig} defaultTheme={mode}>
-        <ColorThemeLayer mode={mode}>
+        <ColorThemeLayer mode={mode} festive={Boolean(look)}>
           <ErrorBoundary scope="root">
             <BootScreen />
           </ErrorBoundary>
@@ -131,7 +131,7 @@ export default function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <TamaguiProvider config={tamaguiConfig} defaultTheme={mode}>
-        <ColorThemeLayer mode={mode}>
+        <ColorThemeLayer mode={mode} festive={Boolean(look)}>
           <SafeAreaProvider>
             <ErrorBoundary scope="root">
               <OfflineBanner />

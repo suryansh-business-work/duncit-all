@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Alert, Box, Fab, Stack } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
@@ -7,9 +7,11 @@ import HomeSearchRow from './HomeSearchRow';
 import HomeSkeleton from './HomeSkeleton';
 import HomeStatusRail from './HomeStatusRail';
 import MarketingAskBanner from './MarketingAskBanner';
+import Entrance from '../../components/motion/Entrance';
 import HomeNearbySection from './HomeNearbySection';
 import HomeClubsSection from './HomeClubsSection';
 import HomeVibeChips from './HomeVibeChips';
+import StickyCategoryBar from './StickyCategoryBar';
 import HomePromoCards from './HomePromoCards';
 import OngoingPodsRail from './OngoingPodsRail';
 import ClubRecommendationRow from './ClubRecommendationRow';
@@ -35,6 +37,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
   const [dateFilter, setDateFilter] = useState<DateFilter>('ALL');
   const [sortBy, setSortBy] = useState<SortBy>('DATE_ASC');
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const tilesRef = useRef<HTMLDivElement>(null);
 
   const {
     data,
@@ -97,12 +100,14 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
       sx={{ mt: -1, mx: -2, px: AIRY.gutter, minHeight: '100%' }}
     >
       <Stack spacing={AIRY.cluster}>
-      <HomeSearchRow
-        locationId={locationId}
-        zoneName={zoneName}
-        disabled={noContent}
-        filter={{ open: filtersOpen, onOpenChange: setFiltersOpen, categoryChips, categoryId, setCategoryId, priceFilter, setPriceFilter, dateFilter, setDateFilter, sortBy, setSortBy }}
-      />
+      <Entrance enter={0}>
+        <HomeSearchRow
+          locationId={locationId}
+          zoneName={zoneName}
+          disabled={noContent}
+          filter={{ open: filtersOpen, onOpenChange: setFiltersOpen, categoryChips, categoryId, setCategoryId, priceFilter, setPriceFilter, dateFilter, setDateFilter, sortBy, setSortBy }}
+        />
+      </Entrance>
       <HomeStatusRail
         me={me ? { ...me, my_stories: myStories } : me}
         branding={branding}
@@ -112,16 +117,26 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
         followedUsers={followedUsers}
       />
       <MarketingAskBanner userId={me?.user_id} />
-      <Box data-tour="home-categories">
-        <HomeVibeChips
-          categories={vibeCategories}
-          selectedId={categoryId}
-          onSelect={setCategoryId}
-          allIcon={branding?.home_all_vibe_icon_url}
-          darkIcons={darkIcons}
-        />
-      </Box>
+      <Entrance enter={1}>
+        <Box ref={tilesRef} data-tour="home-categories">
+          <HomeVibeChips
+            categories={vibeCategories}
+            selectedId={categoryId}
+            onSelect={setCategoryId}
+            allIcon={branding?.home_all_vibe_icon_url}
+            darkIcons={darkIcons}
+          />
+        </Box>
+      </Entrance>
       </Stack>
+      <StickyCategoryBar
+        anchor={tilesRef}
+        categories={vibeCategories}
+        selectedId={categoryId}
+        onSelect={setCategoryId}
+        allIcon={branding?.home_all_vibe_icon_url}
+        darkIcons={darkIcons}
+      />
       <OngoingPodsRail pods={ongoingPods} />
       <HomeNearbySection
         pods={featuredPods}
@@ -152,6 +167,9 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
             bottom: 'calc(var(--duncit-bottom-nav-overlay-offset, 88px) + 16px)',
             right: 16,
             zIndex: 5,
+            // Slides with the bottom menu as the page is scrolled.
+            transform: 'translateY(var(--duncit-bottom-nav-shift, 0px))',
+            transition: (theme) => theme.transitions.create('transform', { duration: theme.transitions.duration.short }),
           }}
         >
           <AddIcon />

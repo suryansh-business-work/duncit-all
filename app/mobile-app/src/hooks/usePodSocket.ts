@@ -3,6 +3,7 @@ import { io, type Socket } from 'socket.io-client';
 import { logs } from '@duncit/logs';
 
 import { config } from '@/constants/config';
+import { useTranslation } from '@/hooks/useTranslation';
 import { getAuthToken } from '@/services/auth-token';
 import type { ChatMessage } from '@/hooks/useChat';
 
@@ -20,7 +21,9 @@ interface UsePodSocketParams {
   onError: (message: string) => void;
 }
 
-type PodSocketHandlersRef = { current: Omit<UsePodSocketParams, 'podId' | 'kind'> };
+type PodSocketHandlersRef = {
+  current: Omit<UsePodSocketParams, 'podId' | 'kind'> & { connectionLost: string };
+};
 
 const EVENTS: Record<ChatRoomKind, { join: string; leave: string; prefix: string }> = {
   POD: { join: 'join_pod', leave: 'leave_pod', prefix: '' },
@@ -46,9 +49,12 @@ function createPodSocket(
     // networks) instead of failing to connect. Mirrors mWeb's usePodSocket.
     transports: ['websocket', 'polling'],
   });
+  let lost = false;
   s.on('connect', () => {
     s.emit(join, roomId, (ok: boolean, err?: string) => {
       if (!ok) handlers.current.onError(err || 'Cannot join chat');
+      else if (lost) handlers.current.onError('');
+      if (ok) lost = false;
     });
   });
   s.on(`${prefix}message`, (msg: ChatMessage) => {
@@ -60,7 +66,12 @@ function createPodSocket(
   s.on(`${prefix}deleted`, (msg: ChatMessage) => {
     if (roomIdOf(msg, kind) === roomId) handlers.current.onDeleted(msg);
   });
-  s.on('connect_error', (e: Error) => handlers.current.onError(e?.message || 'Socket error'));
+  // socket.io retries by itself: say so, and keep the technical reason for the logs.
+  s.on('connect_error', (error: Error) => {
+    logs.mobileApp.warn('usePodSocket', 'connect', { error, podId: roomId, kind });
+    lost = true;
+    handlers.current.onError(handlers.current.connectionLost);
+  });
   return s;
 }
 
@@ -78,8 +89,11 @@ export function usePodSocket({
   onDeleted,
   onError,
 }: UsePodSocketParams) {
-  const handlers = useRef({ onMessage, onReaction, onDeleted, onError });
-  handlers.current = { onMessage, onReaction, onDeleted, onError };
+  const { t } = useTranslation();
+  // Read through the ref, so a late translation never reconnects the socket.
+  const connectionLost = t('mweb.chatRoom.connectionLost');
+  const handlers = useRef({ onMessage, onReaction, onDeleted, onError, connectionLost });
+  handlers.current = { onMessage, onReaction, onDeleted, onError, connectionLost };
 
   useEffect(() => {
     let socket: Socket | undefined;

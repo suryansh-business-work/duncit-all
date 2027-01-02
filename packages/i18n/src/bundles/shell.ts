@@ -165,6 +165,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       remake: 'Make again',
       made: 'Banners ready',
       download: 'Download slide {n}',
+      slide: 'Slide {n}',
       slideAlt: 'Slide {n} of {title}',
       slideCount: '{count} slides',
     },
@@ -1749,6 +1750,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       // The potential-earnings calculator each queue card can open. The venue's
       // lists its spaces and prices each one itself; the host's runs the same
       // Step 4 waterfall Create a Pod does.
+      viewDetails: 'View details',
       viewEarningsCta: 'View Potential Earnings',
       earningsTitle: 'Potential Earnings',
       earningsSpacesHint:

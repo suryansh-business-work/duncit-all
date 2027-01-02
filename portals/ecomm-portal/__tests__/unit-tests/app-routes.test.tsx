@@ -41,6 +41,6 @@ describe('the storefront pages of the console', () => {
     const storefront = appConfig.nav.find((entry) => entry.label === 'Storefront');
     expect(storefront?.children?.map((child) => child.to)).toEqual(['/sections', '/banners', '/occasions', '/blog', '/breeds', '/reviews']);
     const marketing = appConfig.nav.find((entry) => entry.label === 'Marketing');
-    expect(marketing?.children?.map((child) => child.to)).toEqual(['/coupons', '/combos', '/offer-popup', '/carts', '/stock-alerts', '/autoship']);
+    expect(marketing?.children?.map((child) => child.to)).toEqual(['/coupons', '/combos', '/offer-popup', '/carts', '/stock-alerts', '/autoship', '/newsletter']);
   });
 });

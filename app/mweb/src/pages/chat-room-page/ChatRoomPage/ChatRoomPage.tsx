@@ -96,7 +96,7 @@ export default function ChatRoomPage({ kind = 'POD' }: Readonly<{ kind?: ChatRoo
     <Stack data-testid="chat-room-screen" sx={{ height: '100%', minHeight: 0, mx: { xs: -1.25, sm: -2 } }}>
       <ChatRoomHeader
         title={room.title}
-        messageCount={messages.length}
+        isClub={!isPod}
         onBack={goBack}
         onOpenPod={openLinked}
         actions={<ChatMuteMenu muted={mute.muted} mutedUntil={mute.mutedUntil} busy={mute.busy} onChoose={mute.choose} />}

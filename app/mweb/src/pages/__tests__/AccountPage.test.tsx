@@ -35,24 +35,26 @@ vi.mock('../../utils/dateFormat', () => ({
 
 // ---- child component stubs (so they don't fire their own queries) -------
 vi.mock('../account-page/AccountProfileHeader', () => ({
-  default: ({ onEdit, onLogout }: { onEdit: () => void; onLogout: () => void }) => (
+  default: ({ onEdit, onChanged }: { onEdit: () => void; onChanged: () => void }) => (
     <div>
       <button onClick={onEdit}>stub-edit</button>
-      <button onClick={onLogout}>stub-logout</button>
+      <button onClick={onChanged}>stub-photo</button>
     </div>
   ),
 }));
 
 vi.mock('../account-page/AccountInfoRow', () => ({
-  default: ({ label, value }: { label: string; value: string }) => (
-    <div>
+  default: ({ label, value, onClick }: { label: string; value: string; onClick: () => void }) => (
+    <button onClick={onClick}>
       {label}: {value}
-    </div>
+    </button>
   ),
 }));
 
 vi.mock('../account-page/CompletionMeter', () => ({
-  default: () => <div>stub-completion</div>,
+  default: ({ onFinish }: { onFinish: () => void }) => (
+    <button onClick={onFinish}>stub-completion</button>
+  ),
 }));
 
 vi.mock('../account-page/PrivacyToggleCard', () => ({
@@ -71,7 +73,7 @@ vi.mock('../account-page/SecuritySection', () => ({
 // Its own suite covers it (account-page/__tests__/BrandSocialSection.test.tsx).
 vi.mock('../account-page/BrandSocialSection', () => ({ default: () => <div>stub-brand-social</div> }));
 
-vi.mock('../account-page/LanguageSection', () => ({ default: () => <div>stub-language</div> }));
+vi.mock('../account-page/LanguageRow', () => ({ default: () => <div>stub-language</div> }));
 vi.mock('../account-page/comm-preference', () => ({ default: () => <div>stub-comm-pref</div> }));
 vi.mock('../account-page/PrivacyDataEntryCard', () => ({
   default: () => <div>stub-privacy-data</div>,
@@ -93,10 +95,6 @@ vi.mock('../account-page/EditAccountDialog', () => ({
 
 vi.mock('../account-page/account-edit', () => ({
   toDobInput: (v: string | null) => v ?? '',
-}));
-
-vi.mock('../../components/health/HealthMeter', () => ({
-  default: ({ label }: { label: string }) => <span>meter-{label}</span>,
 }));
 
 const meData = {
@@ -196,7 +194,9 @@ describe('AccountPage', () => {
     expect(screen.getByText('Location: London · LDN · UK')).toBeInTheDocument();
     expect(screen.getByText('Date of birth: fmt(1990-01-01)')).toBeInTheDocument();
     expect(screen.getByText('stub-completion')).toBeInTheDocument();
-    expect(screen.getByText('stub-security')).toBeInTheDocument();
+    expect(screen.getByText('stub-language')).toBeInTheDocument();
+    // The longer settings open from their rows.
+    expect(screen.queryByText('stub-security')).not.toBeInTheDocument();
     expect(screen.getByText('stub-brand-social')).toBeInTheDocument();
   });
 
@@ -217,45 +217,42 @@ describe('AccountPage', () => {
     expect(screen.queryByText(/Account Health/)).not.toBeInTheDocument();
   });
 
-  it('shows the GREEN health card and opens the details when the card is pressed', async () => {
-    renderPage([healthMock(health)]);
-    expect(await screen.findByText('You’re in great shape.')).toBeInTheDocument();
-    expect(screen.getByText(/Base score: 80/)).toBeInTheDocument();
-    expect(screen.getByText(/Admin adjustment: \+5/)).toBeInTheDocument();
-    expect(screen.getByText(/1 admin remark\./)).toBeInTheDocument();
-    expect(screen.getByText('meter-Account Health')).toBeInTheDocument();
-
-    fireEvent.click(screen.getByText('You’re in great shape.'));
+  it.each([
+    ['GREEN', 'Good'],
+    ['YELLOW', 'Fair'],
+    ['RED', 'Needs attention'],
+  ])('labels the %s health band and opens the breakdown from its row', async (band, label) => {
+    renderPage([healthMock({ ...health, band } as HealthScore)]);
+    expect(await screen.findByTestId('account-health-band')).toHaveTextContent(label);
+    fireEvent.click(screen.getByTestId('account-health'));
     expect(navigateSpy).toHaveBeenCalledWith('/account/health');
   });
 
-  it('renders the YELLOW headline with no admin adjustment or remarks', async () => {
-    const yellow: HealthScore = {
-      ...health,
-      band: 'YELLOW',
-      base_score: 60,
-      delta_sum: 0,
-      total_score: 60,
-      adjustments: [],
-    };
-    renderPage([healthMock(yellow)]);
-    expect(await screen.findByText('A few things to tighten up.')).toBeInTheDocument();
-    expect(screen.queryByText(/Admin adjustment/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/admin remark/)).not.toBeInTheDocument();
+  it('shows no chip for a band it does not know', async () => {
+    renderPage([healthMock({ ...health, band: 'PURPLE' } as unknown as HealthScore)]);
+    expect(await screen.findByTestId('account-health')).toBeInTheDocument();
+    expect(screen.queryByTestId('account-health-band')).not.toBeInTheDocument();
   });
 
-  it('renders the RED headline with a negative admin adjustment', async () => {
-    const red: HealthScore = {
-      ...health,
-      band: 'RED',
-      delta_sum: -10,
-      total_score: 70,
-      adjustments: [adjustment, adjustment],
-    };
-    renderPage([healthMock(red)]);
-    expect(await screen.findByText('Needs attention.')).toBeInTheDocument();
-    expect(screen.getByText(/Admin adjustment: -10/)).toBeInTheDocument();
-    expect(screen.getByText(/2 admin remarks/)).toBeInTheDocument();
+  it.each([
+    ['settings-attendee-name', 'stub-attendee-name'],
+    ['settings-connected', 'stub-connected'],
+    ['settings-security', 'stub-security'],
+  ])('opens %s in a sheet and closes it', async (row, content) => {
+    renderPage([healthMock(health)]);
+    fireEvent.click(await screen.findByTestId(row));
+    expect(await screen.findByText(content)).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId(`${row}-sheet-close`));
+    await waitFor(() => expect(screen.queryByText(content)).not.toBeInTheDocument());
+  });
+
+  it('opens the editor from a detail row and from Finish', async () => {
+    renderPage([healthMock(health)]);
+    fireEvent.click(await screen.findByText('Phone: +91 9999999999'));
+    expect(await screen.findByText('edit-dialog-open')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('stub-dialog-close'));
+    fireEvent.click(await screen.findByText('stub-completion'));
+    expect(await screen.findByText('edit-dialog-open')).toBeInTheDocument();
   });
 
   it('opens and closes the edit dialog', async () => {
@@ -280,10 +277,16 @@ describe('AccountPage', () => {
     expect(refetchSpy).toHaveBeenCalledTimes(1);
   });
 
-  it('logs out via the profile header', async () => {
+  it('logs out from the last row', async () => {
     renderPage([healthMock(health)]);
-    fireEvent.click(await screen.findByText('stub-logout'));
+    fireEvent.click(await screen.findByTestId('account-logout'));
     expect(logoutSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('re-reads the profile after a photo change', async () => {
+    renderPage([healthMock(health)]);
+    fireEvent.click(await screen.findByText('stub-photo'));
+    expect(refetchSpy).toHaveBeenCalledTimes(1);
   });
 
   it('renders the context error when the profile could not be loaded', async () => {

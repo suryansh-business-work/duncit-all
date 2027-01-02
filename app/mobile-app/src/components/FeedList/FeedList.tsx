@@ -3,6 +3,7 @@ import { FlatList } from 'react-native';
 import { Text } from 'tamagui';
 
 import { Reveal } from '@/animations/Reveal';
+import { useBarScroll } from '@/components/BottomNav';
 import { ListSkeleton } from '@/components/Skeleton';
 import { useScreenRefreshControl } from '@/components/PullToRefresh';
 import { useBottomNavSpace } from '@/hooks/useBottomNavSpace';
@@ -36,6 +37,7 @@ export function FeedList<T>({
 }: Readonly<FeedListProps<T>>) {
   const bottomSpace = useBottomNavSpace();
   const refreshControl = useScreenRefreshControl();
+  const onScroll = useBarScroll();
 
   if (isLoading && isEmpty) {
     return <ListSkeleton testID={`${testID}-loading`} />;
@@ -50,6 +52,8 @@ export function FeedList<T>({
       keyExtractor={keyExtractor}
       renderItem={({ item, index }) => renderItem(item, index)}
       refreshControl={refreshControl}
+      onScroll={onScroll}
+      scrollEventThrottle={32}
       contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: bottomSpace }}
       ListEmptyComponent={
         emptyComponent ?? (

@@ -286,6 +286,9 @@ exports:
   - 'POD_COMPLETE_LEAD_MINUTES'
   - 'splitPodsByPhase'
   - 'nothingUpcoming'
+  - 'comingUpCount'
+  - 'mapDirectionsUrl'
+  - 'isLineIcon'
   - 'withinHappeningNearbyWindow'
   - 'DEFAULT_HAPPENING_NEARBY_DAYS'
   - 'hostPodSection'
@@ -388,6 +391,10 @@ exports:
   - 'StudioEarningBar'
   - 'StudioEarnings'
   - 'StudioTrendBar'
+  - 'MEDIA_SCRIM'
+  - 'MEDIA_SCRIM_FADE'
+  - 'BAR_SHOWN'
+  - 'barAfterScroll'
   - 'STUDIO_HOMES'
   - 'studioQuickActions'
   - 'studioPathOfRoute'
@@ -445,8 +452,14 @@ exports:
   - 'EMAIL_GATED_STUDIO_MODES'
   - 'studioNeedsVerifiedEmail'
   - 'STUDIO_EMAIL_GATE_KEYS'
-  - 'studioSwitchOrder'
+  - 'studioSwitcherRows'
   - 'STUDIO_HINT_KEY'
+  - 'profilePostColumns'
+  - 'ProfilePostTile'
+  - 'PROFILE_PAST_PREVIEW'
+  - 'profilePodTimeline'
+  - 'seatFill'
+  - 'ProfilePodTimeline'
   - 'VENUE_POD_PHASES'
   - 'venuePodPhase'
   - 'podsByPhase'
@@ -1214,12 +1227,12 @@ The Studio role switcher (mWeb and native). The sidebar lists the account's stud
 | --- | --- | --- |
 | `heldStudioModes` | `(roles, access?) => PartnerStudioMode[]` | The partner roles the switcher offers, in switcher order (`HOST`, `VENUE`, `ECOMM`, `CLUB`) — only the ones held, and never `ECOMM` while `access.products` is off. One entry means no switcher is drawn. |
 | `studioModeFor` | `(mode, roles, access?) => PartnerStudioMode \| null` | The role the Studio opens on: the remembered mode while it is still held, otherwise the first held role. `null` without a partner role. |
-| `studioSwitchOrder` | `(mode, last, roles, access?) => PartnerStudioMode[]` | The studios the sidebar lists under the profile: the one in effect first, else the last used, then the rest in switcher order. Empty without a partner role. |
-| `STUDIO_HINT_KEY` | `Record<PartnerStudioMode, string>` | The line under each studio's name in that list. |
+| `studioSwitcherRows` | `(roles, access?) => StudioMode[]` | The sidebar's "Using Duncit as" list under the profile: `USER` first, then every studio held, in switcher order. Empty without a partner role. |
+| `STUDIO_HINT_KEY` | `Record<StudioMode, string>` | The line under each row's name in that list, User included. |
 | `STUDIO_ROLE_LABEL_KEY` | `Record<PartnerStudioMode, string>` | The translation key of each role's short name on the switcher (Host, Venue, Brand, Club Admin). |
 
 ```ts
-import { heldStudioModes, studioModeFor, studioSwitchOrder } from '@duncit/utils';
+import { heldStudioModes, studioModeFor, studioSwitcherRows } from '@duncit/utils';
 
 const roles = ['VENUE_OWNER', 'ECOMM_MANAGER'];
 
@@ -1227,8 +1240,8 @@ heldStudioModes(roles);                       // ['VENUE', 'ECOMM']
 heldStudioModes(roles, { products: false });  // ['VENUE'] — one role, so no switcher
 studioModeFor('USER', roles);                 // 'VENUE' — first held role
 studioModeFor('ECOMM', roles);                // 'ECOMM' — the remembered role
-studioSwitchOrder('USER', 'ECOMM', roles);     // ['ECOMM', 'VENUE'] — the last used one leads
-studioSwitchOrder('USER', null, []);          // [] — a consumer has no studios
+studioSwitcherRows(roles);                    // ['USER', 'VENUE', 'ECOMM']
+studioSwitcherRows([]);                       // [] — a consumer has nothing to switch
 ```
 
 The Host, Venue and Club Admin studios stay shut until the account's email is verified. Both apps check this when someone opens the Studio, switches role, or lands on an Options page, and show the "verify your email first" message instead.
@@ -2051,6 +2064,9 @@ rails can never place the same pod differently.
 | `splitPodsByPhase` | `(pods, now = Date.now()) => { upcoming, ongoing, previous }` | One pass, one clock read, so the three rails cannot disagree at a boundary. |
 | `withinHappeningNearbyWindow` | `(pods, days, now = Date.now()) => pods` | The Home "Happening nearby" rail and page: upcoming pods starting within the next `days` days (admin-set in Pods > Pod Settings, `DEFAULT_HAPPENING_NEARBY_DAYS` = 7 until it loads). A pod with no usable start is left out. |
 | `nothingUpcoming` | `(pods, now = Date.now()) => boolean` | True when every pod is PREVIOUS, or there are none — the cue a host's or venue's page reads to offer "Request an event" (mWeb + native). |
+| `comingUpCount` | `(pods, now = Date.now()) => number` | Pods still upcoming or running — the "N pods coming up" line on the venue page (mWeb + native). |
+| `mapDirectionsUrl` | `(query) => string` | Google Maps directions to `lat,lng` or a written address. |
+| `isLineIcon` | `(url) => boolean` | True for the catalogue's one-colour line icons, which both apps paint in the theme's colour. |
 | `canCompletePod` | `(pod, now = Date.now()) => boolean` | True from `POD_COMPLETE_LEAD_MINUTES` before the end onwards, and never before the start (even on a pod shorter than the lead). Completion settles the payout off the seats scanned in, so Host Studio keeps the row greyed until then, saying when it opens. The server refuses an earlier host completion with the same rule. |
 | `POD_COMPLETE_LEAD_MINUTES` | `number` | 15 — how long before a pod's end its host may complete it. Mirrored on the server in `pod.lifecycle.ts`. |
 | `POD_SCAN_LEAD_MINUTES` | `number` | 15 — how long before the start a pod's door opens to the host's scanner. |
@@ -2076,6 +2092,18 @@ app share these derivations and keep their own MUI / Tamagui rows (rules 27 + 40
 | `isDraftExpiringSoon` | `(draft, now = Date.now()) => boolean` | Inside the warning window — the one rule behind both the promotion and the highlight. |
 | `draftHoursLeft` | `(draft, now = Date.now()) => number` | Whole hours left, floored at 0. `0` means the last hour, not "already gone". |
 | `splitDraftsByExpiry` | `(drafts, now = Date.now()) => { expiring, rest }` | `expiring` soonest-first; `rest` keeps the server order. |
+
+### Pod cover shape — `cover-image`
+
+Every box that shows a pod's photo is 16:9, the shape Create Pod, Edit pod and
+Resubmit crop to. A photo of another shape is shown whole (`contain`) over a soft
+copy of itself, never cut.
+
+| Export | Signature | Use |
+| --- | --- | --- |
+| `POD_COVER_RATIO` | `16 / 9` | `aspectRatio` of a pod photo box. |
+| `podCoverHeight` | `(width, max?) => number` | The box's height for a width, optionally capped. |
+| `POD_HERO_MAX_HEIGHT` | `480` | The cap of the pod page's header on a tablet, fold or desktop. |
 
 ### Draft autosave — `pod-draft-autosave`
 
@@ -4409,6 +4437,40 @@ list that was already searched and sorted stays that way. A city with no clubs g
 and a club whose `location_id` is not among the locations is left out of the city cards. The
 no-area group (`locality: ''`) always comes last — each app labels it "Other areas".
 
+## What a Clubs list card says
+
+`pod-phase.ts` also turns the tab's one pod feed into each card's facts, so mWeb and the
+native app name the same next pod. `clubCardFacts(pods, categories)` returns the pod count per
+club, each club's soonest pod that has not ended (`nextPodByClub`), and the categories by id.
+
+```ts
+const pods = [
+  { id: 'p1', club_id: 'c1', pod_date_time: '2027-03-05T12:00:00Z' },
+  { id: 'p2', club_id: 'c1', pod_date_time: '2027-03-02T12:00:00Z' },
+  { id: 'p3', club_id: 'c1', pod_date_time: '2026-01-01T12:00:00Z', pod_end_date_time: '2026-01-01T14:00:00Z' },
+];
+const now = Date.parse('2027-03-01T00:00:00Z');
+
+nextPodByClub(pods, now).get('c1')?.id; // 'p2'
+clubCardFacts(pods, [], now).podCounts.get('c1'); // 3
+```
+
+An undated pod counts as upcoming but ranks after every dated one.
+
+## What a Venues list card says
+
+`venue-card.ts` picks the facts under a venue's name (seats, first amenity, live pods) and the
+city the list heading may name, so mWeb and the native app agree.
+
+```ts
+const t = (key: string) => key;
+venueCardFacts({ capacity: 40, amenities: ['Parking'], pod_count: 3 }, t);
+// [{ key: 'capacity', ... }, { key: 'amenity', text: 'Parking' }, { key: 'pods', ... }]
+
+sharedVenueCity([{ city: 'Lucknow' }, { city: 'Lucknow' }]); // 'Lucknow'
+sharedVenueCity([{ city: 'Lucknow' }, { city: 'Kanpur' }]); // ''
+```
+
 ## Categories grouped by super category
 
 `category-grouping.ts` decides how Search's landing grid groups the interests: one section per
@@ -5204,6 +5266,12 @@ native included — shares:
   `toFreelancerInput` (drops skills no chosen category offers). Phones go out compacted. The place
   goes out as `location_id` + `locality`, never a typed city; a gig or profile saved before the
   picker loads with no city, so its editor asks for one. Demo: **utils › gig-jobs-place-and-contact**.
+- **How a gig is drawn** (`gig-jobs-ui`) — `gigCategoryIconKey(title)` names the picture a category
+  gets (each app maps it to its own icons), `gigCategoryShortTitle` fits it under a tile,
+  `gigRolesText` puts the roles on one line ("DJ · Chef · Host +2"), and the post form's three
+  steps are `GIG_FORM_STEPS` (set up with `gigJobFormOptions`) with `gigFormStepMoves` (forward once the step's fields pass, back to
+  the step holding a refused field), `gigFormStepFields`, `gigFormStepOf`, `gigFormStepKeys` and
+  `gigFormNextKey`. Demo: **utils › gig-jobs-how-a-gig-is-drawn**.
 
 ## A venue's food menu and its QR order — `venue-food`
 
@@ -6446,9 +6514,17 @@ reads as it always did. A pod with a mandatory charge never reads plain "Free". 
 
 ## What decides the order of a list, and the coin rules — `pod-ordering`, `coin-terms`
 
-`podOrderingSections(t)` is the public "How pods are ordered" page: one section per list, the strongest reason
-first. It describes the sorting code, so a change to the order changes the words too. `coinTerms(t, place)`
+`podOrderingSections(t)` is the public "What you see first" page: one section per list, the strongest reason
+first. `podOrderingQuick(t, list)` is the short answer behind the ⓘ beside a list's title (`'pods'`,
+`'previous'`, `'search'` or `'shop'`): the sheet's title and up to three reasons, each with a `key` the app
+picks its icon from. Both describe the sorting code, so a change to the order changes the words too. `coinTerms(t, place)`
 gives the coin and round-up rules: `'checkout'` has the two that change the bill, `'coinPage'` has them all.
+
+## How to book a pod — `how-to-book`
+
+`howToBook(t)` is the public "How to book a pod" page both apps draw: four steps (`pick`, `book`, `ticket`,
+`enjoy`) and the common questions (`cancel`, `friend`). The answers state the booking rules the server keeps,
+so a change to seats, Backout or Cancel Spot changes the words too.
 
 ## A guest's Duncit feedback on a venue — `venue-feedback`
 
@@ -6505,3 +6581,120 @@ import { STUDIO_HOMES, studioHomeTabs, venueSmartFlagReader } from '@duncit/util
 studioHomeTabs(STUDIO_HOMES.VENUE.id, venueSmartFlagReader(flags)).map((tab) => tab.name);
 // → ['HomeTab', 'PosTab', 'MoreTab'] with only the counter POS on
 ```
+
+## White words over a photo — `media-scrim`
+
+The black that goes behind white words and icons over a photo or video, on mWeb and in the app. Nobody
+knows the picture beforehand, so each strength is the lightest that keeps WCAG 2.2 AA on plain white, the
+worst case. It goes behind the words alone, so the rest of the picture stays as it is.
+
+| Export | What it is for |
+| --- | --- |
+| `MEDIA_SCRIM.text` | Behind full white words: 4.5:1. A softer white does not reach it. |
+| `MEDIA_SCRIM.chip` | A chip on the scrim, one step darker than it. |
+| `MEDIA_SCRIM.control` | Behind an icon on its own: 3:1. |
+| `MEDIA_SCRIM_FADE` | How far past the words the scrim fades out, in px. |
+
+Use the ready-made block instead of drawing a gradient: `mediaScrimSx('bottom')` on mWeb
+(`src/theme/mediaScrim`), `<MediaScrim />` in the app (`src/components/MediaScrim`). Both ground the whole
+text block however tall it grows; a gradient over the photo leaves a longer name on the clear part.
+
+## A bar that leaves on scroll
+
+`barAfterScroll(state, y, max)` says whether the bar at the foot of the app is out of the way. Start from
+`BAR_SHOWN`, feed it every scroll position with the furthest the page scrolls, and keep what it returns.
+The bar leaves once the reader has moved 12px down, returns after 12px up, is always there within 24px of
+the top, and ignores a bounce past either end.
+
+```ts
+let bar = BAR_SHOWN;
+page.onscroll = () => {
+  bar = barAfterScroll(bar, page.scrollTop, page.scrollHeight - page.clientHeight);
+};
+```
+
+## Swiping between tabs — `page-swipe`
+
+`swipeDirection(dx, dy)` reads a finished drag: `'left'`, `'right'`, or null when it was shorter than
+`SWIPE_MIN_PX` or more vertical than sideways. `swipeDestination(tabs, current, direction)` says where it
+lands: the neighbouring tab in bar order, `SWIPE_MENU` past either end, null when `current` is not a tab.
+
+```ts
+const way = swipeDirection(end.x - start.x, end.y - start.y);
+const to = way && swipeDestination(['/', '/explore', '/clubs', '/venues'], pathname, way);
+```
+
+## Ask Duncit's orb — `ask-duncit-orb`
+
+The assistant's living picture, the same on both apps: a glass sphere drawn by one WebGL shader inside a
+self-contained page. mWeb shows it in a sandboxed `<iframe srcDoc>`, the native app in a see-through
+WebView, so the two cannot move differently. Its three colours come from the member's theme.
+
+| Export | What it is for |
+| --- | --- |
+| `askOrbDocument({ colors, state, halo?, still? })` | The page. `halo: false` for the small mark; `still` draws one frame per state (a device that asks for reduced motion gets this by itself). |
+| `ASK_ORB_MOTION` | How `idle`, `listen`, `think` and `write` move. |
+| `askOrbVoiceState(phase)` | The state for the microphone: listening, then thinking while the words are read. |
+| `askOrbAnswerState(answer)` | The state beside one answer (think, write, or listen while read aloud), or `null` when it is at rest. |
+| `askOrbStateScript(state)` | What the app injects to change a loaded orb; mWeb posts `{ askOrb: state }` to its frame. |
+
+```ts
+const html = askOrbDocument({ colors: { primary, brand, info }, state: 'idle' });
+const next = askOrbAnswerState({ streaming: true, hasText: false, runningStep: false, speaking: false }); // 'think'
+```
+
+A device with no WebGL shows a plain sphere in the theme colour instead.
+
+## Ask Duncit's suggestion cards — `ask-duncit-cards`
+
+`askDuncitSuggestionCard(suggestion)` says how a suggested question is drawn on the opening screen: the
+picture (`AskDuncitCardIcon`, which each app maps to its own icon set) and the copy key of the line under
+it. A question an admin wrote gets `chat` and no line.
+
+## One sender's run of chat messages — `chat-grouping`
+
+What both chat rooms need to draw bubbles the same way. The name leads a
+sender's run, their face closes it, and the corners where two of their bubbles
+meet are tighter. An offer card is never part of a run, and a new day breaks one.
+
+```ts
+import { chatBubbleCorners, chatGroupEdges, chatRoomInitials, isNewerChatLine } from '@duncit/utils';
+
+const edges = chatGroupEdges(messages, index, startsDay); // { first, last }
+const corners = chatBubbleCorners(mine, edges); // radii in px
+isNewerChatLine(message.createdAt, newestAtOpen); // only these animate in
+chatRoomInitials('Cricket Champs Indirapuram'); // 'CC', the header tile
+```
+
+## The menu's Loyalty teaser — `loyalty-teaser`
+
+The lines the closed Loyalty card cycles through on both apps. The numbers are
+the server's; a line without its number, or whose row is hidden, is left out.
+
+```ts
+import { loyaltyTeaserSlides, smallestGiftAmount, splitAround } from '@duncit/utils';
+
+const slides = loyaltyTeaserSlides({ items, coins, giftAmount: '₹500' });
+smallestGiftAmount(settings); // cheapest preset, else the minimum
+splitAround('get 50 coins', '50'); // ['get ', '50', ' coins']
+```
+
+## Profile post grid
+
+A member's own profile shows their posts as two staggered columns on mWeb and
+the native app. `profilePostColumns(posts)` deals them out left to right, newest
+first, and gives every tile its width / height `ratio`.
+
+```ts
+import { profilePostColumns } from '@duncit/utils';
+
+const [left, right] = profilePostColumns(posts); // { post, ratio }[]
+```
+
+## Profile pod timeline
+
+The Joined Pods and My Pods tabs of a profile show an Upcoming and a Past list.
+`profilePodTimeline(pods)` puts what is running or still to come first, soonest
+first, and what is over latest first. The Upcoming view previews
+`PROFILE_PAST_PREVIEW` past pods; `seatFill(taken, total)` fills the seat bar.
+

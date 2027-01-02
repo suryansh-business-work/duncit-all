@@ -13,6 +13,8 @@ export interface AppImageProps {
   /** Which part a crop keeps: the middle, or the top (faces, over a faded foot). */
   cropFrom?: 'center' | 'top';
   testID?: string;
+  /** Paints a one-colour picture in this colour. */
+  tintColor?: string;
   /** Softens the picture — a backdrop behind something else. */
   blurRadius?: number;
   /** What the image shows, localised. Omit ONLY for decoration (an avatar next
@@ -45,6 +47,7 @@ export function AppImage({
   recyclingKey,
   cropFrom = 'center',
   testID,
+  tintColor,
   blurRadius,
   accessibilityLabel,
   onError,
@@ -53,6 +56,7 @@ export function AppImage({
   return (
     <Image
       testID={testID}
+      tintColor={tintColor}
       // Named images are content: one screen-reader element with the image
       // role. Unnamed ones are decoration — skipped on native, and `alt=""` on
       // web (expo-image writes the label as the <img> alt) so a web screen

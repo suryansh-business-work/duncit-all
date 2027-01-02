@@ -5,6 +5,7 @@ import { layout } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { IconDisc } from '@/studio/components/IconDisc';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
 
@@ -36,7 +37,7 @@ export function StudioOptionRow({
   onPress,
   testID,
 }: Readonly<Props>) {
-  const { color: ink, muted } = useThemeColors();
+  const { muted } = useThemeColors();
   return (
     <XStack alignItems="center" minHeight={layout.menuRowMinHeight}>
       <XStack
@@ -55,21 +56,12 @@ export function StudioOptionRow({
         paddingRight={onInfo ? 4 : 16}
         paddingVertical={12}
       >
-        <YStack
-          width={40}
-          height={40}
-          borderRadius={20}
-          alignItems="center"
-          justifyContent="center"
-          backgroundColor="$soft"
-        >
-          <MaterialIcons name={icon} size={20} color={ink} />
-        </YStack>
+        <IconDisc name={icon} />
         <YStack flex={1} minWidth={0} gap={2}>
-          <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
+          <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={2}>
             {title}
           </Text>
-          <Text fontSize={13} color="$muted" numberOfLines={1}>
+          <Text fontSize={13} color="$muted" numberOfLines={2}>
             {hint}
           </Text>
         </YStack>

@@ -14,6 +14,10 @@ const BOTTOM_NAV_HEIGHT = 'var(--duncit-bottom-nav-height, 64px)';
 /** Ask Duncit: a new chat, or one with its own address. */
 const isAskDuncitRoute = (pathname: string) => /^\/ask-duncit(\/|$)/.test(pathname);
 
+/** The menu and Ask Duncit carry their own title bar and take the whole screen:
+ * no app header and no bottom bar. */
+export const ownsScreen = (pathname: string): boolean => pathname === '/menu' || pathname === '/menu/' || isAskDuncitRoute(pathname);
+
 /** What tells one page from another for the page wrapper's key. A new Ask Duncit
  * chat gets its address with the first answer: it is the same page, and a fresh
  * one there threw away the answer that had begun to stream. */

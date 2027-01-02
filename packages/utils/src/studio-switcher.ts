@@ -72,8 +72,9 @@ export const STUDIO_EMAIL_GATE_KEYS = {
   dismiss: 'mweb.studioOptions.emailGateDismiss',
 } as const;
 
-/** The line under each studio's name in the sidebar's switcher. */
-export const STUDIO_HINT_KEY: Readonly<Record<PartnerStudioMode, string>> = {
+/** The line under each row's name in the sidebar's switcher. */
+export const STUDIO_HINT_KEY: Readonly<Record<StudioMode, string>> = {
+  USER: 'mweb.studioMode.userHint',
   HOST: 'mweb.studioMode.hostHint',
   VENUE: 'mweb.studioMode.venueHint',
   ECOMM: 'mweb.studioMode.ecommHint',
@@ -81,18 +82,10 @@ export const STUDIO_HINT_KEY: Readonly<Record<PartnerStudioMode, string>> = {
 };
 
 /**
- * The studios the sidebar lists under the profile, in order: the one in effect,
- * else the one used last, else the first held; then the others in switcher
- * order. Closed, the list shows the first and "Show more". Empty without a
- * partner role.
+ * The sidebar's "Using Duncit as" list: User first, then every studio held, in
+ * switcher order. Empty without a partner role — there is nothing to switch.
  */
-export function studioSwitchOrder(
-  mode: StudioMode,
-  last: PartnerStudioMode | null,
-  roles: readonly string[],
-  access?: StudioModeAccess,
-): PartnerStudioMode[] {
+export function studioSwitcherRows(roles: readonly string[], access?: StudioModeAccess): StudioMode[] {
   const held = heldStudioModes(roles, access);
-  const first = held.find((entry) => entry === mode) ?? held.find((entry) => entry === last);
-  return first ? [first, ...held.filter((entry) => entry !== first)] : held;
+  return held.length > 0 ? ['USER', ...held] : [];
 }

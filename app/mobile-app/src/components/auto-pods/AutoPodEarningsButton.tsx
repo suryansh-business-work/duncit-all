@@ -1,5 +1,5 @@
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack } from 'tamagui';
+import { XStack } from 'tamagui';
 import type { AutoPodLabels, AutoPodRow } from '@duncit/utils';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -12,12 +12,11 @@ interface Props {
 }
 
 /**
- * "View Potential Earnings" — the one control that opens a card's calculator,
- * sitting under the card's details so it reads as part of the same block.
+ * "View Potential Earnings" — the calculator icon beside a card's earnings line.
  * The Tamagui twin of `@duncit/auto-pods`' `AutoPodEarningsButton` (rule 27).
  */
 export function AutoPodEarningsButton({ labels, onPress, testID }: Readonly<Props>) {
-  const { primary, accent } = useThemeColors();
+  const { primary } = useThemeColors();
   return (
     <XStack
       testID={testID}
@@ -25,16 +24,15 @@ export function AutoPodEarningsButton({ labels, onPress, testID }: Readonly<Prop
       role="button"
       aria-label={labels.viewEarningsCta}
       onPress={onPress}
-      alignSelf="flex-start"
       alignItems="center"
-      gap={6}
-      height={36}
+      justifyContent="center"
+      width={44}
+      height={44}
+      borderRadius={999}
+      backgroundColor="$primarySoft"
       pressStyle={PRESS_STYLE.inline}
     >
-      <MaterialIcons name="insights" size={16} color={primary} />
-      <Text fontSize={13} fontWeight="600" color={accent}>
-        {labels.viewEarningsCta}
-      </Text>
+      <MaterialIcons name="calculate" size={22} color={primary} />
     </XStack>
   );
 }
@@ -45,11 +43,14 @@ export function AutoPodEarningsButton({ labels, onPress, testID }: Readonly<Prop
  * testID it carries — is written once here rather than inline per screen.
  */
 export function autoPodEarningsRenderer(labels: AutoPodLabels, open: (row: AutoPodRow) => void) {
-  return function renderEarningsAction(row: AutoPodRow) {
+  return function renderEarningsAction(row: AutoPodRow, dismiss: () => void) {
     return (
       <AutoPodEarningsButton
         labels={labels}
-        onPress={() => open(row)}
+        onPress={() => {
+          dismiss();
+          open(row);
+        }}
         testID={`auto-pod-view-earnings-${row.id}`}
       />
     );

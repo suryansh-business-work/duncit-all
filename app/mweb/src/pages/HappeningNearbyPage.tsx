@@ -35,6 +35,7 @@ export default function HappeningNearbyPage({
 
   return (
     <PodListPage
+      list="pods"
       title={t('mweb.home.happeningNearbyTitle')}
       pods={nearbyPods}
       ads={ads}

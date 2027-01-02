@@ -1,4 +1,4 @@
-import { XStack } from 'tamagui';
+import { XStack, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 
@@ -20,22 +20,26 @@ export function RespondButtons({
 }: Readonly<Props>) {
   return (
     <XStack gap={8} testID={testID}>
-      <DuncitButton
-        testID={`${testID}-accept`}
-        label={acceptLabel}
-        onPress={() => onAnswer(true)}
-        size="sm"
-        disabled={busy}
-      />
-      <DuncitButton
-        testID={`${testID}-decline`}
-        label={declineLabel}
-        onPress={() => onAnswer(false)}
-        size="sm"
-        variant="outline"
-        tone="danger"
-        disabled={busy}
-      />
+      <YStack flex={1}>
+        <DuncitButton
+          testID={`${testID}-decline`}
+          label={declineLabel}
+          onPress={() => onAnswer(false)}
+          variant="outline"
+          tone="neutral"
+          disabled={busy}
+          fullWidth
+        />
+      </YStack>
+      <YStack flex={1}>
+        <DuncitButton
+          testID={`${testID}-accept`}
+          label={acceptLabel}
+          onPress={() => onAnswer(true)}
+          disabled={busy}
+          fullWidth
+        />
+      </YStack>
     </XStack>
   );
 }

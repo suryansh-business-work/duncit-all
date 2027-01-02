@@ -1,4 +1,3 @@
-import { Image } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
@@ -9,13 +8,12 @@ import {
   badgeProgressPercent,
   type BadgeCondition,
 } from '@duncit/utils';
+import { BadgeArt } from '@/components/badges/BadgeArt';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { formatDate } from '@/utils/date-format';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { BadgeRowShape } from './types';
-
-const ART_STYLE = { width: 64, height: 64, borderRadius: 32 };
 
 /**
  * One badge as a tile: the artwork, what the badge is, the GOAL it asks for,
@@ -41,25 +39,7 @@ export function BadgeProgressCard({ row }: Readonly<{ row: BadgeRowShape }>) {
   return (
     <SurfaceCard testID={`badge-card-${badge.id}`} flex={1} gap={8} alignItems="center">
       <YStack opacity={row.achieved ? 1 : 0.55}>
-        {badge.image_url ? (
-          <Image
-            source={{ uri: badge.image_url }}
-            style={ART_STYLE}
-            accessible={false}
-            accessibilityIgnoresInvertColors
-          />
-        ) : (
-          <YStack
-            width={64}
-            height={64}
-            borderRadius={32}
-            alignItems="center"
-            justifyContent="center"
-            backgroundColor="$soft"
-          >
-            <MaterialIcons name="emoji-events" size={30} color={row.achieved ? accent : muted} />
-          </YStack>
-        )}
+        <BadgeArt uri={badge.image_url} width={64} iconColor={row.achieved ? accent : muted} />
       </YStack>
       <Text role="heading" fontSize={13} fontWeight="600" color="$color" textAlign="center">
         {badge.title}

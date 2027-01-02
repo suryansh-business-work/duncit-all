@@ -36,7 +36,14 @@ function Breakdown({
 }: Readonly<{ title: string; rows: PublicPageBreakdown[]; testID: string }>) {
   if (rows.length === 0) return null;
   return (
-    <YStack testID={testID} gap={6}>
+    <YStack
+      testID={testID}
+      gap={6}
+      padding={14}
+      borderRadius={16}
+      borderWidth={1}
+      borderColor="$cardBorder"
+    >
       <Text role="heading" fontSize={13} fontWeight="600" color="$muted">
         {title}
       </Text>
@@ -72,19 +79,14 @@ export function PublicPageStatsPanel({
 
   return (
     <YStack testID="public-page-stats" gap={12}>
-      <XStack alignItems="center" justifyContent="space-between" gap={8}>
-        <Text role="heading" fontSize={16} fontWeight="600" color="$color">
-          {t('publicPage.stats.title')}
-        </Text>
-        {refreshing ? (
-          <Spinner
-            testID="public-page-stats-loading"
-            role="progressbar"
-            aria-label={t('mweb.a11y.loading')}
-            color="$primary"
-          />
-        ) : null}
-      </XStack>
+      {refreshing ? (
+        <Spinner
+          testID="public-page-stats-loading"
+          role="progressbar"
+          aria-label={t('mweb.a11y.loading')}
+          color="$primary"
+        />
+      ) : null}
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}

@@ -6,6 +6,7 @@ import { mergeSx } from '@duncit/ui';
 import { imageSourceUrl } from '@duncit/utils';
 
 import { STORE_FALLBACK_ICONS } from '../fallback-icons';
+import { isPetArt } from '../lib/petArt';
 import { withMotion } from '../theme/motion';
 import { STORE_TOKENS as T } from '../theme/tokens';
 
@@ -28,6 +29,16 @@ const PENDING_SX = {
   opacity: 0.6,
   ...withMotion({ '@keyframes picturePending': { '50%': { opacity: 0.25 } }, animation: 'picturePending 1.4s ease-in-out infinite' }),
 } as const;
+
+/**
+ * A pet picture breathes a little. It grows from its feet and never past its
+ * own box, so no ear or face is ever cut off.
+ */
+const BREATHING_SX = withMotion({
+  '@keyframes petBreathing': { '0%, 100%': { transform: 'scale(0.975)' }, '50%': { transform: 'scale(1)' } },
+  animation: 'petBreathing 5s ease-in-out infinite',
+  transformOrigin: '50% 100%',
+});
 
 /**
  * A catalogue image: resized by the CDN to the width it paints at, lazy by
@@ -67,8 +78,9 @@ export function StoreImage({ src, alt, width, height, eager = false, className, 
         setPending(false);
         setFailedSrc(src);
       }}
+      data-lively={isPetArt(src) || undefined}
       sx={mergeSx(mergeSx(
-        { display: 'block', width: '100%', height: 'auto', aspectRatio: `${width} / ${height}`, objectFit: 'contain', transition: 'opacity 260ms ease' },
+        { display: 'block', width: '100%', height: 'auto', aspectRatio: `${width} / ${height}`, objectFit: 'contain', transition: 'opacity 260ms ease', ...(isPetArt(src) ? BREATHING_SX : {}) },
         sx,
       ), pending ? PENDING_SX : {})}
     />

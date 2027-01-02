@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { DuncitRoundButton } from '@duncit/buttons';
 import { useTranslation } from '../i18n/useTranslation';
@@ -8,6 +8,8 @@ interface Props {
   title: string;
   /** Renders the 40px round back button before the title (inner pages). */
   onBack?: () => void;
+  /** Sits right after the title's words (an ⓘ about the page). */
+  titleAfter?: ReactNode;
   /** Optional right-hand slot (a chip or a round action). */
   right?: ReactNode;
   /** The page's own id; `-back` and `-title` hang off it, as on native StackScreen. */
@@ -29,7 +31,7 @@ const BACK_SX = {
  * back button with a 17/600 title, the same bar the native StackScreen draws.
  * No subtitles under it.
  */
-export default function PageHeader({ title, onBack, right, testId = 'page-header' }: Readonly<Props>) {
+export default function PageHeader({ title, onBack, titleAfter, right, testId = 'page-header' }: Readonly<Props>) {
   const { t } = useTranslation();
   const fontSize = onBack ? '1.0625rem' : '1.25rem';
   return (
@@ -39,9 +41,10 @@ export default function PageHeader({ title, onBack, right, testId = 'page-header
           <ArrowBackIcon />
         </DuncitRoundButton>
       ) : null}
-      <Typography data-testid={`${testId}-title`} component="h1" noWrap sx={{ flex: 1, minWidth: 0, fontSize, fontWeight: 600 }}>
+      <Typography data-testid={`${testId}-title`} component="h1" noWrap sx={{ flex: titleAfter ? '0 1 auto' : 1, minWidth: 0, fontSize, fontWeight: 600 }}>
         {title}
       </Typography>
+      {titleAfter ? <Box sx={{ flex: 1, display: 'flex' }}>{titleAfter}</Box> : null}
       {right}
     </Stack>
   );

@@ -45,6 +45,8 @@ interface Props {
   pickerTitle?: string;
   /** Crop preset every library image is cut to; the pod cover passes its shape. */
   cropKey?: string;
+  /** `button`: one full-width button that carries the label, not the dashed tile. */
+  appearance?: 'button';
 }
 
 /** Pod media — upload from the library into a thumbnail list (URLs serialize
@@ -61,7 +63,9 @@ export function MediaUploadField({
   deviceOnly = false,
   pickerTitle,
   cropKey,
+  appearance,
 }: Readonly<Props>) {
+  const asButton = appearance === 'button';
   const { muted, primary } = useThemeColors();
   const { t } = useTranslation();
   const fieldLabel = label ?? t('mweb.createPod.coverImageLabel');
@@ -96,11 +100,12 @@ export function MediaUploadField({
   return (
     <YStack gap={8}>
       <XStack gap={8} alignItems="center" flexWrap="wrap">
-        <FieldLabel label={fieldLabel} required={required} testID="media" />
+        {asButton ? null : <FieldLabel label={fieldLabel} required={required} testID="media" />}
         <AiMonitoringChip testID="media-ai-monitoring" />
       </XStack>
       {urls.length > 0 ? <MediaThumbs urls={urls} muted={muted} onRemove={removeUrl} /> : null}
       <MediaAddTile
+        buttonLabel={asButton ? fieldLabel : undefined}
         busy={busy}
         full={full}
         maxImages={maxImages}

@@ -55,8 +55,6 @@ export const UI_MOTION = {
 export const UI_SIZE = {
   /** The search field. */
   control: 56,
-  /** The super-category switch (For You / For Your Pet): compact, still a 44px tap. */
-  segmented: 44,
   /** A pill call-to-action inside a card. */
   cta: 40,
   /** A round header action (bell, avatar). */

@@ -3,30 +3,29 @@ import type { ScrollView as RNScrollView } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
 import { AppBackground } from '@/components/AppBackground';
 import { EmailVerificationSection } from '@/components/account';
 import { useGoBack } from '@/hooks/useGoBack';
 import { ProfileBadgesStrip } from '@/components/badges';
 import { ProfileHeader } from '@/components/profile/ProfileHeader';
-import { ProfilePanels } from '@/components/profile/ProfilePanels';
+import { AddPostFab } from '@/components/profile/AddPostFab';
+import { ProfileShortcuts } from '@/components/profile/ProfileShortcuts';
+import { ProfileTopBar } from '@/components/profile/ProfileTopBar';
 import { ProfilePostsGrid } from '@/components/profile/ProfilePostsGrid';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { useProfile } from '@/hooks/useProfile';
 import { useProfilePostUpload } from '@/hooks/useProfilePostUpload';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { useTranslation } from '@/hooks/useTranslation';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 import { ProfilePodsPanel } from '@/components/profile/ProfilePodsPanel';
 import { ProfileTabs, type ProfileTab } from '@/components/profile/ProfileTabs';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 
-/** Profile — identity header, links/pet panels, host/venue shortcuts and the
- * user's posts grid. RN port of mWeb's ProfilePage (core). */
+/** Profile — identity header, badges, shortcuts, then the tabs (which stay put
+ * once reached) over the posts grid or pod lists. Twin of mWeb's ProfilePage. */
 export function ProfileScreen() {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -45,7 +44,6 @@ export function ProfileScreen() {
     if (!jumpToVerify || verifyY === null) return;
     scrollRef.current?.scrollTo({ y: Math.max(0, verifyY - 12), animated: true });
   }, [jumpToVerify, verifyY]);
-  const { color: ink } = useThemeColors();
   const { uploading, pickAndPost } = useProfilePostUpload();
   const isHost = me?.roles.includes('HOST') ?? false;
   const isVenue = me?.roles.includes('VENUE_OWNER') ?? false;
@@ -56,48 +54,69 @@ export function ProfileScreen() {
     await refetch();
   };
 
+  const openHost = () => navigation.navigate(isHost ? 'HostManage' : 'BecomeHost');
+  const openVenue = () => navigation.navigate(isVenue ? 'VenueManage' : 'RegisterVenue');
+
   const body = me ? (
-    <RefreshScrollView ref={scrollRef} flex={1} contentContainerStyle={{ paddingBottom: 24 }}>
-      <ProfileHeader me={me} onChanged={() => fireAndForget(refetch())} />
-      {/* Directly under the followers / following row in the header — the
-          badges the member has actually earned, with the full catalogue one
-          tap away on the Badges screen. */}
-      <ProfileBadgesStrip />
-      <YStack
-        paddingHorizontal={16}
-        paddingTop={16}
-        paddingBottom={4}
-        onLayout={(e) => setVerifyY(e.nativeEvent.layout.y)}
+    <YStack flex={1}>
+      {/* The tabs are the second child — the one that sticks. */}
+      <RefreshScrollView
+        ref={scrollRef}
+        flex={1}
+        stickyHeaderIndices={[1]}
+        contentContainerStyle={{ paddingBottom: 24 }}
       >
-        <EmailVerificationSection
-          email={me.email}
-          verified={!!me.is_email_verified}
-          autoSend={jumpToVerify}
-          onVerified={() => fireAndForget(refetch())}
-        />
-      </YStack>
-      <ProfilePanels
-        me={me}
-        onOpenHost={() => navigation.navigate(isHost ? 'HostManage' : 'BecomeHost')}
-        onOpenVenue={() => navigation.navigate(isVenue ? 'VenueManage' : 'RegisterVenue')}
-      />
-      <ProfileTabs value={tab} onChange={setTab} isHost={isHost} isOwner />
+        <YStack>
+          <ProfileHeader
+            me={me}
+            postsCount={posts.length}
+            onEdit={() => navigation.navigate('Account')}
+            onChanged={() => fireAndForget(refetch())}
+          />
+          {/* The badges the member has actually earned, with the full catalogue
+              one tap away on the Badges screen. */}
+          <ProfileBadgesStrip />
+          <ProfileShortcuts me={me} onOpenHost={openHost} onOpenVenue={openVenue} />
+          <YStack
+            testID="profile-verify-anchor"
+            paddingHorizontal={16}
+            paddingTop={me.is_email_verified ? 0 : 24}
+            onLayout={(e) => setVerifyY(e.nativeEvent.layout.y)}
+          >
+            <EmailVerificationSection
+              email={me.email}
+              verified={!!me.is_email_verified}
+              autoSend={jumpToVerify}
+              onVerified={() => fireAndForget(refetch())}
+            />
+          </YStack>
+          <YStack height={24} />
+        </YStack>
+        <ProfileTabs value={tab} onChange={setTab} isHost={isHost} isOwner />
+        <YStack>
+          {tab === 'posts' ? (
+            <ProfilePostsGrid
+              posts={posts}
+              meId={me.user_id}
+              onChanged={() => fireAndForget(refetch())}
+              onAddPost={() => fireAndForget(addPost())}
+              uploading={uploading}
+            />
+          ) : null}
+          {tab === 'joined' ? <ProfilePodsPanel userId={me.user_id} kind="joined" /> : null}
+          {tab === 'hosted' && isHost ? (
+            <ProfilePodsPanel userId={me.user_id} kind="hosted" />
+          ) : null}
+        </YStack>
+      </RefreshScrollView>
       {tab === 'posts' ? (
-        <ProfilePostsGrid
-          posts={posts}
-          meId={me.user_id}
-          onChanged={() => fireAndForget(refetch())}
-          onAddPost={() => fireAndForget(addPost())}
-          uploading={uploading}
-        />
+        <AddPostFab uploading={uploading} onPress={() => fireAndForget(addPost())} />
       ) : null}
-      {tab === 'joined' ? <ProfilePodsPanel userId={me.user_id} kind="joined" /> : null}
-      {tab === 'hosted' && isHost ? <ProfilePodsPanel userId={me.user_id} kind="hosted" /> : null}
-    </RefreshScrollView>
+    </YStack>
   ) : (
     <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
       <Text testID="profile-error" role="alert" color="$muted">
-        Could not load your profile.
+        {t('mweb.profile.loadError')}
       </Text>
     </YStack>
   );
@@ -109,54 +128,11 @@ export function ProfileScreen() {
           edge-to-edge window would otherwise clip the last row of the grid
           behind the Android navigation bar. */}
       <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
-        <XStack alignItems="center" gap={8} paddingHorizontal={16} paddingVertical={8}>
-          <XStack
-            testID="profile-back"
-            role="button"
-            aria-label={t('mweb.common.goBack')}
-            tabIndex={0}
-            hitSlop={2}
-            onPress={goBack}
-            width={40}
-            height={40}
-            alignItems="center"
-            justifyContent="center"
-            borderRadius={20}
-            backgroundColor="$surface"
-            pressStyle={PRESS_STYLE.ghost}
-          >
-            <MaterialIcons name="arrow-back" size={22} color={ink} />
-          </XStack>
-          <Text
-            testID="profile-title"
-            role="heading"
-            flex={1}
-            fontSize={17}
-            fontWeight="600"
-            color="$color"
-            textAlign="center"
-          >
-            Profile
-          </Text>
-          <XStack
-            testID="profile-settings"
-            role="button"
-            aria-label={t('mweb.profile.profileSettings')}
-            tabIndex={0}
-            hitSlop={2}
-            onPress={() => navigation.navigate('Account')}
-            width={40}
-            height={40}
-            alignItems="center"
-            justifyContent="center"
-            borderRadius={20}
-            backgroundColor="$surface"
-            pressStyle={PRESS_STYLE.ghost}
-          >
-            <MaterialIcons name="settings" size={22} color={ink} />
-          </XStack>
-        </XStack>
-
+        <ProfileTopBar
+          username={me?.username ?? null}
+          onBack={goBack}
+          onSettings={() => navigation.navigate('Account')}
+        />
         {isLoading && !me ? <DetailSkeleton testID="profile-loading" /> : body}
       </SafeAreaView>
     </YStack>

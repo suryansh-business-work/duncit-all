@@ -1,12 +1,13 @@
 import { useState, type ReactNode } from 'react';
 import { Link as RouterLink } from 'react-router';
-import { Alert, Chip, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Badge, Box, CircularProgress, IconButton, Stack, Typography } from '@mui/material';
 import FilterListRoundedIcon from '@mui/icons-material/FilterListRounded';
 import AddIcon from '@mui/icons-material/Add';
 import { DuncitButton } from '@duncit/buttons';
 import { DuncitTabs, useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import { HOST_POD_TABS, activeHostPodFilterCount, hostPodTab, type HostPodPage } from '@duncit/utils';
 import HostPodActionsBridge from '../host-manage-page/HostPodActionsBridge';
+import GroupLabel from '../host-manage-page/GroupLabel';
 import RowGroup from '../host-manage-page/RowGroup';
 import type { HostPodRowActions } from '../host-manage-page/hostPodRowActions';
 import StudioSearchField from '../studio-options/StudioSearchField';
@@ -24,10 +25,31 @@ interface Props {
   renderRow: (pod: HostPodsPageRow, actions: HostPodRowActions) => ReactNode;
   /** Shown above the tabs (the commission banner, the autosaved drafts). */
   before?: ReactNode;
+  /** Requested and Draft Pods keep Create a Pod under the list, quietly. */
+  createAtEnd?: boolean;
+}
+
+/** Create a Pod, full width: the primary action on top, or quietly under a list. */
+function CreatePodButton({ testId, variant }: Readonly<{ testId: string; variant: 'contained' | 'outlined' }>) {
+  const { t } = useTranslation();
+  return (
+    <DuncitButton
+      component={RouterLink}
+      to="/create-pod"
+      variant={variant}
+      color={variant === 'outlined' ? 'inherit' : 'primary'}
+      size="large"
+      fullWidth
+      startIcon={<AddIcon />}
+      data-testid={`${testId}-create`}
+    >
+      {t('mweb.hostManage.createAPod')}
+    </DuncitButton>
+  );
 }
 
 /** The tabs and list of one Host Studio pod page, inside the shared actions provider. */
-function PodsTabBody({ page, testId, renderRow, before }: Readonly<Omit<Props, 'titleKey'>>) {
+function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<Omit<Props, 'titleKey'>>) {
   const { t } = useTranslation();
   const tabs = HOST_POD_TABS[page];
   const items: DuncitTabItem<string>[] = tabs.map((tab) => ({ value: tab.key, label: t(tab.labelKey), testId: `${testId}-tab-${tab.key}` }));
@@ -66,35 +88,43 @@ function PodsTabBody({ page, testId, renderRow, before }: Readonly<Omit<Props, '
       </Stack>
     );
   } else {
-    body = list.rows.map((pod) => renderRow(pod, rowProps(pod)));
+    // One card per pod.
+    body = list.rows.map((pod) => <RowGroup key={pod.id}>{renderRow(pod, rowProps(pod))}</RowGroup>);
   }
+  const listed = !list.loading && !list.errorMessage && list.rows.length > 0;
+  // The empty state already offers to create one.
+  const empty = !list.loading && !list.errorMessage && list.rows.length === 0;
 
   return (
     <Stack spacing={2}>
       {before}
-      {tabs.length > 1 ? <DuncitTabs {...state} items={counted} idPrefix={testId} aria-label={t('studioMenu.pods.searchLabel')} searchable={false} /> : null}
-      <StudioSearchField value={list.search} onChange={list.setSearch} />
-      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-        <Typography sx={{ fontSize: 13, color: 'text.secondary' }} data-testid={`${testId}-total`}>
-          {t('studioMenu.pods.count', { vars: { count: list.total } })}
-        </Typography>
-        <Chip
-          clickable
-          icon={<FilterListRoundedIcon />}
-          label={filterCount ? t('studioMenu.pods.filterCount', { vars: { count: filterCount } }) : t('studioMenu.pods.filter')}
-          color={filterCount ? 'primary' : 'default'}
-          variant={filterCount ? 'filled' : 'outlined'}
+      {tabs.length > 1 ? (
+        <DuncitTabs {...state} items={counted} idPrefix={testId} aria-label={t('studioMenu.pods.searchLabel')} searchable={false} />
+      ) : (
+        <GroupLabel text={t(tabs[0].labelKey)} />
+      )}
+      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+        <Box sx={{ flex: 1, minWidth: 0, '& .MuiOutlinedInput-root': { borderRadius: 999, minHeight: 52, bgcolor: 'background.paper' } }}>
+          <StudioSearchField value={list.search} onChange={list.setSearch} />
+        </Box>
+        <IconButton
+          aria-label={filterCount ? t('studioMenu.pods.filterCount', { vars: { count: filterCount } }) : t('studioMenu.pods.filter')}
           onClick={() => setFiltersOpen(true)}
           data-testid={`${testId}-filters`}
-          sx={{ height: 36 }}
-        />
+          sx={{ width: 52, height: 52, border: 1, borderColor: filterCount ? 'primary.main' : 'divider', bgcolor: filterCount ? 'primary.main' : 'background.paper', color: filterCount ? 'primary.contrastText' : 'text.primary', '&:hover': { bgcolor: filterCount ? 'primary.dark' : 'action.hover' } }}
+        >
+          <Badge badgeContent={filterCount} color="secondary">
+            <FilterListRoundedIcon />
+          </Badge>
+        </IconButton>
       </Stack>
-      <RowGroup>{body}</RowGroup>
+      {listed ? <Stack spacing={1.5}>{body}</Stack> : <RowGroup>{body}</RowGroup>}
       {list.hasMore && !list.loading ? (
         <DuncitButton variant="outlined" onClick={list.showMore} data-testid={`${testId}-more`}>
           {t('studioMenu.pods.showMore')}
         </DuncitButton>
       ) : null}
+      {createAtEnd && !empty ? <CreatePodButton testId={testId} variant="outlined" /> : null}
       <HostPodFiltersSheet
         open={filtersOpen}
         initial={list.filters}
@@ -104,6 +134,9 @@ function PodsTabBody({ page, testId, renderRow, before }: Readonly<Omit<Props, '
         }}
         onClose={() => setFiltersOpen(false)}
       />
+      <Typography sx={{ fontSize: 13, color: 'text.secondary', textAlign: 'center' }} data-testid={`${testId}-total`}>
+        {t('studioMenu.pods.count', { vars: { count: list.total } })}
+      </Typography>
       {overlays}
     </Stack>
   );
@@ -114,21 +147,14 @@ function PodsTabBody({ page, testId, renderRow, before }: Readonly<Omit<Props, '
  * Pods): back + title, Create a Pod as the one primary action, its tabs with
  * their server counts, a search, the rows and an empty state with one action.
  */
-export default function HostPodsTabPage({ page, titleKey, testId, renderRow, before }: Readonly<Props>) {
+export default function HostPodsTabPage({ page, titleKey, testId, renderRow, before, createAtEnd = false }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
     <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%', py: 2 }} data-testid={testId}>
-      <StudioPageHeader
-        title={t(titleKey)}
-        back
-        action={
-          <DuncitButton component={RouterLink} to="/create-pod" variant="contained" size="small" startIcon={<AddIcon />} data-testid={`${testId}-create`}>
-            {t('mweb.hostManage.create')}
-          </DuncitButton>
-        }
-      />
+      <StudioPageHeader title={t(titleKey)} back />
+      {createAtEnd ? null : <CreatePodButton testId={testId} variant="contained" />}
       <HostPodActionsBridge>
-        <PodsTabBody page={page} testId={testId} renderRow={renderRow} before={before} />
+        <PodsTabBody page={page} testId={testId} renderRow={renderRow} before={before} createAtEnd={createAtEnd} />
       </HostPodActionsBridge>
     </Stack>
   );

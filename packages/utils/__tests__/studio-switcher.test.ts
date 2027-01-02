@@ -8,7 +8,7 @@ import {
   heldStudioModes,
   studioModeFor,
   studioNeedsVerifiedEmail,
-  studioSwitchOrder,
+  studioSwitcherRows,
 } from '../src/studio-switcher';
 
 const EVERY_ROLE = ['HOST', 'VENUE_OWNER', 'CLUB_ADMIN', 'ECOMM_MANAGER'];
@@ -94,23 +94,20 @@ describe('studioNeedsVerifiedEmail', () => {
   });
 });
 
-describe('studioSwitchOrder', () => {
-  it('leads with the studio in effect, whichever was used last', () => {
-    expect(studioSwitchOrder('VENUE', 'CLUB', EVERY_ROLE)).toEqual(['VENUE', 'HOST', 'ECOMM', 'CLUB']);
+describe('studioSwitcherRows', () => {
+  it('puts User first, then every studio held in switcher order', () => {
+    expect(studioSwitcherRows(EVERY_ROLE)).toEqual(['USER', 'HOST', 'VENUE', 'ECOMM', 'CLUB']);
+    expect(studioSwitcherRows(['HOST'])).toEqual(['USER', 'HOST']);
   });
 
-  it('leads with the last used one in User mode, else keeps the switcher order', () => {
-    expect(studioSwitchOrder('USER', 'CLUB', EVERY_ROLE)).toEqual(['CLUB', 'HOST', 'VENUE', 'ECOMM']);
-    expect(studioSwitchOrder('USER', null, EVERY_ROLE)).toEqual(['HOST', 'VENUE', 'ECOMM', 'CLUB']);
+  it('is empty when there is nothing to switch to', () => {
+    expect(studioSwitcherRows([])).toEqual([]);
+    expect(studioSwitcherRows(['ECOMM_MANAGER'], { products: false })).toEqual([]);
   });
 
-  it('never lists a studio the account does not hold, or a brand while products are off', () => {
-    expect(studioSwitchOrder('VENUE', 'ECOMM', ['HOST'])).toEqual(['HOST']);
-    expect(studioSwitchOrder('ECOMM', 'ECOMM', ['ECOMM_MANAGER'], { products: false })).toEqual([]);
-    expect(studioSwitchOrder('USER', null, [])).toEqual([]);
-  });
-
-  it('has a line for every studio', () => {
-    expect(Object.keys(STUDIO_HINT_KEY).sort()).toEqual(['CLUB', 'ECOMM', 'HOST', 'VENUE']);
+  it('has a line for every row', () => {
+    for (const row of studioSwitcherRows(EVERY_ROLE)) {
+      expect(STUDIO_HINT_KEY[row]).toMatch(/^mweb\.studioMode\./);
+    }
   });
 });

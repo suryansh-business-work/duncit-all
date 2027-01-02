@@ -1,5 +1,5 @@
 import { Avatar, Box, ButtonBase, CircularProgress, Tooltip } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
+import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
 import { DuncitIconButton } from '@duncit/buttons';
 import { useTranslation } from '../../i18n/useTranslation';
 import { testIdProps } from '../../utils/testIdProps';
@@ -87,7 +87,7 @@ export default function AvatarButton({
             '&:hover': { bgcolor: 'background.paper' },
           }}
         >
-          {saving ? <CircularProgress size={16} /> : <EditIcon fontSize="small" />}
+          {saving ? <CircularProgress size={16} /> : <PhotoCameraIcon fontSize="small" />}
         </DuncitIconButton>
       </Tooltip>
     </Box>

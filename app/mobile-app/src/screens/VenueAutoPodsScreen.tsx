@@ -59,12 +59,15 @@ export function VenueAutoPodsScreen() {
       />
     ) : null;
 
-  const renderAction = (row: AutoPodRow) =>
+  const renderAction = (row: AutoPodRow, dismiss: () => void) =>
     autoPodActionable(row, 'venue') ? (
       <DuncitButton
         testID={`auto-pod-accept-${row.id}`}
         label={labels.acceptCta}
-        onPress={() => setOffer(row)}
+        onPress={() => {
+          dismiss();
+          setOffer(row);
+        }}
         disabled={!venue}
         fullWidth
       />

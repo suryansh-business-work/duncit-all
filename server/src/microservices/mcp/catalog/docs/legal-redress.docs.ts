@@ -57,6 +57,10 @@ export const LEGAL_REDRESS_DOCS: FieldDocs = {
   'QUERY:storeLegalInfo': { summary: 'The business and Grievance Officer the pet store publishes. Blank means the store has not filled it in.' },
   'MUTATION:storeSaveLegalInfo': { summary: `Publishes the business details on the pet store. ${STORE_STAFF}`, args: ENTITY_INPUT },
   'MUTATION:storeSaveGrievanceOfficer': { summary: `Publishes the pet store's own Grievance Officer. ${STORE_STAFF}`, args: OFFICER_INPUT },
+  'MUTATION:storeSaveDarkPatternAudit': {
+    summary: `Records the pet store's yearly dark-pattern self-audit; the store shows its certificate for a year. Only record an audit a person really did. ${STORE_STAFF}`,
+    args: { input: 'audited_on (yyyy-MM-dd, not in the future) and certified_by (name and designation of who signs it).' },
+  },
   'QUERY:storeGrievancesTable': { summary: `Complaints and disputes raised on the pet store (SGR-…). Never holds Duncit's grievances. ${STORE_STAFF}`, args: { query: TABLE } },
   'QUERY:storeGrievance': { summary: `One pet-store complaint with its history. ${STORE_STAFF}`, args: { id: 'An id from ecomm_store_store_grievances_table, not the SGR number.' } },
   'QUERY:storeGrievanceStats': { summary: `How many pet-store complaints stand at each status, and how many are past the time limit. ${STORE_STAFF}` },

@@ -11,7 +11,7 @@ import { useTranslation } from '../i18n/useTranslation';
 import { formatDateTime } from '../utils/dateFormat';
 import { getSafeRedirectPath } from '../utils/redirect';
 
-const AUTH_POD = gql`
+export const AUTH_POD = gql`
   query AuthPodBanner($clubSlug: String!, $podSlug: String!) {
     podBySlugs(club_slug: $clubSlug, pod_slug: $podSlug) {
       id
@@ -36,7 +36,8 @@ interface AuthPod {
   pod_images_and_videos: Array<{ url: string; type: string | null }>;
 }
 
-const THUMB = 64;
+const THUMB = 96;
+const THUMB_HEIGHT = 54;
 
 /** The pod a malformed `?redirect` names is no pod — never a crashed sign-in screen. */
 function slugsFrom(redirect: string) {
@@ -85,12 +86,12 @@ export default function AuthPodBanner() {
             src={cover}
             alt={t('publicPage.authPod.imageAlt', { vars: { name: pod.pod_title } })}
             data-testid="auth-pod-banner-image"
-            sx={{ width: THUMB, height: THUMB, borderRadius: 1, objectFit: 'cover', flexShrink: 0 }}
+            sx={{ width: THUMB, height: THUMB_HEIGHT, borderRadius: 1, objectFit: 'contain', bgcolor: 'action.hover', flexShrink: 0 }}
           />
         ) : (
           <Box
             aria-hidden
-            sx={{ width: THUMB, height: THUMB, borderRadius: 1, flexShrink: 0, display: 'grid', placeItems: 'center', bgcolor: 'action.hover', color: 'secondary.main' }}
+            sx={{ width: THUMB, height: THUMB_HEIGHT, borderRadius: 1, flexShrink: 0, display: 'grid', placeItems: 'center', bgcolor: 'action.hover', color: 'secondary.main' }}
           >
             <EventIcon />
           </Box>

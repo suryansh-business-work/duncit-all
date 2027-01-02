@@ -125,6 +125,8 @@ export interface AutoPodLabels {
   meetingLink: string;
   meetingStart: string;
   meetingEnd: string;
+  /** The card's link into everything it does not show up front. */
+  viewDetails: string;
   /** The potential-earnings calculator every queue card can open. */
   viewEarningsCta: string;
   earningsTitle: string;
@@ -382,6 +384,7 @@ export function mwebAutoPodLabels(t: AutoPodTranslate): AutoPodLabels {
     meetingLink: t('mweb.autoPods.meetingLink'),
     meetingStart: t('mweb.autoPods.meetingStart'),
     meetingEnd: t('mweb.autoPods.meetingEnd'),
+      viewDetails: t('mweb.autoPods.viewDetails'),
       viewEarningsCta: t('mweb.autoPods.viewEarningsCta'),
       earningsTitle: t('mweb.autoPods.earningsTitle'),
       earningsSpacesHint: t('mweb.autoPods.earningsSpacesHint'),
@@ -521,6 +524,7 @@ export function shellAutoPodLabels(t: AutoPodTranslate): AutoPodLabels {
     meetingLink: t('shell.autoPods.meetingLink'),
     meetingStart: t('shell.autoPods.meetingStart'),
     meetingEnd: t('shell.autoPods.meetingEnd'),
+      viewDetails: t('shell.autoPods.viewDetails'),
       viewEarningsCta: t('shell.autoPods.viewEarningsCta'),
       earningsTitle: t('shell.autoPods.earningsTitle'),
       earningsSpacesHint: t('shell.autoPods.earningsSpacesHint'),

@@ -50,15 +50,15 @@ function AutosavedDrafts() {
 
   return (
     <YStack gap={12}>
-      <Text testID="draft-rule-hint" fontSize={13} color="$muted">
-        {t('studioMenu.pods.draftRuleInfo', { vars: { days: draftRetentionDays } })}
-      </Text>
       <HostDraftsSection
         drafts={drafts}
         isLoading={isLoading}
         onContinue={(draftId) => navigation.navigate('CreatePod', { draftId })}
         onDelete={setTarget}
       />
+      <Text testID="draft-rule-hint" fontSize={13} color="$muted" paddingHorizontal={4}>
+        {t('studioMenu.pods.draftRuleInfo', { vars: { days: draftRetentionDays } })}
+      </Text>
       {target ? (
         <DraftDeleteConfirm
           open
@@ -78,6 +78,7 @@ export function HostDraftPodsScreen() {
   return (
     <HostPodsTabScreen
       page="drafts"
+      createAtEnd
       title={t('mweb.studioOptions.draftPods')}
       testID="host-draft-pods-screen"
       before={<AutosavedDrafts />}

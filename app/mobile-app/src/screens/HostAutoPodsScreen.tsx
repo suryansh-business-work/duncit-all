@@ -60,12 +60,15 @@ export function HostAutoPodsScreen() {
       />
     ) : null;
 
-  const renderAction = (row: AutoPodRow) =>
+  const renderAction = (row: AutoPodRow, dismiss: () => void) =>
     autoPodActionable(row, 'host') ? (
       <DuncitButton
         testID={`auto-pod-assign-${row.id}`}
         label={labels.assignMyselfCta}
-        onPress={() => setOffer(row)}
+        onPress={() => {
+          dismiss();
+          setOffer(row);
+        }}
         fullWidth
       />
     ) : null;

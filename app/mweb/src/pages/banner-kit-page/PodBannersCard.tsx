@@ -1,6 +1,6 @@
 import { useQuery } from '@apollo/client/react';
 import { Box, Typography } from '@mui/material';
-import { Loader, SectionCard } from '@duncit/ui';
+import { Loader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import LoadErrorAlert from './LoadErrorAlert';
@@ -54,9 +54,5 @@ export default function PodBannersCard({ filter }: Readonly<{ filter: BannerPods
     );
   }
 
-  return (
-    <SectionCard title={t('shell.podBanners.title')} subtitle={t('shell.podBanners.subtitle')}>
-      {body}
-    </SectionCard>
-  );
+  return <div data-testid="pod-banners-card">{body}</div>;
 }

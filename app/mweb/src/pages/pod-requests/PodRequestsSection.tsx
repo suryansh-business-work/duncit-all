@@ -68,15 +68,6 @@ export default function PodRequestsSection({ side, venueId }: Readonly<Props>) {
         title={isHost ? t('podRequests.fromVenuesTitle') : t('podRequests.fromHostsTitle')}
         testId="pod-requests-title"
       />
-      <DuncitButton
-        component={RouterLink}
-        to={isHost ? '/host/nearby-venues' : '/venues/nearby-hosts'}
-        variant="outlined"
-        startIcon={<TravelExploreRoundedIcon />}
-        data-testid="pod-requests-search"
-      >
-        {isHost ? t('podRequests.searchVenuesTitle') : t('podRequests.searchHostsTitle')}
-      </DuncitButton>
       <DuncitTabs
         {...tabs}
         variant="fullWidth"
@@ -118,6 +109,15 @@ export default function PodRequestsSection({ side, venueId }: Readonly<Props>) {
         testId="pod-requests-sent-title"
       />
       {!loading && <PodRequestList requests={sent} emptyText={t('podRequests.emptySent')} testId="pod-requests-sent" />}
+      <DuncitButton
+        component={RouterLink}
+        to={isHost ? '/host/nearby-venues' : '/venues/nearby-hosts'}
+        variant="outlined"
+        startIcon={<TravelExploreRoundedIcon />}
+        data-testid="pod-requests-search"
+      >
+        {isHost ? t('podRequests.searchVenuesTitle') : t('podRequests.searchHostsTitle')}
+      </DuncitButton>
     </Stack>
   );
 }

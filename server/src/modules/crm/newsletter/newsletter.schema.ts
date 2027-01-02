@@ -3,6 +3,7 @@ export const newsletterTypeDefs = /* GraphQL */ `
     WEBSITE_FOOTER
     WEBSITE_PAGE
     MWEB
+    ECOMM_STORE
     ADMIN
     OTHER
   }
@@ -45,6 +46,8 @@ export const newsletterTypeDefs = /* GraphQL */ `
   extend type Query {
     newsletterSubscribers: [NewsletterSubscriber!]!
     newsletterSubscribersTable(query: TableQueryInput): NewsletterSubscriberTablePage!
+    "Pet store admins only: the people who signed up on the pet store."
+    storeNewsletterSubscribersTable(query: TableQueryInput): NewsletterSubscriberTablePage!
   }
 
   extend type Mutation {

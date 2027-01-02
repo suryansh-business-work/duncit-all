@@ -1,14 +1,17 @@
+import { useState } from 'react';
 import { YStack } from 'tamagui';
 
 import { EmptyState } from '@/components/EmptyState';
-import { ScrollRail } from '@/components/ScrollRail';
+import { ClubPodRow } from '@/components/home/ClubPodRow';
 import { SectionHeader } from '@/components/SectionHeader';
 import type { ClubPod } from '@/hooks/useDetails';
 import { useTranslation } from '@/hooks/useTranslation';
 import { clubPodPhase, type ClubPodPhase } from '@/utils/club-detail';
-import { ClubPodRailCard } from './ClubPodRailCard';
 
-const RAILS: readonly (readonly [ClubPodPhase, string])[] = [
+/** How many of a group's pods show before "See all". */
+const SHOWN = 3;
+
+const GROUPS: readonly (readonly [ClubPodPhase, string])[] = [
   ['SOON', 'mweb.clubDetails.happeningSoon'],
   ['UPCOMING', 'mweb.common.upcoming'],
   ['PREVIOUS', 'mweb.common.previous'],
@@ -19,8 +22,39 @@ interface Props {
   onOpenPod: (pod: ClubPod) => void;
 }
 
-/** Pods Schedule segment — Happening Soon / Upcoming / Previous, each a
- * side-by-side swipe rail. mWeb twin: ClubPodsScheduleSection. */
+function PodGroup({
+  phase,
+  title,
+  pods,
+  onOpenPod,
+}: Readonly<Props & { phase: ClubPodPhase; title: string }>) {
+  const { t } = useTranslation();
+  const [all, setAll] = useState(false);
+  if (pods.length === 0) return null;
+  const more = !all && pods.length > SHOWN;
+  return (
+    <YStack gap={4} testID={`club-pods-schedule-rail-${phase}`}>
+      <SectionHeader
+        title={title}
+        actionLabel={more ? t('mweb.home.seeAll') : undefined}
+        onAction={() => setAll(true)}
+        actionTestID={`club-pods-schedule-rail-${phase}-all`}
+      />
+      {(more ? pods.slice(0, SHOWN) : pods).map((pod) => (
+        <ClubPodRow
+          key={pod.id}
+          flush
+          pod={pod}
+          detail={pod.locality}
+          onPress={() => onOpenPod(pod)}
+        />
+      ))}
+    </YStack>
+  );
+}
+
+/** Pods Schedule segment — Happening Soon / Upcoming / Previous, each a list of
+ * date rows. mWeb twin: ClubPodsScheduleSection. */
 export function ClubPodsSchedule({ pods, onOpenPod }: Readonly<Props>) {
   const { t } = useTranslation();
   if (pods.length === 0) {
@@ -33,23 +67,18 @@ export function ClubPodsSchedule({ pods, onOpenPod }: Readonly<Props>) {
     );
   }
   return (
-    <YStack gap={20} testID="club-pods-schedule">
-      {RAILS.map(([phase, titleKey]) => {
-        const rail = pods.filter(
-          (pod) => clubPodPhase(pod.pod_date_time, pod.pod_end_date_time) === phase,
-        );
-        if (rail.length === 0) return null;
-        return (
-          <YStack key={phase} gap={10}>
-            <SectionHeader title={t(titleKey)} />
-            <ScrollRail testID={`club-pods-schedule-rail-${phase}-scroll`} gap={12}>
-              {rail.map((pod) => (
-                <ClubPodRailCard key={pod.id} pod={pod} onPress={() => onOpenPod(pod)} />
-              ))}
-            </ScrollRail>
-          </YStack>
-        );
-      })}
+    <YStack gap={24} testID="club-pods-schedule">
+      {GROUPS.map(([phase, titleKey]) => (
+        <PodGroup
+          key={phase}
+          phase={phase}
+          title={t(titleKey)}
+          pods={pods.filter(
+            (pod) => clubPodPhase(pod.pod_date_time, pod.pod_end_date_time) === phase,
+          )}
+          onOpenPod={onOpenPod}
+        />
+      ))}
     </YStack>
   );
 }

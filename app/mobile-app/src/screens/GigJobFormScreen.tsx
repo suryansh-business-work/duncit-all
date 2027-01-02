@@ -1,10 +1,7 @@
-import { useMemo, useState } from 'react';
-import { useForm, type Resolver } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { ScrollView, Spinner, Text, YStack } from 'tamagui';
-import { makeGigJobSchema } from '@duncit/forms/schemas';
+import { Spinner, YStack } from 'tamagui';
 import {
   emptyGigJobValues,
   gigJobToValues,
@@ -16,10 +13,7 @@ import {
   type GigPosterRole,
 } from '@duncit/utils';
 
-import { DuncitButton } from '@/components/DuncitButton';
-import { GigContactFields } from '@/components/gigs/gig-form/GigContactFields';
-import { GigWhatFields } from '@/components/gigs/gig-form/GigWhatFields';
-import { GigWhenWhereFields } from '@/components/gigs/gig-form/GigWhenWhereFields';
+import { GigJobForm } from '@/components/gigs/gig-form/GigJobForm';
 import { GigNote } from '@/components/gigs/GigNote';
 import { useGigContext } from '@/components/gigs/useGigContext';
 import { useGigJob } from '@/components/gigs/useGigJob';
@@ -29,7 +23,6 @@ import { CreateGigJobDocument, UpdateGigJobDocument } from '@/graphql/gigs';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { graphqlRequest } from '@/services/graphql.client';
-import { fireAndForget } from '@/utils/fire-and-forget';
 
 /** The shared input, typed as the generated enums the request expects. */
 const requestInput = (values: GigJobFormValues) => {
@@ -41,26 +34,20 @@ const requestInput = (values: GigJobFormValues) => {
   };
 };
 
-interface FormProps {
+interface EditorProps {
   initial: GigJobFormValues;
   categories: readonly GigCategory[];
   posterRoles: readonly GigPosterRole[];
   editId?: string;
 }
 
-function GigJobFormBody({ initial, categories, posterRoles, editId }: Readonly<FormProps>) {
+function GigJobEditor({ initial, categories, posterRoles, editId }: Readonly<EditorProps>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const schema = useMemo(() => makeGigJobSchema(t), [t]);
-  const { control, handleSubmit, getValues, setValue } = useForm<GigJobFormValues>({
-    defaultValues: initial,
-    resolver: zodResolver(schema) as unknown as Resolver<GigJobFormValues>,
-    mode: 'onBlur',
-  });
   const [busy, setBusy] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
 
-  const submit = handleSubmit(async (values) => {
+  const save = async (values: GigJobFormValues) => {
     setBusy(true);
     setApiError(null);
     try {
@@ -75,35 +62,19 @@ function GigJobFormBody({ initial, categories, posterRoles, editId }: Readonly<F
     } finally {
       setBusy(false);
     }
-  });
+  };
 
   return (
-    <YStack gap={16}>
-      <Text fontSize={13.5} color="$muted">
-        {t('gigJobs.form.intro')}
-      </Text>
-      {apiError ? (
-        <Text role="alert" fontSize={13} color="$danger" testID="gig-form-error">
-          {apiError}
-        </Text>
-      ) : null}
-      <GigWhatFields
-        control={control}
-        getValues={getValues}
-        setValue={setValue}
-        categories={categories}
-        posterRoles={posterRoles}
-      />
-      <GigWhenWhereFields control={control} />
-      <GigContactFields control={control} />
-      <DuncitButton
-        label={editId ? t('gigJobs.form.submitEdit') : t('gigJobs.form.submitCreate')}
-        loading={busy}
-        disabled={busy}
-        onPress={() => fireAndForget(submit())}
-        testID="gig-form-submit"
-      />
-    </YStack>
+    <GigJobForm
+      initialValues={initial}
+      categories={categories}
+      posterRoles={posterRoles}
+      editing={!!editId}
+      busy={busy}
+      errorMessage={apiError}
+      onSubmit={save}
+      onCancel={() => navigation.goBack()}
+    />
   );
 }
 
@@ -117,36 +88,31 @@ export function GigJobFormScreen() {
   const posterRoles = context.viewer?.poster_roles ?? [];
   const waiting = context.loading || (!!id && !job && !gig.failed && !gig.missing);
 
-  let body;
+  let state = null;
   if (waiting)
-    body = <Spinner role="progressbar" aria-label={t('mweb.a11y.loading')} color="$primary" />;
+    state = <Spinner role="progressbar" aria-label={t('mweb.a11y.loading')} color="$primary" />;
   else if (context.failed || (id && gig.failed))
-    body = <GigNote text={t('gigJobs.form.loadFailed')} testID="gig-form-failed" />;
+    state = <GigNote text={t('gigJobs.form.loadFailed')} testID="gig-form-failed" />;
   else if (posterRoles.length === 0 || (id && !job?.is_mine)) {
-    body = <GigNote text={t('gigJobs.form.notAllowed')} testID="gig-form-not-allowed" />;
-  } else {
-    body = (
-      <GigJobFormBody
-        initial={job ? gigJobToValues(job) : emptyGigJobValues(context.viewer)}
-        categories={context.categories}
-        posterRoles={posterRoles}
-        editId={id}
-      />
-    );
+    state = <GigNote text={t('gigJobs.form.notAllowed')} testID="gig-form-not-allowed" />;
   }
 
   return (
     <StackScreen
       title={id ? t('gigJobs.form.editTitle') : t('gigJobs.form.createTitle')}
+      info={t('gigJobs.form.intro')}
       testID="gig-form-screen"
     >
-      <ScrollView
-        flex={1}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
-      >
-        {body}
-      </ScrollView>
+      {state ? (
+        <YStack padding={16}>{state}</YStack>
+      ) : (
+        <GigJobEditor
+          initial={job ? gigJobToValues(job) : emptyGigJobValues(context.viewer)}
+          categories={context.categories}
+          posterRoles={posterRoles}
+          editId={id}
+        />
+      )}
     </StackScreen>
   );
 }

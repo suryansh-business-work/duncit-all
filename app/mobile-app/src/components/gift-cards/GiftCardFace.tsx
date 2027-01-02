@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Text, XStack, YStack } from 'tamagui';
@@ -11,11 +12,7 @@ import { giftCardGradient, type GiftCardTheme } from '@/utils/gift-cards';
 const INK = '#ffffff';
 const INK_SOFT = 'rgba(255,255,255,0.85)';
 /** Sits under the copy so white text stays readable over any uploaded photo. */
-const SCRIM: readonly [string, string, string] = [
-  'rgba(0,0,0,0.45)',
-  'rgba(0,0,0,0.10)',
-  'rgba(0,0,0,0.60)',
-];
+const SCRIM = { backgroundColor: MEDIA_SCRIM.text } as const;
 
 /** Which side of the card this is. The front carries the value; the back is the
  * reverse an admin uploads artwork for, so it never repeats the amount. */
@@ -66,6 +63,8 @@ export function GiftCardFace({
   const themeTitle = isShop ? t('mweb.giftCards.shopTheme') : theme.scope_name;
   const title = theme.design_name || themeTitle;
   const showArtwork = !!artworkUrl && !artworkFailed;
+  // Over artwork only full white reads at 4.5:1.
+  const softInk = showArtwork ? INK : INK_SOFT;
   const showIcon = !showArtwork && !!imageUrl && !iconFailed;
   const isFront = side === 'FRONT';
 
@@ -87,7 +86,7 @@ export function GiftCardFace({
             contentFit="cover"
             onError={() => setArtworkFailed(true)}
           />
-          <LinearGradient colors={[...SCRIM]} style={StyleSheet.absoluteFill} />
+          <View style={[StyleSheet.absoluteFill, SCRIM]} />
         </>
       ) : null}
       <YStack
@@ -103,7 +102,7 @@ export function GiftCardFace({
               {title}
             </Text>
             {caption ? (
-              <Text color={INK_SOFT} fontSize={11} numberOfLines={2}>
+              <Text color={softInk} fontSize={11} numberOfLines={2}>
                 {caption}
               </Text>
             ) : null}
@@ -125,7 +124,7 @@ export function GiftCardFace({
             </Text>
           ) : null}
           {code ? (
-            <Text color={INK_SOFT} fontSize={13} fontWeight="700" letterSpacing={1.2}>
+            <Text color={softInk} fontSize={13} fontWeight="700" letterSpacing={1.2}>
               {code}
             </Text>
           ) : null}

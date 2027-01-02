@@ -1,14 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Alert, Stack } from '@mui/material';
+import { Alert, Box, Stack } from '@mui/material';
+import TextFieldsIcon from '@mui/icons-material/TextFields';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import SaveIcon from '@mui/icons-material/Save';
 import { DuncitButton } from '@duncit/buttons';
 import { parseApiError } from '@duncit/utils';
+import PodAccordion from '../../../components/pod-details/PodAccordion';
 import { useTranslation } from '../../../i18n/useTranslation';
+import { SURFACE_SX } from '../../../theme';
 import BannerKitIdentityFields from './BannerKitIdentityFields';
 import BannerKitPhotosField from './BannerKitPhotosField';
 import BannerKitPreview from './BannerKitPreview';
+import BannerKitWordsFields from './BannerKitWordsFields';
 import {
   BANNER_KIT_FOLDER,
   BANNER_KIT_LIMITS,
@@ -37,7 +42,7 @@ export interface BannerKitFormProps {
 export default function BannerKitForm({ entity, name, kit, onSave }: Readonly<BannerKitFormProps>) {
   const { t } = useTranslation();
   const schema = useMemo(() => makeBannerKitSchema(t), [t]);
-  const { control, handleSubmit, reset } = useForm<BannerKitValues>({
+  const { control, handleSubmit, reset, formState } = useForm<BannerKitValues>({
     resolver: zodResolver(schema),
     defaultValues: toBannerKitValues(kit),
     mode: 'onTouched',
@@ -46,6 +51,12 @@ export default function BannerKitForm({ entity, name, kit, onSave }: Readonly<Ba
   const [outcome, setOutcome] = useState<{ ok: boolean; text: string } | null>(null);
   const folder = BANNER_KIT_FOLDER[entity];
   const isVenue = entity === 'VENUE';
+  const [wordsOpen, setWordsOpen] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [tagline, brandColor] = useWatch({ control, name: ['tagline', 'brand_color'] });
+  const { errors } = formState;
+  // A folded field that fails the check is shown, never left hidden.
+  const wordsInvalid = Boolean(errors.tagline ?? errors.bio ?? errors.brand_color);
 
   // A saved or refreshed kit comes back from the server: show what is stored.
   useEffect(() => reset(toBannerKitValues(kit)), [kit, reset]);
@@ -64,36 +75,81 @@ export default function BannerKitForm({ entity, name, kit, onSave }: Readonly<Ba
   });
 
   return (
-    <Stack component="form" noValidate spacing={2.5} onSubmit={submit} data-testid="banner-kit-form">
-      <BannerKitIdentityFields control={control} folder={folder} />
-      <BannerKitPhotosField
-        control={control}
-        list="photos"
-        label={t(isVenue ? 'shell.bannerKit.venuePhotos' : 'shell.bannerKit.hostPhotos')}
-        hint={t(isVenue ? 'shell.bannerKit.venuePhotosHint' : 'shell.bannerKit.hostPhotosHint')}
-        max={BANNER_KIT_LIMITS.photos}
-        folder={folder}
-        suggested={kit.suggested_photos}
-      />
-      {!isVenue && (
+    <Stack component="form" noValidate spacing={2} onSubmit={submit} data-testid="banner-kit-form">
+      <Box sx={{ ...SURFACE_SX, p: 2 }}>
+        <BannerKitIdentityFields control={control} folder={folder} />
+      </Box>
+      <Stack spacing={2.5} sx={{ ...SURFACE_SX, p: 2 }}>
         <BannerKitPhotosField
           control={control}
-          list="event_photos"
-          label={t('shell.bannerKit.eventPhotos')}
-          hint={t('shell.bannerKit.eventPhotosHint')}
-          max={BANNER_KIT_LIMITS.eventPhotos}
+          list="photos"
+          label={t(isVenue ? 'shell.bannerKit.venuePhotos' : 'shell.bannerKit.hostPhotos')}
+          hint={t(isVenue ? 'shell.bannerKit.venuePhotosHint' : 'shell.bannerKit.hostPhotosHint')}
+          max={BANNER_KIT_LIMITS.photos}
           folder={folder}
+          suggested={kit.suggested_photos}
         />
-      )}
-      <BannerKitPreview entity={entity} name={name} control={control} />
-      {outcome && (
-        <Alert severity={outcome.ok ? 'success' : 'error'} data-testid={outcome.ok ? 'banner-kit-saved' : 'banner-kit-error'}>
-          {outcome.text}
-        </Alert>
-      )}
-      <DuncitButton type="submit" variant="contained" startIcon={<SaveIcon />} loading={saving} sx={{ alignSelf: 'flex-start' }} data-testid="banner-kit-save">
-        {t(saving ? 'shell.common.saving' : 'shell.common.save')}
-      </DuncitButton>
+        {!isVenue && (
+          <BannerKitPhotosField
+            control={control}
+            list="event_photos"
+            label={t('shell.bannerKit.eventPhotos')}
+            hint={t('shell.bannerKit.eventPhotosHint')}
+            max={BANNER_KIT_LIMITS.eventPhotos}
+            folder={folder}
+          />
+        )}
+      </Stack>
+      <Box>
+        <PodAccordion
+          id="banner-kit-words"
+          icon={<TextFieldsIcon />}
+          title={[
+            t('shell.bannerKit.tagline'),
+            t('shell.bannerKit.bio'),
+            t('shell.bannerKit.brandColor'),
+          ].join(', ')}
+          hint={[tagline, brandColor].filter(Boolean).join(' · ')}
+          expanded={wordsOpen || wordsInvalid}
+          onChange={setWordsOpen}
+          error={wordsInvalid}
+        >
+          <BannerKitWordsFields control={control} />
+        </PodAccordion>
+        <PodAccordion
+          id="banner-kit-preview-fold"
+          icon={<VisibilityIcon />}
+          title={t('shell.bannerKit.preview')}
+          expanded={previewOpen}
+          onChange={setPreviewOpen}
+        >
+          <BannerKitPreview entity={entity} name={name} control={control} />
+        </PodAccordion>
+      </Box>
+      <Stack
+        spacing={1}
+        sx={{ position: 'sticky', bottom: 0, zIndex: 1, py: 1.5, bgcolor: 'background.default' }}
+      >
+        {outcome && (
+          <Alert
+            severity={outcome.ok ? 'success' : 'error'}
+            data-testid={outcome.ok ? 'banner-kit-saved' : 'banner-kit-error'}
+          >
+            {outcome.text}
+          </Alert>
+        )}
+        <DuncitButton
+          type="submit"
+          variant="contained"
+          size="large"
+          fullWidth
+          startIcon={<SaveIcon />}
+          loading={saving}
+          data-testid="banner-kit-save"
+        >
+          {t(saving ? 'shell.common.saving' : 'shell.common.save')}
+        </DuncitButton>
+      </Stack>
     </Stack>
   );
 }

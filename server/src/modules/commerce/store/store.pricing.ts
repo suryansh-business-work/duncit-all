@@ -77,6 +77,8 @@ export interface StoreLine {
   height_cm: number;
   fulfilment_method: 'SHIP';
   issue: StoreLineIssue | null;
+  /** "Name, address" of the seller as the product page states it; the invoice prints it. */
+  seller?: string;
 }
 
 /** The asked-for products that are on the shelf right now (published), by id. */
@@ -160,6 +162,7 @@ function buildLine(input: StoreLineInput, p: any, settings: IStoreSettings): Sto
     ...effectiveDims(p, variant),
     fulfilment_method: 'SHIP',
     issue,
+    seller: listing.facts.seller,
   };
 }
 

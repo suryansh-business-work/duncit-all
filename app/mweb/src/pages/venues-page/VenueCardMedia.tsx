@@ -1,25 +1,20 @@
 import { useRef } from 'react';
+import { MEDIA_SCRIM, POD_COVER_RATIO } from '@duncit/utils';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { Box, ButtonBase } from '@mui/material';
-import { alpha, type Theme } from '@mui/material/styles';
 import StorefrontIcon from '@mui/icons-material/StorefrontOutlined';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { DuncitIconButton } from '@duncit/buttons';
 import { useTranslation } from '../../i18n/useTranslation';
 
-/** A 3:2 frame, capped so a wide desktop card does not turn the photo back
- * into a banner. The card used to give the cover a flat 120px band, which
- * sliced a venue photo down to a strip — this keeps the subject in view and
- * leaves the name block below it. Native twin uses the same ratio. */
-const FRAME = { width: '100%', aspectRatio: '3 / 2', maxHeight: 300 } as const;
+/** The same 16:9 frame as pod and club covers, capped so a wide desktop card
+ * does not turn the photo into a banner. Native twin uses the same ratio. */
+const FRAME = { width: '100%', aspectRatio: String(POD_COVER_RATIO), maxHeight: 300 } as const;
 
-/** Media inside a card carries its own 18px corners. */
-const MEDIA_RADIUS = '18px';
-
-const arrowSx = (theme: Theme) => ({
+const arrowSx = {
   position: 'absolute' as const,
   top: '50%',
   transform: 'translateY(-50%)',
@@ -27,10 +22,10 @@ const arrowSx = (theme: Theme) => ({
   width: 30,
   height: 30,
   minHeight: 30,
-  bgcolor: alpha(theme.palette.common.black, 0.4),
+  bgcolor: MEDIA_SCRIM.control,
   color: 'common.white',
-  '&:hover': { bgcolor: alpha(theme.palette.common.black, 0.55) },
-});
+  '&:hover': { bgcolor: MEDIA_SCRIM.text },
+};
 
 function PrevArrow({ onClick }: Readonly<{ onClick?: () => void }>) {
   const { t } = useTranslation();
@@ -39,7 +34,7 @@ function PrevArrow({ onClick }: Readonly<{ onClick?: () => void }>) {
       size="small"
       onClick={onClick}
       aria-label={t('mweb.details.previousImage')}
-      sx={(theme) => ({ ...arrowSx(theme), left: 8 })}
+      sx={{ ...arrowSx, left: 8 }}
       data-testid="venue-card-media-prev"
     >
       <ChevronLeftIcon fontSize="small" />
@@ -54,7 +49,7 @@ function NextArrow({ onClick }: Readonly<{ onClick?: () => void }>) {
       size="small"
       onClick={onClick}
       aria-label={t('mweb.details.nextImage')}
-      sx={(theme) => ({ ...arrowSx(theme), right: 8 })}
+      sx={{ ...arrowSx, right: 8 }}
       data-testid="venue-card-media-next"
     >
       <ChevronRightIcon fontSize="small" />
@@ -83,7 +78,6 @@ export default function VenueCardMedia({ images, venueName, onOpen }: Readonly<P
         data-testid="venue-card-media"
         sx={{
           ...FRAME,
-          borderRadius: MEDIA_RADIUS,
           bgcolor: 'action.hover',
           color: 'brand.main',
           display: 'grid',
@@ -101,7 +95,6 @@ export default function VenueCardMedia({ images, venueName, onOpen }: Readonly<P
       data-testid="venue-card-media"
       sx={{
         position: 'relative',
-        borderRadius: MEDIA_RADIUS,
         overflow: 'hidden',
         bgcolor: 'common.black',
         '.slick-dots': { bottom: 8 },

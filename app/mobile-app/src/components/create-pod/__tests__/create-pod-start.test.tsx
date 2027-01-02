@@ -47,8 +47,16 @@ const ROWS = [
     no_of_spots: 12,
     pod_amount: 799,
     pod_type: 'PAID',
+    pod_images_and_videos: [{ url: 'https://img.example/pottery.jpg', type: 'IMAGE' }],
   },
-  { id: 'pod-2', pod_title: 'Open Studio', no_of_spots: 1, pod_amount: 0, pod_type: 'FREE' },
+  {
+    id: 'pod-2',
+    pod_title: 'Open Studio',
+    no_of_spots: 1,
+    pod_amount: 0,
+    pod_type: 'FREE',
+    pod_images_and_videos: [],
+  },
 ];
 
 const renderStart = (categories = CATEGORIES) => {
@@ -96,6 +104,25 @@ describe('CreatePodStart', () => {
     expect(chips.queryByText('Calligraphy')).toBeNull();
     fireEvent.press(screen.getByTestId('create-pod-start-category-super-1|sub-1'));
     expect(handlers.onCategory).toHaveBeenCalledWith('super-1|sub-1');
+  });
+
+  it('draws the admin’s icon on a category tile that has one', async () => {
+    renderWithProviders(
+      <CreatePodStart
+        hostCategories={CATEGORIES.slice(0, 2)}
+        categoryIcons={[{ id: 'sub-0', icon: 'https://img.example/pottery-icon.png' }]}
+        currencySymbol="₹"
+        onRepeat={jest.fn()}
+        onCategory={jest.fn()}
+        onScratch={jest.fn()}
+      />,
+    );
+    expect(
+      screen.getByTestId('create-pod-start-category-super-1|sub-0-mark-image'),
+    ).toBeOnTheScreen();
+    // Without one the tile keeps the generic mark.
+    expect(screen.queryByTestId('create-pod-start-category-super-1|sub-1-mark-image')).toBeNull();
+    await screen.findByTestId('create-pod-start-repeat-pod-1');
   });
 
   it('hides the repeat list for a host with no pods yet, and the categories for one with none granted', async () => {

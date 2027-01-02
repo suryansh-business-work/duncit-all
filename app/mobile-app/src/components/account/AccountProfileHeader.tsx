@@ -1,134 +1,85 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar';
-import { useRoleLabels } from '@/hooks/useMe';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import type { AccountMe } from '@/hooks/useAccount';
-import { shareProfile } from '@/utils/share';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { PRESS_STYLE } from '@duncit/buttons-native';
+import { shareProfile } from '@/utils/share';
 
 export interface AccountProfileHeaderProps {
   me: AccountMe;
   onEdit: () => void;
-  onLogout: () => void;
   /** Refresh the screen after the photo/story changes. */
   onChanged?: () => void | Promise<void>;
 }
 
-type PillTone = 'neutral' | 'danger';
-
-interface PillProps {
-  testID: string;
-  label: string;
-  text: string;
-  icon: 'edit' | 'share' | 'logout';
-  tone?: PillTone;
-  onPress: () => void;
-}
-
-/** One of the header's three soft pills — Edit, Share, Logout. */
-function HeaderPill({ testID, label, text, icon, tone = 'neutral', onPress }: Readonly<PillProps>) {
-  const { color, danger } = useThemeColors();
-  const isDanger = tone === 'danger';
-  return (
-    <XStack
-      testID={testID}
-      role="button"
-      aria-label={label}
-      tabIndex={0}
-      onPress={onPress}
-      flex={1}
-      height={44}
-      alignItems="center"
-      justifyContent="center"
-      gap={6}
-      borderRadius={999}
-      backgroundColor={isDanger ? '$dangerSoft' : '$soft'}
-      pressStyle={PRESS_STYLE.control}
-    >
-      <MaterialIcons name={icon} size={16} color={isDanger ? danger : color} />
-      <Text fontSize={14} fontWeight="600" color={isDanger ? '$danger' : '$color'}>
-        {text}
-      </Text>
-    </XStack>
-  );
-}
-
-/** Avatar (Instagram-style photo/story control, items 9 + 12), name, bio, role
- * chips and the Edit/Logout actions — RN twin of mWeb's <AccountProfileHeader/>. */
+/** Who you are: photo (with the story control), name and handle, then Share and
+ * Edit. Bio and roles are on the profile itself. mWeb twin: AccountProfileHeader. */
 export function AccountProfileHeader({
   me,
   onEdit,
-  onLogout,
   onChanged,
 }: Readonly<AccountProfileHeaderProps>) {
   const { t } = useTranslation();
-  const { labelFor } = useRoleLabels();
+  const { color } = useThemeColors();
   const initial = (me.first_name?.[0] ?? 'U').toUpperCase();
+  const name = me.full_name || `${me.first_name} ${me.last_name}`.trim();
 
   return (
-    <YStack gap={16} alignItems="center">
-      <ProfileAvatar photo={me.profile_photo} initial={initial} size={88} onChanged={onChanged} />
-
-      <YStack alignItems="center" gap={4} alignSelf="stretch">
+    <XStack testID="account-profile-header" alignItems="center" gap={12} paddingHorizontal={4}>
+      <ProfileAvatar photo={me.profile_photo} initial={initial} size={56} onChanged={onChanged} />
+      <YStack flex={1}>
         <Text
           testID="account-profile-name"
           role="heading"
-          fontSize={22}
-          fontWeight="600"
+          fontSize={18}
+          fontWeight="700"
           color="$color"
-          textAlign="center"
+          numberOfLines={1}
         >
-          {me.full_name || `${me.first_name} ${me.last_name}`.trim()}
+          {name}
         </Text>
-        {me.bio ? (
-          <Text fontSize={14} color="$muted" textAlign="center">
-            {me.bio}
+        {me.username ? (
+          <Text fontSize={13} color="$muted" numberOfLines={1}>
+            @{me.username}
           </Text>
         ) : null}
-        <XStack flexWrap="wrap" gap={6} justifyContent="center" marginTop={8}>
-          {me.roles.map((role) => (
-            <XStack
-              key={role}
-              borderRadius={999}
-              paddingHorizontal={10}
-              paddingVertical={4}
-              backgroundColor="$soft"
-            >
-              <Text fontSize={11} fontWeight="600" color="$color">
-                {labelFor(role)}
-              </Text>
-            </XStack>
-          ))}
-        </XStack>
       </YStack>
-
-      <XStack gap={8} alignSelf="stretch">
-        <HeaderPill
-          testID="account-edit"
-          label={t('mweb.account.editProfile')}
-          text="Edit"
-          icon="edit"
-          onPress={onEdit}
-        />
-        <HeaderPill
-          testID="account-share"
-          label={t('mweb.common.shareProfile')}
-          text="Share"
-          icon="share"
-          onPress={() => shareProfile(me.user_id, me.full_name ?? 'Profile', me.username)}
-        />
-        <HeaderPill
-          testID="account-logout"
-          label={t('mweb.common.logout')}
-          text="Logout"
-          icon="logout"
-          tone="danger"
-          onPress={onLogout}
-        />
+      <XStack
+        testID="account-share"
+        role="button"
+        aria-label={t('mweb.common.shareProfile')}
+        tabIndex={0}
+        onPress={() => shareProfile(me.user_id, me.full_name ?? name, me.username)}
+        width={40}
+        height={40}
+        borderRadius={20}
+        alignItems="center"
+        justifyContent="center"
+        backgroundColor="$surface"
+        pressStyle={PRESS_STYLE.control}
+      >
+        <MaterialIcons name="share" size={18} color={color} />
       </XStack>
-    </YStack>
+      <XStack
+        testID="account-edit"
+        role="button"
+        aria-label={t('mweb.account.editProfile')}
+        tabIndex={0}
+        onPress={onEdit}
+        height={40}
+        paddingHorizontal={18}
+        borderRadius={20}
+        alignItems="center"
+        backgroundColor="$surface"
+        pressStyle={PRESS_STYLE.control}
+      >
+        <Text fontSize={14} fontWeight="700" color="$accent">
+          {t('mweb.account.editShort')}
+        </Text>
+      </XStack>
+    </XStack>
   );
 }

@@ -20,6 +20,8 @@ interface StackScreenProps {
   /** Render the full app header (logo · bell · avatar) above the back bar —
    * used by the studio dashboards so the header shows in every role (B4-3). */
   header?: boolean;
+  /** Sits right after the title's words, where the ⓘ needs more than `info`'s one line. */
+  titleAfter?: ReactNode;
   /** What the screen is for, behind an ⓘ beside the title (`studioMenu.info.*`). */
   info?: string;
 }
@@ -35,11 +37,17 @@ export function StackScreen({
   right,
   header = false,
   info,
+  titleAfter,
 }: Readonly<StackScreenProps>) {
   const goBack = useGoBack();
   const { color: ink } = useThemeColors();
   const { t } = useTranslation();
   const titleAlign = right ? 'center' : 'left';
+  const beside = info ? (
+    <InfoTip title={title} text={info} testID={`${testID}-info`} />
+  ) : (
+    titleAfter
+  );
 
   return (
     <YStack flex={1} testID={testID}>
@@ -77,7 +85,7 @@ export function StackScreen({
           <Text
             testID={`${testID}-title`}
             role="heading"
-            flex={info ? undefined : 1}
+            flex={beside ? undefined : 1}
             flexShrink={1}
             fontSize={17}
             fontWeight="600"
@@ -87,11 +95,7 @@ export function StackScreen({
           >
             {title}
           </Text>
-          {info ? (
-            <XStack flex={1}>
-              <InfoTip title={title} text={info} testID={`${testID}-info`} />
-            </XStack>
-          ) : null}
+          {beside ? <XStack flex={1}>{beside}</XStack> : null}
           {right}
         </XStack>
         <KeyboardScreen>{children}</KeyboardScreen>

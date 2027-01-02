@@ -1,15 +1,11 @@
-import { useRoute, type RouteProp } from '@react-navigation/native';
+import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
-import { canRevealGigContact } from '@duncit/utils';
+import type { GigJob, GigViewer } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
-import { GigContactCard } from '@/components/gigs/GigContactCard';
-import { GigContactReveal } from '@/components/gigs/GigContactReveal';
-import { GigFacts } from '@/components/gigs/GigFacts';
-import { GigInterestsList } from '@/components/gigs/GigInterestsList';
+import { GigJobView } from '@/components/gigs/GigJobView';
 import { GigNote } from '@/components/gigs/GigNote';
-import { GigReportAction } from '@/components/gigs/GigReportAction';
-import { GigViewerActions } from '@/components/gigs/GigViewerActions';
 import { useGigContext } from '@/components/gigs/useGigContext';
 import { useGigJob } from '@/components/gigs/useGigJob';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -25,57 +21,67 @@ import type { RootStackParamList } from '@/navigation/types';
  */
 export function GigJobDetailScreen() {
   const { t } = useTranslation();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { id } = useRoute<RouteProp<RootStackParamList, 'GigJobDetail'>>().params;
-  const { viewer } = useGigContext();
+  const context = useGigContext();
+  const viewer: GigViewer | null = context.viewer;
   const gig = useGigJob(id);
-  const job = gig.job;
+  const job: GigJob | null = gig.job;
 
   let body;
-  if (gig.failed && !job) {
-    body = (
-      <YStack gap={8}>
-        <Text fontSize={13.5} color="$muted">
-          {t('gigJobs.board.loadFailed')}
-        </Text>
-        <DuncitButton
-          label={t('gigJobs.board.retry')}
-          variant="outline"
-          onPress={() => gig.refetch()}
-        />
-      </YStack>
-    );
-  } else if (gig.missing) {
-    body = <GigNote text={t('gigJobs.detail.notFound')} testID="gig-not-found" />;
-  } else if (job) {
-    body = (
-      <>
-        <GigFacts job={job} />
-        <GigViewerActions job={job} viewer={viewer} onChanged={gig.replace} />
-        {job.contact && !job.is_mine ? <GigContactCard contact={job.contact} /> : null}
-        {canRevealGigContact(job) ? <GigContactReveal key={job.id} jobId={job.id} /> : null}
-        {job.is_mine ? <GigInterestsList jobId={job.id} /> : null}
-        <GigReportAction job={job} />
-      </>
-    );
+  if (job) {
+    body = <GigJobView key={job.id} job={job} viewer={viewer} onChanged={gig.replace} />;
   } else {
+    let state;
+    if (gig.failed) {
+      state = (
+        <YStack gap={8}>
+          <Text fontSize={13.5} color="$muted">
+            {t('gigJobs.board.loadFailed')}
+          </Text>
+          <DuncitButton
+            label={t('gigJobs.board.retry')}
+            variant="outline"
+            onPress={() => gig.refetch()}
+          />
+        </YStack>
+      );
+    } else if (gig.missing) {
+      state = <GigNote text={t('gigJobs.detail.notFound')} testID="gig-not-found" />;
+    } else {
+      state = (
+        <Spinner
+          role="progressbar"
+          aria-label={t('mweb.a11y.loading')}
+          color="$primary"
+          testID="gig-loading"
+        />
+      );
+    }
     body = (
-      <Spinner
-        role="progressbar"
-        aria-label={t('mweb.a11y.loading')}
-        color="$primary"
-        testID="gig-loading"
-      />
+      <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16 }}>
+        {state}
+      </RefreshScrollView>
     );
   }
 
   return (
-    <StackScreen title={t('gigJobs.board.title')} testID="gig-detail-screen">
-      <RefreshScrollView
-        flex={1}
-        contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}
-      >
-        {body}
-      </RefreshScrollView>
+    <StackScreen
+      title={job?.is_mine ? t('gigJobs.card.mine') : t('gigJobs.detail.title')}
+      right={
+        job?.is_mine ? (
+          <DuncitButton
+            label={t('gigJobs.detail.edit')}
+            variant="ghost"
+            size="sm"
+            onPress={() => navigation.navigate('GigJobForm', { id: job.id })}
+            testID="gig-edit"
+          />
+        ) : undefined
+      }
+      testID="gig-detail-screen"
+    >
+      {body}
     </StackScreen>
   );
 }

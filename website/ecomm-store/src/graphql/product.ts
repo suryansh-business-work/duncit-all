@@ -20,6 +20,7 @@ export interface StoreProductFacts {
   shelf_life_days: number | null;
   customer_care: string;
   return_shipping: string;
+  warranty: string;
 }
 
 export interface StoreVariant {
@@ -117,6 +118,7 @@ export const STORE_PRODUCT: TypedDocumentNode<{ storeProduct: StoreProduct | nul
         shelf_life_days
         customer_care
         return_shipping
+        warranty
       }
       has_variants
       in_stock

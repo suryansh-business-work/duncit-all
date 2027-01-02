@@ -18,7 +18,7 @@ describe('VenueCardMedia — full-bleed frame', () => {
     );
     expect(screen.getByTestId('venue-card-media')).toHaveStyle({
       width: '100%',
-      aspectRatio: 1.5,
+      aspectRatio: 16 / 9,
       maxHeight: 300,
     });
   });
@@ -30,7 +30,7 @@ describe('VenueCardMedia — full-bleed frame', () => {
       screen.UNSAFE_root.findAll(
         (node) =>
           typeof node.type === 'string' &&
-          node.props.style?.aspectRatio === 1.5 &&
+          node.props.style?.aspectRatio === 16 / 9 &&
           node.props.style?.maxHeight === 300 &&
           node.props.style?.width === '100%',
       ),

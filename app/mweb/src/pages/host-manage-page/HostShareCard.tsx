@@ -1,11 +1,10 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
-import { Alert, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Box, Chip, CircularProgress, Stack, Typography } from '@mui/material';
 import { PayoutBreakdownRow } from '@duncit/ui';
 import { hostPayoutLines, hostPayoutTotal, type HostPayoutAmounts, type HostPayoutLine } from '@duncit/utils';
-import HostSectionHeader from './HostSectionHeader';
-import RowGroup from './RowGroup';
 import { useTranslation } from '../../i18n/useTranslation';
+import { SURFACE_SX } from '../../theme';
 
 export const MY_HOST_PAYOUTS = gql`
   query MyHostPayouts {
@@ -57,7 +56,7 @@ const STATUS_COLOR: Record<Status, 'warning' | 'success' | 'error'> = {
 
 /** One payout: its lines and payable amount from @duncit/utils, drawn by @duncit/ui's row —
  * the same words and numbers the Partners console and the native app show. */
-function PayoutRow({ payout, symbol }: Readonly<{ payout: HostPayout; symbol: string }>) {
+function PayoutRow({ payout, symbol, first }: Readonly<{ payout: HostPayout; symbol: string; first: boolean }>) {
   const { t } = useTranslation();
   const fmt = (n: number) => `${symbol}${n.toFixed(2)}`;
   const shown = (line: HostPayoutLine) => ({
@@ -72,6 +71,8 @@ function PayoutRow({ payout, symbol }: Readonly<{ payout: HostPayout; symbol: st
       statusColor={STATUS_COLOR[payout.status as Status] ?? 'default'}
       lines={hostPayoutLines(payout.breakdown).map(shown)}
       total={shown(hostPayoutTotal(payout))}
+      collapsible
+      defaultOpen={first}
     />
   );
 }
@@ -112,13 +113,26 @@ export default function HostShareCard() {
       </Typography>
     );
   } else {
-    body = payouts.map((p) => <PayoutRow key={p.id} payout={p} symbol={symbol} />);
+    body = null;
   }
 
   return (
     <Stack data-testid="host-share-section" spacing={1.5}>
-      <HostSectionHeader title={t('mweb.hostManage.hostShare')} count={payouts.length} />
-      <RowGroup>{body}</RowGroup>
+      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+        <Typography variant="body2" sx={{ flex: 1, color: 'text.secondary' }}>
+          {t('studioMenu.info.hostShare')}
+        </Typography>
+        <Chip size="small" label={payouts.length} />
+      </Stack>
+      {body ? (
+        <Box sx={SURFACE_SX}>{body}</Box>
+      ) : (
+        payouts.map((p, index) => (
+          <Box key={p.id} sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
+            <PayoutRow payout={p} symbol={symbol} first={index === 0} />
+          </Box>
+        ))
+      )}
     </Stack>
   );
 }

@@ -2,8 +2,8 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import type { PodMediaLabels } from '@duncit/utils';
 
-import { DuncitButton } from '@/components/DuncitButton';
-import { SurfaceCard } from '@/components/SurfaceCard';
+import { ActionRow } from '@/components/host-manage/ActionRow';
+import { RowGroup } from '@/components/host-manage/RowGroup';
 import { usePodMediaLinkActions } from '@/hooks/usePodLinkActions';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
@@ -22,7 +22,7 @@ interface Props {
  */
 export function PodMediaShareCard({ pod, labels }: Readonly<Props>) {
   const media = usePodMediaLinkActions();
-  const { primary, onPrimary } = useThemeColors();
+  const { primary } = useThemeColors();
   const target = { id: pod.pod_id, pod_title: pod.pod_title };
 
   const fire = (action: (p: typeof target) => Promise<unknown>) => () => {
@@ -31,32 +31,34 @@ export function PodMediaShareCard({ pod, labels }: Readonly<Props>) {
   };
 
   return (
-    <SurfaceCard gap={12}>
-      <YStack gap={4}>
-        <Text fontSize={16} fontWeight="600" color="$color">
-          {labels.shareHeading}
-        </Text>
-        <Text fontSize={13} color="$muted" lineHeight={18}>
-          {labels.shareBody}
-        </Text>
-      </YStack>
-      <XStack gap={8} flexWrap="wrap">
-        <DuncitButton
-          testID="pod-media-share"
-          label={labels.shareLink}
-          onPress={fire(media.share)}
-          size="sm"
-          icon={<MaterialIcons name="ios-share" size={16} color={onPrimary} />}
-        />
-        <DuncitButton
-          testID="pod-media-copy"
-          label={labels.copyLink}
-          onPress={fire(media.copy)}
-          variant="outline"
-          size="sm"
-          icon={<MaterialIcons name="content-copy" size={16} color={primary} />}
-        />
+    <RowGroup>
+      <XStack key="about" gap={12} paddingHorizontal={16} paddingVertical={12}>
+        <MaterialIcons name="ios-share" size={22} color={primary} />
+        <YStack flex={1} gap={4}>
+          <Text fontSize={15} fontWeight="600" color="$color">
+            {labels.shareHeading}
+          </Text>
+          <Text fontSize={13} color="$muted" lineHeight={18}>
+            {labels.shareBody}
+          </Text>
+        </YStack>
       </XStack>
-    </SurfaceCard>
+      <ActionRow
+        key="share"
+        testID="pod-media-share"
+        icon="ios-share"
+        tint={primary}
+        label={labels.shareLink}
+        onPress={fire(media.share)}
+      />
+      <ActionRow
+        key="copy"
+        testID="pod-media-copy"
+        icon="content-copy"
+        tint={primary}
+        label={labels.copyLink}
+        onPress={fire(media.copy)}
+      />
+    </RowGroup>
   );
 }

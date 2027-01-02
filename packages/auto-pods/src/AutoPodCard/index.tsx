@@ -1,29 +1,22 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Chip from '@mui/material/Chip';
-import Divider from '@mui/material/Divider';
-import PlaceIcon from '@mui/icons-material/Place';
-import EventIcon from '@mui/icons-material/Event';
-import LocationCityIcon from '@mui/icons-material/LocationCity';
-import VideocamIcon from '@mui/icons-material/Videocam';
+import { DuncitButton } from '@duncit/buttons';
 import {
   autoPodCityLabel,
   autoPodMissingRoles,
-  autoPodPriced,
   autoPodRoleEarnings,
   coverImageUrl,
   type AutoPodRole,
   type AutoPodRow,
   type AutoPodLabels,
 } from '@duncit/utils';
-import { AutoPodTicks } from '../AutoPodTicks';
 import { AutoPodExpiryNote } from '../AutoPodExpiryNote';
-import { AutoPodCover } from './AutoPodCover';
-import { DetailLine } from './DetailLine';
+import { AutoPodDetailsSheet } from './AutoPodDetailsSheet';
+import { AutoPodEarningLine } from './AutoPodEarningLine';
+import { AutoPodHeading } from './AutoPodHeading';
 
 export interface AutoPodCardProps {
   row: AutoPodRow;
@@ -40,8 +33,10 @@ export interface AutoPodCardProps {
   formatMoney: (amount: number) => string;
   /** The role's primary button — the caller owns the action. */
   action?: ReactNode;
-  /** The "View Potential Earnings" control, under the card's details. */
+  /** The "View Potential Earnings" control, beside the earnings line. */
   earningsAction?: ReactNode;
+  /** Already enrolled: the card says who it still waits on, and the sheet has no button. */
+  mine?: boolean;
   /** What this viewer worked out in that dialog — it wins over the server's. */
   earnings?: number | null;
 }
@@ -50,10 +45,11 @@ const firstImage = (row: AutoPodRow): string | null =>
   coverImageUrl(row.pod_images_and_videos) ?? null;
 
 /**
- * One Auto Pod, as every role sees it. The card itself is role-agnostic: the
- * three enrolment ticks, the pinned city and the pod's own details read the
- * same to a venue, a host and a club admin, and only the button differs —
- * which is why the caller passes it in rather than the card branching per role.
+ * One Auto Pod, as every role sees it: the picture, when and where, what this
+ * viewer could earn, the countdown and the button. Everything else — the
+ * enrolments, city, price and spots — is one tap away in the details sheet.
+ * The card is role-agnostic; only the button differs, which is why the caller
+ * passes it in rather than the card branching per role.
  */
 export function AutoPodCard({
   row,
@@ -64,109 +60,62 @@ export function AutoPodCard({
   action,
   earningsAction,
   earnings,
+  mine = false,
 }: Readonly<AutoPodCardProps>) {
+  const [open, setOpen] = useState(false);
   const image = firstImage(row);
   const missing = autoPodMissingRoles(row);
   const venue = row.venue_claim;
-  const virtual = row.pod_mode === 'VIRTUAL';
   const city = autoPodCityLabel(row.location);
   const cityLine = city ? labels.pinnedTo(city) : labels.unpinned;
-  // The mode tag every card wears; the same two words on the native card.
-  const modeLabel = virtual ? labels.modeVirtual : labels.modePhysical;
-  const modeIcon = virtual ? <VideocamIcon /> : <PlaceIcon />;
-  const priced = autoPodPriced(row);
+  const placeLine = row.pod_mode === 'VIRTUAL' ? labels.virtualPod : cityLine;
+  const lines = venue ? [formatWhen(venue.pod_date_time), venue.venue_name] : [placeLine];
   const earning = autoPodRoleEarnings(row, role, earnings);
+  // "You could earn ₹1,500" — or just "You could earn" until this viewer has
+  // priced the pod in the calculator.
+  const earningText = earning === null ? labels.earningsUnknown : labels.expectedEarnings(formatMoney(earning));
+  // A tap on a button in the sheet runs it, then puts the sheet away.
+  const dismissing = (node: ReactNode) =>
+    node ? <Box role="presentation" onClick={() => setOpen(false)}>{node}</Box> : null;
 
   return (
-    <Card
-      variant="outlined"
-      data-testid={`auto-pod-card-${row.id}`}
-      sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}
-    >
-      {image ? <AutoPodCover url={image} /> : null}
-      <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1.25, flexGrow: 1 }}>
-        <Box>
-          <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-            <Typography variant="subtitle1" noWrap title={row.pod_title} sx={{
-              fontWeight: 600
-            }}>
-              {row.pod_title}
+    <Card variant="outlined" data-testid={`auto-pod-card-${row.id}`} sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+      <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, flexGrow: 1 }}>
+        <AutoPodHeading image={image} title={row.pod_title}>
+          {lines.map((line) => (
+            <Typography key={line} variant="body2" sx={{ color: 'text.secondary' }}>
+              {line}
             </Typography>
-            <Chip
-              size="small"
-              color={virtual ? 'info' : 'default'}
-              icon={modeIcon}
-              label={modeLabel}
-              data-testid="auto-pod-mode-tag"
-              sx={{ flexShrink: 0 }}
-            />
-          </Stack>
-          <Typography variant="caption" sx={{
-            color: "text.secondary"
-          }}>
-            {row.auto_pod_no}
-            {row.category_name ? ` · ${row.category_name}` : ''}
-          </Typography>
-        </Box>
-
-        <AutoPodTicks row={row} labels={labels} />
-
-        <Stack spacing={0.5}>
-          <DetailLine icon={<LocationCityIcon fontSize="small" color="action" />} text={cityLine} />
-          {virtual ? (
-            <DetailLine icon={<VideocamIcon fontSize="small" color="action" />} text={labels.virtualPod} />
-          ) : null}
-          {venue ? (
-            <>
-              <DetailLine icon={<PlaceIcon fontSize="small" color="action" />} text={venue.venue_name} />
-              <DetailLine
-                icon={<EventIcon fontSize="small" color="action" />}
-                text={formatWhen(venue.pod_date_time)}
-              />
-            </>
-          ) : null}
-          {earningsAction}
-        </Stack>
-
-        <Divider />
-
-        {/* The template carries no price: until a host sets one the card says
-            who will, rather than reading "₹0" and "0 spots". */}
-        {priced ? (
-          <Stack direction="row" spacing={1} useFlexGap sx={{
-            flexWrap: "wrap"
-          }}>
-            <Chip size="small" variant="outlined" label={`${labels.priceLabel}: ${formatMoney(row.pod_amount)}`} />
-            <Chip size="small" variant="outlined" label={`${labels.spotsLabel}: ${row.no_of_spots}`} />
-          </Stack>
-        ) : (
-          <Typography variant="caption" sx={{ color: 'text.secondary' }} data-testid="auto-pod-priced-by-host">
-            {labels.pricedByHost}
-          </Typography>
-        )}
-
-        {/* "You could earn ₹1,500" — or just "You could earn" until this
-            viewer has priced the pod in the calculator above. */}
-        <Typography
-          variant="body2"
-          data-testid="auto-pod-earnings"
-          sx={{ color: 'success.main', fontWeight: 600 }}
-        >
-          {earning === null ? labels.earningsUnknown : labels.expectedEarnings(formatMoney(earning))}
-        </Typography>
-
+          ))}
+        </AutoPodHeading>
+        <AutoPodEarningLine testId="auto-pod-earnings" text={earningText} action={earningsAction} />
         <AutoPodExpiryNote expiresAt={row.expires_at} labels={labels} />
-
-        {missing.length > 0 ? (
-          <Typography variant="caption" sx={{
-            color: "text.secondary"
-          }}>
+        {mine && missing.length > 0 ? (
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {labels.waitingFor(missing)}
           </Typography>
         ) : null}
-
-        <Box sx={{ mt: 'auto', pt: 1 }}>{action}</Box>
+        <Box sx={{ mt: 'auto' }}>{action}</Box>
+        <DuncitButton variant="text" onClick={() => setOpen(true)} data-testid={`auto-pod-details-${row.id}`} sx={{ minHeight: 44 }}>
+          {labels.viewDetails}
+        </DuncitButton>
       </CardContent>
+      {open ? (
+        <AutoPodDetailsSheet
+          row={row}
+          image={image}
+          labels={labels}
+          formatWhen={formatWhen}
+          formatMoney={formatMoney}
+          onClose={() => setOpen(false)}
+          footer={
+            <>
+              <AutoPodEarningLine testId="auto-pod-sheet-earnings" text={earningText} action={dismissing(earningsAction)} />
+              {mine ? null : dismissing(action)}
+            </>
+          }
+        />
+      ) : null}
     </Card>
   );
 }

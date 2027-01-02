@@ -51,17 +51,34 @@ describe('CompletionMeter', () => {
   it('shows the computed completion percentage (8/10 filled → 80%)', () => {
     // `me` fills 9 of the 10 counted fields (no photo); dropping the bio leaves 8.
     renderWithProviders(<CompletionMeter profile={{ ...me, bio: null }} />);
-    expect(screen.getByTestId('profile-completion-value')).toHaveTextContent('80% complete');
+    expect(screen.getByTestId('profile-completion-value')).toHaveTextContent(
+      'Profile 80% complete',
+    );
   });
 
   it('shows 90% when only the profile photo is missing (9/10 filled)', () => {
     renderWithProviders(<CompletionMeter profile={me} />);
-    expect(screen.getByTestId('profile-completion-value')).toHaveTextContent('90% complete');
+    expect(screen.getByTestId('profile-completion-value')).toHaveTextContent(
+      'Profile 90% complete',
+    );
+  });
+
+  it('offers Finish only while something is missing', () => {
+    const onFinish = jest.fn();
+    const full = { ...me, profile_photo: 'https://img/a.jpg' };
+    const { rerender } = renderWithProviders(<CompletionMeter profile={me} onFinish={onFinish} />);
+    fireEvent.press(screen.getByTestId('profile-completion-finish'));
+    expect(onFinish).toHaveBeenCalled();
+    rerender(<CompletionMeter profile={full} onFinish={onFinish} />);
+    expect(screen.getByTestId('profile-completion-value')).toHaveTextContent(
+      'Profile 100% complete',
+    );
+    expect(screen.queryByTestId('profile-completion-finish')).toBeNull();
   });
 
   it('shows 0% for an empty profile', () => {
     renderWithProviders(<CompletionMeter profile={{}} />);
-    expect(screen.getByTestId('profile-completion-value')).toHaveTextContent('0% complete');
+    expect(screen.getByTestId('profile-completion-value')).toHaveTextContent('Profile 0% complete');
   });
 });
 

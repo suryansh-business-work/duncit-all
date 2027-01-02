@@ -1,7 +1,6 @@
 import { Text } from 'tamagui';
 import { isFreePod } from '@duncit/utils';
 
-import { AppImage } from '@/components/AppImage';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { PodPendingView } from '@/hooks/usePodPendingView';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -9,8 +8,7 @@ import { formatMoney } from '@/utils/checkout-math';
 import { podScheduleLabel } from '@/utils/pod-format';
 import { pendingPodImage, podPendingStatus } from '@/utils/pod-pending';
 import { InfoRowList, type InfoRowProps } from './InfoRow';
-
-const COVER_STYLE = { width: '100%', height: 160, borderRadius: 18 } as const;
+import { PodCoverBox } from '@/components/WholePicture';
 
 /** Pod details card on the waiting screen — featured image, title, date & time
  * slot, expected earnings, location, category and current status. */
@@ -61,9 +59,7 @@ export function PodPendingSummaryCard({ view }: Readonly<{ view: PodPendingView 
 
   return (
     <SurfaceCard testID="pod-pending-summary" gap={12}>
-      {image ? (
-        <AppImage testID="pod-pending-image" source={{ uri: image }} style={COVER_STYLE} />
-      ) : null}
+      {image ? <PodCoverBox uri={image} testID="pod-pending-image" /> : null}
       <Text fontSize={16} fontWeight="600" color="$color">
         {pod.pod_title}
       </Text>

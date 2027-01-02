@@ -1,15 +1,8 @@
 import { gql } from '@apollo/client';
 import { useMutation } from '@apollo/client/react';
-import {
-  Card,
-  CardContent,
-  CircularProgress,
-  Stack,
-  Switch,
-  Typography,
-} from '@mui/material';
+import { CircularProgress, Switch } from '@mui/material';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import IconDisc from './IconDisc';
+import SettingsRow from './SettingsRow';
 import { testIdProps } from '../../utils/testIdProps';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -44,40 +37,30 @@ export default function PrivacyToggleCard({ visibility, onChanged }: Readonly<Pr
   };
 
   return (
-    <Card data-testid="privacy-card">
-      <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-        <Stack direction="row" spacing={2} sx={{
-          alignItems: "center"
-        }}>
-          <IconDisc>
-            <LockOutlinedIcon />
-          </IconDisc>
-          <Stack sx={{ flex: 1, minWidth: 0 }}>
-            <Typography sx={{ fontSize: 15, fontWeight: 500 }}>
-              Private account
-            </Typography>
-            <Typography variant="body2" sx={{
-              color: "text.secondary"
-            }}>
-              When private, only followers can see your posts and status.
-            </Typography>
-          </Stack>
-          {loading ? (
-            <CircularProgress size={22} aria-label={t('mweb.a11y.loading')} />
-          ) : (
-            <Switch
-              data-testid="privacy-switch"
-              checked={isPrivate}
-              onChange={(event) => {
-                onToggle(event.target.checked).catch(() => undefined);
-              }}
-              slotProps={{
-                input: { 'aria-label': 'Toggle private account', ...testIdProps('privacy-switch-input') }
-              }}
-            />
-          )}
-        </Stack>
-      </CardContent>
-    </Card>
+    <SettingsRow
+      testId="privacy-card"
+      icon={<LockOutlinedIcon />}
+      title={t('mweb.account.privateProfile')}
+      subtitle={t('mweb.account.privateProfileHint')}
+      right={
+        loading ? (
+          <CircularProgress size={22} aria-label={t('mweb.a11y.loading')} />
+        ) : (
+          <Switch
+            data-testid="privacy-switch"
+            checked={isPrivate}
+            onChange={(event) => {
+              onToggle(event.target.checked).catch(() => undefined);
+            }}
+            slotProps={{
+              input: {
+                'aria-label': t('mweb.account.togglePrivateAccount'),
+                ...testIdProps('privacy-switch-input'),
+              },
+            }}
+          />
+        )
+      }
+    />
   );
 }

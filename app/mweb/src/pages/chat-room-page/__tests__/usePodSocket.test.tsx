@@ -128,10 +128,17 @@ describe('usePodSocket', () => {
     expect(params.refetch).toHaveBeenCalledTimes(1);
 
     lastSocket.trigger('connect_error', { message: 'boom' });
-    expect(params.onError).toHaveBeenCalledWith('boom');
+    expect(params.onError).toHaveBeenCalledWith('Chat is not connected. Trying again…');
 
     lastSocket.trigger('connect_error', {});
-    expect(params.onError).toHaveBeenCalledWith('Socket error');
+    expect(params.onError).toHaveBeenLastCalledWith('Chat is not connected. Trying again…');
+    // Back again: the message clears once the room is rejoined.
+    lastSocket.trigger('connect');
+    const rejoin = lastSocket.emit.mock.calls.filter((c) => c[0] === 'join_pod').pop()![2];
+    rejoin(false, 'Not a member');
+    expect(params.onError).toHaveBeenLastCalledWith('Not a member');
+    rejoin(true);
+    expect(params.onError).toHaveBeenLastCalledWith('');
   });
 
   it('leaves the pod and disconnects on unmount', () => {

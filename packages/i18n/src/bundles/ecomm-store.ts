@@ -354,6 +354,7 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       social: 'Follow us',
       followOn: 'Follow us on {name}',
       copyright: '© {year} {name}',
+      auditNotice: 'Dark-pattern self-audit certificate',
       helpSupport: 'Help & Support',
       about: 'About',
       accessibility: 'Accessibility',
@@ -438,6 +439,9 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       complainTitle: 'Not happy with an order?',
       complainBody: 'Raise a complaint and you get a number to follow it with. We confirm it within 48 hours and answer within one month.',
       complainAction: 'Raise a complaint',
+      auditTitle: 'Dark-pattern self-audit certificate',
+      auditBody: '{name} was audited for dark patterns on {date}, under the consumer protection guidelines, and was found free of them.',
+      auditSignedBy: 'Certified by {person}',
       helpline: 'You can also contact the National Consumer Helpline at any time:',
     },
     complaint: {
@@ -655,6 +659,7 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       shelfLifeDays: { one: '{count} day while sealed', other: '{count} days while sealed' },
       customerCare: 'Customer care',
       returnShipping: 'Cost of sending it back',
+      warranty: 'Warranty or guarantee',
     },
     ranking: {
       link: 'How we order products',
@@ -689,6 +694,8 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       byPincode: 'The delivery charge depends on your pincode.',
       freeAbove: 'Delivery is free on orders of {amount} or more.',
       codFee: 'Cash on Delivery adds {fee}.',
+      payOnline: 'Pay online at checkout.',
+      payOnlineOrCod: 'Pay online at checkout, or by Cash on Delivery.',
     },
     stockAlert: {
       title: 'Tell me when it is back',

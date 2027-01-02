@@ -209,13 +209,14 @@ describe('PodBannersCard', () => {
     );
     renderWithProviders(<PodBannersCard filter={{ field: 'venue_id', value: 'v1' }} />);
     fireEvent.press(await screen.findByTestId('pod-banners-make-p1'));
-    expect(await screen.findByTestId('pod-banners-made-p1')).toHaveTextContent('Banners ready');
+    expect(await screen.findByTestId('pod-banners-made-p1')).toHaveTextContent(/Banners ready/);
     expect(mockRequest).toHaveBeenCalledWith(
       GeneratePodBannersDocument,
       { pod_id: 'p1' },
       { auth: true },
     );
-    expect(screen.getByText('2 slides')).toBeTruthy();
+    expect(screen.getByTestId('pod-banners-made-p1')).toHaveTextContent('Banners ready · 2 slides');
+    expect(screen.getByText('Slide 2')).toBeTruthy();
     expect(screen.getByLabelText('Slide 1 of Sunset yoga')).toBeTruthy();
     expect(screen.getByTestId('pod-banners-make-p1')).toHaveProp('aria-label', 'Make again');
     fireEvent.press(screen.getByTestId('pod-banners-download-p1-1'));

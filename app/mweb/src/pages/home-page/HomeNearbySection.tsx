@@ -1,7 +1,8 @@
 import type { ComponentProps } from 'react';
 import { useNavigate } from 'react-router';
 import { Box } from '@mui/material';
-import PodOrderingLink from '../../components/PodOrderingLink';
+import Entrance from '../../components/motion/Entrance';
+import PodOrderingInfo from '../../components/pod-ordering/PodOrderingInfo';
 import { useTranslation } from '../../i18n/useTranslation';
 import HomeFeaturedPods from './HomeFeaturedPods';
 import HomeSection from './HomeSection';
@@ -17,15 +18,17 @@ export default function HomeNearbySection(props: Readonly<Props>) {
   const { t } = useTranslation();
   if (props.pods.length === 0) return null;
   return (
-    <HomeSection
-      testId="happening-nearby"
-      title={t('mweb.home.happeningNearbyTitle')}
-      onSeeAll={() => navigate('/happening-nearby')}
-    >
-      <Box data-tour="home-pods">
-        <HomeFeaturedPods {...props} />
-      </Box>
-      <PodOrderingLink />
-    </HomeSection>
+    <Entrance enter={2}>
+      <HomeSection
+        testId="happening-nearby"
+        title={t('mweb.home.happeningNearbyTitle')}
+        titleAfter={<PodOrderingInfo list="pods" />}
+        onSeeAll={() => navigate('/happening-nearby')}
+      >
+        <Box data-tour="home-pods">
+          <HomeFeaturedPods {...props} />
+        </Box>
+      </HomeSection>
+    </Entrance>
   );
 }

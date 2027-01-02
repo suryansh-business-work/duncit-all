@@ -1,90 +1,63 @@
-import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutlined';
-import CheckIcon from '@mui/icons-material/CheckRounded';
-import PersonAddAltIcon from '@mui/icons-material/PersonAddAlt';
-import { Box, Stack, Typography } from '@mui/material';
-import { DuncitButton } from '@duncit/buttons';
+import StarIcon from '@mui/icons-material/StarRounded';
+import VerifiedIcon from '@mui/icons-material/VerifiedRounded';
+import { Chip, Stack, Typography } from '@mui/material';
+import { alpha } from '@mui/material/styles';
 import CategoryBreadcrumb from '../../components/CategoryBreadcrumb';
-import LocalityChip from '../../components/LocalityChip';
-import TwoToneHeading from '../../components/TwoToneHeading';
-import { SURFACE_SX } from '../../theme';
+import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
-  club: any;
-  /** Kept for callers; the hero above already shows the cover. */
-  featureUrl?: string;
+  club: {
+    club_name: string;
+    club_description?: string | null;
+    is_verified?: boolean | null;
+    rating?: number | null;
+    ratings_count?: number | null;
+  };
   /** Super › Category › Sub category names (root-first). */
   categoryCrumbs: readonly string[];
-  following: boolean;
-  chatUrl?: string | null;
-  onToggleFollow: () => void;
 }
 
-/** A soft pill on the card: the "already done" state and the secondary action. */
-const SOFT_SX = {
-  bgcolor: 'action.hover',
-  color: 'text.primary',
-  '&:hover': { bgcolor: 'action.selected' },
-} as const;
-
-export default function ClubSummaryHeader({
-  club,
-  categoryCrumbs,
-  following,
-  chatUrl,
-  onToggleFollow,
-}: Readonly<Props>) {
+/** What the club is, on the page ground: rating and category, the name with
+ * its verified mark, and the description. Native twin: ClubSummary. */
+export default function ClubSummaryHeader({ club, categoryCrumbs }: Readonly<Props>) {
+  const { t } = useTranslation();
+  const ratings = club.ratings_count ?? 0;
   return (
-    <Box data-testid="club-summary-header" sx={{ ...SURFACE_SX, p: 2 }}>
-      {/* Identity and the two things you can do about it. The follower/pod/
-          moment/venue counts that used to sit between them are gone: a brand
-          new club read "0 total members" as its loudest line, which is the
-          worst possible first impression of a page whose job is to recruit.
-          Who is actually in the club is answered further down by Club Members
-          — real people, from real pods. The cover avatar went too: it was the
-          hero's first photo a second time. */}
-      <Stack spacing={0.75} data-tour="club-header">
-        {/* eslint-disable-next-line jsx-a11y/heading-has-content -- false positive: TwoToneHeading renders its lead prop as the heading text */}
-        <TwoToneHeading lead={club.club_name} component="h1" />
-        <LocalityChip locality={club.locality} testId="club-summary-header-locality" />
-        {categoryCrumbs.length > 0 && <CategoryBreadcrumb crumbs={categoryCrumbs} />}
-        {club.club_description && (
-          <Typography
-            variant="body2"
-            sx={{
-              color: "text.secondary",
-              whiteSpace: 'pre-wrap',
-              pt: 0.5
-            }}>
-            {club.club_description}
-          </Typography>
+    <Stack data-testid="club-summary-header" data-tour="club-header" spacing={1.25}>
+      {ratings > 0 && (
+        <Chip
+          data-testid="club-summary-rating"
+          icon={<StarIcon />}
+          label={`${(club.rating ?? 0).toFixed(1)} · ${t('mweb.clubDetails.ratings', { count: ratings })}`}
+          sx={(theme) => ({
+            alignSelf: 'flex-start',
+            fontWeight: 700,
+            bgcolor: alpha(theme.palette.primary.main, 0.12),
+            color: 'accent.main',
+            '& .MuiChip-icon': { color: 'accent.main' },
+          })}
+        />
+      )}
+      <Typography
+        component="h1"
+        data-testid="club-summary-title"
+        sx={{ fontSize: 28, fontWeight: 700, lineHeight: '32px', letterSpacing: '-0.02em', overflowWrap: 'anywhere' }}
+      >
+        {club.club_name}
+        {club.is_verified && (
+          <VerifiedIcon
+            data-testid="club-summary-verified"
+            titleAccess={t('mweb.explore.verifiedClub')}
+            sx={{ ml: 1, fontSize: 24, color: 'accent.main', verticalAlign: 'middle' }}
+          />
         )}
-      </Stack>
-      <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
-        <DuncitButton
-          fullWidth
-          data-testid="club-summary-header-follow"
-          data-tour="club-follow"
-          variant={following ? 'text' : 'contained'}
-          startIcon={following ? <CheckIcon /> : <PersonAddAltIcon />}
-          onClick={onToggleFollow}
-          sx={following ? SOFT_SX : undefined}
-        >
-          {following ? 'Following' : 'Follow Club'}
-        </DuncitButton>
-        <DuncitButton
-          fullWidth
-          data-testid="club-summary-header-chat"
-          startIcon={<ChatBubbleOutlineIcon />}
-          component={chatUrl ? 'a' : 'button'}
-          href={chatUrl || undefined}
-          target={chatUrl ? '_blank' : undefined}
-          rel={chatUrl ? 'noreferrer' : undefined}
-          disabled={!chatUrl}
-          sx={SOFT_SX}
-        >
-          Chat
-        </DuncitButton>
-      </Stack>
-    </Box>
+      </Typography>
+      {categoryCrumbs.length > 0 && <CategoryBreadcrumb crumbs={categoryCrumbs} />}
+      {club.club_description && (
+        <Typography variant="body2" sx={{ color: 'text.secondary', whiteSpace: 'pre-wrap' }}>
+          {club.club_description}
+        </Typography>
+      )}
+    </Stack>
   );
 }

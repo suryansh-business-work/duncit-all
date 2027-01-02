@@ -7,6 +7,7 @@ import type { LegalEntityInput } from '@services/redress/legalEntity';
 import type { OfficerInput } from '@services/redress/redress.intake';
 import type { RedressStatus } from '@services/redress/redress.model';
 import type { TableQueryInput } from '@utils/table-query';
+import type { DarkPatternAuditInput } from './storeDarkPatternAudit';
 import { storeGrievanceService, type StoreGrievanceInput } from './storeGrievance.service';
 import { storeLegalInfoService } from './storeLegalInfo.service';
 
@@ -48,5 +49,7 @@ export const storeLegalResolvers = {
       storeLegalInfoService.save(a.input, requireStoreAdmin(ctx).id),
     storeSaveGrievanceOfficer: (_p: unknown, a: { input: OfficerInput }, ctx: GraphQLContext) =>
       storeLegalInfoService.saveOfficer(a.input, requireStoreAdmin(ctx).id),
+    storeSaveDarkPatternAudit: (_p: unknown, a: { input: DarkPatternAuditInput }, ctx: GraphQLContext) =>
+      storeLegalInfoService.saveDarkPatternAudit(a.input, requireStoreAdmin(ctx).id),
   },
 };

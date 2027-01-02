@@ -1,8 +1,6 @@
-import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack } from 'tamagui';
 
-import { AppImage } from '@/components/AppImage';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
 /** One labelled detail line with its icon: the pinned city, the venue, the slot. */
@@ -26,15 +24,16 @@ export function DetailLine({
 }
 
 /**
- * Physical or virtual, as a chip beside the title. Every card wears one: a
- * virtual offer waits on two partners and a physical one on three, and that
- * is the first thing a partner needs to know. The MUI twin draws the same tag.
+ * Physical or virtual, as a chip in the details sheet: a
+ * virtual offer waits on two partners and a physical one on three. The MUI
+ * twin draws the same tag.
  */
 export function ModeTag({ virtual, label }: Readonly<{ virtual: boolean; label: string }>) {
   const { muted, onPrimary } = useThemeColors();
   return (
     <XStack
       testID="auto-pod-mode-tag"
+      alignSelf="flex-start"
       alignItems="center"
       gap={4}
       paddingHorizontal={10}
@@ -51,55 +50,5 @@ export function ModeTag({ virtual, label }: Readonly<{ virtual: boolean; label: 
         {label}
       </Text>
     </XStack>
-  );
-}
-
-/** A small outlined fact chip — the ticket price and the number of spots. */
-export function FactChip({ text }: Readonly<{ text: string }>) {
-  return (
-    <XStack
-      alignItems="center"
-      paddingHorizontal={12}
-      height={32}
-      borderRadius={999}
-      borderWidth={1}
-      borderColor="$borderColor"
-      backgroundColor="$surface"
-    >
-      <Text fontSize={13} fontWeight="600" color="$color">
-        {text}
-      </Text>
-    </XStack>
-  );
-}
-
-/**
- * The card's cover image. An image that has since been deleted or moved 404s
- * at request time rather than arriving empty, so the dead URL is caught on the
- * error event and swapped for the placeholder — the MUI twin does the same.
- */
-export function AutoPodCover({ url }: Readonly<{ url: string }>) {
-  const { muted } = useThemeColors();
-  const [broken, setBroken] = useState(false);
-  if (broken) {
-    return (
-      <XStack
-        width="100%"
-        height={150}
-        alignItems="center"
-        justifyContent="center"
-        backgroundColor="$soft"
-      >
-        <MaterialIcons name="broken-image" size={28} color={muted} />
-      </XStack>
-    );
-  }
-  return (
-    <AppImage
-      source={{ uri: url }}
-      style={{ width: '100%', height: 150 }}
-      resizeMode="cover"
-      onError={() => setBroken(true)}
-    />
   );
 }

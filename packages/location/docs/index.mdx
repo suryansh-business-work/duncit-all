@@ -321,6 +321,7 @@ renders on the **City** dropdown.
 | `loadGoogleMaps` | `(apiKey: string) => Promise<MapsApi>` | Loads the Maps JavaScript API once per page and resolves with `window.google.maps`; a second call (any key) reuses the first load. Rejects with `MAPS_SCRIPT_FAILED` when the script cannot load, and the next call tries again. |
 | `resetGoogleMapsLoader` | `() => void` | Forgets the load so a test can start clean. |
 | `MapsApi`, `GMap`, `GCircle`, `LatLngLiteral`, `MapStyle`, `Projection`, `OverlayBase` | types | The slice of the Maps JavaScript API Duncit draws with, typed here so no app needs `@types/google.maps`. |
+| `MapsApi.OverlayView.preventMapHitsAndGesturesFrom` | `(element) => void`, optional | Call it on anything tappable that sits in an overlay pane. Without it the map takes the touch and the click never happens; with it, events stop at that element, so listen for `click` on the element itself rather than through React delegation. |
 
 ### Value types
 

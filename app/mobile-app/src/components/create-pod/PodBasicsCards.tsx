@@ -20,6 +20,8 @@ interface Props<T extends FieldValues> {
   folder?: string;
   /** Opens the cover picker on a search for this category. */
   subCategoryName?: string | null;
+  /** Draws the cover above the title, as Create Pod does. */
+  mediaFirst?: boolean;
 }
 
 /** Characters typed, counted as the schema counts them: trimmed. */
@@ -45,75 +47,82 @@ function CharCount({
 }
 
 /**
- * The title and description card, then the cover media card: what a pod is
- * called and looks like, the same in Create Pod and the club's Auto Pod editor.
+ * The title and description card and the cover media card: what a pod is
+ * called and looks like, in Create Pod (cover first) and the club's Auto Pod editor.
  */
 export function PodBasicsCards<T extends FieldValues>({
   control,
   names,
   folder,
   subCategoryName,
+  mediaFirst = false,
 }: Readonly<Props<T>>) {
   const { t } = useTranslation();
   const titleLength = trimmedLength(useWatch({ control, name: names.title }));
   const descriptionLength = trimmedLength(useWatch({ control, name: names.description }));
+  const basics = (
+    <SurfaceCard gap={14}>
+      <FormTextField
+        control={control}
+        name={names.title}
+        label={t('mweb.createPod.podTitleLabel')}
+        required
+        hint={t('mweb.createPod.podTitleHint')}
+        maxLength={POD_TITLE_MAX}
+        labelAction={
+          <CharCount
+            testID="pod-title-count"
+            text={t('mweb.createPod.charCount', {
+              vars: { count: titleLength, max: POD_TITLE_MAX },
+            })}
+            warn={titleLength >= POD_TITLE_MAX}
+          />
+        }
+      />
+      <FormTextField
+        control={control}
+        name={names.description}
+        label={t('mweb.createPod.podDescriptionLabel')}
+        multiline
+        required
+        hint={t('mweb.createPod.podDescriptionHint')}
+        labelAction={
+          descriptionLength < POD_DESCRIPTION_MIN ? (
+            <CharCount
+              testID="pod-description-count"
+              text={t('mweb.createPod.descriptionMinHint', {
+                vars: { min: POD_DESCRIPTION_MIN },
+              })}
+            />
+          ) : undefined
+        }
+      />
+    </SurfaceCard>
+  );
+  const media = (
+    <SurfaceCard>
+      <Controller
+        control={control}
+        name={names.media}
+        render={({ field, fieldState }) => (
+          <MediaUploadField
+            value={typeof field.value === 'string' ? field.value : ''}
+            onChange={field.onChange}
+            error={fieldState.error?.message}
+            required
+            folder={folder}
+            subCategoryName={subCategoryName}
+            maxImages={MAX_COVER_IMAGES}
+            cropKey={POD_COVER_CROP_KEY}
+          />
+        )}
+      />
+    </SurfaceCard>
+  );
   return (
     <>
-      <SurfaceCard gap={14}>
-        <FormTextField
-          control={control}
-          name={names.title}
-          label={t('mweb.createPod.podTitleLabel')}
-          required
-          hint={t('mweb.createPod.podTitleHint')}
-          maxLength={POD_TITLE_MAX}
-          labelAction={
-            <CharCount
-              testID="pod-title-count"
-              text={t('mweb.createPod.charCount', {
-                vars: { count: titleLength, max: POD_TITLE_MAX },
-              })}
-              warn={titleLength >= POD_TITLE_MAX}
-            />
-          }
-        />
-        <FormTextField
-          control={control}
-          name={names.description}
-          label={t('mweb.createPod.podDescriptionLabel')}
-          multiline
-          required
-          hint={t('mweb.createPod.podDescriptionHint')}
-          labelAction={
-            descriptionLength < POD_DESCRIPTION_MIN ? (
-              <CharCount
-                testID="pod-description-count"
-                text={t('mweb.createPod.descriptionMinHint', {
-                  vars: { min: POD_DESCRIPTION_MIN },
-                })}
-              />
-            ) : undefined
-          }
-        />
-      </SurfaceCard>
-      <SurfaceCard>
-        <Controller
-          control={control}
-          name={names.media}
-          render={({ field, fieldState }) => (
-            <MediaUploadField
-              value={typeof field.value === 'string' ? field.value : ''}
-              onChange={field.onChange}
-              error={fieldState.error?.message}
-              required
-              folder={folder}
-              subCategoryName={subCategoryName}
-              maxImages={MAX_COVER_IMAGES}
-              cropKey={POD_COVER_CROP_KEY}
-            />
-          )}
-        />
-      </SurfaceCard>
+      {mediaFirst ? media : basics}
+      {mediaFirst ? basics : media}
     </>
   );
 }

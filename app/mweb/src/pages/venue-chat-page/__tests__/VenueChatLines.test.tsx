@@ -213,7 +213,7 @@ describe('VenueChatPage — reactions', () => {
 });
 
 describe('VenueChatPage — who has seen how far', () => {
-  const faceAfter = (id: string) => screen.getByTestId(`chat-message-${id}`).nextElementSibling;
+  const faceAfter = (id: string) => screen.getByTestId(`chat-line-${id}`).nextElementSibling;
 
   it("draws each other member's face under the last line they read, moving it only forward", async () => {
     const room = roomMock('HOST', {

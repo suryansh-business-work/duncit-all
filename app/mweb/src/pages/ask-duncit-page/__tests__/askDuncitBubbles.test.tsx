@@ -84,6 +84,8 @@ describe('ActionCard', () => {
   it('shows why a change failed', () => {
     render(<ActionCard action={action({ status: 'FAILED', error_message: 'Change your phone number from Contact details.' })} canRollback onDecide={vi.fn()} onRollback={vi.fn()} />);
     expect(screen.getByRole('alert')).toHaveTextContent('Change your phone number from Contact details.');
+    // Nothing is waiting for approval any more, so the card stops promising it.
+    expect(screen.queryByText(fallbackT('askDuncit.action.hint'))).not.toBeInTheDocument();
   });
 
   it('warns that a destructive change removes or cancels something', () => {
@@ -214,5 +216,39 @@ describe('MessageBubble', () => {
     expect(screen.getByText(fallbackT('askDuncit.thinking'))).toBeInTheDocument();
     expect(screen.getByText(/My pods/)).toBeInTheDocument();
     expect(screen.queryByText(/find_tools/)).not.toBeInTheDocument();
+  });
+});
+
+describe('the steps under an answer', () => {
+  const call = (name: string, status: string) => ({ name, title: name, status });
+
+  it('says how each one ended', () => {
+    const calls = [call('Find pods', 'OK'), call('Follow pod', 'AWAITING_APPROVAL'), call('Read wallet', 'DENIED')] as Message['tool_calls'];
+    render(<MessageBubble message={message({ tool_calls: calls })} canRollback={false} voice={false} speaking={false} {...handlers()} />);
+    const answer = screen.getByTestId('ask-duncit-answer');
+    expect(answer).toHaveTextContent(`Find pods · ${fallbackT('askDuncit.toolStatus.OK')}`);
+    expect(answer).toHaveTextContent(`Follow pod · ${fallbackT('askDuncit.toolStatus.AWAITING_APPROVAL')}`);
+    expect(answer).toHaveTextContent(`Read wallet · ${fallbackT('askDuncit.toolStatus.DENIED')}`);
+    expect(answer.querySelectorAll('li svg')).toHaveLength(3);
+  });
+
+  it('keeps the answer’s actions inside its card', () => {
+    render(<MessageBubble message={message()} canRollback={false} voice={false} speaking={false} {...handlers()} />);
+    expect(screen.getByTestId('ask-duncit-answer')).toContainElement(screen.getByTestId('ask-duncit-copy'));
+  });
+});
+
+describe('a message that is only a file, or an answer that broke off', () => {
+  const file = { url: 'https://ik.test/a.pdf', kind: 'PDF', name: 'a.pdf' };
+
+  it('shows the file with no words above it', () => {
+    render(<MessageBubble message={message({ role: 'user', content: '', attachments: [file] })} canRollback={false} voice={false} speaking={false} {...handlers()} />);
+    expect(screen.getByText('a.pdf')).toBeInTheDocument();
+  });
+
+  it('says what went wrong under the words that did arrive', () => {
+    render(<MessageBubble message={message({ status: 'FAILED', content: 'Half an answer', error_code: 'NETWORK' })} canRollback={false} voice={false} speaking={false} {...handlers()} />);
+    expect(screen.getByRole('alert')).toHaveTextContent(fallbackT('askDuncit.errors.NETWORK'));
+    expect(screen.getByTestId('ask-duncit-answer')).toHaveTextContent('Half an answer');
   });
 });

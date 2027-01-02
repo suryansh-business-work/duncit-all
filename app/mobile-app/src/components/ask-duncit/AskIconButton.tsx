@@ -16,6 +16,8 @@ interface Props {
   busy?: boolean;
   /** Filled primary circle (send, stop) instead of a bare glyph. */
   filled?: boolean;
+  /** A surface circle with an outline: the buttons of a title bar. */
+  ringed?: boolean;
   active?: boolean;
   size?: number;
 }
@@ -30,13 +32,21 @@ export function AskIconButton({
   off,
   busy,
   filled,
+  ringed,
   active,
   size = 22,
 }: Readonly<Props>) {
-  const { muted, onPrimary, primary } = useThemeColors();
+  const { color: ink, muted, onPrimary, primary } = useThemeColors();
   let tint = muted;
-  if (filled) tint = onPrimary;
-  else if (active) tint = primary;
+  let ground: '$primary' | '$surface' | 'transparent' = 'transparent';
+  if (ringed) {
+    tint = ink;
+    ground = '$surface';
+  }
+  if (filled) {
+    tint = onPrimary;
+    ground = '$primary';
+  } else if (active) tint = primary;
   return (
     <XStack
       testID={testID}
@@ -52,7 +62,9 @@ export function AskIconButton({
       borderRadius={22}
       alignItems="center"
       justifyContent="center"
-      backgroundColor={filled ? '$primary' : 'transparent'}
+      backgroundColor={ground}
+      borderWidth={ringed ? 1 : 0}
+      borderColor="$borderColor"
       opacity={disabled || off ? 0.45 : 1}
       pressStyle={filled ? PRESS_STYLE.surface : PRESS_STYLE.inline}
       onPress={disabled || busy ? undefined : onPress}

@@ -52,7 +52,7 @@ describe('PodBannersCard', () => {
         query: { page: 1, page_size: 25, sort_by: 'pod_date_time', sort_dir: 'asc', filters: [{ field: 'host_user_id', op: 'eq', value: 'u1' }] },
       },
     });
-    expect(screen.getByText('Banners')).toBeInTheDocument();
+    expect(screen.getByTestId('pod-banners-card')).toBeInTheDocument();
     expect(within(screen.getByTestId('pod-banners-p1')).getByText('Pottery night')).toBeInTheDocument();
     expect(screen.getByTestId('pod-banners-p2')).toBeInTheDocument();
   });
@@ -96,13 +96,13 @@ describe('PodBannersCard', () => {
       fireEvent.click(make);
     });
     expect(generate).toHaveBeenCalledWith({ variables: { pod_id: 'p1' } });
-    expect(screen.getByTestId('pod-banners-made-p1')).toHaveTextContent('Banners ready');
+    expect(screen.getByTestId('pod-banners-made-p1')).toHaveTextContent('Banners ready · 2 slides');
     const row = screen.getByTestId('pod-banners-p1');
-    expect(within(row).getByText('2 slides')).toBeInTheDocument();
     expect(within(row).getByRole('img', { name: 'Slide 1 of Pottery night' })).toHaveAttribute('src', 'https://cdn/s1.png');
     const download = within(row).getByRole('link', { name: 'Download slide 2' });
     expect(download).toHaveAttribute('href', 'https://cdn/s2.png');
     expect(download).toHaveAttribute('download');
+    expect(download).toHaveTextContent('Slide 2');
     expect(make).toHaveTextContent('Make again');
     // The other pod is untouched.
     expect(screen.getByTestId('pod-banners-make-p2')).toHaveTextContent('Make banners');

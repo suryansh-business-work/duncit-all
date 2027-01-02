@@ -7,7 +7,7 @@ import { GigJobContactDocument } from '@/graphql/gigs';
 import { graphqlRequest } from '@/services/graphql.client';
 import { renderWithProviders } from '@/utils/test-utils';
 import { GigContactCard } from '../GigContactCard';
-import { GigContactReveal } from '../GigContactReveal';
+import { GigJobView } from '../GigJobView';
 import { GigFacts } from '../GigFacts';
 import { ContactSharingNotice, GigNote } from '../GigNote';
 import { GigPlaceField } from '../GigPlaceField';
@@ -24,6 +24,24 @@ jest.mock('@/hooks/useDateFormat', () => ({
   useDateFormat: () => ({ formatDay: (key: string) => `day:${key}` }),
 }));
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: () => ({ navigate: jest.fn() }),
+}));
+jest.mock('@/components/PullToRefresh', () => ({
+  RefreshScrollView: ({ children }: { children: unknown }) => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { View } = require('react-native');
+    return <View>{children}</View>;
+  },
+}));
+jest.mock('../GigReportAction', () => ({ GigReportAction: () => null }));
+jest.mock('../GigInterestsList', () => ({
+  GigInterestsList: ({ jobId }: { jobId: string }) => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { Text } = require('react-native');
+    return <Text testID="interests-stub">{jobId}</Text>;
+  },
+}));
 const mockPicker = jest.fn();
 jest.mock('@/components/LocationPickerField/LocationPickerField', () => ({
   LocationPickerField: (props: {
@@ -135,12 +153,6 @@ describe('GigContactCard', () => {
     expect(openURL).toHaveBeenNthCalledWith(3, 'mailto:asha@example.com');
   });
 
-  it('takes a heading and a test id from the caller', () => {
-    renderWithProviders(<GigContactCard contact={CONTACT} title="Ravi" testID="freelancer" />);
-    expect(screen.getByText('Ravi')).toBeOnTheScreen();
-    expect(screen.getByTestId('freelancer-call')).toBeOnTheScreen();
-  });
-
   it('offers only the channels the contact has', () => {
     renderWithProviders(<GigContactCard contact={{ name: 'Bo', phone: '', email: 'bo@x.com' }} />);
     expect(screen.queryByTestId('gig-contact-call')).toBeNull();
@@ -158,43 +170,64 @@ describe('GigContactCard', () => {
   });
 });
 
-describe('GigContactReveal', () => {
-  it('hides the contact until it is asked for', () => {
-    renderWithProviders(<GigContactReveal jobId="g1" />);
-    expect(screen.getByText('gigJobs.contact.hidden')).toBeOnTheScreen();
-    expect(screen.queryByTestId('gig-contact-reveal-error')).toBeNull();
+const jobOf = (patch: Record<string, unknown> = {}) =>
+  ({
+    id: 'g1',
+    title: 'Wedding DJ',
+    category_title: 'Music',
+    roles: ['DJ', 'MC'],
+    event_type: 'EVENT',
+    event_date: '2030-02-14T18:00:00.000Z',
+    city: 'Lucknow',
+    locality: 'Gomti Nagar',
+    budget: 25000,
+    openings: 2,
+    status: 'OPEN',
+    poster_role: 'HOST',
+    poster_name: 'Asha',
+    description: 'Two hour set',
+    location: 'Taj Hotel',
+    is_mine: false,
+    viewer_interested: false,
+    contact: null,
+    ...patch,
+  }) as unknown as GigJob;
+
+describe('GigJobView', () => {
+  const mount = (job: GigJob) =>
+    renderWithProviders(
+      <GigJobView job={job} viewer={{ is_freelancer: true }} onChanged={jest.fn()} />,
+    );
+  const view = () =>
+    act(async () => {
+      fireEvent.press(screen.getByTestId('gig-contact-view'));
+    });
+
+  it('shows what the gig is, and hides the contact until it is asked for', () => {
+    mount(jobOf());
+    expect(screen.getByRole('heading', { name: 'Wedding DJ' })).toBeOnTheScreen();
+    expect(screen.getByText('Music')).toBeOnTheScreen();
+    expect(screen.getByText(/^gigJobs\.card\.postedBy\|Asha,/)).toBeOnTheScreen();
+    expect(screen.getByTestId('gig-contact-view')).toBeOnTheScreen();
+    expect(screen.queryByTestId('gig-contact')).toBeNull();
+    expect(screen.queryByTestId('interests-stub')).toBeNull();
     expect(request).not.toHaveBeenCalled();
   });
 
   it('reads the contact on the tap and shows the contact card', async () => {
     request.mockResolvedValue({ gigJobContact: CONTACT });
-    renderWithProviders(<GigContactReveal jobId="g1" />);
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('gig-contact-view'));
-    });
+    mount(jobOf());
+    await view();
     expect(request).toHaveBeenCalledWith(GigJobContactDocument, { job_id: 'g1' }, { auth: true });
     expect(await screen.findByText('Asha Rao')).toBeOnTheScreen();
-    expect(screen.queryByTestId('gig-contact-reveal')).toBeNull();
-  });
-
-  it('blocks a second tap while the contact is being read', async () => {
-    let finish: (value: unknown) => void = () => undefined;
-    request.mockImplementationOnce(() => new Promise((resolve) => (finish = resolve)));
-    renderWithProviders(<GigContactReveal jobId="g1" />);
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('gig-contact-view'));
-    });
-    expect(screen.getByTestId('gig-contact-view')).toBeDisabled();
-    await act(async () => finish({ gigJobContact: CONTACT }));
+    expect(screen.queryByTestId('gig-contact-view')).toBeNull();
   });
 
   it('says one localized line when it fails, logs why, and lets the member try again', async () => {
     const failure = new Error('offline');
     request.mockRejectedValueOnce(failure);
-    renderWithProviders(<GigContactReveal jobId="g1" />);
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('gig-contact-view'));
-    });
+    mount(jobOf({ status: 'OPEN' }));
+    await view();
     expect(await screen.findByTestId('gig-contact-reveal-error')).toHaveTextContent(
       'gigJobs.contact.viewFailed',
     );
@@ -204,50 +237,33 @@ describe('GigContactReveal', () => {
       expect.objectContaining({ error: failure, jobId: 'g1' }),
     );
     request.mockResolvedValueOnce({ gigJobContact: CONTACT });
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('gig-contact-view'));
-    });
+    await view();
     expect(await screen.findByText('Asha Rao')).toBeOnTheScreen();
+  });
+
+  it('shows a contact that is already shared, with no button to ask for it', () => {
+    mount(jobOf({ contact: CONTACT, viewer_interested: true }));
+    expect(screen.getByTestId('gig-contact')).toBeOnTheScreen();
+    expect(screen.queryByTestId('gig-contact-view')).toBeNull();
+  });
+
+  it('gives the poster who is interested, and never their own contact card', () => {
+    mount(jobOf({ is_mine: true, contact: CONTACT }));
+    expect(screen.getByTestId('interests-stub')).toHaveTextContent('g1');
+    expect(screen.queryByTestId('gig-contact')).toBeNull();
+    expect(screen.queryByTestId('gig-contact-view')).toBeNull();
   });
 });
 
 describe('GigFacts', () => {
-  const jobOf = (patch: Record<string, unknown> = {}) =>
-    ({
-      id: 'g1',
-      title: 'Wedding DJ',
-      category_title: 'Music',
-      roles: ['DJ', 'MC'],
-      event_type: 'EVENT',
-      event_date: '2030-02-14T18:00:00.000Z',
-      city: 'Lucknow',
-      locality: 'Gomti Nagar',
-      budget: 25000,
-      openings: 2,
-      status: 'OPEN',
-      poster_role: 'HOST',
-      poster_name: 'Asha',
-      description: 'Two hour set',
-      location: 'Taj Hotel',
-      ...patch,
-    }) as unknown as GigJob;
-
-  it('shows what the gig is', () => {
+  it('shows the budget, openings, day, place, roles and words', () => {
     renderWithProviders(<GigFacts job={jobOf()} />);
-    expect(screen.getByRole('heading', { name: 'Wedding DJ' })).toBeOnTheScreen();
-    expect(screen.getByText(/gigJobs.status/)).toBeOnTheScreen();
-    expect(screen.getByText(/^gigJobs\.card\.postedBy\|Asha,/)).toBeOnTheScreen();
     expect(screen.getByText('DJ')).toBeOnTheScreen();
     expect(screen.getByText('MC')).toBeOnTheScreen();
-    expect(screen.getByText('Music')).toBeOnTheScreen();
     expect(screen.getByText('day:2030-02-14')).toBeOnTheScreen();
     expect(screen.getByText('2')).toBeOnTheScreen();
-    expect(screen.getByText('Two hour set')).toBeOnTheScreen();
-  });
-
-  it('shows the venue with the place it is in', () => {
-    renderWithProviders(<GigFacts job={jobOf()} />);
     expect(screen.getByText(/Taj Hotel, /)).toBeOnTheScreen();
+    expect(screen.getByText('Two hour set')).toBeOnTheScreen();
   });
 
   it('shows just the place when the gig has no venue line', () => {

@@ -1,16 +1,19 @@
-import { useRef, useState, type ReactNode } from 'react';
-import type {
-  LayoutChangeEvent,
-  NativeScrollEvent,
-  NativeSyntheticEvent,
-  ScrollView as RNScrollView,
+import { Children, isValidElement, useRef, useState, type ReactNode } from 'react';
+import {
+  Animated,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  type ScrollView as RNScrollView,
 } from 'react-native';
-import { MaterialIcons } from '@expo/vector-icons';
-import { ScrollView, View, YStack } from 'tamagui';
-import { PRESS_STYLE, TOUCH_TARGET } from '@duncit/buttons-native';
+import { ScrollView, View } from 'tamagui';
 
+import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+
+import { DepthItem } from './DepthItem';
+import { ScrollArrow } from './ScrollArrow';
 
 export interface ScrollRailProps {
   children: ReactNode;
@@ -28,76 +31,12 @@ export interface ScrollRailProps {
    * `arrows` prop). The row still swipes.
    */
   arrows?: boolean;
+  /** Entries shrink and fade a little outside the reading place; default false. */
+  depth?: boolean;
 }
 
 const EDGE_TOLERANCE = 4;
-const ARROW_SIZE = 32;
 const SCROLL_PAGE_RATIO = 0.85;
-
-interface ScrollArrowProps {
-  testID: string;
-  direction: 'left' | 'right';
-  label: string;
-  visible: boolean;
-  color: string;
-  surface: string;
-  onPress: () => void;
-}
-
-/** Hoisted to module scope (S6478) — the outer stretch-to-fill box centers a
- * fixed-size circle without depending on the row's card height. */
-function ScrollArrow({
-  testID,
-  direction,
-  label,
-  visible,
-  color,
-  surface,
-  onPress,
-}: Readonly<ScrollArrowProps>) {
-  const hitSlop = Math.max(0, (TOUCH_TARGET - ARROW_SIZE) / 2);
-  return (
-    <YStack
-      testID={testID}
-      role="button"
-      aria-label={label}
-      aria-disabled={!visible}
-      tabIndex={0}
-      hitSlop={hitSlop}
-      onPress={visible ? onPress : undefined}
-      position="absolute"
-      top={0}
-      bottom={0}
-      {...(direction === 'left' ? { left: 4 } : { right: 4 })}
-      width={ARROW_SIZE}
-      alignItems="center"
-      justifyContent="center"
-      opacity={visible ? 1 : 0}
-      pointerEvents={visible ? 'auto' : 'none'}
-      pressStyle={PRESS_STYLE.ghost}
-      hoverStyle={PRESS_STYLE.ghost}
-    >
-      <View
-        width={ARROW_SIZE}
-        height={ARROW_SIZE}
-        borderRadius={ARROW_SIZE / 2}
-        alignItems="center"
-        justifyContent="center"
-        backgroundColor={surface}
-        shadowColor="#000"
-        shadowOpacity={0.15}
-        shadowRadius={4}
-        shadowOffset={{ width: 0, height: 2 }}
-      >
-        <MaterialIcons
-          name={direction === 'left' ? 'chevron-left' : 'chevron-right'}
-          size={20}
-          color={color}
-        />
-      </View>
-    </YStack>
-  );
-}
 
 /**
  * Native twin of `@duncit/ui`'s `ScrollRail`: a sideways-scrolling row of
@@ -114,9 +53,13 @@ export function ScrollRail({
   alignItems = 'stretch',
   onScrolled,
   arrows = true,
+  depth = false,
 }: Readonly<ScrollRailProps>) {
   const { t } = useTranslation();
   const { surface, color } = useThemeColors();
+  const reduceMotion = useReduceMotion();
+  const moving = depth && !reduceMotion;
+  const scrollX = useRef(new Animated.Value(0)).current;
   const scrollRef = useRef<RNScrollView>(null);
   const containerWidth = useRef(0);
   const contentWidth = useRef(0);
@@ -150,6 +93,27 @@ export function ScrollRail({
     onScrolled?.(event);
   };
 
+  // The depth follows the finger on the native driver; the arrows still hear every scroll.
+  const followDepth = Animated.event([{ nativeEvent: { contentOffset: { x: scrollX } } }], {
+    useNativeDriver: true,
+    listener: handleScroll,
+  });
+  const Row = moving ? Animated.ScrollView : ScrollView;
+  const entries = moving
+    ? Children.toArray(children)
+        .filter(isValidElement)
+        .map((child, index) => (
+          <DepthItem
+            key={child.key}
+            testID={`${testID}-depth-${index}`}
+            scrollX={scrollX}
+            inset={paddingHorizontal}
+          >
+            {child}
+          </DepthItem>
+        ))
+    : children;
+
   const scrollByPage = (direction: 1 | -1) => {
     const target = Math.max(
       0,
@@ -160,19 +124,19 @@ export function ScrollRail({
 
   return (
     <View position="relative">
-      <ScrollView
+      <Row
         ref={scrollRef}
         horizontal
         showsHorizontalScrollIndicator={false}
         onLayout={handleLayout}
         onContentSizeChange={handleContentSizeChange}
-        onScroll={handleScroll}
+        onScroll={moving ? followDepth : handleScroll}
         scrollEventThrottle={16}
         contentContainerStyle={{ gap, paddingHorizontal, paddingVertical, alignItems }}
         testID={testID}
       >
-        {children}
-      </ScrollView>
+        {entries}
+      </Row>
       {scrollable && (
         <ScrollArrow
           testID={`${testID}-scroll-prev`}

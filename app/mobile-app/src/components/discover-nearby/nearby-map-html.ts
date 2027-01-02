@@ -86,6 +86,7 @@ function makePin(p,i,pane){
   if(p.count>1)dot.textContent=String(p.count);
   b.appendChild(ring);b.appendChild(dot);
   b.addEventListener('click',function(e){e.stopPropagation();send({type:'place',key:p.key});});
+  var shield=google.maps.OverlayView.preventMapHitsAndGesturesFrom;if(shield)shield(b);
   pane.appendChild(b);return {el:b,p:p};
 }
 function init(){try{

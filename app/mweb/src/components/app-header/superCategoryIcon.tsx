@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import type { SvgIconComponent } from '@mui/icons-material';
 import { logs } from '@duncit/logs';
+import { isLineIcon } from '@duncit/utils';
+import TintedPicture from './TintedPicture';
 
 type IconSet = Readonly<Record<string, SvgIconComponent>>;
 
@@ -81,6 +83,7 @@ export function renderSuperCategoryMark(icon: string | null | undefined, size = 
   const next = (icon ?? '').trim();
   if (!next) return null;
   const fontSize = Math.max(size, height);
+  if (isLineIcon(next)) return <TintedPicture src={next} width={size} height={height} />;
   if (isImageIcon(next)) {
     return (
       <Box

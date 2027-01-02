@@ -9,6 +9,7 @@ import { NearbyFilterSheet } from '@/components/discover-nearby/NearbyFilterShee
 import { NearbyMapSection } from '@/components/discover-nearby/NearbyMapSection';
 import { NearbyProblem } from '@/components/discover-nearby/NearbyNotice';
 import { NearbyPodPanel } from '@/components/discover-nearby/NearbyPodPanel';
+import { NearbyPodStrip } from '@/components/discover-nearby/NearbyPodStrip';
 import type { MapLayer } from '@/components/discover-nearby/nearby-map-styles';
 import { SearchingNearby } from '@/components/searching-nearby';
 import { StackScreen } from '@/components/StackScreen';
@@ -141,6 +142,7 @@ export function DiscoverNearbyScreen() {
       <YStack flex={1} marginTop={8}>
         {body()}
       </YStack>
+      {ready && pods.rows ? <NearbyPodStrip rows={pods.rows} /> : null}
       <NearbyFilterSheet
         open={filterOpen}
         values={filter}

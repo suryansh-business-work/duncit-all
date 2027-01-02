@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import { useQuery } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
 import { useEffect, useState } from 'react';
@@ -6,7 +7,7 @@ import Slider from 'react-slick';
 import { logs } from '@duncit/logs';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
-import { alpha, Box, Stack, Typography, useMediaQuery, type Theme } from '@mui/material';
+import { Box, Stack, Typography, useMediaQuery } from '@mui/material';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
@@ -54,21 +55,21 @@ function SlideOverlay({ media, onCta }: Readonly<{ media: SliderMedia; onCta: (u
         flexDirection: 'column',
         justifyContent: 'center',
         p: { xs: 2.5, sm: 4 },
-        background:
-          'linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0) 100%)',
+        // The words keep to the left 70%, on the solid part.
+        background: `linear-gradient(90deg, ${MEDIA_SCRIM.text} 78%, ${MEDIA_SCRIM.clear})`,
       }}
     >
       {media.heading ? (
         <Typography
           variant="h4"
           component="h2"
-          sx={{ color: 'common.white', fontWeight: 600, lineHeight: 1.1, maxWidth: 360 }}
+          sx={{ color: 'common.white', fontWeight: 600, lineHeight: 1.1, maxWidth: 'min(360px, 70%)' }}
         >
           {media.heading}
         </Typography>
       ) : null}
       {media.subheading ? (
-        <Typography sx={{ color: 'rgba(255,255,255,0.92)', mt: 1, maxWidth: 320, fontWeight: 600 }}>
+        <Typography sx={{ color: 'common.white', mt: 1, maxWidth: 'min(320px, 70%)', fontWeight: 600 }}>
           {media.subheading}
         </Typography>
       ) : null}
@@ -95,25 +96,25 @@ function SlideOverlay({ media, onCta }: Readonly<{ media: SliderMedia; onCta: (u
   );
 }
 
-const arrowBtn = (theme: Theme) => ({
+const arrowBtn = {
   position: 'absolute' as const,
   top: '50%',
   transform: 'translateY(-50%)',
   zIndex: 2,
-  bgcolor: alpha(theme.palette.common.black, 0.35),
+  bgcolor: MEDIA_SCRIM.control,
   color: 'common.white',
   width: 40,
   height: 40,
   minHeight: 40,
   backdropFilter: 'blur(10px)',
   WebkitBackdropFilter: 'blur(10px)',
-  '&:hover': { bgcolor: alpha(theme.palette.common.black, 0.5) },
-});
+  '&:hover': { bgcolor: MEDIA_SCRIM.text },
+};
 
 function PrevArrow({ onClick }: Readonly<{ onClick?: () => void }>) {
   const { t } = useTranslation();
   return (
-    <DuncitIconButton data-testid="pod-shop-slider-prev" size="small" onClick={onClick} aria-label={t('ui.scrollRail.previous')} sx={(theme: Theme) => ({ ...arrowBtn(theme), left: 12 })}>
+    <DuncitIconButton data-testid="pod-shop-slider-prev" size="small" onClick={onClick} aria-label={t('ui.scrollRail.previous')} sx={{ ...arrowBtn, left: 12 }}>
       <ChevronLeftIcon />
     </DuncitIconButton>
   );
@@ -122,7 +123,7 @@ function PrevArrow({ onClick }: Readonly<{ onClick?: () => void }>) {
 function NextArrow({ onClick }: Readonly<{ onClick?: () => void }>) {
   const { t } = useTranslation();
   return (
-    <DuncitIconButton data-testid="pod-shop-slider-next" size="small" onClick={onClick} aria-label={t('ui.scrollRail.next')} sx={(theme: Theme) => ({ ...arrowBtn(theme), right: 12 })}>
+    <DuncitIconButton data-testid="pod-shop-slider-next" size="small" onClick={onClick} aria-label={t('ui.scrollRail.next')} sx={{ ...arrowBtn, right: 12 }}>
       <ChevronRightIcon />
     </DuncitIconButton>
   );

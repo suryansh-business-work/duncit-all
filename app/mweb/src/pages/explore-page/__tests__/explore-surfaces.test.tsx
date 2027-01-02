@@ -18,12 +18,13 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
+const { navigate } = vi.hoisted(() => ({ navigate: vi.fn() }));
 vi.mock('react-router', async (importOriginal) => ({
   // Spread, not replace: a factory mock IS the module, so every export it does
   // not name arrives as undefined — which is how useSearchParams became 'No
   // export is defined on the mock' the day a shared component started paging
   // through the URL.
-  ...(await importOriginal<typeof import('react-router')>()), useNavigate: () => vi.fn() }));
+  ...(await importOriginal<typeof import('react-router')>()), useNavigate: () => navigate }));
 vi.mock('../../../hooks/usePricing', () => ({
   usePricing: () => ({ format: (amount: number) => `₹${amount}` }),
 }));
@@ -202,6 +203,36 @@ describe('ExplorePodOverlay', () => {
 
     // A long description left expanded covers half the reel.
     expect((container.textContent ?? '').length).toBeGreaterThanOrEqual(collapsed);
+  });
+
+  it('opens the club from its name, by touch or keyboard, without liking the reel', () => {
+    navigate.mockClear();
+    const reelDoubleClick = vi.fn();
+    const { getByTestId } = wrap(
+      <div onDoubleClick={reelDoubleClick}>
+        <ExplorePodOverlay pod={pod()} club={{ ...club, club_id: 'sunset-club' }} location={location} />
+      </div>
+    );
+    const link = getByTestId('explore-club-link');
+
+    fireEvent.click(link);
+    fireEvent.keyDown(link, { key: 'Enter' });
+    fireEvent.keyDown(link, { key: ' ' });
+    fireEvent.keyDown(link, { key: 'a' });
+    fireEvent.doubleClick(link);
+
+    expect(navigate.mock.calls).toEqual([['/club/sunset-club'], ['/club/sunset-club'], ['/club/sunset-club']]);
+    expect(reelDoubleClick).not.toHaveBeenCalled();
+  });
+
+  it('goes nowhere from a club that has no id to open', () => {
+    navigate.mockClear();
+    const { getByTestId } = overlay();
+
+    fireEvent.click(getByTestId('explore-club-link'));
+    fireEvent.keyDown(getByTestId('explore-club-link'), { key: 'Enter' });
+
+    expect(navigate).not.toHaveBeenCalled();
   });
 
   it('renders a pod with no description at all', () => {

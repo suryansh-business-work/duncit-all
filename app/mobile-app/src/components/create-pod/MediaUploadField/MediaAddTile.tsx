@@ -1,10 +1,14 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
 
+import { DuncitButton } from '@/components/DuncitButton';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 interface MediaAddTileProps {
+  /** Draw one full-width button with this label instead of the dashed tile. */
+  buttonLabel?: string;
   busy: boolean;
   full: boolean;
   maxImages?: number;
@@ -16,6 +20,7 @@ interface MediaAddTileProps {
 
 /** The dashed "Add photos or video" tile that opens the picker. */
 export function MediaAddTile({
+  buttonLabel,
   busy,
   full,
   maxImages,
@@ -24,6 +29,26 @@ export function MediaAddTile({
   onOpen,
 }: Readonly<MediaAddTileProps>) {
   const { t } = useTranslation();
+  const { onPrimary } = useThemeColors();
+
+  if (buttonLabel && !full) {
+    return (
+      <YStack gap={6}>
+        <DuncitButton
+          testID="media-upload-add"
+          label={buttonLabel}
+          fullWidth
+          disabled={busy}
+          onPress={onOpen}
+          icon={<MaterialIcons name="add-photo-alternate" size={18} color={onPrimary} />}
+        />
+        <Text fontSize={12} color="$muted" textAlign="center">
+          {hint}
+        </Text>
+      </YStack>
+    );
+  }
+
   return (
     <YStack
       testID="media-upload-add"

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { PayoutBreakdownRow } from '../src/payout-row';
 
 describe('PayoutBreakdownRow', () => {
@@ -31,5 +31,35 @@ describe('PayoutBreakdownRow', () => {
     );
     expect(screen.getByText('Your Commission').nextSibling).toHaveTextContent('₹500.00');
     expect(screen.getAllByText(/₹/)).toHaveLength(1);
+  });
+
+  const folded = (defaultOpen?: boolean) => (
+    <PayoutBreakdownRow
+      title="Sunday Yoga"
+      status="PENDING"
+      statusColor="warning"
+      lines={[{ label: 'Customer Paid', value: '₹7485.00' }]}
+      total={{ label: 'You receive', value: '₹3308.90' }}
+      testId="row"
+      collapsible
+      defaultOpen={defaultOpen}
+    />
+  );
+
+  it('folds the breakdown behind the payable amount until it is opened', () => {
+    render(folded());
+    const toggle = screen.getByTestId('row-toggle');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveTextContent('₹3308.90');
+    expect(screen.queryByText('Customer Paid')).not.toBeInTheDocument();
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('Customer Paid').nextSibling).toHaveTextContent('₹7485.00');
+  });
+
+  it('can start open', () => {
+    render(folded(true));
+    expect(screen.getByTestId('row-toggle')).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('Customer Paid')).toBeInTheDocument();
   });
 });

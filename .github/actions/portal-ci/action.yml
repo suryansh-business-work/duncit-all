@@ -1,5 +1,5 @@
 name: Portal CI
-description: Install workspace deps, typecheck and (optionally) test a single portal before its Docker build.
+description: Typecheck (and optionally test) a single portal before its Docker build, unless the image build typechecks it itself.
 
 inputs:
   workspace:
@@ -16,17 +16,28 @@ inputs:
 runs:
   using: composite
   steps:
+    # Most images typecheck themselves: the Dockerfile runs `build`, which runs
+    # `tsc`, in this same job and before anything is pushed. Doing it here as
+    # well installed the whole workspace and compiled twice. The sites built by
+    # `astro build` alone have no tsc in the image, so they still check here.
+    - id: typecheck
+      shell: bash
+      run: node scripts/ci-typecheck-needed.mjs "${{ inputs.workspace }}" >> "$GITHUB_OUTPUT"
     - uses: pnpm/action-setup@v4.4.0
+      if: steps.typecheck.outputs.needed == 'true'
       with:
         run_install: false
     - uses: actions/setup-node@v5
+      if: steps.typecheck.outputs.needed == 'true'
       with:
         node-version: '24'
         cache: 'pnpm'
     - name: Install deps
+      if: steps.typecheck.outputs.needed == 'true'
       shell: bash
       run: pnpm install --frozen-lockfile
     - name: TypeScript
+      if: steps.typecheck.outputs.needed == 'true'
       shell: bash
       run: pnpm --filter ${{ inputs.workspace }} exec ${{ inputs.typecheck }}
     # TEST PAUSE (temporary — see the banner at the top of .claude/CLAUDE.md).

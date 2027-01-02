@@ -11,7 +11,7 @@ interface Props {
 }
 
 /**
- * Home's super-category switch: the names side by side as the page's big
+ * The super-category switch: the names side by side as the page's big
  * heading, the one you are in bright and the others quiet. Scrolls when the
  * names outgrow the screen. mWeb twin: app-header/SuperCategoryHeading.
  */

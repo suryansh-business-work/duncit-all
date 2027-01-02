@@ -279,6 +279,24 @@ describe('Requested Pods', () => {
   });
 });
 
+describe('Create a Pod on Requested Pods', () => {
+  it('sits under the list, after the rows', async () => {
+    renderAt(<HostRequestedPodsPage />, [pageMock(['AWAITING_VENUE'], null, [pod('w')], 1), countsMock], '/host/requested-pods');
+
+    const row = await screen.findByTestId('request-row-w');
+    const create = screen.getByTestId('host-requested-pods-create');
+    expect(create).toHaveAttribute('href', '/create-pod');
+    expect(row.compareDocumentPosition(create) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('is not offered twice when the list is empty', async () => {
+    renderAt(<HostRequestedPodsPage />, [pageMock(['AWAITING_VENUE'], null, [], 0), countsMock], '/host/requested-pods');
+
+    await screen.findByTestId('host-requested-pods-empty');
+    expect(screen.queryByTestId('host-requested-pods-create')).not.toBeInTheDocument();
+  });
+});
+
 describe('Draft Pods', () => {
   it('shows the draft rule, the autosaved drafts and the saved drafts, with no tab strip for one tab', async () => {
     renderAt(<HostDraftPodsPage />, [pageMock(['DRAFT'], null, [pod('d', { is_active: false })], 1), countsMock], '/host/draft-pods');

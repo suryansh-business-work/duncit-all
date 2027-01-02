@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { YStack } from 'tamagui';
 
 import { AppBackground } from '@/components/AppBackground';
+import { BarScrollProvider } from '@/components/BottomNav';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
 import { AppHeader } from '@/components/AppHeader';
 import { SuperCategoryTabs } from '@/components/SuperCategoryTabs';
@@ -13,6 +14,9 @@ import type { TabParamList } from '@/navigation/tabs';
 const HOME_TAB: keyof TabParamList = 'HomeTab';
 /** The cart holds products from every super category — nothing to narrow. */
 const CART_TAB: keyof TabParamList = 'Cart';
+
+/** The tabs whose page the bottom menu makes way for. */
+const READING_TABS: readonly (keyof TabParamList)[] = ['HomeTab', 'Clubs', 'Venues'];
 
 /** Shared scaffold for the bottom-tab screens, in mWeb's order: the page
  * ground, then the app header, the super-category switch and the tab's
@@ -29,10 +33,12 @@ export function TabScreen({ testID, children }: Readonly<{ testID: string; child
       <AppBackground />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
         <AppHeader home={home} />
-        {(home && comingSoon) || route.name === CART_TAB ? null : (
-          <SuperCategoryTabs large={home} />
-        )}
-        <KeyboardScreen flush>{children}</KeyboardScreen>
+        {(home && comingSoon) || route.name === CART_TAB ? null : <SuperCategoryTabs />}
+        <KeyboardScreen flush>
+          <BarScrollProvider on={READING_TABS.some((name) => name === route.name)}>
+            {children}
+          </BarScrollProvider>
+        </KeyboardScreen>
       </SafeAreaView>
     </YStack>
   );

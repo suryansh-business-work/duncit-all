@@ -30,7 +30,7 @@ interface Props {
   hostCategories: CreatePodHostCategory[];
 }
 
-/** Details' fields — title, description, cover media and the required "what
+/** Details' fields — cover media, title, description and the required "what
  * this pod offers" list. Hashtags, more info, perks and the optional Pod Reel
  * wait under More options. mWeb twin. */
 export function BasicsStep({ form, hostCategories }: Readonly<Props>) {
@@ -54,7 +54,12 @@ export function BasicsStep({ form, hostCategories }: Readonly<Props>) {
   );
   return (
     <YStack gap={16}>
-      <PodBasicsCards control={control} names={POD_BASICS} subCategoryName={subCategoryName} />
+      <PodBasicsCards
+        control={control}
+        names={POD_BASICS}
+        subCategoryName={subCategoryName}
+        mediaFirst
+      />
       <SurfaceCard gap={16}>
         <Controller
           control={control}

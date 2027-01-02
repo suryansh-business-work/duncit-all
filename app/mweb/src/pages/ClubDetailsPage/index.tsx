@@ -5,16 +5,15 @@ import { Alert, Stack } from '@mui/material';
 import { isClubAdminOf } from '@duncit/utils';
 import { useFollowedClubs } from '../../hooks/useFollowedClubs';
 import { notify } from '../../components/notify';
-import { usePricing } from '../../hooks/usePricing';
 import ClubHero from '../club-details-page/ClubHero';
 import ClubDetailsSkeleton from '../club-details-page/ClubDetailsSkeleton';
 import ClubMeetupVenuesSection from '../club-details-page/ClubMeetupVenuesSection';
 import ClubSocialLinks from '../club-details-page/ClubSocialLinks';
 import ClubSummaryHeader from '../club-details-page/ClubSummaryHeader';
-import ClubMembersSection from '../club-details-page/ClubMembersSection';
+import ClubInfoCard from '../club-details-page/ClubInfoCard';
 import ClubStoriesSection from '../club-details-page/ClubStoriesSection';
 import ClubSegments from '../club-details-page/ClubSegments';
-import ClubFriendsSection from '../club-details-page/ClubFriendsSection';
+import ClubBottomBar from '../club-details-page/ClubBottomBar';
 import ClubRatingSection from '../club-details-page/ClubRatingSection';
 import {
   CLUB_BY_SLUG,
@@ -33,7 +32,6 @@ export default function ClubDetailsPage() {
   const { t } = useTranslation();
   const { clubSlug = '' } = useParams();
   const navigate = useNavigate();
-  const { format: pricingFormat } = usePricing();
   const { isFollowing, toggle: toggleFollow } = useFollowedClubs();
 
   const slugQuery = useQuery<any>(CLUB_BY_SLUG, {
@@ -131,12 +129,14 @@ export default function ClubDetailsPage() {
 
   return (
     <Stack
-      spacing={2.5}
+      spacing={3}
       data-testid="club-details-screen"
       sx={{
         mx: { xs: -1.25, sm: -2 },
         px: { xs: 1.25, sm: 2 },
         pt: 0,
+        // Room for the join bar pinned under the page.
+        pb: 11,
         minHeight: '100%',
       }}
     >
@@ -145,39 +145,36 @@ export default function ClubDetailsPage() {
         title={club.club_name}
         saved={saved}
         saveLoading={savingClub}
-        following={isFollowing(club.id)}
         onBack={() => navigate(-1)}
-        onToggleFollow={toggleClubFollow}
         onToggleSave={toggleSaved}
         onShare={shareClub}
-        onOpenChat={() => navigate(`/chats/club/${club.id}`)}
       />
       <LocationMismatchDialog kind="CLUB" {...locationPrompt} />
-      <ClubSummaryHeader
-        club={club}
-        featureUrl={featureMedia[0]?.url}
-        categoryCrumbs={categoryCrumbs}
-        following={isFollowing(club.id)}
-        chatUrl={club.club_whats_app_group_link || club.club_whats_app_community_link}
-        onToggleFollow={toggleClubFollow}
+      <ClubSummaryHeader club={club} categoryCrumbs={categoryCrumbs} />
+      {/* Club Members is who has actually turned up — every distinct attendee
+          of every pod this club has run — not the follower count: following is
+          a tap, joining a pod is not. */}
+      <ClubInfoCard
+        locality={club.locality}
+        venueCount={venues.length}
+        memberIds={memberIds}
+        friendIds={friendIds}
       />
       <ClubStoriesSection clubId={club.id} canPost={canPostStory} />
+      <ClubSegments club={club} pods={pods} onOpenPod={openPod} />
+      <ClubMeetupVenuesSection venues={venues} />
       <ClubSocialLinks club={club} />
-      {/* The description reads once, in full, in the summary card above — the
-          separate "About" block repeated it word for word. */}
-      {/* Club Members is who has actually turned up — every distinct attendee
-          of every pod this club has run. It replaces the follower count that
-          used to sit above it: following is a tap, joining a pod is not. */}
-      <ClubMembersSection memberIds={memberIds} />
-      <ClubFriendsSection friendIds={friendIds} />
       <ClubRatingSection
         clubId={club.id}
         rating={club.rating ?? 0}
         ratingsCount={club.ratings_count ?? 0}
       />
-      <ClubMeetupVenuesSection venues={venues} />
-      <ClubSegments club={club} pods={pods} priceFormat={pricingFormat} onOpenPod={openPod} />
       <ChatPreviewCard kind="CLUB" id={club.id} onJoinClub={toggleClubFollow} />
+      <ClubBottomBar
+        following={isFollowing(club.id)}
+        onToggleFollow={toggleClubFollow}
+        onOpenChat={() => navigate(`/chats/club/${club.id}`)}
+      />
     </Stack>
   );
 }

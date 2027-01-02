@@ -108,7 +108,7 @@ describe('websiteFormsAnalytics', () => {
     const page = await websiteFormsAnalytics(window);
 
     expect(slices(page, 'web_by_form')).toEqual({ SIGNUP: 3, MESSAGE: 4, APPLICATION: 5 });
-    expect(slices(page, 'web_signups_by_source')).toEqual({ WEBSITE_FOOTER: 2, WEBSITE_PAGE: 0, MWEB: 1, ADMIN: 0, OTHER: 0 });
+    expect(slices(page, 'web_signups_by_source')).toEqual({ WEBSITE_FOOTER: 2, WEBSITE_PAGE: 0, MWEB: 1, ECOMM_STORE: 0, ADMIN: 0, OTHER: 0 });
     expect(slices(page, 'web_messages_by_status')).toEqual({ NEW: 1, IN_PROGRESS: 1, RESOLVED: 1, ARCHIVED: 1 });
     expect(slices(page, 'web_applications_by_status')).toEqual({ NEW: 2, SHORTLISTED: 1, REJECTED: 1, HIRED: 1 });
   });

@@ -2,13 +2,18 @@ import { useCallback, useState } from 'react';
 import { Alert, CircularProgress, Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { useAiSwitchedOff } from '@duncit/user-context';
-import { unavailableKey, type AskDuncitAttachmentView } from '@duncit/utils';
+import { askOrbVoiceState, unavailableKey, type AskDuncitAttachmentView } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import { useGoBack } from '../../hooks/useGoBack';
+import { useUserInfo } from '../../user-info/useUserInfo';
+import AskBackButton from './AskBackButton';
 import AskDuncitHeader from './AskDuncitHeader';
 import Composer from './Composer';
 import HandoverDialog from './HandoverDialog';
 import HistoryDrawer from './HistoryDrawer';
 import MessageList from './MessageList';
+import SuggestionCards from './SuggestionCards';
+import { askGroundSx } from './askSurface';
 import { AlertsBar, EmptyState, SuggestionBubbles } from './Suggestions';
 import { useAskDuncit } from './useAskDuncit';
 import { useVoice } from './useVoice';
@@ -21,6 +26,8 @@ import { useVoice } from './useVoice';
 export default function AskDuncitPage() {
   const { t } = useTranslation();
   const ai = useAskDuncit();
+  const goBack = useGoBack();
+  const { me } = useUserInfo();
   const voice = useVoice(ai.bootstrap?.role_key ?? 'MEMBER');
   const voiceOff = useAiSwitchedOff();
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -44,16 +51,20 @@ export default function AskDuncitPage() {
 
   if (ai.bootstrapLoading && !bootstrap) {
     return (
-      <Stack sx={{ alignItems: 'center', py: 6 }}>
-        <CircularProgress aria-label={t('askDuncit.loading')} />
+      <Stack sx={{ alignItems: 'flex-start', py: 1 }}>
+        <AskBackButton onClick={goBack} />
+        <CircularProgress aria-label={t('askDuncit.loading')} sx={{ alignSelf: 'center', mt: 4 }} />
       </Stack>
     );
   }
   if (ai.bootstrapError && !bootstrap) {
     return (
-      <Alert severity="error" sx={{ m: 2 }} action={<DuncitButton color="inherit" size="small" onClick={() => { ai.retryBootstrap().catch(() => undefined); }}>{t('askDuncit.retry')}</DuncitButton>}>
+      <Stack sx={{ alignItems: 'flex-start', py: 1 }}>
+        <AskBackButton onClick={goBack} />
+        <Alert severity="error" sx={{ m: 2 }} action={<DuncitButton color="inherit" size="small" onClick={() => { ai.retryBootstrap().catch(() => undefined); }}>{t('askDuncit.retry')}</DuncitButton>}>
         {t('askDuncit.errors.INTERNAL')}
       </Alert>
+      </Stack>
     );
   }
 
@@ -67,7 +78,8 @@ export default function AskDuncitPage() {
   return (
     // Full height and edge to edge, like a chat room: the page region's gutter is
     // given back here, and every part keeps the same 16px of its own.
-    <Stack data-testid="ask-duncit-page" sx={{ height: '100%', minHeight: 0, mx: -2 }}>
+    // The shell's top gutter is given back too, so the ground reaches the top.
+    <Stack data-testid="ask-duncit-page" sx={[{ height: (theme) => `calc(100% + ${theme.spacing(2)})`, minHeight: 0, mx: -2, mt: -2, pt: 1 }, askGroundSx]}>
       <AskDuncitHeader
         roleKey={bootstrap?.role_key ?? null}
         showHistory={Boolean(features?.chat_history)}
@@ -89,8 +101,8 @@ export default function AskDuncitPage() {
             voice={Boolean(features?.voice)}
             speakingId={voice.speakingId}
             empty={
-              <EmptyState>
-                <SuggestionBubbles layout="wrap" suggestions={suggestions} disabled={ai.sending} onPick={send} />
+              <EmptyState name={me?.first_name} orb={askOrbVoiceState(voice.dictation.phase)}>
+                <SuggestionCards suggestions={suggestions} disabled={ai.sending} onPick={send} />
               </EmptyState>
             }
             onLoadOlder={() => { ai.loadOlder().catch(() => undefined); }}

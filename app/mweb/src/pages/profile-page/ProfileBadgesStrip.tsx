@@ -1,19 +1,16 @@
 import { useQuery } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
 import {
-  Avatar,
   Box,
-  Card,
-  CardContent,
   Skeleton,
   Stack,
   Typography,
   type SxProps,
   type Theme,
 } from '@mui/material';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEventsOutlined';
 import { sortBadgeProgress } from '@duncit/utils';
 import SectionHeader from '../../components/SectionHeader';
+import BadgeArt from '../../components/badges/BadgeArt';
 import { MY_BADGE_PROGRESS, type BadgeProgressRow, type MyBadgeProgressData } from '../badges-page/queries';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -40,7 +37,7 @@ function BadgesStripSkeleton() {
     >
       {PLACEHOLDER_IDS.map((id) => (
         <Stack key={id} spacing={0.75} sx={{ alignItems: 'center' }}>
-          <Skeleton variant="circular" width={56} height={56} />
+          <Skeleton variant="rounded" width={52} height={58} />
           <Skeleton variant="text" width={52} sx={{ fontSize: 13 }} />
         </Stack>
       ))}
@@ -73,15 +70,9 @@ function StripBody({ loading, earned }: Readonly<StripBodyProps>) {
           spacing={0.75}
           sx={{ alignItems: 'center', minWidth: 0 }}
         >
-          <Avatar
-            src={row.badge.image_url || undefined}
-            alt=""
-            sx={{ width: 56, height: 56, bgcolor: 'action.hover', color: 'secondary.main' }}
-          >
-            {!row.badge.image_url && <EmojiEventsIcon />}
-          </Avatar>
+          <BadgeArt src={row.badge.image_url} width={56} height={58} />
           <Typography
-            sx={{ fontSize: 13, fontWeight: 600, textAlign: 'center', lineHeight: 1.2 }}
+            sx={{ fontSize: 11, fontWeight: 600, textAlign: 'center', lineHeight: 1.3 }}
           >
             {row.badge.title}
           </Typography>
@@ -110,19 +101,17 @@ export default function ProfileBadgesStrip() {
   const earned = sortBadgeProgress(data?.myBadgeProgress ?? []).filter((row) => row.achieved);
 
   return (
-    <Card data-testid="profile-badges-strip">
-      <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-        <Box sx={{ mb: 1.5 }}>
-          <SectionHeader
-            testId="profile-badges-strip-header"
-            actionTestId="profile-badges-strip-view-all"
-            title={t('mweb.profile.badges')}
-            actionLabel={t('mweb.badges.viewAll')}
-            onAction={() => navigate('/badges')}
-          />
-        </Box>
-        <StripBody loading={loading && !data} earned={earned} />
-      </CardContent>
-    </Card>
+    <Box data-testid="profile-badges-strip" sx={{ px: 1 }}>
+      <Box sx={{ mb: 1.5 }}>
+        <SectionHeader
+          testId="profile-badges-strip-header"
+          actionTestId="profile-badges-strip-view-all"
+          title={t('mweb.profile.badges')}
+          actionLabel={t('mweb.badges.viewAll')}
+          onAction={() => navigate('/badges')}
+        />
+      </Box>
+      <StripBody loading={loading && !data} earned={earned} />
+    </Box>
   );
 }

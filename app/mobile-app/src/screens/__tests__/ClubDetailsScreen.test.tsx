@@ -16,8 +16,9 @@ jest.mock('@/hooks/useDetails', () => ({
 }));
 
 const mockClubToggle = jest.fn().mockResolvedValue(undefined);
+let mockFollowing = false;
 jest.mock('@/hooks/useFollow', () => ({
-  useClubFollow: () => ({ following: false, busy: false, toggle: mockClubToggle }),
+  useClubFollow: () => ({ following: mockFollowing, busy: false, toggle: mockClubToggle }),
 }));
 
 // The chat card has its own spec; here it only has to be this club's room,
@@ -70,6 +71,8 @@ const club = {
     {
       id: 'v1',
       venue_name: 'Turf Arena',
+      venue_type: 'Turf',
+      cover_image_url: '',
       address_line1: 'Plot 4',
       address_line2: null,
       locality: 'Andheri',
@@ -114,6 +117,7 @@ const SHARE_URL = 'https://duncit.com/s/club1';
 beforeEach(() => {
   mockGoBack.mockClear();
   mockNavigate.mockClear();
+  mockFollowing = false;
   // The body's own fetches: the club's stories and ratings (both keyed by
   // clubId), and the tracked share link.
   (graphqlRequest as jest.Mock).mockImplementation((_doc: unknown, vars: object) =>
@@ -133,7 +137,7 @@ describe('ClubDetailsScreen', () => {
   it('renders the club, its pod, and opens a pod', () => {
     mockedClub.mockReturnValue({
       club,
-      pods: [pod],
+      pods: [{ ...pod, pod_attendees: ['m1'] }],
       members: [{ user_id: 'm1', full_name: 'Asha', profile_photo: null }],
       followingUserIds: [],
       categoryCrumbs: ['Sports', 'Racquet', 'Badminton'],
@@ -152,10 +156,11 @@ describe('ClubDetailsScreen', () => {
     expect(screen.queryByTestId('club-total-members')).toBeNull();
     expect(screen.queryByText('42')).toBeNull();
     expect(screen.getByTestId('club-members')).toBeOnTheScreen();
-    expect(screen.getByText('Club Members')).toBeOnTheScreen();
+    expect(screen.getByText('1 member')).toBeOnTheScreen();
+    expect(screen.getByText('Meets at 1 venue')).toBeOnTheScreen();
     // The club's linked venues render, and open the venue screen.
     expect(screen.getByTestId('club-venues')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('club-venue-open-v1'));
+    fireEvent.press(screen.getByTestId('club-venue-details-v1'));
     expect(mockNavigate).toHaveBeenCalledWith('VenueDetails', { venueId: 'v1' });
     fireEvent.press(screen.getByTestId('club-follow'));
     expect(mockClubToggle).toHaveBeenCalled();
@@ -187,6 +192,23 @@ describe('ClubDetailsScreen', () => {
     expect(mockNavigate).toHaveBeenCalledWith('ChatRoom', { clubId: 'c1', title: 'Runners' });
     fireEvent.press(screen.getByTestId('chat-preview-stub-join'));
     expect(mockClubToggle).toHaveBeenCalled();
+  });
+
+  it('offers the club chat from the bottom bar once joined', () => {
+    mockFollowing = true;
+    mockedClub.mockReturnValue({
+      club,
+      pods: [],
+      members: [],
+      followingUserIds: [],
+      categoryCrumbs: [],
+      followingInitially: true,
+      isLoading: false,
+    });
+    renderWithProviders(<ClubDetailsScreen />);
+    expect(screen.getByTestId('club-follow')).toHaveTextContent(/Joined/);
+    fireEvent.press(screen.getByTestId('club-hero-chat'));
+    expect(mockNavigate).toHaveBeenCalledWith('ChatRoom', { clubId: 'c1', title: 'Runners' });
   });
 
   it('share button shares the tracked club link', async () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MWEB_BUNDLE } from '../../i18n/src/bundles/mweb';
-import { coinTerms, podOrderingSections } from '../src';
+import { coinTerms, podOrderingQuick, podOrderingSections } from '../src';
 
 const words = (key: string): string => {
   const found = key.split('.').reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], MWEB_BUNDLE);
@@ -28,6 +28,27 @@ describe('podOrderingSections', () => {
 
   it('says that ads are marked and do not move pods', () => {
     expect(points('ads').join(' ')).toMatch(/Sponsored/);
+  });
+});
+
+describe('podOrderingQuick', () => {
+  const keys = (list: Parameters<typeof podOrderingQuick>[1]) => podOrderingQuick(words, list).reasons.map((reason) => reason.key);
+
+  it('gives each list its own question and reasons, in the order the code sorts by', () => {
+    expect(podOrderingQuick(words, 'pods').title).toBe('Why these pods first?');
+    expect(keys('pods')).toEqual(['city', 'soonest', 'ads']);
+    expect(podOrderingQuick(words, 'previous').title).toBe('Why these pods first?');
+    expect(keys('previous')).toEqual(['city', 'latest']);
+    expect(podOrderingQuick(words, 'search').title).toBe('Why these results first?');
+    expect(keys('search')).toEqual(['week', 'followers', 'tie']);
+    expect(podOrderingQuick(words, 'shop').title).toBe('Why these products first?');
+    expect(keys('shop')).toEqual(['match', 'name']);
+  });
+
+  it('never calls a past pod upcoming', () => {
+    const city = (list: 'pods' | 'previous') => podOrderingQuick(words, list).reasons[0].text;
+    expect(city('pods')).toMatch(/upcoming/);
+    expect(city('previous')).toMatch(/past/);
   });
 });
 

@@ -12,6 +12,7 @@ import { SECTION_ICONS, menuEntry } from './profileSections';
 import { SidebarPolicies } from './SidebarPolicies';
 import { SidebarRow } from './SidebarRow';
 import { SidebarSection } from './SidebarSection';
+import { LoyaltySidebarSection } from './loyalty/LoyaltySidebarSection';
 
 interface PolicyLink {
   id: string;
@@ -66,27 +67,35 @@ export function SidebarSections({
       ...profileSectionSubtitleKeys(section.items).map((key) => t(key)),
       ...(extra?.labels ?? []),
     ];
+    const card = {
+      id: section.id,
+      icon: SECTION_ICONS[section.id],
+      title: t(section.titleKey),
+      subtitle: subtitle.join(', '),
+    };
+    const rows = section.items.map((item) => {
+      const entry = menuEntry(item.key, t);
+      return (
+        <SidebarRow
+          key={entry.key}
+          testID={`sidebar-item-${entry.key}`}
+          icon={entry.icon}
+          label={entry.label}
+          badge={entry.badge}
+          onPress={() => onNavigate(entry.route)}
+        />
+      );
+    });
+    if (section.id === 'loyalty') {
+      return (
+        <LoyaltySidebarSection key={section.id} {...card} items={section.items.map((i) => i.key)}>
+          {rows}
+        </LoyaltySidebarSection>
+      );
+    }
     return (
-      <SidebarSection
-        key={section.id}
-        id={section.id}
-        icon={SECTION_ICONS[section.id]}
-        title={t(section.titleKey)}
-        subtitle={subtitle.join(', ')}
-      >
-        {section.items.map((item) => {
-          const entry = menuEntry(item.key, t);
-          return (
-            <SidebarRow
-              key={entry.key}
-              testID={`sidebar-item-${entry.key}`}
-              icon={entry.icon}
-              label={entry.label}
-              badge={entry.badge}
-              onPress={() => onNavigate(entry.route)}
-            />
-          );
-        })}
+      <SidebarSection key={section.id} {...card}>
+        {rows}
         {extra?.rows}
       </SidebarSection>
     );

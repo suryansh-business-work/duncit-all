@@ -129,10 +129,10 @@ export default function Composer(props: Readonly<Props>) {
         data-testid="ask-duncit-bar"
         sx={{
           alignItems: 'flex-end',
-          p: 0.5,
+          p: '5px',
           border: 1,
           borderColor: tooLong ? 'error.main' : 'divider',
-          borderRadius: 1.75,
+          borderRadius: '28px',
           bgcolor: 'background.paper',
           transition: 'border-color 160ms ease',
           '&:focus-within': { borderColor: tooLong ? 'error.main' : 'primary.main' },
@@ -167,7 +167,7 @@ export default function Composer(props: Readonly<Props>) {
               } as Record<string, unknown>,
             }}
           />
-          {voiceEnabled && <ComposerMic dictation={dictation} off={voiceOff} disabled={reading} micSx={CONTROL_SX} onStart={() => { startMic().catch(() => undefined); }} />}
+          {voiceEnabled && <ComposerMic dictation={dictation} off={voiceOff} disabled={reading} micSx={showSend || streaming ? CONTROL_SX : { ...CONTROL_SX, ...SEND_BUTTON_SX }} onStart={() => { startMic().catch(() => undefined); }} />}
           {streaming && (
             <DuncitIconButton data-testid="ask-duncit-stop" sx={{ ...CONTROL_SX, ...SEND_BUTTON_SX }} aria-label={t('askDuncit.composer.stop')} onClick={props.onStop}>
               <StopRoundedIcon />

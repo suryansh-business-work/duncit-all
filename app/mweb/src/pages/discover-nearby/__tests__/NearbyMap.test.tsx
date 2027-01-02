@@ -82,6 +82,15 @@ describe('NearbyMap', () => {
     expect(onOpenPlace).toHaveBeenCalledWith(places[1]);
   });
 
+  it('keeps every pin’s touches from the map, so a tap reaches the pin', () => {
+    const fake = fakeMaps();
+    const shield = vi.fn();
+    fake.api.OverlayView.preventMapHitsAndGesturesFrom = shield;
+    renderMap({ maps: fake.api });
+    const pins = screen.getAllByTestId('nearby-pin');
+    expect(shield.mock.calls.map(([element]) => element)).toEqual(expect.arrayContaining(pins));
+  });
+
   it('leaves out you-are-here when the centre is off screen', () => {
     renderMap({ centre: { lat: OFF_SCREEN_LAT, lng: 0 } });
     expect(screen.queryByTestId('nearby-you')).toBeNull();

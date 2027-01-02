@@ -615,6 +615,7 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     best_before: String
     customer_care: String
     return_shipping: String
+    warranty: String
   }
 
   input StoreFacetValueInput {

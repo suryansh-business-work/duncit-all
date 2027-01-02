@@ -1779,7 +1779,7 @@ export const STAFF_OTHER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         description: 'newsletterSubscribers for KPIs and newsletterSubscribersTable for the list.',
         steps: [
           ['Open Newsletter Submission', 'Cards show Total and Active subscriber counts above the table'],
-          ['Read the columns', 'Email, Source (WEBSITE_FOOTER, WEBSITE_PAGE, MWEB, ADMIN, OTHER), Status (Active or Unsubscribed) and Subscribed time; Unsubscribed is a hidden column'],
+          ['Read the columns', 'Email, Source (WEBSITE_FOOTER, WEBSITE_PAGE, MWEB, ECOMM_STORE, ADMIN, OTHER), Status (Active or Unsubscribed) and Subscribed time; Unsubscribed is a hidden column'],
           ['Filter Source to MWEB', 'Only subscribers who joined from mWeb remain'],
           ['Show the Unsubscribed column and sort by it', 'Unsubscribed people show their unsubscribe time and Active ones show "—"'],
           ['Subscribe from the duncit.com footer and reload', 'Total and Active increase by one and the new row shows Source WEBSITE_FOOTER'],

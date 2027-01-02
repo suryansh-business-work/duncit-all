@@ -71,8 +71,7 @@ describe('NearbyCard', () => {
     renderWithProviders(<NearbyCard item={host} disabled={false} onRequest={onRequest} />);
     const card = screen.getByTestId('nearby-card-h1');
     expect(within(card).getByText('Asha')).toBeOnTheScreen();
-    expect(within(card).getByText('Yoga · Dance')).toBeOnTheScreen();
-    expect(within(card).getByText('1.3 km away')).toBeOnTheScreen();
+    expect(within(card).getByText('Yoga · Dance · 1.3 km away')).toBeOnTheScreen();
     fireEvent.press(screen.getByLabelText('Request Pod, Asha'));
     expect(onRequest).toHaveBeenCalledWith(host);
   });
@@ -97,6 +96,7 @@ describe('SearchFilters', () => {
     renderWithProviders(
       <Harness defaults={DEFAULTS} render={(s) => <SearchFilters state={s} />} />,
     );
+    fireEvent.press(screen.getByTestId('nearby-category-open'));
     const chips = within(screen.getByTestId('nearby-search-filters'))
       .getAllByRole('checkbox')
       .map((chip) => chip.props.testID);
@@ -106,7 +106,7 @@ describe('SearchFilters', () => {
       'nearby-category-c-dance',
       'nearby-category-c-yoga',
     ]);
-    expect(screen.getByTestId('nearby-radius-value')).toHaveTextContent('5 km');
+    expect(screen.getByTestId('nearby-radius-open')).toHaveTextContent(/5 km/);
     expect(screen.getByTestId('nearby-category-c-yoga').props['aria-checked']).toBe(true);
     expect(screen.getByTestId('nearby-category-all').props['aria-checked']).toBe(false);
   });
@@ -115,8 +115,12 @@ describe('SearchFilters', () => {
     renderWithProviders(
       <Harness defaults={DEFAULTS} render={(s) => <SearchFilters state={s} />} />,
     );
+    // One pick is named on the pill, several are counted.
+    expect(screen.getByTestId('nearby-category-open')).toHaveTextContent(/Yoga/);
+    fireEvent.press(screen.getByTestId('nearby-category-open'));
     fireEvent.press(screen.getByTestId('nearby-category-c-art'));
     expect(latest?.categoryIds).toEqual(['c-yoga', 'c-art']);
+    expect(screen.getByTestId('nearby-category-open')).toHaveTextContent(/· 2/);
     fireEvent.press(screen.getByTestId('nearby-category-c-yoga'));
     expect(latest?.categoryIds).toEqual(['c-art']);
     fireEvent.press(screen.getByTestId('nearby-category-all'));
@@ -126,6 +130,7 @@ describe('SearchFilters', () => {
 
   it('moves the radius with the slider', () => {
     renderWithProviders(<Harness render={(s) => <SearchFilters state={s} />} />);
+    fireEvent.press(screen.getByTestId('nearby-radius-open'));
     const slider = screen.UNSAFE_getByProps({ testID: 'nearby-radius', min: 0 });
     act(() => slider.props.onValueChange([7.5]));
     expect(latest?.radiusKm).toBe(7.5);
@@ -133,6 +138,10 @@ describe('SearchFilters', () => {
     // A malformed event keeps the current radius.
     act(() => slider.props.onValueChange([]));
     expect(latest?.radiusKm).toBe(7.5);
+    // Closing the sheet leaves the choice on the pill.
+    fireEvent.press(screen.getAllByLabelText('Close')[0] as never);
+    expect(screen.queryByTestId('nearby-radius-value')).toBeNull();
+    expect(screen.getByTestId('nearby-radius-open')).toHaveTextContent(/7\.5 km/);
   });
 });
 
@@ -144,6 +153,17 @@ describe('NearbyResults', () => {
     quotaReached: false,
     onRequest: jest.fn(),
   };
+
+  it('lists every result in one card', () => {
+    renderWithProviders(
+      <Harness
+        render={(s) => <NearbyResults kind="HOST" state={s} {...base} items={[host, venue]} />}
+      />,
+    );
+    const list = screen.getByTestId('nearby-results');
+    expect(within(list).getByTestId('nearby-card-h1')).toBeOnTheScreen();
+    expect(within(list).getByTestId('nearby-card-v1')).toBeOnTheScreen();
+  });
 
   it('asks for a city before anything else', () => {
     useLocationStore.setState({ selectedId: '', zoneName: '', cityLabel: '' });

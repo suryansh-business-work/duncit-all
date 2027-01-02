@@ -228,8 +228,21 @@ describe('ClubSection', () => {
     expect(h.openPod).toHaveBeenCalledWith(expect.any(Function), pods[1]);
   });
 
+  it('counts the pods it leaves out, and offers no link when it names them all', () => {
+    const { unmount } = wrap(<ClubSection club={club} clubPods={pods} />);
+    expect(screen.getByTestId('club-section-runners-more')).toHaveTextContent(fallbackT('mweb.home.clubMorePodsOne'));
+    unmount();
+    const four = wrap(<ClubSection club={club} clubPods={[...pods, pod({ id: 'p4', pod_id: 'DUN-4' })]} />);
+    expect(screen.getByTestId('club-section-runners-more')).toHaveTextContent(
+      fallbackT('mweb.home.clubMorePodsMany', { count: 2 }),
+    );
+    four.unmount();
+    wrap(<ClubSection club={club} clubPods={pods.slice(0, 2)} />);
+    expect(screen.queryByTestId('club-section-runners-more')).toBeNull();
+  });
+
   it.each(['see-all', 'more'])('opens the club from its %s', (part) => {
-    wrap(<ClubSection club={club} clubPods={pods.slice(0, 1)} />);
+    wrap(<ClubSection club={club} clubPods={pods} />);
     fireEvent.click(screen.getByTestId(`club-section-runners-${part}`));
     expect(screen.getByTestId('where').textContent).toContain('runners');
   });

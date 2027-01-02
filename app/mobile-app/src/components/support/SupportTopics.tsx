@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { isLineIcon } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -14,7 +15,13 @@ import { useTranslation } from '@/hooks/useTranslation';
  * and mWeb's renderSuperCategoryMark). */
 function TopicIcon({ icon, tint }: Readonly<{ icon?: string | null; tint: string }>) {
   if (icon?.startsWith('http')) {
-    return <AppImage source={{ uri: icon }} style={{ width: 22, height: 22, borderRadius: 6 }} />;
+    return (
+      <AppImage
+        source={{ uri: icon }}
+        style={{ width: 22, height: 22, borderRadius: 6 }}
+        tintColor={isLineIcon(icon) ? tint : undefined}
+      />
+    );
   }
   if (icon) {
     return <Text fontSize={18}>{icon}</Text>;

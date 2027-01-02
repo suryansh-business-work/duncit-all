@@ -1,6 +1,6 @@
-import { Avatar, Box, Chip, LinearProgress, Stack, Typography } from '@mui/material';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEventsOutlined';
+import { Box, Chip, LinearProgress, Stack, Typography } from '@mui/material';
 import ResponsiveDialog from '../ResponsiveDialog';
+import BadgeArt from './BadgeArt';
 import { formatDate } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -59,13 +59,7 @@ export default function BadgeDetailsSheet({
         <Stack direction="row" spacing={2} sx={{
           alignItems: "center"
         }}>
-          <Avatar
-            src={badge.image_url || undefined}
-            alt=""
-            sx={{ width: 72, height: 72, bgcolor: 'action.hover', color: 'secondary.main' }}
-          >
-            {!badge.image_url && <EmojiEventsIcon fontSize="large" />}
-          </Avatar>
+          <BadgeArt src={badge.image_url} width={72} />
           <Box sx={{ minWidth: 0, flex: 1 }}>
             <Typography data-testid="badge-details-sheet-title" variant="h6" noWrap sx={{
               fontWeight: 600

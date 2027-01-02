@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { YStack } from 'tamagui';
 
-import { clubCityName } from '@duncit/utils';
+import { clubCardFacts, clubCityName } from '@duncit/utils';
 
 import { Reveal } from '@/animations/Reveal';
 import { FeedList } from '@/components/FeedList';
@@ -29,7 +29,7 @@ export function ClubsScreen() {
   const { clubs, pods, categories, isLoading } = useHomeData();
   const { selectedId: selectedLocationId, zoneName, locations } = useLocations();
   const { selectedSuperId } = useSuperCategories();
-  const { openClub } = useDetailNav();
+  const { openClub, openPod } = useDetailNav();
   // The city card opened from the city list; the header's own city wins over it,
   // and changing the header location closes it.
   const [openCityId, setOpenCityId] = useState('');
@@ -38,12 +38,9 @@ export function ClubsScreen() {
   }, [selectedLocationId]);
   const activeCityId = selectedLocationId || openCityId;
 
-  // Live pods per club — the muted count on each card (mWeb twin: ClubsPage).
-  const podCounts = useMemo(() => {
-    const counts = new Map<string, number>();
-    pods.forEach((pod) => counts.set(pod.club_id, (counts.get(pod.club_id) ?? 0) + 1));
-    return counts;
-  }, [pods]);
+  // What each club's card names: its live pods, the next one and its category
+  // (mWeb twin: ClubsPage).
+  const facts = useMemo(() => clubCardFacts(pods, categories), [pods, categories]);
 
   const locationClubs = useMemo(() => {
     if (!selectedLocationId) return clubs;
@@ -109,9 +106,10 @@ export function ClubsScreen() {
           <Reveal index={index} scale>
             <ClubsFeedRow
               entry={entry}
-              podCounts={podCounts}
+              facts={facts}
               onOpenCity={setOpenCityId}
               onOpenClub={openClub}
+              onOpenPod={(pod) => openPod(pod.club_slug, pod.pod_id, pod.id)}
             />
           </Reveal>
         )}

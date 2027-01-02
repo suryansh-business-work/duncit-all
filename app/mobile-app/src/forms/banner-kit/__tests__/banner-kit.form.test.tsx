@@ -74,6 +74,8 @@ const renderForm = (
 const HIDDEN = { includeHiddenElements: true };
 
 const save = () => fireEvent.press(screen.getByTestId('banner-kit-save'));
+const openWords = () => fireEvent.press(screen.getByTestId('banner-kit-words-header'));
+const openPreview = () => fireEvent.press(screen.getByTestId('banner-kit-preview-fold-header'));
 
 describe('banner-kit types', () => {
   it('copies the kit into form values without what the API only suggests', () => {
@@ -100,6 +102,7 @@ describe('banner-kit types', () => {
 describe('BannerKitForm', () => {
   it('saves the edited kit, trimmed by the shared schema, and says it was saved', async () => {
     const onSave = renderForm('VENUE');
+    openWords();
     fireEvent.changeText(screen.getByTestId('field-tagline'), '  Rooftop nights  ');
     fireEvent(screen.getByTestId('banner-kit-collab-switch'), 'onValueChange', true);
     save();
@@ -130,6 +133,7 @@ describe('BannerKitForm', () => {
     ['bio', 'x'.repeat(401), 'The bio can be at most 400 characters'],
   ])('refuses an invalid %s with the shared message', async (field, value, message) => {
     const onSave = renderForm('VENUE');
+    openWords();
     fireEvent.changeText(screen.getByTestId(`field-${field}`), value);
     save();
     expect(await screen.findByText(message)).toBeTruthy();
@@ -146,6 +150,7 @@ describe('BannerKitForm', () => {
 
   it('clears the brand colour, and the Clear button is off once it is empty', async () => {
     const onSave = renderForm('VENUE', kit({ brand_color: '#1a2b3c' }));
+    openWords();
     fireEvent.press(screen.getByTestId('banner-kit-clear-color'));
     expect(screen.getByTestId('field-brand_color').props.value).toBe('');
     save();
@@ -212,6 +217,7 @@ describe('BannerKitForm', () => {
     expect(screen.getByText('Your photos')).toBeTruthy();
     expect(screen.getByTestId('banner-kit-event_photos')).toBeTruthy();
     expect(screen.getByTestId('upload-Logo-value')).toHaveTextContent('/hosts/photo|1|');
+    openPreview();
     expect(screen.getByText('Meet your host', HIDDEN)).toBeTruthy();
     const eventPhotos = within(screen.getByTestId('banner-kit-event_photos'));
     fireEvent.press(eventPhotos.getByTestId('upload-Add photos'));
@@ -224,6 +230,7 @@ describe('BannerKitForm', () => {
 
   it('draws the kit on the preview slide: logo, first photo, tagline and @handle', () => {
     renderForm('VENUE', kit({ brand_color: '#1a2b3c', logo_url: 'https://img/logo.png' }));
+    openPreview();
     expect(screen.getByText('The venue', HIDDEN)).toBeTruthy();
     expect(screen.getByTestId('banner-kit-preview-logo', HIDDEN)).toBeTruthy();
     expect(screen.getByTestId('banner-kit-preview-photo', HIDDEN)).toBeTruthy();
@@ -240,6 +247,7 @@ describe('BannerKitForm', () => {
 
   it('leaves the preview without a logo, a photo, a tagline or a handle when the kit has none', () => {
     renderForm('VENUE', kit({ photos: [], tagline: '', instagram_handle: '' }));
+    openPreview();
     expect(screen.getByTestId('banner-kit-preview-slide', HIDDEN)).toBeTruthy();
     expect(screen.queryByTestId('banner-kit-preview-photo', HIDDEN)).toBeNull();
     expect(screen.queryByTestId('banner-kit-preview-handle', HIDDEN)).toBeNull();
@@ -290,14 +298,35 @@ describe('BannerKitForm', () => {
 
   it('draws a host logo round and shows a handle without a tagline', () => {
     renderForm('HOST', kit({ logo_url: 'https://img/me.png', tagline: '' }));
+    openPreview();
     expect(screen.getByTestId('banner-kit-preview-logo', HIDDEN)).toHaveStyle({ borderRadius: 20 });
     expect(screen.getByTestId('banner-kit-preview-handle', HIDDEN)).toBeTruthy();
   });
 
   it('shows a tagline without a handle', () => {
     renderForm('VENUE', kit({ instagram_handle: '' }));
-    expect(screen.getByText('Come along', HIDDEN)).toBeTruthy();
+    openPreview();
+    const slide = within(screen.getByTestId('banner-kit-preview-slide', HIDDEN));
+    expect(slide.getByText('Come along', HIDDEN)).toBeTruthy();
     expect(screen.queryByTestId('banner-kit-preview-handle', HIDDEN)).toBeNull();
+  });
+});
+
+describe('BannerKitForm folds', () => {
+  it('keeps the words and the preview folded, with the tagline and colour as the summary', () => {
+    renderForm('VENUE', kit({ brand_color: '#1a2b3c' }));
+    expect(screen.getByText('Tagline, Bio, Brand colour')).toBeTruthy();
+    expect(screen.getByText('Come along · #1a2b3c')).toBeTruthy();
+    expect(screen.queryByTestId('field-tagline')).toBeNull();
+    expect(screen.queryByTestId('banner-kit-preview-slide', HIDDEN)).toBeNull();
+  });
+
+  it('opens the folded words when a stored value fails the check', async () => {
+    const onSave = renderForm('VENUE', kit({ tagline: 'x'.repeat(81) }));
+    save();
+    expect(await screen.findByText('The tagline can be at most 80 characters')).toBeTruthy();
+    expect(screen.getByTestId('field-tagline')).toBeTruthy();
+    expect(onSave).not.toHaveBeenCalled();
   });
 });
 

@@ -21,7 +21,7 @@ interface Outcome {
 }
 
 /** Newsletter signup for the footer and the home page's NEWSLETTER section. */
-export function NewsletterForm({ source }: Readonly<{ source: 'WEBSITE_FOOTER' | 'WEBSITE_PAGE' }>) {
+export function NewsletterForm() {
   const { t } = useStoreT();
   const { signedIn } = useStoreSession();
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -44,7 +44,7 @@ export function NewsletterForm({ source }: Readonly<{ source: 'WEBSITE_FOOTER' |
         variables: {
           input: {
             email,
-            source,
+            source: 'ECOMM_STORE',
             ...(signedIn ? {} : { captcha_token: captcha.token, captcha_answer: answer }),
           },
         },

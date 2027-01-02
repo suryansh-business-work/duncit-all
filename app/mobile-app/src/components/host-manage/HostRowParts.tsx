@@ -8,8 +8,8 @@ import type { VenueApprovalChip } from '@/utils/venue-approval';
 /** Tint of a warning note — the same 14% mWeb's standard warning Alert draws. */
 const NOTE_ALPHA = 0.14;
 
-/** The Paid / Free pill on the right of a hosted-pod row — outlined in the
- * tone mWeb's outlined Chip uses (success for free, primary for paid). */
+/** The Paid / Free pill of a hosted-pod row — a soft fill with the tone's text
+ * (success for free, primary for paid). */
 export function TypePill({ label, free }: Readonly<{ label: string; free: boolean }>) {
   const tone = free ? '$success' : '$accent';
   return (
@@ -18,8 +18,7 @@ export function TypePill({ label, free }: Readonly<{ label: string; free: boolea
       paddingHorizontal={10}
       alignItems="center"
       borderRadius={999}
-      borderWidth={1}
-      borderColor={tone}
+      backgroundColor="$soft"
     >
       <Text fontSize={12} fontWeight="600" color={tone} numberOfLines={1}>
         {label}

@@ -1,4 +1,16 @@
-import { Box, List, ListItem, ListItemText, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import {
+  Box,
+  List,
+  ListItem,
+  ListItemText,
+  MenuItem,
+  Stack,
+  TextField,
+  Typography,
+  Chip,
+  useMediaQuery,
+  useTheme,
+} from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import { StatCard } from '@duncit/ui';
 import {
@@ -16,10 +28,24 @@ interface Props {
 
 const TOP_ROWS = 5;
 
-function BreakdownList({ title, rows, testId }: Readonly<{ title: string; rows: PublicPageBreakdown[]; testId: string }>) {
+function BreakdownList({
+  title,
+  rows,
+  testId,
+}: Readonly<{ title: string; rows: PublicPageBreakdown[]; testId: string }>) {
   if (rows.length === 0) return null;
   return (
-    <Box data-testid={testId} sx={{ flex: 1, minWidth: 0 }}>
+    <Box
+      data-testid={testId}
+      sx={{
+        flex: 1,
+        minWidth: 0,
+        border: 1,
+        borderColor: 'divider',
+        borderRadius: 2,
+        p: 2,
+      }}
+    >
       <Typography variant="subtitle2" component="h4">
         {title}
       </Typography>
@@ -40,6 +66,8 @@ function BreakdownList({ title, rows, testId }: Readonly<{ title: string; rows: 
 /** Who opened the page and how far they got, for the period the owner picks. */
 export function PublicPageStatsPanel({ insights, days, onDaysChange }: Readonly<Props>) {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const phone = useMediaQuery(theme.breakpoints.down('sm'), { noSsr: true });
   const tiles = publicPageTiles(insights);
   const noVisits = (insights.stats?.total_clicks ?? 0) === 0;
 
@@ -49,27 +77,55 @@ export function PublicPageStatsPanel({ insights, days, onDaysChange }: Readonly<
         <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>
           {t('publicPage.stats.title')}
         </Typography>
-        <TextField
-          select
-          size="small"
-          label={t('publicPage.stats.range')}
-          value={days}
-          onChange={(event) => onDaysChange(Number(event.target.value))}
-          slotProps={{ htmlInput: { 'data-testid': 'public-page-range' } }}
-          sx={{ minWidth: 160 }}
+        {!phone && (
+          <TextField
+            select
+            size="small"
+            label={t('publicPage.stats.range')}
+            value={days}
+            onChange={(event) => onDaysChange(Number(event.target.value))}
+            slotProps={{ htmlInput: { 'data-testid': 'public-page-range' } }}
+            sx={{ minWidth: 160 }}
+          >
+            {PUBLIC_PAGE_RANGES.map((range) => (
+              <MenuItem key={range.days} value={range.days}>
+                {t(range.labelKey)}
+              </MenuItem>
+            ))}
+          </TextField>
+        )}
+      </Stack>
+      {phone && (
+        <Stack
+          direction="row"
+          useFlexGap
+          role="group"
+          aria-label={t('publicPage.stats.range')}
+          sx={{ flexWrap: 'wrap', gap: 1 }}
+          data-testid="public-page-range-chips"
         >
           {PUBLIC_PAGE_RANGES.map((range) => (
-            <MenuItem key={range.days} value={range.days}>
-              {t(range.labelKey)}
-            </MenuItem>
+            <Chip
+              key={range.days}
+              label={t(range.labelKey)}
+              clickable
+              color={range.days === days ? 'primary' : 'default'}
+              variant={range.days === days ? 'filled' : 'outlined'}
+              aria-pressed={range.days === days}
+              onClick={() => onDaysChange(range.days)}
+              data-testid={`public-page-range-${range.days}`}
+            />
           ))}
-        </TextField>
-      </Stack>
+        </Stack>
+      )}
       <Box
         sx={{
           display: 'grid',
           gap: 1.5,
-          gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))' },
+          gridTemplateColumns: {
+            xs: 'repeat(2, minmax(0, 1fr))',
+            sm: 'repeat(3, minmax(0, 1fr))',
+          },
         }}
       >
         {tiles.map((tile) => (

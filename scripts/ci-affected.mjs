@@ -4,6 +4,7 @@
  *
  *   node scripts/ci-affected.mjs plan --under packages/ [--shards 4] [--global <path|glob>...] [--extra <dir>...] [--ledger <file>]
  *   node scripts/ci-affected.mjs hash <path>...
+ *   node scripts/ci-affected.mjs split <i/n> <path>...
  *   node scripts/ci-affected.mjs ledger-merge <ledger> <passed-file>...
  *
  * WHY THIS EXISTS
@@ -46,6 +47,11 @@
  *         with every workspace widened to its transitive `@duncit/*` deps,
  *         plus the root files. Same key ⇒ same code ⇒ same test result, which
  *         is what lets sonar.yml reuse a group's coverage instead of re-running.
+ *
+ * `split` prints part i of n of the workspaces under the given paths, as pnpm
+ *         filters. The parts are balanced by test-file count and together hold
+ *         every workspace exactly once, which is how sonar.yml runs the shared
+ *         packages on several runners.
  *
  * Zero dependencies: `plan` runs before `pnpm install`.
  */
@@ -173,6 +179,9 @@ function withDependencies(graph, dirs) {
 }
 
 const byName = (a, b) => a.localeCompare(b);
+/** pnpm filter spelling (`./packages/**`) down to the directory it names. */
+const filterRoot = (filter) => filter.replace(/^\.\//, '').replace(/\/\*\*$/, '');
+const membersOf = (dirs, roots) => roots.flatMap((p) => dirs.filter((d) => d === p || d.startsWith(`${p}/`)));
 const ownerOf = (dirs, file) => dirs.find((dir) => file.startsWith(`${dir}/`));
 
 // ------------------------------------------------------------------ plan
@@ -305,8 +314,8 @@ function ledgerMerge([ledgerFile, ...passedFiles]) {
  */
 export function contentKey(paths, graph = workspaceGraph()) {
   const dirs = [...graph.keys()];
-  const roots = paths.map((p) => p.replace(/^\.\//, '').replace(/\/\*\*$/, ''));
-  const members = roots.flatMap((p) => dirs.filter((d) => d === p || d.startsWith(`${p}/`)));
+  const roots = paths.map(filterRoot);
+  const members = membersOf(dirs, roots);
   const inputs = new Set([...roots, ...withDependencies(graph, members)]);
   const rootFiles = git('ls-tree', 'HEAD')
     .split('\n')
@@ -317,15 +326,32 @@ export function contentKey(paths, graph = workspaceGraph()) {
   return createHash('sha256').update([...rootFiles, ...trees].join('\n')).digest('hex').slice(0, 32);
 }
 
+// ------------------------------------------------------------------ split
+
+/** Part `i/n` of the workspaces under `paths`, as `./dir` pnpm filters. */
+export function splitFilters(spec, paths, graph = workspaceGraph()) {
+  const [index, count] = String(spec).split('/').map(Number);
+  const members = [...new Set(membersOf([...graph.keys()], paths.map(filterRoot)))];
+  const part = count > 0 ? shard(members, count)[index - 1] : undefined;
+  // An empty filter list would make pnpm run EVERY workspace, and a silently
+  // empty part would skip suites: both are refused.
+  if (!part) throw new Error(`no part "${spec}" of ${members.length} workspace(s) under ${paths.join(' ')}`);
+  return part.dirs
+    .split(' ')
+    .map((dir) => `./${dir}`)
+    .join(' ');
+}
+
 // Imported by ci-deploy-gate.mjs for globToRegex; the CLI only runs when invoked directly.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [command, ...rest] = process.argv.slice(2);
   if (command === 'plan') await plan(rest);
   else if (command === 'hash') process.stdout.write(contentKey(rest));
+  else if (command === 'split') process.stdout.write(splitFilters(rest[0], rest.slice(1)));
   else if (command === 'ledger-merge') ledgerMerge(rest);
   else {
     console.error(
-      'usage: ci-affected.mjs plan --under <dir/> [--shards N] [--global <path|glob>...] [--extra <dir>...] [--ledger <file>] | hash <path>... | ledger-merge <ledger> <passed>...',
+      'usage: ci-affected.mjs plan --under <dir/> [--shards N] [--global <path|glob>...] [--extra <dir>...] [--ledger <file>] | hash <path>... | split <i/n> <path>... | ledger-merge <ledger> <passed>...',
     );
     process.exit(2);
   }

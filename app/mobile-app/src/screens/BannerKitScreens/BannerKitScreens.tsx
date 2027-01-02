@@ -3,6 +3,7 @@ import { Text, YStack } from 'tamagui';
 
 import { BannerKitCard } from '@/components/banner-kit/BannerKitCard';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { StackScreen } from '@/components/StackScreen';
 import { VenueSetupFrame } from '@/components/venue-setup/VenueSetupFrame';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -16,18 +17,20 @@ export function HostStudioFrame({
 }: Readonly<{ title: string; hint: string; testID: string; children: ReactNode }>) {
   return (
     <StackScreen title={title} testID={testID}>
-      <RefreshScrollView
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
-      >
-        <YStack gap={16}>
-          <Text fontSize={13} color="$muted">
-            {hint}
-          </Text>
-          {children}
-        </YStack>
-      </RefreshScrollView>
+      <ScreenFooterProvider>
+        <RefreshScrollView
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        >
+          <YStack gap={16}>
+            <Text fontSize={13} color="$muted">
+              {hint}
+            </Text>
+            {children}
+          </YStack>
+        </RefreshScrollView>
+      </ScreenFooterProvider>
     </StackScreen>
   );
 }
@@ -41,7 +44,7 @@ export function HostBannerKitScreen() {
   return (
     <HostStudioFrame
       title={t('mweb.studioOptions.bannerKit')}
-      hint={t('mweb.studioOptions.hostBannerKitHint')}
+      hint={t('shell.bannerKit.subtitle')}
       testID="host-banner-kit-screen"
     >
       <BannerKitCard entity="HOST" />
@@ -58,7 +61,7 @@ export function VenueBannerKitScreen() {
   return (
     <VenueSetupFrame
       title={t('mweb.studioOptions.bannerKit')}
-      hint={t('mweb.studioOptions.venueBannerKitHint')}
+      hint={t('shell.bannerKit.subtitle')}
       testID="venue-banner-kit-screen"
     >
       {(venue) => <BannerKitCard entity="VENUE" venueId={venue.id} />}

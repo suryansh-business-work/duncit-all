@@ -1,3 +1,4 @@
+import { POD_COVER_CROP_KEY } from '@duncit/utils';
 import { useEffect } from 'react';
 import { z } from 'zod';
 import { Controller, useForm } from 'react-hook-form';
@@ -132,6 +133,7 @@ export default function PodEditDialog({ pod, onClose, onSaved }: Readonly<Props>
                 onChange: field.onChange,
                 error: fieldState.error?.message,
                 label: labels.fieldMedia,
+                cropKey: POD_COVER_CROP_KEY,
               })
             }
           />

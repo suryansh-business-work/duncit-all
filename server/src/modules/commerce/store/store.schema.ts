@@ -452,6 +452,8 @@ export const storeTypeDefs = /* GraphQL */ `
     shelf_life_days: Int
     customer_care: String!
     return_shipping: String!
+    "Warranty or guarantee; blank when the product carries none."
+    warranty: String!
   }
 
   "A product page."

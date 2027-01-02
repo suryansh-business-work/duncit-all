@@ -136,6 +136,21 @@ export function buildInvoiceItems(doc: IPayment, photos: InvoiceLinePhotos = NO_
 }
 
 /**
+ * The sellers a pet-store order names, as each product page stated them when it
+ * was bought: "name, address". The first part is the name the invoice sets large.
+ */
+function storeSellers(meta: Record<string, unknown>): InvoiceSupplier[] {
+  const store = meta.store as { channel?: string } | undefined;
+  if (store?.channel !== 'PET_STORE') return [];
+  const lines = (meta.product_lines ?? []) as { seller?: unknown }[];
+  const stated = lines.map((line) => (typeof line.seller === 'string' ? line.seller.trim() : ''));
+  return [...new Set(stated)]
+    .map((seller) => seller.replaceAll('\n', ',').split(',').map((part) => part.trim()).filter(Boolean))
+    .filter((parts) => parts.length > 0)
+    .map(([name, ...address]) => ({ label: 'Sold by', name, detail: address.join(', ') }));
+}
+
+/**
  * Who supplies what this payment bought: the pod's hosts, and each brand whose
  * products are on it. Read off the copy kept at checkout, so a reprint names
  * them as they stood; a payment from before that copy names nobody.
@@ -148,7 +163,7 @@ export function invoiceSuppliers(doc: Pick<IPayment, 'metadata'>): InvoiceSuppli
     name: brand.legal_name || brand.brand_name,
     detail: [brand.address, brand.gstin ? `GSTIN: ${brand.gstin}` : ''].filter(Boolean).join(' · '),
   }));
-  return [...(hosts ? [{ label: 'Hosted by', name: hosts, detail: '' }] : []), ...brands];
+  return [...(hosts ? [{ label: 'Hosted by', name: hosts, detail: '' }] : []), ...brands, ...storeSellers(doc.metadata ?? {})];
 }
 
 /** The Grievance Officer in one line, blank until Legal names one. An invoice is never held up by it. */

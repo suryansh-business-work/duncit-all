@@ -31,6 +31,14 @@ export interface StoreLegalInfo {
   support_email: string;
   support_phone: string;
   officer: StoreOfficer;
+  dark_pattern_audit: StoreDarkPatternAudit;
+}
+
+/** The yearly self-audit for dark patterns. `current` for a year from `audited_on`. */
+export interface StoreDarkPatternAudit {
+  audited_on: string;
+  certified_by: string;
+  current: boolean;
 }
 
 /** What a shopper may read about a complaint. */
@@ -83,6 +91,11 @@ export const STORE_LEGAL_INFO: TypedDocumentNode<{ storeLegalInfo: StoreLegalInf
         email
         phone
         address
+      }
+      dark_pattern_audit {
+        audited_on
+        certified_by
+        current
       }
     }
   }

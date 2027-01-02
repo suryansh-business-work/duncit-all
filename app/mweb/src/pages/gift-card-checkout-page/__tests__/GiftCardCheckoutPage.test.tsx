@@ -1,5 +1,5 @@
 /** The gift card's pay button waits for the same one proved contact the server asks for. */
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import GiftCardCheckoutPage from '..';
@@ -13,6 +13,13 @@ const payment = vi.hoisted(() => ({
   error: null,
 }));
 
+const flow = vi.hoisted(() => ({
+  pay: vi.fn(),
+  deliveryValid: vi.fn(async () => true),
+  reveal: vi.fn(),
+}));
+
+vi.mock('../../../utils/showFirstError', () => ({ showFirstErrorSoon: flow.reveal }));
 vi.mock('@apollo/client/react', () => ({ useQuery: () => ({ data: undefined }) }));
 vi.mock('../useGiftCardPayment', () => ({
   useGiftCardPayment: () => ({
@@ -20,11 +27,19 @@ vi.mock('../useGiftCardPayment', () => ({
     finance: undefined,
     meLoading: false,
     setError: vi.fn(),
-    pay: vi.fn(),
-    billingForm: { control: {}, mainAddress: null, hasMainAddress: false, handleSubmit: () => vi.fn() },
+    pay: flow.pay,
+    billingForm: {
+      control: {},
+      mainAddress: null,
+      hasMainAddress: false,
+      handleSubmit: (onValid: (values: object) => unknown) => () => onValid({}),
+    },
   }),
 }));
-vi.mock('../DeliveryAddressCard', () => ({ default: () => null, useDeliveryAddressForm: () => ({}) }));
+vi.mock('../DeliveryAddressCard', () => ({
+  default: () => null,
+  useDeliveryAddressForm: () => ({ trigger: flow.deliveryValid, getValues: () => ({ name: 'Riya' }) }),
+}));
 vi.mock('../../checkout-page/CheckoutContactFields', () => ({ default: () => null }));
 vi.mock('../../checkout-page/GatewayChip', () => ({ default: () => null }));
 vi.mock('../../gift-cards-page/GiftCardVisual', () => ({ default: () => null }));
@@ -39,10 +54,12 @@ vi.mock('../../../components/checkout-gate', () => ({
   CheckoutContactGate: () => <div data-testid="contact-gate" />,
 }));
 
-const mount = () =>
+const mount = (extra: object = {}) =>
   render(
     <MemoryRouter
-      initialEntries={[{ pathname: '/gift-cards/checkout', state: { design_id: 'd1', amount: 500, quantity: 1 } }]}
+      initialEntries={[
+        { pathname: '/gift-cards/checkout', state: { design_id: 'd1', amount: 500, quantity: 1, ...extra } },
+      ]}
     >
       <GiftCardCheckoutPage />
     </MemoryRouter>,
@@ -51,6 +68,22 @@ const mount = () =>
 describe('GiftCardCheckoutPage', () => {
   beforeEach(() => {
     gate.blocked = false;
+    vi.clearAllMocks();
+  });
+
+  it('takes the buyer to the missing delivery detail instead of charging', async () => {
+    flow.deliveryValid.mockResolvedValueOnce(false);
+    mount({ delivery_mode: 'PHYSICAL' });
+    fireEvent.click(screen.getByTestId('gift-card-checkout-pay'));
+    await waitFor(() => expect(flow.reveal).toHaveBeenCalledTimes(1));
+    expect(flow.pay).not.toHaveBeenCalled();
+  });
+
+  it('charges a printed card once its delivery address is complete', async () => {
+    mount({ delivery_mode: 'PHYSICAL' });
+    fireEvent.click(screen.getByTestId('gift-card-checkout-pay'));
+    await waitFor(() => expect(flow.pay).toHaveBeenCalledWith(expect.anything(), {}, { name: 'Riya' }));
+    expect(flow.reveal).not.toHaveBeenCalled();
   });
 
   it('can be paid once one contact is proved, with no email on the account', () => {

@@ -18,13 +18,13 @@ interface Props {
 }
 
 /**
- * The `@handle` under the name on your own profile — and the tap that copies
- * the link it makes. Tamagui twin of mWeb's ProfileHandleLink (rule 27).
+ * The `@handle` that titles your own profile — and the tap that copies the
+ * link it makes. Tamagui twin of mWeb's ProfileHandleLink (rule 27).
  *
  * The link belongs HERE rather than in Profile Settings. The handle is CHANGED
  * in Edit profile, beside the name it belongs to; what somebody wants from it
- * on the profile is to send it to a friend, and they go looking for that next
- * to the name and the Share button — not three screens into their account.
+ * on the profile is to send it to a friend, and they go looking for that at the
+ * top of the profile — not three screens into their account.
  */
 export function ProfileHandleLink({ username, fallback }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -36,7 +36,14 @@ export function ProfileHandleLink({ username, fallback }: Readonly<Props>) {
 
   if (!username) {
     return (
-      <Text testID="profile-handle" fontSize={14} color="$muted" numberOfLines={1}>
+      <Text
+        testID="profile-handle"
+        role="heading"
+        fontSize={16}
+        fontWeight="700"
+        color="$color"
+        numberOfLines={1}
+      >
         {fallback}
       </Text>
     );
@@ -60,7 +67,7 @@ export function ProfileHandleLink({ username, fallback }: Readonly<Props>) {
       alignSelf="center"
       pressStyle={PRESS_STYLE.row}
     >
-      <Text fontSize={14} fontWeight="500" color="$muted" numberOfLines={1}>
+      <Text fontSize={16} fontWeight="700" color="$color" numberOfLines={1} flexShrink={1}>
         {labels.handle(username)}
       </Text>
       <MaterialIcons name="content-copy" size={14} color={copied ? success : muted} />

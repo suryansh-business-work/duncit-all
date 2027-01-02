@@ -4,17 +4,20 @@ import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { IconDisc } from '@/studio/components/IconDisc';
 
 interface Props {
   icon: ComponentProps<typeof MaterialIcons>['name'];
   text: string;
   testID: string;
   onPress: () => void;
+  /** A hairline above, on every row but a card's first. */
+  divided?: boolean;
 }
 
 /** One line of the home that opens its screen: an icon, what it says and a chevron. */
-export function HomeRow({ icon, text, testID, onPress }: Readonly<Props>) {
-  const { accent, muted } = useThemeColors();
+export function HomeRow({ icon, text, testID, onPress, divided = false }: Readonly<Props>) {
+  const { muted } = useThemeColors();
   return (
     <XStack
       testID={testID}
@@ -24,10 +27,12 @@ export function HomeRow({ icon, text, testID, onPress }: Readonly<Props>) {
       onPress={onPress}
       pressStyle={PRESS_STYLE.row}
       alignItems="center"
-      gap={12}
-      minHeight={48}
+      gap={16}
+      minHeight={68}
+      borderTopWidth={divided ? 1 : 0}
+      borderColor="$borderColor"
     >
-      <MaterialIcons name={icon} size={22} color={accent} />
+      <IconDisc name={icon} />
       <Text flex={1} fontSize={15} fontWeight="600" color="$color">
         {text}
       </Text>

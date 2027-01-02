@@ -4,7 +4,7 @@ import {
   heldStudioModes,
   studioModeFor,
   studioNeedsVerifiedEmail,
-  studioSwitchOrder,
+  studioSwitcherRows,
   canSwitchVenues,
   defaultVenueId,
   pickVenue,
@@ -20,12 +20,29 @@ import {
   venueOwnerStatTiles,
   splitVenueOwnerStatTiles,
   formatMoney,
+  sharedVenueCity,
+  venueCardFacts,
+  comingUpCount,
+  mapDirectionsUrl,
 } from '@duncit/utils';
 import { defineDemo, type PackageDemo } from '../../types';
-import type { StudioModeMock, VenueSwitcherMock, VenuePodsMock, VenueDashboardMock } from './mocks';
+import type { StudioModeMock, VenueSwitcherMock, VenuePodsMock, VenueDashboardMock, VenueListCardMock } from './mocks';
 import { mwebT } from './translators';
 
 export const venuesDemos: PackageDemo[] = [
+  defineDemo<{ address: string; pod_starts: string[] }>({
+    id: 'venue-page-facts',
+    title: 'The venue page’s directions link and pods coming up',
+    note: 'Move a pod’s start into the past and it stops counting. The address is encoded into the directions link, so an "&" cannot leak into another parameter.',
+    mock: {
+      address: '12 Park Road & Co, Lucknow',
+      pod_starts: ['2099-01-03T17:00:00Z', '2099-01-08T19:00:00Z', '2001-01-01T10:00:00Z'],
+    },
+    compute: (mock) => ({
+      Directions: mapDirectionsUrl(mock.address),
+      'Pods coming up': comingUpCount(mock.pod_starts.map((pod_date_time) => ({ pod_date_time }))),
+    }),
+  }),
   defineDemo<StudioModeMock>({
     id: 'studio-modes',
     title: 'Which studios a partner may switch into',
@@ -47,7 +64,7 @@ export const venuesDemos: PackageDemo[] = [
         'Can switch at all': availableModes(mock.roles, access).length > 1,
         'Roles on the Studio page switcher': heldStudioModes(mock.roles, access),
         'The role the Studio opens on': opensOn,
-        'The sidebar’s list, top to bottom': studioSwitchOrder(mock.saved_mode, null, mock.roles, access),
+        'The sidebar’s list, top to bottom': studioSwitcherRows(mock.roles, access),
         'Studios shut until the email is verified': heldStudioModes(mock.roles, access).filter((mode) =>
           studioNeedsVerifiedEmail(mode, mock.is_email_verified),
         ),
@@ -136,6 +153,27 @@ export const venuesDemos: PackageDemo[] = [
         .map((tile) => `${tile.key}: ${formatMoney(tile.value)}`),
       'Always shown': splitVenueOwnerStatTiles(mock.stats).key.map((tile) => tile.key),
       'Under "See more"': splitVenueOwnerStatTiles(mock.stats).more.map((tile) => tile.key),
+    }),
+  }),
+  defineDemo<VenueListCardMock>({
+    id: 'venue-list-card',
+    title: 'What a Venues list card says',
+    note:
+      'Clear a venue’s amenities and that fact leaves its card. Give one venue a different city and the list heading stops naming a city.',
+    mock: {
+      venues: [
+        { venue_name: 'The Green Table', city: 'Lucknow', capacity: 40, amenities: ['Food menu'], pod_count: 3 },
+        { venue_name: 'Kala Studio', city: 'Lucknow', capacity: 24, amenities: ['Parking'], pod_count: 2 },
+      ],
+    },
+    compute: (mock) => ({
+      'Heading city': sharedVenueCity(mock.venues) || '(none)',
+      ...Object.fromEntries(
+        mock.venues.map((venue) => [
+          venue.venue_name,
+          venueCardFacts(venue, mwebT).map((fact) => fact.text).join('   ·   '),
+        ]),
+      ),
     }),
   }),
 ];

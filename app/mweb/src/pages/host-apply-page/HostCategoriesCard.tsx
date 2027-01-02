@@ -1,13 +1,47 @@
 import { useQuery } from '@apollo/client/react';
-import { Card, Chip, Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
+import CategoryRoundedIcon from '@mui/icons-material/CategoryRounded';
+import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
+import SectionHeader from '../../components/SectionHeader';
+import RowGroup from '../host-manage-page/RowGroup';
+import { useTranslation } from '../../i18n/useTranslation';
 import { MY_HOST_CATEGORIES, formatCategoryPath, type HostCategory } from './queries';
 
+function CategoryRow({ category }: Readonly<{ category: HostCategory }>) {
+  // The most specific name leads; the path it sits under follows.
+  const [title, ...parents] = [
+    category.sub_category_name,
+    category.category_name,
+    category.super_category_name,
+  ].filter(Boolean);
+  return (
+    <Stack
+      data-testid="host-category-row"
+      direction="row"
+      spacing={1.5}
+      sx={{ alignItems: 'center', px: 2, py: 1.5 }}
+    >
+      <CategoryRoundedIcon color="primary" aria-hidden />
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Typography sx={{ fontSize: '0.9375rem', fontWeight: 600 }}>{title}</Typography>
+        {parents.length > 0 && (
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            {parents.reverse().join(' · ')}
+          </Typography>
+        )}
+      </Box>
+      <CheckCircleRoundedIcon color="success" aria-hidden />
+    </Stack>
+  );
+}
+
 /**
- * "Your hosting categories" — the Super › Category › Sub paths the host is approved
- * to operate in, as soft pills. Rendered near the top of Host Studio. Hidden
- * entirely when empty. Native twin: components/host-manage/HostCategoriesCard.
+ * "Your hosting categories" — the categories the host is approved to operate
+ * in, one ticked row each. Hidden entirely when empty. Native twin:
+ * components/host-manage/HostCategoriesCard.
  */
 export default function HostCategoriesCard() {
+  const { t } = useTranslation();
   const { data } = useQuery<{ myHost: { host_categories: HostCategory[] } | null }>(
     MY_HOST_CATEGORIES,
     { fetchPolicy: 'cache-and-network' },
@@ -16,16 +50,13 @@ export default function HostCategoriesCard() {
   if (categories.length === 0) return null;
 
   return (
-    <Card data-testid="host-categories-card" sx={{ p: 2 }}>
-      <Typography sx={{ fontSize: '1rem', fontWeight: 600, mb: 1.5 }}>
-        Your hosting categories
-      </Typography>
-      <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }}>
-        {categories.map((cat) => {
-          const path = formatCategoryPath(cat);
-          return <Chip key={path} data-testid="host-category-row" label={path} />;
-        })}
-      </Stack>
-    </Card>
+    <Stack data-testid="host-categories-card" spacing={1.5}>
+      <SectionHeader title={t('mweb.hostManage.yourHostingCategories')} />
+      <RowGroup>
+        {categories.map((category) => (
+          <CategoryRow key={formatCategoryPath(category)} category={category} />
+        ))}
+      </RowGroup>
+    </Stack>
   );
 }

@@ -14,7 +14,7 @@ const BACKDROP_IMAGE_WIDTH = 1080;
 const GROUND = '#09090f';
 /** Heavier at the foot, where the button and the closing line sit, lighter in
  * the middle so the admin's frame still reads. White copy stays at 4.5:1. */
-const SCRIM_COLORS = ['rgba(9,9,15,0.55)', 'rgba(9,9,15,0.38)', 'rgba(9,9,15,0.9)'] as const;
+const SCRIM_COLORS = ['rgba(9,9,15,0.6)', 'rgba(9,9,15,0.6)', 'rgba(9,9,15,0.9)'] as const;
 const SCRIM_STOPS = [0, 0.4, 1] as const;
 
 /** The admin's clip, muted and looping; a clip the player cannot open reports back so the image stays. */

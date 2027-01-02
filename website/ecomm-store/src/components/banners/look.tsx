@@ -12,7 +12,7 @@ import { STORE_TOKENS as T } from '../../theme/tokens';
 
 /** Each look's fill and its words' ink: 4.5:1 or better in the light and the dark look. */
 export const BANNER_LOOK: Readonly<Record<StoreBannerTheme, { bgcolor: string; color: string }>> = {
-  INK: { bgcolor: T.navBar, color: T.onBrand },
+  INK: { bgcolor: T.ink, color: T.surface },
   RED: { bgcolor: T.brand, color: T.onBrand },
   SAND: { bgcolor: T.brandTint, color: T.ink },
   LIGHT: { bgcolor: T.surface, color: T.ink },

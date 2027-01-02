@@ -18,6 +18,8 @@ jest.mock('expo-location', () => ({
 const turf = {
   id: 'v1',
   venue_name: 'Turf Arena',
+  venue_type: 'Turf',
+  cover_image_url: 'https://img/turf.jpg',
   address_line1: 'Plot 4',
   address_line2: '',
   locality: 'Andheri',
@@ -31,6 +33,8 @@ const turf = {
 const clubhouse = {
   id: 'v2',
   venue_name: 'Club House',
+  venue_type: '',
+  cover_image_url: '',
   address_line1: 'Lane 9',
   address_line2: 'Wing B',
   locality: 'Bandra',
@@ -64,24 +68,31 @@ describe('ClubMeetupVenuesSection', () => {
     expect(screen.queryByTestId('club-venues')).toBeNull();
   });
 
-  it('lists the venues and shows the first one address + map', () => {
+  it('lists each venue with its type and area, and shows the first one address + map', () => {
     renderWithProviders(<ClubMeetupVenuesSection venues={venues} onOpenVenue={jest.fn()} />);
-    expect(screen.getByText('We usually meet')).toBeOnTheScreen();
-    expect(screen.getByTestId('club-venue-v1')).toBeOnTheScreen();
-    expect(screen.getByTestId('club-venue-v2')).toBeOnTheScreen();
+    expect(screen.getByText('Where we meet')).toBeOnTheScreen();
+    expect(screen.getByText('Turf · Andheri')).toBeOnTheScreen();
+    expect(screen.getByText('Bandra')).toBeOnTheScreen();
     expect(screen.getByTestId('club-venue-address')).toHaveTextContent(
       'Turf Arena, Plot 4, Andheri, Mumbai, Maharashtra, 400053, India',
     );
     expect(screen.getByTestId('pod-map')).toBeOnTheScreen();
-    // No origin yet → no distance chips.
-    expect(screen.queryByTestId('club-venue-distance-v1')).toBeNull();
+    expect(screen.getByTestId('club-venue-map-v1').props['aria-selected']).toBe(true);
+    // No origin yet → no distance.
+    expect(screen.queryByText(/ away/)).toBeNull();
   });
 
-  it('shows a distance chip only for venues with coordinates once located', async () => {
+  it('needs no map switch for a single venue', () => {
+    renderWithProviders(<ClubMeetupVenuesSection venues={[turf]} onOpenVenue={jest.fn()} />);
+    expect(screen.queryByTestId('club-venue-map-v1')).toBeNull();
+    expect(screen.getByTestId('club-venue-details-v1')).toBeOnTheScreen();
+  });
+
+  it('shows a distance only for venues with coordinates once located', async () => {
     renderWithProviders(<ClubMeetupVenuesSection venues={venues} onOpenVenue={jest.fn()} />);
     await locate();
-    expect(screen.getByTestId('club-venue-distance-v1')).toHaveTextContent(/away/);
-    expect(screen.queryByTestId('club-venue-distance-v2')).toBeNull();
+    expect(screen.getByText(/^Turf · Andheri · .+ away$/)).toBeOnTheScreen();
+    expect(screen.getByText('Bandra')).toBeOnTheScreen();
     // The locate control disappears once an origin is known.
     expect(screen.queryByTestId('club-venues-locate')).toBeNull();
   });
@@ -90,7 +101,7 @@ describe('ClubMeetupVenuesSection', () => {
     (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ granted: false });
     renderWithProviders(<ClubMeetupVenuesSection venues={venues} onOpenVenue={jest.fn()} />);
     await locate();
-    expect(screen.queryByTestId('club-venue-distance-v1')).toBeNull();
+    expect(screen.queryByText(/ away/)).toBeNull();
     expect(screen.getByText('Show distance')).toBeOnTheScreen();
   });
 
@@ -98,25 +109,30 @@ describe('ClubMeetupVenuesSection', () => {
     (Location.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('gps'));
     renderWithProviders(<ClubMeetupVenuesSection venues={venues} onOpenVenue={jest.fn()} />);
     await locate();
-    expect(screen.queryByTestId('club-venue-distance-v1')).toBeNull();
+    expect(screen.queryByText(/ away/)).toBeNull();
     expect(screen.getByText('Show distance')).toBeOnTheScreen();
   });
 
-  it('swaps the address line when another venue is selected', () => {
+  it('swaps the address line when another venue is shown on the map', () => {
     renderWithProviders(<ClubMeetupVenuesSection venues={venues} onOpenVenue={jest.fn()} />);
-    fireEvent.press(screen.getByTestId('club-venue-v2'));
+    fireEvent.press(screen.getByTestId('club-venue-map-v2'));
     expect(screen.getByTestId('club-venue-address')).toHaveTextContent(
       'Club House, Lane 9, Wing B, Bandra, Mumbai, Maharashtra, 400050, India',
     );
     expect(screen.getByTestId('pod-map')).toBeOnTheScreen();
   });
 
-  it('opens a venue from the card and from the selected-venue link', () => {
+  it('falls back to the city for a venue with no locality', () => {
+    renderWithProviders(
+      <ClubMeetupVenuesSection venues={[{ ...turf, locality: '' }]} onOpenVenue={jest.fn()} />,
+    );
+    expect(screen.getByText('Turf · Mumbai')).toBeOnTheScreen();
+  });
+
+  it('opens a venue from its row', () => {
     const onOpenVenue = jest.fn();
     renderWithProviders(<ClubMeetupVenuesSection venues={venues} onOpenVenue={onOpenVenue} />);
-    fireEvent.press(screen.getByTestId('club-venue-open-v2'));
+    fireEvent.press(screen.getByTestId('club-venue-details-v2'));
     expect(onOpenVenue).toHaveBeenCalledWith('v2');
-    fireEvent.press(screen.getByTestId('club-venue-open-selected'));
-    expect(onOpenVenue).toHaveBeenLastCalledWith('v1');
   });
 });

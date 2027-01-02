@@ -1,27 +1,26 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Box, Chip, Slider, Stack, Typography } from '@mui/material';
+import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
+import { DuncitButton } from '@duncit/buttons';
+import ResponsiveDialog from '../../components/ResponsiveDialog';
 import { POD_REQUEST_MAX_RADIUS_KM } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SEARCH_CATEGORIES } from './queries';
 import type { NearbySearchState } from './useNearbySearch';
 
-const RAIL_SX = {
-  overflowX: 'auto',
-  scrollbarWidth: 'none',
-  '&::-webkit-scrollbar': { display: 'none' },
-} as const;
-const CHIP_SX = { height: 36, minHeight: 36, fontWeight: 600, flex: '0 0 auto' } as const;
+const CHIP_SX = { height: 36, minHeight: 36, fontWeight: 600 } as const;
 
 interface Props {
   state: NearbySearchState;
 }
 
-/** The radius (0–10 km) and the category chips (several may be on; none = all). */
+/** Two pills: the radius (0–10 km) and the categories (several may be on; none = all), each set in its own sheet. */
 export default function SearchFilters({ state }: Readonly<Props>) {
   const { t } = useTranslation();
   // The slider moves freely; the search only re-runs where the thumb is let go.
   const [dragKm, setDragKm] = useState<number | null>(null);
+  const [sheet, setSheet] = useState<'radius' | 'category' | null>(null);
   const shownKm = dragKm ?? state.radiusKm;
   const categoriesQuery = useQuery(SEARCH_CATEGORIES, { fetchPolicy: 'cache-first' });
   const selected = useMemo(() => new Set(state.categoryIds), [state.categoryIds]);
@@ -31,20 +30,47 @@ export default function SearchFilters({ state }: Readonly<Props>) {
   );
   const kmLabel = (km: number) => t('podRequests.radiusValue', { vars: { km } });
 
+  const pickedName = categories.find((row) => selected.has(row.id))?.name;
+  let categoryPill = t('podRequests.allCategories');
+  if (selected.size === 1 && pickedName) categoryPill = pickedName;
+  else if (selected.size > 0) categoryPill = `${t('podRequests.categoryLabel')} · ${selected.size}`;
+  const close = () => setSheet(null);
+
   const toggle = (id: string) =>
     state.setCategoryIds(selected.has(id) ? state.categoryIds.filter((row) => row !== id) : [...state.categoryIds, id]);
 
   return (
-    <Stack spacing={1.5} data-testid="nearby-search-filters">
-      <Box>
-        <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
-          <Typography id="nearby-radius-label" variant="subtitle2" sx={{ fontWeight: 600 }}>
-            {t('podRequests.radiusLabel')}
-          </Typography>
-          <Typography variant="subtitle2" sx={{ color: 'text.secondary' }}>
-            {kmLabel(shownKm)}
-          </Typography>
-        </Stack>
+    <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1 }} data-testid="nearby-search-filters">
+      <DuncitButton
+        variant="outlined"
+        color="inherit"
+        endIcon={<KeyboardArrowDownRoundedIcon />}
+        aria-haspopup="dialog"
+        onClick={() => setSheet('radius')}
+        data-testid="nearby-radius-open"
+      >
+        {`${t('podRequests.radiusLabel')} ${kmLabel(state.radiusKm)}`}
+      </DuncitButton>
+      <DuncitButton
+        variant="outlined"
+        color="inherit"
+        endIcon={<KeyboardArrowDownRoundedIcon />}
+        aria-haspopup="dialog"
+        onClick={() => setSheet('category')}
+        data-testid="nearby-category-open"
+      >
+        {categoryPill}
+      </DuncitButton>
+      <ResponsiveDialog
+        open={sheet === 'radius'}
+        onClose={close}
+        title={t('podRequests.radiusLabel')}
+        testId="nearby-radius-sheet"
+      >
+        <Typography id="nearby-radius-label" variant="h6" component="p" sx={{ textAlign: 'center', fontWeight: 700 }}>
+          {kmLabel(shownKm)}
+        </Typography>
+        <Box sx={{ px: 1.5 }}>
         <Slider
           value={shownKm}
           min={0}
@@ -54,7 +80,7 @@ export default function SearchFilters({ state }: Readonly<Props>) {
           valueLabelDisplay="auto"
           valueLabelFormat={kmLabel}
           getAriaValueText={kmLabel}
-          aria-labelledby="nearby-radius-label"
+          aria-label={t('podRequests.radiusLabel')}
           onChange={(_, value) => setDragKm(Array.isArray(value) ? value[0] : value)}
           onChangeCommitted={(_, value) => {
             setDragKm(null);
@@ -62,13 +88,15 @@ export default function SearchFilters({ state }: Readonly<Props>) {
           }}
           data-testid="nearby-radius"
         />
-      </Box>
-      <Stack spacing={1}>
-        <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
-          {t('podRequests.categoryLabel')}
-        </Typography>
-        <Box sx={RAIL_SX}>
-          <Stack direction="row" spacing={1} role="group" aria-label={t('podRequests.categoryLabel')} sx={{ width: 'max-content', pb: 0.25 }}>
+        </Box>
+      </ResponsiveDialog>
+      <ResponsiveDialog
+        open={sheet === 'category'}
+        onClose={close}
+        title={t('podRequests.categoryLabel')}
+        testId="nearby-category-sheet"
+      >
+        <Stack direction="row" useFlexGap role="group" aria-label={t('podRequests.categoryLabel')} sx={{ flexWrap: 'wrap', gap: 1 }}>
             <Chip
               label={t('podRequests.allCategories')}
               clickable
@@ -92,9 +120,8 @@ export default function SearchFilters({ state }: Readonly<Props>) {
                 data-testid={`nearby-category-${category.id}`}
               />
             ))}
-          </Stack>
-        </Box>
-      </Stack>
+        </Stack>
+      </ResponsiveDialog>
     </Stack>
   );
 }

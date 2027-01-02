@@ -112,7 +112,7 @@ describe('NearbyHostsPage (Venue Studio)', () => {
     ]);
 
     const card = await screen.findByTestId('nearby-card-host-1');
-    expect(within(card).getByText('Running · Cycling')).toBeInTheDocument();
+    expect(within(card).getByText(/Running · Cycling/)).toBeInTheDocument();
     expect(await screen.findByTestId('nearby-quota')).toHaveTextContent(/4\W*of\W*5/);
 
     fireEvent.click(screen.getByTestId('nearby-card-request-host-1'));
@@ -241,7 +241,7 @@ describe('NearbyVenuesPage (Host Studio)', () => {
     ]);
 
     const card = await screen.findByTestId('nearby-card-venue-1');
-    expect(within(card).getByText('Sports')).toBeInTheDocument();
+    expect(within(card).getByText(/^Sports · /)).toBeInTheDocument();
     expect(within(card).getByText('Gomti Nagar, Lucknow')).toBeInTheDocument();
     expect(screen.getByTestId('nearby-venues-page')).toHaveTextContent('Search Nearby Venues');
 
@@ -260,7 +260,7 @@ describe('NearbyVenuesPage (Host Studio)', () => {
     ]);
 
     const card = await screen.findByTestId('nearby-card-venue-1');
-    expect(within(card).getByText('Sports · Music')).toBeInTheDocument();
+    expect(within(card).getByText(/Sports · Music/)).toBeInTheDocument();
   });
 
   it("shows the host lookup's failure", async () => {

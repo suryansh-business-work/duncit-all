@@ -1,5 +1,5 @@
 import { formResolver } from '../../utils/form-resolver';
-import { useEffect, useMemo, type ReactNode } from 'react';
+import { useContext, useEffect, useMemo, type ReactNode } from 'react';
 import { useController, useForm, useWatch } from 'react-hook-form';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
@@ -11,6 +11,7 @@ import {
   usePodContactGate,
 } from '@/components/checkout/pod-contact';
 import { DeliveryQuoteNotice } from '@/components/checkout/DeliveryQuoteNotice';
+import { FieldErrorContext, showFirstErrorSoon } from '@/components/Field';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { useCheckoutEligibility } from '@/hooks/useCheckoutEligibility';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -94,6 +95,7 @@ export function CheckoutForm({
   // gating it covers pods, products and gift cards alike.
   const eligibility = useCheckoutEligibility();
   const gate = usePodContactGate();
+  const errorLines = useContext(FieldErrorContext);
   // The schemas cannot call `t` at module scope, so they are built here from the
   // reader's own catalogue — the validation messages are copy like any other.
   const schema = useMemo(
@@ -169,8 +171,10 @@ export function CheckoutForm({
         label={loading ? t('mweb.checkout.processing') : (payLabel ?? t('mweb.checkout.payNow'))}
         loading={loading}
         disabled={eligibility.missing.length > 0 || deliveryStatus !== 'READY'}
-        onPress={handleSubmit((values) =>
-          pod ? gate.beforePay(() => onSubmit(values)) : onSubmit(values),
+        onPress={handleSubmit(
+          (values) => (pod ? gate.beforePay(() => onSubmit(values)) : onSubmit(values)),
+          // A refused Pay goes to what is missing, which is usually far above.
+          () => showFirstErrorSoon(errorLines),
         )}
       />
       <Text fontSize={11} color="$muted" textAlign="center">

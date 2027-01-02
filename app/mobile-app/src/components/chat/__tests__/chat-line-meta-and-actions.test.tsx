@@ -21,7 +21,6 @@ describe('ChatLineMeta', () => {
         messageId="l1"
         reactions={reactions}
         time="10:00"
-        ink="$color"
         metaInk="$muted"
         viewerId="me"
         onToggleReaction={onToggle}
@@ -40,7 +39,7 @@ describe('ChatLineMeta', () => {
 
   it('only shows the counts where reacting from a chip is not offered', () => {
     renderWithProviders(
-      <ChatLineMeta messageId="l1" reactions={reactions} time="" ink="$color" metaInk="$muted" />,
+      <ChatLineMeta messageId="l1" reactions={reactions} time="" metaInk="$muted" />,
     );
     expect(screen.getByTestId('reaction-l1-👍')).toHaveTextContent('👍 2');
     expect(screen.getByTestId('reaction-l1-👍')).not.toHaveProp('role', 'checkbox');
@@ -49,9 +48,7 @@ describe('ChatLineMeta', () => {
   });
 
   it('marks an edited line beside its time', () => {
-    renderWithProviders(
-      <ChatLineMeta messageId="l1" time="10:00" edited ink="$color" metaInk="$muted" />,
-    );
+    renderWithProviders(<ChatLineMeta messageId="l1" time="10:00" edited metaInk="$muted" />);
     expect(screen.getByTestId('chat-line-time-l1')).toHaveTextContent('10:00 · Edited');
   });
 });

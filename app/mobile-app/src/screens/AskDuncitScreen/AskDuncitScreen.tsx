@@ -2,24 +2,27 @@ import { useCallback, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Spinner, Text, YStack } from 'tamagui';
-import { unavailableKey, type AskDuncitAttachmentView } from '@duncit/utils';
+import { Text, YStack } from 'tamagui';
+import { askOrbVoiceState, unavailableKey, type AskDuncitAttachmentView } from '@duncit/utils';
 
 import { AskComposer } from '@/components/ask-duncit/AskComposer';
+import { AskGround } from '@/components/ask-duncit/AskGround';
 import { AskHandoverSheet } from '@/components/ask-duncit/AskHandoverSheet';
 import { AskHeader } from '@/components/ask-duncit/AskHeader';
 import { AskHistorySheet } from '@/components/ask-duncit/AskHistorySheet';
 import { AskMessageList } from '@/components/ask-duncit/AskMessageList';
+import { AskSuggestionCards } from '@/components/ask-duncit/AskSuggestionCards';
 import {
   AskAlertsBar,
   AskEmptyState,
   AskSuggestionBubbles,
 } from '@/components/ask-duncit/AskSuggestions';
-import { DuncitButton } from '@/components/DuncitButton';
+import { AskUnready } from '@/components/ask-duncit/AskUnready';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
 import { useAskDuncit } from '@/hooks/useAskDuncit';
 import { useAskDuncitVoice } from '@/hooks/useAskDuncitVoice';
 import { useAiSwitchedOff } from '@/hooks/useAiSwitchedOff';
+import { useMe } from '@/hooks/useMe';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -47,6 +50,7 @@ export function AskDuncitScreen() {
   const ai = useAskDuncit({ conversationId, from, onConversationCreated: openConversation });
   const voice = useAskDuncitVoice(ai.bootstrap?.role_key ?? 'MEMBER');
   const voiceOff = useAiSwitchedOff();
+  const me = useMe().data?.me;
   const { bootstrap, thread } = ai;
 
   const send = useCallback(
@@ -59,24 +63,12 @@ export function AskDuncitScreen() {
     [voice],
   );
 
-  if (!bootstrap && !ai.bootstrapError) {
-    return (
-      <YStack flex={1} alignItems="center" justifyContent="center">
-        <Spinner size="large" aria-label={t('askDuncit.loading')} />
-      </YStack>
-    );
-  }
   if (!bootstrap) {
     return (
-      <YStack flex={1} alignItems="center" justifyContent="center" gap={12} padding={24}>
-        <Text color="$danger" role="alert">
-          {t('askDuncit.errors.INTERNAL')}
-        </Text>
-        <DuncitButton
-          label={t('askDuncit.retry')}
-          onPress={() => fireAndForget(ai.retryBootstrap())}
-        />
-      </YStack>
+      <AskUnready
+        failed={Boolean(ai.bootstrapError)}
+        onRetry={() => fireAndForget(ai.retryBootstrap())}
+      />
     );
   }
 
@@ -92,6 +84,7 @@ export function AskDuncitScreen() {
     <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
       <KeyboardScreen>
         <YStack flex={1} backgroundColor="$background" testID="ask-duncit-screen">
+          <AskGround />
           <AskHeader
             roleKey={bootstrap.role_key}
             showHistory={features.chat_history}
@@ -116,9 +109,11 @@ export function AskDuncitScreen() {
                 voice={features.voice}
                 speakingId={voice.speakingId}
                 empty={
-                  <AskEmptyState>
-                    <AskSuggestionBubbles
-                      layout="wrap"
+                  <AskEmptyState
+                    name={me?.first_name}
+                    orb={askOrbVoiceState(voice.dictation.phase)}
+                  >
+                    <AskSuggestionCards
                       suggestions={bootstrap.suggestions}
                       disabled={ai.sending}
                       onPick={send}

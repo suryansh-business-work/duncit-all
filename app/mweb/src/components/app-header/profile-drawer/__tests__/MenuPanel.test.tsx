@@ -23,7 +23,7 @@ const colorState = {
 };
 vi.mock('../../../../ColorModeContext', () => ({ useColorMode: () => colorState }));
 
-const studioState = { mode: 'USER', lastStudio: null, setMode: vi.fn() };
+const studioState = { mode: 'USER', setMode: vi.fn() };
 vi.mock('../../../../StudioModeContext', () => ({ useStudioMode: () => studioState }));
 
 let flagValue = false;
@@ -48,6 +48,9 @@ vi.mock('../../../chat-state/useChatUnreadTotal', () => ({ useChatUnreadTotal: (
 
 // Stub the heavy consumer layout (fires ads/branding queries) — it is covered
 // by its own tests; here we only need a marker to assert it mounts.
+vi.mock('../loyalty/useLoyaltyTeaser', () => ({
+  useLoyaltyTeaser: () => ({ line: null, moving: false, rest: vi.fn() }),
+}));
 vi.mock('../UserModeContent', () => ({
   default: ({ flags, mode, onSwitch }: { flags: { pod_plans_section?: boolean }; mode: string; onSwitch: (mode: string) => void }) => (
     <div data-testid="user-mode-content">

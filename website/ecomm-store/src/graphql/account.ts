@@ -198,7 +198,7 @@ export const REDEEM_GIFT_CARD: TypedDocumentNode<
 
 export interface NewsletterInput {
   email: string;
-  source: 'WEBSITE_FOOTER' | 'WEBSITE_PAGE';
+  source: 'ECOMM_STORE';
   captcha_token?: string;
   captcha_answer?: string;
 }

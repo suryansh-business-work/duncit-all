@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { Alert, Box, Chip, Stack, Typography } from '@mui/material';
-import AssistantIcon from '@mui/icons-material/Assistant';
 import { DuncitButton } from '@duncit/buttons';
-import { alertText, suggestionText } from '@duncit/utils';
+import { alertText, suggestionText, type AskOrbState } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import AskOrb from './AskOrb';
 import type { Bootstrap } from './queries';
 
 interface BubblesProps {
@@ -32,10 +32,9 @@ export function SuggestionBubbles({ suggestions, disabled, layout, onPick }: Rea
             <Chip
               data-testid={`ask-duncit-suggestion-${s.id}`}
               label={text}
-              variant="outlined"
               disabled={disabled}
               onClick={() => onPick(text)}
-              sx={{ height: 'auto', minHeight: 44, maxWidth: '100%', '& .MuiChip-label': { whiteSpace: layout === 'wrap' ? 'normal' : 'nowrap', py: 0.75 } }}
+              sx={{ height: 'auto', minHeight: 40, maxWidth: '100%', borderRadius: '22px', bgcolor: 'background.paper', fontWeight: 600, '& .MuiChip-label': { whiteSpace: layout === 'wrap' ? 'normal' : 'nowrap', py: 0.75 } }}
             />
           </Box>
         );
@@ -75,18 +74,21 @@ export function AlertsBar({ alerts, onAsk }: Readonly<AlertsProps>) {
   );
 }
 
-/** The empty conversation: a greeting that says what the assistant is for, with the questions to start from. */
-export function EmptyState({ children }: Readonly<{ children?: ReactNode }>) {
+/** The empty conversation: who it is, a greeting by name, and the questions to start from. */
+export function EmptyState({ name, orb, children }: Readonly<{ name?: string | null; orb?: AskOrbState; children?: ReactNode }>) {
   const { t } = useTranslation();
   return (
-    <Stack sx={{ alignItems: 'center', textAlign: 'center', gap: 3, py: 2, maxWidth: 480, mx: 'auto' }}>
-      <Stack sx={{ alignItems: 'center', gap: 1 }}>
-        <AssistantIcon color="primary" fontSize="large" aria-hidden />
-        <Typography variant="h6" component="p" sx={{ fontWeight: 700 }}>
-          {t('askDuncit.empty.title')}
+    <Stack sx={{ alignItems: 'center', textAlign: 'center', gap: 2, py: 2, width: '100%', maxWidth: 480, mx: 'auto' }}>
+      <AskOrb state={orb} />
+      <Stack sx={{ alignItems: 'center', gap: 1, px: 1 }}>
+        <Typography variant="h5" component="p" sx={{ fontWeight: 700 }}>
+          {name ? t('askDuncit.empty.greeting', { vars: { name } }) : t('askDuncit.empty.greetingAnon')}
+          <Box component="span" sx={{ display: 'block', color: 'primary.main' }}>
+            {t('askDuncit.empty.ask')}
+          </Box>
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {t('askDuncit.empty.body')}
+          {t('askDuncit.empty.lead')}
         </Typography>
       </Stack>
       {children}

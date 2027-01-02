@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -6,6 +7,8 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 
 interface Props {
   title: string;
+  /** Sits right after the title's words (an ⓘ about the section). */
+  titleAfter?: ReactNode;
   /** Right-hand link text, e.g. "See all". Needs `onAction`. */
   actionLabel?: string;
   onAction?: () => void;
@@ -24,6 +27,7 @@ interface Props {
  */
 export function SectionHeader({
   title,
+  titleAfter,
   actionLabel,
   onAction,
   testID,
@@ -33,20 +37,23 @@ export function SectionHeader({
   const { accent } = useThemeColors();
   return (
     <XStack testID={testID} alignItems="center" justifyContent="space-between" gap={8}>
-      {/* `role`, not `accessibilityRole`: Tamagui's web build forwards the
-          RN-only prop to the DOM untouched, so Native Web lost the heading. */}
-      <Text
-        testID={testID ? `${testID}-title` : undefined}
-        role="heading"
-        flexShrink={1}
-        fontSize={19}
-        fontWeight="700"
-        letterSpacing={-0.2}
-        color="$color"
-        numberOfLines={1}
-      >
-        {title}
-      </Text>
+      <XStack flexShrink={1} alignItems="center" gap={8}>
+        {/* `role`, not `accessibilityRole`: Tamagui's web build forwards the
+            RN-only prop to the DOM untouched, so Native Web lost the heading. */}
+        <Text
+          testID={testID ? `${testID}-title` : undefined}
+          role="heading"
+          flexShrink={1}
+          fontSize={19}
+          fontWeight="700"
+          letterSpacing={-0.2}
+          color="$color"
+          numberOfLines={1}
+        >
+          {title}
+        </Text>
+        {titleAfter}
+      </XStack>
       {actionLabel && onAction ? (
         <XStack
           testID={actionTestID}

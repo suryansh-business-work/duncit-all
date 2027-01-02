@@ -21,5 +21,10 @@ export function useStudioAppTheme() {
   const palettes = useAppearancePalettes(LOCAL_PALETTES, branding);
   const appearance = useOccasionAppearance(palettes, scheme);
   const config = useBrandTamaguiConfig(font, appearance.palettes, branding);
-  return { config, mode: appearance.mode, navTheme: appearance.navTheme };
+  return {
+    config,
+    mode: appearance.mode,
+    navTheme: appearance.navTheme,
+    festive: Boolean(appearance.look),
+  };
 }

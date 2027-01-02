@@ -1,9 +1,9 @@
 import '@testing-library/jest-dom/vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { type MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter } from 'react-router';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ProfilePodsPanel from '../ProfilePodsPanel';
 import { USER_HOSTED_PODS, USER_JOINED_PODS } from '../queries';
 
@@ -16,12 +16,18 @@ vi.mock('../../event-request', () => ({
   ),
 }));
 
+const mockOpenPod = vi.fn();
+vi.mock('../../../lib/open-pod', () => ({
+  openPod: (_navigate: unknown, pod: { pod_id: string }) => mockOpenPod(pod.pod_id),
+}));
+
+beforeEach(() => mockOpenPod.mockReset());
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 const iso = (ms: number) => new Date(Date.now() + ms).toISOString();
 
 /** Every field the profile selection asks for, so the answer reaches the cache whole. */
-const pod = (id: string, title: string, startsIn: number) => ({
+const pod = (id: string, title: string, startsIn: number, over: Record<string, unknown> = {}) => ({
   id,
   pod_id: `POD-${id}`,
   pod_title: title,
@@ -41,6 +47,7 @@ const pod = (id: string, title: string, startsIn: number) => ({
   zone_name: null,
   place_label: 'Cafe',
   place_detail: 'Indiranagar',
+  ...over,
 });
 
 const hostedMock = (pods: unknown[] | Error): MockedResponse => ({
@@ -73,13 +80,6 @@ describe('ProfilePodsPanel — hosted pods on someone else’s profile', () => {
     expect(screen.getByTestId('request-event-stub')).toBeInTheDocument();
   });
 
-  it('keeps each card within its column so a narrow profile never scrolls sideways', async () => {
-    renderPanel([hostedMock([pod('p1', 'Old Jam', -3 * DAY)])]);
-    const card = await screen.findByTestId('pod-card-POD-p1');
-    expect(card).toHaveStyle({ width: '304px', maxWidth: '100%' });
-    expect(getComputedStyle(card).minWidth).not.toBe('304px');
-  });
-
   it('does not offer it while the host has something coming up', async () => {
     renderPanel([hostedMock([pod('p1', 'Old Jam', -3 * DAY), pod('p2', 'Next Jam', 3 * DAY)])], {
       requestFromHost: 'Asha',
@@ -109,5 +109,92 @@ describe('ProfilePodsPanel — joined pods', () => {
     );
     expect(await screen.findByTestId('profile-pods-joined-empty')).toHaveTextContent('No pods joined yet.');
     expect(screen.queryByTestId('request-event-stub')).not.toBeInTheDocument();
+  });
+});
+
+describe('ProfilePodsPanel — Upcoming and Past', () => {
+  const joinedMock = (pods: unknown[]): MockedResponse => ({
+    request: { query: USER_JOINED_PODS, variables: { user_id: 'u1' } },
+    result: { data: { userJoinedPods: pods } },
+  });
+
+  it('shows what is coming as cards with the latest two past pods under them', async () => {
+    renderPanel(
+      [
+        joinedMock([
+          pod('a', 'Old', -9 * DAY),
+          pod('b', 'Recent', -3 * DAY),
+          pod('c', 'Oldest', -20 * DAY),
+          pod('d', 'Next', 3 * DAY),
+        ]),
+      ],
+      { kind: 'joined' },
+    );
+    expect(await screen.findByText('Next')).toBeInTheDocument();
+    expect(screen.getByTestId('profile-pods-pill-upcoming')).toHaveTextContent('Upcoming 1');
+    expect(screen.getByTestId('profile-pods-pill-past')).toHaveTextContent('Past 3');
+    expect(screen.getByTestId('pod-card-POD-d-who')).toHaveTextContent('Hosted by Asha');
+    expect(screen.getByTestId('pod-card-POD-d-when')).toHaveTextContent(/Cafe · Indiranagar$/);
+    expect(screen.queryByTestId('pod-card-POD-d-bar')).not.toBeInTheDocument();
+    expect(screen.getByText('Recent')).toBeInTheDocument();
+    expect(screen.queryByText('Oldest')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('profile-pods-pill-past'));
+    expect(screen.getByText('Oldest')).toBeInTheDocument();
+    expect(screen.queryByText('Next')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('pod-card-POD-c'));
+    expect(mockOpenPod).toHaveBeenCalledWith('POD-c');
+  });
+
+  it('shows how full a hosted pod is, and only a count where seats are unlimited', async () => {
+    renderPanel([
+      hostedMock([
+        pod('a', 'Limited', DAY, { seats_taken: 4 }),
+        pod('b', 'Open', 2 * DAY, {
+          no_of_spots: 0,
+          host_names: [],
+          pod_images_and_videos: [{ url: 'https://ik.imagekit.io/d/a.jpg', type: 'IMAGE' }],
+        }),
+      ]),
+    ]);
+    expect(await screen.findByTestId('pod-card-POD-a-who')).toHaveTextContent('4 of 10 seats');
+    expect(screen.getByTestId('pod-card-POD-a-bar')).toBeInTheDocument();
+    expect(screen.getByTestId('pod-card-POD-b-who')).toHaveTextContent('2 joined');
+    expect(screen.queryByTestId('pod-card-POD-b-bar')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('pod-card-POD-a'));
+    expect(mockOpenPod).toHaveBeenCalledWith('POD-a');
+  });
+
+  it('copes with a pod that names no seat limit, host or media type', async () => {
+    renderPanel([
+      hostedMock([
+        pod('a', 'Bare', DAY, {
+          no_of_spots: null,
+          host_names: null,
+          pod_images_and_videos: [{ url: 'https://ik.imagekit.io/d/a.jpg', type: null }],
+        }),
+      ]),
+    ]);
+    expect(await screen.findByTestId('pod-card-POD-a-who')).toHaveTextContent('2 joined');
+    expect(screen.queryByTestId('pod-card-POD-a-bar')).not.toBeInTheDocument();
+  });
+
+  it('names no host on a joined pod without one', async () => {
+    renderPanel([joinedMock([pod('a', 'Bare', DAY, { host_names: null })])], { kind: 'joined' });
+    expect(await screen.findByTestId('pod-card-POD-a-who')).toHaveTextContent('');
+  });
+
+  it('says when one of the two lists is empty', async () => {
+    renderPanel([joinedMock([pod('d', 'Next', DAY, { host_names: [] })])], { kind: 'joined' });
+    expect(await screen.findByTestId('pod-card-POD-d-who')).toHaveTextContent('');
+    expect(screen.queryByTestId('profile-pods-none-upcoming')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('profile-pods-pill-past'));
+    expect(screen.getByTestId('profile-pods-none-past')).toHaveTextContent('No past pods yet.');
+  });
+
+  it('says there is nothing upcoming when every pod is over', async () => {
+    renderPanel([joinedMock([pod('a', 'Old', -9 * DAY)])], { kind: 'joined' });
+    expect(await screen.findByTestId('profile-pods-none-upcoming')).toHaveTextContent('No upcoming pods.');
+    expect(screen.getByText('Old')).toBeInTheDocument();
   });
 });

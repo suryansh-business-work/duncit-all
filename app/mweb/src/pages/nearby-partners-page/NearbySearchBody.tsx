@@ -54,17 +54,17 @@ export default function NearbySearchBody({ kind, state, items, loading, error, q
 
   return (
     <Stack spacing={2}>
+      <SearchFilters state={state} />
       <LocationChangeBar
         testId="nearby-location"
         label={placeName || t('podRequests.pickLocation')}
         changeLabel={t('mweb.autoPods.changeLocation')}
         ariaLabel={t('mweb.appHeader.changeCityOrZone')}
       />
-      <SearchFilters state={state} />
       {quota && (
         <Typography
           variant="body2"
-          sx={{ color: quotaReached ? 'error.main' : 'text.secondary', fontWeight: 600 }}
+          sx={{ color: quotaReached ? 'error.main' : 'text.secondary' }}
           data-testid="nearby-quota"
         >
           {quotaReached

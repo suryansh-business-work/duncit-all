@@ -12,4 +12,17 @@ describe('newsletter unit', () => {
       (newsletterResolvers.Query as any).newsletterSubscribers({}, {}, makeContext({ roles: ['USER'] }))
     ).toThrow(/access denied/i);
   });
+
+  it('opens the pet store list to its own admins only', () => {
+    const storeTable = jest.spyOn(newsletterService, 'storeTable').mockResolvedValue({ rows: [], total: 0, page: 1, page_size: 25 });
+    const ask = (roles: string[]) =>
+      (newsletterResolvers.Query as any).storeNewsletterSubscribersTable({}, { query: { search: 'asha' } }, makeContext({ roles }));
+    // A website manager reads the whole list on their own console, not the store's.
+    expect(() => ask(['USER'])).toThrow(/access denied/i);
+    expect(() => ask(['WEBSITE_MANAGER'])).toThrow(/access denied/i);
+    expect(storeTable).not.toHaveBeenCalled();
+    ask(['ECOMM_STORE_MANAGER']);
+    expect(storeTable).toHaveBeenCalledWith({ search: 'asha' });
+    storeTable.mockRestore();
+  });
 });

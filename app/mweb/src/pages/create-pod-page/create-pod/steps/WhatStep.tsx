@@ -18,10 +18,10 @@ interface Props {
 export default function WhatStep({ form, hostCategories, categoryIcons, clubs, venueLocked = false }: Readonly<Props>) {
   return (
     <Stack data-testid="create-pod-what-step" spacing={2}>
+      {!venueLocked && <PodModeField form={form} />}
       <Box data-tour="create-pod-club" sx={{ ...SURFACE_SX, p: 2 }}>
         <HostCategoryField form={form} hostCategories={hostCategories} categoryIcons={categoryIcons} clubs={clubs} keepVenue={venueLocked} />
       </Box>
-      {!venueLocked && <PodModeField form={form} />}
     </Stack>
   );
 }

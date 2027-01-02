@@ -1,10 +1,7 @@
 import { useState } from 'react';
-import { Text, YStack } from 'tamagui';
-
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { AppSwitch } from '@/components/AppSwitch';
 import { useTranslation } from '@/hooks/useTranslation';
-import { IconDisc } from './IconDisc';
+import { SettingsRow } from './SettingsRow';
 
 import { fireAndForget } from '@/utils/fire-and-forget';
 
@@ -28,23 +25,20 @@ export function PrivacyToggleCard({
   };
 
   return (
-    <SurfaceCard testID="privacy-card" flexDirection="row" alignItems="center" gap={16}>
-      <IconDisc icon="lock-outline" />
-      <YStack flex={1}>
-        <Text fontSize={15} fontWeight="500" color="$color">
-          Private account
-        </Text>
-        <Text fontSize={14} color="$muted">
-          When private, only followers see your posts and status.
-        </Text>
-      </YStack>
-      <AppSwitch
-        testID="privacy-switch"
-        aria-label={t('mweb.account.togglePrivateAccount')}
-        value={isPrivate}
-        disabled={busy}
-        onValueChange={(next) => fireAndForget(onValueChange(next))}
-      />
-    </SurfaceCard>
+    <SettingsRow
+      testID="privacy-card"
+      icon="lock"
+      title={t('mweb.account.privateProfile')}
+      subtitle={t('mweb.account.privateProfileHint')}
+      right={
+        <AppSwitch
+          testID="privacy-switch"
+          aria-label={t('mweb.account.togglePrivateAccount')}
+          value={isPrivate}
+          disabled={busy}
+          onValueChange={(next) => fireAndForget(onValueChange(next))}
+        />
+      }
+    />
   );
 }

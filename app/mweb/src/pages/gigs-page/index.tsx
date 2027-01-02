@@ -9,7 +9,7 @@ const GIG_APP_TARGET: StudioAppTarget = { studio: GIG_STUDIO_APP };
 /** /gigs — the Gig Jobs board (sidebar: Gig Jobs), ending with the Gig Jobs app's card. */
 export default function GigsPage() {
   return (
-    <GigsShell testId="gigs-page">
+    <GigsShell testId="gigs-page" backTo="/">
       <GigBoard />
       <StudioAppCard target={GIG_APP_TARGET} />
     </GigsShell>

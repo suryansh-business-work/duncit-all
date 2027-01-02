@@ -1,5 +1,7 @@
 import type { GraphQLContext } from '@context';
+import type { TableQueryInput } from '@utils/table-query';
 import { requireRole } from '@middleware/rbac';
+import { requireStoreAdmin } from '@modules/commerce/store/store.shared';
 import { requireHuman, type CaptchaCarrier } from '@modules/platform/captcha/captcha.guard';
 import { newsletterService } from './newsletter.service';
 
@@ -14,6 +16,10 @@ export const newsletterResolvers = {
     newsletterSubscribersTable: (_p: unknown, args: { query?: any }, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_ROLES);
       return newsletterService.table(args.query);
+    },
+    storeNewsletterSubscribersTable: (_p: unknown, args: { query?: TableQueryInput }, ctx: GraphQLContext) => {
+      requireStoreAdmin(ctx);
+      return newsletterService.storeTable(args.query);
     },
   },
   Mutation: {

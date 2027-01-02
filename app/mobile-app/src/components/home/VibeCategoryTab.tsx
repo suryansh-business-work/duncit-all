@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
+import { isLineIcon } from '@duncit/utils';
 import { Text, YStack } from 'tamagui';
 
 import { AppImage } from '@/components/AppImage';
@@ -43,6 +44,7 @@ function ChipIcon({
         testID={`${testID}-image`}
         source={{ uri: icon }}
         style={{ width: circle, height: circle }}
+        tintColor={isLineIcon(icon) ? tint : undefined}
       />
     );
   }
@@ -74,7 +76,7 @@ export function VibeChipMark({
   selected,
   size = CIRCLE,
 }: Readonly<VibeChipMarkProps>) {
-  const { color } = useThemeColors();
+  const { accent } = useThemeColors();
   return (
     <YStack
       width={size}
@@ -85,7 +87,7 @@ export function VibeChipMark({
       justifyContent="center"
       backgroundColor={selected ? '$surface' : '$soft'}
     >
-      <ChipIcon testID={testID} icon={icon} fallback={fallback} tint={color} circle={size} />
+      <ChipIcon testID={testID} icon={icon} fallback={fallback} tint={accent} circle={size} />
     </YStack>
   );
 }

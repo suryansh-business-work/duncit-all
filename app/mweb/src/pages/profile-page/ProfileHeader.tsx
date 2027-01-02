@@ -1,145 +1,87 @@
 import { useState } from 'react';
-import { Box, ButtonBase, Stack, Typography } from '@mui/material';
-import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
+import { Box, Stack, Typography } from '@mui/material';
 import VerifiedIcon from '@mui/icons-material/Verified';
-import SettingsIcon from '@mui/icons-material/SettingsOutlined';
-import ShareIcon from '@mui/icons-material/ShareOutlined';
-import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
+import { DuncitButton } from '@duncit/buttons';
 import FollowListDialog from '../../components/FollowListDialog';
 import ProfileAvatar from '../../components/profile-avatar';
-import ProfileHandleLink from './ProfileHandleLink';
-import { SURFACE_SX } from '../../theme';
+import ProfileStat from './ProfileStat';
+import { useRoleLabels } from '../../hooks/useRoleLabels';
 import { shareProfile } from '../../utils/share';
 import { useTranslation } from '../../i18n/useTranslation';
 
-/** A 44px round soft button — share / settings beside the pill actions. */
-const ROUND_SX = { width: 44, height: 44, flex: '0 0 44px', bgcolor: 'action.hover' } as const;
-const PILL_SX = { flex: 1, minHeight: 44, px: 1.5 } as const;
-const STAT_SX = { flex: 1, textAlign: 'center', py: 1.5 } as const;
-
-function Stat({
-  label,
-  value,
-  onClick,
-  testId,
-}: Readonly<{ label: string; value: number; onClick?: () => void; testId: string }>) {
-  const content = (
-    <>
-      <Typography sx={{ display: 'block', fontSize: 18, fontWeight: 700, lineHeight: 1.2 }}>
-        {new Intl.NumberFormat(undefined, { notation: value > 999 ? 'compact' : 'standard' }).format(value)}
-      </Typography>
-      <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500 }}>
-        {label}
-      </Typography>
-    </>
-  );
-  // A tappable stat is a real button, so the keyboard reaches it (WCAG 2.1.1).
-  if (onClick) {
-    return (
-      <ButtonBase data-testid={testId} onClick={onClick} sx={{ ...STAT_SX, flexDirection: 'column' }}>
-        {content}
-      </ButtonBase>
-    );
-  }
-  return (
-    <Box data-testid={testId} sx={STAT_SX}>
-      {content}
-    </Box>
-  );
-}
+const BUTTON_SX = { flex: 1, minHeight: 40, borderRadius: 999 } as const;
 
 interface Props {
   me: any;
   postsCount: number;
-  onNewPost: () => void;
-  onSettings: () => void;
+  onEdit: () => void;
   /** Refresh the page after the avatar photo/story changes. */
   onChanged?: () => void;
 }
 
-export default function ProfileHeader({ me, postsCount, onNewPost, onSettings, onChanged }: Readonly<Props>) {
+/** Profile identity — photo beside the counts, then the name, roles, bio and
+ * the Edit / Share pair. Native twin: components/profile/ProfileHeader. */
+export default function ProfileHeader({ me, postsCount, onEdit, onChanged }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { labelFor } = useRoleLabels();
   const displayName = me.full_name || `${me.first_name} ${me.last_name}`;
+  const roles: string[] = me.roles ?? [];
   const [followTab, setFollowTab] = useState<'followers' | 'following' | null>(null);
 
   return (
-    <Stack data-testid="profile-header" spacing={2} sx={{ alignItems: 'center', pt: 1 }}>
-      <ProfileAvatar photo={me.profile_photo} name={displayName} size={88} onChanged={onChanged} />
-      <Box sx={{ width: '100%', textAlign: 'center' }}>
-        {/* The tick beside the NAME is the only thing that says the email is
-            verified. Native shows the same mark in the same place (rule 27). */}
-        <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', justifyContent: 'center' }}>
-          <Typography data-testid="profile-header-name" component="h1" sx={{ fontSize: 22, fontWeight: 600, lineHeight: 1.2 }}>
-            {displayName}
-          </Typography>
-          {me.is_email_verified && (
-            <VerifiedIcon color="primary" sx={{ fontSize: 20 }} titleAccess="Email verified" />
-          )}
+    <Box data-testid="profile-header" sx={{ px: 1, pt: 1 }}>
+      <Stack direction="row" spacing={3} sx={{ alignItems: 'center' }}>
+        <ProfileAvatar photo={me.profile_photo} name={displayName} size={88} onChanged={onChanged} />
+        <Stack direction="row" sx={{ flex: 1, minWidth: 0 }}>
+          <ProfileStat testId="profile-header-stat-posts" label={t('mweb.profile.tabPosts')} value={postsCount} />
+          <ProfileStat
+            testId="profile-header-stat-followers"
+            label={t('mweb.followList.followers')}
+            value={me.followers_count ?? 0}
+            onClick={() => setFollowTab('followers')}
+          />
+          <ProfileStat
+            testId="profile-header-stat-following"
+            label={t('mweb.follow.following')}
+            value={me.following_count ?? 0}
+            onClick={() => setFollowTab('following')}
+          />
         </Stack>
-        {/* The handle is also the share link — tapping it copies `/u/<handle>`. */}
-        <ProfileHandleLink username={me.username ?? null} fallback={me.email || `@${me.user_id}`} />
-        {me.bio && (
-          <Typography variant="body2" sx={{ mt: 1, whiteSpace: 'pre-wrap' }}>
-            {me.bio}
-          </Typography>
-        )}
-      </Box>
-      <Stack
-        direction="row"
-        sx={{
-          ...SURFACE_SX,
-          width: '100%',
-          '& > * + *': { borderLeft: 1, borderColor: 'divider' },
-        }}
-      >
-        <Stat testId="profile-header-stat-posts" label="posts" value={postsCount} />
-        <Stat
-          testId="profile-header-stat-followers"
-          label="followers"
-          value={me.followers_count ?? 0}
-          onClick={() => setFollowTab('followers')}
-        />
-        <Stat
-          testId="profile-header-stat-following"
-          label="following"
-          value={me.following_count ?? 0}
-          onClick={() => setFollowTab('following')}
-        />
       </Stack>
-      <Stack direction="row" spacing={1} sx={{ width: '100%', alignItems: 'center' }}>
-        <DuncitButton
-          data-testid="profile-header-new-post"
-          variant="contained"
-          startIcon={<AddPhotoAlternateIcon />}
-          onClick={onNewPost}
-          sx={PILL_SX}
-        >
-          New Post
+
+      {/* The tick beside the NAME is the only thing that says the email is
+          verified. Native shows the same mark in the same place (rule 27). */}
+      <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', mt: 2 }}>
+        <Typography data-testid="profile-header-name" component="h1" sx={{ fontSize: 18, fontWeight: 700 }} noWrap>
+          {displayName}
+        </Typography>
+        {me.is_email_verified && (
+          <VerifiedIcon color="primary" sx={{ fontSize: 17 }} titleAccess={t('mweb.profile.otpVerifiedAnimation')} />
+        )}
+      </Stack>
+      {roles.length > 0 && (
+        <Typography data-testid="profile-header-roles" sx={{ fontSize: 12.5, color: 'text.secondary' }}>
+          {roles.map((role) => labelFor(role)).join(' · ')}
+        </Typography>
+      )}
+      {me.bio && (
+        <Typography variant="body2" sx={{ mt: 1, whiteSpace: 'pre-wrap' }}>
+          {me.bio}
+        </Typography>
+      )}
+
+      <Stack direction="row" spacing={1.5} sx={{ mt: 2 }}>
+        <DuncitButton data-testid="profile-header-edit" variant="contained" onClick={onEdit} sx={BUTTON_SX}>
+          {t('mweb.account.editProfile')}
         </DuncitButton>
         <DuncitButton
-          data-testid="profile-header-edit"
-          color="inherit"
-          onClick={onSettings}
-          sx={{ ...PILL_SX, bgcolor: 'action.hover' }}
-        >
-          Edit profile
-        </DuncitButton>
-        <DuncitIconButton
           data-testid="profile-header-share"
+          color="inherit"
           onClick={() => shareProfile(me.user_id, displayName, me.username)}
-          sx={ROUND_SX}
-          aria-label={t('mweb.common.shareProfile')}
+          sx={{ ...BUTTON_SX, bgcolor: 'action.hover' }}
         >
-          <ShareIcon fontSize="small" />
-        </DuncitIconButton>
-        <DuncitIconButton
-          data-testid="profile-header-settings"
-          onClick={onSettings}
-          sx={ROUND_SX}
-          aria-label={t('mweb.profile.accountSettings')}
-        >
-          <SettingsIcon fontSize="small" />
-        </DuncitIconButton>
+          {t('mweb.common.shareProfile')}
+        </DuncitButton>
       </Stack>
       <FollowListDialog
         open={followTab !== null}
@@ -148,6 +90,6 @@ export default function ProfileHeader({ me, postsCount, onNewPost, onSettings, o
         initialTab={followTab ?? 'followers'}
         viewerId={me.user_id}
       />
-    </Stack>
+    </Box>
   );
 }

@@ -4,6 +4,7 @@ import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { DuncitIconButton } from '@duncit/buttons';
 import type { PodScanWindow } from '@duncit/utils';
 import HostPodActionsItems, { type HostPodMenuItemsProps } from './HostPodActionsItems';
+import HostPodActionsSheet from './HostPodActionsSheet';
 import { useHostPodActionsConfig } from './HostPodActionsProvider';
 
 interface Props
@@ -45,6 +46,9 @@ interface Props
    * pod no longer has. Settling it is Complete’s job.
    */
   canAmend?: boolean;
+  /** Opens the actions as a bottom sheet (a phone) instead of a dropdown.
+   * `moreLabel` is the translated title of the rarer actions' fold. */
+  sheet?: { moreLabel: string };
 }
 
 /**
@@ -63,6 +67,7 @@ export default function HostPodActionsMenu({
   canComplete = false,
   scanWindow = 'OPEN',
   canAmend = true,
+  sheet,
   ...items
 }: Readonly<Props>) {
   const { labels } = useHostPodActionsConfig();
@@ -77,6 +82,17 @@ export default function HostPodActionsMenu({
   const pick = (action: () => void) => () => {
     setAnchorEl(null);
     action();
+  };
+  const itemProps: HostPodMenuItemsProps = {
+    ...items,
+    podId,
+    // The actions that only make sense for a pod that actually gets to run.
+    showAttendeeActions: !venueRejected,
+    canComplete,
+    canScan: scanWindow === 'OPEN',
+    scanNote: scanNotes[scanWindow],
+    canAmend,
+    pick,
   };
 
   return (
@@ -94,26 +110,26 @@ export default function HostPodActionsMenu({
           </DuncitIconButton>
         </span>
       </Tooltip>
-      <Menu
-        open={!!anchorEl}
-        anchorEl={anchorEl}
-        onClose={() => setAnchorEl(null)}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-        data-testid={`host-pod-actions-menu-${podId}`}
-      >
-        <HostPodActionsItems
-          {...items}
-          // The actions that only make sense for a pod that actually gets to run.
-          showAttendeeActions={!venueRejected}
-          canComplete={canComplete}
-          canScan={scanWindow === 'OPEN'}
-          scanNote={scanNotes[scanWindow]}
-          canAmend={canAmend}
-          pick={pick}
-          podId={podId}
+      {sheet ? (
+        <HostPodActionsSheet
+          {...itemProps}
+          open={!!anchorEl}
+          onClose={() => setAnchorEl(null)}
+          podTitle={podTitle}
+          moreLabel={sheet.moreLabel}
         />
-      </Menu>
+      ) : (
+        <Menu
+          open={!!anchorEl}
+          anchorEl={anchorEl}
+          onClose={() => setAnchorEl(null)}
+          anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+          transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+          data-testid={`host-pod-actions-menu-${podId}`}
+        >
+          <HostPodActionsItems {...itemProps} />
+        </Menu>
+      )}
     </>
   );
 }

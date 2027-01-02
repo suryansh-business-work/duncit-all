@@ -978,4 +978,9 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
     "Brand Studio is for Duncit brand partners. See how to partner with Duncit and, once you are approved, manage your brand here.",
   ],
   "studioApp.apps.venue.cta": ["Register your venue"],
+  // The ordering page is now "What you see first", a list that opens one answer at a time.
+  "mweb.podOrdering.title": ["How pods are ordered"],
+  "mweb.meta.podOrdering.title": ["How pods are ordered"],
+  "mweb.podOrdering.intro": ["This is what decides what you see first. In each list, the main reason comes first."],
+  "mweb.podOrdering.ads": ["Ads"],
 };

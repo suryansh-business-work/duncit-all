@@ -115,14 +115,14 @@ export default function ChangeRequestCard({
           </Stack>
 
           {(onApprove ?? onPass ?? showWithdraw) && (
-            <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
+            <Stack direction="row" spacing={1} sx={{ '& > *': { flex: 1 } }}>
               {showWithdraw && (
-                <DuncitButton data-testid={`${testId}-withdraw`} variant="outlined" onClick={onWithdraw} disabled={busy}>
+                <DuncitButton data-testid={`${testId}-withdraw`} variant="outlined" color="error" onClick={onWithdraw} disabled={busy}>
                   {t('changeRequest.withdraw')}
                 </DuncitButton>
               )}
               {onPass && (
-                <DuncitButton data-testid={`${testId}-pass`} variant="outlined" color="error" onClick={onPass} disabled={busy}>
+                <DuncitButton data-testid={`${testId}-pass`} variant="outlined" color="inherit" onClick={onPass} disabled={busy}>
                   {t('changeRequest.pass')}
                 </DuncitButton>
               )}
@@ -130,7 +130,6 @@ export default function ChangeRequestCard({
                 <DuncitButton
                   data-testid={`${testId}-approve`}
                   variant="contained"
-                  color="success"
                   onClick={onApprove}
                   disabled={busy}
                 >

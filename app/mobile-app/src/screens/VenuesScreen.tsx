@@ -3,6 +3,7 @@ import { useWindowDimensions } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { sharedVenueCity } from '@duncit/utils';
 
 import { TabScreen } from '@/components/TabScreen';
 import { AdCard } from '@/components/ads/AdCard';
@@ -24,7 +25,7 @@ import { useLoadingRegion } from '@/components/Skeleton';
  * sit two to a row, as the mWeb grid does; below it, one full-width card. */
 const TWO_COLUMN_MIN_WIDTH = 600;
 const SIDE_PADDING = 16;
-const GAP = 12;
+const GAP = 16;
 
 /** Venues discovery — venues in the header's selected location with a
  * server-side debounced search, filtered by the header's Super-category tiles
@@ -42,6 +43,7 @@ export function VenuesScreen() {
   const [onlyMine, setOnlyMine] = useState(false);
   const suitable = venues.filter((venue) => hostTerms.get(venue.id)?.suits_host);
   const shown = onlyMine && suitable.length > 0 ? suitable : venues;
+  const city = sharedVenueCity(shown);
   // A sponsored banner every 4 venues (server returns [] when none are booked).
   const { ads } = useActiveAds('VENUE_LIST');
   const bottomSpace = useBottomNavSpace();
@@ -72,15 +74,27 @@ export function VenuesScreen() {
           ) : null}
           {!isLoading && error ? (
             <Text role="alert" testID="venues-error" fontSize={13} color="$danger">
-              Could not load venues — please try again.
+              {t('mweb.venues.loadFailed')}
             </Text>
           ) : null}
           {!isLoading && !error && venues.length === 0 ? (
-            <EmptyState
-              icon="storefront"
-              title="No venues found here yet — try another search or category."
-              testID="venues-empty"
-            />
+            <EmptyState icon="storefront" title={t('mweb.venues.empty')} testID="venues-empty" />
+          ) : null}
+          {shown.length > 0 ? (
+            <XStack
+              testID="venues-heading"
+              alignItems="baseline"
+              justifyContent="space-between"
+              gap={8}
+              paddingTop={8}
+            >
+              <Text role="heading" flex={1} fontSize={18} fontWeight="700" color="$color">
+                {city ? t('mweb.venues.inCity', { vars: { city } }) : t('mweb.nav.venues')}
+              </Text>
+              <Text fontSize={13} fontWeight="600" color="$accent">
+                {t('mweb.venues.venueCount', { count: shown.length })}
+              </Text>
+            </XStack>
           ) : null}
           <XStack testID="venues-grid" flexWrap="wrap" gap={GAP}>
             {interleaveAds(shown, ads, 4).map((entry) => {

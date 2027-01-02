@@ -1,4 +1,5 @@
 import { Box, ButtonBase, CircularProgress, Stack, Typography } from '@mui/material';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import AddIcon from '@mui/icons-material/Add';
 import HomeStatusTile from './HomeStatusTile';
 import { useStatusUpload } from '../../components/status-upload/StatusUploadProvider';
@@ -96,7 +97,7 @@ export default function MyStatusUploadTile({ me, onView }: Readonly<Props>) {
             placeItems: 'center',
             pointerEvents: 'none',
             borderRadius: '50%',
-            bgcolor: 'rgba(0,0,0,0.48)',
+            bgcolor: MEDIA_SCRIM.text,
             boxShadow: '0 8px 24px rgba(0,0,0,0.28)',
           }}
         >

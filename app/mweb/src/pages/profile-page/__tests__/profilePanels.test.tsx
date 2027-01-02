@@ -51,18 +51,23 @@ vi.mock('../UploadDialog', () => ({
     </div>
   ),
 }));
-vi.mock('../ProfileAccordions', () => ({
-  default: (p: { autoSendEmailOtp: boolean; onSaved: () => void }) => (
-    <div data-testid="accordions" data-otp={String(p.autoSendEmailOtp)}>
-      <button data-testid="acc-saved" onClick={p.onSaved} />
-    </div>
+vi.mock('../ProfileShortcuts', () => ({
+  default: (p: { onSaved: () => void }) => <button data-testid="shortcuts-saved" onClick={p.onSaved} />,
+}));
+vi.mock('../email-verification-form', () => ({
+  default: (p: { autoSend: boolean; onVerified: () => void }) => (
+    <button data-testid="email-form" data-otp={String(p.autoSend)} onClick={p.onVerified} />
+  ),
+}));
+vi.mock('../ProfileTopBar', () => ({
+  default: (p: { username: string | null; onSettings: () => void }) => (
+    <button data-testid="top-settings" data-username={p.username ?? ''} onClick={p.onSettings} />
   ),
 }));
 vi.mock('../ProfileHeader', () => ({
-  default: (p: { postsCount: number; onNewPost: () => void; onSettings: () => void; onChanged: () => void }) => (
+  default: (p: { postsCount: number; onEdit: () => void; onChanged: () => void }) => (
     <div data-testid="header" data-posts={p.postsCount}>
-      <button data-testid="hdr-new" onClick={p.onNewPost} />
-      <button data-testid="hdr-settings" onClick={p.onSettings} />
+      <button data-testid="hdr-edit" onClick={p.onEdit} />
       <button data-testid="hdr-changed" onClick={p.onChanged} />
     </div>
   ),
@@ -337,7 +342,7 @@ describe('ProfilePostsGrid', () => {
     expect(screen.getByTestId('profile-posts-grid-post-p1-likes')).toHaveTextContent('3');
     expect(screen.getByTestId('profile-posts-grid-post-p1-comments')).toHaveTextContent('1');
     expect(screen.getByAltText('Sunrise')).toHaveAttribute('src', 'a.png');
-    expect(screen.getByAltText('post')).toHaveAttribute('src', 'b.png');
+    expect(screen.getByAltText(fallbackT('mweb.common.openPost'))).toHaveAttribute('src', 'b.png');
     fireEvent.click(screen.getByTestId('profile-posts-grid-post-p2'));
     expect(onOpenPost).toHaveBeenCalledWith('p2');
   });
@@ -430,7 +435,7 @@ describe('ProfilePage', () => {
     expect(screen.getByTestId('profile-posts-grid-empty')).toBeInTheDocument();
   });
 
-  it('opens the upload dialog from the header or the empty grid, and toasts a result then refreshes', async () => {
+  it('opens the upload dialog from the Add post button or the empty grid, and toasts a result then refreshes', async () => {
     const refetch = vi.fn();
     page({ data: { me, myPosts: [] }, loading: false, error: undefined, refetch });
     expect(screen.getByTestId('upload-dialog')).toHaveAttribute('data-open', 'false');
@@ -438,7 +443,7 @@ describe('ProfilePage', () => {
     expect(screen.getByTestId('upload-dialog')).toHaveAttribute('data-open', 'true');
     fireEvent.click(screen.getByTestId('upload-close'));
     expect(screen.getByTestId('upload-dialog')).toHaveAttribute('data-open', 'false');
-    fireEvent.click(screen.getByTestId('hdr-new'));
+    fireEvent.click(screen.getByTestId('profile-add-post'));
     fireEvent.click(screen.getByTestId('upload-ok'));
     expect(screen.getByTestId('upload-dialog')).toHaveAttribute('data-open', 'false');
     expect(refetch).toHaveBeenCalledTimes(1);
@@ -448,7 +453,7 @@ describe('ProfilePage', () => {
   it('toasts an upload error without refreshing or closing the dialog', async () => {
     const refetch = vi.fn();
     page({ data: { me, myPosts: [] }, loading: false, error: undefined, refetch });
-    fireEvent.click(screen.getByTestId('hdr-new'));
+    fireEvent.click(screen.getByTestId('profile-add-post'));
     fireEvent.click(screen.getByTestId('upload-err'));
     expect(await screen.findByText('Too big')).toBeInTheDocument();
     expect(refetch).not.toHaveBeenCalled();
@@ -460,13 +465,21 @@ describe('ProfilePage', () => {
     await waitFor(() => expect(screen.getByTestId('upload-dialog')).toHaveAttribute('data-open', 'true'));
   });
 
-  it('refreshes after settings or header changes and goes to the account page', () => {
+  it('refreshes after changes on the page, and goes to the account page from Edit profile', () => {
     const refetch = vi.fn();
     page(ok({}, refetch));
-    fireEvent.click(screen.getByTestId('acc-saved'));
+    fireEvent.click(screen.getByTestId('shortcuts-saved'));
+    fireEvent.click(screen.getByTestId('email-form'));
     fireEvent.click(screen.getByTestId('hdr-changed'));
-    expect(refetch).toHaveBeenCalledTimes(2);
-    fireEvent.click(screen.getByTestId('hdr-settings'));
+    expect(refetch).toHaveBeenCalledTimes(3);
+    fireEvent.click(screen.getByTestId('hdr-edit'));
+    expect(screen.getByTestId('where')).toHaveTextContent('/account');
+  });
+
+  it('goes to the account page from the top bar, which carries the handle', () => {
+    page(ok({ me: { ...me, username: 'asha' } }));
+    expect(screen.getByTestId('top-settings')).toHaveAttribute('data-username', 'asha');
+    fireEvent.click(screen.getByTestId('top-settings'));
     expect(screen.getByTestId('where')).toHaveTextContent('/account');
   });
 
@@ -478,12 +491,13 @@ describe('ProfilePage', () => {
     h.tabs.value = 'hosted';
     const notHost = page(ok());
     expect(screen.queryByTestId('pods-hosted')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('profile-add-post')).not.toBeInTheDocument();
     notHost.unmount();
     page(ok({ me: { ...me, roles: ['HOST'] } }));
     expect(screen.getByTestId('pods-hosted')).toBeInTheDocument();
   });
 
-  it('scrolls to the email block and asks the accordions to send the code when verifying is requested', () => {
+  it('scrolls to the email block and asks it to send the code when verifying is requested', () => {
     const target = document.createElement('div');
     target.id = 'email-verification';
     target.scrollIntoView = vi.fn();
@@ -493,7 +507,7 @@ describe('ProfilePage', () => {
       return 1;
     });
     page(ok(), '/?verifyEmail=1');
-    expect(screen.getByTestId('accordions')).toHaveAttribute('data-otp', 'true');
+    expect(screen.getByTestId('email-form')).toHaveAttribute('data-otp', 'true');
     expect(target.scrollIntoView).toHaveBeenCalledWith({ block: 'start' });
     raf.mockRestore();
     target.remove();
@@ -505,7 +519,7 @@ describe('ProfilePage', () => {
       return 1;
     });
     page(ok(), '/?verifyEmail=1');
-    expect(screen.getByTestId('accordions')).toHaveAttribute('data-otp', 'true');
+    expect(screen.getByTestId('email-form')).toHaveAttribute('data-otp', 'true');
     raf.mockRestore();
   });
 

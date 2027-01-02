@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import * as Location from 'expo-location';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 
 import { MapEmbed } from '@/components/MapEmbed';
-import { ScrollRail } from '@/components/ScrollRail';
-import { SurfaceCard } from '@/components/SurfaceCard';
+import { SectionHeader } from '@/components/SectionHeader';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { formatDistance, haversineKm } from '@/utils/distance';
-import { VenueCard, type ClubVenue } from './VenueCard';
+import { ClubVenueRow, type ClubVenue } from './ClubVenueRow';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -44,9 +43,8 @@ async function currentOrigin(): Promise<Origin | null> {
   }
 }
 
-/** The club's linked venues — "We usually meet". RN port of mWeb's
- * ClubMeetupVenuesSection: venue rail, optional distances, the selected
- * venue's address and its map preview. */
+/** "Where we meet": a row per venue that opens it, then the picked venue's
+ * address and map. mWeb twin: ClubMeetupVenuesSection. */
 export function ClubMeetupVenuesSection({ venues, onOpenVenue }: Readonly<Props>) {
   const { t } = useTranslation();
   const { primary } = useThemeColors();
@@ -76,11 +74,9 @@ export function ClubMeetupVenuesSection({ venues, onOpenVenue }: Readonly<Props>
       : parts.join(', ');
 
   return (
-    <SurfaceCard gap={8} testID="club-venues">
-      <XStack alignItems="center" justifyContent="space-between">
-        <Text role="heading" fontSize={17} fontWeight="600" color="$color">
-          We usually meet
-        </Text>
+    <YStack gap={12} testID="club-venues">
+      <XStack alignItems="center" justifyContent="space-between" gap={8}>
+        <SectionHeader title={t('mweb.clubDetails.whereWeMeet')} />
         {origin ? null : (
           <XStack
             testID="club-venues-locate"
@@ -90,46 +86,30 @@ export function ClubMeetupVenuesSection({ venues, onOpenVenue }: Readonly<Props>
             onPress={locateMe}
             alignItems="center"
             gap={4}
+            minHeight={44}
             pressStyle={PRESS_STYLE.row}
           >
             <MaterialIcons name="near-me" size={14} color={primary} />
             <Text fontSize={13} fontWeight="600" color="$accent">
-              {locating ? 'Locating…' : 'Show distance'}
+              {locating ? t('mweb.clubDetails.locating') : t('mweb.details.showDistance')}
             </Text>
           </XStack>
         )}
       </XStack>
-      <ScrollRail testID="club-venues-scroll" gap={12}>
-        {venues.map((venue) => (
-          <VenueCard
-            key={venue.id}
-            venue={venue}
-            distance={venueDistance(venue)}
-            onSelect={() => setSelectedId(venue.id)}
-            onOpen={() => onOpenVenue(venue.id)}
-          />
-        ))}
-      </ScrollRail>
+      {venues.map((venue) => (
+        <ClubVenueRow
+          key={venue.id}
+          venue={venue}
+          distance={venueDistance(venue)}
+          selected={venue.id === selected.id}
+          onOpen={() => onOpenVenue(venue.id)}
+          onShowMap={venues.length > 1 ? () => setSelectedId(venue.id) : undefined}
+        />
+      ))}
       <Text fontSize={13} color="$muted" testID="club-venue-address">
         {parts.join(', ')}
       </Text>
-      <XStack
-        testID="club-venue-open-selected"
-        role="button"
-        tabIndex={0}
-        aria-label={t('mweb.details.openVenueDetails')}
-        onPress={() => onOpenVenue(selected.id)}
-        alignItems="center"
-        alignSelf="flex-start"
-        gap={4}
-        pressStyle={PRESS_STYLE.row}
-      >
-        <Text fontSize={13} fontWeight="600" color="$accent">
-          Open venue details
-        </Text>
-        <MaterialIcons name="open-in-new" size={13} color={primary} />
-      </XStack>
       <MapEmbed query={mapQuery} />
-    </SurfaceCard>
+    </YStack>
   );
 }

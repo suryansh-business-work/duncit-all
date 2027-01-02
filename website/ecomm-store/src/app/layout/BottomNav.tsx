@@ -41,7 +41,7 @@ const PROFILE: NavItem = {
   match: (p) => p.startsWith('/account') || p === '/wishlist',
 };
 
-/** The phone's floating dark pill: Home, Shop, Autoship (when on), Profile. It steps aside while the page scrolls down, so it covers nothing being read. */
+/** The phone's floating light pill: Home, Shop, Autoship (when on), Profile. It steps aside while the page scrolls down, so it covers nothing being read. */
 export function BottomNav() {
   const { t } = useStoreT();
   const { pathname } = useLocation();
@@ -65,7 +65,7 @@ export function BottomNav() {
         zIndex: (theme) => theme.zIndex.appBar,
       }}
     >
-      <Stack direction="row" spacing={1} sx={{ bgcolor: T.navBar, border: 1, borderColor: T.navBarHover, borderRadius: T.radius.pill, p: 0.75 }}>
+      <Stack direction="row" spacing={1} sx={{ bgcolor: T.surface, border: 1, borderColor: T.border, borderRadius: T.radius.pill, p: 0.75 }}>
         {items.map((item) => {
           const active = item.match(pathname);
           return (
@@ -78,9 +78,9 @@ export function BottomNav() {
               sx={{
                 width: 48,
                 height: 48,
-                color: T.onBrand,
-                bgcolor: active ? T.brand : 'transparent',
-                '&:hover': { bgcolor: active ? T.brand : T.navBarHover },
+                color: active ? T.ctaInk : T.ink,
+                bgcolor: active ? T.soft : 'transparent',
+                '&:hover': { bgcolor: active ? T.soft : T.brandTint },
               }}
             >
               {item.icon}

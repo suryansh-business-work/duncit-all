@@ -76,7 +76,7 @@ const pod = (id: string, over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
-// Live now => SOON rail; far future => UPCOMING; ended => PREVIOUS.
+// Live now => SOON list; far future => UPCOMING; ended => PREVIOUS.
 const livePod = pod('live', {
   pod_title: 'Live Jam',
   pod_type: 'FREE',
@@ -122,7 +122,7 @@ describe('VenuePodsSection', () => {
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
   });
 
-  it('buckets pods into the Happening soon / Upcoming / Previous rails', async () => {
+  it('buckets pods into the Happening soon / Upcoming / Previous lists', async () => {
     setup(
       [financeMock, podsMock('v1', [livePod, upcomingPod, previousPod])],
       <VenuePodsSection venueId="v1" />,
@@ -134,21 +134,20 @@ describe('VenuePodsSection', () => {
     expect(screen.getByText('Future Gig')).toBeInTheDocument();
     expect(screen.getByText('Past Show')).toBeInTheDocument();
     // free pod shows "Free"; paid pod shows a formatted price
-    expect(screen.getByText('Free')).toBeInTheDocument();
-    expect(screen.getAllByText('₹500').length).toBeGreaterThan(0);
+    expect(screen.getByTestId('pod-card-POD-live')).toHaveTextContent('Free');
+    expect(screen.getByTestId('pod-card-POD-up')).toHaveTextContent('₹500');
   });
 
-  it('navigates to the pod route when a pod card button is tapped', async () => {
+  it('navigates to the pod route when a pod row is tapped', async () => {
     setup([financeMock, podsMock('v1', [upcomingPod])], <VenuePodsSection venueId="v1" />);
-    const button = await screen.findByRole('button', { name: '₹500' });
-    fireEvent.click(button);
+    fireEvent.click(await screen.findByTestId('pod-card-POD-up'));
     expect(navigate).toHaveBeenCalledWith('/club/the-club/pod/POD-up');
   });
 
   it('does not navigate when the pod lacks a slug', async () => {
     const noSlug = pod('ns', { pod_title: 'No Slug', club_slug: null });
     setup([financeMock, podsMock('v1', [noSlug])], <VenuePodsSection venueId="v1" />);
-    fireEvent.click(await screen.findByRole('button', { name: '₹500' }));
+    fireEvent.click(await screen.findByTestId('pod-card-POD-ns'));
     expect(navigate).not.toHaveBeenCalled();
   });
 });

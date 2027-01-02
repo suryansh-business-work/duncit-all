@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { useLocation, useNavigate } from 'react-router';
-import { Alert, CircularProgress, Snackbar, Stack } from '@mui/material';
+import { Alert, Box, CircularProgress, Snackbar, Stack } from '@mui/material';
 import { ME_AND_POSTS } from './queries';
 import PostDialog from './PostDialog';
-import ProfileAccordions from './ProfileAccordions';
+import AddPostFab from './AddPostFab';
+import EmailVerificationForm from './email-verification-form';
+import ProfileShortcuts from './ProfileShortcuts';
+import ProfileTopBar from './ProfileTopBar';
 import ProfileHeader from './ProfileHeader';
 import ProfileBadgesStrip from './ProfileBadgesStrip';
 import ProfilePostsGrid from './ProfilePostsGrid';
@@ -66,12 +69,12 @@ export default function ProfilePage() {
   }
 
   return (
-    <Stack data-testid="profile-page" spacing={3} sx={{ maxWidth: 935, mx: 'auto', px: { xs: 0.5, sm: 0 }, pb: 6 }}>
+    <Stack data-testid="profile-page" spacing={3} sx={{ maxWidth: 935, mx: 'auto', pb: 10 }}>
+      <ProfileTopBar username={me.username ?? null} onSettings={() => navigate('/account')} />
       <ProfileHeader
         me={me}
         postsCount={posts.length}
-        onNewPost={() => setUploadOpen(true)}
-        onSettings={() => navigate('/account')}
+        onEdit={() => navigate('/account')}
         onChanged={() => refetch()}
       />
 
@@ -79,13 +82,24 @@ export default function ProfilePage() {
           badges a member has actually earned, with the full catalogue one tap
           away on /badges. */}
       <ProfileBadgesStrip />
-      <ProfileAccordions me={me} onSaved={() => refetch()} autoSendEmailOtp={verifyEmailRequested} />
-      <ProfileTabs tabs={tabs} />
+      <ProfileShortcuts me={me} onSaved={() => refetch()} />
+      {/* Renders nothing once the email is verified, bar its success dialog. */}
+      <EmailVerificationForm
+        email={me.email}
+        verified={me.is_email_verified}
+        onVerified={() => refetch()}
+        autoSend={verifyEmailRequested}
+      />
+      {/* The tabs stay put once reached. */}
+      <Box sx={{ position: 'sticky', top: 0, zIndex: 4, bgcolor: 'background.default' }}>
+        <ProfileTabs tabs={tabs} />
+      </Box>
       {tabs.value === 'posts' && (
         <ProfilePostsGrid posts={posts} onOpenPost={setOpenPostId} onNewPost={() => setUploadOpen(true)} />
       )}
       {tabs.value === 'joined' && <ProfilePodsPanel userId={me.user_id} kind="joined" />}
       {tabs.value === 'hosted' && isHost && <ProfilePodsPanel userId={me.user_id} kind="hosted" />}
+      {tabs.value === 'posts' && <AddPostFab onClick={() => setUploadOpen(true)} />}
 
       <PostDialog
         postId={openPostId}

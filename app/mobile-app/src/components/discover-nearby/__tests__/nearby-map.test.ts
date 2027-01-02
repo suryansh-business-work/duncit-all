@@ -104,6 +104,43 @@ describe('buildNearbyMapHtml', () => {
     expect(html).toContain("b.setAttribute('aria-label',p.label)");
   });
 
+  it('keeps a pin’s touches from the map, and still posts its place when clicked', () => {
+    const source = /function makePin[\s\S]*?return \{el:b,p:p\};\n\}/.exec(
+      buildNearbyMapHtml(config),
+    )?.[0];
+    const clicks: ((event: { stopPropagation: () => void }) => void)[] = [];
+    const element = () => ({
+      style: {},
+      setAttribute: jest.fn(),
+      appendChild: jest.fn(),
+      addEventListener: (_: string, listener: (event: { stopPropagation: () => void }) => void) =>
+        clicks.push(listener),
+    });
+    const shield = jest.fn();
+    const send = jest.fn();
+    // eslint-disable-next-line @typescript-eslint/no-implied-eval -- runs the page's script under test
+    const run = new Function(
+      'document',
+      'google',
+      'send',
+      `${source}return makePin(...arguments[3]);`,
+    );
+    const google = { maps: { OverlayView: { preventMapHitsAndGesturesFrom: shield } } };
+    const pin = run({ createElement: element }, google, send, [config.pins[0], 0, element()]);
+    expect(shield).toHaveBeenCalledWith(pin.el);
+    expect(clicks).toHaveLength(1);
+    for (const click of clicks) click({ stopPropagation: jest.fn() });
+    expect(send).toHaveBeenCalledWith({ type: 'place', key: '26.86,80.95' });
+    // A Maps version without it still draws the pin.
+    expect(() =>
+      run({ createElement: element }, { maps: { OverlayView: {} } }, send, [
+        config.pins[0],
+        1,
+        element(),
+      ]),
+    ).not.toThrow();
+  });
+
   describe('send', () => {
     // The page's own send(), run against a stand-in window.
     const sendFrom = (html: string) => {

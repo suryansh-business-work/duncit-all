@@ -3,14 +3,11 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useUserData } from '@duncit/user-context';
 import { toGenderValue, toPetOwnerValue } from '@duncit/utils';
-import {
-  Alert,
-  Card,
-  CardContent,
-  CircularProgress,
-  Snackbar,
-  Stack,
-} from '@mui/material';
+import { Alert, CircularProgress, Snackbar, Stack } from '@mui/material';
+import BadgeIcon from '@mui/icons-material/BadgeOutlined';
+import GroupIcon from '@mui/icons-material/GroupOutlined';
+import LogoutIcon from '@mui/icons-material/LogoutRounded';
+import VpnKeyIcon from '@mui/icons-material/VpnKeyOutlined';
 import AccountDetailsCard from './account-page/AccountDetailsCard';
 import AccountHealthSummary from './account-page/AccountHealthSummary';
 import AccountProfileHeader from './account-page/AccountProfileHeader';
@@ -21,7 +18,11 @@ import AttendeeNameCard from './account-page/AttendeeNameCard';
 import SecuritySection from './account-page/SecuritySection';
 import BrandSocialSection from './account-page/BrandSocialSection';
 import ConnectedAccountsSection from './account-page/ConnectedAccountsSection';
-import LanguageSection from './account-page/LanguageSection';
+import LanguageRow from './account-page/LanguageRow';
+import CompletionMeter from './account-page/CompletionMeter';
+import SettingsGroup from './account-page/SettingsGroup';
+import SettingsRow from './account-page/SettingsRow';
+import SettingsSheetRow from './account-page/SettingsSheetRow';
 import CommPreferenceEntryCard from './account-page/comm-preference';
 import PrivacyDataEntryCard from './account-page/PrivacyDataEntryCard';
 import { MY_ACCOUNT_HEALTH, type HealthScore } from '../components/health/queries';
@@ -42,9 +43,7 @@ export default function AccountPage() {
   const [editOpen, setEditOpen] = useState(false);
   const [savedOpen, setSavedOpen] = useState(false);
 
-  const logout = () => {
-    ctxLogout();
-  };
+  const openEdit = () => setEditOpen(true);
 
   // Only a first load with nothing cached shows the spinner — `loading` alone is
   // also true on a cached revisit and on every refetch (see PodDetailsPage).
@@ -65,36 +64,62 @@ export default function AccountPage() {
   }
 
   // One order on both apps (rule 27): who you are, your details, how the
-  // account is doing, then the settings, with the danger corner last.
+  // account is doing, then the settings, with log out last.
   return (
     <Stack data-testid="account-screen" spacing={2} sx={{ maxWidth: 720, mx: 'auto', pb: 3 }}>
-      <Card>
-        <CardContent sx={{ p: 2.5, '&:last-child': { pb: 2.5 } }}>
-          <AccountProfileHeader
-            me={me}
-            onEdit={() => setEditOpen(true)}
-            onLogout={logout}
-            onChanged={() => refetch()}
-          />
-        </CardContent>
-      </Card>
+      <AccountProfileHeader me={me} onEdit={openEdit} onChanged={() => refetch()} />
+      <CompletionMeter profile={me} onFinish={openEdit} />
+      <AccountDetailsCard me={me} onEdit={openEdit} />
 
-      <AccountDetailsCard me={me} />
+      <SettingsGroup title={t('mweb.account.groupAccount')}>
+        {health && <AccountHealthSummary health={health} onOpen={() => navigate('/account/health')} />}
+        <PrivacyToggleCard visibility={me.profile_visibility} onChanged={() => refetch()} />
+        <SettingsSheetRow
+          testId="settings-attendee-name"
+          icon={<BadgeIcon />}
+          title={t('mweb.account.attendeeName.title')}
+          subtitle={t('mweb.account.attendeeName.hint')}
+        >
+          <AttendeeNameCard />
+        </SettingsSheetRow>
+      </SettingsGroup>
 
-      {health && <AccountHealthSummary health={health} onOpen={() => navigate('/account/health')} />}
+      <SettingsGroup title={t('mweb.account.preferences')}>
+        <LanguageRow />
+        {/* One row, not three cards: the channels and every switch on them
+            live behind it, on /account/communication. */}
+        <CommPreferenceEntryCard />
+      </SettingsGroup>
 
-      <PrivacyToggleCard visibility={me.profile_visibility} onChanged={() => refetch()} />
-      <AttendeeNameCard />
+      <SettingsGroup title={t('mweb.account.groupSecurity')}>
+        <SettingsSheetRow
+          testId="settings-connected"
+          icon={<GroupIcon />}
+          title={t('mweb.account.connected.title')}
+          subtitle={t('mweb.account.connectedHint')}
+        >
+          <ConnectedAccountsSection />
+        </SettingsSheetRow>
+        <SettingsSheetRow
+          testId="settings-security"
+          icon={<VpnKeyIcon />}
+          title={t('mweb.account.securityTitle')}
+          subtitle={t('mweb.account.securityHint')}
+        >
+          <SecuritySection />
+        </SettingsSheetRow>
+        <PrivacyDataEntryCard />
+      </SettingsGroup>
 
-      <LanguageSection />
-      {/* One row, not three cards: the channels and every switch on them
-          live behind it, on /account/communication. The @handle is edited in
-          Edit profile, beside the name it belongs to, and shown — with the
-          link it produces — on the profile somebody goes to share. */}
-      <CommPreferenceEntryCard />
-      <PrivacyDataEntryCard />
-      <ConnectedAccountsSection />
-      <SecuritySection />
+      <SettingsGroup>
+        <SettingsRow
+          testId="account-logout"
+          icon={<LogoutIcon />}
+          tone="danger"
+          title={t('mweb.common.logout')}
+          onClick={() => ctxLogout()}
+        />
+      </SettingsGroup>
       <BrandSocialSection />
       <EditAccountDialog
         open={editOpen}

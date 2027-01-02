@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialIcons } from '@expo/vector-icons';
 import { ScrollView, Text, XStack, YStack } from 'tamagui';
 
 import { AppImage } from '@/components/AppImage';
+import { MediaScrim } from '@/components/MediaScrim';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { LocationItem } from '@/stores/location.store';
@@ -12,9 +12,6 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 import { showsWaitlist } from '@duncit/utils';
 
 import { SectionLabel } from './SectionLabel';
-
-/** Dark scrim over the city photo so its name reads in either theme. */
-const PHOTO_SCRIM = ['rgba(9,9,15,0.08)', 'rgba(9,9,15,0.78)'] as const;
 
 interface Props {
   cities: LocationItem[];
@@ -53,7 +50,6 @@ function CityTile({
       onPress={onPress}
       width={132}
       height={124}
-      padding={10}
       justifyContent="flex-end"
       borderRadius={18}
       borderWidth={2}
@@ -63,10 +59,7 @@ function CityTile({
       pressStyle={PRESS_STYLE.surface}
     >
       {photo ? (
-        <>
-          <AppImage source={{ uri: photo }} style={StyleSheet.absoluteFill} resizeMode="cover" />
-          <LinearGradient colors={PHOTO_SCRIM} style={StyleSheet.absoluteFill} />
-        </>
+        <AppImage source={{ uri: photo }} style={StyleSheet.absoluteFill} resizeMode="cover" />
       ) : null}
       {photo ? null : (
         <YStack position="absolute" top={10} left={10}>
@@ -78,41 +71,42 @@ function CityTile({
           <MaterialIcons name="check-circle" size={20} color={primary} />
         </YStack>
       ) : null}
-      {/* Above the name rather than in a corner, so the badge has the tile's
-          whole width and never runs under the check. */}
-      {waitlist ? (
-        <XStack
-          testID="city-tile-coming-soon"
-          zIndex={1}
-          alignSelf="flex-start"
-          maxWidth="100%"
-          minHeight={20}
-          marginBottom={6}
-          alignItems="center"
-          paddingHorizontal={8}
-          borderRadius={999}
-          backgroundColor="$primary"
-        >
-          <Text fontSize={11} fontWeight="600" color="$onPrimary" numberOfLines={1}>
-            {t('mweb.cityLaunch.comingSoon')}
-          </Text>
-        </XStack>
-      ) : null}
       {/* Above the absolute photo: web paints positioned nodes last. */}
-      <Text zIndex={1} fontSize={14} fontWeight="600" color={ink} numberOfLines={1}>
-        {loc.location_name}
-      </Text>
-      <Text
-        testID={waitlist ? 'city-tile-people-in' : undefined}
-        zIndex={1}
-        fontSize={12}
-        fontWeight="500"
-        color={ink}
-        opacity={0.9}
-        numberOfLines={1}
-      >
-        {caption}
-      </Text>
+      <YStack zIndex={1} padding={10} paddingTop={photo ? 0 : 10}>
+        {photo ? <MediaScrim /> : null}
+        {/* Above the name rather than in a corner, so the badge has the tile's
+          whole width and never runs under the check. */}
+        {waitlist ? (
+          <XStack
+            testID="city-tile-coming-soon"
+            alignSelf="flex-start"
+            maxWidth="100%"
+            minHeight={20}
+            marginBottom={6}
+            alignItems="center"
+            paddingHorizontal={8}
+            borderRadius={999}
+            backgroundColor="$primary"
+          >
+            <Text fontSize={11} fontWeight="600" color="$onPrimary" numberOfLines={1}>
+              {t('mweb.cityLaunch.comingSoon')}
+            </Text>
+          </XStack>
+        ) : null}
+        <Text fontSize={14} fontWeight="600" color={ink} numberOfLines={1}>
+          {loc.location_name}
+        </Text>
+        <Text
+          testID={waitlist ? 'city-tile-people-in' : undefined}
+          fontSize={12}
+          fontWeight="500"
+          color={ink}
+          opacity={photo ? 1 : 0.9}
+          numberOfLines={1}
+        >
+          {caption}
+        </Text>
+      </YStack>
     </YStack>
   );
 }

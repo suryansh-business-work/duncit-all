@@ -17,3 +17,7 @@ export { SecuritySheet } from './SecuritySheet';
 export { LanguageSection } from './LanguageSection';
 export { ConnectedAccountsSection } from './ConnectedAccountsSection';
 export { ConnectedAccountRow } from './ConnectedAccountRow';
+export { SettingsGroup } from './SettingsGroup';
+export { SettingsRow } from './SettingsRow';
+export { SettingsSheetRow } from './SettingsSheetRow';
+export { LanguageRow } from './LanguageRow';

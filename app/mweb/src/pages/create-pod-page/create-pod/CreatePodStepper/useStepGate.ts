@@ -1,28 +1,14 @@
 import { useEffect, useState } from 'react';
 import type { FieldErrors } from 'react-hook-form';
 import { STEP_GATE_OPEN, clampCreatePodStep, earliestErrorStep, stepGateAfter, stepGateCount } from '@duncit/utils';
+import { showFirstError as showError } from '../../../../utils/showFirstError';
 import { stepFieldsFor, stepForField } from '../create-pod.form';
 import type { CreatePodForm, CreatePodFormValues } from '../create-pod.types';
 
-/** What a field drawing an error looks like in the page: MUI's error class, or
- * an input marked invalid. DOM order is reading order, so the first is the one
- * nearest the top of the step. */
-const ERROR_SELECTOR = '[aria-invalid="true"], .Mui-error';
-const FOCUSABLE = 'input, textarea, select, button, [role="combobox"], [tabindex]:not([tabindex="-1"])';
+const STEPPER = ['[data-testid="create-pod-stepper"]'];
 
-/** Brings the first field drawing an error into view and puts focus on it (or on
- * its control), so the host lands where the fix is. */
-export function showFirstError(root: ParentNode = document): boolean {
-  const target = root.querySelector<HTMLElement>(`[data-testid="create-pod-stepper"] ${ERROR_SELECTOR}`);
-  if (!target) return false;
-  const reduce = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-  target.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
-  const control = target.matches(FOCUSABLE)
-    ? target
-    : (target.closest('.MuiFormControl-root, [role="group"], [role="radiogroup"]')?.querySelector<HTMLElement>(FOCUSABLE) ?? null);
-  control?.focus({ preventScroll: true });
-  return true;
-}
+/** Brings the first field the step is drawing an error on into view, focused. */
+export const showFirstError = (root: ParentNode = document): boolean => showError(STEPPER, root);
 
 const stepOf = (field: string) => stepForField(field as keyof CreatePodFormValues);
 

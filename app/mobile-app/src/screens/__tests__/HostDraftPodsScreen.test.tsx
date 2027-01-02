@@ -88,6 +88,27 @@ describe('HostDraftPodsScreen', () => {
     expect(mockNavigate).toHaveBeenCalledWith('CreatePod', { draftId: 'd1' });
   });
 
+  it('lifts drafts about to be deleted into their own group, counting down', () => {
+    const inHours = (hours: number) => new Date(Date.now() + hours * 3_600_000).toISOString();
+    mockedDrafts.mockReturnValue(
+      api({
+        drafts: [
+          { id: 'x1', pod_title: 'Soon', step: 1, expires_at: inHours(5.5), updated_at: null },
+          { id: 'x2', pod_title: 'Now', step: 0, expires_at: inHours(0.5), updated_at: null },
+          { id: 'x3', pod_title: 'Later', step: 2, expires_at: inHours(100), updated_at: null },
+        ],
+      }),
+    );
+    renderWithProviders(<HostDraftPodsScreen />);
+    expect(screen.getByText('Deleted in the next 24 hours (2)')).toBeOnTheScreen();
+    expect(screen.getByText('Other drafts (1)')).toBeOnTheScreen();
+    expect(screen.getByTestId('draft-expiring-x1')).toHaveTextContent(/Deleted in 5h/);
+    expect(screen.getByTestId('draft-expiring-x2')).toHaveTextContent(/within the hour/i);
+    expect(screen.getByTestId('draft-row-x3')).not.toHaveTextContent(/Deleted in/);
+    fireEvent.press(screen.getByTestId('draft-continue-x1'));
+    expect(mockNavigate).toHaveBeenCalledWith('CreatePod', { draftId: 'x1' });
+  });
+
   it('confirms and deletes a draft', async () => {
     const screenApi = api();
     mockedDrafts.mockReturnValue(screenApi);

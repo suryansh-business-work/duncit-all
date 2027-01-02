@@ -177,7 +177,6 @@ export default function AppHeader({
           superCats={superCats}
           value={superCategoryValue}
           onChange={onSuperCategoryChange}
-          large={homeHero}
         />
       )}
 

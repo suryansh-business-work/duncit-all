@@ -1,8 +1,7 @@
 import { Box } from '@mui/material';
 import {
-  studioSwitchOrder,
+  studioSwitcherRows,
   type AutoPodActionCounts,
-  type PartnerStudioMode,
   type ProfileMenuFlags,
   type ProfileMenuKey,
 } from '@duncit/utils';
@@ -21,8 +20,6 @@ interface UserModeContentProps {
   roles: string[];
   /** Studio mode in effect: it carries the tick. */
   mode: StudioMode;
-  /** The studio opened last, listed first in User mode. */
-  lastStudio?: PartnerStudioMode | null;
   /** Auto Pods waiting per role: the red counts. */
   autoPodCounts?: AutoPodActionCounts | null;
   /** The server flags the menu is gated on (`useMenuFlags`). */
@@ -42,7 +39,6 @@ export default function UserModeContent({
   me,
   roles,
   mode,
-  lastStudio = null,
   autoPodCounts,
   flags,
   badgeCounts,
@@ -50,7 +46,7 @@ export default function UserModeContent({
   onSwitch,
 }: Readonly<UserModeContentProps>) {
   const percent = profileCompletion(me ?? {});
-  const studios = studioSwitchOrder(mode, lastStudio, roles, { products: flags.products === true });
+  const studios = studioSwitcherRows(roles, { products: flags.products === true });
   const inUserMode = mode === 'USER';
   // Host, Venue and Club Admin wait for a verified email: the row says so
   // instead of opening them.
@@ -60,8 +56,7 @@ export default function UserModeContent({
       <Box data-tour="profile-details">
         <ProfileIdentity
           me={me}
-          inUserMode={inUserMode}
-          onClick={() => (inUserMode ? onNavigate('/profile') : onSwitch('USER'))}
+          onClick={() => onNavigate('/profile')}
           studios={
             studios.length > 0 && (
               <StudioList studios={studios} mode={mode} counts={autoPodCounts} onOpen={(studio) => emailGate.guard(studio, () => onSwitch(studio))} />

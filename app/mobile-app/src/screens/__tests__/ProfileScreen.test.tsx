@@ -1,3 +1,4 @@
+import { ScrollView } from 'react-native';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { ProfileScreen } from '@/screens/ProfileScreen';
@@ -18,6 +19,16 @@ jest.mock('@/components/profile/post-viewer/PostViewerSheet', () => {
   };
 });
 jest.mock('@/hooks/useProfilePostUpload', () => ({ useProfilePostUpload: jest.fn() }));
+// Adding an email has its own tests; the stub reports one added.
+jest.mock('@/components/account/AddEmailCard', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { Pressable } = require('react-native');
+  return {
+    AddEmailCard: ({ onAdded }: { onAdded: () => void }) => (
+      <Pressable testID="email-added" onPress={onAdded} />
+    ),
+  };
+});
 // Avatar interactions are covered in profile-avatar.test; the stub exposes an
 // onChanged trigger so the header's refetch closure stays covered.
 jest.mock('@/components/profile/ProfileAvatar', () => {
@@ -31,9 +42,10 @@ jest.mock('@/components/profile/ProfileAvatar', () => {
 });
 const mockNavigate = jest.fn();
 const mockGoBack = jest.fn();
+const mockParams: { current: object | undefined } = { current: undefined };
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ canGoBack: () => true, navigate: mockNavigate, goBack: mockGoBack }),
-  useRoute: () => ({ params: undefined }),
+  useRoute: () => ({ params: mockParams.current }),
 }));
 
 const mockedProfile = useProfile as jest.Mock;
@@ -57,6 +69,7 @@ const me = {
 };
 
 beforeEach(() => {
+  mockParams.current = undefined;
   mockNavigate.mockClear();
   mockGoBack.mockClear();
   refetch.mockClear();
@@ -91,37 +104,23 @@ describe('ProfileScreen', () => {
     expect(screen.getByTestId('profile-error')).toBeOnTheScreen();
   });
 
-  it('routes to become-host / register-venue for users without those roles', () => {
-    mockedProfile.mockReturnValue({
-      me: { ...me, roles: [] },
-      posts: [],
-      isLoading: false,
-      refetch,
-    });
+  it.each([
+    [[], 'profile-host', 'BecomeHost'],
+    [[], 'profile-venue', 'RegisterVenue'],
+    [['VENUE_OWNER'], 'profile-venue', 'VenueManage'],
+  ])('with roles %j, %s opens %s', (roles, shortcut, route) => {
+    mockedProfile.mockReturnValue({ me: { ...me, roles }, posts: [], isLoading: false, refetch });
     renderWithProviders(<ProfileScreen />);
-    fireEvent.press(screen.getByTestId('profile-host'));
-    expect(mockNavigate).toHaveBeenCalledWith('BecomeHost');
-    fireEvent.press(screen.getByTestId('profile-venue'));
-    expect(mockNavigate).toHaveBeenCalledWith('RegisterVenue');
-  });
-
-  it('routes a venue owner to venue management', () => {
-    mockedProfile.mockReturnValue({
-      me: { ...me, roles: ['VENUE_OWNER'] },
-      posts: [],
-      isLoading: false,
-      refetch,
-    });
-    renderWithProviders(<ProfileScreen />);
-    fireEvent.press(screen.getByTestId('profile-venue'));
-    expect(mockNavigate).toHaveBeenCalledWith('VenueManage');
+    fireEvent.press(screen.getByTestId(shortcut));
+    expect(mockNavigate).toHaveBeenCalledWith(route);
   });
 
   it('adds a Profile Post (pick + post as POST, then refetch — not a Story)', async () => {
     mockedProfile.mockReturnValue({ me, posts: [], isLoading: false, refetch });
     renderWithProviders(<ProfileScreen />);
     fireEvent.press(screen.getByTestId('profile-add-post'));
-    await waitFor(() => expect(pickAndPost).toHaveBeenCalled());
+    fireEvent.press(screen.getByTestId('profile-add-post-empty'));
+    await waitFor(() => expect(pickAndPost).toHaveBeenCalledTimes(2));
     await waitFor(() => expect(refetch).toHaveBeenCalled());
   });
 
@@ -145,5 +144,49 @@ describe('ProfileScreen', () => {
     fireEvent.press(screen.getByTestId('post-p1'));
     fireEvent.press(screen.getByTestId('post-viewer-deleted'));
     await waitFor(() => expect(refetch).toHaveBeenCalled());
+  });
+
+  it('opens Edit profile and drops the Add post button off the posts tab', () => {
+    mockedProfile.mockReturnValue({ me, posts: [], isLoading: false, refetch });
+    renderWithProviders(<ProfileScreen />);
+    fireEvent.press(screen.getByTestId('profile-edit'));
+    expect(mockNavigate).toHaveBeenCalledWith('Account');
+    expect(screen.getByTestId('profile-add-post')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('profile-tab-joined'));
+    expect(screen.queryByTestId('profile-add-post')).toBeNull();
+    fireEvent.press(screen.getByTestId('profile-tab-hosted'));
+    expect(screen.queryByTestId('profile-no-posts')).toBeNull();
+    fireEvent.press(screen.getByTestId('profile-tab-posts'));
+    expect(screen.getByTestId('profile-add-post')).toBeOnTheScreen();
+  });
+
+  it('asks an unverified member to verify their email', () => {
+    mockedProfile.mockReturnValue({
+      me: { ...me, is_email_verified: false },
+      posts: [],
+      isLoading: false,
+      refetch,
+    });
+    renderWithProviders(<ProfileScreen />);
+    expect(screen.getByTestId('email-verification')).toBeOnTheScreen();
+  });
+
+  it('scrolls to the email section when Home sends the member to verify', async () => {
+    mockParams.current = { verifyEmail: 'true' };
+    const scrollTo = jest.spyOn(ScrollView.prototype, 'scrollTo').mockImplementation(() => {});
+    mockedProfile.mockReturnValue({
+      me: { ...me, email: null, is_email_verified: false },
+      posts: [],
+      isLoading: false,
+      refetch,
+    });
+    renderWithProviders(<ProfileScreen />);
+    fireEvent(screen.getByTestId('profile-verify-anchor'), 'layout', {
+      nativeEvent: { layout: { y: 512 } },
+    });
+    await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ y: 500, animated: true }));
+    fireEvent.press(screen.getByTestId('email-added'));
+    expect(refetch).toHaveBeenCalled();
+    scrollTo.mockRestore();
   });
 });

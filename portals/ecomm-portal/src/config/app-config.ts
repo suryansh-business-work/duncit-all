@@ -75,6 +75,7 @@ export const appConfig = {
         { label: 'Abandoned carts', labelKey: 'ecommPortal.nav.carts', to: '/carts', icon: 'sales' },
         { label: 'Stock alerts', labelKey: 'ecommPortal.nav.stockAlerts', to: '/stock-alerts', icon: 'notifications' },
         { label: 'Autoship', labelKey: 'ecommPortal.nav.autoship', to: '/autoship', icon: 'timeline' },
+        { label: 'Newsletter', labelKey: 'ecommPortal.nav.newsletter', to: '/newsletter', icon: 'newspaper' },
       ],
     },
     {

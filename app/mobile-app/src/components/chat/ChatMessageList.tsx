@@ -1,15 +1,21 @@
 import { useRef, type ReactNode, type RefObject } from 'react';
 import type { ScrollView } from 'react-native';
 import { Text, YStack } from 'tamagui';
+import { chatGroupEdges, type ChatGroupEdges } from '@duncit/utils';
 
+import { ChatDayPill } from '@/components/chat/ChatDayPill';
+import { ChatEntrance } from '@/components/chat/ChatEntrance';
 import { ChatHistoryTop } from '@/components/chat/ChatHistoryTop';
 import { ChatMessageBubble } from '@/components/chat/ChatMessageBubble';
 import { ListSkeleton } from '@/components/Skeleton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import type { ChatMessage } from '@/hooks/useChat';
 import type { ChatHistory } from '@/hooks/useChatHistory';
+import { useAppSettings } from '@/hooks/useAppSettings';
+import { useFreshLines } from '@/hooks/useFreshLines';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { showDaySeparator } from '@/utils/support-chat';
 
 /** Keeps the line being read in place when an older page lands above it. */
 const KEEP_POSITION = { minIndexForVisible: 0 } as const;
@@ -31,7 +37,7 @@ interface Props<M extends ChatMessage> {
   /** The sentence an empty room shows; the group chat's when omitted. */
   emptyText?: string;
   /** Draws a line its own way (a venue chat's lines and offer cards); null keeps the bubble. */
-  renderMessage?: (message: M) => ReactNode;
+  renderMessage?: (message: M, edges: ChatGroupEdges) => ReactNode;
 }
 
 /** Room left above a line scrolled to from a quote, so it is not under the header. */
@@ -53,6 +59,10 @@ export function ChatMessageList<M extends ChatMessage>({
   renderMessage,
 }: Readonly<Props<M>>) {
   const { t } = useTranslation();
+  const { timeZone } = useAppSettings();
+  const isFresh = useFreshLines(messages, isLoading);
+  const startsDay = (index: number) =>
+    showDaySeparator(messages[index]?.createdAt ?? '', messages[index - 1]?.createdAt, timeZone);
   // Where each loaded line sits in the list, so a quote can scroll to its original.
   const positions = useRef(new Map<string, number>());
   const jumpTo = (messageId: string) => {
@@ -68,7 +78,7 @@ export function ChatMessageList<M extends ChatMessage>({
       ref={listRef}
       testID="chat-room-list"
       style={{ flex: 1 }}
-      contentContainerStyle={{ paddingVertical: 12, gap: 8 }}
+      contentContainerStyle={{ paddingVertical: 12, gap: 3 }}
       onScroll={history.onScroll}
       scrollEventThrottle={64}
       maintainVisibleContentPosition={KEEP_POSITION}
@@ -91,25 +101,34 @@ export function ChatMessageList<M extends ChatMessage>({
           {emptyText ?? t('mweb.chat.noMessagesYet')}
         </Text>
       ) : (
-        messages.map((message) => (
-          <YStack
-            key={message.id}
-            onLayout={(e) => positions.current.set(message.id, e.nativeEvent.layout.y)}
-          >
-            {renderMessage?.(message) ?? (
-              <ChatMessageBubble
-                message={message}
-                mine={message.user_id === meId}
-                onReact={
-                  message.deleted || !onOpenActions ? undefined : () => onOpenActions(message)
-                }
-                onReply={onReply}
-                onJumpTo={jumpTo}
-                onOpenProfile={onOpenProfile}
-              />
-            )}
-          </YStack>
-        ))
+        messages.map((message, index) => {
+          const edges = chatGroupEdges(messages, index, startsDay);
+          const line = renderMessage?.(message, edges) ?? (
+            <ChatMessageBubble
+              message={message}
+              mine={message.user_id === meId}
+              edges={edges}
+              onReact={message.deleted || !onOpenActions ? undefined : () => onOpenActions(message)}
+              onReply={onReply}
+              onJumpTo={jumpTo}
+              onOpenProfile={onOpenProfile}
+            />
+          );
+          return (
+            <YStack
+              key={message.id}
+              testID={`chat-line-${message.id}`}
+              // A new run stands a little apart from the one before it.
+              paddingTop={edges.first ? 6 : 0}
+              onLayout={(e) => positions.current.set(message.id, e.nativeEvent.layout.y)}
+            >
+              {startsDay(index) ? (
+                <ChatDayPill iso={message.createdAt} timeZone={timeZone} />
+              ) : null}
+              {isFresh(message.createdAt) ? <ChatEntrance kind="rise">{line}</ChatEntrance> : line}
+            </YStack>
+          );
+        })
       )}
     </RefreshScrollView>
   );

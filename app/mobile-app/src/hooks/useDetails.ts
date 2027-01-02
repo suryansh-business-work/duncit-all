@@ -85,6 +85,15 @@ function useSlugResolvedId(
   return { id: resolved, resolving };
 }
 
+/** Whether `id` is still waiting for its own answer. A slug link gives the loader
+ * '' first and the real id a render later; until that id has been asked for, the
+ * loader's own flag still says "done" for '' — and the screen would read that as
+ * "unavailable" for one frame. */
+function useAwaitedId(id: string) {
+  const [settledId, setSettledId] = useState('');
+  return { awaiting: id !== '' && settledId !== id, settle: setSettledId };
+}
+
 /** Resolve a pod's doc id: use the id from in-app navigation, else resolve the
  * shared (mWeb) slug URL (/club/:clubSlug/pod/:podSlug) via podBySlugs so a
  * shared link opens the right pod. */
@@ -140,6 +149,7 @@ export function usePodDetails(podId: string) {
   const [categoryCrumbs, setCategoryCrumbs] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<unknown>();
+  const { awaiting, settle } = useAwaitedId(podId);
 
   const load = useCallback(async () => {
     // Spot fills and seats need nothing but the id, so they go out alongside the
@@ -208,11 +218,15 @@ export function usePodDetails(podId: string) {
     setIsLoading(true);
     load()
       .catch((err) => active && setError(err))
-      .finally(() => active && setIsLoading(false));
+      .finally(() => {
+        if (!active) return;
+        settle(podId);
+        setIsLoading(false);
+      });
     return () => {
       active = false;
     };
-  }, [podId, load]);
+  }, [podId, load, settle]);
 
   useRefreshRegistration(load);
 
@@ -228,7 +242,7 @@ export function usePodDetails(podId: string) {
     spotFills,
     seatsByUser,
     categoryCrumbs,
-    isLoading,
+    isLoading: isLoading || awaiting,
     error,
     refetch: load,
   };
@@ -242,6 +256,7 @@ export function useClubDetails(clubId: string) {
   const [members, setMembers] = useState<PodPerson[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<unknown>();
+  const { awaiting, settle } = useAwaitedId(clubId);
 
   const [attempt, setAttempt] = useState(0);
   const refetch = useCallback(() => setAttempt((value) => value + 1), []);
@@ -271,11 +286,15 @@ export function useClubDetails(clubId: string) {
         if (active) setMembers(people ? people.publicUsersByIds : []);
       })
       .catch((err) => active && setError(err))
-      .finally(() => active && setIsLoading(false));
+      .finally(() => {
+        if (!active) return;
+        settle(clubId);
+        setIsLoading(false);
+      });
     return () => {
       active = false;
     };
-  }, [clubId, attempt]);
+  }, [clubId, attempt, settle]);
 
   useRefreshRegistration(refetch);
 
@@ -294,7 +313,7 @@ export function useClubDetails(clubId: string) {
     followingUserIds,
     categoryCrumbs,
     followingInitially,
-    isLoading,
+    isLoading: isLoading || awaiting,
     error,
   };
 }

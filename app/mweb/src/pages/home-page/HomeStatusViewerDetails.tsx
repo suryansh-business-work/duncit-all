@@ -2,6 +2,7 @@ import { ButtonBase, Stack, Typography } from '@mui/material';
 import { useTranslation } from '../../i18n/useTranslation';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutlined';
 import type { HomeStatusViewerSlide } from './HomeStatusViewer';
+import { mediaScrimSx } from '../../theme/mediaScrim';
 
 interface Props {
   current?: HomeStatusViewerSlide;
@@ -30,25 +31,28 @@ export default function HomeStatusViewerDetails({
       spacing={1}
       sx={{
         position: 'absolute',
-        left: 12,
-        right: 12,
-        bottom: hasOpenButton
+        left: 0,
+        right: 0,
+        bottom: 0,
+        px: 1.5,
+        pb: hasOpenButton
           ? 'calc(72px + env(safe-area-inset-bottom))'
           : 'calc(18px + env(safe-area-inset-bottom))',
         zIndex: 3,
+        ...mediaScrimSx('bottom'),
       }}
     >
       {current?.caption && (
         <Typography
           data-testid={captionTestId}
           variant="body2"
-          sx={{ color: '#fff', textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}
+          sx={{ color: '#fff' }}
         >
           {current.caption}
         </Typography>
       )}
       {timeLabel && !current?.caption && (
-        <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.7)' }}>
+        <Typography variant="caption" sx={{ color: '#fff' }}>
           {timeLabel}
         </Typography>
       )}
@@ -58,7 +62,7 @@ export default function HomeStatusViewerDetails({
           spacing={0.5}
           sx={{
             alignItems: "center",
-            color: 'rgba(255,255,255,0.92)'
+            color: '#fff'
           }}>
           <ChatBubbleOutlineIcon fontSize="small" />
           <Typography variant="caption">{current.commentCount}</Typography>

@@ -16,11 +16,22 @@ const baseVenue = (over: Partial<ExploreVenue> = {}): ExploreVenue => ({
 });
 
 describe('VenueExploreCard', () => {
-  it('renders name, meta (type/capacity/pods) and location', () => {
+  it('renders the name, type pill, location and facts', () => {
     render(<VenueExploreCard venue={baseVenue()} onOpen={vi.fn()} />);
     expect(screen.getByText('Grand Hall')).toBeInTheDocument();
-    expect(screen.getByText('Banquet · 200 capacity · 5 pods')).toBeInTheDocument();
+    expect(screen.getByText('Banquet')).toBeInTheDocument();
+    expect(screen.getByText('Up to 200')).toBeInTheDocument();
+    expect(screen.getByText('5 pods')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Grand Hall, Banquet, Andheri · Mumbai, Up to 200, 5 pods' }),
+    ).toBeInTheDocument();
     expect(screen.getByText('Andheri · Mumbai')).toBeInTheDocument();
+  });
+
+  it('names the first amenity among the facts', () => {
+    render(<VenueExploreCard venue={baseVenue({ amenities: ['Parking', 'AC'] })} onOpen={vi.fn()} />);
+    expect(screen.getByText('Parking')).toBeInTheDocument();
+    expect(screen.queryByText('AC')).toBeNull();
   });
 
   it('fires onOpen when the card action area is clicked', () => {
@@ -58,7 +69,7 @@ describe('VenueExploreCard', () => {
     );
     // Only the name renders; meta and location are omitted.
     expect(screen.getByText('Grand Hall')).toBeInTheDocument();
-    expect(screen.queryByText(/capacity/)).not.toBeInTheDocument();
+    expect(screen.queryByTestId('venue-card-facts-v-1')).not.toBeInTheDocument();
     expect(screen.queryByText(/·/)).not.toBeInTheDocument();
     // Fallback icon renders (svg present, no img).
     expect(container.querySelector('img')).toBeNull();

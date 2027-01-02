@@ -10,6 +10,8 @@ const MWEB_TEXT = flattenCatalogue(MWEB_BUNDLE);
 export interface PayoutMock extends HostPayoutAmounts {
   pod_title: string;
   status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  /** The phone layout: the breakdown folds behind the payable amount. */
+  collapsible?: boolean;
 }
 
 const STATUS_COLOR = { PENDING: 'warning', APPROVED: 'success', REJECTED: 'error' } as const;
@@ -34,6 +36,8 @@ function PayoutRowDemo({ mock }: Readonly<{ mock: PayoutMock }>) {
         statusColor={STATUS_COLOR[mock.status] ?? 'default'}
         lines={hostPayoutLines(mock.breakdown).map(shown)}
         total={shown(hostPayoutTotal(mock))}
+        collapsible={mock.collapsible}
+        defaultOpen
       />
     </Card>
   );
@@ -46,6 +50,7 @@ export const payoutRowDemo = defineDemo<PayoutMock>({
   mock: {
     pod_title: 'Sunset Yoga',
     status: 'APPROVED',
+    collapsible: true,
     amount_requested: 900,
     approved_amount: 850,
     breakdown: { version: 2, share_amount: 1000, commission_pct: 10, commission_amount: 100, payout_amount: 900 },

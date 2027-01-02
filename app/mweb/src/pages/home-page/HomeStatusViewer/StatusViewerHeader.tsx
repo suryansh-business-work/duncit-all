@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
 import { useTranslation } from '../../../i18n/useTranslation';
 import type { HomeStatusViewerItem, HomeStatusViewerSlide } from './types';
+import { mediaScrimSx } from '../../../theme/mediaScrim';
 
 interface StatusViewerHeaderProps {
   item: HomeStatusViewerItem;
@@ -44,7 +45,7 @@ export default function StatusViewerHeader({
     : {};
 
   return (
-    <Stack spacing={1.2} sx={{ position: 'absolute', top: 12, left: 12, right: 12, zIndex: 3 }}>
+    <Stack spacing={1.2} sx={{ position: 'absolute', top: 0, left: 0, right: 0, p: 1.5, pb: 0, zIndex: 3, ...mediaScrimSx('top') }}>
       <Stack direction="row" spacing={0.5}>
         {slides.map((slide, slideIndex) => {
           let fill = 0;
@@ -73,7 +74,7 @@ export default function StatusViewerHeader({
             {item.label}
           </Typography>
           {(current?.subLabel || item.subLabel || timeLabel) && (
-            <Typography variant="caption" sx={{ opacity: 0.78 }} noWrap>
+            <Typography variant="caption" noWrap>
               {[current?.subLabel || item.subLabel, timeLabel].filter(Boolean).join(' · ')}
             </Typography>
           )}

@@ -30,7 +30,7 @@ function FilePlayer({ src, title }: Readonly<Omit<VideoPlayerProps, 'poster'>>) 
     else film().play().catch(() => update({ playing: false }));
   };
   return (
-    <Box ref={frame} sx={{ ...FILL_SX, bgcolor: T.navBar }}>
+    <Box ref={frame} sx={{ ...FILL_SX, bgcolor: T.ink }}>
       <Box
         component="video"
         ref={video}

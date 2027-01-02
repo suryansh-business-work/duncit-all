@@ -1,8 +1,9 @@
-import type { Ref } from 'react';
-import type { TextInput } from 'react-native';
+import { useState, type Ref } from 'react';
+import { Animated, type TextInput } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Input, Spinner, XStack } from 'tamagui';
 
+import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -20,7 +21,7 @@ interface ChatComposerProps {
   onCaret?: (position: number) => void;
 }
 
-/** Message composer: image picker, text input, emoji toggle and send button.
+/** Message composer: emoji, text and picture in one pill, with send beside it.
  * RN twin of mWeb's MessageComposer. */
 export function ChatComposer({
   value,
@@ -35,10 +36,19 @@ export function ChatComposer({
   const { t } = useTranslation();
   const { muted, onPrimary } = useThemeColors();
   const canSend = value.trim().length > 0;
+  const reduce = useReduceMotion();
+  const [bounce] = useState(() => new Animated.Value(1));
+  const send = () => {
+    if (!reduce) {
+      bounce.setValue(0.6);
+      Animated.spring(bounce, { toValue: 1, friction: 4, useNativeDriver: true }).start();
+    }
+    onSend();
+  };
 
   return (
     <XStack
-      alignItems="center"
+      alignItems="flex-end"
       gap={8}
       paddingHorizontal={12}
       paddingVertical={8}
@@ -47,63 +57,69 @@ export function ChatComposer({
       borderColor="$borderColor"
     >
       <XStack
-        testID="chat-pick-image"
-        role="button"
-        tabIndex={0}
-        aria-label={t('mweb.common.sendImage')}
-        aria-disabled={sending}
-        onPress={sending ? undefined : onPickImage}
-        width={44}
-        height={44}
-        alignItems="center"
-        justifyContent="center"
-        borderRadius={22}
-        backgroundColor="$soft"
-        opacity={sending ? 0.5 : 1}
-        pressStyle={PRESS_STYLE.control}
-      >
-        {sending ? (
-          <Spinner color="$muted" />
-        ) : (
-          <MaterialIcons name="image" size={22} color={muted} />
-        )}
-      </XStack>
-
-      <Input
-        testID="chat-input"
-        ref={inputRef}
-        aria-label={t('mweb.common.message')}
         flex={1}
-        value={value}
-        onChangeText={onChangeText}
-        onSelectionChange={(e) => onCaret?.(e.nativeEvent.selection.start)}
-        placeholder={t('mweb.common.typeAMessage')}
-        placeholderTextColor="$muted"
-        multiline
-        maxLength={2000}
-        maxHeight={120}
+        alignItems="flex-end"
+        paddingHorizontal={4}
+        borderRadius={24}
         backgroundColor="$soft"
-        borderColor="$soft"
-        color="$color"
-        borderRadius={22}
-        minHeight={44}
-      />
-
-      <XStack
-        testID="chat-emoji-toggle"
-        role="button"
-        tabIndex={0}
-        hitSlop={2}
-        aria-label={t('mweb.chat.emoji')}
-        onPress={onToggleEmoji}
-        width={40}
-        height={40}
-        alignItems="center"
-        justifyContent="center"
-        borderRadius={20}
-        pressStyle={PRESS_STYLE.inline}
       >
-        <MaterialIcons name="emoji-emotions" size={24} color={muted} />
+        <XStack
+          testID="chat-emoji-toggle"
+          role="button"
+          tabIndex={0}
+          aria-label={t('mweb.chat.emoji')}
+          onPress={onToggleEmoji}
+          width={44}
+          height={44}
+          alignItems="center"
+          justifyContent="center"
+          borderRadius={22}
+          pressStyle={PRESS_STYLE.inline}
+        >
+          <MaterialIcons name="emoji-emotions" size={24} color={muted} />
+        </XStack>
+
+        <Input
+          testID="chat-input"
+          ref={inputRef}
+          aria-label={t('mweb.common.message')}
+          flex={1}
+          value={value}
+          onChangeText={onChangeText}
+          onSelectionChange={(e) => onCaret?.(e.nativeEvent.selection.start)}
+          placeholder={t('mweb.common.typeAMessage')}
+          placeholderTextColor="$muted"
+          multiline
+          maxLength={2000}
+          maxHeight={120}
+          backgroundColor="transparent"
+          borderColor="transparent"
+          color="$color"
+          paddingHorizontal={4}
+          minHeight={44}
+        />
+
+        <XStack
+          testID="chat-pick-image"
+          role="button"
+          tabIndex={0}
+          aria-label={t('mweb.common.sendImage')}
+          aria-disabled={sending}
+          onPress={sending ? undefined : onPickImage}
+          width={44}
+          height={44}
+          alignItems="center"
+          justifyContent="center"
+          borderRadius={22}
+          opacity={sending ? 0.5 : 1}
+          pressStyle={PRESS_STYLE.control}
+        >
+          {sending ? (
+            <Spinner color="$muted" />
+          ) : (
+            <MaterialIcons name="image" size={22} color={muted} />
+          )}
+        </XStack>
       </XStack>
 
       <XStack
@@ -112,7 +128,7 @@ export function ChatComposer({
         tabIndex={0}
         aria-label={t('mweb.common.sendMessage')}
         aria-disabled={!canSend}
-        onPress={canSend ? onSend : undefined}
+        onPress={canSend ? send : undefined}
         width={44}
         height={44}
         alignItems="center"
@@ -122,7 +138,9 @@ export function ChatComposer({
         opacity={canSend ? 1 : 0.6}
         pressStyle={PRESS_STYLE.control}
       >
-        <MaterialIcons name="send" size={20} color={onPrimary} />
+        <Animated.View style={{ transform: [{ scale: bounce }] }}>
+          <MaterialIcons name="send" size={20} color={onPrimary} />
+        </Animated.View>
       </XStack>
     </XStack>
   );

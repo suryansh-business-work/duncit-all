@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Box } from '@mui/material';
 import FlipIcon from '@mui/icons-material/Flip';
 import { DuncitIconButton } from '@duncit/buttons';
-import { canFlipGiftCard, giftCardArtwork } from '@duncit/utils';
+import { canFlipGiftCard, giftCardArtwork, MEDIA_SCRIM } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import GiftCardFace from './GiftCardFace';
 import type { GiftCardScopeType } from './queries';
@@ -110,8 +110,8 @@ export default function GiftCardVisual({
             bottom: 8,
             zIndex: 2,
             color: '#fff',
-            bgcolor: 'rgba(0,0,0,0.35)',
-            '&:hover': { bgcolor: 'rgba(0,0,0,0.5)' },
+            bgcolor: MEDIA_SCRIM.control,
+            '&:hover': { bgcolor: MEDIA_SCRIM.text },
           }}
         >
           <FlipIcon fontSize="small" />

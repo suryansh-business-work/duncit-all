@@ -9,6 +9,7 @@ import { useTranslation } from '../../../i18n/useTranslation';
 import MenuRow from './MenuRow';
 import MenuSection from './MenuSection';
 import PoliciesSection from './PoliciesSection';
+import LoyaltyMenuSection from './loyalty/LoyaltyMenuSection';
 import { profileIcon } from './profileIcons';
 import { SECTION_ICONS, menuEntry } from './profileSections';
 
@@ -59,27 +60,35 @@ export default function MenuSections({
   const sections = profileMenuSections(flags).map((section) => {
     const extra = extras[section.id];
     const subtitle = [...profileSectionSubtitleKeys(section.items).map((key) => t(key)), ...(extra?.labels ?? [])];
+    const card = {
+      id: section.id,
+      icon: SECTION_ICONS[section.id],
+      title: t(section.titleKey),
+      subtitle: subtitle.join(', '),
+    };
+    const rows = section.items.map((item) => {
+      const entry = menuEntry(item.key, t);
+      return (
+        <MenuRow
+          key={entry.key}
+          testId={`sidebar-item-${entry.key}`}
+          icon={profileIcon(entry.icon)}
+          label={entry.label}
+          badge={entry.badge}
+          onClick={() => onNavigate(entry.to)}
+        />
+      );
+    });
+    if (section.id === 'loyalty') {
+      return (
+        <LoyaltyMenuSection key={section.id} {...card} items={section.items.map((i) => i.key)}>
+          {rows}
+        </LoyaltyMenuSection>
+      );
+    }
     return (
-      <MenuSection
-        key={section.id}
-        id={section.id}
-        icon={SECTION_ICONS[section.id]}
-        title={t(section.titleKey)}
-        subtitle={subtitle.join(', ')}
-      >
-        {section.items.map((item) => {
-          const entry = menuEntry(item.key, t);
-          return (
-            <MenuRow
-              key={entry.key}
-              testId={`sidebar-item-${entry.key}`}
-              icon={profileIcon(entry.icon)}
-              label={entry.label}
-              badge={entry.badge}
-              onClick={() => onNavigate(entry.to)}
-            />
-          );
-        })}
+      <MenuSection key={section.id} {...card}>
+        {rows}
         {extra?.rows}
       </MenuSection>
     );

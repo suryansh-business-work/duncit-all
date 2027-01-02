@@ -10,16 +10,18 @@ import {
   CompletionMeter,
   ConnectedAccountsSection,
   EditAccountDialog,
-  LanguageSection,
+  LanguageRow,
   PrivacyDataEntryCard,
   PrivacyToggleCard,
   AttendeeNameCard,
   SecuritySection,
+  SettingsGroup,
+  SettingsRow,
+  SettingsSheetRow,
 } from '@/components/account';
 import { BrandSocialRow } from '@/components/BrandSocialRow';
 import { CommPreferenceEntryCard } from '@/components/comm-preference';
 import { StackScreen } from '@/components/StackScreen';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { useAccount } from '@/hooks/useAccount';
 import { useLogout } from '@/hooks/useLogout';
@@ -30,13 +32,8 @@ import { formatDate } from '@/utils/date-format';
 import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 
-/** A hairline between grouped rows, inset past the row's icon disc. */
-function RowDivider() {
-  return <YStack height={1} marginLeft={68} backgroundColor="$borderColor" />;
-}
-
 /** Profile Settings — RN twin of mWeb's AccountPage: identity header with photo/
- * edit/logout, contact + location info, account health, and host/venue shortcuts. */
+ * share/edit, then grouped rows, with log out last. */
 export function AccountScreen() {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -44,6 +41,7 @@ export function AccountScreen() {
     useAccount();
   const logout = useLogout();
   const [editOpen, setEditOpen] = useState(false);
+  const openEdit = () => setEditOpen(true);
 
   const loaded =
     error || !me ? (
@@ -58,65 +56,103 @@ export function AccountScreen() {
         contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}
       >
         {/* One order on both apps (rule 27): who you are, your details, how the
-            account is doing, then the settings, with the danger corner last. */}
-        <SurfaceCard padding={20}>
-          <AccountProfileHeader
-            me={me}
-            onEdit={() => setEditOpen(true)}
-            onLogout={() => {
-              fireAndForget(logout());
-            }}
-            onChanged={() => {
-              fireAndForget(refresh());
-            }}
-          />
-        </SurfaceCard>
+            account is doing, then the settings, with log out last. */}
+        <AccountProfileHeader
+          me={me}
+          onEdit={openEdit}
+          onChanged={() => {
+            fireAndForget(refresh());
+          }}
+        />
+        <CompletionMeter profile={me} onFinish={openEdit} />
 
-        <SurfaceCard padding={0} overflow="hidden">
-          <AccountInfoRow icon="email" label={t('mweb.common.email')} value={me.email || '—'} />
-          <RowDivider />
+        <SettingsGroup title={t('mweb.account.groupDetails')}>
+          <AccountInfoRow
+            icon="email"
+            label={t('mweb.common.email')}
+            value={me.email || '—'}
+            verified={Boolean(me.is_email_verified)}
+            onPress={openEdit}
+          />
           <AccountInfoRow
             icon="phone"
             label={t('mweb.common.phone')}
             value={me.phone_number ? `${me.phone_extension || ''} ${me.phone_number}`.trim() : '—'}
+            onPress={openEdit}
           />
-          <RowDivider />
           <AccountInfoRow
-            icon="location-city"
+            icon="location-on"
             label={t('mweb.common.location')}
             value={[me.city, me.state, me.country].filter(Boolean).join(' · ') || '—'}
+            onPress={openEdit}
           />
-          <RowDivider />
           <AccountInfoRow
             icon="cake"
             label={t('mweb.common.dateOfBirth')}
             value={me.dob ? formatDate(me.dob) : '—'}
+            onPress={openEdit}
           />
-          <YStack height={1} backgroundColor="$borderColor" />
-          <YStack padding={16}>
-            <CompletionMeter profile={me} />
-          </YStack>
-        </SurfaceCard>
+        </SettingsGroup>
 
-        {health ? (
-          <AccountHealthCard health={health} onPress={() => navigation.navigate('AccountHealth')} />
-        ) : null}
+        <SettingsGroup title={t('mweb.account.groupAccount')}>
+          {health ? (
+            <AccountHealthCard
+              health={health}
+              onPress={() => navigation.navigate('AccountHealth')}
+            />
+          ) : null}
+          <PrivacyToggleCard
+            isPrivate={me.profile_visibility === ProfileVisibility.Private}
+            onChange={updateVisibility}
+          />
+          <SettingsSheetRow
+            testID="settings-attendee-name"
+            icon="badge"
+            title={t('mweb.account.attendeeName.title')}
+            subtitle={t('mweb.account.attendeeName.hint')}
+          >
+            <AttendeeNameCard />
+          </SettingsSheetRow>
+        </SettingsGroup>
 
-        <PrivacyToggleCard
-          isPrivate={me.profile_visibility === ProfileVisibility.Private}
-          onChange={updateVisibility}
-        />
-        <AttendeeNameCard />
+        <SettingsGroup title={t('mweb.account.preferences')}>
+          <LanguageRow />
+          {/* One row, not three cards: the channels and every switch on them
+              live behind it. */}
+          <CommPreferenceEntryCard onPress={() => navigation.navigate('CommPreference')} />
+        </SettingsGroup>
 
-        <LanguageSection />
-        {/* One row, not three cards: the channels and every switch on them
-            live behind it. The @handle is minted by the server and is shown —
-            with the link it produces — on the profile itself, which is where
-            somebody goes to share it. */}
-        <CommPreferenceEntryCard onPress={() => navigation.navigate('CommPreference')} />
-        <PrivacyDataEntryCard onPress={() => navigation.navigate('Privacy')} />
-        <ConnectedAccountsSection />
-        <SecuritySection />
+        <SettingsGroup title={t('mweb.account.groupSecurity')}>
+          <SettingsSheetRow
+            testID="settings-connected"
+            icon="group"
+            title={t('mweb.account.connected.title')}
+            subtitle={t('mweb.account.connectedHint')}
+          >
+            <ConnectedAccountsSection />
+          </SettingsSheetRow>
+          <SettingsSheetRow
+            testID="settings-security"
+            icon="vpn-key"
+            title={t('mweb.account.securityTitle')}
+            subtitle={t('mweb.account.securityHint')}
+          >
+            <SecuritySection />
+          </SettingsSheetRow>
+          <PrivacyDataEntryCard onPress={() => navigation.navigate('Privacy')} />
+        </SettingsGroup>
+
+        <SettingsGroup>
+          <SettingsRow
+            testID="account-logout"
+            icon="logout"
+            tone="danger"
+            title={t('mweb.common.logout')}
+            onPress={() => {
+              fireAndForget(logout());
+            }}
+          />
+        </SettingsGroup>
         <BrandSocialRow testID="account-brand-social" />
       </RefreshScrollView>
     );

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
-import { formatMoney } from '@duncit/utils';
+import { formatMoney, MEDIA_SCRIM } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { giftCardGradient } from './giftCardTheme';
 import type { GiftCardScopeType } from './queries';
@@ -30,8 +30,7 @@ export interface GiftCardFaceProps {
 }
 
 /** Sits under the copy so white text stays readable over any uploaded photo. */
-const ARTWORK_SCRIM =
-  'linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.10) 40%, rgba(0,0,0,0.60) 100%)';
+const ARTWORK_SCRIM = MEDIA_SCRIM.text;
 
 const GRADIENT_SHEEN =
   'radial-gradient(circle at 85% -20%, rgba(255,255,255,0.30) 0%, transparent 55%), radial-gradient(circle at -10% 110%, rgba(255,255,255,0.12) 0%, transparent 45%)';
@@ -107,7 +106,7 @@ export default function GiftCardFace({
           zIndex: 1
         }}>
         <Box sx={{ minWidth: 0 }}>
-          <Typography variant="overline" sx={{ opacity: 0.85, letterSpacing: 1.2, lineHeight: 1.6, display: 'block' }}>
+          <Typography variant="overline" sx={{ opacity: showArtwork ? 1 : 0.85, letterSpacing: 1.2, lineHeight: 1.6, display: 'block' }}>
             {t('mweb.giftCards.title')}
           </Typography>
           <Typography variant={compact ? 'body2' : 'subtitle1'} noWrap sx={{
@@ -146,7 +145,7 @@ export default function GiftCardFace({
           </Typography>
         )}
         {code && (
-          <Typography variant="body2" sx={{ fontFamily: 'monospace', letterSpacing: 1.5, opacity: 0.92, mt: 0.5 }}>
+          <Typography variant="body2" sx={{ fontFamily: 'monospace', letterSpacing: 1.5, opacity: showArtwork ? 1 : 0.92, mt: 0.5 }}>
             {code}
           </Typography>
         )}

@@ -1,18 +1,17 @@
-import { StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
 
 import { PressScale } from '@/animations/PressScale';
-import { AppImage } from '@/components/AppImage';
 import type { HomePod } from '@/hooks/useHomeFeed';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { podCardText } from '@/utils/pod-card-text';
 import { podImageUrl } from '@/utils/pod-format';
-import { imageSourceUrl, isVideoUrl } from '@duncit/utils';
+import { imageSourceUrl, isVideoUrl, podCoverHeight } from '@duncit/utils';
+import { WholePicture } from '@/components/WholePicture';
 
 /** The small card's footprint — mWeb's PreviousPodCard draws the same. */
-export const PREVIOUS_CARD = { width: 152, height: 208 } as const;
+export const PREVIOUS_CARD = { width: 192, height: 160 } as const;
 const IMAGE_WIDTH = 480;
 
 /** A pod that is over, small: its photo, its title, and the day with who turned
@@ -27,15 +26,15 @@ export function PreviousPodCard({ pod, onPress }: Readonly<{ pod: HomePod; onPre
     <PressScale testID={`pod-card-${pod.pod_id}`} accessibilityLabel={text.label} onPress={onPress}>
       <YStack width={PREVIOUS_CARD.width} height={PREVIOUS_CARD.height} gap={8}>
         <YStack
-          height={PREVIOUS_CARD.width}
-          borderRadius={24}
+          height={podCoverHeight(PREVIOUS_CARD.width)}
+          borderRadius={16}
           overflow="hidden"
           alignItems="center"
           justifyContent="center"
           backgroundColor="$soft"
         >
           {image ? (
-            <AppImage source={{ uri: image }} style={StyleSheet.absoluteFill} />
+            <WholePicture uri={image} />
           ) : (
             <MaterialIcons name="event" size={32} color={muted} />
           )}

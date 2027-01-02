@@ -1,11 +1,10 @@
-import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import type { StudioOptionItem } from '@duncit/utils';
 
 import { SectionHeader } from '@/components/SectionHeader';
 import { STUDIO_OPTION_ICON } from '@/components/studio-options/studioOptionTarget';
-import { useThemeColors } from '@/hooks/useThemeColors';
+import { IconDisc } from '@/studio/components/IconDisc';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 /** A grid of the partner's everyday options, three to a row. */
@@ -14,7 +13,6 @@ export function QuickActions({
   onOpen,
 }: Readonly<{ actions: readonly StudioOptionItem[]; onOpen: (item: StudioOptionItem) => void }>) {
   const { t } = useStudioCopy();
-  const { accent } = useThemeColors();
   if (actions.length === 0) return null;
   return (
     <YStack gap={12}>
@@ -31,25 +29,24 @@ export function QuickActions({
             pressStyle={PRESS_STYLE.surface}
             width="30%"
             flexGrow={1}
-            minHeight={92}
-            padding={12}
+            minHeight={96}
+            paddingVertical={16}
+            paddingHorizontal={8}
+            alignItems="center"
             gap={8}
             borderRadius={20}
             borderWidth={1}
             borderColor="$cardBorder"
             backgroundColor="$surface"
           >
-            <YStack
-              width={36}
-              height={36}
-              borderRadius={999}
-              backgroundColor="$soft"
-              alignItems="center"
-              justifyContent="center"
+            <IconDisc name={STUDIO_OPTION_ICON[item.icon]} />
+            <Text
+              fontSize={13}
+              fontWeight="600"
+              color="$color"
+              textAlign="center"
+              numberOfLines={2}
             >
-              <MaterialIcons name={STUDIO_OPTION_ICON[item.icon]} size={20} color={accent} />
-            </YStack>
-            <Text fontSize={13} fontWeight="600" color="$color" numberOfLines={2}>
               {t(item.labelKey)}
             </Text>
           </YStack>

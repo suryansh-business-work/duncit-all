@@ -10,6 +10,7 @@ export default function HostRequestedPodsPage() {
   return (
     <HostPodsTabPage
       page="requested"
+      createAtEnd
       titleKey="mweb.studioOptions.requestedPods"
       testId="host-requested-pods"
       renderRow={(pod, actions) => <VenueRequestRow key={pod.id} pod={pod} {...actions} />}

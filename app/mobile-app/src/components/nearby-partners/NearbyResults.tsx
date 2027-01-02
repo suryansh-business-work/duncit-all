@@ -3,6 +3,7 @@ import { widerPodRequestRadius } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { SearchingNearby } from '@/components/searching-nearby';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import type { NearbyItem } from '@/hooks/useNearbyPartners';
 import type { NearbySearchState } from '@/hooks/useNearbySearch';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -88,10 +89,12 @@ export function NearbyResults({
     );
   }
   return (
-    <YStack gap={12} testID="nearby-results">
-      {items.map((item) => (
-        <NearbyCard key={item.id} item={item} disabled={quotaReached} onRequest={onRequest} />
+    <SurfaceCard gap={0} padding={0} testID="nearby-results">
+      {items.map((item, index) => (
+        <YStack key={item.id} borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
+          <NearbyCard item={item} disabled={quotaReached} onRequest={onRequest} />
+        </YStack>
       ))}
-    </YStack>
+    </SurfaceCard>
   );
 }

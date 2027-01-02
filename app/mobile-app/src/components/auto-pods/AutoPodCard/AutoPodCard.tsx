@@ -1,9 +1,8 @@
-import type { ReactNode } from 'react';
-import { Separator, Text, XStack, YStack } from 'tamagui';
+import { useState, type ReactNode } from 'react';
+import { Text, YStack } from 'tamagui';
 import {
   autoPodCityLabel,
   autoPodMissingRoles,
-  autoPodPriced,
   autoPodRoleEarnings,
   coverImageUrl,
   type AutoPodLabels,
@@ -12,11 +11,12 @@ import {
 } from '@duncit/utils';
 
 import { AutoPodExpiryNote } from '@/components/auto-pods/AutoPodExpiryNote';
-import { AutoPodTicksRow } from '@/components/auto-pods/AutoPodTicksRow';
+import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
-import { useThemeColors } from '@/hooks/useThemeColors';
 
-import { AutoPodCover, DetailLine, FactChip, ModeTag } from './AutoPodCardParts';
+import { AutoPodDetailsSheet } from './AutoPodDetailsSheet';
+import { AutoPodEarningLine } from './AutoPodEarningLine';
+import { AutoPodHeading } from './AutoPodHeading';
 
 interface Props {
   row: AutoPodRow;
@@ -31,10 +31,15 @@ interface Props {
   formatWhen: (iso: string) => string;
   /** Formats money in the viewer's currency. */
   formatMoney: (amount: number) => string;
-  /** The role's primary button — the caller owns the action. */
-  action?: ReactNode;
-  /** The "View Potential Earnings" control, under the card's details. */
-  earningsAction?: ReactNode;
+  /**
+   * The role's primary button — the caller owns the action. It is handed
+   * `dismiss`, which puts the details sheet away before the caller opens its own.
+   */
+  action?: (dismiss: () => void) => ReactNode;
+  /** The "View Potential Earnings" control, beside the earnings line. */
+  earningsAction?: (dismiss: () => void) => ReactNode;
+  /** Already enrolled: the card says who it still waits on, and the sheet has no button. */
+  mine?: boolean;
   /** What this viewer worked out in that sheet — it wins over the server's. */
   earnings?: number | null;
 }
@@ -43,10 +48,11 @@ const firstImage = (row: AutoPodRow): string | null =>
   coverImageUrl(row.pod_images_and_videos) ?? null;
 
 /**
- * One Auto Pod, as every role sees it. The card itself is role-agnostic: the
- * three enrolment ticks, the pinned city and the pod's own details read the
- * same to a venue, a host and a club admin, and only the button differs —
- * which is why the caller passes it in rather than the card branching per role.
+ * One Auto Pod, as every role sees it: the picture, when and where, what this
+ * viewer could earn, the countdown and the button. Everything else — the
+ * enrolments, city, price and spots — is one tap away in the details sheet.
+ * The card is role-agnostic; only the button differs, which is why the caller
+ * passes it in rather than the card branching per role.
  *
  * The Tamagui twin of `@duncit/auto-pods`' `AutoPodCard` (rule 27).
  */
@@ -59,86 +65,72 @@ export function AutoPodCard({
   action,
   earningsAction,
   earnings,
+  mine = false,
 }: Readonly<Props>) {
-  const { muted, success } = useThemeColors();
-  // The cover runs edge to edge under the card's own 24px corners — exactly as
-  // the MUI twin's CardMedia does, so no inner media radius here (rule 27).
+  const [open, setOpen] = useState(false);
+  const dismiss = () => setOpen(false);
   const image = firstImage(row);
   const missing = autoPodMissingRoles(row);
   const venue = row.venue_claim;
-  const virtual = row.pod_mode === 'VIRTUAL';
   const city = autoPodCityLabel(row.location);
   const cityLine = city ? labels.pinnedTo(city) : labels.unpinned;
-  const modeLabel = virtual ? labels.modeVirtual : labels.modePhysical;
-  // The template carries no price: until a host sets one the card says who will.
-  const priced = autoPodPriced(row);
+  const placeLine = row.pod_mode === 'VIRTUAL' ? labels.virtualPod : cityLine;
+  const lines = venue ? [formatWhen(venue.pod_date_time), venue.venue_name] : [placeLine];
   const earning = autoPodRoleEarnings(row, role, earnings);
-  const subtitle = row.category_name
-    ? `${row.auto_pod_no} · ${row.category_name}`
-    : row.auto_pod_no;
+  // "You could earn 1,500" — or just "You could earn" until this viewer has
+  // priced the pod in the calculator.
+  const earningText =
+    earning === null ? labels.earningsUnknown : labels.expectedEarnings(formatMoney(earning));
 
   return (
-    <SurfaceCard testID={`auto-pod-card-${row.id}`} padding={0} overflow="hidden">
-      {image ? <AutoPodCover url={image} /> : null}
-
-      <YStack gap={10} padding={16}>
-        <YStack gap={2}>
-          <XStack alignItems="center" gap={8}>
-            <Text flex={1} fontSize={16} fontWeight="600" color="$color" numberOfLines={1}>
-              {row.pod_title}
+    <SurfaceCard testID={`auto-pod-card-${row.id}`} padding={16}>
+      <YStack gap={12}>
+        <AutoPodHeading image={image} title={row.pod_title}>
+          {lines.map((line) => (
+            <Text key={line} fontSize={13} color="$muted">
+              {line}
             </Text>
-            <ModeTag virtual={virtual} label={modeLabel} />
-          </XStack>
-          <Text fontSize={12} color="$muted">
-            {subtitle}
-          </Text>
-        </YStack>
-
-        <AutoPodTicksRow row={row} labels={labels} />
-
-        <YStack gap={4}>
-          <DetailLine icon="location-city" value={cityLine} tint={muted} />
-          {virtual ? <DetailLine icon="videocam" value={labels.virtualPod} tint={muted} /> : null}
-          {venue ? (
-            <>
-              <DetailLine icon="place" value={venue.venue_name} tint={muted} />
-              <DetailLine icon="event" value={formatWhen(venue.pod_date_time)} tint={muted} />
-            </>
-          ) : null}
-          {earningsAction}
-        </YStack>
-
-        <Separator borderColor="$borderColor" />
-
-        {priced ? (
-          <XStack gap={8} flexWrap="wrap">
-            <FactChip text={`${labels.priceLabel}: ${formatMoney(row.pod_amount)}`} />
-            <FactChip text={`${labels.spotsLabel}: ${row.no_of_spots}`} />
-          </XStack>
-        ) : (
-          <Text testID="auto-pod-priced-by-host" fontSize={12} color="$muted">
-            {labels.pricedByHost}
-          </Text>
-        )}
-
-        {/* "You could earn 1,500" — or just "You could earn" until this
-            viewer has priced the pod in the calculator above. */}
-        <Text testID="auto-pod-earnings" fontSize={14} fontWeight="600" color={success}>
-          {earning === null
-            ? labels.earningsUnknown
-            : labels.expectedEarnings(formatMoney(earning))}
-        </Text>
-
+          ))}
+        </AutoPodHeading>
+        <AutoPodEarningLine
+          testID="auto-pod-earnings"
+          text={earningText}
+          action={earningsAction?.(dismiss)}
+        />
         <AutoPodExpiryNote expiresAt={row.expires_at} labels={labels} />
-
-        {missing.length > 0 ? (
-          <Text fontSize={12} color="$muted">
+        {mine && missing.length > 0 ? (
+          <Text fontSize={13} color="$muted">
             {labels.waitingFor(missing)}
           </Text>
         ) : null}
-
-        {action}
+        {action?.(dismiss)}
+        <DuncitButton
+          testID={`auto-pod-details-${row.id}`}
+          label={labels.viewDetails}
+          onPress={() => setOpen(true)}
+          variant="ghost"
+          fullWidth
+        />
       </YStack>
+      {open ? (
+        <AutoPodDetailsSheet
+          row={row}
+          labels={labels}
+          formatWhen={formatWhen}
+          formatMoney={formatMoney}
+          onClose={dismiss}
+          footer={
+            <>
+              <AutoPodEarningLine
+                testID="auto-pod-sheet-earnings"
+                text={earningText}
+                action={earningsAction?.(dismiss)}
+              />
+              {mine ? null : action?.(dismiss)}
+            </>
+          }
+        />
+      ) : null}
     </SurfaceCard>
   );
 }

@@ -1,4 +1,5 @@
 import { MaterialIcons } from '@expo/vector-icons';
+import { MEDIA_SCRIM } from '@duncit/utils';
 import { Spinner, YStack } from 'tamagui';
 
 import { AppImage } from '@/components/AppImage';
@@ -63,7 +64,7 @@ export function PexelsTile({
           bottom={0}
           alignItems="center"
           justifyContent="center"
-          backgroundColor="rgba(0,0,0,0.35)"
+          backgroundColor={MEDIA_SCRIM.control}
         >
           <Spinner color="#ffffff" />
         </YStack>

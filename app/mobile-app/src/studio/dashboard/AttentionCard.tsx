@@ -6,6 +6,7 @@ import type { StudioOptionItem } from '@duncit/utils';
 import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { STUDIO_OPTION_ICON } from '@/components/studio-options/studioOptionTarget';
+import { IconDisc } from '@/studio/components/IconDisc';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
@@ -24,13 +25,13 @@ export function AttentionCard({
   onOpen,
 }: Readonly<{ waiting: readonly AttentionItem[]; onOpen: (item: StudioOptionItem) => void }>) {
   const { t } = useStudioCopy();
-  const { accent, muted } = useThemeColors();
+  const { muted } = useThemeColors();
   return (
     <YStack gap={12}>
       <SectionHeader title={t('studioApp.dashboard.attention')} />
-      <SurfaceCard>
-        <YStack gap={4}>
-          {waiting.map(({ item, count }) => {
+      <SurfaceCard paddingVertical={8}>
+        <YStack>
+          {waiting.map(({ item, count }, index) => {
             const label = t(item.labelKey);
             return (
               <XStack
@@ -42,19 +43,22 @@ export function AttentionCard({
                 onPress={() => onOpen(item)}
                 pressStyle={PRESS_STYLE.row}
                 alignItems="center"
-                gap={12}
-                paddingVertical={10}
+                gap={16}
+                minHeight={68}
+                paddingVertical={12}
+                borderTopWidth={index === 0 ? 0 : 1}
+                borderColor="$borderColor"
               >
-                <MaterialIcons name={STUDIO_OPTION_ICON[item.icon]} size={22} color={accent} />
+                <IconDisc name={STUDIO_OPTION_ICON[item.icon]} />
                 <Text flex={1} fontSize={15} fontWeight="600" color="$color">
                   {label}
                 </Text>
                 <YStack
-                  minWidth={28}
-                  height={24}
+                  minWidth={26}
+                  height={26}
                   paddingHorizontal={8}
                   borderRadius={999}
-                  backgroundColor="$accent"
+                  backgroundColor="$danger"
                   alignItems="center"
                   justifyContent="center"
                 >

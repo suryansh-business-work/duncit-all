@@ -8,6 +8,14 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import type { IconName } from './profileSections';
 
+/** What the card shows instead of its icon and line while it is closed. */
+export interface SidebarSectionTeaser {
+  art: ReactNode;
+  caption: ReactNode;
+  /** Drawn over the header; never takes a press. */
+  shine: ReactNode;
+}
+
 /**
  * One collapsible section card of the menu: a rounded icon tile, the bold
  * title and a one-line muted subtitle naming what is inside, with a chevron
@@ -19,16 +27,28 @@ export function SidebarSection({
   icon,
   title,
   subtitle,
+  teaser,
+  onOpen,
   children,
-}: Readonly<{ id: string; icon: IconName; title: string; subtitle: string; children: ReactNode }>) {
+}: Readonly<{
+  id: string;
+  icon: IconName;
+  title: string;
+  subtitle: string;
+  teaser?: SidebarSectionTeaser | null;
+  onOpen?: () => void;
+  children: ReactNode;
+}>) {
   const { accent, muted } = useThemeColors();
   const [open, setOpen] = useState(false);
   const rows = Children.toArray(children).filter(isValidElement);
 
   const toggle = () => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    if (!open) onOpen?.();
     setOpen((v) => !v);
   };
+  const shown = open ? null : teaser;
 
   return (
     <YStack paddingHorizontal={16} paddingBottom={12}>
@@ -49,32 +69,37 @@ export function SidebarSection({
           paddingVertical={12}
           pressStyle={PRESS_STYLE.row}
         >
-          <YStack
-            width={40}
-            height={40}
-            borderRadius={12}
-            alignItems="center"
-            justifyContent="center"
-            backgroundColor="$soft"
-          >
-            <MaterialIcons name={icon} size={22} color={accent} />
-          </YStack>
+          {shown?.art ?? (
+            <YStack
+              width={40}
+              height={40}
+              borderRadius={12}
+              alignItems="center"
+              justifyContent="center"
+              backgroundColor="$soft"
+            >
+              <MaterialIcons name={icon} size={22} color={accent} />
+            </YStack>
+          )}
           <YStack flex={1} minWidth={0} gap={2}>
             <Text numberOfLines={1} fontSize={15} fontWeight="700" color="$color">
               {title}
             </Text>
-            <Text
-              testID={`sidebar-section-${id}-subtitle`}
-              numberOfLines={1}
-              fontSize={12}
-              color="$muted"
-            >
-              {subtitle}
-            </Text>
+            {shown?.caption ?? (
+              <Text
+                testID={`sidebar-section-${id}-subtitle`}
+                numberOfLines={1}
+                fontSize={12}
+                color="$muted"
+              >
+                {subtitle}
+              </Text>
+            )}
           </YStack>
           <YStack rotate={open ? '90deg' : '0deg'}>
             <MaterialIcons name="chevron-right" size={22} color={muted} />
           </YStack>
+          {shown?.shine}
         </XStack>
         {open
           ? rows.map((row) => (

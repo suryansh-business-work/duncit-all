@@ -9,6 +9,8 @@ import GatewayChip from '../checkout-page/GatewayChip';
 import ProcessingBackdrop from '../checkout-page/ProcessingBackdrop';
 import { PUBLIC_FINANCE, type CheckoutContact } from '../checkout-page/queries';
 import CheckoutContactFields from '../checkout-page/CheckoutContactFields';
+import { CHECKOUT_ERROR_SCOPES } from '../checkout-page/useCheckoutBillingForm';
+import { showFirstErrorSoon } from '../../utils/showFirstError';
 import { CHECKOUT_FIELD_SX } from '../checkout-page/checkoutFieldSx';
 import { PaymentFailureDialog, usePaymentFailure } from '../../components/payment-failure';
 import { CheckoutContactGate, useContactGate } from '../../components/checkout-gate';
@@ -81,7 +83,10 @@ export default function GiftCardCheckoutPage() {
 
   // A printed order needs a courier-ready address before the billing form submits.
   const onPay = billingForm.handleSubmit(async (values) => {
-    if (printed && !(await deliveryForm.trigger())) return;
+    if (printed && !(await deliveryForm.trigger())) {
+      showFirstErrorSoon(CHECKOUT_ERROR_SCOPES);
+      return;
+    }
     await payment.pay(selection, values, printed ? deliveryForm.getValues() : null);
   });
 

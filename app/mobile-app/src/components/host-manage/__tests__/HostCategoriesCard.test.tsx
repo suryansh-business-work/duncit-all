@@ -17,7 +17,7 @@ const cat = (over: Record<string, string> = {}) => ({
 beforeEach(() => mockRequest.mockReset());
 
 describe('HostCategoriesCard', () => {
-  it('lists the host categories as "Super › Category › Sub", dropping empty parts', async () => {
+  it('leads each row with the most specific name and puts its path under it', async () => {
     mockRequest.mockResolvedValue({
       myHost: {
         host_categories: [cat(), cat({ super_category_name: 'Music', sub_category_name: '' })],
@@ -25,9 +25,21 @@ describe('HostCategoriesCard', () => {
     });
     renderWithProviders(<HostCategoriesCard />);
     expect(await screen.findByText('Your hosting categories')).toBeOnTheScreen();
-    expect(screen.getByText('Sports › Cricket › Box')).toBeOnTheScreen();
-    // Empty sub is dropped, separator stays " › ".
-    expect(screen.getByText('Music › Cricket')).toBeOnTheScreen();
+    expect(screen.getByText('Box')).toBeOnTheScreen();
+    expect(screen.getByText('Sports · Cricket')).toBeOnTheScreen();
+    // Empty sub is dropped: the category leads and only the super sits under it.
+    expect(screen.getByText('Cricket')).toBeOnTheScreen();
+    expect(screen.getByText('Music')).toBeOnTheScreen();
+    expect(screen.getAllByTestId('host-category-row')).toHaveLength(2);
+  });
+
+  it('shows no path under a category that has no parent', async () => {
+    mockRequest.mockResolvedValue({
+      myHost: { host_categories: [cat({ category_name: '', sub_category_name: '' })] },
+    });
+    renderWithProviders(<HostCategoriesCard />);
+    expect(await screen.findByText('Sports')).toBeOnTheScreen();
+    expect(screen.queryByText('·', { exact: false })).toBeNull();
   });
 
   it('renders nothing when the host holds no categories', async () => {

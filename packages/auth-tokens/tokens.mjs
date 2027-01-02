@@ -18,5 +18,7 @@ export const {
   layout,
   radii,
   typography,
+  dock,
+  motion,
 } = tokens;
 export default tokens;

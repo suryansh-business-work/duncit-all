@@ -220,7 +220,7 @@ describe('VenueDetailsScreen', () => {
     renderWithProviders(<VenueDetailsScreen />);
     // Name appears in both the header title and the body.
     expect(screen.getAllByText('Sunset Cafe').length).toBeGreaterThan(0);
-    expect(screen.getByTestId('venue-address')).toHaveTextContent(/12 Main St/);
+    expect(screen.getByTestId('venue-info-address')).toHaveTextContent(/12 Main St/);
     expect(screen.getByText('Wifi')).toBeOnTheScreen();
     expect(screen.getAllByTestId('venue-gallery-image').length).toBe(1);
   });
@@ -263,7 +263,8 @@ describe('VenueDetailsScreen', () => {
       isLoading: false,
     });
     renderWithProviders(<VenueDetailsScreen />);
-    expect(screen.getByTestId('venue-address')).toHaveTextContent('Address not provided');
+    expect(screen.queryByTestId('venue-info-card')).toBeNull();
+    expect(screen.queryByTestId('venue-offers')).toBeNull();
     expect(screen.queryAllByTestId('venue-gallery-image').length).toBe(0);
   });
 

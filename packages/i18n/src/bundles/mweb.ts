@@ -379,7 +379,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       previousPods: { title: 'Previous pods' },
       happeningNearby: { title: 'Happening nearby' },
       search: { title: 'Search' },
-      podOrdering: { title: 'How pods are ordered' },
+      podOrdering: { title: 'What you see first' },
+      howToBook: { title: 'How to book a pod' },
       saved: { title: 'Saved' },
       contacts: { title: 'Your Contacts on Duncit' },
       clubs: { title: 'Clubs' },
@@ -465,6 +466,22 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       deleteYourAccount: 'Delete your account?',
       discardUnsavedChanges: 'Discard unsaved changes?',
       editProfile: 'Edit profile',
+      // Profile settings as grouped rows.
+      editShort: 'Edit',
+      groupDetails: 'Your details',
+      groupAccount: 'Account',
+      groupSecurity: 'Security and data',
+      profileComplete: 'Profile {percent}% complete',
+      finishProfile: 'Finish',
+      verified: 'Verified',
+      healthGood: 'Good',
+      healthFair: 'Fair',
+      healthAttention: 'Needs attention',
+      privateProfile: 'Private profile',
+      privateProfileHint: 'Only followers see your posts and status',
+      connectedHint: 'Google and email sign-in',
+      securityTitle: 'Security',
+      securityHint: 'Password and account deletion',
       emailVerificationOtp: 'Email verification OTP',
       invalidOtp: 'Invalid OTP',
       keepEditing: 'Keep editing',
@@ -1011,10 +1028,50 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         otpInvalid: 'Enter the 6 digit OTP',
       },
     },
+    // The "How to book a pod" page (howToBook in @duncit/utils). The answers must match the booking rules.
+    howToBook: {
+      title: 'How to book a pod',
+      pickTitle: 'Pick a pod',
+      pickText: 'Check the date, place and spots left',
+      bookTitle: 'Book your spot',
+      bookText: 'Pay for the seats you want. A free pod is one seat, with nothing to pay',
+      ticketTitle: 'Get your ticket',
+      ticketText: 'Find it any time in Pod History',
+      enjoyTitle: 'Show up and enjoy',
+      enjoyText: 'Show your ticket at the venue',
+      questions: 'Common questions',
+      cancelQuestion: 'Can I cancel my booking?',
+      cancelAnswer:
+        'Yes, until the pod starts. On a paid pod use Backout: the refund comes only if someone fills your spot, after a deduction. On a free pod use Cancel Spot.',
+      friendQuestion: 'Can I bring a friend?',
+      friendAnswer:
+        'On a paid pod, choose more than one seat when you book: you cannot add seats to the same booking later. A free pod is one seat each, so your friend books their own.',
+    },
     // What decides the order of each list (podOrderingSections in @duncit/utils). It must match the code that sorts them.
     podOrdering: {
-      title: 'How pods are ordered',
-      intro: 'This is what decides what you see first. In each list, the main reason comes first.',
+      title: 'What you see first',
+      intro: 'Every list has one main reason. Tap a list to see it.',
+      // The bottom sheet behind the ⓘ beside a list's title (podOrderingQuick).
+      quick: {
+        whyPods: 'Why these pods first?',
+        whyResults: 'Why these results first?',
+        whyProducts: 'Why these products first?',
+        cityTitle: 'Your city and filters',
+        cityUpcoming: 'Only upcoming pods that match them',
+        cityPast: 'Only past pods that match them',
+        soonestTitle: 'Soonest first',
+        soonestText: 'The pod that starts earliest is on top',
+        latestTitle: 'Latest first',
+        latestText: 'The pod that ran most recently is on top',
+        adsTitle: 'Ads never jump the line',
+        adsText: 'They are marked Sponsored, in their own places',
+        weekTitle: 'Pods this week first',
+        followersTitle: 'Then followers',
+        tieTitle: 'When it is a tie',
+        matchTitle: 'Matches your filters',
+        nameTitle: 'A to Z',
+        seeAll: 'See how every list works',
+      },
       pods: 'Pods on Home and Happening nearby',
       podsMatch: 'We show upcoming pods that match your city, category and filters.',
       podsSoonest: 'The pod that starts soonest comes first. Happening nearby shows only the coming days.',
@@ -1035,7 +1092,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       shop: 'Pod Shop',
       shopMatch: 'We show products that match your filters and can be delivered to your pincode. Products out of stock are hidden unless you ask for them.',
       shopName: 'Products are listed by name, from A to Z, unless you sort by price.',
-      ads: 'Ads',
+      ads: 'Ads are always marked',
       adsApart: 'Paid ads are marked “Sponsored” and have their own places. Paying for an ad does not move a pod or product up these lists.',
     },
     home: {
@@ -1056,8 +1113,10 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       liveNow: 'Live now',
       endsAt: 'Ends {time}',
       clubsNearYou: 'Clubs near you',
-      // Under a club card's two pods: opens the club, which has the rest.
-      clubMorePods: 'Open club for more pods',
+      // Under a club card's two pods, only when the club has more: says how many
+      // and opens the club, which has them.
+      clubMorePodsOne: '1 more pod',
+      clubMorePodsMany: '{count} more pods',
       clubYouMayLike: 'A club you may like',
       doMore: 'Do more on Duncit',
       previousPodsTitle: 'Previous Pods',
@@ -4255,6 +4314,13 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         one: '{count} pod',
         other: '{count} pods',
       },
+      // The Venues list: the heading over the cards and a card's seat count.
+      upTo: 'Up to {capacity}',
+      inCity: 'Venues in {city}',
+      venueCount: {
+        one: '{count} venue',
+        other: '{count} venues',
+      },
     },
     // "Normal Pod or Auto Pod?" — the same question the portals ask under
     // shell.podKind, word-for-word (rule 27: mWeb and native share this).
@@ -4404,6 +4470,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // The potential-earnings calculator each queue card can open. The venue's
       // lists its spaces and prices each one itself; the host's runs the same
       // Step 4 waterfall Create a Pod does.
+      viewDetails: 'View details',
       viewEarningsCta: 'View Potential Earnings',
       earningsTitle: 'Potential Earnings',
       earningsSpacesHint:
@@ -4603,6 +4670,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       editMessage: 'Edit message',
       edited: 'Edited',
       deleteFailed: 'Could not delete this message. Please try again.',
+      connectionLost: 'Chat is not connected. Trying again…',
       sendFailed: 'Could not send your message. Please try again.',
       reactFailed: 'Could not add your reaction. Please try again.',
       reportMessage: 'Report message',
@@ -4615,6 +4683,9 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // Day separators in the room, WhatsApp-style; older days use the admin date format.
       today: 'Today',
       yesterday: 'Yesterday',
+      // Under the room's name in the header.
+      clubHint: 'Club chat · tap to open club',
+      podHint: 'Pod chat · tap to open pod',
       // The pill over the composer when messages arrive while the reader is scrolled up.
       newMessages: {
         one: '{count} new message',
@@ -4681,6 +4752,32 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       faqs: 'FAQs',
       clubAdmins: 'Club Admins',
       happeningSoon: 'Happening soon',
+      // The tabbed club page: the info card, the underline tabs and the bar under it.
+      tabPods: 'Pods',
+      tabMoments: 'Moments',
+      tabAbout: 'About',
+      whereWeMeet: 'Where we meet',
+      locating: 'Locating…',
+      showOnMap: 'Show {name} on the map',
+      connect: 'Connect',
+      clubChat: 'Club chat',
+      friendsTitle: 'Friends in this club',
+      meetsAt: {
+        one: 'Meets at {count} venue',
+        other: 'Meets at {count} venues',
+      },
+      members: {
+        one: '{count} member',
+        other: '{count} members',
+      },
+      friends: {
+        one: '{count} friend',
+        other: '{count} friends',
+      },
+      ratings: {
+        one: '{count} rating',
+        other: '{count} ratings',
+      },
     },
     clubDetailsPage: {
       moments: 'Moments',
@@ -4920,6 +5017,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       },
     },
     hostManage: {
+      yourHostingCategories: 'Your hosting categories',
       applyNow: 'Apply Now',
       create: 'Create',
       cancelPod: 'Cancel pod',
@@ -5415,6 +5513,19 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       openAccountSettings: 'Open account settings',
       uploadPetPhoto: 'Upload pet photo',
       profileSections: 'Profile sections',
+      screenTitle: 'Profile',
+      loadError: 'Could not load your profile.',
+      shortcutHosting: 'Hosting',
+      shortcutVenue: 'Venue',
+      shortcutPet: 'Pet',
+      upcomingCount: 'Upcoming {count}',
+      pastCount: 'Past {count}',
+      pastPods: 'Past',
+      noUpcomingPods: 'No upcoming pods.',
+      noPastPods: 'No past pods yet.',
+      seatsOf: '{taken} of {total} seats',
+      seatsJoined: '{count} joined',
+      podHostedBy: 'Hosted by {names}',
       tabPosts: 'Posts',
       tabTheirPods: 'Their Pods',
       tabMyPods: 'My Pods',
@@ -5566,6 +5677,10 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       sectionExplore: 'Explore & Community',
       sectionWork: 'Work & Earnings',
       sectionLoyalty: 'Loyalty',
+      // The closed Loyalty card cycles through these.
+      loyaltyRefer: 'Refer a friend, get {coins} Duncit Coins',
+      loyaltyFriend: 'Your friend gets {coins} coins too',
+      loyaltyGift: 'Gift cards from {amount}',
       sectionShopping: 'Shopping & Orders',
       sectionAccount: 'Account & Preferences',
       sectionSupport: 'Support & Legal',
@@ -5832,6 +5947,21 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       venueUnavailable: 'This venue link may be unavailable or the venue may not be approved yet.',
       linkCopied: 'Venue link copied',
       copyUnavailable: 'Copy is unavailable in this browser',
+      map: 'Map',
+      directions: 'Directions',
+      upTo: 'Up to {capacity} people',
+      podsComing: {
+        one: '{count} pod coming up',
+        other: '{count} pods coming up',
+      },
+      fullMenu: 'Full menu',
+      orderFood: 'Order food',
+      offers: 'What this place offers',
+      showAll: 'Show all {count}',
+      showLess: 'Show less',
+      seeAllPhotos: 'See all {count}',
+      hostingTitle: 'Hosting here?',
+      hostingHint: 'See venue fees and minimum guests',
     },
     venueEarnings: {
       earnings: 'Earnings',
@@ -6372,7 +6502,9 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       ecomm: 'Brand Studio',
       club: 'Club Admin',
       switchTo: 'Switch to {mode}',
-      // The sidebar's list of studios, under the profile.
+      // The sidebar's "Using Duncit as" list, under the profile.
+      heading: 'Using Duncit as',
+      userHint: 'Explore and join pods',
       hostHint: 'Your pods, guests and earnings',
       venueHint: 'Requests, slots and earnings',
       ecommHint: 'Products and orders',

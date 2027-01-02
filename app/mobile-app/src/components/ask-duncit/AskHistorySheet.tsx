@@ -1,17 +1,20 @@
 import { useState } from 'react';
-import { TextInput } from 'react-native';
-import { Spinner, Text, XStack, YStack } from 'tamagui';
-import { roleLabelKey } from '@duncit/utils';
+import { Modal, ScrollView } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Text, XStack, YStack } from 'tamagui';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
-import { DuncitButton } from '@/components/DuncitButton';
-import { DuncitDialog } from '@/components/DuncitDialog';
-import { useThemeColors } from '@/hooks/useThemeColors';
+import { ModalThemeScope } from '@/components/ModalThemeScope';
+import { PillTabs } from '@/components/PillTabs';
 import { useTranslation } from '@/hooks/useTranslation';
-import { formatDateTime } from '@/utils/date-format';
 import { fireAndForget } from '@/utils/fire-and-forget';
-import { AskIconButton } from './AskIconButton';
+import { AskBackButton } from './AskBackButton';
+import { AskGround } from './AskGround';
+import { AskHistoryChats } from './AskHistoryChats';
+import { AskHistoryMemory } from './AskHistoryMemory';
 import { useAskHistory, type AskConversationItem } from './useAskHistory';
+
+type HistoryTab = 'chats' | 'memory';
 
 interface Props {
   open: boolean;
@@ -22,7 +25,7 @@ interface Props {
   onDeletedActive: () => void;
 }
 
-/** Chat history and memory — the Tamagui twin of mWeb's HistoryDrawer. */
+/** Chat history and memory, on a screen of their own — the Tamagui twin of mWeb's HistoryDrawer. */
 export function AskHistorySheet({
   open,
   activeId,
@@ -32,7 +35,8 @@ export function AskHistorySheet({
   onDeletedActive,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { muted, color: ink } = useThemeColors();
+  const insets = useSafeAreaInsets();
+  const [tab, setTab] = useState<HistoryTab>('chats');
   const [search, setSearch] = useState('');
   const [deleting, setDeleting] = useState<AskConversationItem | null>(null);
   const [error, setError] = useState(false);
@@ -50,115 +54,90 @@ export function AskHistorySheet({
     }
   };
 
+  const shownTab = showMemory ? tab : 'chats';
+  const tabs = [
+    {
+      key: 'chats' as const,
+      labelKey: 'askDuncit.history.chatsTab',
+      suffix: `${history.items.length}${history.hasMore ? '+' : ''}`,
+    },
+    {
+      key: 'memory' as const,
+      labelKey: 'askDuncit.history.memoryTab',
+      suffix: String(history.facts.length),
+    },
+  ];
+
   return (
-    <DuncitDialog
-      open={open}
-      onClose={onClose}
-      testID="ask-duncit-history"
-      title={t('askDuncit.history.title')}
-      closeLabel={t('askDuncit.close')}
-      variant="sheet"
+    <Modal
+      visible={open}
+      animationType="slide"
+      onRequestClose={onClose}
+      supportedOrientations={['portrait', 'landscape']}
     >
-      <YStack gap={10}>
+      <ModalThemeScope>
         <YStack
-          borderWidth={1}
-          borderColor="$inputBorder"
-          borderRadius={12}
-          paddingHorizontal={12}
-          paddingVertical={8}
+          flex={1}
+          testID="ask-duncit-history"
+          backgroundColor="$background"
+          paddingTop={insets.top}
+          onAccessibilityEscape={onClose}
         >
-          <TextInput
-            value={search}
-            onChangeText={setSearch}
-            placeholder={t('askDuncit.history.search')}
-            placeholderTextColor={muted}
-            accessibilityLabel={t('askDuncit.history.search')}
-            style={{ color: ink, fontSize: 15 }}
-          />
-        </YStack>
-        {history.loading && !history.items.length && <Spinner size="small" />}
-        {(error || history.failed) && (
-          <Text fontSize={13} color="$danger" role="alert">
-            {t('askDuncit.errors.INTERNAL')}
-          </Text>
-        )}
-        {!history.loading && !history.items.length && (
-          <Text fontSize={13} color="$muted">
-            {t('askDuncit.history.empty')}
-          </Text>
-        )}
-        {history.items.map((item) => (
-          <XStack
-            key={item.id}
-            alignItems="center"
-            gap={8}
-            padding={8}
-            borderRadius={10}
-            backgroundColor={item.id === activeId ? '$soft' : 'transparent'}
-            role="button"
-            tabIndex={0}
-            onPress={() => onOpenConversation(item.id)}
-          >
-            <YStack flex={1} minWidth={0}>
-              <Text fontSize={14} fontWeight="600" color="$color" numberOfLines={1}>
-                {item.title || t('askDuncit.history.untitled')}
-              </Text>
-              <Text fontSize={12} color="$muted" numberOfLines={1}>
-                {`${t(roleLabelKey(item.role_key))}${item.last_message_at ? ` · ${formatDateTime(item.last_message_at)}` : ''}`}
-              </Text>
-            </YStack>
-            <AskIconButton
-              icon="delete-outline"
-              size={18}
-              label={t('askDuncit.history.delete')}
-              onPress={() => setDeleting(item)}
-            />
-          </XStack>
-        ))}
-        {history.hasMore && (
-          <DuncitButton
-            size="sm"
-            variant="ghost"
-            tone="neutral"
-            label={t('askDuncit.history.more')}
-            onPress={history.loadMore}
-          />
-        )}
-        {showMemory && (
-          <YStack gap={6} borderTopWidth={1} borderColor="$borderColor" paddingTop={10}>
-            <Text fontSize={14} fontWeight="700" color="$color">
-              {t('askDuncit.memory.title')}
+          <AskGround />
+          <XStack alignItems="center" gap={12} paddingHorizontal={16} paddingVertical={12}>
+            <AskBackButton onPress={onClose} />
+            <Text flex={1} fontSize={20} fontWeight="700" color="$color" role="heading">
+              {t('askDuncit.history.title')}
             </Text>
-            {!history.facts.length && (
-              <Text fontSize={12} color="$muted">
-                {t('askDuncit.memory.empty')}
+          </XStack>
+          {showMemory && (
+            <PillTabs
+              tabs={tabs}
+              value={tab}
+              onChange={setTab}
+              ariaLabel={t('askDuncit.history.title')}
+              testIDPrefix="ask-duncit-history-tab"
+            />
+          )}
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={{ padding: 16, paddingBottom: 16 + insets.bottom, gap: 8 }}
+          >
+            {(error || history.failed) && (
+              <Text fontSize={13} color="$danger" role="alert">
+                {t('askDuncit.errors.INTERNAL')}
               </Text>
             )}
-            {history.facts.map((fact) => (
-              <XStack key={fact.id} alignItems="center" gap={8}>
-                <Text flex={1} fontSize={14} color="$color">
-                  {fact.text}
-                </Text>
-                <AskIconButton
-                  icon="delete-outline"
-                  size={18}
-                  label={t('askDuncit.memory.forget')}
-                  onPress={() => fireAndForget(history.forget(fact.id))}
-                />
-              </XStack>
-            ))}
-          </YStack>
-        )}
-      </YStack>
-      <ConfirmDialog
-        open={Boolean(deleting)}
-        title={t('askDuncit.history.deleteTitle')}
-        message={deleting?.title}
-        confirmLabel={t('askDuncit.history.delete')}
-        destructive
-        onConfirm={() => fireAndForget(confirmDelete())}
-        onCancel={() => setDeleting(null)}
-      />
-    </DuncitDialog>
+            {shownTab === 'chats' ? (
+              <AskHistoryChats
+                items={history.items}
+                loading={history.loading}
+                hasMore={history.hasMore}
+                activeId={activeId}
+                search={search}
+                onSearch={setSearch}
+                onOpen={onOpenConversation}
+                onDelete={setDeleting}
+                onMore={history.loadMore}
+              />
+            ) : (
+              <AskHistoryMemory
+                facts={history.facts}
+                onForget={(id) => fireAndForget(history.forget(id))}
+              />
+            )}
+          </ScrollView>
+        </YStack>
+        <ConfirmDialog
+          open={Boolean(deleting)}
+          title={t('askDuncit.history.deleteTitle')}
+          message={deleting?.title}
+          confirmLabel={t('askDuncit.history.delete')}
+          destructive
+          onConfirm={() => fireAndForget(confirmDelete())}
+          onCancel={() => setDeleting(null)}
+        />
+      </ModalThemeScope>
+    </Modal>
   );
 }

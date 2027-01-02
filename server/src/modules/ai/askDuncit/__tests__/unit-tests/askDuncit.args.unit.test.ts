@@ -5,8 +5,37 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { JsonSchema } from '@microservices/mcp/catalog/json-schema';
-import { isEmptyValue, personMessage, pruneEmptyArgs } from '../../mcp/askDuncit.args';
+import { isEmptyValue, nestDottedArgs, personMessage, pruneEmptyArgs } from '../../mcp/askDuncit.args';
 import { POD_DRAFT_STEPPER } from '../../mcp/askDuncit.podDraft';
+
+describe('nestDottedArgs', () => {
+  const schema: JsonSchema = { type: 'object', properties: { id: { type: 'string' }, input: { type: 'object' }, 'filter.name': { type: 'string' } } };
+
+  it('puts dotted names back as the object they mean', () => {
+    expect(nestDottedArgs({ 'input.first_name': 'Suryansh', 'input.last_name': 'Sharma' }, schema)).toEqual({
+      input: { first_name: 'Suryansh', last_name: 'Sharma' },
+    });
+  });
+
+  it('builds deeper levels and keeps what was already sent as an object', () => {
+    const args = { input: { bio: 'Hi' }, 'input.address.city': 'Lucknow', 'input.address.pin': '226010' };
+    expect(nestDottedArgs(args, schema)).toEqual({ input: { bio: 'Hi', address: { city: 'Lucknow', pin: '226010' } } });
+  });
+
+  it('merges an object that arrives after its dotted fields', () => {
+    expect(nestDottedArgs({ 'input.first_name': 'A', input: { bio: 'B' } }, schema)).toEqual({ input: { first_name: 'A', bio: 'B' } });
+  });
+
+  it('leaves a declared parameter, an unknown root and unsafe or empty parts for the validator', () => {
+    const args = { 'filter.name': 'x', 'other.name': 'y', 'input.__proto__.admin': true, 'input.': 'z', id: 'p1' };
+    expect(nestDottedArgs(args, schema)).toEqual(args);
+    expect(({} as { admin?: boolean }).admin).toBeUndefined();
+  });
+
+  it('changes nothing when the tool takes no parameters', () => {
+    expect(nestDottedArgs({ 'input.a': 1 }, undefined)).toEqual({ 'input.a': 1 });
+  });
+});
 
 describe('isEmptyValue', () => {
   it.each([[''], ['   '], [[]], [{}]])('reads %p as not given', (value) => {

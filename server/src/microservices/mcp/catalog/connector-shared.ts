@@ -301,9 +301,11 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'ecomm-portal',
-    // Store locations are filled with AI.
+    // Store locations are filled with AI, and the console lists who signed up
+    // for the newsletter on the store (the query lives with the website's).
     new Set([
       'MUTATION:aiFillLocationAreas',
+      'QUERY:storeNewsletterSubscribersTable',
     ]),
   ],
   [

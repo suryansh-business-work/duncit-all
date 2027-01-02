@@ -22,7 +22,7 @@ jest.mock('@/components/profile/ProfileAvatar', () => {
 });
 
 describe('AccountProfileHeader fallbacks', () => {
-  it('renders the initial, no status chip and no photo', () => {
+  it('renders the initial fallback and no status', () => {
     renderWithProviders(
       <AccountProfileHeader
         me={
@@ -37,7 +37,6 @@ describe('AccountProfileHeader fallbacks', () => {
           } as never
         }
         onEdit={jest.fn()}
-        onLogout={jest.fn()}
       />,
     );
     expect(screen.getByText('U')).toBeOnTheScreen(); // first_name?.[0] ?? 'U'

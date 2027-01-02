@@ -35,13 +35,13 @@ interface PodScope {
   club_id?: string | null;
 }
 
-export async function rankPodsForViewer<T extends InterestPod>(
+export async function rankPodsForViewer<T extends InterestPod | null>(
   ctx: GraphQLContext,
   filter: PodScope | null | undefined,
   rows: T[]
 ): Promise<T[]> {
   if (filter?.host_user_id || filter?.venue_id || filter?.club_id) return rows;
   if (!(await viewerInterests(ctx))) return rows;
-  const matches = await Promise.all(rows.map((pod) => podMatchesViewer(ctx, pod)));
+  const matches = await Promise.all(rows.map(async (pod) => (pod ? podMatchesViewer(ctx, pod) : false)));
   return matchedFirst(rows, (_pod, index) => matches[index]);
 }

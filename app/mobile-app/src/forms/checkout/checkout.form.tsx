@@ -69,6 +69,8 @@ export interface CheckoutFormProps {
   sheets?: boolean;
   /** What paying agrees to, said under the Pay button. */
   payNote?: string;
+  /** Off where the foot promises no emailed invoice (the gift card checkout). */
+  receiptNote?: boolean;
   /** Pay is pinned under a screen that keeps its contact fields on the page
    * (the gift card checkout); `sheets` pins it by itself. */
   pinPay?: boolean;
@@ -96,6 +98,7 @@ export function CheckoutForm({
   shipsParcel = false,
   sheets = false,
   payNote,
+  receiptNote = true,
   pinPay = false,
   onSubmit,
 }: Readonly<CheckoutFormProps>) {
@@ -179,8 +182,9 @@ export function CheckoutForm({
             () => showFirstErrorSoon(errorLines),
           )}
           note={[
-            dummyMode ? t('mweb.checkout.dummyGatewayNote') : t('mweb.checkout.razorpayNote'),
             payNote,
+            dummyMode ? t('mweb.checkout.dummyGatewayNote') : t('mweb.checkout.razorpayNote'),
+            receiptNote ? t('mweb.checkout.receiptNote') : null,
           ]
             .filter(Boolean)
             .join(' ')}

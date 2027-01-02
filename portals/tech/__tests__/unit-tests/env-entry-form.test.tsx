@@ -49,6 +49,16 @@ describe('EnvEntryForm', () => {
     expect(screen.getByText('New ImageKit entry')).toBeDefined();
   });
 
+  it('says what the default and active switches do', () => {
+    render(<EnvEntryForm open def={imagekitDef} initial={entry} onSubmit={vi.fn()} onClose={vi.fn()} />);
+    expect(screen.getByRole('switch', { name: 'Default' })).toHaveAccessibleDescription(
+      'The entry used for this category. Choosing it takes the default off the others.',
+    );
+    expect(screen.getByRole('switch', { name: 'Active' })).toHaveAccessibleDescription(
+      'An inactive entry is kept but never used.',
+    );
+  });
+
   it('fires the test handler when editing', () => {
     const onTest = vi.fn();
     render(<EnvEntryForm open def={imagekitDef} initial={entry} onSubmit={vi.fn()} onClose={vi.fn()} onTest={onTest} />);

@@ -1050,6 +1050,7 @@ export const TECH_BUNDLE: NestedCatalogue = {
       scheduleHint:
         'The workflow has no schedule of its own — this is the only thing that starts a scheduled run. The time is your platform timezone, not the server’s UTC.',
       scheduleEnabled: 'Run the suite on a schedule',
+      scheduleEnabledHint: 'Off: no run starts on its own. You can still start one by hand.',
       scheduleOff: 'The schedule is off. The suite only runs when somebody starts it.',
       nextRunAt: 'Next run {when}.',
       frequency: 'How often',
@@ -1421,6 +1422,7 @@ export const TECH_BUNDLE: NestedCatalogue = {
     },
     environment: {
       active: 'Active',
+      activeHint: 'An inactive entry is kept but never used.',
       allCategories: 'All categories',
       apiDocs: 'API documentation',
       appTabsLabel: 'Settings for each app',
@@ -1484,6 +1486,7 @@ export const TECH_BUNDLE: NestedCatalogue = {
       callNow: 'Call now',
       countryCodeNumberDigitsOnly: 'Country code + number, digits only',
       default: 'Default',
+      defaultHint: 'The entry used for this category. Choosing it takes the default off the others.',
       deleteEntry: 'Delete entry',
       download: 'Download',
       eG101: 'e.g. 101',

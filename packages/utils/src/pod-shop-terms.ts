@@ -11,6 +11,8 @@ export interface PodShopTermsView {
   free_delivery_above?: number | null;
   country_of_origin?: string | null;
   importer_details?: string | null;
+  warranty_terms?: string | null;
+  return_shipping?: string | null;
   seller?: {
     business_name?: string | null;
     address?: string | null;
@@ -71,7 +73,7 @@ export interface PodShopDisclosureRow {
   value: string;
 }
 
-/** Seller, origin and Grievance Officer rows. Only what is on record; nothing is filled in. */
+/** Seller, origin, warranty, return shipping and Grievance Officer rows. Only what is on record; nothing is filled in. */
 export function podShopDisclosureRows(
   terms: PodShopTermsView | null | undefined,
   { t }: Pick<PodShopTermsFormat, 't'>,
@@ -87,6 +89,8 @@ export function podShopDisclosureRows(
     ['website', seller?.website],
     ['countryOfOrigin', terms.country_of_origin],
     ['importer', terms.importer_details],
+    ['warranty', terms.warranty_terms],
+    ['returnShipping', terms.return_shipping],
     ['grievanceOfficer', officer ? joined([officer.name, officer.designation, officer.email, officer.phone, officer.address]) : ''],
   ];
   return values.flatMap(([key, value]) => {

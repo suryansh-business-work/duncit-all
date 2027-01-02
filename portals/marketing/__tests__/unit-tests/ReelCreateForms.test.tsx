@@ -145,6 +145,8 @@ describe('ReelSubtitlesForm', () => {
     const onSubmit = vi.fn();
     const { container } = renderWithProviders(<ReelSubtitlesForm sources={sources} languages={LANGUAGES} defaultLanguage="en-IN" submitting={false} onSubmit={onSubmit} />);
     await enabled('reel-subtitles-submit');
+    expect(screen.getByText('The sound the subtitles are written from.')).toBeInTheDocument();
+    expect(screen.getByText('The language spoken in that sound.')).toBeInTheDocument();
     pick(container, 'asset_id', 'v1');
     fireEvent.submit(screen.getByTestId('reel-subtitles-form'));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ asset_id: 'v1', language: 'en-IN' }));

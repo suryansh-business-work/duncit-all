@@ -5,6 +5,7 @@ import { useTranslation } from '../../../i18n/useTranslation';
 import { SURFACE_SX } from '../../../theme';
 import type { BookingPayment } from '../queries';
 import { AMOUNT_SX } from '../../../utils/lineSx';
+import RollingNumber from '../../../components/motion/RollingNumber';
 
 function Line({ label, value, strong = false }: Readonly<{ label: string; value: string; strong?: boolean }>) {
   return (
@@ -18,7 +19,10 @@ function Line({ label, value, strong = false }: Readonly<{ label: string; value:
       >
         {label}
       </Typography>
-      <Typography sx={{ ...AMOUNT_SX, fontSize: 15, fontWeight: 700 }}>{value}</Typography>
+      <Typography sx={{ ...AMOUNT_SX, fontSize: 15, fontWeight: 700 }}>
+        {/* Only the paid total is strong: its digits roll. */}
+        {strong ? <RollingNumber value={value} /> : value}
+      </Typography>
     </Stack>
   );
 }

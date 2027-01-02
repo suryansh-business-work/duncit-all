@@ -389,6 +389,7 @@ describe('the workflow itself', () => {
     fireEvent.change(screen.getByRole('textbox', { name: 'Key' }), { target: { value: 'post count' } });
     fireEvent.change(screen.getByRole('textbox', { name: 'Label' }), { target: { value: 'How many posts' } });
     fireEvent.change(screen.getByRole('textbox', { name: 'Value when none is given' }), { target: { value: '7' } });
+    expect(screen.getByRole('switch', { name: 'Required' })).toHaveAccessibleDescription('A run cannot start while this has no value.');
     fireEvent.click(screen.getByRole('switch', { name: 'Required' }));
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Type' }));
     fireEvent.click(await screen.findByRole('option', { name: 'Choice' }));

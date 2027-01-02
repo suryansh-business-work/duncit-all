@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 
 import FaqSearch from '../FaqSearch';
@@ -377,6 +377,22 @@ describe('GrievancePage', () => {
     expect(screen.getByTestId('grievance-company')).toHaveTextContent('Duncit Co');
     expect(screen.getByTestId('my-grievance-GRV-9')).toHaveTextContent('Done');
     expect(screen.getByTestId('grievance-helpline')).toHaveTextContent('1915');
+  });
+
+  it('publishes the dark-pattern certificate only while the audit is current', () => {
+    h.useMutation.mockReturnValue([vi.fn(), { loading: false }]);
+    const audit = { audited_on: '2026-12-31', certified_by: 'Asha Rao', current: true };
+    company = { legalInfo: { legal_name: 'Duncit Co', dark_pattern_audit: audit } };
+    queries(undefined, undefined);
+    inRouter(<GrievancePage />);
+    const certificate = screen.getByTestId('grievance-audit');
+    expect(certificate).toHaveTextContent('Dark-pattern self-audit certificate');
+    expect(certificate).toHaveTextContent('Duncit Co was audited for dark patterns on');
+    expect(certificate).toHaveTextContent('Certified by Asha Rao');
+    cleanup();
+    company = { legalInfo: { legal_name: 'Duncit Co', dark_pattern_audit: { ...audit, current: false } } };
+    inRouter(<GrievancePage />);
+    expect(screen.queryByTestId('grievance-audit')).toBeNull();
   });
 
   it('prefills from the signed-in account and tolerates missing ticket data', () => {

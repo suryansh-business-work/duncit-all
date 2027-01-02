@@ -1,11 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
-import { motion, semantic } from '@duncit/auth-tokens';
+import { motion } from '@duncit/auth-tokens';
 
 import { useReduceMotion } from '@/hooks/useReduceMotion';
-
-const STROKE = { stroke: semantic.success, strokeWidth: 4, fill: 'none' } as const;
+import { useThemeColors } from '@/hooks/useThemeColors';
 
 interface Props {
   size: number;
@@ -14,12 +13,14 @@ interface Props {
 }
 
 /**
- * The success mark: the ring pops in, then the tick is drawn left to right. Only
+ * The success mark, in the theme's colour: the ring pops in, then the tick is drawn left to right. Only
  * transform and opacity move: the tick is uncovered by a window sliding one way
  * while its picture slides the other. mWeb twin: PaymentLottie's success check.
  */
 export function DrawnTick({ size, label }: Readonly<Props>) {
   const reduceMotion = useReduceMotion();
+  const { primary } = useThemeColors();
+  const stroke = { stroke: primary, strokeWidth: 4, fill: 'none' } as const;
   const ring = useRef(new Animated.Value(0)).current;
   const draw = useRef(new Animated.Value(0)).current;
 
@@ -57,7 +58,7 @@ export function DrawnTick({ size, label }: Readonly<Props>) {
     >
       <Animated.View style={[styles.layer, { opacity: ring, transform: [{ scale }] }]}>
         <Svg width={size} height={size} viewBox="0 0 60 60">
-          <Circle cx={30} cy={30} r={26} {...STROKE} />
+          <Circle cx={30} cy={30} r={26} {...stroke} />
         </Svg>
       </Animated.View>
       <View style={[styles.layer, styles.clip, box]}>
@@ -66,7 +67,7 @@ export function DrawnTick({ size, label }: Readonly<Props>) {
             <Svg width={size} height={size} viewBox="0 0 60 60">
               <Path
                 d="M18 31 L27 40 L43 22"
-                {...STROKE}
+                {...stroke}
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />

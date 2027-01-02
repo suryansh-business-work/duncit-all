@@ -300,6 +300,7 @@ describe('driving the browser', () => {
       fireEvent.click(button(name));
       await waitFor(() => expect(button(name)).toBeEnabled());
     }
+    expect(screen.getByText('A place inside the application that is open, such as /pods.')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Path'), { target: { value: '/pods' } });
     await waitFor(() => expect(button('Go')).toBeEnabled());
     fireEvent.click(button('Go'));

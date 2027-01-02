@@ -1,5 +1,5 @@
 import { Controller, type Control } from 'react-hook-form';
-import { FormControlLabel, Grid, MenuItem, Switch } from '@mui/material';
+import { Box, FormControlLabel, FormHelperText, Grid, MenuItem, Switch } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { RhfTextField } from '@duncit/forms';
 import { platformOptions, type AppPopupFormValues } from './app-popup.types';
@@ -38,7 +38,7 @@ export default function PopupScheduleFields({ control }: Readonly<Props>) {
                   fullWidth: true,
                   required: true,
                   error: !!fieldState.error,
-                  helperText: fieldState.error?.message ?? 'When the popup starts showing',
+                  helperText: fieldState.error?.message ?? t('marketing.appPopups.startsHint'),
                 }}}
             />
           )}
@@ -64,7 +64,7 @@ export default function PopupScheduleFields({ control }: Readonly<Props>) {
                   fullWidth: true,
                   required: true,
                   error: !!fieldState.error,
-                  helperText: fieldState.error?.message ?? 'It stops on its own after this',
+                  helperText: fieldState.error?.message ?? t('marketing.appPopups.endsHint'),
                 }}}
             />
           )}
@@ -82,7 +82,7 @@ export default function PopupScheduleFields({ control }: Readonly<Props>) {
           label={t('marketing.appPopups.targetPlatform')}
           select
           required
-          hint="Which app builds see it"
+          hint={t('marketing.appPopups.platformHint')}
         >
           {platformOptions(t).map((option) => (
             <MenuItem key={option.value} value={option.value}>
@@ -101,20 +101,26 @@ export default function PopupScheduleFields({ control }: Readonly<Props>) {
           control={control}
           name="enabled"
           render={({ field }) => (
-            <FormControlLabel
-              control={<Switch checked={field.value} onChange={field.onChange} />}
-              label={t('marketing.appPopups.enabled')}
-            />
+            <Box>
+              <FormControlLabel
+                control={<Switch checked={field.value} onChange={field.onChange} slotProps={{ input: { 'aria-describedby': 'app-popup-enabled-hint' } }} />}
+                label={t('marketing.appPopups.enabled')}
+              />
+              <FormHelperText id="app-popup-enabled-hint">{t('marketing.appPopups.enabledHint')}</FormHelperText>
+            </Box>
           )}
         />
         <Controller
           control={control}
           name="close_button_enabled"
           render={({ field }) => (
-            <FormControlLabel
-              control={<Switch checked={field.value} onChange={field.onChange} />}
-              label={t('marketing.appPopups.showCloseButton')}
-            />
+            <Box>
+              <FormControlLabel
+                control={<Switch checked={field.value} onChange={field.onChange} slotProps={{ input: { 'aria-describedby': 'app-popup-close-button-hint' } }} />}
+                label={t('marketing.appPopups.showCloseButton')}
+              />
+              <FormHelperText id="app-popup-close-button-hint">{t('marketing.appPopups.closeButtonHint')}</FormHelperText>
+            </Box>
           )}
         />
       </Grid>

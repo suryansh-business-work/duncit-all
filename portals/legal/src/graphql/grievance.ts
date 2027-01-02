@@ -71,6 +71,11 @@ export const GRIEVANCE_OFFICER = gql`
       business_address
       support_email
       support_phone
+      dark_pattern_audit {
+        audited_on
+        certified_by
+        current
+      }
       updated_at
     }
     grievanceOfficer {
@@ -95,6 +100,14 @@ export const SAVE_GRIEVANCE_OFFICER = gql`
 export const SAVE_LEGAL_INFO = gql`
   mutation SaveLegalInfo($input: LegalInfoInput!) {
     saveLegalInfo(input: $input) {
+      updated_at
+    }
+  }
+`;
+
+export const SAVE_DARK_PATTERN_AUDIT = gql`
+  mutation SaveDarkPatternAudit($input: DarkPatternAuditInput!) {
+    saveDarkPatternAudit(input: $input) {
       updated_at
     }
   }
@@ -130,7 +143,10 @@ export interface GrievanceTicket {
 
 /** The two published records, each edited by its own form. */
 export interface PublishedLegalDetails {
-  legalInfo: { updated_at: string | null };
+  legalInfo: {
+    updated_at: string | null;
+    dark_pattern_audit: { audited_on: string; certified_by: string; current: boolean };
+  };
   grievanceOfficer: { updated_at: string | null };
 }
 

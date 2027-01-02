@@ -13,6 +13,10 @@ const mockOrdering = { open: true, closed_product_ids: [] as string[] };
 jest.mock('@/hooks/useShopOrdering', () => ({ useShopOrdering: () => mockOrdering }));
 jest.mock('@/hooks/useProductCheckout', () => ({ useProductCheckout: jest.fn() }));
 jest.mock('@/hooks/useProductShippingQuote', () => ({ useProductShippingQuote: jest.fn() }));
+const mockProductGst = jest.fn();
+jest.mock('@/hooks/useCheckoutGst', () => ({
+  useProductCheckoutGst: (...args: unknown[]) => mockProductGst(...args),
+}));
 // The address picker + product-detail sheet both read via graphqlRequest.
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 jest.mock('@/services/cart', () => ({
@@ -159,6 +163,7 @@ beforeEach(() => {
     retry: jest.fn(),
   });
   mockedCheckout.mockReturnValue(baseHook());
+  mockProductGst.mockReturnValue(null);
   // Empty address book by default → the picker stays hidden.
   (graphqlRequest as jest.Mock).mockResolvedValue({ myAddresses: [] });
 });
@@ -197,8 +202,8 @@ describe('ProductCheckoutScreen', () => {
     // No pod sub-headers — products and pods are separate entities.
     expect(screen.queryByTestId('summary-pod-p1')).toBeNull();
     expect(screen.queryByTestId('summary-pod-p2')).toBeNull();
-    expect(screen.getByText('Alpha Tee × 2')).toBeOnTheScreen();
-    expect(screen.getByText('Beta Mug × 1')).toBeOnTheScreen();
+    expect(screen.getByText('Alpha Tee')).toBeOnTheScreen();
+    expect(screen.getByText('Beta Mug')).toBeOnTheScreen();
     // Each line has an info button that opens the product details.
     expect(screen.getByTestId('summary-info-p1:a')).toBeOnTheScreen();
     expect(screen.getByTestId('summary-info-p2:b')).toBeOnTheScreen();
@@ -289,8 +294,20 @@ describe('ProductCheckoutScreen', () => {
   it('renders the product-only summary (no pod ticket line)', () => {
     renderWithProviders(<ProductCheckoutScreen />);
     expect(screen.getByTestId('product-order-summary')).toBeOnTheScreen();
-    expect(screen.getByText('Alpha Tee × 2')).toBeOnTheScreen();
+    expect(screen.getByText('Alpha Tee')).toBeOnTheScreen();
     expect(screen.queryByText('Ticket price')).toBeNull();
+  });
+
+  it("shows the server's GST on the bill once Finance has shop rates on", () => {
+    mockProductGst.mockReturnValue({ gst_pct: 9.5, gst_amount: 17.35 });
+    renderWithProviders(<ProductCheckoutScreen />);
+    expect(mockProductGst).toHaveBeenCalledWith(
+      [expect.objectContaining({ product_id: 'a', quantity: 2 })],
+      0,
+      null,
+    );
+    expect(screen.getByText('GST (9.5%)')).toBeOnTheScreen();
+    expect(screen.getByText('₹17.35')).toBeOnTheScreen();
   });
 
   it('pays via the dummy engine, clears the whole cart and opens the orders history', async () => {
@@ -449,6 +466,7 @@ describe('ProductCheckoutScreen', () => {
             charge: 60,
             quoted: true,
             free: false,
+            etd: '',
           },
         ],
       },

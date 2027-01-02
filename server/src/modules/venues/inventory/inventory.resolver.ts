@@ -201,6 +201,8 @@ export const inventoryResolvers = {
         return_window_days?: number | null;
         country_of_origin?: string | null;
         importer_details?: string | null;
+        warranty_terms?: string | null;
+        return_shipping?: string | null;
       },
       ctx: GraphQLContext
     ) => {
@@ -211,7 +213,12 @@ export const inventoryResolvers = {
         args.notify_low_stock,
         ctx.user,
         args.return_window_days,
-        { country_of_origin: args.country_of_origin, importer_details: args.importer_details }
+        {
+          country_of_origin: args.country_of_origin,
+          importer_details: args.importer_details,
+          warranty_terms: args.warranty_terms,
+          return_shipping: args.return_shipping,
+        }
       );
     },
     deleteMyProductListing: async (_p: unknown, args: { product_doc_id: string }, ctx: GraphQLContext) => {

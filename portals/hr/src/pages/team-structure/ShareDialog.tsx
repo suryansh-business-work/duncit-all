@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import {
-  Alert, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, List, ListItem, ListItemText, Stack, Switch, TextField,
+  Alert, Box, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, FormHelperText, List, ListItem, ListItemText, Stack, Switch, TextField,
 } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
@@ -64,16 +64,22 @@ export default function ShareDialog({ structureId, open, onClose }: Readonly<{ s
       <DialogTitle id="team-share-title">{t('hr.teamStructure.share.title')}</DialogTitle>
       <DialogContent>
         <Stack spacing={2} sx={{ pt: 1 }}>
-          <TextField size="small" label={t('hr.teamStructure.share.label')} value={label} onChange={(e) => setLabel(e.target.value)} />
-          <DatePicker label={t('hr.teamStructure.share.expires')} value={expires} onChange={setExpires} disablePast slotProps={{ textField: { size: 'small' }, field: { clearable: true } }} />
-          <FormControlLabel
-            control={<Switch checked={showSalary} onChange={(e) => setShowSalary(e.target.checked)} />}
-            label={t('hr.teamStructure.share.showSalary')}
-          />
-          <FormControlLabel
-            control={<Switch checked={showKpiKra} onChange={(e) => setShowKpiKra(e.target.checked)} />}
-            label={t('hr.teamStructure.share.showKpiKra')}
-          />
+          <TextField size="small" label={t('hr.teamStructure.share.label')} helperText={t('hr.teamStructure.share.labelHint')} value={label} onChange={(e) => setLabel(e.target.value)} />
+          <DatePicker label={t('hr.teamStructure.share.expires')} value={expires} onChange={setExpires} disablePast slotProps={{ textField: { size: 'small', helperText: t('hr.teamStructure.share.expiresHint') }, field: { clearable: true } }} />
+          <Box>
+            <FormControlLabel
+              control={<Switch checked={showSalary} onChange={(e) => setShowSalary(e.target.checked)} slotProps={{ input: { 'aria-describedby': 'team-share-showSalary-hint' } }} />}
+              label={t('hr.teamStructure.share.showSalary')}
+            />
+            <FormHelperText id="team-share-showSalary-hint">{t('hr.teamStructure.share.showSalaryHint')}</FormHelperText>
+          </Box>
+          <Box>
+            <FormControlLabel
+              control={<Switch checked={showKpiKra} onChange={(e) => setShowKpiKra(e.target.checked)} slotProps={{ input: { 'aria-describedby': 'team-share-showKpiKra-hint' } }} />}
+              label={t('hr.teamStructure.share.showKpiKra')}
+            />
+            <FormHelperText id="team-share-showKpiKra-hint">{t('hr.teamStructure.share.showKpiKraHint')}</FormHelperText>
+          </Box>
           {showSalary && <Alert severity="warning">{t('hr.teamStructure.share.salaryWarning')}</Alert>}
           <DuncitButton variant="contained" disabled={creating} onClick={onCreate}>{t('hr.teamStructure.share.create')}</DuncitButton>
           {shares.length === 0 && <Alert severity="info">{t('hr.teamStructure.share.none')}</Alert>}

@@ -43,7 +43,7 @@ export function SavedAddressPicker({ onPick }: Readonly<Props>) {
       />
       <SummaryNavRow
         testID="checkout-address-field"
-        icon="home-work"
+        icon="location-on"
         title={t('mweb.checkout.chooseAddress')}
         onPress={() => setOpen(true)}
       />

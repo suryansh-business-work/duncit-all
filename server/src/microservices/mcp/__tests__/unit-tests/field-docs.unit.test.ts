@@ -13,6 +13,8 @@ import { createCouponSchema } from '@modules/finance/coupon/coupon.validator';
 import { sendTimedOfferSchema } from '@modules/finance/coupon/timedOffer.validator';
 import { cleanDecision } from '@modules/venues/hostVenue/hostVenue.decision';
 import { cleanHostVenue } from '@modules/venues/hostVenue/hostVenue.input';
+import { checkedIssue } from '@modules/support/ticket/ticket.orderItem';
+import { ORDER_ITEM_ISSUE_LIMITS } from '@modules/support/ticket/ticket.orderItem.model';
 import { getCatalog, registerCatalogSource } from '../../catalog/catalog';
 import { FIELD_DOCS, fieldDocOf, missingPaths, withFieldDoc } from '../../catalog/field-docs';
 import type { JsonSchema, ToolInputSchema } from '../../catalog/json-schema';
@@ -342,5 +344,38 @@ describe('the studio splash', () => {
 
   it('takes only an image or a video', () => {
     expect(save({ splash_type: 'GIF', splash_fold_type: '' })).toEqual(['blank:input.splash_fold_type', 'enum:input.splash_type']);
+  });
+});
+
+describe('a studio login background', () => {
+  const background = {
+    login_background_image_enabled: true,
+    login_background_image_url: 'https://cdn.duncit.com/login.jpg',
+    login_background_video_enabled: false,
+    login_background_video_url: '',
+  };
+
+  it('can be saved with no video, which is how it is cleared', () => {
+    expect(refused('MUTATION:updateStudioLoginBackground', { app: 'HOST', input: background, mcp_reason: 'a test' })).toEqual([]);
+  });
+});
+
+describe('a report about a bought item', () => {
+  const report = {
+    order_id: '64b000000000000000000001',
+    product_id: '64b000000000000000000002',
+    issue_type: 'DAMAGED',
+    photos: ['https://cdn.duncit.com/item.jpg'],
+  };
+  const send = (description: string) =>
+    refused('MUTATION:createOrderItemTicket', { input: { ...report, description }, mcp_reason: 'a test' });
+
+  it('needs as long a description as the server does', () => {
+    const short = 'x'.repeat(ORDER_ITEM_ISSUE_LIMITS.descriptionMin - 1);
+    expect(send(short)).toEqual(['length:input.description']);
+    expect(() => checkedIssue({ description: short, photos: report.photos })).toThrow(/at least/);
+    const enough = 'x'.repeat(ORDER_ITEM_ISSUE_LIMITS.descriptionMin);
+    expect(send(enough)).toEqual([]);
+    expect(checkedIssue({ description: enough, photos: report.photos }).description).toBe(enough);
   });
 });

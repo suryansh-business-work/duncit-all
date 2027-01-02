@@ -41,6 +41,8 @@ export interface InventoryProductFormValues {
   brand_name: string;
   country_of_origin: string;
   importer_details: string;
+  warranty_terms: string;
+  return_shipping: string;
   product_type: ProductType;
   unit_type: UnitType;
 
@@ -110,6 +112,8 @@ export const blankProductForm: InventoryProductFormValues = {
   brand_name: '',
   country_of_origin: '',
   importer_details: '',
+  warranty_terms: '',
+  return_shipping: '',
   product_type: 'CONSUMABLE',
   unit_type: 'PIECE',
   image_url: '',
@@ -175,6 +179,8 @@ export function toFormValues(product: any): InventoryProductFormValues {
     brand_name: product.brand_name ?? '',
     country_of_origin: product.country_of_origin ?? '',
     importer_details: product.importer_details ?? '',
+    warranty_terms: product.warranty_terms ?? '',
+    return_shipping: product.return_shipping ?? '',
     product_type: (product.product_type as ProductType) ?? 'CONSUMABLE',
     unit_type: (product.unit_type as UnitType) ?? 'PIECE',
     image_url: product.image_url ?? '',

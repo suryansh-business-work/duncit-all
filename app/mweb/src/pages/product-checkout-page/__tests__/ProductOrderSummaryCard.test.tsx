@@ -30,6 +30,7 @@ const quoteLine = (over: Partial<ProductShippingQuoteLine> = {}): ProductShippin
   charge: 80,
   quoted: true,
   free: false,
+  etd: '',
   ...over,
 });
 
@@ -59,8 +60,10 @@ describe('ProductOrderSummaryCard', () => {
   it('renders product lines, subtotal, per-warehouse delivery and the inclusive GST + total', () => {
     renderCard();
     expect(screen.getByText('Your order')).toBeInTheDocument();
-    expect(screen.getByText('Alpha Tee × 2')).toBeInTheDocument();
-    expect(screen.getByText('Alpha Tee — L / Blue × 1')).toBeInTheDocument();
+    expect(screen.getByText('Alpha Tee')).toBeInTheDocument();
+    expect(screen.getByText('Alpha Tee — L / Blue')).toBeInTheDocument();
+    expect(screen.getByText('Qty 2')).toBeInTheDocument();
+    expect(screen.getByText('Qty 1')).toBeInTheDocument();
     expect(screen.getByText('Subtotal')).toBeInTheDocument();
     expect(screen.getByText('₹320.00')).toBeInTheDocument();
     // One row per warehouse group + the delivery total.
@@ -81,8 +84,8 @@ describe('ProductOrderSummaryCard', () => {
         line({ pod_id: 'pod2', pod_title: 'Beach Bash', product_id: 'b', product_name: 'Beta Mug', quantity: 1 }),
       ],
     });
-    expect(screen.getByText('Alpha Tee × 2')).toBeInTheDocument();
-    expect(screen.getByText('Beta Mug × 1')).toBeInTheDocument();
+    expect(screen.getByText('Alpha Tee')).toBeInTheDocument();
+    expect(screen.getByText('Beta Mug')).toBeInTheDocument();
     // No pod titles / sub-headers in the checkout summary.
     expect(screen.queryByText('Sunset Jam')).not.toBeInTheDocument();
     expect(screen.queryByText('Beach Bash')).not.toBeInTheDocument();
@@ -99,6 +102,18 @@ describe('ProductOrderSummaryCard', () => {
     renderCard({ lines: [line({ image_url: 'https://cdn.duncit.com/tee.jpg' })] });
     const img = screen.getByRole('img', { name: 'Alpha Tee' });
     expect(img).toHaveAttribute('src', 'https://cdn.duncit.com/tee.jpg');
+  });
+
+  it('dates each shipment its courier dated, and no other', () => {
+    renderCard({
+      quote: quote({
+        lines: [quoteLine({ etd: 'Jan 08, 2027' }), quoteLine({ warehouse_id: 'w2', courier_name: 'Delhivery' })],
+      }),
+    });
+    expect(screen.getByTestId('product-order-summary-card-delivery-etd-pod1:w1')).toHaveTextContent(
+      'Courier estimate: Jan 08, 2027',
+    );
+    expect(screen.queryByTestId('product-order-summary-card-delivery-etd-pod1:w2')).not.toBeInTheDocument();
   });
 
   it('labels a free group "Delivery" / "Free" (the server emits courier_name "")', () => {

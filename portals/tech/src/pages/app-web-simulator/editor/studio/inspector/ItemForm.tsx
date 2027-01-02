@@ -15,11 +15,12 @@ function FieldInput<I>({ field, control }: Readonly<FieldProps<I>>) {
   const { t } = useTranslation();
   const { control: shape, name } = field;
   const label = t(field.label);
-  const common = { control, name, label, size: 'small' } as const;
+  const hint = field.hint ? t(field.hint) : undefined;
+  const common = { control, name, label, hint, size: 'small' } as const;
   const testId = `simulator-field-${name}`;
   switch (shape.kind) {
     case 'switch':
-      return <RhfSwitch control={control} name={name} label={label} />;
+      return <RhfSwitch control={control} name={name} label={label} hint={hint} />;
     case 'select':
       return <RhfSelect {...common} options={optionsOf(shape.options, t)} data-testid={testId} />;
     case 'color':

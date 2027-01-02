@@ -27,6 +27,7 @@ import {
   dummyGiftCardCheckoutSchema,
   dummyProductCheckoutSchema,
   giftCardCheckoutSchema,
+  productCheckoutGstSchema,
   productCheckoutSchema,
   productShippingQuoteSchema,
   razorpayOrderSchema,
@@ -173,6 +174,11 @@ export const paymentResolvers = {
       requireAuth(ctx);
       const input = await validate(productShippingQuoteSchema, args.input);
       return paymentService.productShippingQuote(input);
+    },
+    productCheckoutGst: async (_p: unknown, args: { input: unknown }, ctx: GraphQLContext) => {
+      const u = requireAuth(ctx);
+      const input = await validate(productCheckoutGstSchema, args.input);
+      return paymentService.productCheckoutGst(input, u.id);
     },
   },
   Mutation: {

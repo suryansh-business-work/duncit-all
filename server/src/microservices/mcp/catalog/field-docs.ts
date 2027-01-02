@@ -49,6 +49,7 @@ import { MARKETING_CONSENT_DOCS } from './docs/marketing-consent.docs';
 import { LEGAL_REDRESS_DOCS } from './docs/legal-redress.docs';
 import { POD_SHOP_POLICY_DOCS } from './docs/pod-shop-policy.docs';
 import { META_ADS_DOCS } from './docs/meta-ads.docs';
+import { SUPPORT_ITEM_DOCS } from './docs/support-items.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
 
@@ -122,6 +123,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...SOCIAL_POST_INSIGHTS_DOCS,
     ...SOCIAL_BOOST_DOCS,
     ...META_ADS_DOCS,
+    ...SUPPORT_ITEM_DOCS,
     ...UPLOAD_PART_DOCS,
     ...WORKFLOW_DOCS,
     ...CLICKSTREAM_DOCS,

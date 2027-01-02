@@ -1,15 +1,24 @@
 import { motion } from '@duncit/auth-tokens';
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { Animated } from 'react-native';
 
 import { CheckoutScreen } from '@/screens/CheckoutScreen';
 import { useCheckout } from '@/hooks/useCheckout';
+import { useCheckoutRentals } from '@/hooks/useCheckoutRentals';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/hooks/useCheckout', () => ({
   ...jest.requireActual('@/hooks/useCheckout'),
   useCheckout: jest.fn(),
 }));
+const mockPodGstPct = jest.fn();
+jest.mock('@/hooks/useCheckoutGst', () => ({
+  usePodGstPct: (...args: unknown[]) => mockPodGstPct(...args),
+}));
+jest.mock('@/hooks/useCheckoutRentals', () => {
+  const actual = jest.requireActual('@/hooks/useCheckoutRentals');
+  return { ...actual, useCheckoutRentals: jest.fn(actual.useCheckoutRentals) };
+});
 const mockDownloadTicket = jest.fn().mockResolvedValue(undefined);
 jest.mock('@/hooks/usePodHistory', () => ({
   usePodTicket: () => ({ download: mockDownloadTicket }),
@@ -29,6 +38,10 @@ jest.mock('@react-navigation/native', () => ({
 }));
 
 const mockedCheckout = useCheckout as jest.Mock;
+const mockedRentals = useCheckoutRentals as jest.Mock;
+const actualRentals = jest.requireActual<typeof import('@/hooks/useCheckoutRentals')>(
+  '@/hooks/useCheckoutRentals',
+).useCheckoutRentals;
 const pay = jest.fn();
 const createRazorpayOrder = jest.fn();
 const verifyRazorpay = jest.fn();
@@ -97,6 +110,8 @@ beforeEach(() => {
     status: 'SUCCESS',
   });
   mockedCheckout.mockReturnValue(baseHook());
+  mockedRentals.mockImplementation(actualRentals);
+  mockPodGstPct.mockReturnValue(undefined);
 });
 
 const liveHook = () =>
@@ -207,6 +222,33 @@ describe('CheckoutScreen', () => {
     timing.mockRestore();
     fireEvent.press(screen.getByTestId('success-home'));
     expect(mockNavigate).toHaveBeenCalledWith('Home');
+  });
+
+  it("bills at the pod's own GST rate once the server answers it", () => {
+    mockPodGstPct.mockReturnValue(5);
+    renderWithProviders(<CheckoutScreen />);
+    expect(mockPodGstPct).toHaveBeenCalledWith('p1', 500);
+    fireEvent.press(screen.getByTestId('checkout-row-price'));
+    expect(screen.getByTestId('order-summary-gst')).toHaveTextContent('GST (5%)₹23.81');
+    expect(screen.getByTestId('order-summary-amount')).toHaveTextContent('₹500.00');
+  });
+
+  it('lists the rented items inside the order summary and adds them to its total', () => {
+    mockedRentals.mockReturnValue({
+      selections: [{ item_id: 'racket', quantity: 2 }],
+      totals: { rent: 300, deposit: 400, total: 700, count: 2 },
+      lines: [{ id: 'racket', name: 'Racket', quantity: 2, rent: 300, deposit: 400 }],
+      currency: '₹',
+      venueTerms: '',
+      settings: null,
+      agreed: false,
+      setAgreed: jest.fn(),
+      blocked: true,
+    });
+    renderWithProviders(<CheckoutScreen />);
+    const summary = screen.getByTestId('order-summary');
+    expect(within(summary).getByTestId('checkout-rentals')).toBeOnTheScreen();
+    expect(within(summary).getByTestId('order-summary-amount')).toHaveTextContent('₹1200.00');
   });
 
   it('surfaces a failed payment', async () => {

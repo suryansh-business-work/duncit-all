@@ -398,6 +398,7 @@ describe('the agentic decision logs', () => {
     expect(await row('l2')).toHaveTextContent('Every workflow');
     fireEvent.click(screen.getByRole('button', { name: 'New lesson' }));
     await screen.findByTestId('workflow-lesson-form');
+    expect(screen.getByRole('switch', { name: 'Told to AI' })).toHaveAccessibleDescription('Off: the lesson is kept, but AI is not told it.');
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(await screen.findByText('Write at least 5 characters.')).toBeInTheDocument();
     fireEvent.change(screen.getByRole('textbox', { name: 'Lesson' }), { target: { value: 'Prefer reels' } });

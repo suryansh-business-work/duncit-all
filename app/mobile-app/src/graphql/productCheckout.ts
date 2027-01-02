@@ -71,7 +71,18 @@ export const MobileProductShippingQuoteDocument = gql(`
         charge
         quoted
         free
+        etd
       }
+    }
+  }
+`);
+
+/** The GST a shop order's invoice will show; null while no shop or delivery rate is on. */
+export const MobileProductCheckoutGstDocument = gql(`
+  query MobileProductCheckoutGst($input: ProductCheckoutGstInput!) {
+    productCheckoutGst(input: $input) {
+      gst_pct
+      gst_amount
     }
   }
 `);

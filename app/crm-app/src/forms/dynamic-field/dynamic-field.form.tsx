@@ -111,6 +111,9 @@ export function DynamicFieldForm({ values, onSubmit, onCancel }: Readonly<Props>
       ) : null}
       <YStack gap="$2" role="group" aria-label={t('crm.common.appliesTo')}>
         <Label fontWeight="600">{t('crm.common.appliesTo')}</Label>
+        <Text color="$muted" fontSize="$2">
+          {t('crm.managedynamicfieldspage.appliesToHint')}
+        </Text>
         {DYNAMIC_FIELD_APPLIES.map(({ flag, labelKey }) => (
           <ToggleField
             key={flag}
@@ -130,12 +133,14 @@ export function DynamicFieldForm({ values, onSubmit, onCancel }: Readonly<Props>
         control={control}
         name="required"
         label={t('crm.managedynamicfieldspage.required')}
+        hint={t('crm.managedynamicfieldspage.requiredHint')}
         testID="dynamic-field-required"
       />
       <ToggleField
         control={control}
         name="is_active"
         label={t('crm.common.active')}
+        hint={t('crm.managedynamicfieldspage.activeHint')}
         testID="dynamic-field-active"
       />
       <XStack gap="$2">

@@ -33,6 +33,8 @@ export const BrandProductFieldsFragment = gql(`
     return_window_days
     country_of_origin
     importer_details
+    warranty_terms
+    return_shipping
     unit_cost
     commission_pct
     delivery_target
@@ -160,6 +162,8 @@ export const UpdateProductSettingsDocument = gql(`
     $return_window_days: Int
     $country_of_origin: String
     $importer_details: String
+    $warranty_terms: String
+    $return_shipping: String
   ) {
     updateMyProductSettings(
       product_doc_id: $id
@@ -168,6 +172,8 @@ export const UpdateProductSettingsDocument = gql(`
       return_window_days: $return_window_days
       country_of_origin: $country_of_origin
       importer_details: $importer_details
+      warranty_terms: $warranty_terms
+      return_shipping: $return_shipping
     ) {
       id
     }

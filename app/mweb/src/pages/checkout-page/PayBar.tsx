@@ -24,6 +24,8 @@ interface Props {
   onPay: () => void;
   /** What paying agrees to, said under the button. */
   note?: ReactNode;
+  /** No real gateway is configured, so the foot says no money moves. */
+  dummyMode?: boolean;
 }
 
 /** The pinned foot of a checkout: why Pay cannot go, the button, and what it means. */
@@ -39,6 +41,7 @@ export default function PayBar({
   onRetryDelivery,
   onPay,
   note,
+  dummyMode = false,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const money = (value: number) => formatMoney(currency, value);
@@ -72,7 +75,8 @@ export default function PayBar({
           {!submitting && !comingSoon && t('mweb.checkout.pay', { vars: { amount: money(effectiveTotal) } })}
         </DuncitButton>
         <Typography variant="caption" sx={{ textAlign: 'center', color: 'text.secondary' }}>
-          {note} {t('mweb.checkout.receiptNote')}
+          {note} {t(dummyMode ? 'mweb.checkout.dummyGatewayNote' : 'mweb.checkout.razorpayNote')}{' '}
+          {t('mweb.checkout.receiptNote')}
         </Typography>
       </Stack>
     </Box>

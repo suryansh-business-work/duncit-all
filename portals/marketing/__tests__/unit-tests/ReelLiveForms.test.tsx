@@ -104,6 +104,7 @@ describe('ReelMusicForm', () => {
     renderWithProviders(<ReelMusicForm music={music} onChange={vi.fn()} />);
     // fireEvent returns false once the handler called preventDefault.
     expect(fireEvent.submit(screen.getByTestId('reel-music-form'))).toBe(false);
+    expect(screen.getByText('How loud the song plays. 0 is silent.')).toBeInTheDocument();
   });
 });
 
@@ -147,6 +148,7 @@ describe('ReelOverlayForm', () => {
   it('never submits', () => {
     renderWithProviders(<ReelOverlayForm overlay={overlay} sceneSeconds={3} onChange={vi.fn()} />);
     expect(fireEvent.submit(screen.getByTestId('reel-overlay-form'))).toBe(false);
+    expect(screen.getByText('100 is solid. Lower lets the video show through.')).toBeInTheDocument();
   });
 });
 
@@ -175,5 +177,9 @@ describe('ReelSceneForm', () => {
   it('never submits', () => {
     renderWithProviders(<ReelSceneForm scene={scene} footage={footage} isVideo maxSeconds={6} onChange={vi.fn()} />);
     expect(fireEvent.submit(screen.getByTestId('reel-scene-form'))).toBe(false);
+    expect(screen.getByText('How long this scene stays on screen. A clip cannot run past its own end.')).toBeInTheDocument();
+    expect(screen.getByText('1 is normal. 2 plays twice as fast.')).toBeInTheDocument();
+    expect(screen.getByText('The clip’s own sound. 0 is silent.')).toBeInTheDocument();
+    expect(screen.getByText('The colour behind the footage, and of a colour card.')).toBeInTheDocument();
   });
 });

@@ -100,8 +100,9 @@ describe('HostDraftsCard', () => {
     expect(screen.getByText('Untitled pod')).toBeInTheDocument();
 
     // step=0 => Step 1/4 · What, step=1 => Step 2/4 · Where & when
-    expect(screen.getByText(/Step 2\/4 · Where & when/)).toBeInTheDocument();
-    expect(screen.getByText(/Step 1\/4 · What/)).toBeInTheDocument();
+    // One line per draft: the step, then when it was saved, if it says.
+    expect(screen.getByText(/^Step 2\/4 · Where & when · .*2026/)).toBeInTheDocument();
+    expect(screen.getByText('Step 1/4 · What')).toBeInTheDocument();
 
     // continue links point at the draft route
     const links = screen.getAllByRole('link', { name: 'Continue' });

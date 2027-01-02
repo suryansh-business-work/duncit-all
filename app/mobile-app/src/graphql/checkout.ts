@@ -13,6 +13,15 @@ export const MobilePublicFinanceDocument = gql(`
   }
 `);
 
+/** The GST rate the server bills a pod's booking at — mWeb's POD_CHECKOUT_GST. */
+export const MobilePodCheckoutGstDocument = gql(`
+  query MobilePodCheckoutGstRate($input: CheckoutQuoteInput!) {
+    checkoutQuote(input: $input) {
+      gst_pct
+    }
+  }
+`);
+
 /** How long a refund takes, for the payment failure dialog. Asked alone, so a checkout never waits on it. */
 export const MobileRefundDaysDocument = gql(`
   query MobileRefundDays {

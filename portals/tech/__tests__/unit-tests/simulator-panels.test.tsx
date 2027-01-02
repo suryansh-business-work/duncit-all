@@ -168,6 +168,9 @@ describe('running a scenario', () => {
     await screen.findByRole('form', { name: 'Run a scenario in this session' });
     await pick('Scenario', 'Book a pod');
     await waitFor(() => expect(screen.getByRole('switch', { name: 'Record this run' })).toBeChecked());
+    expect(screen.getByRole('switch', { name: 'Record this run' })).toHaveAccessibleDescription(
+      'Set by the scenario you choose. Change it for this run only.',
+    );
     await pick('Scenario', 'Cancel a pod');
     await waitFor(() => expect(screen.getByRole('switch', { name: 'Record this run' })).not.toBeChecked());
     await pick('Scenario', 'Book a pod');

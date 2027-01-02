@@ -65,6 +65,11 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       enabled: 'Enabled',
       noAppPopupsYet: 'No app popups yet',
       showCloseButton: 'Show ✕ close button',
+      enabledHint: 'Off: the popup is not shown, whatever its dates say.',
+      closeButtonHint: 'Off: there is no close button, but tapping outside the popup still closes it.',
+      startsHint: 'When the popup starts showing',
+      endsHint: 'It stops on its own after this',
+      platformHint: 'Which app builds see it',
     },
     common: {
       audience: 'Audience',

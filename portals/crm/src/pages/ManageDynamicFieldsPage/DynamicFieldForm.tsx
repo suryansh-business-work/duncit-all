@@ -1,7 +1,9 @@
 import {
+  Box,
   Card,
   Checkbox,
   FormControlLabel,
+  FormHelperText,
   MenuItem,
   Stack,
   Switch,
@@ -113,6 +115,9 @@ export default function DynamicFieldForm({ draft, busy, onChange, onCancel, onSa
           <DynamicFieldOptionsEditor options={draft.options} onChange={(options) => set({ options })} />
         )}
 
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+          {t('crm.managedynamicfieldspage.appliesToHint')}
+        </Typography>
         <Stack direction="row" spacing={2} useFlexGap sx={{
           flexWrap: "wrap"
         }}>
@@ -136,14 +141,22 @@ export default function DynamicFieldForm({ draft, busy, onChange, onCancel, onSa
             control={<Checkbox checked={draft.applies_to_community} onChange={(e) => set({ applies_to_community: e.target.checked })} />}
             label={t('crm.managedynamicfieldspage.appliesToCommunityLeads')}
           />
-          <FormControlLabel
-            control={<Checkbox checked={draft.required} onChange={(e) => set({ required: e.target.checked })} />}
-            label={t('crm.managedynamicfieldspage.required')}
-          />
-          <FormControlLabel
-            control={<Switch checked={draft.is_active} onChange={(e) => set({ is_active: e.target.checked })} />}
-            label={t('crm.common.active')}
-          />
+        </Stack>
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
+          <Box>
+            <FormControlLabel
+              control={<Checkbox checked={draft.required} onChange={(e) => set({ required: e.target.checked })} slotProps={{ input: { 'aria-describedby': 'dynamic-field-required-hint' } }} />}
+              label={t('crm.managedynamicfieldspage.required')}
+            />
+            <FormHelperText id="dynamic-field-required-hint">{t('crm.managedynamicfieldspage.requiredHint')}</FormHelperText>
+          </Box>
+          <Box>
+            <FormControlLabel
+              control={<Switch checked={draft.is_active} onChange={(e) => set({ is_active: e.target.checked })} slotProps={{ input: { 'aria-describedby': 'dynamic-field-active-hint' } }} />}
+              label={t('crm.common.active')}
+            />
+            <FormHelperText id="dynamic-field-active-hint">{t('crm.managedynamicfieldspage.activeHint')}</FormHelperText>
+          </Box>
         </Stack>
 
         <Stack direction="row" spacing={1} sx={{

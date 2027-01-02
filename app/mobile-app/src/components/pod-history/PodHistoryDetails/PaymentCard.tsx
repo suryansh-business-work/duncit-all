@@ -2,6 +2,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { radii, spacing } from '@duncit/auth-tokens';
 import { formatMoney } from '@duncit/utils';
 
+import { RollingNumber } from '@/animations/RollingNumber';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { BookingPayment } from '@/hooks/useBookingFacts';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -21,9 +22,20 @@ function Line({
       >
         {label}
       </Text>
-      <Text fontSize={15} fontWeight="700" color="$color">
-        {value}
-      </Text>
+      {/* Only the paid total is strong: its digits roll. */}
+      {strong ? (
+        <RollingNumber
+          value={value}
+          fontSize={15}
+          lineHeight={20}
+          fontWeight="700"
+          color="$color"
+        />
+      ) : (
+        <Text fontSize={15} fontWeight="700" color="$color">
+          {value}
+        </Text>
+      )}
     </XStack>
   );
 }

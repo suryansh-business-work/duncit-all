@@ -49,6 +49,8 @@ export const PRODUCT = {
   return_window_days: 7,
   country_of_origin: '',
   importer_details: '',
+  warranty_terms: '',
+  return_shipping: '',
   unit_cost: 499,
   commission_pct: 15,
   delivery_target: ProductListingDeliveryTarget.Shiprocket,

@@ -32,7 +32,7 @@ export default function RunScenarioFormBody({ scenarios, busy, canRecord, onSubm
   return (
     <Stack component="form" noValidate spacing={0.5} onSubmit={handleSubmit(onSubmit)} aria-label={t('simulator.scenario.formLabel')}>
       <RhfSelect control={control} name="scenario_id" size="small" label={t('simulator.panel.scenario')} options={scenarios.map(({ id, name }) => ({ value: id, label: name }))} />
-      {canRecord && <RhfSwitch control={control} name="record" label={t('simulator.scenario.record')} />}
+      {canRecord && <RhfSwitch control={control} name="record" label={t('simulator.scenario.record')} hint={t('simulator.scenario.recordHint')} />}
       <DuncitButton type="submit" variant="contained" loading={busy} sx={{ alignSelf: 'flex-start' }}>
         {t('simulator.scenario.run')}
       </DuncitButton>

@@ -24,7 +24,13 @@ export interface ShipQuoteLine {
   quoted: boolean;
   /** True when this (pod, warehouse) group ships free: the brand's minimum or every line's product threshold was met, or the brand charges nothing. */
   free: boolean;
+  /** The courier's expected delivery date for this shipment, as it words it; '' when no courier dated it. */
+  etd: string;
 }
+
+/** A courier can answer a day count instead of a date; only a date is shown as one. */
+const datedEtd = (etd: string): string =>
+  Number.isNaN(Number(etd)) ? etd.trim() : '';
 
 export interface ShipQuote {
   total: number;
@@ -228,6 +234,7 @@ async function quoteShipGroup(
       charge: 0,
       quoted: true,
       free: true,
+      etd: '',
     };
   }
   if (group.flat_fee !== null) {
@@ -239,6 +246,7 @@ async function quoteShipGroup(
       charge: round2(group.flat_fee),
       quoted: true,
       free: group.flat_fee === 0,
+      etd: '',
     };
   }
   const fallback: ShipQuoteLine = {
@@ -249,6 +257,7 @@ async function quoteShipGroup(
     charge: round2(group.manual),
     quoted: false,
     free: false,
+    etd: '',
   };
   if (!configured || !pickupPincode || !deliveryPincode) return fallback;
   try {
@@ -270,6 +279,7 @@ async function quoteShipGroup(
       charge: round2(quote.freight_charge),
       quoted: true,
       free: false,
+      etd: datedEtd(quote.etd),
     };
   } catch (error) {
     logs.server.error('shiprocket', 'quoteShipping', {

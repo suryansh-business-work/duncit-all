@@ -104,6 +104,8 @@ export interface IInventoryProduct extends Document {
   /** Where the product was made, and for an imported one who imported it. Blank until stated. */
   country_of_origin?: string;
   importer_details?: string;
+  warranty_terms?: string;
+  return_shipping?: string;
   inventory_count: number;
   reserved_count: number;
   damaged_count: number;
@@ -265,6 +267,8 @@ const productSchema = new Schema<IInventoryProduct>(
     return_window_days: { type: Number, default: 0, min: 0, max: RETURN_WINDOW_MAX_DAYS },
     country_of_origin: { type: String, default: '', trim: true, maxlength: 80 },
     importer_details: { type: String, default: '', trim: true, maxlength: 500 },
+    warranty_terms: { type: String, default: '', trim: true, maxlength: 200 },
+    return_shipping: { type: String, default: '', trim: true, maxlength: 200 },
     inventory_count: { type: Number, required: true, min: 0, default: 0 },
     reserved_count: { type: Number, default: 0, min: 0 },
     damaged_count: { type: Number, default: 0, min: 0 },

@@ -142,6 +142,7 @@ export default function PaymentDetailsCard({
         onRetryDelivery={onRetryDelivery}
         onPay={() => gate.beforePay(onSubmit)}
         note={payNote}
+        dummyMode={dummyMode}
       />
     </>
   );

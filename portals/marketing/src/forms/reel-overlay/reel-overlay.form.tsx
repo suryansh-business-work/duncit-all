@@ -36,6 +36,7 @@ export default function ReelOverlayForm({ overlay, sceneSeconds, onChange }: Rea
         control={control}
         name="opacity_pct"
         label={t('ai.reels.editor.fieldOpacity')}
+        hint={t('ai.reels.editor.fieldOpacityHint')}
         type="number"
         size="small"
         slotProps={{ htmlInput: { step: 5, min: 10, max: 100, 'data-testid': 'reel-overlay-opacity' } }}

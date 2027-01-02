@@ -1,4 +1,5 @@
-import { FormControlLabel, MenuItem, Paper, Stack, Switch, TextField, Typography } from '@mui/material';
+import { useId } from 'react';
+import { Box, FormControlLabel, FormHelperText, MenuItem, Paper, Stack, Switch, TextField, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
@@ -17,6 +18,7 @@ interface RowProps {
 /** One input: its key, what it is called and what it takes. */
 function InputRow({ input, onChange, onRemove }: Readonly<RowProps>) {
   const { t } = useTranslation();
+  const requiredHintId = useId();
   return (
     <Paper variant="outlined" sx={{ p: 1 }}>
       <Stack spacing={1}>
@@ -38,7 +40,10 @@ function InputRow({ input, onChange, onRemove }: Readonly<RowProps>) {
           <TextField size="small" multiline minRows={2} label={t('workflows.inputs.options')} defaultValue={input.options.join('\n')} onChange={(event) => onChange({ options: linesOf(event.target.value) })} />
         ) : null}
         <TextField size="small" label={t('workflows.inputs.defaultValue')} value={input.default_value} onChange={(event) => onChange({ default_value: event.target.value })} />
-        <FormControlLabel control={<Switch size="small" checked={input.required} onChange={(event) => onChange({ required: event.target.checked })} />} label={t('workflows.inputs.required')} />
+        <Box>
+          <FormControlLabel control={<Switch size="small" checked={input.required} onChange={(event) => onChange({ required: event.target.checked })} slotProps={{ input: { 'aria-describedby': requiredHintId } }} />} label={t('workflows.inputs.required')} />
+          <FormHelperText id={requiredHintId}>{t('workflows.inputs.requiredHint')}</FormHelperText>
+        </Box>
       </Stack>
     </Paper>
   );

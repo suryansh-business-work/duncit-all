@@ -4,12 +4,9 @@ import { ticketNo } from '@microservices/chat/support/unifiedTickets.service';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
 import { TicketModel } from './ticket.model';
-import type { ITicketOrderItem, OrderItemIssueType } from './ticket.orderItem.model';
+import { ORDER_ITEM_ISSUE_LIMITS, type ITicketOrderItem, type OrderItemIssueType } from './ticket.orderItem.model';
 
-/** The limits both apps' forms enforce too (@duncit/utils order-item-issue). */
-const DESCRIPTION_MIN = 10;
-const DESCRIPTION_MAX = 2000;
-const PHOTOS_MAX = 5;
+const { descriptionMin: DESCRIPTION_MIN, descriptionMax: DESCRIPTION_MAX, photosMax: PHOTOS_MAX } = ORDER_ITEM_ISSUE_LIMITS;
 
 export interface OrderItemTicketInput {
   order_id: string;

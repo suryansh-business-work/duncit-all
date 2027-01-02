@@ -59,7 +59,7 @@ export default function ProductSettingsPage({
   const settingsSchema = useMemo(() => makeSettingsSchema(t), [t]);
   const { control, handleSubmit, reset } = useForm<SettingsValues, any, SettingsValues>({
     resolver: zodResolver(settingsSchema) as unknown as Resolver<SettingsValues, any, SettingsValues>,
-    defaultValues: { low_stock_alert: 5, notify_low_stock: false, return_window_days: 0, country_of_origin: '', importer_details: '' },
+    defaultValues: { low_stock_alert: 5, notify_low_stock: false, return_window_days: 0, country_of_origin: '', importer_details: '', warranty_terms: '', return_shipping: '' },
   });
 
   useEffect(() => {
@@ -70,6 +70,8 @@ export default function ProductSettingsPage({
         return_window_days: Number(product.return_window_days ?? 0),
         country_of_origin: product.country_of_origin ?? '',
         importer_details: product.importer_details ?? '',
+        warranty_terms: product.warranty_terms ?? '',
+        return_shipping: product.return_shipping ?? '',
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

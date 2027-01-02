@@ -27,6 +27,8 @@ const PRODUCT_FIELDS = `
   return_window_days
   country_of_origin
   importer_details
+  warranty_terms
+  return_shipping
   unit_cost
   commission_pct
   delivery_target
@@ -139,7 +141,7 @@ export const MY_PRODUCT_ANALYTICS = gql`
 `;
 
 export const UPDATE_PRODUCT_SETTINGS = gql`
-  mutation UpdateMyProductSettings($product_doc_id: ID!, $low_stock_alert: Int!, $notify_low_stock: Boolean!, $return_window_days: Int, $country_of_origin: String, $importer_details: String) {
+  mutation UpdateMyProductSettings($product_doc_id: ID!, $low_stock_alert: Int!, $notify_low_stock: Boolean!, $return_window_days: Int, $country_of_origin: String, $importer_details: String, $warranty_terms: String, $return_shipping: String) {
     updateMyProductSettings(
       product_doc_id: $product_doc_id
       low_stock_alert: $low_stock_alert
@@ -147,6 +149,8 @@ export const UPDATE_PRODUCT_SETTINGS = gql`
       return_window_days: $return_window_days
       country_of_origin: $country_of_origin
       importer_details: $importer_details
+      warranty_terms: $warranty_terms
+      return_shipping: $return_shipping
     ) {
       ${PRODUCT_FIELDS}
     }

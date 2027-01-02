@@ -435,6 +435,26 @@ describe('usePodCheckoutBill', () => {
     expect(result.current.discounts.every((row) => row.key !== 'coupon' && row.key !== 'coins')).toBe(true);
   });
 
+  it("bills at the pod's own GST rate once the server answers it", () => {
+    const before = h.podQuery;
+    h.podQuery = { data: { checkoutQuote: { gst_pct: 5 } }, loading: false, error: undefined };
+    const { result } = run({}, { id: 'p1', pod_amount: 500 });
+    expect(result.current.breakup?.gstPct).toBe(5);
+    expect(result.current.breakup?.gst).toBe(23.81);
+    expect(result.current.breakup?.total).toBe(500);
+    expect(h.podQueryOpts).toMatchObject({ skip: false, variables: { input: { pod_id: 'p1', amount: 500 } } });
+    h.podQuery = before;
+  });
+
+  it('keeps the general GST rate, and does not ask, when there is no pod or the rate cannot be read', () => {
+    const before = h.podQuery;
+    h.podQuery = { data: undefined, loading: false, error: new Error('offline') };
+    const { result } = run({}, null, 1, 500);
+    expect(result.current.breakup?.gstPct).toBe(18);
+    expect(h.podQueryOpts).toMatchObject({ skip: true });
+    h.podQuery = before;
+  });
+
   it('recovers the unit price from the link total when the pod could not be read', () => {
     const { result } = run({}, null, 3, 900);
     expect(result.current.unitAmount).toBe(300);

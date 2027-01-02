@@ -4,6 +4,7 @@ import { formatMoney } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import BrandLineGroups from '../pod-history-page/BrandLineGroups';
 import type { OrderDetail } from './queries';
+import RollingNumber from '../../components/motion/RollingNumber';
 
 function Row({ label, value, strong, testId }: Readonly<{ label: string; value: string; strong?: boolean; testId: string }>) {
   return (
@@ -12,7 +13,8 @@ function Row({ label, value, strong, testId }: Readonly<{ label: string; value: 
         {label}
       </Typography>
       <Typography variant="body2" sx={{ fontWeight: strong ? 700 : 600, textAlign: 'right', wordBreak: 'break-word' }} data-testid={testId}>
-        {value}
+        {/* Only the total is strong: its digits roll. */}
+        {strong ? <RollingNumber value={value} /> : value}
       </Typography>
     </Stack>
   );

@@ -12,6 +12,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { StackScreen } from '@/components/StackScreen';
 import { PAGE_CONTENT } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { AuditCertificateCard } from '@/components/support/grievance/AuditCertificateCard';
 import { GrievanceEscalationNotice } from '@/components/support/grievance/GrievanceEscalationNotice';
 import { GrievanceForm } from '@/components/support/grievance/GrievanceForm';
 import { MyGrievancesCard } from '@/components/support/grievance/MyGrievancesCard';
@@ -76,6 +77,7 @@ export function GrievanceScreen() {
         empty={t('grievance.company.empty')}
         details={companyDetails(t, company)}
       />
+      <AuditCertificateCard company={company} />
       <Text testID="grievance-helpline" fontSize={12} color="$muted">
         {t('grievance.helpline')}
       </Text>

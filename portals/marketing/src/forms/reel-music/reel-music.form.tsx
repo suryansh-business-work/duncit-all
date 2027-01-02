@@ -19,6 +19,7 @@ export default function ReelMusicForm({ music, onChange }: Readonly<ReelMusicFor
         control={control}
         name="volume_pct"
         label={t('ai.reels.editor.fieldVolume')}
+        hint={t('ai.reels.editor.fieldMusicVolumeHint')}
         type="number"
         size="small"
         slotProps={{ htmlInput: { step: 5, min: 0, max: 100, 'data-testid': 'reel-music-volume' } }}

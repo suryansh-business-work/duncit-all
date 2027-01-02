@@ -767,6 +767,7 @@ const products = <T extends object>(map: T): T =>
  * them are untouched — a pod is still bookable with the shop switched off. */
 const PRODUCT_PAYMENT_OPERATIONS = [
   'productShippingQuote',
+  'productCheckoutGst',
   'dummyProductCheckout',
   'createRazorpayProductOrder',
 ] as const;

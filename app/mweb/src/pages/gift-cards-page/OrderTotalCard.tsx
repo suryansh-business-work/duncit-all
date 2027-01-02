@@ -3,6 +3,7 @@ import { formatMoney } from '@duncit/utils';
 import type { GiftCardPurchaseTotals } from '@duncit/forms/schemas';
 import { useTranslation } from '../../i18n/useTranslation';
 import { AMOUNT_SX } from '../../utils/lineSx';
+import RollingNumber from '../../components/motion/RollingNumber';
 
 interface Row {
   testId: string;
@@ -16,7 +17,7 @@ function TotalRow({ testId, label, value, bold = false }: Readonly<Row>) {
     <Stack data-testid={testId} direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
       <Typography sx={{ fontWeight: bold ? 700 : 500, color: bold ? 'text.primary' : 'text.secondary' }}>{label}</Typography>
       <Typography data-testid={`${testId}-value`} sx={{ ...AMOUNT_SX, fontWeight: bold ? 700 : 600 }}>
-        {value}
+        {bold ? <RollingNumber value={value} /> : value}
       </Typography>
     </Stack>
   );

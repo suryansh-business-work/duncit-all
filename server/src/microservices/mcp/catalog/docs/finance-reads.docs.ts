@@ -31,6 +31,15 @@ export const FINANCE_READ_DOCS: FieldDocs = {
       'input.amount': 'The order total in rupees the discount applies to.',
     },
   },
+  'QUERY:productCheckoutGst': {
+    summary:
+      "The GST a Pod Shop cart's invoice would show at Finance's shop and delivery rates: gst_pct and gst_amount. Null while neither rate is switched on. Orders nothing.",
+    args: {
+      'input.items': 'The cart lines: product, pod, quantity and variant.',
+      'input.delivery_charge': 'The delivery charge in rupees that the shipping quote answered.',
+      'input.coupon_code': 'A coupon code the shopper applied, if any.',
+    },
+  },
   'QUERY:coupons': {
     summary: 'Every coupon matching the filter: code, scope, discount, limits and whether it is active. Admin and loyalty roles.',
     args: {

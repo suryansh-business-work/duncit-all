@@ -228,6 +228,8 @@ describe('UPDATE_PRODUCT_SETTINGS', () => {
       return_window_days: 'Int',
       country_of_origin: 'String',
       importer_details: 'String',
+      warranty_terms: 'String',
+      return_shipping: 'String',
     });
   });
 

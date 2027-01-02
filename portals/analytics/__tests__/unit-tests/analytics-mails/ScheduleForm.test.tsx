@@ -29,6 +29,7 @@ describe('AnalyticsMailScheduleForm', () => {
   it('shows where the send time is read, and submits a valid schedule as it is', async () => {
     const onSubmit = await render(settings());
     expect(document.body.textContent).toContain(COPY['analytics.mails.sendAtHint'].replace('{zone}', 'Asia/Kolkata'));
+    expect(document.body.textContent).toContain(COPY['analytics.mails.enabledHint']);
     await click(byTestId('analytics-mail-schedule-save'));
     await waitUntil(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     expect(onSubmit.mock.calls[0][0]).toEqual({ enabled: true, time_of_day: '09:00', weekday: 1 });

@@ -45,6 +45,8 @@ describe('VenueSettingsPage', () => {
     mount([venue('v1', 'Court House'), venue('v2', 'Arena', [tier])]);
     expect(await screen.findByDisplayValue('24')).toBeTruthy();
     expect(screen.getByRole('combobox', { name: 'Venue' }).textContent).toBe('Arena');
+    expect(screen.getByText('Applies to a cancellation this close to the start, or closer.')).toBeTruthy();
+    expect(screen.getByText('A percent of the slot price or a flat amount, as picked under Charge.')).toBeTruthy();
   });
 
   it('says cancelling is free when there are no bands', async () => {

@@ -56,6 +56,18 @@ describe('podShopDisclosureRows', () => {
     ).toEqual([]);
   });
 
+  it('adds the warranty and who pays return shipping after the origin', () => {
+    const rows = podShopDisclosureRows(
+      { country_of_origin: 'India', warranty_terms: ' 1 year on the motor ', return_shipping: 'The seller pays' },
+      format,
+    );
+    expect(rows).toEqual([
+      { key: 'countryOfOrigin', label: 'countryOfOrigin', value: 'India' },
+      { key: 'warranty', label: 'warranty', value: '1 year on the motor' },
+      { key: 'returnShipping', label: 'returnShipping', value: 'The seller pays' },
+    ]);
+  });
+
   it('lists only the fields somebody filled in, the officer on one line', () => {
     const rows = podShopDisclosureRows(
       {

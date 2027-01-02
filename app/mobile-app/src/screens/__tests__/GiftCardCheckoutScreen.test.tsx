@@ -214,6 +214,11 @@ describe('GiftCardCheckoutScreen — dummy engine', () => {
     // The screen rose once as it opened, and the purchase once as it replaced the form.
     expect(rises(timing)).toBe(2);
     timing.mockRestore();
+    expect(screen.getByTestId('drawn-tick').props['aria-label']).toBe(
+      fallbackT('mweb.paymentLottie.paymentSuccessful'),
+    );
+    // The amount paid is the rolling figure: equal-width digits.
+    expect(screen.getByText('₹500.00')).toHaveStyle({ fontVariant: ['tabular-nums'] });
     expect(pay).toHaveBeenCalledWith(expect.objectContaining({ line1: '12 Main Street' }), null);
     const bar = screen.getByTestId('gift-card-success-bar');
     expect(bar).toContainElement(screen.getByTestId('gift-card-success-my-cards'));

@@ -9,6 +9,8 @@ import {
   grievanceOfficerMock,
   makeGrievanceOfficer,
   makeLegalInfo,
+  saveAuditErrorMock,
+  saveAuditMock,
   saveGrievanceOfficerErrorMock,
   saveGrievanceOfficerMock,
   saveLegalInfoMock,
@@ -89,5 +91,43 @@ describe('GrievanceInfoPage', () => {
     renderPage([{ request: { query: GRIEVANCE_OFFICER }, result: { errors: [{ message: 'Details are late' }] } }]);
     expect(await screen.findByText('Details are late')).toBeInTheDocument();
     expect(screen.queryByTestId('legal-officer-form')).not.toBeInTheDocument();
+  });
+});
+
+describe('GrievanceInfoPage, the dark-pattern self-audit', () => {
+  const audited = (over: { audited_on: string; certified_by: string; current: boolean }) =>
+    makeLegalInfo({ dark_pattern_audit: { __typename: 'DarkPatternAudit', ...over } });
+  const audit = async () => within(await screen.findByTestId('audit-certificate-form'));
+  const publish = async () => fireEvent.click((await audit()).getByRole('button', { name: 'Publish certificate' }));
+
+  it('asks for the day and the signer before publishing', async () => {
+    renderPage([grievanceOfficerMock()]);
+    await publish();
+    expect(await screen.findByText('Choose the day of the audit')).toBeInTheDocument();
+    expect(screen.getByText('Enter who certifies it')).toBeInTheDocument();
+    expect(notifySuccess).not.toHaveBeenCalled();
+    expect((await audit()).queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('publishes the audited day as a plain date with the trimmed signer', async () => {
+    const saved = audited({ audited_on: '2026-12-30', certified_by: 'Old Signer', current: true });
+    renderPage([
+      grievanceOfficerMock(makeGrievanceOfficer(), saved),
+      saveAuditMock({ audited_on: '2026-12-30', certified_by: 'Asha Rao, Director' }, saved),
+      grievanceOfficerMock(makeGrievanceOfficer(), saved),
+    ]);
+    expect((await audit()).getByRole('alert')).toHaveTextContent('The apps are showing this certificate.');
+    fireEvent.change((await audit()).getByLabelText(/Certified by/), { target: { value: '  Asha Rao, Director ' } });
+    await publish();
+    await waitFor(() => expect(notifySuccess).toHaveBeenCalledWith('Certificate published'));
+  });
+
+  it("warns about an audit over a year old and shows the server's reason when saving fails", async () => {
+    const old = audited({ audited_on: '2025-01-01', certified_by: 'Old Signer', current: false });
+    renderPage([grievanceOfficerMock(makeGrievanceOfficer(), old), saveAuditErrorMock('Only Legal can record the audit')]);
+    expect((await audit()).getByRole('alert')).toHaveTextContent('more than a year old');
+    await publish();
+    await waitFor(() => expect(notifyError).toHaveBeenCalledWith('Only Legal can record the audit'));
+    expect(notifySuccess).not.toHaveBeenCalled();
   });
 });

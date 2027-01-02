@@ -250,6 +250,8 @@ export const PublicInventoryProductDocument = gql(`
         free_delivery_above
         country_of_origin
         importer_details
+        warranty_terms
+        return_shipping
         seller {
           business_name
           address

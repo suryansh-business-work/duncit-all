@@ -18,6 +18,18 @@ const t = (key: string) => key;
 const type = (label: string | RegExp, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
 describe('fields', () => {
+  it('explain the settings whose label does not say what they do', () => {
+    const hints = (fields: ReadonlyArray<{ name: string; hint?: string }>) =>
+      Object.fromEntries(fields.flatMap(({ name, hint }) => (hint ? [[name, hint.replace('simulatorEditor.hint.', '')]] : [])));
+
+    expect(hints(zoomFields(6000))).toEqual({ scale: 'scale', x: 'zoomX', y: 'zoomY' });
+    expect(hints(blurFields(6000))).toEqual({ strength: 'strength' });
+    expect(hints(imageFields(6000))).toEqual({ opacity: 'opacity' });
+    expect(hints(audioFields(6000, 5000))).toEqual({ volume: 'volume' });
+    expect(hints(brandFields(brandOf(timelineOf())))).toEqual({ watermark: 'watermark', touches: 'touches', captions: 'captions' });
+    expect(hints(textFields(6000))).toEqual({});
+  });
+
   it('reads every field of every kind of thing and writes nothing back when nothing changed', () => {
     const pairs = [
       [clipFields(8000, false), clip()],
@@ -192,6 +204,10 @@ describe('the settings of what is selected', () => {
   it('shows the crop only while a clip is cropped', async () => {
     renderWithProviders(<PanelHost first={timelineOf()} start={{ kind: 'clip', id: 'c1' }} />);
     expect(screen.queryByLabelText('Crop width (%)')).not.toBeInTheDocument();
+    expect(screen.getByText('Where in the recording this clip begins.')).toBeInTheDocument();
+    expect(screen.getByText('Where in the recording this clip ends.')).toBeInTheDocument();
+    expect(screen.getByText('100 keeps the recorded level. Higher is louder.')).toBeInTheDocument();
+    expect(screen.getByText('Shows only part of the recorded picture.')).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText('Crop'));
     expect(await screen.findByLabelText('Crop width (%)')).toHaveValue(100);
     type('Crop width (%)', '40');

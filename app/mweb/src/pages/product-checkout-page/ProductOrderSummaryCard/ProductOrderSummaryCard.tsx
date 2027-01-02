@@ -47,11 +47,6 @@ export default function ProductOrderSummaryCard({ lines, breakup, subtotal, quot
       <Stack spacing={1}>
         <Row testId="product-order-summary-card-subtotal" label={t('mweb.checkout.subtotal')} value={fmt(subtotal)} />
         <DeliveryRows quote={quote} shippingLoading={shippingLoading} pincodeValid={pincodeValid} currency={breakup.currency} />
-        {estimated && (
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            {t('mweb.checkout.deliveryEstimatedNote')}
-          </Typography>
-        )}
         {/* No GST is charged while Duncit is not GST-registered: no tax line then. */}
         {breakup.gstPct > 0 && (
           <>
@@ -70,6 +65,11 @@ export default function ProductOrderSummaryCard({ lines, breakup, subtotal, quot
         )}
         <Divider sx={{ my: 1 }} />
         <Row testId="product-order-summary-card-total" label={t('mweb.checkout.totalPayable')} value={fmt(payable ?? breakup.total)} bold rolls />
+        {estimated && (
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+            {t('mweb.checkout.deliveryEstimatedNote')}
+          </Typography>
+        )}
       </Stack>
     </Card>
   );

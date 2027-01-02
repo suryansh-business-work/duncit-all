@@ -1,3 +1,4 @@
+import { Box, Typography } from '@mui/material';
 import { formatMoney } from '../../checkout-page/checkoutMath';
 import { useTranslation } from '../../../i18n/useTranslation';
 import type { Translate } from '../../../i18n/fallback';
@@ -21,7 +22,8 @@ function quoteLineLabel(line: ProductShippingQuoteLine, t: Translate): string {
 }
 
 /** Delivery rows — a prompt until a valid pincode, a spinner label while
- * quoting, else ONE ROW PER warehouse group plus the delivery total. */
+ * quoting, else ONE ROW PER warehouse group (with the courier's expected date
+ * when it gave one) plus the delivery total. */
 export default function DeliveryRows({
   quote,
   shippingLoading,
@@ -53,12 +55,22 @@ export default function DeliveryRows({
       {quote.lines.map((line) => {
         const lineKey = `${line.pod_id ?? ''}:${line.warehouse_id}`;
         return (
-          <Row
-            key={lineKey}
-            testId={`product-order-summary-card-delivery-${lineKey}`}
-            label={quoteLineLabel(line, t)}
-            value={quoteLineValue(line, currency, t)}
-          />
+          <Box key={lineKey}>
+            <Row
+              testId={`product-order-summary-card-delivery-${lineKey}`}
+              label={quoteLineLabel(line, t)}
+              value={quoteLineValue(line, currency, t)}
+            />
+            {line.etd && (
+              <Typography
+                variant="caption"
+                data-testid={`product-order-summary-card-delivery-etd-${lineKey}`}
+                sx={{ color: 'text.secondary', display: 'block' }}
+              >
+                {t('mweb.podShopOrders.courierEstimate', { vars: { date: line.etd } })}
+              </Typography>
+            )}
+          </Box>
         );
       })}
       <Row

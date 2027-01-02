@@ -5,7 +5,7 @@ import { WithBookingTerms } from '@/components/booking-terms/WithBookingTerms';
 import { ExternalVenueNotice } from '@/components/details/ExternalVenueNotice';
 import { CheckoutSavingsCard, OrderSummary } from '@/components/checkout';
 import { BeforeYouPay } from '@/components/checkout/BeforeYouPay';
-import { RentalCheckoutCard } from '@/components/checkout/RentalCheckoutCard';
+import { RentalBillRows } from '@/components/checkout/RentalCheckoutCard';
 import { RentalRefundRules } from '@/components/checkout/RentalRefundRules';
 import { RentalTermsConsent } from '@/components/checkout/RentalTermsConsent';
 import { IssueNotice } from '@/components/issue-notice/IssueNotice';
@@ -46,8 +46,12 @@ export function CheckoutPayForm({ s, actions, breakup }: Readonly<CheckoutPayFor
           unitAmount={Number(pod?.pod_amount) || 0}
           coins={s.coinSummary}
           roundOff={s.payBreakup ? coins.roundOff : 0}
+          rentals={
+            s.rentals.totals.count > 0
+              ? { rows: <RentalBillRows rentals={s.rentals} />, total: s.rentals.totals.total }
+              : null
+          }
         />
-        <RentalCheckoutCard rentals={s.rentals} />
         <CheckoutSavingsCard
           code={s.couponCode}
           setCode={s.setCouponCode}

@@ -244,6 +244,8 @@ describe('BrandProductSettingsScreen', () => {
     type('return_window_days', '10');
     type('country_of_origin', ' China ');
     type('importer_details', 'Acme Imports, Pune');
+    type('warranty_terms', '1 year on the motor');
+    type('return_shipping', 'The seller pays');
     expect(screen.getByTestId('product-settings-bar')).toBeTruthy();
     press('product-settings-save');
     await waitFor(() => expect(calls(UpdateProductSettingsDocument)).toHaveLength(1));
@@ -259,6 +261,8 @@ describe('BrandProductSettingsScreen', () => {
       return_window_days: 10,
       country_of_origin: 'China',
       importer_details: 'Acme Imports, Pune',
+      warranty_terms: '1 year on the motor',
+      return_shipping: 'The seller pays',
     });
   });
 
@@ -272,6 +276,8 @@ describe('BrandProductSettingsScreen', () => {
       return_window_days: null,
       country_of_origin: null,
       importer_details: null,
+      warranty_terms: null,
+      return_shipping: null,
     };
     handlers.set(UpdateProductSettingsDocument, fail('Not yours'));
     renderWithProviders(<BrandProductSettingsScreen />);
@@ -282,6 +288,8 @@ describe('BrandProductSettingsScreen', () => {
     expect(screen.getByTestId('field-return_window_days').props.value).toBe('0');
     expect(screen.getByTestId('field-country_of_origin').props.value).toBe('');
     expect(screen.getByTestId('field-importer_details').props.value).toBe('');
+    expect(screen.getByTestId('field-warranty_terms').props.value).toBe('');
+    expect(screen.getByTestId('field-return_shipping').props.value).toBe('');
     type('return_window_days', '45');
     press('product-settings-save');
     await waitFor(() =>

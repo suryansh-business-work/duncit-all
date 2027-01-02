@@ -12,6 +12,7 @@ import OrderTrackingCard from './OrderTrackingCard';
 import { MY_GIFT_CARD_ORDER, type GiftCardOrder } from './queries';
 import { AMOUNT_SX, LONG_VALUE_SX } from '../../utils/lineSx';
 import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
+import RollingNumber from '../../components/motion/RollingNumber';
 
 function Line({ label, value, testId, bold = false, long = false }: Readonly<{ label: string; value: string; testId: string; bold?: boolean; long?: boolean }>) {
   return (
@@ -20,7 +21,7 @@ function Line({ label, value, testId, bold = false, long = false }: Readonly<{ l
         {label}
       </Typography>
       <Typography variant="body2" sx={{ ...(long ? LONG_VALUE_SX : AMOUNT_SX), fontWeight: bold ? 700 : 600 }}>
-        {value}
+        {bold ? <RollingNumber value={value} /> : value}
       </Typography>
     </Stack>
   );

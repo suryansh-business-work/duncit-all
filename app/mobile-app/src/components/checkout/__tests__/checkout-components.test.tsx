@@ -1,4 +1,4 @@
-import { Modal } from 'react-native';
+import { Modal, View } from 'react-native';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { CheckoutSuccess, OrderSummary, VenueChargesSheet } from '@/components/checkout';
@@ -108,6 +108,18 @@ describe('OrderSummary', () => {
     expect(screen.getByTestId('order-summary-round-off')).toHaveTextContent('+ ₹0.40', {
       exact: false,
     });
+  });
+
+  it('adds the rented items to the total and lists their rows above it', () => {
+    renderWithProviders(
+      <OrderSummary
+        pod={{ id: 'p1', pod_title: 'Pod', pod_images_and_videos: [] } as never}
+        breakup={breakup}
+        rentals={{ rows: <View testID="rent-row" />, total: 100 }}
+      />,
+    );
+    expect(screen.getByTestId('rent-row')).toBeOnTheScreen();
+    expect(screen.getByTestId('order-summary-amount')).toHaveTextContent('₹230.00');
   });
 
   it('tolerates a pod with no image/date', () => {

@@ -13,6 +13,8 @@ export const INVENTORY_PRODUCT_DETAIL = gql`
       brand_name
       country_of_origin
       importer_details
+      warranty_terms
+      return_shipping
       product_type
       unit_type
       image_url

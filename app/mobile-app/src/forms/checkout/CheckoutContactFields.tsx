@@ -77,10 +77,10 @@ export function CheckoutContactFields({
       <YStack
         testID="checkout-contact-summary"
         gap={8}
-        padding={12}
+        padding={hideTitle ? 0 : 12}
         borderRadius={12}
         backgroundColor="$surface"
-        borderWidth={1}
+        borderWidth={hideTitle ? 0 : 1}
         borderColor="$borderColor"
       >
         {loading ? (

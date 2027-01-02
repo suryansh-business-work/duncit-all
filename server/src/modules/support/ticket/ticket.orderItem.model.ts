@@ -1,5 +1,8 @@
 import { Schema, type Types } from 'mongoose';
 
+/** The limits both apps' forms enforce too (@duncit/utils order-item-issue). */
+export const ORDER_ITEM_ISSUE_LIMITS = { descriptionMin: 10, descriptionMax: 2000, photosMax: 5 } as const;
+
 /** What can be wrong with an item bought from the pod shop. */
 export const ORDER_ITEM_ISSUE_TYPES = ['DAMAGED', 'DEFECTIVE', 'WRONG_ITEM', 'MISSING_PARTS', 'OTHER'] as const;
 export type OrderItemIssueType = (typeof ORDER_ITEM_ISSUE_TYPES)[number];

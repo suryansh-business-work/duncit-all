@@ -26,6 +26,13 @@ describe('GiftCardSuccessCard', () => {
     vi.clearAllMocks();
   });
 
+  it('draws the success tick and rolls the amount paid into place', () => {
+    mount(false);
+    expect(screen.getByTestId('payment-lottie-success')).toHaveAccessibleName('Payment successful');
+    expect(screen.getByTestId('rolling-digits')).toBeInTheDocument();
+    expect(screen.getByText(/₹500/)).toBeInTheDocument();
+  });
+
   it('pins Home and my cards, with the orders link still on the page', () => {
     mount(false);
     expect(pinned().contains(screen.getByTestId('gift-card-success-home'))).toBe(true);

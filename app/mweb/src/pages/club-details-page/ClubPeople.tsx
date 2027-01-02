@@ -31,7 +31,7 @@ interface Props {
 }
 
 /** AvatarGroup's `max`, and how far apart two of its 36px faces sit. */
-const SHOWN_FACES = 5;
+const SHOWN_FACES = 8;
 const FACE_STEP = 28;
 
 const AVATARS_SX = {

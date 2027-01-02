@@ -27,6 +27,7 @@ export default function ReelSceneForm({ scene, footage, isVideo, maxSeconds, onC
         control={control}
         name="duration_s"
         label={t('ai.reels.editor.fieldDuration')}
+        hint={t('ai.reels.editor.fieldDurationHint')}
         type="number"
         size="small"
         slotProps={{ htmlInput: { step: 0.1, min: 0.5, max: maxSeconds, 'data-testid': 'reel-scene-duration' } }}
@@ -45,6 +46,7 @@ export default function ReelSceneForm({ scene, footage, isVideo, maxSeconds, onC
             control={control}
             name="speed"
             label={t('ai.reels.editor.fieldSpeed')}
+            hint={t('ai.reels.editor.fieldSpeedHint')}
             type="number"
             size="small"
             slotProps={{ htmlInput: { step: 0.25, min: 0.25, max: 4, 'data-testid': 'reel-scene-speed' } }}
@@ -53,6 +55,7 @@ export default function ReelSceneForm({ scene, footage, isVideo, maxSeconds, onC
             control={control}
             name="volume_pct"
             label={t('ai.reels.editor.fieldVolume')}
+            hint={t('ai.reels.editor.fieldVolumeHint')}
             type="number"
             size="small"
             slotProps={{ htmlInput: { step: 5, min: 0, max: 100, 'data-testid': 'reel-scene-volume' } }}
@@ -71,6 +74,7 @@ export default function ReelSceneForm({ scene, footage, isVideo, maxSeconds, onC
         control={control}
         name="background"
         label={t('ai.reels.editor.fieldBackground')}
+        hint={t('ai.reels.editor.fieldBackgroundHint')}
         type="color"
         size="small"
         slotProps={{ htmlInput: { 'data-testid': 'reel-scene-background' } }}

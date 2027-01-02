@@ -132,6 +132,30 @@ describe('PodAttendeesSection', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
+  // Every circle in the fan: the faces and the "+N" bubble.
+  const circles = () =>
+    screen.getByTestId('attendees-avatar-group').querySelectorAll('.MuiAvatar-root').length;
+  const crowd = Array.from({ length: 10 }, (_, i) => `p${i}`);
+  const bubble = () => within(screen.getByTestId('attendees-avatar-group')).queryByText(/^\+\d+$/);
+
+  it('counts the seats beyond the faces in the "+N" bubble', () => {
+    setup({ seatsTaken: 5 });
+    expect(bubble()).toHaveTextContent('+2');
+  });
+
+  it('fans out eight faces at most, and counts the rest', () => {
+    setup({ attendeeIds: crowd, hostIds: [], attendees: [] });
+    expect(bubble()).toHaveTextContent('+2');
+    // Eight faces and the bubble.
+    expect(circles()).toBe(9);
+  });
+
+  it('never lets a stale seat count hide a face', () => {
+    setup({ seatsTaken: 1 });
+    expect(bubble()).not.toBeInTheDocument();
+    expect(circles()).toBe(3);
+  });
+
   it('strikes through a replaced attendee and names the filler, in line and in the dialog', () => {
     setup({ spotFills: [spotFill()] });
     // Caption line under the avatar group.

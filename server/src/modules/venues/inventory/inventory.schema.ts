@@ -172,6 +172,10 @@ export const inventoryTypeDefs = /* GraphQL */ `
     country_of_origin: String!
     "The importer's name and address, for a product made outside India."
     importer_details: String!
+    "The seller's warranty or guarantee; blank until stated."
+    warranty_terms: String!
+    "Who pays to send a returned item back, and how much; blank until stated."
+    return_shipping: String!
     inventory_count: Int!
     reserved_count: Int!
     damaged_count: Int!
@@ -337,6 +341,8 @@ export const inventoryTypeDefs = /* GraphQL */ `
     product_name: String!
     country_of_origin: String
     importer_details: String
+    warranty_terms: String
+    return_shipping: String
     sku: String
     barcode: String
     short_description: String
@@ -400,6 +406,8 @@ export const inventoryTypeDefs = /* GraphQL */ `
     product_name: String
     country_of_origin: String
     importer_details: String
+    warranty_terms: String
+    return_shipping: String
     sku: String
     barcode: String
     short_description: String
@@ -552,7 +560,7 @@ export const inventoryTypeDefs = /* GraphQL */ `
     updateMyProductListing(product_doc_id: ID!, input: ProductListingInput!): InventoryProduct!
     updateMyProductListingQuantity(product_doc_id: ID!, inventory_count: Int!): InventoryProduct!
     "Update a listing's low-stock threshold + notify toggle without re-triggering approval."
-    updateMyProductSettings(product_doc_id: ID!, low_stock_alert: Int!, notify_low_stock: Boolean!, return_window_days: Int, country_of_origin: String, importer_details: String): InventoryProduct!
+    updateMyProductSettings(product_doc_id: ID!, low_stock_alert: Int!, notify_low_stock: Boolean!, return_window_days: Int, country_of_origin: String, importer_details: String, warranty_terms: String, return_shipping: String): InventoryProduct!
     deleteMyProductListing(product_doc_id: ID!): Boolean!
     "Partner: temporarily deactivate/reactivate an OWN approved listing (reversible; hidden from the shop while paused, placed orders unaffected)."
     setMyProductListingActive(product_doc_id: ID!, active: Boolean!): InventoryProduct!

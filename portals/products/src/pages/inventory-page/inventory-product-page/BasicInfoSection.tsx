@@ -132,6 +132,30 @@ export default function BasicInfoSection({ categories }: Readonly<BasicInfoSecti
           hint={t('products.basic.importerDetailsHint')}
         />
       </Grid>
+      <Grid
+        size={{
+          xs: 12,
+          sm: 6
+        }}>
+        <RhfTextField
+          control={control}
+          name="warranty_terms"
+          label={t('products.basic.warrantyTerms')}
+          hint={t('products.basic.warrantyTermsHint')}
+        />
+      </Grid>
+      <Grid
+        size={{
+          xs: 12,
+          sm: 6
+        }}>
+        <RhfTextField
+          control={control}
+          name="return_shipping"
+          label={t('products.basic.returnShipping')}
+          hint={t('products.basic.returnShippingHint')}
+        />
+      </Grid>
       <Grid size={12}>
         <RhfTextField
           control={control}

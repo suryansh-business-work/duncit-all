@@ -125,3 +125,14 @@ describe('DynamicFieldForm', () => {
     expect(screen.queryByRole('button', { name: /Save field/ })).toBeNull();
   });
 });
+
+describe('DynamicFieldForm - what its settings do', () => {
+  it('explains the lead types, Required and Active', () => {
+    renderForm(blankDraft);
+    expect(screen.getByText('Tick the lead types whose form asks for this field.')).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Required' })).toHaveAccessibleDescription(
+      'Marks the field as required on the lead form.',
+    );
+    expect(screen.getByText('Off: the field is hidden from lead forms. Saved values are kept.')).toBeInTheDocument();
+  });
+});

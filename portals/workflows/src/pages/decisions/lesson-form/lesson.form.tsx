@@ -16,7 +16,7 @@ export default function LessonForm({ formId, lesson, workflows, onSubmit }: Read
     <Stack component="form" id={formId} noValidate onSubmit={handleSubmit(onSubmit)} spacing={1} sx={{ pt: 1 }} data-testid="workflow-lesson-form">
       <RhfTextField control={control} name="text" label={t('workflows.decisions.lessonText')} multiline minRows={3} />
       <RhfSelect control={control} name="workflow_id" label={t('workflows.decisions.lessonWorkflow')} options={options} />
-      <RhfSwitch control={control} name="active" label={t('workflows.decisions.lessonActive')} />
+      <RhfSwitch control={control} name="active" label={t('workflows.decisions.lessonActive')} hint={t('workflows.decisions.lessonActiveHint')} />
     </Stack>
   );
 }

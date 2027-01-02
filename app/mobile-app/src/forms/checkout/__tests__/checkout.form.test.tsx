@@ -153,6 +153,15 @@ describe('CheckoutForm', () => {
   it('hides the simulate toggle in live (Razorpay) mode', () => {
     renderWithProviders(<CheckoutForm onSubmit={jest.fn()} dummyMode={false} />);
     expect(screen.queryByTestId('simulate-failure')).toBeNull();
-    expect(screen.getByText('Payments secured by Razorpay.')).toBeOnTheScreen();
+    expect(screen.getByTestId('checkout-pay-bar')).toHaveTextContent(
+      /Payments secured by Razorpay\. Receipt and invoice/,
+    );
+  });
+
+  it('promises no emailed invoice where the caller says there is none (gift cards)', () => {
+    renderWithProviders(
+      <CheckoutForm onSubmit={jest.fn()} dummyMode={false} receiptNote={false} />,
+    );
+    expect(screen.getByTestId('checkout-pay-bar')).not.toHaveTextContent(/Receipt and invoice/);
   });
 });

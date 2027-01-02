@@ -1,9 +1,9 @@
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { DialogActions, DialogContent, FormControlLabel, Stack, Switch } from '@mui/material';
+import { DialogActions, DialogContent, Stack } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
-import { RhfTextField } from '@duncit/forms';
+import { RhfSwitch, RhfTextField } from '@duncit/forms';
 import TileFields from './TileFields';
 import RuleFields from './RuleFields';
 import RecipientsField from './RecipientsField';
@@ -71,26 +71,8 @@ export default function AnalyticsAlertForm({ defaultValues, busy, onCancel, onSu
             )}
           />
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-            <Controller
-              name="slack"
-              control={control}
-              render={({ field }) => (
-                <FormControlLabel
-                  control={<Switch checked={field.value} onChange={(event) => field.onChange(event.target.checked)} />}
-                  label={t('analytics.alerts.slack')}
-                />
-              )}
-            />
-            <Controller
-              name="is_active"
-              control={control}
-              render={({ field }) => (
-                <FormControlLabel
-                  control={<Switch checked={field.value} onChange={(event) => field.onChange(event.target.checked)} />}
-                  label={t('analytics.alerts.active')}
-                />
-              )}
-            />
+            <RhfSwitch<AlertValues> control={control} name="slack" label={t('analytics.alerts.slack')} hint={t('analytics.alerts.slackHint')} />
+            <RhfSwitch<AlertValues> control={control} name="is_active" label={t('analytics.alerts.active')} hint={t('analytics.alerts.activeHint')} />
           </Stack>
         </Stack>
       </DialogContent>

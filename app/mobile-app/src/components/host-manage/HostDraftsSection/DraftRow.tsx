@@ -30,6 +30,9 @@ export function DraftRow({ draft, expiring, onContinue, onDelete }: Readonly<Pro
   const { danger, warning } = useThemeColors();
   const step = Math.min(draft.step, STEP_TITLES.length - 1);
   const when = draft.updated_at ? formatDateTime(new Date(draft.updated_at)) : '';
+  const stepLine = t('mweb.hostManage.draftStep', {
+    vars: { step: step + 1, total: STEP_TITLES.length, title: STEP_TITLES[step] },
+  });
   const hours = draftHoursLeft(draft);
   const countdown =
     hours > 0
@@ -50,13 +53,8 @@ export function DraftRow({ draft, expiring, onContinue, onDelete }: Readonly<Pro
             {draft.pod_title || t('mweb.hostManage.untitledPod')}
           </Text>
           <Text fontSize={12} color="$muted">
-            Step {step + 1}/{STEP_TITLES.length} · {STEP_TITLES[step]}
+            {[stepLine, when].filter(Boolean).join(' · ')}
           </Text>
-          {when ? (
-            <Text fontSize={12} color="$muted">
-              {when}
-            </Text>
-          ) : null}
           {expiring ? (
             <Text fontSize={13} fontWeight="700" color={warning} paddingTop={2}>
               {countdown}

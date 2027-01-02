@@ -146,3 +146,34 @@ export const grievanceStatusCopy = (t: GrievanceTranslate): Record<TrackedStatus
   RESOLVED: t('grievance.status.resolved'),
   REJECTED: t('grievance.status.rejected'),
 });
+
+export interface DarkPatternCertificate {
+  title: string;
+  body: string;
+  signedBy: string;
+}
+
+interface AuditedCompany {
+  legal_name?: string | null;
+  dark_pattern_audit?: { audited_on: string; certified_by: string; current: boolean } | null;
+}
+
+/**
+ * The certificate of Duncit's yearly dark-pattern self-audit. Null unless the
+ * audit is still current and there is a company name to certify: nothing is
+ * filled in. `formatDate` takes a local date-time, so the day never shifts.
+ */
+export const darkPatternCertificate = (
+  t: GrievanceTranslate,
+  company: AuditedCompany | null | undefined,
+  formatDate: (iso: string) => string,
+): DarkPatternCertificate | null => {
+  const audit = company?.dark_pattern_audit;
+  const name = company?.legal_name?.trim();
+  if (!audit?.current || !name) return null;
+  return {
+    title: t('grievance.audit.title'),
+    body: t('grievance.audit.body', { vars: { name, date: formatDate(`${audit.audited_on}T00:00:00`) } }),
+    signedBy: t('grievance.audit.signedBy', { vars: { person: audit.certified_by } }),
+  };
+};

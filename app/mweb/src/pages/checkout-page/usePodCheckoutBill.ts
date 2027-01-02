@@ -5,6 +5,7 @@ import { usePodSmartIncentive } from '../../utils/smartIncentive';
 import { buildBreakup } from './checkoutMath';
 import type { CheckoutDiscount } from './OrderSummaryCard';
 import { useCoinRedemption } from './useCoinRedemption';
+import { usePodGstPct } from './usePodGstPct';
 import type { CheckoutSession } from './useCheckoutSession';
 
 interface Args {
@@ -41,13 +42,19 @@ export function usePodCheckoutBill({ session, pod, seats, linkTotal }: Readonly<
     () => smartIncentiveFor(gross, offer.unlockedPct),
     [gross, offer.unlockedPct],
   );
+  // The general rate, unless the server bills this pod at another one.
+  const podPct = usePodGstPct(pod?.id, gross);
+  const finance = useMemo(
+    () => (podPct === undefined || !session.finance ? session.finance : { ...session.finance, gst_pct: podPct }),
+    [podPct, session.finance],
+  );
   // What the coupon is evaluated on: the ticket money once the Smart Incentive is taken.
   const base = incentive.net;
   // Unpriced (null) until the offer is known too, so the total never moves
   // under the buyer once the page shows it.
   const breakup = useMemo(
-    () => (offer.loading ? null : buildBreakup(gross, session.finance)),
-    [offer.loading, gross, session.finance],
+    () => (offer.loading ? null : buildBreakup(gross, finance)),
+    [offer.loading, gross, finance],
   );
   const coupon = session.coupon?.ok ? session.coupon : null;
   // The coupon discounts the whole post-discount bill, so coins redeem against its result.
@@ -58,8 +65,8 @@ export function usePodCheckoutBill({ session, pod, seats, linkTotal }: Readonly<
   // Broken up on the TAXABLE value: the round-off that takes the charge to a
   // whole rupee is not taxed, so it is its own row and never inside these lines.
   const payBreakup = useMemo(
-    () => buildBreakup(coins.taxable, session.finance),
-    [coins.taxable, session.finance],
+    () => buildBreakup(coins.taxable, finance),
+    [coins.taxable, finance],
   );
   // Earned on what is ACTUALLY charged — the server credits on the total after
   // coins are spent, so previewing off the gross would promise coins that never

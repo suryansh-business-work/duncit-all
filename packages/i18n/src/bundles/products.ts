@@ -332,6 +332,10 @@ export const PRODUCTS_BUNDLE: NestedCatalogue = {
       countryOfOriginHint: 'Shown to buyers before they pay',
       importerDetails: 'Importer name and address',
       importerDetailsHint: 'Only for a product made outside India',
+      warrantyTerms: 'Warranty or guarantee',
+      warrantyTermsHint: 'Period and what it covers, shown to buyers. Leave blank when there is none',
+      returnShipping: 'Return shipping cost',
+      returnShippingHint: 'Who pays to send it back, and how much. Not shown while it cannot be returned',
     },
 
     pricing: {

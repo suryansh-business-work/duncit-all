@@ -27,8 +27,8 @@ function LineThumb({
       hitSlop={2}
       onPress={() => onInfo(line.product_id)}
       pressStyle={PRESS_STYLE.inline}
-      width={40}
-      height={40}
+      width={56}
+      height={56}
       borderRadius={radii.xs}
       overflow="hidden"
       backgroundColor="$surface"
@@ -39,7 +39,7 @@ function LineThumb({
         <AppImage
           testID={`summary-thumb-${line.pod_id}:${cartLineKey(line)}`}
           source={{ uri: line.image_url }}
-          style={{ width: 40, height: 40 }}
+          style={{ width: 56, height: 56 }}
           resizeMode="cover"
         />
       ) : (
@@ -50,7 +50,7 @@ function LineThumb({
 }
 
 /** One product line: a tappable product photo (opens the product details),
- * name × qty and its subtotal, plus the free-delivery badge when the line's
+ * the name over its quantity and its subtotal, plus the free-delivery badge when the line's
  * subtotal reaches the product's threshold. No pod title — separate entities. */
 export function ProductLineRow({
   line,
@@ -58,23 +58,25 @@ export function ProductLineRow({
   onInfo,
 }: Readonly<{ line: CartLine; value: string; onInfo: (productId: string) => void }>) {
   const variant = line.variant_label ? ` — ${line.variant_label}` : '';
-  const label = `${line.product_name}${variant} × ${line.quantity}`;
+  const name = `${line.product_name}${variant}`;
+  const { t } = useTranslation();
   return (
-    <YStack gap={2}>
-      <XStack justifyContent="space-between" alignItems="center" gap={8}>
-        <XStack flex={1} minWidth={0} alignItems="center" gap={8}>
-          <LineThumb line={line} onInfo={onInfo} />
-          <Text flex={1} fontSize={13} fontWeight="600" color="$muted" numberOfLines={1}>
-            {label}
-          </Text>
-        </XStack>
-        <Text fontSize={13} fontWeight="700" color="$color">
-          {value}
+    <XStack alignItems="center" gap={12}>
+      <LineThumb line={line} onInfo={onInfo} />
+      <YStack flex={1} minWidth={0} gap={4}>
+        <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
+          {name}
         </Text>
-      </XStack>
-      {lineQualifiesFreeDelivery(line) ? (
-        <FreeDeliveryBadge testID={`summary-free-delivery-${line.pod_id}:${cartLineKey(line)}`} />
-      ) : null}
-    </YStack>
+        <Text fontSize={13} color="$muted">
+          {t('mweb.checkout.lineQty', { vars: { qty: line.quantity } })}
+        </Text>
+        {lineQualifiesFreeDelivery(line) ? (
+          <FreeDeliveryBadge testID={`summary-free-delivery-${line.pod_id}:${cartLineKey(line)}`} />
+        ) : null}
+      </YStack>
+      <Text fontSize={14} fontWeight="700" color="$color">
+        {value}
+      </Text>
+    </XStack>
   );
 }

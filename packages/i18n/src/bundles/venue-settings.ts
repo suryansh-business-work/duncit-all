@@ -33,6 +33,8 @@ export const VENUE_SETTINGS_BUNDLE: NestedCatalogue = {
     tierHours: 'Cancel within (hours)',
     tierChargeType: 'Charge',
     tierValue: 'Amount',
+    tierHoursHint: 'Applies to a cancellation this close to the start, or closer.',
+    tierValueHint: 'A percent of the slot price or a flat amount, as picked under Charge.',
     chargePercent: 'Percent of slot price',
     chargeAmount: 'Flat amount',
     save: 'Save policy',

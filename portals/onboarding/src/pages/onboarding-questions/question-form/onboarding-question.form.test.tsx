@@ -41,6 +41,11 @@ describe('onboarding question form values', () => {
 });
 
 describe('OnboardingQuestionForm', () => {
+  it('says which way the sort order runs', () => {
+    renderForm();
+    expect(screen.getByText('Lower numbers come first.')).toBeInTheDocument();
+  });
+
   it('refuses a blank question and answer, and does not submit', async () => {
     const onSubmit = renderForm();
 

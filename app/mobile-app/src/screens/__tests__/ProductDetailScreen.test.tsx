@@ -76,6 +76,8 @@ const product = (over: Record<string, unknown> = {}) => ({
     free_delivery_above: null,
     country_of_origin: 'India',
     importer_details: '',
+    warranty_terms: '',
+    return_shipping: '',
     seller: {
       business_name: 'Acme Goods LLP',
       address: '1 Mill Road, Pune',

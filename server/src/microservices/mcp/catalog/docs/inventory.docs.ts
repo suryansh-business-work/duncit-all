@@ -42,6 +42,8 @@ const CATALOGUE_FIELDS: Args = {
   'input.barcode': 'Barcode printed on the product.',
   'input.country_of_origin': 'Where the product was made, as buyers are shown it. Use only what the person gives you.',
   'input.importer_details': "The importer's name and address, for a product made outside India. Use only what the person gives you.",
+  'input.warranty_terms': 'Warranty or guarantee: period and what it covers, shown to buyers (200 characters). Use only what the person gives you.',
+  'input.return_shipping': 'Who pays to send a returned item back and how much, shown to buyers of a returnable product (200 characters). Use only what the person gives you.',
   'input.short_description': 'One line shown on product cards.',
   'input.description': 'The full product description.',
   'input.category_id': 'Its category: an id from pods_category_tree.',

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { YStack } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -35,6 +36,7 @@ export function OrderSummary({
   unitAmount = 0,
   coins = null,
   roundOff = 0,
+  rentals = null,
 }: Readonly<{
   pod: CheckoutPod;
   /**
@@ -56,6 +58,8 @@ export function OrderSummary({
   coins?: CoinCheckoutSummary | null;
   /** What rounding the charge up to a whole rupee adds, on top of `breakup`. Zero hides the row. */
   roundOff?: number;
+  /** Rented items charged with the seat: their rows, and the money they add to the total. */
+  rentals?: { rows: ReactNode; total: number } | null;
 }>) {
   const { t } = useTranslation();
   // The buyer chose this on Pod Details and the ticket price is × it, so the
@@ -77,7 +81,7 @@ export function OrderSummary({
           value: fmt(unitAmount * seats),
         }
       : { label: t('mweb.checkout.ticketPrice'), value: fmt(gross) };
-  const total = fmt(round2(breakup.total + roundOff));
+  const total = fmt(round2(breakup.total + roundOff + (rentals?.total ?? 0)));
   const podBooking = t('mweb.checkout.podBooking');
   const title = pod?.pod_title || podBooking;
   const when = pod?.pod_date_time ? formatDateTime(pod.pod_date_time) : '';
@@ -95,6 +99,7 @@ export function OrderSummary({
       />
       <YStack height={1} backgroundColor="$borderColor" marginVertical={4} />
       <Row label={ticketLine.label} value={ticketLine.value} />
+      {rentals?.rows}
       <Row label={t('mweb.checkout.totalPayable')} value={total} bold rolls />
       <CoinSummaryRows coins={coins} />
       <RowList>

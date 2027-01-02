@@ -75,10 +75,20 @@ describe('shiprocketService.quoteShipping', () => {
     const quote = await shiprocketService.quoteShipping([{ product_id: String(product._id), quantity: 2 }], '560001');
     expect(quote.total).toBe(72.5);
     expect(quote.all_quoted).toBe(true);
-    expect(quote.breakup[0]).toMatchObject({ courier_name: 'Blue', charge: 72.5, quoted: true });
+    // A bare day count is not a date, so no delivery date is shown for it.
+    expect(quote.breakup[0]).toMatchObject({ courier_name: 'Blue', charge: 72.5, quoted: true, etd: '' });
     expect(mockServ).toHaveBeenCalledWith(
       expect.objectContaining({ pickupPincode: '110001', deliveryPincode: '560001', weightKg: 4 })
     );
+  });
+
+  it("passes on the courier's expected delivery date for the shipment", async () => {
+    mockConfigured.mockResolvedValue(true);
+    mockServ.mockResolvedValue({ serviceable: true, courier_name: 'Blue', courier_company_id: '1', freight_charge: 72.5, etd: ' Jan 08, 2027 ' });
+    const wh = await seedWarehouse();
+    const product = await seedShip(wh._id);
+    const quote = await shiprocketService.quoteShipping([{ product_id: String(product._id), quantity: 1 }], '560001');
+    expect(quote.breakup[0].etd).toBe('Jan 08, 2027');
   });
 
   it('rates the packed parcel — its footprint and stacked height, not only the dead weight', async () => {
@@ -118,7 +128,7 @@ describe('shiprocketService.quoteShipping', () => {
     const product = await seedShip(wh._id, { delivery_charge: 50 });
     const quote = await shiprocketService.quoteShipping([{ product_id: String(product._id), quantity: 1 }], '560001');
     expect(quote.total).toBe(50);
-    expect(quote.breakup[0].quoted).toBe(false);
+    expect(quote.breakup[0]).toMatchObject({ quoted: false, etd: '' });
   });
 
   it('falls back to the manual delivery charge when ShipRocket errors', async () => {
@@ -142,7 +152,7 @@ describe('shiprocketService.quoteShipping free-delivery threshold', () => {
     const quote = await shiprocketService.quoteShipping([{ product_id: String(product._id), quantity: 2 }], '560001');
     expect(quote.total).toBe(0);
     expect(quote.all_quoted).toBe(true);
-    expect(quote.breakup[0]).toMatchObject({ charge: 0, quoted: true, free: true, courier_name: '' });
+    expect(quote.breakup[0]).toMatchObject({ charge: 0, quoted: true, free: true, courier_name: '', etd: '' });
     expect(mockServ).not.toHaveBeenCalled();
   });
 

@@ -2677,6 +2677,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // The product order summary.
       orderSummary: 'Order summary',
       yourOrder: 'Your order',
+      lineQty: 'Qty {qty}',
       delivery: 'Delivery',
       deliveryEnterPincode: 'Enter pincode',
       deliveryCalculating: 'Calculating…',
@@ -5295,6 +5296,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       createAPod: 'Create a Pod',
       customerPaid: 'Customer Paid',
       draftExpiresInHours: 'Deleted in {hours}h',
+      draftStep: 'Step {step}/{total} · {title}',
       draftExpiresWithinHour: 'Deleted within the hour',
       draftPods: 'Draft pods',
       // A draft delete the server refused (already gone, not yours, offline); mWeb and the app.
@@ -5702,6 +5704,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       website: 'Website',
       countryOfOrigin: 'Country of origin',
       importer: 'Imported by',
+      warranty: 'Warranty or guarantee',
+      returnShipping: 'Return shipping cost',
       grievanceOfficer: 'Grievance Officer',
     },
     productsManage: {

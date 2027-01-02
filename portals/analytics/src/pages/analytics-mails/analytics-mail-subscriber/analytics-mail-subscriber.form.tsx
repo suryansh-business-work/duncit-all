@@ -3,7 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { DialogActions, DialogContent, FormControlLabel, MenuItem, Stack, Switch, TextField } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
-import { RhfTextField } from '@duncit/forms';
+import { RhfSwitch, RhfTextField } from '@duncit/forms';
 import { PERIOD_OPTIONS } from '../../entity-analytics/queries';
 import DashboardPicker from './DashboardPicker';
 import { subscriberSchema, type SubscriberValues } from './analytics-mail-subscriber.types';
@@ -101,16 +101,7 @@ export default function AnalyticsMailSubscriberForm({ defaultValues, busy, onCan
               />
             )}
           />
-          <Controller
-            name="is_active"
-            control={control}
-            render={({ field }) => (
-              <FormControlLabel
-                control={<Switch checked={field.value} onChange={(event) => field.onChange(event.target.checked)} />}
-                label={t('analytics.mails.active')}
-              />
-            )}
-          />
+          <RhfSwitch<SubscriberValues> control={control} name="is_active" label={t('analytics.mails.active')} hint={t('analytics.mails.activeHint')} />
         </Stack>
       </DialogContent>
       <DialogActions>

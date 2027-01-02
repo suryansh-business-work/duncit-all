@@ -11,6 +11,10 @@ jest.mock('../../razorpay.gateway', () => ({
 
 import { Types } from 'mongoose';
 import { paymentService } from '../../payment.service';
+import { paymentResolvers } from '../../payment.resolver';
+import { makeContext } from '@test/harness';
+import { CouponModel } from '@modules/finance/coupon/coupon.model';
+import { FinanceSettingsModel } from '@modules/finance/finance/finance.model';
 import { disableProducts, enableProducts } from '@test/feature-flags';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { UserModel } from '@modules/access/user/user.model';
@@ -240,6 +244,70 @@ describe('standalone product checkout', () => {
     expect(sheet.free).toBe(false);
     expect(sheet.total).toBe(340); // 300 product + 40 delivery
     expect(await ordersFor(sheet.payment_doc_id)).toHaveLength(0);
+  });
+
+  describe('the GST the checkout asks for', () => {
+    const ratesOn = () =>
+      FinanceSettingsModel.updateOne(
+        { singleton_key: 'finance' },
+        {
+          $set: {
+            gst_registered: true,
+            business_gstin: '27AAAAA0000A1Z5',
+            gst_pct: 18,
+            'gst_setup.types.shop_product': { enabled: true, rate: 5 },
+            'gst_setup.types.delivery_fee': { enabled: true, rate: 18 },
+          },
+        },
+        { upsert: true }
+      );
+    const seedCart = async () => {
+      const wh = await seedWarehouse('WH-GST', '110030');
+      const product = await seedShipProduct(wh._id, { delivery_charge: 55 });
+      const pod = await seedPodFor(product._id);
+      return [{ product_id: String(product._id), pod_id: String(pod._id), quantity: 1 }];
+    };
+    const ask = (items: any[], userId: string, over: Record<string, unknown> = {}) =>
+      (paymentResolvers.Query as any).productCheckoutGst(
+        {},
+        { input: { items, delivery_charge: 55, ...over } },
+        makeContext({ id: userId, email: 'buyer@x.com', roles: ['USER'] })
+      );
+
+    it('answers null while neither the shop nor the delivery rate is on', async () => {
+      const user = await seedUser();
+      expect(await ask(await seedCart(), String(user._id))).toBeNull();
+    });
+
+    it('answers exactly the rate and tax the order is then charged and invoiced with', async () => {
+      await ratesOn();
+      const user = await seedUser();
+      const items = await seedCart();
+      const quoted = await ask(items, String(user._id));
+      // 300 of goods at 5% and 55 of delivery at 18%, both inside the price.
+      expect(quoted.gst_amount).toBe(22.68);
+      const paid = await paymentService.dummyProductCheckout(cartInput(items), String(user._id));
+      expect(quoted).toEqual({ gst_pct: paid.gst_pct, gst_amount: paid.gst_amount });
+    });
+
+    it('prices the tax on what is left after the coupon', async () => {
+      await ratesOn();
+      await CouponModel.create({ code: 'TEN', discount_pct: 10, scope: 'GLOBAL' });
+      const user = await seedUser();
+      const items = await seedCart();
+      const quoted = await ask(items, String(user._id), { coupon_code: 'TEN' });
+      expect(quoted.gst_amount).toBe(21.25);
+      const paid = await paymentService.dummyProductCheckout(cartInput(items, { coupon_code: 'TEN' }), String(user._id));
+      expect(quoted).toEqual({ gst_pct: paid.gst_pct, gst_amount: paid.gst_amount });
+    });
+
+    it('refuses an empty cart once a rate is on', async () => {
+      await ratesOn();
+      const user = await seedUser();
+      await expect(paymentService.productCheckoutGst({ items: [], delivery_charge: 0 }, String(user._id))).rejects.toThrow(
+        /cart is empty/i
+      );
+    });
   });
 
   it('previews a fallback shipping quote', async () => {

@@ -19,29 +19,18 @@ interface RowProps {
   testId: string;
 }
 
+const ROW_SX = { alignItems: 'baseline', justifyContent: 'space-between' } as const;
+const LABEL_SX = { color: 'text.secondary', flex: '0 0 auto', fontWeight: 600 } as const;
+const BOX_SX = { px: 1.5, py: 1.5, borderRadius: '16px', border: '1px solid', borderColor: 'divider' } as const;
+
 /** One label/value line in the read-only contact card. */
 function ContactRow({ label, value, testId }: Readonly<RowProps>) {
   return (
-    <Stack data-testid={testId} direction="row" spacing={1.5} sx={{
-      alignItems: "baseline"
-    }}>
-      <Typography
-        variant="caption"
-        sx={{
-          color: "text.secondary",
-          width: 56,
-          flex: '0 0 auto',
-          fontWeight: 600
-        }}>
+    <Stack data-testid={testId} direction="row" spacing={1.5} sx={ROW_SX}>
+      <Typography variant="caption" sx={LABEL_SX}>
         {label}
       </Typography>
-      <Typography
-        variant="body2"
-        sx={{
-          fontWeight: 700,
-          minWidth: 0,
-          wordBreak: 'break-word'
-        }}>
+      <Typography variant="body2" sx={{ fontWeight: 700, minWidth: 0, textAlign: 'right', wordBreak: 'break-word' }}>
         {value || '—'}
       </Typography>
     </Stack>
@@ -51,17 +40,8 @@ function ContactRow({ label, value, testId }: Readonly<RowProps>) {
 /** Placeholder line shown while the `me` query is still loading. */
 function ContactRowSkeleton({ label, testId }: Readonly<{ label: string; testId: string }>) {
   return (
-    <Stack data-testid={testId} direction="row" spacing={1.5} sx={{
-      alignItems: "baseline"
-    }}>
-      <Typography
-        variant="caption"
-        sx={{
-          color: "text.secondary",
-          width: 56,
-          flex: '0 0 auto',
-          fontWeight: 600
-        }}>
+    <Stack data-testid={testId} direction="row" spacing={1.5} sx={ROW_SX}>
+      <Typography variant="caption" sx={LABEL_SX}>
         {label}
       </Typography>
       <Skeleton variant="text" width="62%" sx={{ minWidth: 0 }} />
@@ -97,7 +77,7 @@ export default function ContactSummaryCard({ control, contact, loading, hideTitl
           {t('mweb.checkout.contactDetails')}
         </Typography>
       )}
-      <Stack data-testid="checkout-contact-summary" spacing={1} sx={{ px: 1.5, py: 1.5, borderRadius: '16px', border: '1px solid', borderColor: 'divider' }}>
+      <Stack data-testid="checkout-contact-summary" spacing={1} sx={hideTitle ? undefined : BOX_SX}>
         {loading ? (
           <>
             <ContactRowSkeleton label={nameLabel} testId="contact-summary-card-name" />

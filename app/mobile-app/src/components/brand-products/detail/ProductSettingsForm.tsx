@@ -38,6 +38,8 @@ export function ProductSettingsForm({ product }: Readonly<{ product: BrandProduc
       return_window_days: product.return_window_days ?? 0,
       country_of_origin: product.country_of_origin ?? '',
       importer_details: product.importer_details ?? '',
+      warranty_terms: product.warranty_terms ?? '',
+      return_shipping: product.return_shipping ?? '',
     },
   });
   const notify = useWatch({ control, name: 'notify_low_stock' });
@@ -119,6 +121,18 @@ export function ProductSettingsForm({ product }: Readonly<{ product: BrandProduc
           label={t('partners.productSettings.importerLabel')}
           hint={t('partners.productSettings.importerHint')}
           multiline
+        />
+        <FormTextField
+          control={control}
+          name="warranty_terms"
+          label={t('partners.productSettings.warrantyLabel')}
+          hint={t('partners.productSettings.warrantyHint')}
+        />
+        <FormTextField
+          control={control}
+          name="return_shipping"
+          label={t('partners.productSettings.returnShippingLabel')}
+          hint={t('partners.productSettings.returnShippingHint')}
         />
         <DeskNotice notice={notice} testID="product-settings-notice" />
       </YStack>

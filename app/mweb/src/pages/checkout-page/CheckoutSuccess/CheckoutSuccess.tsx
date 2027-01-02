@@ -105,7 +105,7 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
             placeItems: 'center',
           })}
         >
-          <PaymentLottie variant="success" size={64} />
+          <PaymentLottie variant="success" size={64} brand />
         </Box>
         <TwoToneHeading
           lead={payment ? t('mweb.checkout.successTitle') : t('mweb.checkout.freeJoinTitle')}

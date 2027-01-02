@@ -328,8 +328,18 @@ describe('PayBar', () => {
       <PayBar currency="₹" total={500} effectiveTotal={500} error={null} submitting={false} comingSoon={false} blocked={false} deliveryStatus="READY" onPay={onPay} note={<span>agree first</span>} />,
     );
     expect(screen.getByTestId('checkout-pay-bar')).toHaveTextContent('agree first');
+    expect(screen.getByTestId('checkout-pay-bar')).toHaveTextContent(fallbackT('mweb.checkout.razorpayNote'));
+    expect(screen.getByTestId('checkout-pay-bar')).toHaveTextContent(fallbackT('mweb.checkout.receiptNote'));
     fireEvent.click(screen.getByTestId('checkout-submit'));
     expect(onPay).toHaveBeenCalledTimes(1);
+  });
+
+  it('says no money moves on the dummy gateway', () => {
+    render(
+      <PayBar currency="₹" total={500} effectiveTotal={500} error={null} submitting={false} comingSoon={false} blocked={false} deliveryStatus="READY" onPay={vi.fn()} dummyMode />,
+    );
+    expect(screen.getByTestId('checkout-pay-bar')).toHaveTextContent(fallbackT('mweb.checkout.dummyGatewayNote'));
+    expect(screen.getByTestId('checkout-pay-bar')).not.toHaveTextContent(fallbackT('mweb.checkout.razorpayNote'));
   });
 });
 

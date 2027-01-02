@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack } from 'tamagui';
 
+import { RollingNumber } from '@/animations/RollingNumber';
 import { PinnedActions } from '@/components/PinnedActions';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -85,16 +86,21 @@ export function Row({
       >
         {label}
       </Text>
-      {/* An amount stays on one line; an id or a date may wrap in its own column. */}
-      <Text
-        flexShrink={bold ? 0 : 1}
-        textAlign="right"
-        fontSize={bold ? 16 : 13}
-        fontWeight={bold ? '700' : '600'}
-        color="$color"
-      >
-        {value}
-      </Text>
+      {/* An amount stays on one line and its digits roll; an id or a date may wrap in its
+          own column. */}
+      {bold ? (
+        <RollingNumber
+          value={value}
+          fontSize={16}
+          lineHeight={22}
+          fontWeight="700"
+          color="$color"
+        />
+      ) : (
+        <Text flexShrink={1} textAlign="right" fontSize={13} fontWeight="600" color="$color">
+          {value}
+        </Text>
+      )}
     </XStack>
   );
 }

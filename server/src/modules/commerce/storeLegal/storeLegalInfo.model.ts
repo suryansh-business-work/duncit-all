@@ -1,4 +1,5 @@
 import { Schema, model, type Document } from 'mongoose';
+import { darkPatternAuditSchema, type DarkPatternAudit } from '@services/redress/darkPatternAudit';
 import { legalEntityFields, type LegalEntity } from '@services/redress/legalEntity';
 
 /** The pet store's own Grievance Officer. Never Duncit's record. */
@@ -10,12 +11,7 @@ export interface StoreOfficer {
   address: string;
 }
 
-/** The store's last yearly self-audit for dark patterns, and who signed it. Blank until one is done. */
-export interface StoreDarkPatternAudit {
-  /** The day it was done, as yyyy-MM-dd. */
-  audited_on: string;
-  certified_by: string;
-}
+export type StoreDarkPatternAudit = DarkPatternAudit;
 
 /**
  * The business behind the PET STORE and its Grievance Officer, as
@@ -39,14 +35,6 @@ const storeOfficerSchema = new Schema<StoreOfficer>(
     email: { ...officerText(254), lowercase: true },
     phone: officerText(30),
     address: officerText(500),
-  },
-  { _id: false }
-);
-
-const darkPatternAuditSchema = new Schema<StoreDarkPatternAudit>(
-  {
-    audited_on: { type: String, default: '', maxlength: 10 },
-    certified_by: officerText(120),
   },
   { _id: false }
 );

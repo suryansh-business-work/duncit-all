@@ -51,6 +51,7 @@ import { logs } from '@observability/log';
 import { sendEmail } from '@services/email/email.service';
 import { getUrlConfigs } from '@config/url-configs';
 import { assertPodOpenForBooking } from '@utils/hidden';
+import type { ProductCheckoutGstDTO } from './payment.validator';
 import { podBookingClosed } from '@modules/pods/pod/pod.lifecycle';
 import { EMPTY_RENTALS, resolveRentalLines, type RentalResolution } from '@modules/venues/venueRental/rentalCheckout';
 import { paymentRentalLines } from '@modules/venues/venueRental/rentalLines';
@@ -808,14 +809,8 @@ interface ProductPayableResolution {
   bookingTerms: BookingTerms;
 }
 
-/**
- * Resolve a standalone product cart (possibly spanning multiple pods) into
- * priced, invoice-ready lines + the live ShipRocket delivery charge. Reuses the
- * per-pod resolver so every gate (variant/stock/sold_count) still applies, and
- * requires a delivery address whenever any line ships.
- */
-async function resolveProductPayable(input: any): Promise<ProductPayableResolution> {
-  const items: any[] = Array.isArray(input.items) ? input.items : [];
+/** Price a product cart's lines, each pod's through its own resolver so every gate (variant/stock/sold_count) applies. */
+async function resolveCartLines(items: Parameters<typeof groupItemsByPod>[0]) {
   if (items.length === 0) {
     throw new GraphQLError('Your cart is empty', { extensions: { code: 'BAD_USER_INPUT' } });
   }
@@ -831,6 +826,17 @@ async function resolveProductPayable(input: any): Promise<ProductPayableResoluti
     productsTotal = round2(productsTotal + resolution.total);
     if (resolution.needs_shipping) needsShipping = true;
   }
+  return { lines, productsTotal, needsShipping };
+}
+
+/**
+ * Resolve a standalone product cart (possibly spanning multiple pods) into
+ * priced, invoice-ready lines + the live ShipRocket delivery charge, requiring
+ * a delivery address whenever any line ships.
+ */
+async function resolveProductPayable(input: any): Promise<ProductPayableResolution> {
+  const items: any[] = Array.isArray(input.items) ? input.items : [];
+  const { lines, productsTotal, needsShipping } = await resolveCartLines(items);
   if (needsShipping && !hasShipTo(input.shipping_address)) {
     throw new GraphQLError('A delivery address is required for shipped products', {
       extensions: { code: 'BAD_USER_INPUT' },
@@ -1700,6 +1706,19 @@ export const paymentService = {
       all_quoted: quote.all_quoted,
       lines: quote.breakup,
     };
+  },
+
+  /**
+   * The GST a shop order's invoice will show, priced by the same code the
+   * checkout charges with. Null while neither the shop nor the delivery rate is
+   * on: the general rate the app already previews is then the bill's rate.
+   */
+  async productCheckoutGst(input: ProductCheckoutGstDTO, userId: string) {
+    if (cartGstPct(await getFinanceSettings(), [], 0, 0) === undefined) return null;
+    const { lines, productsTotal } = await resolveCartLines(input.items);
+    const shipping = { total: input.delivery_charge, breakup: [], all_quoted: true };
+    const { quote } = await applyProductCoupon(input, { lines, productsTotal, shipping }, userId);
+    return { gst_pct: quote.gst_pct, gst_amount: quote.gst_amount };
   },
 
   /** Standalone product-cart checkout via the dummy gateway (no pod ticket). */

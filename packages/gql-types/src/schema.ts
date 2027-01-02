@@ -17003,6 +17003,23 @@ export type CrmWebsiteScrapeResult = {
   saved: Scalars['Int']['output'];
 };
 
+/** Duncit's yearly self-audit for dark patterns, as the E-Commerce Rules ask for. */
+export type DarkPatternAudit = {
+  __typename?: 'DarkPatternAudit';
+  /** yyyy-MM-dd; blank until an audit is recorded. */
+  audited_on: Scalars['String']['output'];
+  certified_by: Scalars['String']['output'];
+  /** True for a year from the day of the audit. Only then do the apps show the certificate. */
+  current: Scalars['Boolean']['output'];
+};
+
+export type DarkPatternAuditInput = {
+  /** yyyy-MM-dd, not in the future. */
+  audited_on: Scalars['String']['input'];
+  /** Name and designation of the person who signs that the platform is free of dark patterns. */
+  certified_by: Scalars['String']['input'];
+};
+
 /**
  * The signed-in user's saved arrangement of one dashboard. Null from
  * myDashboardLayout when they have never customised it — the client then
@@ -26184,6 +26201,8 @@ export type InventoryProduct = {
   purchase_price: Scalars['Float']['output'];
   requested_count: Scalars['Int']['output'];
   reserved_count: Scalars['Int']['output'];
+  /** Who pays to send a returned item back, and how much; blank until stated. */
+  return_shipping: Scalars['String']['output'];
   /** Days after delivery a buyer may return this product (0 = not returnable). */
   return_window_days: Scalars['Int']['output'];
   /** Aggregate rating for the Pod Shop catalogue card (average + count + star split). */
@@ -26208,6 +26227,8 @@ export type InventoryProduct = {
   visibility: InventoryVisibility;
   /** L x B x H / 5000 of the packed parcel. */
   volumetric_weight_kg: Scalars['Float']['output'];
+  /** The seller's warranty or guarantee; blank until stated. */
+  warranty_terms: Scalars['String']['output'];
   weight_kg: Scalars['Float']['output'];
   weight_volume: Scalars['String']['output'];
 };
@@ -26257,6 +26278,7 @@ export type InventoryProductInput = {
   product_type?: InputMaybe<ProductType>;
   purchase_price?: InputMaybe<Scalars['Float']['input']>;
   reserved_count?: InputMaybe<Scalars['Int']['input']>;
+  return_shipping?: InputMaybe<Scalars['String']['input']>;
   selling_price?: InputMaybe<Scalars['Float']['input']>;
   /** Days a sealed unit stays good (food, medicine); null when it doesn't expire. */
   shelf_life_days?: InputMaybe<Scalars['Int']['input']>;
@@ -26271,6 +26293,7 @@ export type InventoryProductInput = {
   unit_type?: InputMaybe<UnitType>;
   vendor_name?: InputMaybe<Scalars['String']['input']>;
   visibility?: InputMaybe<InventoryVisibility>;
+  warranty_terms?: InputMaybe<Scalars['String']['input']>;
   weight_kg?: InputMaybe<Scalars['Float']['input']>;
   weight_volume?: InputMaybe<Scalars['String']['input']>;
 };
@@ -27306,6 +27329,7 @@ export type LegalInfo = {
   __typename?: 'LegalInfo';
   /** Where it works from, when that is not the registered address. */
   business_address: Scalars['String']['output'];
+  dark_pattern_audit: DarkPatternAudit;
   /** Private limited company, LLP, sole proprietorship. */
   entity_type: Scalars['String']['output'];
   /** Blank while it is not GST registered. */
@@ -33666,6 +33690,8 @@ export type Mutation = {
   saveCrmLeadQualityDraft: CrmLeadQualityConfig;
   /** Replaces a lead type's stage list; leads of renamed stages follow, leads of removed stages move as reassign says. */
   saveCrmLeadStages: Array<CrmLeadStage>;
+  /** Legal: record the yearly dark-pattern self-audit, which publishes its certificate in the apps. */
+  saveDarkPatternAudit: LegalInfo;
   /**
    * Store the caller's arrangement of one dashboard, replacing any previous
    * one. Positions only — widget ids the running build does not define are
@@ -42167,6 +42193,11 @@ export type MutationSaveCrmLeadStagesArgs = {
 };
 
 
+export type MutationSaveDarkPatternAuditArgs = {
+  input: DarkPatternAuditInput;
+};
+
+
 export type MutationSaveDashboardLayoutArgs = {
   dashboard_id: Scalars['ID']['input'];
   items: Array<DashboardLayoutItemInput>;
@@ -45987,7 +46018,9 @@ export type MutationUpdateMyProductSettingsArgs = {
   low_stock_alert: Scalars['Int']['input'];
   notify_low_stock: Scalars['Boolean']['input'];
   product_doc_id: Scalars['ID']['input'];
+  return_shipping?: InputMaybe<Scalars['String']['input']>;
   return_window_days?: InputMaybe<Scalars['Int']['input']>;
+  warranty_terms?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -54802,6 +54835,8 @@ export type PodShopTerms = {
   grievance_officer?: Maybe<PodShopGrievanceOfficer>;
   /** Importer's name and address, for a product made outside India. */
   importer_details: Scalars['String']['output'];
+  /** Who pays to send it back, and how much; blank when unstated or not returnable. */
+  return_shipping: Scalars['String']['output'];
   /** Days after delivery; 0 when it cannot be returned. */
   return_window_days: Scalars['Int']['output'];
   returnable: Scalars['Boolean']['output'];
@@ -54809,6 +54844,8 @@ export type PodShopTerms = {
   seller?: Maybe<PodShopSeller>;
   /** Courier-delivered: only then is there a delivery charge. */
   ships: Scalars['Boolean']['output'];
+  /** The seller's warranty or guarantee; blank when none is on record. */
+  warranty_terms: Scalars['String']['output'];
 };
 
 /** A pod page's Smart Incentive for the signed-in member. */
@@ -55899,6 +55936,20 @@ export type ProductCategoryInput = {
   super_category_name?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** The GST a shop order's invoice will show. */
+export type ProductCheckoutGst = {
+  __typename?: 'ProductCheckoutGst';
+  gst_amount: Scalars['Float']['output'];
+  gst_pct: Scalars['Float']['output'];
+};
+
+export type ProductCheckoutGstInput = {
+  coupon_code?: InputMaybe<Scalars['String']['input']>;
+  /** The delivery charge on screen, as productShippingQuote answered it. */
+  delivery_charge: Scalars['Float']['input'];
+  items: Array<ProductCartItemInput>;
+};
+
 /** Standalone product-cart checkout (no pod ticket). Shipping is quoted live from ShipRocket and charged on top. */
 export type ProductCheckoutInput = {
   billing?: InputMaybe<CheckoutBillingInput>;
@@ -56349,6 +56400,8 @@ export type ProductShippingQuoteLine = {
   __typename?: 'ProductShippingQuoteLine';
   charge: Scalars['Float']['output'];
   courier_name: Scalars['String']['output'];
+  /** The courier's expected delivery date for this shipment, as it words it. Blank when no courier dated it. */
+  etd: Scalars['String']['output'];
   /** True when every line in this warehouse group met its product's free-delivery threshold (charge = 0). */
   free: Scalars['Boolean']['output'];
   pickup_pincode: Scalars['String']['output'];
@@ -59443,6 +59496,8 @@ export type Query = {
   previewVenuePairing: VenuePairingPreview;
   /** Public: the apps read it to time the cart nudge. */
   productCartSettings: ProductCartSettings;
+  /** The GST on this cart at Finance's shop and delivery rates. Null while neither is on: the bill then carries the general rate of publicFinanceSettings. */
+  productCheckoutGst?: Maybe<ProductCheckoutGst>;
   productElement: ProductElementDetail;
   /** Every element pressed in the period, per screen, as a table. */
   productElementsTable: ProductElementTablePage;
@@ -66208,6 +66263,11 @@ export type QueryPreviewVenueFoodCouponArgs = {
 
 export type QueryPreviewVenuePairingArgs = {
   code: Scalars['String']['input'];
+};
+
+
+export type QueryProductCheckoutGstArgs = {
+  input: ProductCheckoutGstInput;
 };
 
 
@@ -88082,6 +88142,7 @@ export type UpdateInventoryProductInput = {
   product_type?: InputMaybe<ProductType>;
   purchase_price?: InputMaybe<Scalars['Float']['input']>;
   reserved_count?: InputMaybe<Scalars['Int']['input']>;
+  return_shipping?: InputMaybe<Scalars['String']['input']>;
   selling_price?: InputMaybe<Scalars['Float']['input']>;
   /** Days a sealed unit stays good (food, medicine); null when it doesn't expire. */
   shelf_life_days?: InputMaybe<Scalars['Int']['input']>;
@@ -88096,6 +88157,7 @@ export type UpdateInventoryProductInput = {
   unit_type?: InputMaybe<UnitType>;
   vendor_name?: InputMaybe<Scalars['String']['input']>;
   visibility?: InputMaybe<InventoryVisibility>;
+  warranty_terms?: InputMaybe<Scalars['String']['input']>;
   weight_kg?: InputMaybe<Scalars['Float']['input']>;
   weight_volume?: InputMaybe<Scalars['String']['input']>;
 };

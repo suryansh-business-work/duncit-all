@@ -49,7 +49,9 @@ describe('CheckoutForm with sheets', () => {
     expect(screen.getByTestId('checkout-row-gst-subtitle')).toHaveTextContent(/GSTIN/);
     expect(screen.queryByTestId('field-line1')).toBeNull();
     // What paying agrees to is said under the pinned button.
-    expect(screen.getByTestId('checkout-pay-bar')).toHaveTextContent(/You agree\./);
+    expect(screen.getByTestId('checkout-pay-bar')).toHaveTextContent(
+      /You agree\. .*Receipt and invoice will be sent after successful payment\./,
+    );
   });
 
   it('names the saved main address, asks no GSTIN without GST, and waits for the profile', () => {

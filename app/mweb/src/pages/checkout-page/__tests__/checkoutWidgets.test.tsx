@@ -132,22 +132,21 @@ describe('CouponsDialog', () => {
     expect(screen.getByTestId('coupons-empty')).toHaveTextContent(fallbackT('mweb.checkout.couponsEmpty'));
   });
 
-  it('lists each coupon with its percentage, scope wording and minimum order, and picks by click or keyboard', () => {
+  it('lists each coupon with its percentage, scope wording and minimum order, and applies the one pressed', () => {
     const { onPick, onClose } = dialog([
       coupon({ id: 'a', code: 'A', description: 'Welcome offer', min_order_amount: 500 }),
       coupon({ id: 'b', code: 'B', scope: 'POD' }),
       coupon({ id: 'c', code: 'C' }),
     ]);
-    expect(screen.getByTestId('coupon-pick-A')).toHaveTextContent('Welcome offer');
-    expect(screen.getByTestId('coupon-pick-A')).toHaveTextContent(fallbackT('mweb.checkout.couponMin', { vars: { amount: '₹500.00' } }));
-    expect(screen.getByTestId('coupon-pick-B')).toHaveTextContent(fallbackT('mweb.checkout.couponForPod'));
-    expect(screen.getByTestId('coupon-pick-C')).toHaveTextContent(fallbackT('mweb.checkout.couponAllPods'));
-    expect(screen.getByTestId('coupon-pick-C')).not.toHaveTextContent('Min');
+    expect(screen.getByTestId('coupon-card-A')).toHaveTextContent('Welcome offer');
+    expect(screen.getByTestId('coupon-card-A')).toHaveTextContent(fallbackT('mweb.checkout.couponMin', { vars: { amount: '₹500.00' } }));
+    expect(screen.getByTestId('coupon-card-B')).toHaveTextContent(fallbackT('mweb.checkout.couponForPod'));
+    expect(screen.getByTestId('coupon-card-C')).toHaveTextContent(fallbackT('mweb.checkout.couponAllPods'));
+    expect(screen.getByTestId('coupon-card-C')).not.toHaveTextContent('Min');
+    expect(screen.getByTestId('coupon-pick-B')).toHaveAccessibleName(fallbackT('mweb.checkout.couponPickAria', { vars: { code: 'B' } }));
     fireEvent.click(screen.getByTestId('coupon-pick-A'));
-    fireEvent.keyDown(screen.getByTestId('coupon-pick-B'), { key: 'Enter' });
-    fireEvent.keyDown(screen.getByTestId('coupon-pick-C'), { key: ' ' });
-    fireEvent.keyDown(screen.getByTestId('coupon-pick-C'), { key: 'a' });
-    expect(onPick.mock.calls).toEqual([['A'], ['B'], ['C']]);
+    fireEvent.click(screen.getByTestId('coupon-pick-B'));
+    expect(onPick.mock.calls).toEqual([['A'], ['B']]);
     fireEvent.click(screen.getByTestId('coupons-sheet-close'));
     expect(onClose).toHaveBeenCalledTimes(1);
   });

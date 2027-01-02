@@ -8,6 +8,7 @@ import type { CouponPreview } from '@/hooks/checkoutRequests';
 import type { RazorpayOrder } from '@/hooks/useCheckout';
 import { canOrderAll, settleBill } from '@duncit/utils';
 import { useShopOrdering } from '@/hooks/useShopOrdering';
+import { useProductCheckoutGst } from '@/hooks/useCheckoutGst';
 import { useProductCheckout, type ProductPayment } from '@/hooks/useProductCheckout';
 import { useProductShippingQuote } from '@/hooks/useProductShippingQuote';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -59,7 +60,16 @@ export function useProductCheckoutState() {
 
   const shippingTotal = quote?.total ?? 0;
   const amount = subtotal + shippingTotal;
-  const breakup = buildBreakup(amount, finance);
+  const appliedCode = coupon?.ok ? (coupon.code ?? null) : null;
+  const serverGst = useProductCheckoutGst(
+    items,
+    deliveryStatus === 'READY' ? shippingTotal : null,
+    appliedCode,
+  );
+  const base = buildBreakup(amount, finance);
+  // With shop or delivery rates on, the GST row reads as the invoice will.
+  const breakup =
+    base && serverGst ? { ...base, gst: serverGst.gst_amount, gstPct: serverGst.gst_pct } : base;
   // What an agent needs if a payment times out and a ticket has to be opened.
   const paymentFailure = usePaymentFailure(() => ({
     description: `Products (${items.length} line${items.length === 1 ? '' : 's'})`,
@@ -68,7 +78,6 @@ export function useProductCheckoutState() {
   }));
   const razorpayEnabled = !!finance?.razorpay_enabled;
   const dummyMode = !razorpayEnabled && (finance?.dummy_mode ?? true);
-  const appliedCode = coupon?.ok ? (coupon.code ?? null) : null;
   // The server discounts the PRODUCT SUBTOTAL only, then adds shipping — mirror
   // that here so the "You pay" amount always equals the charged amount.
   const discountedPay = coupon?.ok ? round2(coupon.final_total + shippingTotal) : null;

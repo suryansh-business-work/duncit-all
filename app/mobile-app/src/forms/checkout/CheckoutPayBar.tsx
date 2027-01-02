@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import type { DeliveryQuoteStatus } from '@duncit/utils';
 
 import { DeliveryQuoteNotice } from '@/components/checkout/DeliveryQuoteNotice';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { useThemeColors } from '@/hooks/useThemeColors';
 
 interface Props {
   errorMessage?: string | null;
@@ -33,6 +35,7 @@ export function CheckoutPayBar({
   note,
   pinned,
 }: Readonly<Props>) {
+  const { onPrimary } = useThemeColors();
   return (
     <YStack
       testID="checkout-pay-bar"
@@ -59,6 +62,7 @@ export function CheckoutPayBar({
         loading={loading}
         disabled={disabled}
         onPress={onPress}
+        icon={<MaterialIcons name="lock" size={20} color={onPrimary} />}
       />
       <Text fontSize={11} color="$muted" textAlign="center">
         {note}

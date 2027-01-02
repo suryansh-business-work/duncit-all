@@ -56,8 +56,9 @@ interface Props {
 }
 
 const MAX_PREVIEW = 8;
-/** A 36px face less the group's 8px overlap. */
-const FACE_STEP = 28;
+const FACE_OVERLAP = 10;
+/** A 36px face less the overlap. */
+const FACE_STEP = 36 - FACE_OVERLAP;
 
 /** Hosts wear a coral ring so they stand out in the row of faces. */
 const hostRingSx = (theme: Theme) => ({
@@ -107,6 +108,9 @@ export default function PodAttendeesSection({
   const fillRows = useMemo(() => buildSpotFillRows(spotFills, t), [spotFills, t]);
   // Seats, not faces: one person can be bringing three more.
   const count = seatsTaken ?? attendeeSeatCount(people);
+  const faces = people.slice(0, MAX_PREVIEW);
+  // The "+N" bubble counts the seats beyond the faces, as on native.
+  const bubbles = faces.length + (count > faces.length ? 1 : 0);
 
   return (
     <Stack data-testid="pod-attendees-section" spacing={1}>
@@ -122,8 +126,12 @@ export default function PodAttendeesSection({
           sx={{ alignSelf: 'flex-start', borderRadius: 999, py: 0.5 }}
         >
           <AvatarGroup
-            max={MAX_PREVIEW}
-            sx={[avatarFanSx(Math.min(people.length, MAX_PREVIEW), FACE_STEP), {
+            // One over the faces: MUI keeps a place for the "+N" bubble within `max`.
+            max={MAX_PREVIEW + 1}
+            // A stale seat count never hides a face.
+            total={Math.max(count, faces.length)}
+            spacing={FACE_OVERLAP}
+            sx={[avatarFanSx(bubbles, FACE_STEP), {
               '& .MuiAvatar-root': {
                 width: 36,
                 height: 36,
@@ -135,7 +143,7 @@ export default function PodAttendeesSection({
               },
             }]}
           >
-            {people.map((person) => (
+            {faces.map((person) => (
               <Avatar
                 key={person.user_id}
                 src={person.profile_photo || undefined}

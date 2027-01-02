@@ -34,6 +34,8 @@ export interface CatalogueRuleValues extends ParcelDims {
   unit_cost: number;
   country_of_origin: string;
   importer_details: string;
+  warranty_terms: string;
+  return_shipping: string;
 }
 
 /** One packed dimension's message, or null. Blank (0) is only an error when ShipRocket rates the parcel. */
@@ -50,10 +52,12 @@ function hsnMessage(raw: string, required: boolean, t: Translate): string | null
   return HSN_PATTERN.test(code) ? null : t('products.validation.hsnFormat');
 }
 
-/** The origin declarations the server caps (country of origin, importer). */
+/** What a buyer is told that the server caps (origin, importer, warranty, return shipping). */
 const TEXT_LIMITS = [
   { key: 'country_of_origin', max: 80 },
   { key: 'importer_details', max: 500 },
+  { key: 'warranty_terms', max: 200 },
+  { key: 'return_shipping', max: 200 },
 ] as const;
 
 const isShelfLife = (days: unknown) => days === null || (Number.isInteger(days) && Number(days) >= 0);

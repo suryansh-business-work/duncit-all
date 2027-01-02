@@ -832,6 +832,19 @@ export const paymentTypeDefs = /* GraphQL */ `
     delivery_pincode: String!
   }
 
+  input ProductCheckoutGstInput {
+    items: [ProductCartItemInput!]!
+    "The delivery charge on screen, as productShippingQuote answered it."
+    delivery_charge: Float!
+    coupon_code: String
+  }
+
+  "The GST a shop order's invoice will show."
+  type ProductCheckoutGst {
+    gst_pct: Float!
+    gst_amount: Float!
+  }
+
   """
   Buying a gift card. The card is charged at face value (no fee, no GST — tax
   applies when the goods are bought), and coupons/coins are deliberately not
@@ -909,6 +922,8 @@ export const paymentTypeDefs = /* GraphQL */ `
     quoted: Boolean!
     "True when every line in this warehouse group met its product's free-delivery threshold (charge = 0)."
     free: Boolean!
+    "The courier's expected delivery date for this shipment, as it words it. Blank when no courier dated it."
+    etd: String!
   }
 
   type ProductShippingQuote {
@@ -986,6 +1001,8 @@ export const paymentTypeDefs = /* GraphQL */ `
     paymentLogsPdfBase64(query: TableQueryInput, shop: PaymentShop): String!
     "Live ShipRocket delivery estimate for a product cart (preview only; the charged amount is recomputed server-side at checkout)."
     productShippingQuote(input: ProductShippingQuoteInput!): ProductShippingQuote!
+    "The GST on this cart at Finance's shop and delivery rates. Null while neither is on: the bill then carries the general rate of publicFinanceSettings."
+    productCheckoutGst(input: ProductCheckoutGstInput!): ProductCheckoutGst
   }
 
   extend type Mutation {

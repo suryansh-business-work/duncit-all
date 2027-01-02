@@ -90,6 +90,8 @@ const TRACKED_FIELDS = [
   'free_delivery_above',
   'country_of_origin',
   'importer_details',
+  'warranty_terms',
+  'return_shipping',
   'listing_review_status',
   'listing_review_notes',
   'listing_submitted_by_id',
@@ -192,6 +194,8 @@ export const inventoryProductToPub = (product: IInventoryProduct) => {
     return_window_days: product.return_window_days ?? 0,
     country_of_origin: product.country_of_origin ?? '',
     importer_details: product.importer_details ?? '',
+    warranty_terms: product.warranty_terms ?? '',
+    return_shipping: product.return_shipping ?? '',
     inventory_count: inventory,
     reserved_count: reserved,
     damaged_count: product.damaged_count ?? 0,
@@ -341,6 +345,16 @@ function cleanText(value: unknown, max = 4000) {
   const raw = value as string | number | boolean | null | undefined;
   return String(raw ?? '').trim().slice(0, max);
 }
+
+/** What a buyer is told about a product, as its seller states it, with each field's length. */
+const BUYER_FACT_LIMITS = [
+  ['country_of_origin', 80],
+  ['importer_details', 500],
+  ['warranty_terms', 200],
+  ['return_shipping', 200],
+] as const;
+
+type BuyerFactsInput = Partial<Record<(typeof BUYER_FACT_LIMITS)[number][0], string | null>>;
 
 function listingImages(input: any) {
   const rawImages = Array.isArray(input.images) ? input.images : [];
@@ -1497,7 +1511,7 @@ export const inventoryService = {
     notifyLowStock: boolean,
     user: AuthUser | null,
     returnWindowDays?: number | null,
-    origin?: { country_of_origin?: string | null; importer_details?: string | null }
+    facts?: BuyerFactsInput
   ) {
     await requireEcommManager(user);
     if (!Number.isInteger(lowStockAlert) || lowStockAlert < 0) {
@@ -1519,10 +1533,10 @@ export const inventoryService = {
       fields.push('return_window_days');
     }
     // Left out by an older app: what is on record stays.
-    for (const key of ['country_of_origin', 'importer_details'] as const) {
-      const value = origin?.[key];
+    for (const [key, max] of BUYER_FACT_LIMITS) {
+      const value = facts?.[key];
       if (value == null) continue;
-      doc[key] = cleanText(value, key === 'country_of_origin' ? 80 : 500);
+      doc[key] = cleanText(value, max);
       fields.push(key);
     }
     doc.last_updated_by_id = info.id;

@@ -22,6 +22,9 @@ export default function DraftRow({ draft, expiring, onDelete }: Readonly<DraftRo
   const { t } = useTranslation();
   const step = Math.min(draft.step ?? 0, STEP_TITLES.length - 1);
   const when = formatDateTime(draft.updated_at);
+  const stepLine = t('mweb.hostManage.draftStep', {
+    vars: { step: step + 1, total: STEP_TITLES.length, title: STEP_TITLES[step] },
+  });
   const hours = draftHoursLeft(draft);
   const countdown =
     hours > 0
@@ -41,13 +44,8 @@ export default function DraftRow({ draft, expiring, onDelete }: Readonly<DraftRo
             {draft.pod_title || t('mweb.hostManage.untitledPod')}
           </Typography>
           <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
-            Step {step + 1}/{STEP_TITLES.length} · {STEP_TITLES[step]}
+            {[stepLine, when].filter(Boolean).join(' · ')}
           </Typography>
-          {when ? (
-            <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
-              {when}
-            </Typography>
-          ) : null}
           {expiring ? (
             <Typography sx={{ fontSize: 13, fontWeight: 700, color: 'warning.main', pt: 0.25 }}>
               {countdown}

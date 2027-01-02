@@ -8,7 +8,6 @@ import EmptyState from '../../components/EmptyState';
 import PageHeader from '../../components/PageHeader';
 import { RISE_IN_SX } from '../../components/motion/riseChildren';
 import GrievanceContact from '../../components/booking-terms/GrievanceContact';
-import { buildBreakup } from '../checkout-page/checkoutMath';
 import BeforeYouPay from '../checkout-page/BeforeYouPay';
 import PayAgreeLine from '../checkout-page/PayAgreeLine';
 import CheckoutSuccess from '../checkout-page/CheckoutSuccess';
@@ -24,6 +23,7 @@ import ProductOrderSummaryCard from './ProductOrderSummaryCard';
 import { mapLinesToItems, productSubtotal } from './productCheckoutInput';
 import { PaymentFailureDialog, usePaymentFailure } from '../../components/payment-failure';
 import { useTranslation } from '../../i18n/useTranslation';
+import { useProductCheckoutBreakup } from './useProductCheckoutBreakup';
 import { useProductPayment } from './useProductPayment';
 import { useProductShippingQuote } from './useProductShippingQuote';
 
@@ -56,7 +56,7 @@ export default function ProductCheckoutPage() {
 
   const shippingTotal = quote?.total ?? 0;
   const amount = subtotal + shippingTotal;
-  const breakup = useMemo(() => buildBreakup(amount, session.finance), [amount, session.finance]);
+  const breakup = useProductCheckoutBreakup({ amount, items, session, delivery });
   // The server discounts the PRODUCT SUBTOTAL only and adds shipping on top —
   // preview against the subtotal and pay discounted subtotal + delivery.
   const payableAfterCoupon = session.coupon?.ok ? session.coupon.final_total + shippingTotal : amount;

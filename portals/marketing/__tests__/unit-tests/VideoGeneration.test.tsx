@@ -777,6 +777,9 @@ describe('the finished video', () => {
     show();
     fireEvent.click(screen.getByTestId('video-share-edit-sh1'));
     await screen.findByTestId('video-share-form');
+    expect(screen.getByText('Shown on the watch page with the title.')).toBeInTheDocument();
+    expect(screen.getByText('The button on the watch page shows only when it has both words and a link.')).toBeInTheDocument();
+    expect(screen.getByText('Where the button goes. It starts with https://.')).toBeInTheDocument();
     type('video-share-title', ' ');
     expect(await screen.findByText('Give the page a title')).toBeInTheDocument();
     type('video-share-title', 'Clay nights');

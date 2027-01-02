@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router';
 import { Box, Card, Stack, Typography } from '@mui/material';
 import { alpha, type Theme } from '@mui/material/styles';
-import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { formatMoney } from '@duncit/utils';
 import TwoToneHeading from '../../components/TwoToneHeading';
@@ -10,6 +9,8 @@ import PinnedBottomBar, { PINNED_BAR_ROOM } from '../../components/PinnedBottomB
 import { useTranslation } from '../../i18n/useTranslation';
 import type { CheckoutPaymentRow } from '../checkout-page/queries';
 import { AMOUNT_SX } from '../../utils/lineSx';
+import PaymentLottie from '../../components/PaymentLottie';
+import RollingNumber from '../../components/motion/RollingNumber';
 
 interface GiftCardSuccessCardProps {
   payment: CheckoutPaymentRow;
@@ -19,7 +20,7 @@ interface GiftCardSuccessCardProps {
   printed?: boolean;
 }
 
-/** The success mark: a green check on the tonal green disc. */
+/** The tonal disc the success tick is drawn on. */
 const CHECK_DISC_SX = {
   width: 80,
   height: 80,
@@ -27,9 +28,7 @@ const CHECK_DISC_SX = {
   borderRadius: '50%',
   display: 'grid',
   placeItems: 'center',
-  color: 'accent.main',
   bgcolor: (theme: Theme) => alpha(theme.palette.primary.main, 0.12),
-  '& svg': { fontSize: 44 },
 } as const;
 
 /** A soft, ink-coloured action beside or under the main one. */
@@ -54,7 +53,7 @@ export default function GiftCardSuccessCard({ payment, gift, recipientEmail, pri
       sx={{ maxWidth: 540, mx: 'auto', pt: 3, pb: PINNED_BAR_ROOM, textAlign: 'center' }}
     >
       <Box sx={{ ...CHECK_DISC_SX, ...RISE_IN_SX }}>
-        <CheckRoundedIcon />
+        <PaymentLottie variant="success" size={56} brand />
       </Box>
       <Stack spacing={1} sx={RISE_IN_SX}>
         <TwoToneHeading lead={t('mweb.giftCards.successTitle')} align="center" />
@@ -69,7 +68,7 @@ export default function GiftCardSuccessCard({ payment, gift, recipientEmail, pri
               {t('mweb.checkout.amountPaid')}
             </Typography>
             <Typography sx={{ ...AMOUNT_SX, fontWeight: 700 }}>
-              {formatMoney(payment.total, { symbol: payment.currency_symbol })}
+              <RollingNumber value={formatMoney(payment.total, { symbol: payment.currency_symbol })} />
             </Typography>
           </Stack>
           <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>

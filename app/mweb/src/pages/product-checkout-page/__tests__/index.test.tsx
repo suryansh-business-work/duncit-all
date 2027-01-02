@@ -10,6 +10,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import ProductCheckoutPage from '../index';
+import { PRODUCT_CHECKOUT_GST } from '../useProductCheckoutBreakup';
 import { CartProvider, useCart, type CartLineMeta } from '../../../components/cart/CartContext';
 import {
   AVAILABLE_COUPONS,
@@ -105,8 +106,8 @@ const shippingMock = (): MockedResponse => ({
         currency_symbol: '₹',
         all_quoted: true,
         lines: [
-          { pod_id: 'POD1', warehouse_id: 'w1', pickup_pincode: '560001', courier_name: 'BlueDart', charge: 80, quoted: true, free: false },
-          { pod_id: 'POD2', warehouse_id: 'w2', pickup_pincode: '110001', courier_name: '', charge: 0, quoted: true, free: true },
+          { pod_id: 'POD1', warehouse_id: 'w1', pickup_pincode: '560001', courier_name: 'BlueDart', charge: 80, quoted: true, free: false, etd: '' },
+          { pod_id: 'POD2', warehouse_id: 'w2', pickup_pincode: '110001', courier_name: '', charge: 0, quoted: true, free: true, etd: '' },
         ],
       },
     },
@@ -155,6 +156,15 @@ const dummyMock = (): MockedResponse => ({
   },
 });
 
+// The GST of the 2 x 100 cart plus 80 delivery, at the rates Finance set.
+const gstMock = (): MockedResponse => ({
+  request: {
+    query: PRODUCT_CHECKOUT_GST,
+    variables: (vars) => vars.input.delivery_charge === 80 && vars.input.coupon_code === null,
+  },
+  result: { data: { productCheckoutGst: { gst_pct: 9.5, gst_amount: 24.3 } } },
+});
+
 function renderPage(mocks: MockedResponse[], lines: Array<{ meta: CartLineMeta; qty: number }> = []) {
   return render(
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
@@ -199,8 +209,8 @@ describe('ProductCheckoutPage', () => {
     // are separate entities — the checkout never shows a pod title).
     expect(screen.queryByText('Sunset Jam')).not.toBeInTheDocument();
     expect(screen.queryByText('Beach Bash')).not.toBeInTheDocument();
-    expect(screen.getByText('Alpha Tee × 2')).toBeInTheDocument();
-    expect(screen.getByText('Beta Mug × 1')).toBeInTheDocument();
+    expect(screen.getByText('Alpha Tee')).toBeInTheDocument();
+    expect(screen.getByText('Beta Mug')).toBeInTheDocument();
     expect(screen.getByText('Dummy')).toBeInTheDocument();
     // Per-warehouse delivery rows labelled by courier only — never pod-prefixed;
     // the free group falls back to the "Delivery" label) + total.
@@ -245,6 +255,22 @@ describe('ProductCheckoutPage', () => {
     await screen.findByText('Product checkout');
     await waitFor(() => expect(screen.getByTestId('checkout-submit')).toHaveTextContent('Coming soon'));
     expect(screen.getByTestId('checkout-submit')).toBeDisabled();
+  });
+
+  it("shows the server's GST rate on the bill once Finance has shop rates on", async () => {
+    renderPage([financeMock(), meMock(), couponsMock(), shippingMock(), gstMock()], [{ meta: meta(), qty: 2 }]);
+    await waitFor(() => expect(screen.getByTestId('product-order-summary-card-gst')).toHaveTextContent('GST (9.5%)'));
+    expect(screen.getByTestId('product-order-summary-card-gst')).toHaveTextContent('₹24.30');
+  });
+
+  it("keeps the general GST rate when the server's GST cannot be read", async () => {
+    const failing: MockedResponse = {
+      request: { query: PRODUCT_CHECKOUT_GST, variables: () => true },
+      error: new Error('offline'),
+    };
+    renderPage([financeMock(), meMock(), couponsMock(), shippingMock(), failing], [{ meta: meta(), qty: 2 }]);
+    await screen.findByText('BlueDart');
+    await waitFor(() => expect(screen.getByTestId('product-order-summary-card-gst')).toHaveTextContent('GST (18%)'));
   });
 
   it('previews the coupon against the PRODUCT subtotal and pays discounted subtotal + shipping', async () => {

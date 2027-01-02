@@ -256,6 +256,13 @@ describe('DynamicFieldEditorScreen', () => {
     renderWithTheme(<DynamicFieldEditorScreen />);
     await screen.findByTestId('dynamic-field-label');
     expect(mockNav.setOptions).toHaveBeenCalledWith({ title: 'New field' });
+    expect(
+      screen.getByText('Tick the lead types whose form asks for this field.'),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Marks the field as required on the lead form.')).toBeOnTheScreen();
+    expect(
+      screen.getByText('Off: the field is hidden from lead forms. Saved values are kept.'),
+    ).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('dynamic-field-applies_to_venue'));
     fireEvent.press(screen.getByTestId('dynamic-field-applies_to_host'));
     await press('dynamic-field-save');

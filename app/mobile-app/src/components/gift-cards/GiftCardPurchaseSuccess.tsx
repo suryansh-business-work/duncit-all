@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
+import { DrawnTick } from '@/animations/DrawnTick';
 import { PageRise } from '@/animations/PageRise';
+import { RollingNumber } from '@/animations/RollingNumber';
 import { DuncitButton } from '@/components/DuncitButton';
 import { PinnedBottomBar } from '@/components/PinnedBottomBar';
 import { PrimaryButton } from '@/components/PrimaryButton';
@@ -32,7 +34,7 @@ interface Props {
 
 /** Purchase success — the card is created and emailed by the server, so this
  * panel only says where it went and hands over the receipt (rule 27 twin). The
- * look matches the checkout success: a green check on its tonal disc. It owns
+ * look matches the checkout success: a tick drawn on its tonal disc. It owns
  * its scroll so Home and the next place to go can be pinned under it. */
 export function GiftCardPurchaseSuccess({
   payment,
@@ -43,7 +45,7 @@ export function GiftCardPurchaseSuccess({
   printed = false,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { color: ink, accent } = useThemeColors();
+  const { color: ink } = useThemeColors();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const invoiceLabel = t('mweb.checkout.downloadInvoice');
@@ -84,7 +86,7 @@ export function GiftCardPurchaseSuccess({
               justifyContent="center"
               backgroundColor="$primarySoft"
             >
-              <MaterialIcons name="check" size={44} color={accent} />
+              <DrawnTick size={56} label={t('mweb.paymentLottie.paymentSuccessful')} />
             </YStack>
             <YStack gap={8} alignItems="center">
               <TwoToneHeading lead={t('mweb.giftCards.successTitle')} align="center" />
@@ -177,15 +179,20 @@ function Row({
       <Text fontSize={14} color="$muted">
         {label}
       </Text>
-      <Text
-        flexShrink={1}
-        fontSize={14}
-        fontWeight={bold ? '700' : '600'}
-        color="$color"
-        textAlign="right"
-      >
-        {value}
-      </Text>
+      {/* Only the amount paid is bold: its digits roll. */}
+      {bold ? (
+        <RollingNumber
+          value={value}
+          fontSize={14}
+          lineHeight={20}
+          fontWeight="700"
+          color="$color"
+        />
+      ) : (
+        <Text flexShrink={1} fontSize={14} fontWeight="600" color="$color" textAlign="right">
+          {value}
+        </Text>
+      )}
     </XStack>
   );
 }

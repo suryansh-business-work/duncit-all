@@ -6,10 +6,8 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
-  FormControlLabel,
   Link,
   Stack,
-  Switch,
   TextField,
   Typography,
 } from '@mui/material';
@@ -26,6 +24,7 @@ import {
 } from './env-entry.types';
 import ConfigField from './ConfigField';
 import EnvConfigFields from './EnvConfigFields';
+import EnvEntrySwitches from './EnvEntrySwitches';
 import { isRequiredOnCreate } from './env-validation';
 import { useEnvEntryMessages } from './useEnvEntryMessages';
 import { useTranslation } from '@duncit/app-settings';
@@ -123,28 +122,7 @@ export default function EnvEntryForm({ open, def, initial, busy, testing, onClos
                 <TextField {...field} label={t('shell.common.description')} fullWidth multiline minRows={2} />
               )}
             />
-            <Stack direction="row" spacing={2}>
-              <Controller
-                control={control}
-                name="is_default"
-                render={({ field }) => (
-                  <FormControlLabel
-                    control={<Switch checked={!!field.value} onChange={(e) => field.onChange(e.target.checked)} />}
-                    label={t('tech.environment.default')}
-                  />
-                )}
-              />
-              <Controller
-                control={control}
-                name="is_active"
-                render={({ field }) => (
-                  <FormControlLabel
-                    control={<Switch checked={!!field.value} onChange={(e) => field.onChange(e.target.checked)} />}
-                    label={t('tech.environment.active')}
-                  />
-                )}
-              />
-            </Stack>
+            <EnvEntrySwitches control={control} />
 
             <Typography
               variant="overline"

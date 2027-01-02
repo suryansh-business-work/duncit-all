@@ -257,6 +257,17 @@ export const productShippingQuoteSchema = obj(
   })
 );
 
+/** The cart whose GST the checkout asks for, and the delivery charge it shows. */
+export const productCheckoutGstSchema = obj(
+  shape({
+    items: cartItems(),
+    delivery_charge: num(finite().check(gte(0)), { typeError: 'Delivery charge must be a number', required: true }),
+    coupon_code: nullableText(40),
+  })
+);
+
+export type ProductCheckoutGstDTO = z.infer<typeof productCheckoutGstSchema>;
+
 // Gift card purchase. The scope/amount limits live in giftcardService
 // (purchaseFacts knows the configured min/max and the category levels) — this
 // only asserts the shape, but every field MUST be declared or validation drops

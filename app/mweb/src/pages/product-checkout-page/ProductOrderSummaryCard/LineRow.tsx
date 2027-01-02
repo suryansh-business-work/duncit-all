@@ -18,8 +18,8 @@ function LineThumb({
       aria-label={t('mweb.checkout.viewProduct', { vars: { name: line.product_name } })}
       onClick={() => onInfo(line.product_id)}
       sx={{
-        width: 48,
-        height: 48,
+        width: 56,
+        height: 56,
         flexShrink: 0,
         borderRadius: `${radii.xs}px`,
         overflow: 'hidden',
@@ -43,7 +43,7 @@ function LineThumb({
 }
 
 /** One product line: a tappable product photo that opens the product details,
- * the label + qty, a "Free delivery" badge when the line meets its product's
+ * the name over its quantity, a "Free delivery" badge when the line meets its product's
  * threshold, and the line total. No pod title — products and pods are separate. */
 export default function LineRow({
   line,
@@ -51,7 +51,8 @@ export default function LineRow({
   onInfo,
 }: Readonly<{ line: CartLine; fmt: (value: number) => string; onInfo: (productId: string) => void }>) {
   const variant = line.variant_label ? ` — ${line.variant_label}` : '';
-  const label = `${line.product_name}${variant} × ${line.quantity}`;
+  const name = `${line.product_name}${variant}`;
+  const { t } = useTranslation();
   return (
     <Stack
       data-testid={`product-order-summary-card-line-${line.product_id}`}
@@ -61,15 +62,18 @@ export default function LineRow({
     >
       <LineThumb line={line} onInfo={onInfo} />
       <Stack spacing={0.5} sx={{ minWidth: 0, flex: 1, alignItems: 'flex-start' }}>
-        <Typography variant="body2" noWrap sx={{ fontWeight: 600, maxWidth: '100%' }}>
-          {label}
+        <Typography noWrap sx={{ fontSize: 15, fontWeight: 600, maxWidth: '100%' }}>
+          {name}
+        </Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          {t('mweb.checkout.lineQty', { vars: { qty: line.quantity } })}
         </Typography>
         {lineQualifiesFreeDelivery(line) && <FreeDeliveryChip />}
       </Stack>
       <Typography
         data-testid={`product-order-summary-card-line-total-${line.product_id}`}
         variant="body2"
-        sx={{ fontWeight: 600 }}
+        sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}
       >
         {fmt(line.unit_cost * line.quantity)}
       </Typography>

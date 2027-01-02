@@ -1564,6 +1564,9 @@ changeRequests: {
       country: 'Country',
       city: 'City',
       state: 'State',
+      countryHint: 'Choosing another country clears the state and city.',
+      stateHint: 'Pick from the list, or type one that is missing.',
+      cityHint: 'Pick or type it. It is also used as the location name.',
       // A city that is not launched still shows in the app's location picker,
       // but opens its launch waitlist instead of the feed.
       launched: 'Launched',

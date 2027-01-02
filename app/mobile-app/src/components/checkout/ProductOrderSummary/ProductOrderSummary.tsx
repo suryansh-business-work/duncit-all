@@ -1,7 +1,6 @@
-import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
-import { useThemeColors } from '@/hooks/useThemeColors';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import { cartLineKey, type CartLine } from '@/stores/cart.store';
 import type { ProductShippingQuote } from '@/hooks/useProductShippingQuote';
@@ -46,33 +45,15 @@ export function ProductOrderSummary({
   payable,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { accent } = useThemeColors();
   const fmt = (value: number) => formatMoney(breakup.currency, value);
   const estimated = !!quote && !quote.all_quoted;
 
   return (
-    <YStack
-      testID="product-order-summary"
-      borderRadius={24}
-      borderWidth={1}
-      borderColor="$cardBorder"
-      backgroundColor="$surface"
-      padding={16}
-      gap={8}
-    >
-      <XStack gap={8} alignItems="center">
-        <MaterialIcons name="shopping-bag" size={20} color={accent} />
-        <YStack flex={1} minWidth={0}>
-          <Text fontSize={11} fontWeight="600" textTransform="uppercase" color="$muted">
-            {t('mweb.checkout.orderSummary')}
-          </Text>
-          <Text fontSize={16} fontWeight="700" color="$color" numberOfLines={1}>
-            {t('mweb.checkout.yourOrder')}
-          </Text>
-        </YStack>
-      </XStack>
-      <YStack height={1} backgroundColor="$borderColor" marginVertical={4} />
-      <YStack gap={6}>
+    <SurfaceCard testID="product-order-summary" gap={8}>
+      <Text role="heading" fontSize={17} fontWeight="600" color="$color">
+        {t('mweb.checkout.yourOrder')}
+      </Text>
+      <YStack gap={12} marginTop={4}>
         {lines.map((line) => (
           <ProductLineRow
             key={`${line.pod_id}:${cartLineKey(line)}`}
@@ -90,11 +71,6 @@ export function ProductOrderSummary({
         pincodeValid={pincodeValid}
         currency={breakup.currency}
       />
-      {estimated ? (
-        <Text testID="product-shipping-estimated" fontSize={11.5} color="$muted">
-          {t('mweb.checkout.deliveryEstimatedNote')}
-        </Text>
-      ) : null}
       {/* No GST is charged while Duncit is not GST-registered: no tax line then. */}
       {breakup.gstPct > 0 ? (
         <Row
@@ -112,6 +88,11 @@ export function ProductOrderSummary({
         bold
         rolls
       />
-    </YStack>
+      {estimated ? (
+        <Text testID="product-shipping-estimated" fontSize={11.5} color="$muted">
+          {t('mweb.checkout.deliveryEstimatedNote')}
+        </Text>
+      ) : null}
+    </SurfaceCard>
   );
 }

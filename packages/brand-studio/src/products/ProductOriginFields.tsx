@@ -3,7 +3,7 @@ import { RhfTextField } from '@duncit/forms';
 import type { ProductSettingsValues } from '@duncit/forms/schemas';
 import { useTranslation } from '@duncit/app-settings';
 
-/** Where the product was made, as its buyers are shown it. Native twin: ProductSettingsForm. */
+/** Origin, warranty and return shipping, as the product's buyers are shown them. Native twin: ProductSettingsForm. */
 export default function ProductOriginFields({ control }: Readonly<{ control: Control<ProductSettingsValues> }>) {
   const { t } = useTranslation();
   return (
@@ -25,6 +25,22 @@ export default function ProductOriginFields({ control }: Readonly<{ control: Con
         minRows={2}
         sx={{ maxWidth: 420 }}
         data-testid="product-settings-importer"
+      />
+      <RhfTextField
+        control={control}
+        name="warranty_terms"
+        label={t('partners.productSettings.warrantyLabel')}
+        hint={t('partners.productSettings.warrantyHint')}
+        sx={{ maxWidth: 420 }}
+        data-testid="product-settings-warranty"
+      />
+      <RhfTextField
+        control={control}
+        name="return_shipping"
+        label={t('partners.productSettings.returnShippingLabel')}
+        hint={t('partners.productSettings.returnShippingHint')}
+        sx={{ maxWidth: 420 }}
+        data-testid="product-settings-return-shipping"
       />
     </>
   );

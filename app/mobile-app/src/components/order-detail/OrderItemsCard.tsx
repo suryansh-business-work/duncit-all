@@ -4,6 +4,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { radii } from '@duncit/auth-tokens';
 import { formatMoney, type ReportableLine } from '@duncit/utils';
 
+import { RollingNumber } from '@/animations/RollingNumber';
 import { AppImage } from '@/components/AppImage';
 import { BrandLineGroups } from '@/components/pod-history/BrandLineGroups';
 import { OrderPaymentMethod } from '@/generated/graphql/graphql';
@@ -22,16 +23,28 @@ function Row({
       <Text fontSize={13} fontWeight={strong ? '700' : '400'} color={strong ? '$color' : '$muted'}>
         {label}
       </Text>
-      <Text
-        fontSize={13}
-        fontWeight={strong ? '700' : '600'}
-        color="$color"
-        testID={testID}
-        flexShrink={1}
-        textAlign="right"
-      >
-        {value}
-      </Text>
+      {/* Only the total is strong: its digits roll. */}
+      {strong ? (
+        <RollingNumber
+          testID={testID}
+          value={value}
+          fontSize={13}
+          lineHeight={18}
+          fontWeight="700"
+          color="$color"
+        />
+      ) : (
+        <Text
+          fontSize={13}
+          fontWeight="600"
+          color="$color"
+          testID={testID}
+          flexShrink={1}
+          textAlign="right"
+        >
+          {value}
+        </Text>
+      )}
     </XStack>
   );
 }

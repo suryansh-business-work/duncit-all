@@ -51,6 +51,15 @@ export const LEGAL_INFO_SDL = `
   }
 `;
 
+/**
+ * The apps' read of the same record, with the dark-pattern self-audit beside it.
+ * Apart from LEGAL_INFO_SDL so the website's flat read stays as it is.
+ */
+export const LEGAL_INFO_AUDIT_SDL = LEGAL_INFO_SDL.replace(
+  'support_phone',
+  'support_phone\n      dark_pattern_audit {\n        audited_on\n        certified_by\n        current\n      }',
+);
+
 const TRACK_FIELDS = `
       grievance_no
       subject
@@ -85,6 +94,8 @@ export interface PublicLegalInfo {
   business_address: string;
   support_email: string;
   support_phone: string;
+  /** The yearly dark-pattern self-audit; `current` while its certificate may be shown. */
+  dark_pattern_audit?: { audited_on: string; certified_by: string; current: boolean } | null;
 }
 
 /** What a complainant may read about their own grievance. */

@@ -57,6 +57,10 @@ export const podShopPolicyTypeDefs = /* GraphQL */ `
     country_of_origin: String!
     "Importer's name and address, for a product made outside India."
     importer_details: String!
+    "The seller's warranty or guarantee; blank when none is on record."
+    warranty_terms: String!
+    "Who pays to send it back, and how much; blank when unstated or not returnable."
+    return_shipping: String!
     "Null while nothing about the seller is on record."
     seller: PodShopSeller
     "Null until Legal has named one."

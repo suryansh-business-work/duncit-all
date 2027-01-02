@@ -202,3 +202,10 @@ describe('SubscriberDialog - the dashboards picked', () => {
     expect(document.getElementById('analytics-mail-dashboards-error')?.textContent).toBe(COPY['analytics.mails.pagesRequired']);
   });
 });
+
+describe('SubscriberDialog - the sending switch', () => {
+  it('says what switching a subscriber off does', async () => {
+    await open(subscriber());
+    expect(shown(COPY['analytics.mails.activeHint'])).toBe(true);
+  });
+});

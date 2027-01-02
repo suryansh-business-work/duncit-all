@@ -1207,6 +1207,10 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
       importerLabel: 'Importer name and address',
       importerHint: 'Only for a product made outside India. Buyers see it before paying.',
       originTooLong: 'Use {max} characters or fewer.',
+      warrantyLabel: 'Warranty or guarantee',
+      warrantyHint: 'Period and what it covers. Buyers see it before paying. Leave blank when there is none.',
+      returnShippingLabel: 'Return shipping cost',
+      returnShippingHint: 'Who pays to send a returned item back, and how much. Not shown while it cannot be returned.',
     },
 
     // Pod-shop buyer returns on the partner's own brands.

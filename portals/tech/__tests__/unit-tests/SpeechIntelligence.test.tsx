@@ -390,6 +390,8 @@ describe('the studio', () => {
     mutation('TranscribeAudio').mockResolvedValueOnce({ data: { transcribeAudio: job() } });
     renderWithProviders(<StudioPage />);
     expect(screen.getByTestId('table')).toHaveAttribute('data-filters', '[{"field":"integration","op":"eq","value":"speech_studio"}]');
+    expect(screen.getByText('Marks who said each part, when the speech service supports it.')).toBeInTheDocument();
+    expect(screen.getByText('AI reads the transcript and adds these to the result.')).toBeInTheDocument();
     const file = new File(['sound'], 'call.m4a', { type: 'audio/mp4' });
     choose(file);
     expect(await screen.findByText(/call.m4a/)).toBeInTheDocument();

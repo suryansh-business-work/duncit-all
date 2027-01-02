@@ -300,11 +300,15 @@ describe('inventoryService integration', () => {
     const set = await inventoryService.updateMyProductSettings(String(productId), 1, false, seller, null, {
       country_of_origin: ' China ',
       importer_details: 'Acme Imports, Pune',
+      warranty_terms: ` ${'w'.repeat(250)}`,
+      return_shipping: ' The seller pays ',
     });
     expect(set).toMatchObject({ country_of_origin: 'China', importer_details: 'Acme Imports, Pune' });
+    expect(set).toMatchObject({ warranty_terms: 'w'.repeat(200), return_shipping: 'The seller pays' });
 
     const kept = await inventoryService.updateMyProductSettings(String(productId), 2, false, seller);
     expect(kept).toMatchObject({ country_of_origin: 'China', importer_details: 'Acme Imports, Pune' });
+    expect(kept).toMatchObject({ warranty_terms: 'w'.repeat(200), return_shipping: 'The seller pays' });
   });
 
   it('myProductAnalytics aggregates orders/units/earnings + records views and clicks', async () => {

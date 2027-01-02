@@ -1,11 +1,6 @@
-import {
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-} from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import ResponsiveDialog from '../../components/ResponsiveDialog';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
@@ -19,25 +14,40 @@ interface Props {
 export default function AlreadyBookedDialog({ open, onClose, onHistory }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      fullWidth
+    <ResponsiveDialog
+      testId="already-booked-dialog"
       maxWidth="xs"
-      data-testid="already-booked-dialog"
+      open={open}
+      title={t('mweb.checkout.alreadyBookedTitle')}
+      onClose={onClose}
     >
-      <DialogTitle sx={{ fontWeight: 700 }}>{t('mweb.checkout.alreadyBookedTitle')}</DialogTitle>
-      <DialogContent>
-        <DialogContentText>{t('mweb.checkout.alreadyBookedMessage')}</DialogContentText>
-      </DialogContent>
-      <DialogActions sx={{ px: 3, pb: 2 }}>
-        <DuncitButton onClick={onClose} data-testid="already-booked-stay">
-          {t('mweb.checkout.alreadyBookedStay')}
-        </DuncitButton>
-        <DuncitButton variant="contained" onClick={onHistory} data-testid="already-booked-history">
+      <Stack spacing={1.25} sx={{ pb: 1 }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary', pb: 0.75 }}>
+          {t('mweb.checkout.alreadyBookedMessage')}
+        </Typography>
+        <DuncitButton
+          variant="contained"
+          fullWidth
+          onClick={onHistory}
+          data-testid="already-booked-history"
+          sx={{ minHeight: 48 }}
+        >
           {t('mweb.checkout.alreadyBookedHistory')}
         </DuncitButton>
-      </DialogActions>
-    </Dialog>
+        <DuncitButton
+          fullWidth
+          onClick={onClose}
+          data-testid="already-booked-stay"
+          sx={{
+            minHeight: 48,
+            borderRadius: 999,
+            color: 'text.primary',
+            bgcolor: 'var(--duncit-soft)',
+          }}
+        >
+          {t('mweb.checkout.alreadyBookedStay')}
+        </DuncitButton>
+      </Stack>
+    </ResponsiveDialog>
   );
 }

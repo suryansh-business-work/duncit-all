@@ -49,6 +49,8 @@ export const makeInventoryProduct = (
   brand_name: 'Duncit',
   country_of_origin: '',
   importer_details: '',
+  warranty_terms: '',
+  return_shipping: '',
   pod_shop_terms: {
     __typename: 'PodShopTerms',
     returnable: false,
@@ -56,6 +58,8 @@ export const makeInventoryProduct = (
     ships: false,
     country_of_origin: '',
     importer_details: '',
+    warranty_terms: '',
+    return_shipping: '',
   },
   brand_id: null,
   category_id: 'c1',

@@ -23,7 +23,7 @@ export default function MarkerFormBody({ busy, onSubmit }: Readonly<Props>) {
   };
   return (
     <Stack component="form" noValidate direction="row" spacing={1} sx={{ flex: 1, alignItems: 'flex-start' }} onSubmit={handleSubmit(submit)} aria-label={t('simulator.recording.markerForm')}>
-      <RhfTextField control={control} name="label" size="small" label={t('simulator.recording.marker')} autoComplete="off" />
+      <RhfTextField control={control} name="label" size="small" label={t('simulator.recording.marker')} hint={t('simulator.recording.markerHint')} autoComplete="off" />
       <DuncitButton type="submit" variant="outlined" disabled={busy}>
         {t('simulator.recording.mark')}
       </DuncitButton>

@@ -78,6 +78,17 @@ const typeInto = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
 describe('AppPopupForm', () => {
+  it('says what switching the popup or its close button off does', () => {
+    renderForm();
+    expect(screen.getByText('Off: the popup is not shown, whatever its dates say.')).toBeInTheDocument();
+    expect(screen.getByText('When the popup starts showing')).toBeInTheDocument();
+    expect(screen.getByText('It stops on its own after this')).toBeInTheDocument();
+    expect(screen.getByText('Which app builds see it')).toBeInTheDocument();
+    expect(
+      screen.getByText('Off: there is no close button, but tapping outside the popup still closes it.'),
+    ).toBeInTheDocument();
+  });
+
   it('asks for the image again once it is removed', async () => {
     renderForm({ ...blankAppPopupValues(), image_url: 'https://cdn.duncit.com/app-popups/diwali.jpg' });
     expect(screen.getByText('Shown full-width when the app opens')).toBeInTheDocument();

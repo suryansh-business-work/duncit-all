@@ -112,6 +112,17 @@ describe('termsFrom', () => {
       free_delivery_above: 100,
       country_of_origin: 'India',
       importer_details: '',
+      warranty_terms: '',
+      return_shipping: '',
     });
+  });
+
+  it('states the warranty, and who pays return shipping only for a product that can be returned', () => {
+    const facts = { warranty_terms: ' 1 year ', return_shipping: ' The seller pays ' };
+    expect(termsFrom({ ...facts, return_window_days: 7 }, null)).toMatchObject({
+      warranty_terms: '1 year',
+      return_shipping: 'The seller pays',
+    });
+    expect(termsFrom({ ...facts, return_window_days: 0 }, null)).toMatchObject({ warranty_terms: '1 year', return_shipping: '' });
   });
 });

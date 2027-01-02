@@ -13,6 +13,8 @@ export interface TermsProduct {
   free_delivery_above?: number | null;
   country_of_origin?: string | null;
   importer_details?: string | null;
+  warranty_terms?: string | null;
+  return_shipping?: string | null;
 }
 
 export interface PodShopSeller {
@@ -82,6 +84,9 @@ export function termsFrom(product: TermsProduct, policy: BrandPodShopPolicy | nu
     free_delivery_above: ships ? freeDeliveryFrom(product.free_delivery_above, policy) : null,
     country_of_origin: text(product.country_of_origin),
     importer_details: text(product.importer_details),
+    warranty_terms: text(product.warranty_terms),
+    // Nothing to send back, nothing to charge for sending it.
+    return_shipping: days > 0 ? text(product.return_shipping) : '',
   };
 }
 

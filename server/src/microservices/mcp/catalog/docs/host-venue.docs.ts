@@ -31,6 +31,14 @@ const REVIEW_POD = 'The pod: a row id from pods_host_venue_reviews_table.';
 const VENUE = 'A row id from venues_external_venues_table.';
 
 export const HOST_VENUE_DOCS: FieldDocs = {
+  'MUTATION:updateAppSettings': {
+    args: {
+      'input.venue_request_reminder_minutes':
+        "How long before a venue request's deadline the venue is reminded. 0 switches the reminder off; any other value is held between 15 and 1440.",
+      'input.venue_request_urgent_minutes':
+        "Minutes left at which the request's countdown turns from yellow to red, held between 1 and 1440.",
+    },
+  },
   'QUERY:hostVenueReview': { args: { pod_doc_id: REVIEW_POD } },
   'MUTATION:decideHostVenueReview': {
     args: {

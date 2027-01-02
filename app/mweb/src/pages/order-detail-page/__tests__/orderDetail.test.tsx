@@ -216,6 +216,9 @@ describe('OrderItemsCard', () => {
     expect(screen.getByTestId('order-items-total')).toHaveTextContent('₹900');
     expect(screen.getByTestId('order-delivery-charge')).toHaveTextContent('₹50');
     expect(screen.getByTestId('order-total')).toHaveTextContent('₹950');
+    // Only the total rolls into place; the lines above it stand still.
+    expect(screen.getByTestId('order-total').querySelector('[data-testid="rolling-digits"]')).not.toBeNull();
+    expect(screen.getByTestId('order-items-total').querySelector('[data-testid="rolling-digits"]')).toBeNull();
     expect(screen.getByTestId('order-payment-method')).toHaveTextContent(fallbackT('mweb.orderDetail.paymentPrepaid'));
     expect(screen.getByTestId('order-payment-ref')).toHaveTextContent('rzp_123');
     expect(screen.queryByTestId('order-discount')).not.toBeInTheDocument();

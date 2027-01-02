@@ -9,7 +9,7 @@ import { podShopTermsService, type TermsProduct } from './podShopTerms.service';
 /** The Products team runs a brand's catalogue; Finance owns what happens to its money. */
 export const POD_SHOP_POLICY_ROLES = [...ADMIN_RW, 'FINANCE_MANAGER'];
 
-const TERMS_FIELDS = 'brand_id delivery_target return_window_days free_delivery_above country_of_origin importer_details';
+const TERMS_FIELDS = 'brand_id delivery_target return_window_days free_delivery_above country_of_origin importer_details warranty_terms return_shipping';
 
 /** One catalogue read per product across every pod row of the operation. */
 const productCache = (ctx: GraphQLContext) => {

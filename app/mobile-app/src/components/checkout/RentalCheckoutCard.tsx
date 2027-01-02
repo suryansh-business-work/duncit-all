@@ -2,8 +2,6 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { rentalMoney, type RentalSummaryLine } from '@duncit/utils';
 
-import { SectionHeader } from '@/components/SectionHeader';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import type { CheckoutRentals } from '@/hooks/useCheckoutRentals';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -83,18 +81,21 @@ export function RentalCollectNotice({
 }
 
 /**
- * The rented items on this booking: every item, the rent and deposit totals,
- * the ticket-only note and where it is all settled. The agreement to the
- * terms sits above Pay (RentalTermsConsent). RN twin of mWeb's RentalBillRows.
+ * The bill's rental lines, inside the order summary: every item, the rent and
+ * deposit totals, the ticket-only note and where it is all settled. The
+ * agreement to the terms sits above Pay (RentalTermsConsent). RN twin of
+ * mWeb's RentalBillRows.
  */
-export function RentalCheckoutCard({ rentals }: Readonly<{ rentals: CheckoutRentals }>) {
+export function RentalBillRows({ rentals }: Readonly<{ rentals: CheckoutRentals }>) {
   const { t } = useTranslation();
   const { totals, currency, settings, lines } = rentals;
   if (totals.count === 0) return null;
   const refundable = settings?.deposit_refundable !== false;
   return (
-    <SurfaceCard gap={10} testID="checkout-rentals">
-      <SectionHeader title={t('venueRentals.guest.rentLine')} />
+    <YStack gap={6} testID="checkout-rentals">
+      <Text fontSize={14} fontWeight="700" color="$color" paddingTop={4}>
+        {t('venueRentals.guest.rentLine')}
+      </Text>
       <RentalItemLines
         lines={lines}
         currency={currency}
@@ -119,6 +120,6 @@ export function RentalCheckoutCard({ rentals }: Readonly<{ rentals: CheckoutRent
         {t('venueRentals.guest.ticketOnly')}
       </Text>
       <RentalCollectNotice depositRefundable={refundable} />
-    </SurfaceCard>
+    </YStack>
   );
 }

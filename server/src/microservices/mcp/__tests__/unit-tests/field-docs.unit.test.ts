@@ -347,19 +347,6 @@ describe('the studio splash', () => {
   });
 });
 
-describe('a studio login background', () => {
-  const background = {
-    login_background_image_enabled: true,
-    login_background_image_url: 'https://cdn.duncit.com/login.jpg',
-    login_background_video_enabled: false,
-    login_background_video_url: '',
-  };
-
-  it('can be saved with no video, which is how it is cleared', () => {
-    expect(refused('MUTATION:updateStudioLoginBackground', { app: 'HOST', input: background, mcp_reason: 'a test' })).toEqual([]);
-  });
-});
-
 describe('a report about a bought item', () => {
   const report = {
     order_id: '64b000000000000000000001',

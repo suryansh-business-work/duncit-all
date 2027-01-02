@@ -1,5 +1,5 @@
 import { gql } from '@apollo/client';
-import type { DarkPatternAudit } from './audit-certificate';
+import type { DarkPatternAudit } from '@duncit/shell';
 
 export type ComplaintStatus = 'RECEIVED' | 'IN_REVIEW' | 'RESOLVED' | 'REJECTED';
 

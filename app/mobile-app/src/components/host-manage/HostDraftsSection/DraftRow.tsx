@@ -31,7 +31,7 @@ export function DraftRow({ draft, expiring, onContinue, onDelete }: Readonly<Pro
   const step = Math.min(draft.step, STEP_TITLES.length - 1);
   const when = draft.updated_at ? formatDateTime(new Date(draft.updated_at)) : '';
   const stepLine = t('mweb.hostManage.draftStep', {
-    vars: { step: step + 1, total: STEP_TITLES.length, title: STEP_TITLES[step] },
+    vars: { step: step + 1, total: STEP_TITLES.length, title: String(STEP_TITLES[step]) },
   });
   const hours = draftHoursLeft(draft);
   const countdown =

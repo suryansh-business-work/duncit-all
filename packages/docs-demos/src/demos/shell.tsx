@@ -13,6 +13,7 @@ import {
 } from '@duncit/shell';
 import { defineDemo, defineDemos } from '../types';
 import { askBotPanelDemo } from './shell/AskBotPanelDemo';
+import { darkPatternAuditDemo } from './shell/DarkPatternAuditDemo';
 import { floatingWindowDemo } from './shell/FloatingWindowDemo';
 import { modelNoticeDemo } from './shell/ModelNoticeDemo';
 import { learningAskDemo } from './shell/LearningAskDemo';
@@ -206,6 +207,7 @@ export default defineDemos('shell', [
     render: (mock) => <ScrollUpHistoryDemo {...mock} />,
   }),
   askBotPanelDemo,
+  darkPatternAuditDemo,
   floatingWindowDemo,
   modelNoticeDemo,
   learningPlayerDemo,

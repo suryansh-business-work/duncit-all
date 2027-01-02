@@ -4,11 +4,24 @@ import { Stack } from '@mui/material';
 import { useDateFormat } from '@duncit/app-settings';
 import { LegalDetailsForm } from '@duncit/forms';
 import type { LegalDetailsKind } from '@duncit/forms/schemas';
-import { useTranslation } from '@duncit/shell';
+import { DarkPatternAuditForm, useTranslation, type DarkPatternAudit } from '@duncit/shell';
 import { PageHeader, QueryGuard, SectionCard } from '@duncit/ui';
 import { runAction } from '../../lib/actions';
-import AuditCertificateForm, { type DarkPatternAudit } from './audit-certificate';
 import { SAVE_STORE_AUDIT, SAVE_STORE_LEGAL_INFO, SAVE_STORE_OFFICER, STORE_LEGAL_INFO, type StoreLegalInfoData } from './queries';
+
+/** The store's own wording for the shared self-audit form. */
+const AUDIT_KEYS = {
+  hint: 'ecommPortal.legalDetails.auditHint',
+  current: 'ecommPortal.legalDetails.auditCurrent',
+  expired: 'ecommPortal.legalDetails.auditExpired',
+  auditedOn: 'ecommPortal.legalDetails.auditedOn',
+  certifiedBy: 'ecommPortal.legalDetails.certifiedBy',
+  certifiedByHint: 'ecommPortal.legalDetails.certifiedByHint',
+  save: 'ecommPortal.legalDetails.auditSave',
+  neededDate: 'ecommPortal.legalDetails.auditNeededDate',
+  future: 'ecommPortal.legalDetails.auditFuture',
+  neededName: 'ecommPortal.legalDetails.auditNeededName',
+};
 
 interface DetailsSectionProps {
   kind: LegalDetailsKind;
@@ -41,7 +54,9 @@ function AuditSection({ saved }: Readonly<{ saved: DarkPatternAudit }>) {
   const [save, { loading }] = useMutation(SAVE_STORE_AUDIT, { refetchQueries: ['StoreLegalInfo'], awaitRefetchQueries: true });
   return (
     <SectionCard title={t('ecommPortal.legalDetails.audit')}>
-      <AuditCertificateForm
+      <DarkPatternAuditForm
+        t={t}
+        keys={AUDIT_KEYS}
         saved={saved}
         saving={loading}
         onSubmit={(input) => runAction(() => save({ variables: { input } }), t('ecommPortal.legalDetails.auditSaved'))}

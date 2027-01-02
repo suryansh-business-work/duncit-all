@@ -1380,6 +1380,22 @@ a console's menu; `--check` runs in CI (Shared Gates). A menu built by code cann
 the Partner app are listed in `DYNAMIC_NAV` (their own pages are still searched from inside them), and Tech's
 per-app and simulator entries are left out.
 
+## The yearly dark-pattern self-audit — `DarkPatternAuditForm`
+
+The Legal portal records Duncit's audit and the ecomm portal records the pet store's; both draw this one form
+and pass their own wording as `keys`.
+
+| Prop | Type | Meaning |
+| --- | --- | --- |
+| `t` | `(key: string) => string` | The portal's translate function. |
+| `keys` | `DarkPatternAuditKeys` | The localization key for each line of the form and each refusal. |
+| `saved` | `DarkPatternAudit` | `audited_on` (blank when never), `certified_by`, and `current` — false once the certificate lapsed. |
+| `saving` | `boolean` | The submit button spins while the portal saves. |
+| `onSubmit` | `(input: DarkPatternAuditInput) => Promise<unknown>` | Gets `audited_on` as `yyyy-MM-dd` and a trimmed `certified_by`. |
+
+A blank or future audit date and a blank signatory are refused before `onSubmit` runs. The host must provide a
+MUI X `LocalizationProvider`.
+
 ## Coverage gate
 
 100% statements / functions / lines, with `branches: -3`. That negative threshold caps the number of

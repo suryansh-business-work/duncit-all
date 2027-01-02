@@ -52,12 +52,19 @@ on:
         type: string
         default: ''
 
-# Never kill a running build. GitHub still keeps only the NEWEST queued run per
-# group, so a merge landing mid-build can be superseded — the reporter closes
-# that changelog gap by ranging from the last build the server recorded.
+# GitHub keeps only the NEWEST queued run per group, so a merge landing mid-build
+# can be superseded — the reporter closes that changelog gap by ranging from the
+# last build the server recorded.
+#
+# On STAGING a newer push replaces the build of an older one: its artifact is
+# already out of date, it holds a runner the newest commit is waiting for, and
+# the plan job diffs against the last GREEN run, so the change is still built.
+# main and hand-started builds are never cancelled; a hand-started one has a
+# group of its own so a push cannot reach it. A build cancelled this way leaves
+# its Tech portal row at RUNNING (nothing is left to report it).
 concurrency:
-  group: ios-build-${{ github.ref }}
-  cancel-in-progress: false
+  group: ios-build-${{ github.ref }}${{ github.event_name == 'workflow_dispatch' && '-dispatch' || '' }}
+  cancel-in-progress: ${{ github.event_name == 'push' && github.ref_name == 'staging' }}
 
 permissions:
   contents: read

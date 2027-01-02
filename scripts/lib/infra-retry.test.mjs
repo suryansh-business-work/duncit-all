@@ -56,14 +56,19 @@ describe('decide', () => {
 
 const ENV = { GH_TOKEN: 't', REPO: 'o/r', RUN_ID: '42', RUN_ATTEMPT: '1' };
 
+const STAGING_RUN = { event: 'push', head_branch: 'staging', workflow_id: 9, run_number: 5 };
+const LATEST = 'actions/workflows/9/runs?branch=staging&event=push&per_page=1';
+
 /** A fake GitHub: answers by path, records every call. */
-function fakeGitHub({ jobs, annotations = {}, logs = {}, rerunStatus = 201 }) {
+function fakeGitHub({ jobs, annotations = {}, logs = {}, rerunStatus = 201, source = STAGING_RUN, latest = [{ run_number: 5 }] }) {
   const calls = [];
   const fetchImpl = async (url, init = {}) => {
     const path = url.replace('https://api.github.com/repos/o/r/', '');
     calls.push(`${init.method ?? 'GET'} ${path}`);
     const json = (body) => ({ ok: true, status: 200, json: async () => body });
     if (path.startsWith('actions/runs/42/attempts/')) return json({ jobs });
+    if (path === 'actions/runs/42') return json(source);
+    if (path === LATEST) return json({ workflow_runs: latest });
     const note = /^check-runs\/(\d+)\/annotations$/.exec(path);
     if (note) return json((annotations[note[1]] ?? []).map((message) => ({ message })));
     const log = /^actions\/jobs\/(\d+)\/logs$/.exec(path);
@@ -112,6 +117,35 @@ describe('main', () => {
     const { code, lines } = await run(gh);
     assert.equal(code, 1);
     assert.equal(lines.at(-1), '::error::re-running run 42 answered 403');
+  });
+
+  const infraFailure = { jobs: [{ id: 7, name: 'IPA', conclusion: 'cancelled' }], annotations: { 7: [NO_RUNNER] } };
+
+  it('leaves a staging build alone once a newer staging push has started the workflow', async () => {
+    const gh = fakeGitHub({ ...infraFailure, latest: [{ run_number: 6 }] });
+    const { code, lines, slept } = await run(gh);
+    assert.equal(code, 0);
+    assert.deepEqual(slept, [RETRY_DELAY_MS]);
+    assert.ok(!gh.calls.some((c) => c.startsWith('POST')));
+    assert.equal(lines.at(-1), 'infra-retry: leaving run 42 as it is (a newer staging push superseded it)');
+  });
+
+  it('re-runs a staging build when no push run is listed for the workflow', async () => {
+    const gh = fakeGitHub({ ...infraFailure, latest: [] });
+    await run(gh);
+    assert.equal(gh.calls.at(-1), 'POST actions/runs/42/rerun-failed-jobs');
+  });
+
+  it('re-runs a main or hand-started build without looking for a newer push', async () => {
+    for (const source of [
+      { ...STAGING_RUN, head_branch: 'main' },
+      { ...STAGING_RUN, event: 'workflow_dispatch' },
+    ]) {
+      const gh = fakeGitHub({ ...infraFailure, source, latest: [{ run_number: 6 }] });
+      await run(gh);
+      assert.ok(!gh.calls.includes(`GET ${LATEST}`));
+      assert.equal(gh.calls.at(-1), 'POST actions/runs/42/rerun-failed-jobs');
+    }
   });
 
   it('waits with a real timer when no sleep is given', async () => {

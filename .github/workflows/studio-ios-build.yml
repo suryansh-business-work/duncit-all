@@ -192,9 +192,15 @@ jobs:
       fail-fast: false
       matrix:
         studio: ${{ fromJSON(needs.signing.outputs.studios) }}
+    # On STAGING a newer push replaces the build of an older one: its artifact is
+    # already out of date, it holds a runner the newest commit is waiting for, and
+    # the plan job diffs against the last GREEN run, so the change is still built.
+    # main and hand-started builds are never cancelled; a hand-started one has a
+    # group of its own so a push cannot reach it. A build cancelled this way leaves
+    # its Tech portal row at RUNNING (nothing is left to report it).
     concurrency:
-      group: studio-ios-build-${{ github.ref }}-${{ matrix.studio }}
-      cancel-in-progress: false
+      group: studio-ios-build-${{ github.ref }}-${{ matrix.studio }}${{ github.event_name == 'workflow_dispatch' && '-dispatch' || '' }}
+      cancel-in-progress: ${{ github.event_name == 'push' && github.ref_name == 'staging' }}
     env:
       STUDIO_APP: ${{ matrix.studio }}
       # A staging push reports to staging when that server's CI token exists;

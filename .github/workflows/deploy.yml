@@ -40,6 +40,10 @@ env:
   BUILDKITD_CONFIG: |
     [registry."docker.io"]
       mirrors = ["mirror.gcr.io"]
+  # ---- a build job pays only for what it builds -------------------------------------
+  # Its checkout leaves out videos/ (hundreds of MB no image copies), and buildx is
+  # told not to remove its builder afterwards (`cleanup: false`): the runner is
+  # thrown away with it, and removing it took about 20 seconds of every build job.
   # ---- one download per image on the VPS ------------------------------------------
   # buildx adds a provenance attestation by default, which turns each image into an
   # index plus two manifests, and Docker Hub counts every one the VPS fetches. A
@@ -831,9 +835,15 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: &no-videos
+          sparse-checkout: |
+            /*
+            !/videos/
+          sparse-checkout-cone-mode: false
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -847,6 +857,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push server
         uses: nick-fields/retry@v4
         with:
@@ -869,9 +880,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -885,6 +898,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push admin
         uses: nick-fields/retry@v4
         with:
@@ -908,9 +922,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -924,6 +940,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push mweb
         uses: nick-fields/retry@v4
         with:
@@ -948,9 +965,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -963,6 +982,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push website
         uses: nick-fields/retry@v4
         with:
@@ -987,9 +1007,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1003,6 +1025,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push partners app
         uses: nick-fields/retry@v4
         with:
@@ -1026,9 +1049,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -1041,6 +1066,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push partners website
         uses: nick-fields/retry@v4
         with:
@@ -1064,9 +1090,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1080,6 +1108,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push ads portal
         uses: nick-fields/retry@v4
         with:
@@ -1104,9 +1133,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -1119,6 +1150,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push ads website
         uses: nick-fields/retry@v4
         with:
@@ -1144,9 +1176,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -1154,6 +1188,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push native web
         uses: nick-fields/retry@v4
         with:
@@ -1259,9 +1294,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -1269,6 +1306,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push crm
         uses: nick-fields/retry@v4
         with:
@@ -1296,9 +1334,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -1306,6 +1346,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push open-wa
         uses: nick-fields/retry@v4
         with:
@@ -1332,9 +1373,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -1351,6 +1394,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push speech-intelligence
         uses: nick-fields/retry@v4
         with:
@@ -1375,9 +1419,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1391,6 +1437,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push finance
         uses: nick-fields/retry@v4
         with:
@@ -1415,9 +1462,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1431,6 +1480,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push tech
         uses: nick-fields/retry@v4
         with:
@@ -1455,9 +1505,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1471,6 +1523,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push support
         uses: nick-fields/retry@v4
         with:
@@ -1495,9 +1548,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1511,6 +1566,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push website-app
         uses: nick-fields/retry@v4
         with:
@@ -1535,9 +1591,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1551,6 +1609,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push legal
         uses: nick-fields/retry@v4
         with:
@@ -1575,9 +1634,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1591,6 +1652,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push ai
         uses: nick-fields/retry@v4
         with:
@@ -1615,9 +1677,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1631,6 +1695,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push products
         uses: nick-fields/retry@v4
         with:
@@ -1655,9 +1720,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1671,6 +1738,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push marketing
         uses: nick-fields/retry@v4
         with:
@@ -1695,9 +1763,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1711,6 +1781,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push onboarding
         uses: nick-fields/retry@v4
         with:
@@ -1735,9 +1806,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1751,6 +1824,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push hr
         uses: nick-fields/retry@v4
         with:
@@ -1775,9 +1849,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1791,6 +1867,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push employee
         uses: nick-fields/retry@v4
         with:
@@ -1815,9 +1892,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1831,6 +1910,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push status
         uses: nick-fields/retry@v4
         with:
@@ -1854,9 +1934,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1870,6 +1952,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push challenge
         uses: nick-fields/retry@v4
         with:
@@ -1894,9 +1977,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1910,6 +1995,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push developers
         uses: nick-fields/retry@v4
         with:
@@ -1934,9 +2020,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1950,6 +2038,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push regional-club-admin
         uses: nick-fields/retry@v4
         with:
@@ -1974,9 +2063,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -1990,6 +2081,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push venues
         uses: nick-fields/retry@v4
         with:
@@ -2014,9 +2106,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -2030,6 +2124,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push clubs
         uses: nick-fields/retry@v4
         with:
@@ -2054,9 +2149,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -2070,6 +2167,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push club-admins
         uses: nick-fields/retry@v4
         with:
@@ -2094,9 +2192,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -2110,6 +2210,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push hosts
         uses: nick-fields/retry@v4
         with:
@@ -2134,9 +2235,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript + Test
         uses: ./.github/actions/portal-ci
         with:
@@ -2150,6 +2253,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push pods
         uses: nick-fields/retry@v4
         with:
@@ -2174,9 +2278,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2189,6 +2295,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push communications
         uses: nick-fields/retry@v4
         with:
@@ -2207,9 +2314,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2222,6 +2331,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push logs
         uses: nick-fields/retry@v4
         with:
@@ -2240,9 +2350,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2255,6 +2367,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push analytics
         uses: nick-fields/retry@v4
         with:
@@ -2273,9 +2386,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2288,6 +2403,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push localization
         uses: nick-fields/retry@v4
         with:
@@ -2312,9 +2428,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2327,6 +2445,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push targets
         uses: nick-fields/retry@v4
         with:
@@ -2351,9 +2470,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2366,6 +2487,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push gig-jobs
         uses: nick-fields/retry@v4
         with:
@@ -2390,9 +2512,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2405,6 +2529,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push mcp
         uses: nick-fields/retry@v4
         with:
@@ -2429,9 +2554,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2444,6 +2571,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push loyalty
         uses: nick-fields/retry@v4
         with:
@@ -2468,9 +2596,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2483,6 +2613,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push tests
         uses: nick-fields/retry@v4
         with:
@@ -2507,9 +2638,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2522,6 +2655,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push intel
         uses: nick-fields/retry@v4
         with:
@@ -2540,9 +2674,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2555,6 +2691,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push uploads
         uses: nick-fields/retry@v4
         with:
@@ -2573,9 +2710,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2588,6 +2727,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push workflows
         uses: nick-fields/retry@v4
         with:
@@ -2605,9 +2745,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2620,6 +2762,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push agents
         uses: nick-fields/retry@v4
         with:
@@ -2637,9 +2780,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2652,6 +2797,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push engagement
         uses: nick-fields/retry@v4
         with:
@@ -2670,9 +2816,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2685,6 +2833,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push learning
         uses: nick-fields/retry@v4
         with:
@@ -2703,9 +2852,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2718,6 +2869,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push ecomm-portal
         uses: nick-fields/retry@v4
         with:
@@ -2742,9 +2894,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2757,6 +2911,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push ecomm-store
         uses: nick-fields/retry@v4
         with:
@@ -2783,9 +2938,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -2804,6 +2961,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push simulator
         uses: nick-fields/retry@v4
         with:
@@ -2831,9 +2989,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -2852,6 +3012,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push meeting-worker
         uses: nick-fields/retry@v4
         with:
@@ -2876,9 +3037,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2891,6 +3054,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push lite
         uses: nick-fields/retry@v4
         with:
@@ -2915,9 +3079,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - name: TypeScript
         uses: ./.github/actions/portal-ci
         with:
@@ -2930,6 +3096,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       - name: Build & push earnwith
         uses: nick-fields/retry@v4
         with:
@@ -2953,9 +3120,11 @@ jobs:
         id: checkout
         timeout-minutes: 2
         continue-on-error: true
+        with: *no-videos
       - uses: actions/checkout@v5
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
+        with: *no-videos
       - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -2963,6 +3132,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         with:
           buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+          cleanup: false
       # Typecheck, lint and build already run in Websites CI; this job only ships the image.
       - name: Build & push cms-site
         uses: nick-fields/retry@v4

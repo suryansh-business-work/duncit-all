@@ -8,7 +8,8 @@
  *     route that drops that runner), so the CI client's retries run out.
  * A re-run gets a new machine and usually passes. A failure that is not one of
  * these — a compile error, a failing test, a refused token — is left alone, and
- * so is a run that already had MAX_ATTEMPTS tries.
+ * so is a run that already had MAX_ATTEMPTS tries, and a staging build that a
+ * newer push has replaced.
  */
 import { githubApi } from './merge-ready.mjs';
 
@@ -63,6 +64,18 @@ async function evidenceOf({ api, fetchImpl, token, repo, job }) {
   return `${notes}\n${await logTail({ fetchImpl, token, repo, jobId: job.id })}`;
 }
 
+/**
+ * True when a newer staging push has started the same workflow. Such a push
+ * cancels the older build (the app workflows' concurrency), and re-running the
+ * older one would enter the same group and cancel the newer build in turn.
+ */
+async function supersededOnStaging(api, runId) {
+  const run = await api(`actions/runs/${runId}`);
+  if (run.event !== 'push' || run.head_branch !== 'staging') return false;
+  const { workflow_runs: latest } = await api(`actions/workflows/${run.workflow_id}/runs?branch=staging&event=push&per_page=1`);
+  return (latest[0]?.run_number ?? 0) > run.run_number;
+}
+
 const realSleep = (ms) =>
   new Promise((resolve) => {
     setTimeout(resolve, ms);
@@ -88,6 +101,11 @@ export async function main({ env, fetchImpl = fetch, sleep = realSleep, log = co
   }
   log(`infra-retry: ${reason}; re-running the failed jobs of run ${runId} in ${delayMs / 1000}s`);
   await sleep(delayMs);
+  // Asked after the delay, so a push that arrived during it counts too.
+  if (await supersededOnStaging(api, runId)) {
+    log(`infra-retry: leaving run ${runId} as it is (a newer staging push superseded it)`);
+    return 0;
+  }
   const res = await fetchImpl(`https://api.github.com/repos/${repo}/actions/runs/${runId}/rerun-failed-jobs`, {
     method: 'POST',
     headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28' },

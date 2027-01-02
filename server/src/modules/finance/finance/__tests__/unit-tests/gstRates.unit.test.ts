@@ -147,7 +147,7 @@ describe('cartGstPct', () => {
 
 describe('GST & tax as the Finance portal reads it', () => {
   it('shows empty identity fields and every type off for settings saved before them', () => {
-    const view = gstSetupPublic({ gst_pct: 0 } as unknown as IFinanceSettings);
+    const view = gstSetupPublic({ gst_pct: 0, updated_at: new Date('2026-01-01T00:00:00.000Z') } as unknown as IFinanceSettings);
     expect(view).toMatchObject({ legal_name: '', gstin: '', tan: '', address: '', registered: false });
     expect(view.types.map((t) => t.enabled)).toEqual([false, false, false, false, false, false]);
   });

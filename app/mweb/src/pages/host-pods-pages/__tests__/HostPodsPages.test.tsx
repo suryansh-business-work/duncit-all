@@ -199,7 +199,8 @@ describe('Your Pods', () => {
 
     fireEvent.click(screen.getByTestId('host-your-pods-more'));
 
-    expect(await screen.findByTestId('pod-row-last')).toBeInTheDocument();
+    // A whole page of rows redraws first: under coverage that outlasts the default second.
+    expect(await screen.findByTestId('pod-row-last', {}, { timeout: 10_000 })).toBeInTheDocument();
     expect(screen.getByTestId('pod-row-p0')).toBeInTheDocument();
     expect(screen.queryByTestId('host-your-pods-more')).not.toBeInTheDocument();
   });

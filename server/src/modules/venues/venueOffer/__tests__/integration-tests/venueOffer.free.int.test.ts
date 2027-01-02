@@ -122,6 +122,8 @@ describe('an offer on a free pod', () => {
 describe("a free pod's offer in the venue's booking requests", () => {
   it('is listed and counted for the owner, with the time left before it cancels itself', async () => {
     const w = await seedWorld();
+    // The list reads "free" from the pod itself, which the seeded world makes paid.
+    await PodModel.updateOne({ _id: w.podId }, { $set: { pod_type: 'FREE' } });
     const slotId = await place(w, { model: 'FLAT', rate: 500 }, { freePod: true });
 
     const [row] = await venueSlotService.listRequests(w.ownerId, w.venueId);

@@ -10,7 +10,7 @@ import { HOST_POD_PENDING_VIEW, type PodPendingView } from '../queries';
 // own suite; this test asserts the page wiring.
 vi.mock('../../../components/host-request-toast/HostRequestActions', () => ({
   default: ({ venueId, update, onSent }: { venueId: string; update: { kind: string } | null; onSent: () => void }) => (
-    <button type="button" data-testid="host-request-actions" onClick={onSent}>
+    <button type="button" data-testid="host-request-actions" onClick={() => onSent()}>
       {`${venueId} ${update?.kind ?? 'none'}`}
     </button>
   ),

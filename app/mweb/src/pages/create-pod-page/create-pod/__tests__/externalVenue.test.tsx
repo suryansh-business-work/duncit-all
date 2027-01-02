@@ -5,6 +5,7 @@
 import '@testing-library/jest-dom/vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing/react';
+import { logs } from '@duncit/logs';
 import { useForm, type UseFormReturn } from 'react-hook-form';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -102,9 +103,12 @@ describe('SavedVenuePicker', () => {
   it('says the list could not be loaded, and reads it again on Try again', async () => {
     const down = { request: { query: MY_HOST_VENUES }, error: new Error('down') };
     withMocks([down, down, answer([saved('a')])], <SavedVenuePicker picked="" onPick={vi.fn()} />);
-    // A second failure keeps the way to ask again.
+    // A second failure keeps the way to ask again. It is waited for: a press while the
+    // first retry is still out would be folded into that same request.
+    const warn = vi.spyOn(logs.mWeb, 'warn');
     fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
+    await vi.waitFor(() => expect(warn).toHaveBeenCalled());
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByTestId('own-venue-saved-a')).toBeInTheDocument();
   });
 

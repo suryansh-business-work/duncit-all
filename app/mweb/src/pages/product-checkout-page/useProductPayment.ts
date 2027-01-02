@@ -13,7 +13,6 @@ import {
 import { parseApiError } from '../../utils/parseApiError';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { CheckoutSession } from '../checkout-page/useCheckoutSession';
-import type { CoinRedemption } from '../checkout-page/useCoinRedemption';
 import type { RazorpayErrorLike } from '@duncit/utils';
 
 import { buildProductCheckoutInput } from './productCheckoutInput';
@@ -21,7 +20,8 @@ import { buildProductCheckoutInput } from './productCheckoutInput';
 interface Args {
   session: CheckoutSession;
   items: ProductCartItemInput[];
-  coins: CoinRedemption;
+  /** What the Pay button shows. Duncit Coins are not spent on the shop. */
+  payable: number;
   /** Told what Razorpay said, so the page can explain it and open a ticket. */
   onPaymentFailure: (error: RazorpayErrorLike | null) => void;
 }
@@ -31,7 +31,7 @@ interface Args {
  * gateway when configured (create order → hosted sheet → shared verify); the
  * dummy gateway is the local fallback. Never touches the pod-join engine.
  */
-export function useProductPayment({ session, items, coins, onPaymentFailure }: Args) {
+export function useProductPayment({ session, items, payable, onPaymentFailure }: Args) {
   const { t } = useTranslation();
   const [doDummy] = useMutation<any>(DUMMY_PRODUCT_CHECKOUT);
   const [doRazorpay] = useMutation<any>(CREATE_RAZORPAY_PRODUCT_ORDER);
@@ -44,8 +44,7 @@ export function useProductPayment({ session, items, coins, onPaymentFailure }: A
       items,
       mainAddress: session.me?.address ?? null,
       couponCode: session.coupon?.ok ? session.coupon.code : null,
-      redeemCoins: coins.applied,
-      expectedTotal: coins.effectiveTotal,
+      expectedTotal: payable,
       pickedContact: session.pickedContact,
     });
     await session.persistMainAddress(values);

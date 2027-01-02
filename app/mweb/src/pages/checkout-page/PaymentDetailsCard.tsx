@@ -38,7 +38,10 @@ interface Props {
   availableCoupons: AvailableCoupon[];
   onApplyCoupon: (code?: string) => void;
   onRemoveCoupon: () => void;
-  coins: CoinRedemption;
+  /** Absent where Duncit Coins cannot be spent (the shop checkout). */
+  coins?: CoinRedemption;
+  /** View only until ordering opens: Pay is shut and says "Coming soon". */
+  comingSoon?: boolean;
   /** Show required markers on the invoice-address fields. */
   addressRequired?: boolean;
   /** Where the delivery quote stands — the product checkout passes it, and Pay
@@ -76,6 +79,7 @@ export default function PaymentDetailsCard({
   onApplyCoupon,
   onRemoveCoupon,
   coins,
+  comingSoon = false,
   addressRequired = true,
   deliveryStatus = 'READY',
   onRetryDelivery,
@@ -129,9 +133,13 @@ export default function PaymentDetailsCard({
             onApply={onApplyCoupon}
             onRemove={onRemoveCoupon}
           />
-          <Divider />
-          <CoinRedeemField coins={coins} />
-          <CoinTerms place="checkout" />
+          {coins && (
+            <>
+              <Divider />
+              <CoinRedeemField coins={coins} />
+              <CoinTerms place="checkout" />
+            </>
+          )}
           {error && <Alert data-testid="checkout-error" severity="error">{error}</Alert>}
           {discounted && (
             <Typography data-testid="payment-details-card-savings" variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
@@ -150,13 +158,13 @@ export default function PaymentDetailsCard({
             size="large"
             startIcon={submitting ? <CircularProgress size={18} color="inherit" /> : <LockIcon />}
             onClick={() => gate.beforePay(onSubmit)}
-            disabled={submitting || total <= 0 || gate.blocked || deliveryStatus !== 'READY'}
+            disabled={comingSoon || submitting || total <= 0 || gate.blocked || deliveryStatus !== 'READY'}
             aria-describedby={deliveryStatus === 'READY' ? undefined : DELIVERY_QUOTE_NOTICE_ID}
             sx={{ minHeight: 52 }}
           >
-            {submitting
-              ? t('mweb.checkout.processing')
-              : t('mweb.checkout.pay', { vars: { amount: formatMoney(currency, effectiveTotal) } })}
+            {submitting && t('mweb.checkout.processing')}
+            {!submitting && comingSoon && t('mweb.shop.comingSoon')}
+            {!submitting && !comingSoon && t('mweb.checkout.pay', { vars: { amount: formatMoney(currency, effectiveTotal) } })}
           </DuncitButton>
           <Typography variant="caption" sx={{ textAlign: 'center', color: 'text.secondary' }}>
             {t('mweb.checkout.receiptNote')}

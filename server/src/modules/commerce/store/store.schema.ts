@@ -1015,6 +1015,7 @@ export const storeTypeDefs = /* GraphQL */ `
     pincode: String
     payment_method: StoreCheckoutMethod
     coupon_code: String
+    "Ignored: the store takes no Duncit Coins."
     redeem_coins: Int
     email: String
     "When checkout came from an Autoship Order now — earns the autoship discount."
@@ -1077,6 +1078,7 @@ export const storeTypeDefs = /* GraphQL */ `
     cart_token: String
     payment_method: StoreCheckoutMethod!
     coupon_code: String
+    "Ignored: the store takes no Duncit Coins."
     redeem_coins: Int
     contact: StoreContactInput!
     shipping_address: StoreAddressInput!

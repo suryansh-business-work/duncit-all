@@ -10,7 +10,10 @@ import { CouponField } from './CouponField';
 import { CouponTotal } from './CouponTotal';
 
 type Props = ComponentProps<typeof CouponField> & {
-  coins: CoinRedemption;
+  /** Absent where Duncit Coins cannot be spent (the shop checkout). */
+  coins?: CoinRedemption;
+  /** What is left to pay where there are no coins to work it out. */
+  payable?: number;
   /** The bill before any coupon or coins — struck through once discounted. */
   originalTotal: number;
 };
@@ -19,16 +22,25 @@ type Props = ComponentProps<typeof CouponField> & {
  * Coupon, coins and what is left to pay — one card, split by a hairline.
  * Shared by the pod and product checkouts so both read the same.
  */
-export function CheckoutSavingsCard({ coins, originalTotal, ...coupon }: Readonly<Props>) {
+export function CheckoutSavingsCard({
+  coins,
+  payable,
+  originalTotal,
+  ...coupon
+}: Readonly<Props>) {
   return (
     <SurfaceCard testID="checkout-savings-card" gap={14}>
       <CouponField {...coupon} />
       <YStack height={1} backgroundColor="$borderColor" />
-      <CoinRedeemField coins={coins} />
-      <CoinTerms place="checkout" />
+      {coins ? (
+        <>
+          <CoinRedeemField coins={coins} />
+          <CoinTerms place="checkout" />
+        </>
+      ) : null}
       <CouponTotal
         currency={coupon.currency}
-        effectiveTotal={coins.effectiveTotal}
+        effectiveTotal={coins?.effectiveTotal ?? payable ?? originalTotal}
         originalTotal={originalTotal}
       />
     </SurfaceCard>

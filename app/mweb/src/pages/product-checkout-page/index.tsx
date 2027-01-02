@@ -15,8 +15,8 @@ import ProcessingBackdrop from '../checkout-page/ProcessingBackdrop';
 import SavedAddressPicker from '../checkout-page/SavedAddressPicker';
 import ProductDetailDialog from '../pod-details-page/ProductDetailDialog';
 import { useCheckoutSession } from '../checkout-page/useCheckoutSession';
-import { useCoinRedemption } from '../checkout-page/useCoinRedemption';
-import { DELIVERY_QUOTE_BLOCK_KEYS, coinCheckoutSummary } from '@duncit/utils';
+import { DELIVERY_QUOTE_BLOCK_KEYS, canOrderAll, settleBill } from '@duncit/utils';
+import { useShopOrdering } from '../../hooks/useShopOrdering';
 import ProductOrderSummaryCard from './ProductOrderSummaryCard';
 import { mapLinesToItems, productSubtotal } from './productCheckoutInput';
 import { PaymentFailureDialog, usePaymentFailure } from '../../components/payment-failure';
@@ -55,18 +55,12 @@ export default function ProductCheckoutPage() {
   const amount = subtotal + shippingTotal;
   const breakup = useMemo(() => buildBreakup(amount, session.finance), [amount, session.finance]);
   // The server discounts the PRODUCT SUBTOTAL only and adds shipping on top —
-  // preview against the subtotal and pay discounted subtotal + delivery. Coins
-  // then redeem against that bill.
+  // preview against the subtotal and pay discounted subtotal + delivery.
   const payableAfterCoupon = session.coupon?.ok ? session.coupon.final_total + shippingTotal : amount;
-  const coins = useCoinRedemption(session, payableAfterCoupon);
-  // A shop order earns at its OWN rate — a physical product carries a cost of
-  // goods a pod seat does not, so the two rates are configured separately.
-  const coinSummary = coinCheckoutSummary({
-    balance: session.coinBalance,
-    applied: coins.applied,
-    payable: coins.effectiveTotal,
-    earnPct: session.coinShopEarnPct,
-  });
+  // No Duncit Coins on the shop: the bill is only rounded up to the rupee.
+  const { payable, roundOff } = settleBill(payableAfterCoupon, 0);
+  const ordering = useShopOrdering();
+  const orderable = canOrderAll(ordering, lines.map((line) => line.product_id));
 
   // What an agent needs if a payment times out and a ticket has to be opened.
   const payment = usePaymentFailure(() => ({
@@ -74,7 +68,7 @@ export default function ProductCheckoutPage() {
     amount: breakup?.total ?? amount,
     currencySymbol: breakup?.currency,
   }));
-  const onCheckout = useProductPayment({ session, items, coins, onPaymentFailure: payment.report });
+  const onCheckout = useProductPayment({ session, items, payable, onPaymentFailure: payment.report });
   // The button is shut until the delivery charge is known; this is the same
   // rule on the handler, so no other route to submit pays an unquoted amount.
   const submit = session.handleSubmit((values) => {
@@ -131,9 +125,8 @@ export default function ProductCheckoutPage() {
             shippingLoading={shippingLoading}
             pincodeValid={pincodeValid}
             onInfo={setInfoProductId}
-            coins={coinSummary}
-            roundOff={coins.roundOff}
-            payable={coins.effectiveTotal}
+            roundOff={roundOff}
+            payable={payable}
           />
           <PaymentDetailsCard
             control={session.control}
@@ -141,7 +134,7 @@ export default function ProductCheckoutPage() {
             error={session.error}
             submitting={session.submitting}
             total={breakup.total}
-            effectiveTotal={coins.effectiveTotal}
+            effectiveTotal={payable}
             currency={breakup.currency}
             gstCharged={breakup.gstPct > 0}
             dummyMode={!!session.finance?.dummy_mode && !session.finance?.razorpay_enabled}
@@ -157,7 +150,7 @@ export default function ProductCheckoutPage() {
             availableCoupons={session.availableCoupons}
             onApplyCoupon={(code) => session.applyCoupon(subtotal, code)}
             onRemoveCoupon={session.removeCoupon}
-            coins={coins}
+            comingSoon={!orderable}
             addressRequired
             deliveryStatus={delivery.status}
             onRetryDelivery={delivery.retry}

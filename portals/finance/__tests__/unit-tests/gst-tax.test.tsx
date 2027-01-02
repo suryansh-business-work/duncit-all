@@ -102,6 +102,10 @@ describe('GstTaxPage — reading', () => {
   });
 });
 
+// The business tab holds two forms, each with its own Save.
+const saveIn = (form: string) => within(screen.getByRole('form', { name: form })).getByRole('button', { name: 'Save' });
+const saveDetails = () => saveIn('Business details');
+
 describe('GstTaxPage — business details', () => {
   it('starts empty, each field with a hint and an info button naming the law', async () => {
     open('business', [gstSetupMock()]);
@@ -114,7 +118,7 @@ describe('GstTaxPage — business details', () => {
       expect(within(form).getByRole('button', { name: `About ${field}` })).toBeInTheDocument();
     }
     expect(within(form).getByText('Optional. 10 characters, for example PNEA12345B.')).toBeInTheDocument();
-    expect(saveButton()).toBeDisabled();
+    expect(saveDetails()).toBeDisabled();
   });
 
   it('refuses malformed tax ids without sending anything', async () => {
@@ -123,7 +127,7 @@ describe('GstTaxPage — business details', () => {
     await screen.findByRole('form', { name: 'Business details' });
     type(textbox(/GSTIN/), '27AAAA');
     type(textbox(/^TAN/), 'TAN1');
-    fireEvent.click(saveButton());
+    fireEvent.click(saveDetails());
     expect(await screen.findByText('Enter a valid 15-character GSTIN')).toBeInTheDocument();
     expect(screen.getByText('Enter a valid 10-character TAN')).toBeInTheDocument();
     expect(update.sent).toEqual([]);
@@ -136,11 +140,11 @@ describe('GstTaxPage — business details', () => {
     await screen.findByRole('form', { name: 'Business details' });
     type(textbox(/Legal name/), ' Duncit Pvt Ltd ');
     type(textbox(/^TAN/), 'pnea12345b');
-    fireEvent.click(saveButton());
+    fireEvent.click(saveDetails());
     await waitFor(() => expect(saved).toHaveBeenCalledWith('GST and tax setup saved'));
     expect(update.sent).toEqual([{ legal_name: 'Duncit Pvt Ltd', gstin: '', tan: 'PNEA12345B', address: '' }]);
     await waitFor(() => expect(textbox(/^TAN/)).toHaveValue('PNEA12345B'));
-    await waitFor(() => expect(saveButton()).toBeDisabled());
+    await waitFor(() => expect(saveDetails()).toBeDisabled());
   });
 
   it("shows the server's refusal and announces no save", async () => {
@@ -148,8 +152,41 @@ describe('GstTaxPage — business details', () => {
     open('business', [gstSetupMock(), update.mock]);
     await screen.findByRole('form', { name: 'Business details' });
     type(textbox(/Legal name/), 'Duncit');
-    fireEvent.click(saveButton());
+    fireEvent.click(saveDetails());
     expect(await screen.findByText('GSTIN is required while registered')).toBeInTheDocument();
+    expect(saved).not.toHaveBeenCalled();
+  });
+});
+
+describe('GstTaxPage — pod shop ordering', () => {
+  const holdSwitch = () => screen.getByRole('switch', { name: /Hold the pod shop until GSTIN and TAN are on file/ });
+
+  it('reads open and off, then saves the hold and shows the shop as view only', async () => {
+    const after = makeGstSetup({ shop_needs_tax_ids: true, shop_open: false });
+    const update = updateGstSetupMock({ row: after });
+    open('business', [{ ...gstSetupMock(), maxUsageCount: 1 }, update.mock, gstSetupMock({ row: after })]);
+    await screen.findByRole('form', { name: 'Pod shop ordering' });
+    expect(screen.getByText('Open: buyers can order from the pod shop.')).toBeInTheDocument();
+    expect(screen.getByText('Off: the pod shop sells as normal.')).toBeInTheDocument();
+    expect(saveIn('Pod shop ordering')).toBeDisabled();
+
+    fireEvent.click(holdSwitch());
+    expect(screen.getByText(/^On: view only until Duncit is GST-registered/)).toBeInTheDocument();
+    fireEvent.click(saveIn('Pod shop ordering'));
+
+    await waitFor(() => expect(saved).toHaveBeenCalledWith('GST and tax setup saved'));
+    expect(update.sent).toEqual([{ shop_needs_tax_ids: true }]);
+    expect(await screen.findByText(/^View only: the pod shop and pod products show Coming soon/)).toBeInTheDocument();
+  });
+
+  it("shows the server's refusal under the switch", async () => {
+    const update = updateGstSetupMock({ fail: 'Finance access needed' });
+    open('business', [gstSetupMock(), update.mock]);
+    await screen.findByRole('form', { name: 'Pod shop ordering' });
+    fireEvent.click(holdSwitch());
+    fireEvent.click(saveIn('Pod shop ordering'));
+    const form = screen.getByRole('form', { name: 'Pod shop ordering' });
+    expect(await within(form).findByText('Finance access needed')).toBeInTheDocument();
     expect(saved).not.toHaveBeenCalled();
   });
 });

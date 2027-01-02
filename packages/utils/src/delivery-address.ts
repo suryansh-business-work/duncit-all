@@ -33,6 +33,14 @@ export function pickDeliveryAddress<T extends DeliveryAddressLike>(
   return picked ?? addresses.find((address) => address.is_default) ?? addresses[0] ?? null;
 }
 
+/** The short place a header has room for: "Lucknow 226010". */
+export function deliveryAreaLine(address: DeliveryAddressLike): string {
+  return [address.city, address.pincode]
+    .map((part) => part?.trim())
+    .filter(Boolean)
+    .join(' ');
+}
+
 /** One line naming where it goes: "12 MG Road, Pune 411001". Blank parts drop out. */
 export function deliveryAddressLine(address: DeliveryAddressLike): string {
   const place = [address.city, address.pincode]

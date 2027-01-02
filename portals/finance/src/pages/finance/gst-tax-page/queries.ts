@@ -27,6 +27,8 @@ const GST_SETUP_FIELDS = gql`
       rate
     }
     valid_slabs
+    shop_needs_tax_ids
+    shop_open
     updated_at
   }
 `;

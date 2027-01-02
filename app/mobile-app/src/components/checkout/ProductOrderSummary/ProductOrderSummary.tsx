@@ -7,8 +7,6 @@ import { cartLineKey, type CartLine } from '@/stores/cart.store';
 import type { ProductShippingQuote } from '@/hooks/useProductShippingQuote';
 import type { CheckoutBreakup } from '@/utils/checkout-math';
 import { formatMoney } from '@/utils/checkout-math';
-import type { CoinCheckoutSummary } from '@duncit/utils';
-import { CoinSummaryRows } from '@/components/checkout/CoinSummaryRows';
 
 import { DeliveryRows } from './DeliveryRows';
 import { ProductLineRow } from './ProductLineRow';
@@ -17,8 +15,6 @@ import { Row } from './SummaryRow';
 interface Props {
   lines: CartLine[];
   breakup: CheckoutBreakup;
-  /** Coins spent, left and earned on this bill. Absent hides the coin block. */
-  coins?: CoinCheckoutSummary | null;
   subtotal: number;
   quote: ProductShippingQuote | null;
   shippingLoading: boolean;
@@ -28,7 +24,7 @@ interface Props {
   onInfo: (productId: string) => void;
   /** What rounding the charge up to a whole rupee adds. Zero hides the row. */
   roundOff?: number;
-  /** What is actually charged — after the coupon, the round-off and the coins.
+  /** What is actually charged — after the coupon and the round-off.
    * Absent falls back to the undiscounted bill. */
   payable?: number;
 }
@@ -46,7 +42,6 @@ export function ProductOrderSummary({
   shippingLoading,
   pincodeValid,
   onInfo,
-  coins = null,
   roundOff = 0,
   payable,
 }: Readonly<Props>) {
@@ -117,7 +112,6 @@ export function ProductOrderSummary({
         bold
         rolls
       />
-      <CoinSummaryRows coins={coins} />
     </YStack>
   );
 }

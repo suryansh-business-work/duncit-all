@@ -253,10 +253,9 @@ describe('/checkout', () => {
     expect(store.asked('EcommStoreVerifyCodOtp').at(-1)).toEqual({ challenge_id: 'cod-1', code: '123456' });
   });
 
-  it('gives a signed-in shopper their coins and an address to keep', async () => {
+  it('offers a signed-in shopper an address to keep, and no Duncit Coins', async () => {
     const store = await checkout({}, {
       ...signInAs(),
-      EcommStoreCoinBalance: { myCoinBalance: { balance: 120, __typename: 'CoinBalance' } },
       EcommStoreMyAddresses: { myAddresses: [] },
       EcommStoreSaveAddress: () => { throw new Error('Address book is full'); },
     });
@@ -264,11 +263,10 @@ describe('/checkout', () => {
     expect((await main().findByRole('checkbox', { name: 'Save this address to my account' }) as HTMLInputElement).checked).toBe(true);
     await store.user.click(main().getByRole('checkbox', { name: 'Save this address to my account' }));
     await giveAddress(store);
-    const coins = await main().findByRole('switch', { name: /Duncit Coins/ });
-    expect(main().getByText(/Each coin takes ₹1 off what you pay/)).toBeTruthy();
-    await waitFor(() => expect((coins as HTMLInputElement).disabled).toBe(false));
-    await store.user.click(coins);
-    await waitFor(() => expect(store.asked('EcommStoreCheckoutQuote').at(-1)).toMatchObject({ input: { redeem_coins: 120 } }));
+    const review = await main().findByRole('button', { name: 'Review order' });
+    expect(main().queryByText(/Duncit Coins/)).toBeNull();
+    expect(store.asked('EcommStoreCheckoutQuote').at(-1)).not.toHaveProperty('input.redeem_coins');
+    await waitFor(() => expect((review as HTMLButtonElement).disabled).toBe(false));
     await store.user.click(main().getByRole('button', { name: 'Review order' }));
     expect(within(step('Review & place order')).getByText('Pay online (UPI, cards, net banking)')).toBeTruthy();
   });

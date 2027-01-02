@@ -60,6 +60,8 @@ export interface CheckoutFormProps {
    * stays shut until it is READY. The pod checkout ships nothing and omits it. */
   deliveryStatus?: DeliveryQuoteStatus;
   onRetryDelivery?: () => void;
+  /** View only until ordering opens: Pay stays shut. */
+  comingSoon?: boolean;
   /** Shown right above Pay — the rental-terms agreement, the last thing read before paying (mWeb twin). */
   beforePay?: ReactNode;
   /** A pod ticket: Pay may ask about WhatsApp. */
@@ -82,6 +84,7 @@ export function CheckoutForm({
   onPincodeChange,
   deliveryStatus = 'READY',
   onRetryDelivery,
+  comingSoon = false,
   beforePay = null,
   pod = false,
   shipsParcel = false,
@@ -170,7 +173,7 @@ export function CheckoutForm({
         testID="checkout-submit"
         label={loading ? t('mweb.checkout.processing') : (payLabel ?? t('mweb.checkout.payNow'))}
         loading={loading}
-        disabled={eligibility.missing.length > 0 || deliveryStatus !== 'READY'}
+        disabled={comingSoon || eligibility.missing.length > 0 || deliveryStatus !== 'READY'}
         onPress={handleSubmit(
           (values) => (pod ? gate.beforePay(() => onSubmit(values)) : onSubmit(values)),
           // A refused Pay goes to what is missing, which is usually far above.

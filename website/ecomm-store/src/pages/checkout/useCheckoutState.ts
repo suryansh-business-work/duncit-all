@@ -15,7 +15,6 @@ export interface CheckoutState {
   contact: CheckoutContact | null;
   address: AddressValues | null;
   method: StoreCheckoutMethod;
-  useCoins: boolean;
   /** The verified COD phone challenge, and the number it proved. */
   codChallenge: { id: string; phone: string } | null;
 }
@@ -27,7 +26,6 @@ const INITIAL: CheckoutState = {
   contact: null,
   address: null,
   method: 'ONLINE',
-  useCoins: false,
   codChallenge: null,
 };
 
@@ -43,7 +41,6 @@ export function useCheckoutState() {
     setContact: (contact: CheckoutContact) => patch({ contact, step: 1 }),
     setAddress: (address: AddressValues) => patch({ address, step: 2 }),
     setMethod: (method: StoreCheckoutMethod) => patch({ method }),
-    setUseCoins: (useCoins: boolean) => patch({ useCoins }),
     setCodChallenge: (id: string, phone: string) => patch({ codChallenge: { id, phone } }),
     toReview: () => patch({ step: 3 }),
     goTo: (step: number) => setState((s) => (step < s.step ? { ...s, step } : s)),

@@ -12,6 +12,7 @@ import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { effectiveGstPct } from '@modules/finance/finance/gstRegistration';
 import { cartGstPct } from '@modules/finance/finance/gstRates';
 import { podGstPct } from '@modules/finance/finance/gstSetup';
+import { assertPodShopOrderingOpen } from '@modules/finance/finance/podShopOrdering';
 import { bookingTermsService, type BookingTerms } from '@modules/finance/bookingTerms/bookingTerms.service';
 import { invoiceDataForPayment } from './payment.invoice';
 import { generateInvoicePdf } from '@services/invoice/invoice.pdf';
@@ -404,6 +405,7 @@ async function resolveProductLines(pod: any, selectedProducts: any[] = []): Prom
     .select('product_name variants delivery_target is_active brand_id hsn_code')
     .lean();
   await assertProductsActive(products);
+  await assertPodShopOrderingOpen(products);
   const productMap = new Map<string, any>(products.map((p: any) => [String(p._id), p]));
 
   const lines: ResolvedProductLine[] = [];
@@ -631,6 +633,20 @@ export async function applyCoins(
     quote: { ...priced, total: bill.rounded - coinsRedeemed, round_off: bill.round_off },
     coinsRedeemed,
   };
+}
+
+export const SHOP_COINS_MESSAGE = "Duncit Coins can't be used on shop orders. Turn coins off and try again.";
+
+/**
+ * A pod shop order takes no Duncit Coins. An older app that still sends some is
+ * told why, rather than charged more than the total it showed.
+ */
+async function priceShopOrder(requestedCoins: unknown, userId: string, couponedQuote: QuoteBreakup): Promise<QuoteBreakup> {
+  if (Number(requestedCoins) >= 1) {
+    throw new GraphQLError(SHOP_COINS_MESSAGE, { extensions: { code: 'BAD_USER_INPUT' } });
+  }
+  // The checkout's one settlement rule, with no coins: the bill rounds up to a whole rupee.
+  return (await applyCoins(0, userId, couponedQuote)).quote;
 }
 
 /** How a zero-charge order was settled. It skips the gateway either way, but the
@@ -1700,7 +1716,7 @@ export const paymentService = {
       couponCode,
       couponDiscount,
     } = await applyProductCoupon(input, resolution, userId);
-    const { quote, coinsRedeemed } = await applyCoins(input.redeem_coins, userId, couponedQuote);
+    const quote = await priceShopOrder(input.redeem_coins, userId, couponedQuote);
     assertTotalAsShown(quote.total, input.expected_total, CART_REFRESH);
 
     // PENDING until the finalizer promotes it — see dummyCheckout.
@@ -1726,7 +1742,7 @@ export const paymentService = {
       currency_symbol: quote.currency_symbol,
       coupon_code: couponCode,
       coupon_discount: couponDiscount,
-      coins_redeemed: coinsRedeemed,
+      coins_redeemed: 0,
       status: failed ? 'FAILED' : 'PENDING',
       gateway: 'DUMMY',
       gateway_ref: failed ? null : `dummy_${Date.now()}`,
@@ -1753,7 +1769,7 @@ export const paymentService = {
       couponCode,
       couponDiscount,
     } = await applyProductCoupon(input, resolution, userId);
-    const { quote, coinsRedeemed } = await applyCoins(input.redeem_coins, userId, couponedQuote);
+    const quote = await priceShopOrder(input.redeem_coins, userId, couponedQuote);
     assertTotalAsShown(quote.total, input.expected_total, CART_REFRESH);
     const payment_id = newPaymentId();
     await couponService.reserve(couponCode, { payment_id, userId });
@@ -1776,7 +1792,7 @@ export const paymentService = {
       currency_symbol: quote.currency_symbol,
       coupon_code: couponCode,
       coupon_discount: couponDiscount,
-      coins_redeemed: coinsRedeemed,
+      coins_redeemed: 0,
     };
 
     // Nothing left to charge (100%-off coupon, or coins covering the whole

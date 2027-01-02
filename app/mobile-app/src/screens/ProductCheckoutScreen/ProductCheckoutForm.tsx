@@ -20,7 +20,7 @@ interface ProductCheckoutFormProps {
 
 /** The priced checkout: saved address, order summary, savings and the form. */
 export function ProductCheckoutForm({ s, actions, breakup }: Readonly<ProductCheckoutFormProps>) {
-  const { t, checkout, coins } = s;
+  const { t, checkout, payable } = s;
   const { me, isLoading } = checkout;
   return (
     <FormPageScroll>
@@ -33,9 +33,8 @@ export function ProductCheckoutForm({ s, actions, breakup }: Readonly<ProductChe
         shippingLoading={s.shippingLoading}
         pincodeValid={s.pincodeValid}
         onInfo={s.setInfoProductId}
-        coins={s.coinSummary}
-        roundOff={coins.roundOff}
-        payable={coins.effectiveTotal}
+        roundOff={s.roundOff}
+        payable={payable}
       />
       <CheckoutSavingsCard
         code={s.couponCode}
@@ -47,7 +46,7 @@ export function ProductCheckoutForm({ s, actions, breakup }: Readonly<ProductChe
         available={checkout.availableCoupons}
         onApply={actions.applyCoupon}
         onRemove={actions.removeCoupon}
-        coins={coins}
+        payable={payable}
         originalTotal={breakup.total}
       />
       <CheckoutForm
@@ -61,9 +60,12 @@ export function ProductCheckoutForm({ s, actions, breakup }: Readonly<ProductChe
         gstCharged={breakup.gstPct > 0}
         // The number goes ON the button — a cart summary has usually scrolled
         // away by the time the buyer reaches it.
-        payLabel={t('mweb.checkout.pay', {
-          vars: { amount: formatMoney(breakup.currency, coins.effectiveTotal) },
-        })}
+        payLabel={
+          s.orderable
+            ? t('mweb.checkout.pay', { vars: { amount: formatMoney(breakup.currency, payable) } })
+            : t('mweb.shop.comingSoon')
+        }
+        comingSoon={!s.orderable}
         addressRequired
         shipsParcel
         deliveryStatus={s.deliveryStatus}

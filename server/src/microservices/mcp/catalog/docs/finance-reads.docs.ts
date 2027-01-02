@@ -79,7 +79,10 @@ export const FINANCE_READ_DOCS: FieldDocs = {
     summary: `Every finance setting: platform fee, default shares and commissions, GST and whether Duncit is registered, payout modes and day, refund days, invoice details and test mode. ${FINANCE_ONLY}`,
   },
   'QUERY:gstSetup': {
-    summary: `Duncit's legal name, GSTIN, TAN and address, whether it is GST-registered, the GST rate and switch of each kind of payment, the event and shop category rates and the valid slabs. ${FINANCE_ONLY}`,
+    summary: `Duncit's legal name, GSTIN, TAN and address, whether it is GST-registered, the GST rate and switch of each kind of payment, the event and shop category rates, the valid slabs and whether the pod shop is held as view only. ${FINANCE_ONLY}`,
+  },
+  'QUERY:podShopOrdering': {
+    summary: 'Whether the pod shop takes orders now, and which brands are still view only. No sign-in needed.',
   },
   'QUERY:bookingTerms': {
     summary:

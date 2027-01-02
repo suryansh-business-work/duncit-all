@@ -10,6 +10,9 @@
  *
  * This file imports nothing, so the settings model can build its schema from it.
  */
+/** TAN: 4 letters, 5 digits, 1 letter. @duncit/regex TAN, restated because server/src imports no @duncit/*. */
+export const TAN_PATTERN = /^[A-Z]{4}\d{5}[A-Z]$/;
+
 export const GST_TYPE_KEYS = [
   'pod_booking',
   'venue_rent',

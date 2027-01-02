@@ -1,5 +1,4 @@
 import { Stack } from '@mui/material';
-import HeaderDeliveryAddress from './HeaderDeliveryAddress';
 import HeaderLocationRow from './HeaderLocationRow';
 
 interface Props {
@@ -8,9 +7,6 @@ interface Props {
   selectedZoneName?: string;
   placeReady: boolean;
   onOpenLocation: () => void;
-  /** On the Pod Shop the city pill gives way to the "Deliver to" address pill. */
-  deliveryAddress?: boolean;
-  signedIn?: boolean;
   /** Where a pod is created the city pill is left out: the page sets the pod's own place. */
   hideLocation?: boolean;
 }
@@ -27,8 +23,6 @@ export default function HeaderLeading({
   selectedZoneName,
   placeReady,
   onOpenLocation,
-  deliveryAddress = false,
-  signedIn = false,
   hideLocation = false,
 }: Readonly<Props>) {
   if (minimal) return <Stack data-testid="header-leading" sx={{ flex: 1, minWidth: 0 }} />;
@@ -39,8 +33,7 @@ export default function HeaderLeading({
       spacing={1}
       sx={{ flex: 1, minWidth: 0, alignItems: 'center' }}
     >
-      {deliveryAddress && <HeaderDeliveryAddress signedIn={signedIn} />}
-      {!deliveryAddress && !hideLocation && (
+      {!hideLocation && (
         <HeaderLocationRow
           selectedLocationName={selectedLocationName}
           selectedZoneName={selectedZoneName}

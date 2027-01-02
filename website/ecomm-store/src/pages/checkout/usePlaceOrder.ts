@@ -87,7 +87,6 @@ export function usePlaceOrder(controls: CheckoutControls, quote: StoreCheckoutQu
             cart_token: cartToken,
             payment_method: method,
             coupon_code: cart?.coupon_code || undefined,
-            redeem_coins: quote.coins_redeemed,
             contact: { name: contact.name, email: contact.email, phone_extension: DIAL_CODE, phone_number: contact.phone },
             shipping_address: toStoreAddress(address, contact.email),
             billing_same_as_shipping: true,

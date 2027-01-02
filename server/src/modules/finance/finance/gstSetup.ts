@@ -6,18 +6,18 @@ import { CategoryModel } from '@modules/pods/category/category.model';
 import { VENUE_FOOD_GST_PCT_MAX } from '@modules/venues/venue/venue.constants';
 import { FinanceSettingsModel, getFinanceSettings, type IFinanceSettings } from './finance.model';
 import { assertBusinessGstin, effectiveGstPct, GST_PCT_MAX, isGstRegistered, normalizeGstin } from './gstRegistration';
-import { GST_APPLIED_TYPES, GST_TYPE_KEYS, type GstTypeKey, type IGstCategoryRate } from './gstDefaults';
+import { GST_APPLIED_TYPES, GST_TYPE_KEYS, TAN_PATTERN, type GstTypeKey, type IGstCategoryRate } from './gstDefaults';
 import { gstSetupOf, podBookingGstPct } from './gstRates';
+import { isPodShopOpen } from './podShopOrdering';
 
 /**
  * Finance › GST & tax: Duncit's tax identity (legal name, GSTIN, TAN, address,
  * every one optional) and the GST rate of each kind of payment. Read and written
  * by Finance only; every change is logged with who made it and from what.
  *
- * TAN and HSN/SAC shapes restate @duncit/regex `TAN`, `HSN_CODE` and `SAC_CODE`,
- * because server/src imports no @duncit/* package.
+ * HSN/SAC shapes restate @duncit/regex `HSN_CODE` and `SAC_CODE`, because
+ * server/src imports no @duncit/* package.
  */
-const TAN_PATTERN = /^[A-Z]{4}\d{5}[A-Z]$/;
 const HSN_PATTERN = /^\d{4,8}$/;
 const SAC_PATTERN = /^99\d{4}$/;
 const MAX_ROWS = 200;
@@ -46,6 +46,8 @@ export interface GstSetupInput {
   event_rates?: GstCategoryRateInput[] | null;
   shop_rates?: GstCategoryRateInput[] | null;
   valid_slabs?: number[] | null;
+  /** Hold the pod shop as view only until GSTIN and TAN are on file (finance/podShopOrdering). */
+  shop_needs_tax_ids?: boolean | null;
 }
 
 const bad = (message: string, field: string): never => {
@@ -167,6 +169,8 @@ export function gstSetupPublic(doc: IFinanceSettings) {
     event_rates: setup.event_rates,
     shop_rates: setup.shop_rates,
     valid_slabs: setup.valid_slabs,
+    shop_needs_tax_ids: doc.pod_shop_needs_tax_ids === true,
+    shop_open: isPodShopOpen(doc),
     updated_at: doc.updated_at.toISOString(),
   };
 }
@@ -185,6 +189,7 @@ export async function updateGstSetup(input: GstSetupInput, actorId: string | nul
   if (input.event_rates) set['gst_setup.event_rates'] = await eventRows(input.event_rates);
   if (input.shop_rates) set['gst_setup.shop_rates'] = shopRows(input.shop_rates);
   if (input.valid_slabs) set['gst_setup.valid_slabs'] = slabsOf(input.valid_slabs);
+  if (typeof input.shop_needs_tax_ids === 'boolean') set.pod_shop_needs_tax_ids = input.shop_needs_tax_ids;
   await FinanceSettingsModel.updateOne({ singleton_key: 'finance' }, { $set: set });
   const after = await getGstSetup();
   const { updated_at: _before, ...was } = before;

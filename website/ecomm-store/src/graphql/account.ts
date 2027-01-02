@@ -176,26 +176,6 @@ export const SET_DEFAULT_ADDRESS: TypedDocumentNode<{ setDefaultMyAddress: UserA
   }
 `;
 
-export const MY_COIN_BALANCE: TypedDocumentNode<{ myCoinBalance: { balance: number } }, NoVars> = gql`
-  query EcommStoreCoinBalance {
-    myCoinBalance {
-      balance
-    }
-  }
-`;
-
-export const REDEEM_GIFT_CARD: TypedDocumentNode<
-  { redeemGiftCard: { coins_added: number; coin_balance: number } },
-  { code: string }
-> = gql`
-  mutation EcommStoreRedeemGiftCard($code: String!) {
-    redeemGiftCard(code: $code) {
-      coins_added
-      coin_balance
-    }
-  }
-`;
-
 export interface NewsletterInput {
   email: string;
   source: 'ECOMM_STORE';

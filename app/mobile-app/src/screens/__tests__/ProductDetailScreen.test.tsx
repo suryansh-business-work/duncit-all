@@ -6,6 +6,8 @@ import { graphqlRequest } from '@/services/graphql.client';
 import { useCartStore, type CartLine } from '@/stores/cart.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
+const mockOrdering = { open: true, closed_product_ids: [] as string[] };
+jest.mock('@/hooks/useShopOrdering', () => ({ useShopOrdering: () => mockOrdering }));
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 jest.mock('@react-navigation/native', () => ({
   useRoute: () => ({ params: { productId: 'p1' } }),
@@ -111,6 +113,21 @@ describe('ProductDetailScreen', () => {
     });
     // The selection map reflects the cart quantity for the picked pod.
     await waitFor(() => expect(screen.getByTestId('pds-selected')).toHaveTextContent('2'));
+  });
+
+  it('is view only with a "Coming soon" notice until shop ordering opens', async () => {
+    mockOrdering.open = false;
+    try {
+      mockRequest.mockResolvedValue({ podsForProduct: [pod()] });
+      renderWithProviders(<ProductDetailScreen />);
+      await waitFor(() => expect(screen.getByTestId('pds-readonly')).toBeOnTheScreen());
+      expect(screen.getByTestId('product-detail-coming-soon')).toHaveTextContent('Coming soon', {
+        exact: false,
+      });
+      expect(screen.queryByTestId('pds-add')).toBeNull();
+    } finally {
+      mockOrdering.open = true;
+    }
   });
 
   it('stays browse-only when no live pod stocks the product', async () => {

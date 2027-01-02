@@ -130,3 +130,10 @@ export function makeGstCategoriesSchema(t: Translate) {
 
 export type GstCategoriesValues = z.input<ReturnType<typeof makeGstCategoriesSchema>>;
 export type GstCategoriesOutput = z.output<ReturnType<typeof makeGstCategoriesSchema>>;
+
+/** The pod shop's view-only hold: on, the shop takes no orders until GSTIN and TAN are on file. */
+export function makeShopOrderingSchema() {
+  return z.object({ shop_needs_tax_ids: z.boolean() });
+}
+
+export type ShopOrderingValues = z.infer<ReturnType<typeof makeShopOrderingSchema>>;

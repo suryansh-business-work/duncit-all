@@ -8,6 +8,8 @@ import { useCartStore } from '@/stores/cart.store';
 import { useFeatureFlagsStore } from '@/stores/feature-flags.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
+const mockOrdering = { open: true, closed_product_ids: [] as string[] };
+jest.mock('@/hooks/useShopOrdering', () => ({ useShopOrdering: () => mockOrdering }));
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 let mockCategories: { id: string; name: string; level: string; parent_id: string | null }[] = [];
 jest.mock('@/hooks/useHomeFeed', () => ({

@@ -346,7 +346,6 @@ export interface StoreQuoteInput {
   pincode: string;
   paymentMethod: StorePaymentMethod;
   couponCode?: string | null;
-  redeemCoins?: number | null;
   userId?: string | null;
   email?: string | null;
   /** An Autoship cycle (or its "Order now"): this product line earns `pct` off. */
@@ -474,9 +473,9 @@ export async function priceStoreCart(input: StoreQuoteInput): Promise<StoreQuote
   );
   const baseQuote = await computeQuote(payable, { gstPct });
   // Always settled through the checkout's one rule — it rounds the bill up to a
-  // whole rupee whether or not coins are spent (a guest simply has none), so a
-  // COD parcel is collected, and a card is charged, in whole rupees.
-  const coins = await applyCoins(input.redeemCoins, input.userId, baseQuote);
+  // whole rupee, so a COD parcel is collected, and a card is charged, in whole
+  // rupees. The store takes no Duncit Coins, whatever an older client asks for.
+  const coins = await applyCoins(0, input.userId, baseQuote);
   const original = round2(itemsTotal + shipping.total + codFee);
   return {
     lines: input.lines,

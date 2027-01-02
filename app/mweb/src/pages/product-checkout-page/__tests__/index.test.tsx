@@ -19,6 +19,7 @@ import {
   PRODUCT_SHIPPING_QUOTE,
   PUBLIC_FINANCE,
 } from '../../checkout-page/queries';
+import { POD_SHOP_ORDERING } from '../../../hooks/useShopOrdering';
 
 const meta = (over: Partial<CartLineMeta> = {}): CartLineMeta => ({
   pod_id: 'POD1',
@@ -209,6 +210,25 @@ describe('ProductCheckoutPage', () => {
     expect(screen.getAllByRole('button', { name: /^pay/i })).toHaveLength(1);
     // Product summary — never a pod ticket line.
     expect(screen.queryByText(/Ticket/)).not.toBeInTheDocument();
+  });
+
+  it('offers no Duncit Coins on the shop bill', async () => {
+    renderPage([financeMock(), meMock(), couponsMock(), shippingMock()], [{ meta: meta(), qty: 2 }]);
+    await screen.findByText('Product checkout');
+    await screen.findByText('BlueDart');
+    expect(screen.queryByText(/Duncit Coin/i)).not.toBeInTheDocument();
+    expect(screen.queryByTestId('coin-summary')).not.toBeInTheDocument();
+  });
+
+  it('shuts Pay with "Coming soon" while the shop is view only', async () => {
+    const ordering: MockedResponse = {
+      request: { query: POD_SHOP_ORDERING },
+      result: { data: { podShopOrdering: { __typename: 'PodShopOrdering', open: false, closed_product_ids: [] } } },
+    };
+    renderPage([financeMock(), meMock(), couponsMock(), shippingMock(), ordering], [{ meta: meta(), qty: 2 }]);
+    await screen.findByText('Product checkout');
+    await waitFor(() => expect(screen.getByTestId('checkout-submit')).toHaveTextContent('Coming soon'));
+    expect(screen.getByTestId('checkout-submit')).toBeDisabled();
   });
 
   it('previews the coupon against the PRODUCT subtotal and pays discounted subtotal + shipping', async () => {

@@ -6,6 +6,8 @@ import { CAPPED_PANEL_SX } from '../../../components/scroll-panel/scrollPanelSx'
 import { SURFACE_SX } from '../../../theme';
 import { useTranslation } from '../../../i18n/useTranslation';
 import PodShopRow from './PodShopRow';
+import { canOrderProduct } from '@duncit/utils';
+import { useShopOrdering } from '../../../hooks/useShopOrdering';
 
 interface Props {
   pod: any;
@@ -61,6 +63,9 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
   // Add-to-cart works until the pod is over, unless its owner closed the shop.
   const closed = pod.products_enabled === false;
   const readOnly = closed || isExpired;
+  // View only until ordering opens; the server refuses it at checkout too.
+  const ordering = useShopOrdering();
+  const comingSoon = !readOnly && !ordering.open;
   const [infoProductId, setInfoProductId] = useState<string | null>(null);
 
   const baseTotal = useMemo(
@@ -97,7 +102,12 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
           <SectionHeader testId="pod-shop-header" title={t(isExpired ? 'mweb.podDetails.whatWasOnOffer' : 'mweb.shop.title')} />
         </Box>
         {!isExpired && (
-          <Chip size="small" label={pod.products_enabled ? 'Available' : 'Closed'} sx={{ bgcolor: 'action.hover', color: 'text.primary' }} />
+          <Chip
+            size="small"
+            data-testid="pod-shop-status"
+            label={comingSoon ? t('mweb.shop.comingSoon') : pod.products_enabled ? 'Available' : 'Closed'}
+            sx={{ bgcolor: 'action.hover', color: 'text.primary' }}
+          />
         )}
       </Stack>
       )}
@@ -124,6 +134,7 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
               quantity={selectedProducts[item.product_id] || 0}
               readOnly={readOnly}
               isExpired={isExpired}
+              comingSoon={!canOrderProduct(ordering, item.product_id)}
               priceFormat={priceFormat}
               onQuantity={updateQuantity}
               onInfo={setInfoProductId}
@@ -135,6 +146,11 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
       {!isExpired && (
         <>
           <Divider sx={{ my: 1.5 }} />
+          {comingSoon && (
+            <Typography variant="caption" data-testid="pod-shop-soon-note" sx={{ display: 'block', mb: 1, color: 'text.secondary' }}>
+              {t('mweb.shop.comingSoonNote')}
+            </Typography>
+          )}
           <ShopFooter closed={closed} label={productCountLabel(selectedCount)} total={priceFormat(shownTotal)} />
         </>
       )}
@@ -144,7 +160,7 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
         onClose={() => setInfoProductId(null)}
         selection={selectedProducts}
         maxQuantity={infoMax}
-        viewOnly={readOnly}
+        viewOnly={readOnly || (!!infoProductId && !canOrderProduct(ordering, infoProductId))}
         onUpdateLine={updateInfoLine}
       />
     </Box>

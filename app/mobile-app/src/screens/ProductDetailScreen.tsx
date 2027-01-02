@@ -3,13 +3,17 @@ import { useRoute, type RouteProp } from '@react-navigation/native';
 import { YStack } from 'tamagui';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 import { logs } from '@duncit/logs';
+import { canOrderProduct } from '@duncit/utils';
 
 import { AppBackground } from '@/components/AppBackground';
+import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { ProductDetailSheet, type VariantPick } from '@/components/details/ProductDetailSheet';
 import { useRefreshRegistration } from '@/components/PullToRefresh';
 import { ProductPodNotice } from '@/components/shop/ProductPodNotice';
 import { PodsForProductDocument } from '@/graphql/details';
 import { useGoBack } from '@/hooks/useGoBack';
+import { useShopOrdering } from '@/hooks/useShopOrdering';
+import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
 import { cartLineKey, useCartStore } from '@/stores/cart.store';
 import type { RootStackParamList } from '@/navigation/types';
@@ -30,6 +34,9 @@ export function ProductDetailScreen() {
   const route = useRoute<RouteProp<RootStackParamList, 'ProductDetail'>>();
   const productId = route.params.productId;
   const goBack = useGoBack();
+  const { t } = useTranslation();
+  // View only until Duncit can take shop orders: the product shows, buying does not.
+  const orderable = canOrderProduct(useShopOrdering(), productId);
   const lines = useCartStore((s) => s.lines);
   const setLine = useCartStore((s) => s.setLine);
   const [pod, setPod] = useState<PodOption | null>(null);
@@ -95,10 +102,19 @@ export function ProductDetailScreen() {
           );
 
   // No notice while the lookup runs or once a pod is found (mWeb shows none then).
-  const notice =
+  let notice =
     pod == null && lookup !== 'loading' ? (
       <ProductPodNotice failed={lookup === 'failed'} onRetry={reloadPods} />
     ) : null;
+  if (!orderable) {
+    notice = (
+      <NoticeCard
+        testID="product-detail-coming-soon"
+        tone="info"
+        title={`${t('mweb.shop.comingSoon')}. ${t('mweb.shop.comingSoonNote')}`}
+      />
+    );
+  }
 
   return (
     <YStack flex={1} testID="product-detail-screen">
@@ -108,8 +124,8 @@ export function ProductDetailScreen() {
         onClose={goBack}
         selection={selection}
         maxQuantity={pod?.available_count ?? 0}
-        onUpdateLine={onUpdateLine}
-        readOnly={pod == null}
+        onUpdateLine={orderable ? onUpdateLine : undefined}
+        readOnly={pod == null || !orderable}
         notice={notice}
       />
     </YStack>

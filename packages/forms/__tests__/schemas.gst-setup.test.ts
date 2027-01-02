@@ -5,6 +5,7 @@ import {
   makeGstBusinessSchema,
   makeGstCategoriesSchema,
   makeGstRatesSchema,
+  makeShopOrderingSchema,
 } from '../src/schemas';
 
 /** Messages come back as their keys, so a rule is asserted by WHICH one fired. */
@@ -123,5 +124,14 @@ describe('GST category rates', () => {
   it('caps the number of rows', () => {
     const many = Array.from({ length: GST_SETUP_MAX_ROWS + 1 }, (_, i) => shop(String(1000 + i)));
     expect(categories.safeParse({ event_rates: [], shop_rates: many }).success).toBe(false);
+  });
+});
+
+describe('makeShopOrderingSchema', () => {
+  it('takes the hold on or off and refuses anything else', () => {
+    const schema = makeShopOrderingSchema();
+    expect(schema.parse({ shop_needs_tax_ids: true })).toEqual({ shop_needs_tax_ids: true });
+    expect(schema.safeParse({ shop_needs_tax_ids: 'yes' }).success).toBe(false);
+    expect(schema.safeParse({}).success).toBe(false);
   });
 });

@@ -34,6 +34,8 @@ export const makeGstSetup = (over: Partial<GstSetupRow> = {}) =>
     event_rates: [],
     shop_rates: [gstCategory('', 'Toys', '9503', 5)],
     valid_slabs: [0, 5, 18, 40],
+    shop_needs_tax_ids: false,
+    shop_open: true,
     updated_at: '2027-01-02T00:00:00.000Z',
     ...over,
   });

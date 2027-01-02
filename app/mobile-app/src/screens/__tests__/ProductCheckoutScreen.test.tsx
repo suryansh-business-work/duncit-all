@@ -7,6 +7,8 @@ import { graphqlRequest } from '@/services/graphql.client';
 import { useCartStore, type CartLine } from '@/stores/cart.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
+const mockOrdering = { open: true, closed_product_ids: [] as string[] };
+jest.mock('@/hooks/useShopOrdering', () => ({ useShopOrdering: () => mockOrdering }));
 jest.mock('@/hooks/useProductCheckout', () => ({ useProductCheckout: jest.fn() }));
 jest.mock('@/hooks/useProductShippingQuote', () => ({ useProductShippingQuote: jest.fn() }));
 // The address picker + product-detail sheet both read via graphqlRequest.
@@ -187,6 +189,21 @@ describe('ProductCheckoutScreen', () => {
     // Each line has an info button that opens the product details.
     expect(screen.getByTestId('summary-info-p1:a')).toBeOnTheScreen();
     expect(screen.getByTestId('summary-info-p2:b')).toBeOnTheScreen();
+  });
+
+  it('offers no Duncit Coins on the shop bill', () => {
+    renderWithProviders(<ProductCheckoutScreen />);
+    expect(screen.queryByText(/Duncit Coin/i)).toBeNull();
+    expect(screen.queryByTestId('coin-summary')).toBeNull();
+  });
+
+  it('shuts Pay with "Coming soon" while the shop is view only', () => {
+    mockOrdering.open = false;
+    renderWithProviders(<ProductCheckoutScreen />);
+    expect(screen.getByTestId('checkout-submit')).toHaveTextContent('Coming soon');
+    fireEvent.press(screen.getByTestId('checkout-submit'));
+    expect(payProduct).not.toHaveBeenCalled();
+    mockOrdering.open = true;
   });
 
   it('opens a product detail from the summary info button and closes it', async () => {

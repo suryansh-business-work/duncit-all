@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DELIVERY_ADDRESS_STORAGE_KEY,
   deliveryAddressLine,
+  deliveryAreaLine,
   pickDeliveryAddress,
 } from '../src/delivery-address';
 
@@ -63,5 +64,15 @@ describe('deliveryAddressLine', () => {
 describe('DELIVERY_ADDRESS_STORAGE_KEY', () => {
   it('is the one key both apps store the pick under', () => {
     expect(DELIVERY_ADDRESS_STORAGE_KEY).toBe('duncit.delivery_address_id');
+  });
+});
+
+describe('deliveryAreaLine', () => {
+  it('names the city and pincode only, dropping whichever is blank', () => {
+    expect(deliveryAreaLine(home)).toBe('Pune 411001');
+    expect(deliveryAreaLine({ id: 'x', line1: '7 FC Road', city: ' ', pincode: '411004' })).toBe(
+      '411004',
+    );
+    expect(deliveryAreaLine({ id: 'x' })).toBe('');
   });
 });

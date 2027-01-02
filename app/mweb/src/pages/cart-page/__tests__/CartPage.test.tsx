@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import { describe, expect, it, beforeEach } from 'vitest';
+import { type MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
+import { POD_SHOP_ORDERING } from '../../../hooks/useShopOrdering';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { CartProvider, useCart, type CartLineMeta } from '../../../components/cart/CartContext';
@@ -31,9 +33,9 @@ function Seed({ lines }: Readonly<{ lines: Array<{ meta: CartLineMeta; qty: numb
   return null;
 }
 
-const renderCart = (lines: Array<{ meta: CartLineMeta; qty: number }> = []) =>
+const renderCart = (lines: Array<{ meta: CartLineMeta; qty: number }> = [], mocks: MockedResponse[] = []) =>
   render(
-    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[]}>
+    <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
       <CartProvider>
         <WishlistProvider>
           <MemoryRouter initialEntries={['/cart']}>
@@ -104,6 +106,17 @@ describe('CartPage + CartContext', () => {
     expect(screen.getAllByRole('button', { name: /proceed to checkout/i })).toHaveLength(1);
     fireEvent.click(screen.getByRole('button', { name: /proceed to checkout/i }));
     expect(screen.getByTestId('checkout-probe')).toBeInTheDocument();
+  });
+
+  it('holds the checkout while one line is view only', async () => {
+    const ordering: MockedResponse = {
+      request: { query: POD_SHOP_ORDERING },
+      result: { data: { podShopOrdering: { __typename: 'PodShopOrdering', open: true, closed_product_ids: ['a'] } } },
+    };
+    renderCart([{ meta: meta(), qty: 1 }], [ordering]);
+    expect(await screen.findByTestId('cart-soon-note')).toBeInTheDocument();
+    expect(screen.getByTestId('cart-checkout')).toBeDisabled();
+    expect(screen.getByTestId('cart-checkout')).toHaveTextContent('Coming soon');
   });
 
   it('badges a line with Free delivery when it meets its product threshold', () => {

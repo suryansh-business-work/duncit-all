@@ -2,6 +2,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { dock } from '@duncit/auth-tokens';
 
 import { useLiveBarStore } from '@/stores/live-bar.store';
+import { useVenueToastStore } from '@/stores/venue-toast.store';
 
 /**
  * Room the floating {@link BottomNav} bar takes, excluding the device safe-area
@@ -31,10 +32,12 @@ export function useBottomInset(): number {
  * item clears the floating bottom navigation (bug 7). Uses the device's
  * safe-area inset instead of a hardcoded number, so it adapts to gesture bars /
  * notched devices on every platform. While Home's live bar is showing, its room
- * is reserved too, so the create button and the nudges stand above it.
+ * is reserved too, so the create button and the nudges stand above it; so is the
+ * room of a venue owner's waiting-requests card.
  */
 export function useBottomNavSpace(extra = 16): number {
   const insets = useSafeAreaInsets();
   const liveBar = useLiveBarStore((s) => s.height);
-  return BOTTOM_NAV_BASE_HEIGHT + insets.bottom + extra + liveBar;
+  const venueToast = useVenueToastStore((s) => s.height);
+  return BOTTOM_NAV_BASE_HEIGHT + insets.bottom + extra + liveBar + venueToast;
 }

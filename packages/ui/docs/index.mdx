@@ -60,6 +60,10 @@ exports:
   - 'useRouteFocus'
   - 'playMessagePing'
   - 'mergeSx'
+  - 'floatingSurfaceSx'
+  - 'FLOATING_BAR_BOTTOM'
+  - 'FLOATING_BAR_BASE'
+  - 'VENUE_TOAST_ROOM_VAR'
   - 'RICH_TEXT_BODY_SX'
   - 'ModerationBlockedDialog'
   - 'LanguageSelect'
@@ -555,6 +559,10 @@ row, keep using `actionsColumn` from `@duncit/table`.
 | `useDebouncedValue` | `<T>(value: T, delayMs = 300) => T` | Standalone filter inputs only — `DuncitTable` already debounces its own search. |
 | `usageColor` | `(percent: number) => 'success' \| 'warning' \| 'error'` | `error` ≥ 90, `warning` ≥ 75, else `success`. |
 | `mergeSx` | `(defaults: SxProps<Theme>, override?: SxProps<Theme>) => SxProps<Theme>` | Returns `defaults` untouched when `override` is falsy. |
+| `floatingSurfaceSx` | `(theme: Theme) => SxObject` | The bottom menu's floating, rounded surface. See below. |
+| `FLOATING_BAR_BOTTOM` | `string` | The CSS `bottom` of a bar floating above the bottom menu, and above mWeb's venue requests card while it shows. |
+| `FLOATING_BAR_BASE` | `string` | The same without the card's room: where that card itself stands. |
+| `VENUE_TOAST_ROOM_VAR` | `string` | The CSS variable the venue requests card publishes its room in. |
 | `RICH_TEXT_BODY_SX` | `SxProps<Theme>` | How authored rich-text HTML looks when printed read-only. See below. |
 
 ## `StatusChip` — the default map has already drifted
@@ -613,6 +621,20 @@ The gradient behind the white title of the brand, product, venue-registration an
 
 ```tsx
 <Box sx={{ color: 'common.white', background: primaryHeroBackground }}>…</Box>
+```
+
+## `floatingSurfaceSx` — one floating bar, the menu and the actions alike
+
+The bottom menu and every bottom action bar (a pod's Join bar, Create a Pod's
+Back / Next, checkout) share one surface: `dock` radius, a hairline, a
+translucent blurred paper and a soft shadow. A bar that stands over the page
+takes `FLOATING_BAR_BOTTOM`, which clears the menu when it is on screen and keeps
+the menu's gap from the screen's edge when it is not.
+
+```tsx
+import { FLOATING_BAR_BOTTOM, floatingSurfaceSx } from '@duncit/ui/floating-bar';
+
+<Box sx={[floatingSurfaceSx, { position: 'sticky', bottom: FLOATING_BAR_BOTTOM }]} />;
 ```
 
 ## `mergeSx` — always merge, never overwrite
@@ -725,6 +747,9 @@ import { SpotsStepper, mwebSpotsLabels } from '@duncit/ui';
 | `boundsHint` | `string` | no | — | Where the floor and ceiling come from. Outranks `labels.hint`. |
 | `readOnly` | `boolean` | no | `false` | Capacity is fixed — render the number, no control. |
 | `error` | `string` | no | — | Field error under the control. |
+
+In the ± stepper a typed number still under `min` stays in the box and is not sent yet, so "10"
+can be typed where the floor is 4; leaving the box raises what is left to `min`.
 
 It ships **no copy of its own**: mWeb's `mweb.createPod.*` keys are already translated in
 every locale, and moving them into a `ui.*` namespace would throw that away. Each surface

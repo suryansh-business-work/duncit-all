@@ -5,6 +5,8 @@ import { TabSwipe } from '@/components/PageSwipe';
 import { ScreenRefreshProvider } from '@/components/PullToRefresh';
 import { ScreenScrollProvider, ScrollTopOnTabEntry } from '@/components/ScreenScroll';
 
+import { VenueToastSpace } from './VenueToastSpace';
+
 interface LayoutArgs {
   children: ReactNode;
   route: { name: string };
@@ -24,13 +26,18 @@ interface LayoutArgs {
  *
  * Module scope, so the identity is stable and no screen ever remounts because of it.
  */
-export const screenLayout = ({ children, route }: Readonly<LayoutArgs>) => (
+const layout = ({ children, route }: Readonly<LayoutArgs>, pushed: boolean) => (
   <ErrorBoundary scope="page" route={route.name}>
     <ScreenRefreshProvider>
-      <ScreenScrollProvider>{children}</ScreenScrollProvider>
+      <ScreenScrollProvider>
+        <VenueToastSpace active={pushed}>{children}</VenueToastSpace>
+      </ScreenScrollProvider>
     </ScreenRefreshProvider>
   </ErrorBoundary>
 );
+
+/** A root stack route. The one that draws the tabs leaves the room to them. */
+export const screenLayout = (args: Readonly<LayoutArgs>) => layout(args, args.route.name !== 'Home');
 
 /**
  * A bottom tab: `screenLayout`, plus opening at the top when the user switches
@@ -38,12 +45,15 @@ export const screenLayout = ({ children, route }: Readonly<LayoutArgs>) => (
  * swipe to the next tab or the menu.
  */
 export const tabScreenLayout = ({ children, route }: Readonly<LayoutArgs>) =>
-  screenLayout({
-    route,
-    children: (
-      <TabSwipe tab={route.name}>
-        <ScrollTopOnTabEntry />
-        {children}
-      </TabSwipe>
-    ),
-  });
+  layout(
+    {
+      route,
+      children: (
+        <TabSwipe tab={route.name}>
+          <ScrollTopOnTabEntry />
+          {children}
+        </TabSwipe>
+      ),
+    },
+    false,
+  );

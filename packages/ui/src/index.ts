@@ -61,6 +61,7 @@ export type { LoaderProps, LoaderVariant, LoadingOverlayProps, TopProgressBarPro
 export { useDebouncedValue } from './useDebouncedValue';
 export { useRouteFocus } from './useRouteFocus';
 export { mergeSx } from './mergeSx';
+export { FLOATING_BAR_BASE, FLOATING_BAR_BOTTOM, VENUE_TOAST_ROOM_VAR, floatingSurfaceSx } from './floatingBar';
 export { RICH_TEXT_BODY_SX } from './richTextBodySx';
 export { ModerationBlockedDialog } from './ModerationBlockedDialog';
 export type { BlockedViolation, ModerationBlockedDialogProps } from './ModerationBlockedDialog';

@@ -8,6 +8,12 @@ export const venueSlotTypeDefs = /* GraphQL */ `
 
   "A PENDING slot hold awaiting the venue owner's decision, with pod + host contact."
   type VenueSlotRequest {
+    """
+    Seconds left, when this was answered, until the request cancels itself
+    unanswered: its offer's deadline, else the slot's start. Counted on the
+    server, so a wrong device clock cannot move it. 0 once it has passed.
+    """
+    auto_cancel_in_seconds: Int
     slot_id: ID!
     venue_id: ID!
     venue_name: String!

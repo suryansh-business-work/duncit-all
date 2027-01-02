@@ -52,7 +52,7 @@ interface Aisles {
 /** Text that stays inside one line and cannot open or close a Markdown link. */
 const inline = (text: string): string => text.replaceAll(/[[\]\r\n]+/g, ' ').trim();
 
-const linkLine = (title: string, path: string): string => `- [${inline(title)}](${siteUrl()}${path})`;
+const linkLine = (title: string, path: string): string => ['-', `[${inline(title)}](${siteUrl()}${path})`].join(' ');
 
 const linkLines = (links: readonly Link[]): string[] => links.map(([path, key]) => linkLine(COPY[key] ?? path, path));
 

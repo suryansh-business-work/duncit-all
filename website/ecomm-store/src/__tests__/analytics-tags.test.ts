@@ -27,7 +27,7 @@ beforeEach(() => {
   listeners = vi.spyOn(globalThis, 'addEventListener');
 });
 afterEach(() => {
-  for (const [type, listener] of listeners.mock.calls) globalThis.removeEventListener(type, listener as EventListener);
+  for (const [type, listener] of listeners.mock.calls) globalThis.removeEventListener(type as string, listener as EventListener);
   vi.restoreAllMocks();
 });
 

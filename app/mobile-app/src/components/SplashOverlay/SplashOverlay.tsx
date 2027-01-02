@@ -58,6 +58,7 @@ function Splash({ ready = true, onDone }: Readonly<SplashProps>) {
         <AuthLogo size={logoSize} />
       ) : (
         <Image
+          accessibilityIgnoresInvertColors
           testID="splash-launch-logo"
           source={source.launch}
           style={{ width: source.launchSize, height: source.launchSize, resizeMode: 'contain' }}

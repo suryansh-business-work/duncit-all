@@ -1,4 +1,3 @@
-import { ScrollView } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
 import type { HostVenueView } from '@duncit/utils';
 
@@ -31,18 +30,16 @@ export function ExternalVenueNotice({ venue, compact = false }: Readonly<Props>)
           <Text fontSize={12} color="$muted">
             {t('mweb.hostVenue.photos')}
           </Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            <XStack gap={8}>
-              {photos.map((url) => (
-                <AppImage
-                  key={url}
-                  source={{ uri: url }}
-                  style={PHOTO_STYLE}
-                  accessibilityLabel={t('mweb.hostVenue.photoAlt', { vars: { name: venue.name } })}
-                />
-              ))}
-            </XStack>
-          </ScrollView>
+          <XStack gap={8} flexWrap="wrap">
+            {photos.map((url) => (
+              <AppImage
+                key={url}
+                source={{ uri: url }}
+                style={PHOTO_STYLE}
+                accessibilityLabel={t('mweb.hostVenue.photoAlt', { vars: { name: venue.name } })}
+              />
+            ))}
+          </XStack>
         </YStack>
       ) : null}
     </YStack>

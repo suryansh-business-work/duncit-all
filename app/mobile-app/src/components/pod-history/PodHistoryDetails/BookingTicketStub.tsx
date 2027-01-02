@@ -34,6 +34,7 @@ export function BookingTicketStub({ qr, seats }: Readonly<{ qr: string; seats: n
       <XStack testID="ph-ticket-stub" gap={18} alignItems="center">
         {/* Dark on light in every theme: a scanner reads nothing else reliably. */}
         <Image
+          accessibilityIgnoresInvertColors
           source={{ uri: qr }}
           accessibilityLabel={t('mweb.podHistory.showAtVenue')}
           style={{

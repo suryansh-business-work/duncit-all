@@ -1,4 +1,4 @@
-import { useCallback, useId, useMemo, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Box, ButtonBase, Paper, Typography } from '@mui/material';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
@@ -52,10 +52,16 @@ export default function VenueRequestCard<Row extends WaitingVenueRequest>({ look
     if (many) setOpen((value) => !value);
     else onOpen(first);
   }, [many, onOpen, first]);
-  // Escape folds the list only; the card stays.
-  const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') setOpen(false);
-  };
+  // Escape folds the list only; the card stays. Listened for on the card, which is a landmark and not a control.
+  const cardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const card = cardRef.current as HTMLDivElement;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    card.addEventListener('keydown', onKeyDown);
+    return () => card.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   return (
     <Paper
@@ -63,7 +69,7 @@ export default function VenueRequestCard<Row extends WaitingVenueRequest>({ look
       aria-label={look.region}
       data-testid={testId}
       elevation={0}
-      onKeyDown={onKeyDown}
+      ref={cardRef}
       sx={[floatingSurfaceSx, enterSx, { pointerEvents: 'auto', width: '100%', overflow: 'hidden', border: '2px solid', borderColor: `${tone}.main` }]}
     >
       {expanded && (

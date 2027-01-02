@@ -2,7 +2,7 @@ import { Alert, AlertTitle, Box, Stack, Typography } from '@mui/material';
 import type { HostVenueView } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 
-const PHOTO_SX = { width: 112, height: 84, objectFit: 'cover', borderRadius: 1, flexShrink: 0 } as const;
+const PHOTO_SX = { width: 112, height: 84, objectFit: 'cover', borderRadius: 1 } as const;
 
 interface Props {
   venue: Pick<HostVenueView, 'name' | 'image_urls'>;
@@ -24,7 +24,7 @@ export default function ExternalVenueNotice({ venue, compact = false }: Readonly
           <Typography variant="caption" sx={{ display: 'block', mb: 0.5 }}>
             {t('mweb.hostVenue.photos')}
           </Typography>
-          <Stack direction="row" spacing={1} sx={{ overflowX: 'auto' }} tabIndex={0}>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
             {photos.map((url) => (
               <Box key={url} component="img" src={url} alt={t('mweb.hostVenue.photoAlt', { vars: { name: venue.name } })} sx={PHOTO_SX} />
             ))}

@@ -19,7 +19,6 @@ export default function LiveGuestNames({ names = [] }: Readonly<{ names?: string
       {hidden > 0 && ' '}
       {hidden > 0 && (
         <ButtonBase
-          component="span"
           data-testid="live-guests-more"
           onClick={() => setAll(true)}
           sx={{ display: 'inline', verticalAlign: 'baseline', font: 'inherit', fontWeight: typography.weight.bold, color: 'primary.main' }}

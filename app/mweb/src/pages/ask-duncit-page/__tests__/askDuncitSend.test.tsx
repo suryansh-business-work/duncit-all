@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { emptyThread } from '@duncit/utils';
 
@@ -20,6 +20,8 @@ vi.mock('@apollo/client/react', () => ({
 vi.mock('../useAskDuncitThread', () => ({
   useAskDuncitThread: (conversationId: string | null) => {
     const [thread, setThread] = useState(() => emptyThread(conversationId));
+    // Like the real hook: another conversation on screen brings its own thread.
+    useEffect(() => setThread(emptyThread(conversationId)), [conversationId]);
     return { thread, setThread, loading: false, loadError: false, loadOlder: vi.fn() };
   },
 }));

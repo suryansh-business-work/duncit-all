@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
+import { wishlistKey } from '@duncit/utils';
 
 import WishlistTab from '../WishlistTab';
 import { swipeAndDelete } from '../../../components/motion/__tests__/swipe';
@@ -46,8 +47,9 @@ describe('WishlistTab', () => {
 
   it('removes from the row button and from a swipe through the same handler', () => {
     renderTab();
-    fireEvent.click(screen.getByTestId('wishlist-remove-c'));
-    swipeAndDelete('wishlist-swipe-c');
+    const key = wishlistKey(apron);
+    fireEvent.click(screen.getByTestId(`wishlist-remove-${key}`));
+    swipeAndDelete(`wishlist-swipe-${key}`);
     expect(store.remove.mock.calls).toEqual([[apron], [apron]]);
     expect(store.moveToCart).not.toHaveBeenCalled();
   });

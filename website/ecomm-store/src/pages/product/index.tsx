@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useParams } from 'react-router';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { Alert, Box, Stack } from '@mui/material';
-import { parseApiError } from '@duncit/utils';
+import { markdownToPlainText, parseApiError } from '@duncit/utils';
 
 import { PageSkeleton } from '../../components/PageSkeleton';
 import { STORE_PRODUCT, RECORD_VIEW, type StoreProduct } from '../../graphql/product';

@@ -1,5 +1,5 @@
 import { ScrollView } from 'react-native';
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, userEvent } from '@testing-library/react-native';
 
 import { CartScreen } from '@/screens/CartScreen';
 import { useCartStore, type CartLine } from '@/stores/cart.store';
@@ -197,13 +197,14 @@ describe('CartScreen while ordering is not open', () => {
     mockOrdering.closed_product_ids = [];
   });
 
-  it('holds the checkout while one line is view only', () => {
+  it('holds the checkout while one line is view only', async () => {
     mockOrdering.closed_product_ids = ['a'];
     useCartStore.setState({ lines: [line()], hydrated: true });
     renderWithProviders(<CartScreen />);
     expect(screen.getByTestId('cart-soon-note')).toBeOnTheScreen();
     expect(screen.getByTestId('cart-checkout')).toHaveTextContent('Coming soon');
-    fireEvent.press(screen.getByTestId('cart-checkout'));
+    expect(screen.getByTestId('cart-checkout')).toBeDisabled();
+    await userEvent.setup().press(screen.getByTestId('cart-checkout'));
     expect(mockNavigate).not.toHaveBeenCalledWith('ProductCheckout');
   });
 });

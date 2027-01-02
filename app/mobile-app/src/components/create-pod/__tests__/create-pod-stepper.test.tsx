@@ -517,12 +517,18 @@ describe('CreatePodStepper', () => {
     expect(new Date(input.pod_date_time).toISOString()).toBe(slot.start_at);
     // The earnings preview is fed the venue payout and Duncit's fee on top, and
     // the offer's model and 2-hour window for the venue's minimum business.
-    expect(mockPotentialEarnings).toHaveBeenLastCalledWith(500, expect.any(Number), 'v1', {
-      venue_amount: 472,
-      venue_commission_on_top: 24,
-      venue_offer_model: 'FLAT',
-      venue_hours: 2,
-    });
+    expect(mockPotentialEarnings).toHaveBeenLastCalledWith(
+      500,
+      expect.any(Number),
+      'v1',
+      {
+        venue_amount: 472,
+        venue_commission_on_top: 24,
+        venue_offer_model: 'FLAT',
+        venue_hours: 2,
+      },
+      false,
+    );
   });
 
   it('publishes a virtual pod (no venue, no slot, no offer, no place charges)', async () => {
@@ -1461,15 +1467,21 @@ describe('CreatePodStepper — a venue minimum', () => {
     // The ticket has the screen after the offer.
     await nextTo('create-pod-paid');
     fireEvent.changeText(screen.getByTestId('field-pod_amount_text'), '500');
-    expect(mockPotentialEarnings).toHaveBeenLastCalledWith(500, 20, 'v1', {
-      venue_amount: 6000,
-      venue_commission_on_top: 300,
-      venue_offer_model: 'PER_GUEST',
-      venue_hours: 2,
-      min_spots: 8,
-      venue_amount_at_min: 2400,
-      venue_commission_on_top_at_min: 120,
-    });
+    expect(mockPotentialEarnings).toHaveBeenLastCalledWith(
+      500,
+      20,
+      'v1',
+      {
+        venue_amount: 6000,
+        venue_commission_on_top: 300,
+        venue_offer_model: 'PER_GUEST',
+        venue_hours: 2,
+        min_spots: 8,
+        venue_amount_at_min: 2400,
+        venue_commission_on_top_at_min: 120,
+      },
+      false,
+    );
     // No payout priced here, so nothing fills the minimum: Money holds until the host names one.
     press('create-pod-submit');
     expect(await screen.findByText('Enter a whole number from 1 to 19')).toBeOnTheScreen();

@@ -28,10 +28,16 @@ jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: jest.fn() }),
 }));
 jest.mock('@/components/PullToRefresh', () => ({
-  RefreshScrollView: ({ children }: { children: unknown }) => {
+  RefreshScrollView: ({
+    children,
+    contentContainerStyle,
+  }: {
+    children: unknown;
+    contentContainerStyle?: unknown;
+  }) => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { View } = require('react-native');
-    return <View>{children}</View>;
+    const { ScrollView: Scroll } = require('react-native');
+    return <Scroll contentContainerStyle={contentContainerStyle}>{children}</Scroll>;
   },
 }));
 jest.mock('../GigReportAction', () => ({ GigReportAction: () => null }));

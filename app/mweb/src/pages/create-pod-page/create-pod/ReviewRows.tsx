@@ -13,7 +13,7 @@ import {
   isOwnVenuePod,
   formatStatementMoney,
   isFreeVenueOfferModel,
-  isVenueOfferModel,
+  isHostOfferModel,
   meetingPlatformName,
   venueOfferModelKey,
   type CreatePodScreen,
@@ -48,7 +48,7 @@ export default function ReviewRows({ form, clubs, venues, onEdit }: Readonly<Pro
   const model = values.venue_offer_model;
   const rate = isFreeVenueOfferModel(model) ? '' : formatStatementMoney(Number(values.venue_offer_rate) || 0, currency);
   const offer =
-    createPodSendsOffer(values) && isVenueOfferModel(model)
+    createPodSendsOffer(values) && isHostOfferModel(model)
       ? [t(venueOfferModelKey(model)), rate].filter(Boolean).join(' · ')
       : '';
   const amount = Number(values.pod_amount) || 0;

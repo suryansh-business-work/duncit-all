@@ -5,7 +5,7 @@
  */
 import { useForm } from 'react-hook-form';
 import { Linking, Text } from 'react-native';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import { WarningBanner } from '@/components/WarningBanner';
 import {
@@ -336,6 +336,6 @@ describe('what is said about an external venue', () => {
 
   it('also takes a single line', () => {
     renderWithProviders(<WarningBanner testID="one" text="Only this" />);
-    expect(screen.getByTestId('one')).toHaveTextContent('Only this');
+    expect(within(screen.getByTestId('one')).getByText('Only this')).toBeOnTheScreen();
   });
 });

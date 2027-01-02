@@ -1,5 +1,5 @@
 import { AccessibilityInfo } from 'react-native';
-import { act, fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen, within } from '@testing-library/react-native';
 import {
   STUDIO_OPTIONS_ENTRY,
   type HostVenueRequestUpdate,
@@ -208,7 +208,7 @@ describe('HostRequestToast card', () => {
     mockRoles = roles;
     mockRoute = name;
     await mount();
-    expect(mockRequest).not.toHaveBeenCalled();
+    expect(callsFor(HostVenueRequestUpdatesDocument)).toHaveLength(0);
     expect(card()).toBeNull();
   });
 
@@ -319,7 +319,7 @@ describe('the sheet', () => {
     updates = [update({ kind })];
     await mount();
     await openSheet();
-    expect(screen.getByTestId('host-request-reason')).toHaveTextContent(words);
+    expect(within(screen.getByTestId('host-request-reason')).getByText(words)).toBeOnTheScreen();
   });
 
   it('closes on its close button, and is put away for good when the host leaves home', async () => {

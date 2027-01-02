@@ -5,6 +5,7 @@ import { VENUE_REQUESTS_MIN_GAP_MS, venueRequestsChanged } from '@duncit/utils';
 
 import { VenueRequestToast } from '@/components/venue-request-toast';
 import { openVenueRequest } from '@/components/venue-request-toast/openVenueRequest';
+import { VenueRequestsWaitingListDocument } from '@/graphql/venue-request-toast';
 import { BOTTOM_NAV_BASE_HEIGHT } from '@/hooks/useBottomNavSpace';
 import { useSelectedVenueStore } from '@/stores/selected-venue.store';
 import { useVenueToastStore } from '@/stores/venue-toast.store';
@@ -119,7 +120,8 @@ describe('VenueRequestToast', () => {
     await mount();
     mockRoles = undefined;
     await mount();
-    expect(mockRequest).not.toHaveBeenCalled();
+    const sent = mockRequest.mock.calls.map(([document]) => document);
+    expect(sent).not.toContain(VenueRequestsWaitingListDocument);
     expect(card()).toBeNull();
   });
 

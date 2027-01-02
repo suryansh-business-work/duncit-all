@@ -11,8 +11,13 @@ describe('StatTile', () => {
     expect(screen.getByTestId('rolling-digits', { includeHiddenElements: true })).toBeTruthy();
   });
 
-  it('keeps the shrink-to-fit text for a longer one', () => {
+  it('still rolls a figure of exactly twelve characters', () => {
     renderWithProviders(<StatTile label="Earned" value="₹12345678.00" />);
+    expect(screen.getByTestId('rolling-digits', { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it('keeps the shrink-to-fit text for a longer one', () => {
+    renderWithProviders(<StatTile label="Earned" value="₹123456789.00" />);
     expect(screen.getByTestId('stat-tile-value').props.adjustsFontSizeToFit).toBe(true);
     expect(screen.queryByTestId('rolling-digits', { includeHiddenElements: true })).toBeNull();
   });

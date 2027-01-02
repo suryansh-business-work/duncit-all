@@ -7,8 +7,8 @@ import {
   createPodSendsOffer,
   formatStatementMoney,
   isFreeVenueOfferModel,
+  isHostOfferModel,
   isOwnVenuePod,
-  isVenueOfferModel,
   meetingPlatformName,
   venueOfferModelKey,
   type CreatePodScreen,
@@ -46,7 +46,7 @@ export function ReviewRows({ form, clubs, venues, currencySymbol, onEdit }: Read
   const model = values.venue_offer_model;
   const rate = isFreeVenueOfferModel(model) ? '' : money(Number(values.venue_offer_rate) || 0);
   const offer =
-    createPodSendsOffer(values) && isVenueOfferModel(model)
+    createPodSendsOffer(values) && isHostOfferModel(model)
       ? [t(venueOfferModelKey(model)), rate].filter(Boolean).join(' · ')
       : '';
   const ticket =

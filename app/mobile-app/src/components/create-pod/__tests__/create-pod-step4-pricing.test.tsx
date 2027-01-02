@@ -266,15 +266,26 @@ describe('usePodPricing', () => {
 
   it('drops the venue args until a slot is picked', () => {
     renderHook(() => usePodPricing({ ...input, slotPrice: null }));
-    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, null, null);
+    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, null, null, false);
+  });
+
+  it('asks for the own-venue commission for a pod at the host’s own venue', () => {
+    renderHook(() => usePodPricing({ ...input, slotPrice: null, ownVenue: true }));
+    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, null, null, true);
   });
 
   it('prices a held slot by its own price, with no commission on top', () => {
     renderHook(() => usePodPricing(input));
-    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, 'v1', {
-      venue_amount: 300,
-      venue_commission_on_top: null,
-    });
+    expect(mockedEarnings).toHaveBeenCalledWith(
+      1000,
+      30,
+      'v1',
+      {
+        venue_amount: 300,
+        venue_commission_on_top: null,
+      },
+      false,
+    );
   });
 
   it('sends an offer’s venue payout and Duncit’s commission on top', () => {
@@ -284,7 +295,7 @@ describe('usePodPricing', () => {
     const { result } = renderHook(() =>
       usePodPricing({ ...input, slotPrice: 1239, offerEarnings }),
     );
-    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, 'v1', offerEarnings);
+    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, 'v1', offerEarnings, false);
     expect(result.current.venuePicked).toBe(true);
   });
 
@@ -297,13 +308,13 @@ describe('usePodPricing', () => {
       venue_commission_on_top_at_min: 150,
     };
     renderHook(() => usePodPricing({ ...input, slotPrice: 6300, offerEarnings }));
-    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, 'v1', offerEarnings);
+    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, 'v1', offerEarnings, false);
   });
 
   it('sends no venue money for a pod with no venue booked, even with a stale offer', () => {
     const offerEarnings = { venue_amount: 1180, venue_commission_on_top: 59 };
     renderHook(() => usePodPricing({ ...input, isPhysical: false, offerEarnings }));
-    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, null, null);
+    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, null, null, false);
   });
 
   it('marks a 1-spot pod as host-only', () => {
@@ -326,10 +337,16 @@ describe('usePodPricing', () => {
       isLoading: false,
     });
     const { result } = renderHook(() => usePodPricing({ ...input, podAmount: 100, isFree: true }));
-    expect(mockedEarnings).toHaveBeenLastCalledWith(0, 30, 'v1', {
-      venue_amount: 300,
-      venue_commission_on_top: null,
-    });
+    expect(mockedEarnings).toHaveBeenLastCalledWith(
+      0,
+      30,
+      'v1',
+      {
+        venue_amount: 300,
+        venue_commission_on_top: null,
+      },
+      false,
+    );
     // No guard can fire on a pod that has no calculation — not even a stale refusal.
     expect(result.current.ready).toBe(false);
     expect(result.current.notViable).toBe(false);
@@ -480,10 +497,20 @@ describe('Money venue-price guard', () => {
     );
   });
 
-  it('leaves the section neutral when the pod covers the slot', () => {
+  it('opens the split by itself for a price the server refuses', () => {
     mockedEarnings.mockReturnValue({
       projection: brokeProjection,
       waterfall: brokeWaterfall,
+      isLoading: false,
+    });
+    renderWithProviders(<PricingHarness initial={{ ...paidPod, pod_amount_text: '900' }} />);
+    expect(screen.getByTestId('create-pod-price-panel')).toBeOnTheScreen();
+  });
+
+  it('leaves the section neutral when the pod covers the slot', () => {
+    mockedEarnings.mockReturnValue({
+      projection: healthyProjection,
+      waterfall: healthy,
       isLoading: false,
     });
     renderWithProviders(<PricingHarness initial={{ ...paidPod, pod_amount_text: '900' }} />);

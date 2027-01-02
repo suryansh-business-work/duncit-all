@@ -23,7 +23,7 @@ jest.mock('@/services/graphql.client', () => ({
 }));
 const mockWarn = jest.fn();
 jest.mock('@duncit/logs', () => ({
-  logs: { mobileApp: { warn: (...args: unknown[]) => mockWarn(...args) } },
+  logs: { mobileApp: { info: jest.fn(), warn: (...args: unknown[]) => mockWarn(...args) } },
 }));
 
 const mockedFlag = useFeatureFlag as jest.Mock;

@@ -364,7 +364,8 @@ describe('SuccessReceiptCard', () => {
 
   it('keeps the amount on one line and wraps a long id inside its own column', () => {
     render(<SuccessReceiptCard payment={payment()} />);
-    expect(screen.getByText('₹1180.00')).toHaveStyle({ whiteSpace: 'nowrap', flexShrink: '0' });
+    // The amount paid rolls its digits, so the text sits inside the line that holds the layout.
+    expect(screen.getByText('₹1180.00').closest('p')).toHaveStyle({ whiteSpace: 'nowrap', flexShrink: '0' });
     expect(screen.getByText('pay_1')).toHaveStyle({ overflowWrap: 'anywhere' });
     expect(screen.getByText('pay_1')).not.toHaveStyle({ whiteSpace: 'nowrap' });
   });

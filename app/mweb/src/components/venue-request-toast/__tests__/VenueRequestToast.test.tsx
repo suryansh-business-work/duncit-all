@@ -39,7 +39,8 @@ const answer = (...rows: object[]) => h.query.mockResolvedValue({ data: { venueS
 
 function Where() {
   const { pathname, search } = useLocation();
-  return <output data-testid="where">{pathname + search}</output>;
+  // Not an <output>: that is a status region too, and the card has its own.
+  return <span data-testid="where">{pathname + search}</span>;
 }
 const mount = async (path = '/') => {
   const view = render(

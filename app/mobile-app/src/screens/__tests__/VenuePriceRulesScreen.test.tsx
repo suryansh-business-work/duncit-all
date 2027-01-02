@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import {
   PriceRuleMode,
@@ -168,7 +168,7 @@ describe('VenuePriceRulesScreen — rules and date overrides', () => {
     expect(rules).toContainElement(screen.getByTestId('venue-pricing-rule-0'));
     expect(rules).not.toContainElement(screen.getByTestId('price-overrides-add'));
     expect(overrides).toContainElement(screen.getByTestId('price-overrides-add'));
-    expect(screen.getByText('Date override')).toBeOnTheScreen();
+    expect(within(overrides).getByRole('heading', { name: 'Date override' })).toBeOnTheScreen();
   });
 
   it('adds a picked date once and saves only the rules, the rest of the pricing as saved', async () => {

@@ -1,9 +1,10 @@
 /**
  * The phone look (mWeb, and a portal opened at phone width): the Venue Studio
- * app's flat cards, dot statuses and grouped rows. Everything here is behind
- * the `sm` breakpoint, so a desktop screen is drawn as before.
+ * app's flat cards, dot statuses and grouped rows. Every style here is behind
+ * the `sm` breakpoint, so a desktop screen is drawn as before (but for
+ * `rowHairlinesSx`, which a list takes at any width).
  */
-import type { SxProps, Theme } from '@mui/material/styles';
+import { useTheme, type SxProps, type Theme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { layout, radii, spacing } from '@duncit/auth-tokens';
 
@@ -11,8 +12,8 @@ type SystemStyles = Exclude<SxProps<Theme>, ((theme: Theme) => unknown) | Readon
 
 const phoneQuery = (theme: Theme) => theme.breakpoints.down('sm');
 
-/** Whether this is a phone-width screen, for the parts whose markup differs there. */
-export const useIsPhone = (): boolean => useMediaQuery(phoneQuery, { noSsr: true });
+/** Whether this is a phone-width screen, for the parts whose markup differs there. With no theme provided, MUI's default one answers. */
+export const useIsPhone = (): boolean => useMediaQuery(phoneQuery(useTheme()), { noSsr: true });
 
 /** Styles that apply at phone width only. */
 export const onPhone =
@@ -60,13 +61,19 @@ export const neutralButtonSx = onPhone({
   '& .MuiButton-startIcon': { color: 'primary.main' },
 });
 
+/**
+ * A hairline between a list's rows, none above the first. The doubled `&` beats
+ * a pressable row's own `border: 0`, which comes later in the sheet.
+ */
+export const rowHairlinesSx = { '&& > * + *': { borderTop: 1, borderColor: 'divider' } } as const;
+
 /** A list as one white rounded card with a hairline between its rows. */
 export const groupedListSx = onPhone({
   py: 0,
   overflow: 'hidden',
   bgcolor: 'background.paper',
   borderRadius: `${radii.xl}px`,
-  '& > * + *': { borderTop: 1, borderColor: 'divider' },
+  ...rowHairlinesSx,
 });
 
 /** An icon on its soft round disc: the app's IconDisc. Spread on the icon itself. */

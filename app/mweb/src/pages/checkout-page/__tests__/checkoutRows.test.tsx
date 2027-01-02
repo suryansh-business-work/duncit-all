@@ -300,7 +300,8 @@ describe('BeforeYouPay', () => {
     const sheet = screen.getByRole('dialog', { name: /^Before you pay/ });
     expect(within(sheet).getByTestId('booking-terms-host')).toHaveTextContent('Asha');
     // The sheet carries the heading, so the card draws none of its own.
-    expect(within(sheet).queryByRole('heading', { level: 2, name: fallbackT('bookingTerms.title') })).not.toBeInTheDocument();
+    expect(within(within(sheet).getByTestId('booking-terms')).queryByRole('heading')).not.toBeInTheDocument();
+    expect(within(sheet).getAllByRole('heading', { level: 2 })).toHaveLength(1);
     expect(within(sheet).getByText('rented rules')).toBeInTheDocument();
     expect(screen.getByTestId('checkout-pay-agree')).toHaveTextContent(fallbackT('bookingTerms.agree'));
   });
@@ -360,10 +361,17 @@ describe('ResponsiveDialog as a sheet', () => {
     expect(screen.getByRole('dialog')).not.toHaveAttribute('aria-labelledby');
   });
 
-  it('keeps its content mounted while shut only when asked to', () => {
-    const { rerender } = render(sheet({ open: false }));
+  it('holds a shut sheet’s content out of sight, ready for when it opens', () => {
+    render(sheet({ open: false }));
+    expect(screen.getByLabelText('inside')).not.toBeVisible();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('keeps a shut centred dialog’s content mounted only when asked to', () => {
+    const shut = { open: false, bottomSheetOnly: false, desktopOnly: true };
+    const { rerender } = render(sheet(shut));
     expect(screen.queryByLabelText('inside')).not.toBeInTheDocument();
-    rerender(sheet({ open: false, keepMounted: true }));
+    rerender(sheet({ ...shut, keepMounted: true }));
     expect(screen.getByLabelText('inside')).toBeInTheDocument();
   });
 });

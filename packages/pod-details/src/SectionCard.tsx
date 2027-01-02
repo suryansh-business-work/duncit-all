@@ -62,7 +62,7 @@ export default function SectionCard({
             sx={{ flex: 1, minWidth: 0, fontSize: 12, fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: 'text.secondary' }}
           >
             {title}
-            {badge != null && <span> · {badge}</span>}
+            {badge != null && <> · {badge}</>}
           </Typography>
           {action}
         </Stack>

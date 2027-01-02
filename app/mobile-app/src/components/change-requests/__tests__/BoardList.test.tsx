@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react-native';
 import type { PodChangeRow } from '@duncit/utils';
 
+import { fallbackT } from '@/i18n/fallback';
 import { renderWithProviders } from '@/utils/test-utils';
 import { BoardList } from '../BoardList';
 
@@ -62,12 +63,12 @@ describe('BoardList rows', () => {
 
   it('shows the slot the venue was offered, as the web card does', () => {
     list('4 Jan');
-    expect(screen.getByText('changeRequest.slot')).toBeOnTheScreen();
+    expect(screen.getByText(fallbackT('changeRequest.slot'))).toBeOnTheScreen();
     expect(screen.getByText('on 4 Jan')).toBeOnTheScreen();
   });
 
   it('shows no slot line without one', () => {
     list(null);
-    expect(screen.queryByText('changeRequest.slot')).toBeNull();
+    expect(screen.queryByText(fallbackT('changeRequest.slot'))).toBeNull();
   });
 });

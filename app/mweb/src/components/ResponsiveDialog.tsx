@@ -38,7 +38,8 @@ interface Props {
   children: ReactNode;
   testId?: string;
   /** Keeps the content in the page while closed, so a form's fields stay
-   * mounted (and focusable the moment it opens). */
+   * mounted (and focusable the moment it opens). A bottom sheet always does:
+   * MUI's SwipeableDrawer keeps its content mounted whatever is passed. */
   keepMounted?: boolean;
 }
 

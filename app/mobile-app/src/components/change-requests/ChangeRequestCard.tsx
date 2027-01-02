@@ -175,7 +175,7 @@ export function ChangeRequestCard({
             testID={`${testID}-open`}
             label={t('changeRequest.open')}
             onPress={onOpen}
-            variant="text"
+            variant="ghost"
           />
         </XStack>
       ) : null}

@@ -57,6 +57,9 @@ export function ShopScreen() {
   const [sheet, setSheet] = useState<'sort' | 'filter' | null>(null);
   const closeSheet = () => setSheet(null);
   const searching = filters.query.trim() !== '';
+  // A super category alone is marked on the slider already; anything narrower gets its chip.
+  // (`activeCount` counts the whole category cascade as one, so it cannot tell them apart.)
+  const chipped = filters.categoryId !== '' || filters.activeCount > (filters.superId ? 1 : 0);
 
   // The "Deliver to" pincode, once the header knows it (null until then) — the
   // list leaves out brands that do not deliver there.
@@ -140,9 +143,7 @@ export function ShopScreen() {
                   onSort={() => setSheet('sort')}
                   onFilter={() => setSheet('filter')}
                 />
-                {searching || filters.activeCount > (filters.superId ? 1 : 0) ? (
-                  <AppliedFilterChips filters={filters} />
-                ) : null}
+                {searching || chipped ? <AppliedFilterChips filters={filters} /> : null}
               </YStack>
               <ShopResults
                 loading={isLoading}

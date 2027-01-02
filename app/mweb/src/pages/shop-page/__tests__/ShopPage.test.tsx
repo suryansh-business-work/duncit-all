@@ -180,8 +180,11 @@ describe('ShopPage', () => {
     await waitFor(() => expect(screen.queryByTestId('shop-filters')).not.toBeInTheDocument());
     expect(screen.getByTestId('shop-filter-count')).toHaveTextContent('1');
 
+    // The slider marks Sports itself; the narrower choice under it still gets its own chip.
+    expect(screen.getByTestId('shop-applied-sub')).toHaveTextContent('Rackets');
     fireEvent.click(screen.getByTestId('shop-applied-sub'));
-    expect(screen.queryByTestId('shop-applied-sub')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('shop-applied')).not.toBeInTheDocument();
+    expect(screen.getByTestId('shop-super-sup-sports')).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByTestId('shop-filter-toggle'));
     fireEvent.click(await screen.findByTestId('shop-filter-close'));
   });

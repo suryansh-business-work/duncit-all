@@ -17,7 +17,8 @@ export function LeaderboardHowToEarn({ config }: Readonly<{ config: LeaderboardC
   const active = LEADERBOARD_CATEGORIES.filter(
     (category) => (config[LEADERBOARD_POINTS_FIELD[category]] ?? 0) > 0,
   );
-  if (active.length === 0) return null;
+  const first = active[0];
+  if (!first) return null;
   const points = (category: (typeof active)[number]) =>
     t('mweb.leaderboard.earnPoints', {
       vars: { points: config[LEADERBOARD_POINTS_FIELD[category]] },
@@ -28,7 +29,7 @@ export function LeaderboardHowToEarn({ config }: Readonly<{ config: LeaderboardC
       testID="leaderboard-how-to-earn"
       icon="trending-up"
       title={t('mweb.leaderboard.howToTitle')}
-      subtitle={points(active[0])}
+      subtitle={points(first)}
     >
       <YStack gap={16}>
         {active.map((category) => (

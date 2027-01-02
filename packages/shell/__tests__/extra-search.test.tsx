@@ -4,7 +4,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MockedProvider } from '@apollo/client/testing/react';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { GlobalSearchDialog } from '../src/chrome/global-search/GlobalSearchDialog';
 import { SearchExtraProvider, type SearchExtraSource } from '../src/chrome/global-search/search-extra';
 import { GLOBAL_SEARCH } from '../src/chrome/global-search/queries';
@@ -130,7 +130,9 @@ describe('the console’s own search section', () => {
 
     type('call');
     expect(await screen.findByText('We could not search the videos.')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /retry|try again/i }));
+    // The records search can fail on its own line too; press the one for the videos.
+    const line = screen.getByText('We could not search the videos.').closest('[data-testid="global-search-error"]') as HTMLElement;
+    fireEvent.click(within(line).getByRole('button', { name: /retry|try again/i }));
 
     expect(await screen.findByText('Making a call')).toBeInTheDocument();
     expect(search).toHaveBeenCalledTimes(2);

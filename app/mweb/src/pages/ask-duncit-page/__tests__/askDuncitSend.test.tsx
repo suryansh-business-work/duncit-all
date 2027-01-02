@@ -159,7 +159,11 @@ describe.each([
   ['approving', 'EXECUTED', 'PENDING', (ai: ReturnType<typeof useAskDuncit>) => ai.decide('x1', true)],
   ['undoing', 'ROLLED_BACK', 'EXECUTED', (ai: ReturnType<typeof useAskDuncit>) => ai.rollback('x1')],
 ] as const)('%s, when the reply is a failure', (_name, done, undone, run) => {
-  beforeEach(() => calls.run.mockRejectedValue(new Error('This action was already decided')));
+  // Braces matter: a hook's returned function is run as its teardown, and the
+  // mock returns itself.
+  beforeEach(() => {
+    calls.run.mockRejectedValue(new Error('This action was already decided'));
+  });
 
   it('raises nothing when the card, read again, shows it went through', async () => {
     calls.refresh.mockResolvedValue(done);

@@ -210,7 +210,8 @@ describe('Your Pods', () => {
     expect(await screen.findByTestId('pod-row-last', {}, { timeout: 10_000 })).toBeInTheDocument();
     expect(screen.getByTestId('pod-row-p0')).toBeInTheDocument();
     expect(screen.queryByTestId('host-your-pods-more')).not.toBeInTheDocument();
-  });
+    // Two renders of a full page of rows: the wait above must fit inside the test's own limit.
+  }, 20_000);
 
   it('sends the search to the server', async () => {
     renderAt(<HostYourPodsPage />, [upcoming([pod('a')]), upcoming([pod('yoga')], 1, { search: 'yoga' }), countsMock]);

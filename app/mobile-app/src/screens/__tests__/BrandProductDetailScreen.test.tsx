@@ -113,7 +113,7 @@ describe('BrandProductDetailScreen', () => {
     fireEvent.press(screen.getByTestId('product-insight-sheet-close'));
     expect(screen.queryByTestId('product-analytics')).toBeNull();
     const edit = screen.getByTestId('product-detail-edit');
-    expect(edit).toHaveProp('aria-label', 'shell.common.edit');
+    expect(edit).toHaveProp('aria-label', 'Edit');
     expect(screen.UNSAFE_getByProps({ name: 'edit' })).toBeTruthy();
     press('product-detail-edit');
     expect(mockNavigate).toHaveBeenCalledWith('BrandProductEditor', {

@@ -99,6 +99,10 @@ describe('BrandReturnsPage', () => {
     const sent = renderReturns([returnRow('1')], 45);
     fireEvent.click(await screen.findByRole('button', { name: 'Next page' }));
     await waitFor(() => expect(screen.getByTestId('brand-returns-pager-page-of')).toHaveTextContent('Page 2 of 3'));
-    expect(sent.at(-1)?.variables.query).toMatchObject({ page: 2 });
+    // Rows redraw once the second page lands and ask for the date settings again,
+    // so the table's own requests are read by name rather than as "the last one".
+    const asked = () => sent.filter(({ name }) => name === 'MwebBrandReturnsTable').map(({ variables }) => variables.query);
+    await waitFor(() => expect(asked().at(-1)).toMatchObject({ page: 2 }));
+    expect(asked()[0]).toMatchObject({ page: 1 });
   });
 });

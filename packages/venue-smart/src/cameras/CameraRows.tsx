@@ -5,6 +5,7 @@ import EditIcon from '@mui/icons-material/EditOutlined';
 import LanIcon from '@mui/icons-material/LanOutlined';
 import { isVenueNetworkCameraKind } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
+import { rowHairlinesSx } from '../common/phone';
 import CameraEditDialog, { type CameraEdit } from './CameraEditDialog';
 import type { CameraDetail } from './cameras.documents';
 
@@ -25,7 +26,7 @@ export default function CameraRows({ camera }: Readonly<{ camera: CameraDetail }
   const [edit, setEdit] = useState<CameraEdit | null>(null);
   return (
     <Card variant="outlined" data-testid="camera-rows">
-      <List disablePadding sx={{ '& > * + *': { borderTop: 1, borderColor: 'divider' } }}>
+      <List disablePadding sx={rowHairlinesSx}>
         <ManageRow icon={<EditIcon />} title={t('venueSmartCameras.cameras.detail.rename')} subtitle={camera.name} onClick={() => setEdit('rename')} testId="camera-row-rename" />
         {isVenueNetworkCameraKind(camera.kind) ? (
           <ManageRow

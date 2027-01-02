@@ -21,7 +21,7 @@ const seen: {
 
 vi.mock('../../PodSummaryCard', () => ({
   default: ({ form, venues, onEdit }: { form: CreatePodForm; venues: CreatePodVenue[]; onEdit: () => void }) => {
-    seen.form = form;
+    expect(form).toBe(seen.form);
     seen.summaryVenues = venues;
     return (
       <button type="button" data-testid="part-summary" onClick={onEdit}>
@@ -79,6 +79,8 @@ const CATEGORIES: CreatePodHostCategory[] = [
 
 function Harness({ onEdit }: Readonly<{ onEdit: (screen: string) => void }>) {
   const form = useForm({ defaultValues: { ...blankCreatePodForm } });
+  // The one form every part must be handed, on whichever screen it is drawn.
+  seen.form = form;
   return <DetailsStep form={form} hostCategories={CATEGORIES} clubs={CLUBS} venues={VENUES} onEdit={onEdit} />;
 }
 

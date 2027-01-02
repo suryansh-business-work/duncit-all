@@ -70,6 +70,9 @@ export default function ShopPage({ tabs, panelProps }: Readonly<Props>) {
   const [sheet, setSheet] = useState<'sort' | 'filter' | null>(null);
   const closeSheet = () => setSheet(null);
   const searching = filters.query.trim() !== '';
+  // A super category alone is marked on the slider already; anything narrower gets its chip.
+  // (`activeCount` counts the whole category cascade as one, so it cannot tell them apart.)
+  const chipped = filters.categoryId !== '' || filters.activeCount > (filters.superId ? 1 : 0);
   useEffect(() => {
     if (error) logs.mWeb.error('ShopPage', 'loadProducts', { error });
   }, [error]);
@@ -158,7 +161,7 @@ export default function ShopPage({ tabs, panelProps }: Readonly<Props>) {
             onSort={() => setSheet('sort')}
             onFilter={() => setSheet('filter')}
           />
-          {(searching || filters.activeCount > (filters.superId ? 1 : 0)) && <AppliedFilterChips filters={filters} />}
+          {(searching || chipped) && <AppliedFilterChips filters={filters} />}
         </Box>
         {!ordering.open && (
           <Alert data-testid="shop-soon-banner" severity="info" sx={{ mx: `${spacing.screen}px`, mb: 2 }}>

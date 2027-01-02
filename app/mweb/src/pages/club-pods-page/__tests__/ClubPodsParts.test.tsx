@@ -191,8 +191,10 @@ describe('ClubPodsFilters', () => {
     expect(onSearch).toHaveBeenCalledWith('yoga');
     const pill = screen.getByTestId('club-pods-status');
     expect(pill).toHaveTextContent(`${fallbackT('clubAdmin.pods.statusFilter')}: `);
-    expect(screen.queryByTestId('club-pods-status-CANCELLED')).not.toBeInTheDocument();
+    // A shut bottom sheet stays mounted (MUI), so its choices are there but out of sight.
+    expect(screen.getByTestId('club-pods-status-CANCELLED')).not.toBeVisible();
     fireEvent.click(pill);
+    expect(screen.getByTestId('club-pods-status-CANCELLED')).toBeVisible();
     expect(screen.getByTestId('club-pods-status-')).toHaveAttribute('aria-current', 'true');
     fireEvent.click(screen.getByTestId('club-pods-status-CANCELLED'));
     expect(onStatus).toHaveBeenCalledWith('CANCELLED');
@@ -203,7 +205,7 @@ describe('ClubPodsFilters', () => {
     render(<ClubPodsFilters search="" onSearch={vi.fn()} status="DRAFT" onStatus={onStatus} />);
     fireEvent.click(screen.getByTestId('club-pods-status'));
     fireEvent.click(screen.getByTestId('club-pods-status-sheet-close'));
-    await waitFor(() => expect(screen.queryByTestId('club-pods-status-DRAFT')).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.getByTestId('club-pods-status-DRAFT')).not.toBeVisible());
     expect(onStatus).not.toHaveBeenCalled();
   });
 });
@@ -295,6 +297,8 @@ describe('ClubPodActivityDialog', () => {
 
     fireEvent.click(screen.getByTestId('club-pod-activity-dialog-close'));
     expect(onClose).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByTestId('club-pod-activity-dialog-dismiss'));
+    expect(onClose).toHaveBeenCalledTimes(2);
   });
 });
 

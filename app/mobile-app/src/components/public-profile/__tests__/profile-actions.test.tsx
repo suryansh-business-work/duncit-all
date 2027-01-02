@@ -80,10 +80,8 @@ describe('ProfileFollowRequest', () => {
   });
 
   it('is inert while an answer is going through', () => {
-    const onAnswer = jest.fn();
-    renderWithProviders(<ProfileFollowRequest busy onAnswer={onAnswer} />);
-    expect(screen.getByTestId('follow-request-accept')).toHaveProp('aria-disabled', true);
-    fireEvent.press(screen.getByTestId('follow-request-accept'));
-    expect(onAnswer).not.toHaveBeenCalled();
+    renderWithProviders(<ProfileFollowRequest busy onAnswer={jest.fn()} />);
+    expect(screen.getByTestId('follow-request-accept')).toBeDisabled();
+    expect(screen.getByTestId('follow-request-deny')).toBeDisabled();
   });
 });

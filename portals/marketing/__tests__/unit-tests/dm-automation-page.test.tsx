@@ -48,7 +48,7 @@ describe('Direct Messages › Automation', () => {
   it('says what the schedule and the tone decide', async () => {
     renderPage([dmAutomationMock()]);
     await screen.findByTestId('dm-automation-form');
-    expect(screen.getByText('Choose whether the AI answers at any hour, only inside the times below, or only outside them.')).toBeInTheDocument();
+    expect(screen.getByText('Pick whether the AI answers all day, only between two times, or only outside them.')).toBeInTheDocument();
     expect(screen.getByText('The manner the AI writes its answers in.')).toBeInTheDocument();
   });
 

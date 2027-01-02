@@ -7,7 +7,11 @@ vi.mock('@apollo/client/react', () => ({ useMutation: () => [toggle] }));
 
 const answer = (saved: boolean) => ({ data: { toggleSavedPod: { saved } } });
 
-beforeEach(() => toggle.mockReset());
+// Braces matter: a hook's returned function is run as its teardown, and
+// `mockReset()` returns the mock itself.
+beforeEach(() => {
+  toggle.mockReset();
+});
 
 describe('useUnsavePod', () => {
   it('toggles once and reloads the list', async () => {

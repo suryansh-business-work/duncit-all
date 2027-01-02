@@ -22,6 +22,9 @@ describe('A camera’s changes on a phone', () => {
     await openMore();
     expect(screen.getByTestId('camera-row-rename')).toHaveTextContent('RenameFront door');
     expect(screen.getByTestId('camera-row-address')).toHaveTextContent(/Change address.*past counts stay/);
+    // A hairline between the two rows, none above the first.
+    expect(getComputedStyle(screen.getByTestId('camera-row-address')).borderTopWidth).toBe('1px');
+    expect(getComputedStyle(screen.getByTestId('camera-row-rename')).borderTopWidth).not.toBe('1px');
     expect(screen.queryByTestId('camera-name-form')).toBeNull();
     expect(screen.queryByTestId('camera-address-form')).toBeNull();
     expect(screen.getByTestId('camera-rows').contains(screen.getByTestId('camera-delete'))).toBe(false);

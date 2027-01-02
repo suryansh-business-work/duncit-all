@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 
 import { SCRATCH_CELLS, SCRATCH_COLUMNS, SCRATCH_ROWS } from '@duncit/utils';
 import GiftCardVisual from '../GiftCardVisual';
@@ -131,8 +131,10 @@ describe('the two sides of a gift card', () => {
 describe('the words on a gift card', () => {
   it('names how long the card lasts when the screen knows it', () => {
     card({ validityMonths: 12 });
-    expect(back()).toHaveTextContent(fallbackT('mweb.giftCards.coinsNoteValid', { vars: { months: 12 } }));
-    expect(back()).not.toHaveTextContent(t('coinsNote'));
+    const dated = fallbackT('mweb.giftCards.coinsNoteValid', { vars: { months: 12 } });
+    expect(within(back()).getByText(dated)).toBeInTheDocument();
+    // The dated line opens with the plain note's words, so the plain line is matched whole.
+    expect(within(back()).queryByText(t('coinsNote'))).not.toBeInTheDocument();
   });
 
   it('keeps the plain coins note when it does not', () => {

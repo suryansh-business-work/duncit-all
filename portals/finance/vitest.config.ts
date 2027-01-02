@@ -12,20 +12,21 @@ export default defineConfig({
     // The heavy shared @duncit UI/data packages are separately tested; alias
     // them to lightweight stubs so the finance-portal component logic (and every
     // branch) can be driven deterministically. @duncit/utils stays real.
-    alias: {
-      '@duncit/table': mock('table.tsx'),
-      '@duncit/ui': mock('ui.tsx'),
-      '@duncit/dialogs': mock('dialogs.tsx'),
-      '@duncit/shell': mock('shell.tsx'),
-      '@duncit/user-context': mock('user-context.tsx'),
-      '@duncit/media-picker': mock('media-picker.tsx'),
+    alias: [
+      { find: '@duncit/table', replacement: mock('table.tsx') },
+      // Exact match only: subpaths such as `@duncit/ui/pinned-action` resolve to the real package.
+      { find: /^@duncit\/ui$/, replacement: mock('ui.tsx') },
+      { find: '@duncit/dialogs', replacement: mock('dialogs.tsx') },
+      { find: '@duncit/shell', replacement: mock('shell.tsx') },
+      { find: '@duncit/user-context', replacement: mock('user-context.tsx') },
+      { find: '@duncit/media-picker', replacement: mock('media-picker.tsx') },
       // MUI X pickers → controllable stubs (the real sectioned fields can't be
       // cleared via fireEvent, which blocks the null-date branches).
-      '@mui/x-date-pickers/DatePicker': mock('mui-x.tsx'),
-      '@mui/x-date-pickers/TimePicker': mock('mui-x.tsx'),
-      '@mui/x-date-pickers/LocalizationProvider': mock('mui-x.tsx'),
-      '@mui/x-date-pickers/AdapterDateFns': mock('mui-x.tsx'),
-    },
+      { find: '@mui/x-date-pickers/DatePicker', replacement: mock('mui-x.tsx') },
+      { find: '@mui/x-date-pickers/TimePicker', replacement: mock('mui-x.tsx') },
+      { find: '@mui/x-date-pickers/LocalizationProvider', replacement: mock('mui-x.tsx') },
+      { find: '@mui/x-date-pickers/AdapterDateFns', replacement: mock('mui-x.tsx') },
+    ],
   },
   test: {
     environment: 'jsdom',

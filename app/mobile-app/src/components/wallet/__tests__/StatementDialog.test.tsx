@@ -32,12 +32,15 @@ describe('StatementDialog', () => {
 
     const row = screen.getByTestId('statement-custom-days');
     expect(StyleSheet.flatten(row.props.style).flexDirection).toBe('row');
-    expect(
-      within(row).getAllByText(fallbackT('withdraw.statement.fromLabel')).length,
-    ).toBeGreaterThan(0);
-    expect(
-      within(row).getAllByText(fallbackT('withdraw.statement.toLabel')).length,
-    ).toBeGreaterThan(0);
+    // Each label carries its required mark, so the words are part of its text.
+    expect(within(row).getByTestId('statement-from-label')).toHaveTextContent(
+      fallbackT('withdraw.statement.fromLabel'),
+      { exact: false },
+    );
+    expect(within(row).getByTestId('statement-to-label')).toHaveTextContent(
+      fallbackT('withdraw.statement.toLabel'),
+      { exact: false },
+    );
   });
 
   it('downloads this month from its own button and says so', async () => {

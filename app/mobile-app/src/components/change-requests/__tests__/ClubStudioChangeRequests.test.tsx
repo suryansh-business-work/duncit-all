@@ -4,7 +4,18 @@ import { ClubStudioChangeRequests } from '@/components/change-requests/ClubStudi
 import { EMPTY_STUDIO_FIGURES, type StudioPod } from '@/components/studio/studio-pods';
 import { renderWithProviders } from '@/utils/test-utils';
 
-jest.mock('@/hooks/usePodChangeRequests', () => ({ usePodChangeRequests: () => ({}) }));
+jest.mock('@/hooks/usePodChangeRequests', () => ({
+  usePodChangeRequests: () => ({
+    board: {
+      mine: [],
+      incoming: [],
+      penalties: { venue_penalty: 0, host_penalty: 0, club_admin_penalty: 0 },
+    },
+    busy: false,
+    feedback: null,
+    file: jest.fn(),
+  }),
+}));
 jest.mock('@/components/change-requests/RequestChangeSheet', () => ({
   RequestChangeSheet: () => null,
 }));

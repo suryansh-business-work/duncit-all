@@ -71,8 +71,10 @@ describe('Table zones', () => {
     fireEvent(canvas, 'responderMove', at(320, 180));
     expect(screen.getByTestId('venue-smart-zone-t2')).toBeTruthy();
     fireEvent(canvas, 'responderRelease', at(360, 180));
+    // The button leads with its bin icon's glyph.
     expect(screen.getByTestId('venue-smart-zone-remove')).toHaveTextContent(
       'Remove the box around T2',
+      { exact: false },
     );
     await act(async () => fireEvent.press(screen.getByTestId('venue-smart-zones-save')));
     expect(save).toHaveBeenCalledWith({

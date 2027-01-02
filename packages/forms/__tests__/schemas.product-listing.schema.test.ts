@@ -124,7 +124,22 @@ describe('makeProductSettingsSchema', () => {
       return_window_days: 7,
       country_of_origin: '',
       importer_details: '',
+      warranty_terms: '',
+      return_shipping: '',
     });
+  });
+
+  it('trims the warranty and return shipping lines, and caps them at 200', () => {
+    const base = { low_stock_alert: 0, notify_low_stock: false, return_window_days: 0 };
+    expect(schema.parse({ ...base, warranty_terms: ' 1 year ', return_shipping: ' Free ' })).toMatchObject({
+      warranty_terms: '1 year',
+      return_shipping: 'Free',
+    });
+    const long = schema.safeParse({ ...base, warranty_terms: 'x'.repeat(201), return_shipping: 'x'.repeat(201) });
+    expect(long.success ? [] : long.error.issues.map((issue) => issue.message)).toEqual([
+      `partners.productSettings.originTooLong:${JSON.stringify({ max: 200 })}`,
+      `partners.productSettings.originTooLong:${JSON.stringify({ max: 200 })}`,
+    ]);
   });
 
   it('trims the country of origin and importer, and caps their length', () => {

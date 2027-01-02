@@ -66,7 +66,10 @@ describe('BrandOrdersScreen', () => {
     const desk = listState();
     mockedList.mockReturnValue(desk);
     renderWithProviders(<BrandOrdersScreen />);
-    expect(screen.getByTestId('brand-orders-pager-page-of')).toHaveTextContent('Page 2 of 3');
+    // The label ends in the jump-to-page chevron's glyph.
+    expect(screen.getByTestId('brand-orders-pager-page-of')).toHaveTextContent('Page 2 of 3', {
+      exact: false,
+    });
     fireEvent.press(screen.getByTestId('brand-orders-pager-prev'));
     expect(desk.setPage).toHaveBeenCalledWith(1);
     fireEvent.press(screen.getByTestId('brand-orders-pager-next'));

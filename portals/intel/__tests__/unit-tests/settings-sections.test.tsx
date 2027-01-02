@@ -215,9 +215,10 @@ describe('Settings sections', () => {
     expect(screen.getByRole('combobox', { name: /intel.settings.media.defaultVisibility/ })).toHaveAccessibleDescription('intel.settings.media.defaultVisibilityHint');
   });
 
-  it('AI Models explains the rows and the answer limits', () => {
+  it('AI Models explains the rows and the answer limits', async () => {
     renderWithProviders(<ModelsSection />, { mocks: [modelOptions('CHAT', 'gpt-4o', [modelView({ id: 'gpt-4o' }), modelView({ id: 'gpt-4o-mini' })])] });
-    expect(screen.getByText('intel.settings.models.rowsHint')).toBeInTheDocument();
+    // The rows wait for the offered models; the card shows a skeleton until then.
+    expect(await screen.findByText('intel.settings.models.rowsHint')).toBeInTheDocument();
     describes(/intel.settings.chat.maxTokens/, 'chat.maxTokensHint');
     describes(/intel.settings.chat.historyTurns/, 'chat.historyTurnsHint');
   });

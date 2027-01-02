@@ -34,10 +34,10 @@ describe('ProductBuyBar', () => {
 
   it('changes what the cart already holds from the line above', () => {
     const onUpdate = renderBar({ inCart: 2 });
-    expect(screen.getByTestId('product-detail-count')).toHaveTextContent('2');
-    fireEvent.click(screen.getByTestId('product-detail-increase'));
+    expect(screen.getByTestId('product-detail-qty')).toHaveTextContent('2');
+    fireEvent.click(screen.getByTestId('product-detail-inc'));
     expect(onUpdate).toHaveBeenLastCalledWith(3);
-    fireEvent.click(screen.getByTestId('product-detail-decrease'));
+    fireEvent.click(screen.getByTestId('product-detail-dec'));
     expect(onUpdate).toHaveBeenLastCalledWith(1);
   });
 
@@ -48,8 +48,8 @@ describe('ProductBuyBar', () => {
 
   it('only lets the cart line come down while ordering is not open', () => {
     const onUpdate = renderBar({ comingSoon: true, inCart: 1 });
-    expect(screen.getByTestId('product-detail-increase')).toBeDisabled();
-    fireEvent.click(screen.getByTestId('product-detail-decrease'));
+    expect(screen.getByTestId('product-detail-inc')).toBeDisabled();
+    fireEvent.click(screen.getByTestId('product-detail-dec'));
     expect(onUpdate).toHaveBeenCalledWith(0);
   });
 

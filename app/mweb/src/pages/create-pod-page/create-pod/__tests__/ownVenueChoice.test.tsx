@@ -135,6 +135,7 @@ describe('OwnVenuePlaceSearch', () => {
     primary_text: 'Chai Point',
     secondary_text: 'Gomti Nagar, Lucknow',
   };
+  const unavailable = 'Google search is not available right now. Type the details below.';
   const box = () => screen.getByRole('combobox', { name: 'Search on Google Maps' });
   const type = (value: string) => {
     act(() => box().focus());
@@ -177,7 +178,8 @@ describe('OwnVenuePlaceSearch', () => {
     await waitFor(() => expect(ops.callsTo('HostVenuePlaceSearch')).toHaveLength(1));
     expect(ops.callsTo('HostVenuePlaceSearch')[0].variables).toMatchObject({ location_id: null });
     expect(await screen.findByText('No places found. Type the details below.')).toBeInTheDocument();
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    // MUI announces its own empty list; what must be missing is the outage line.
+    expect(screen.queryByText(unavailable)).not.toBeInTheDocument();
   });
 
   it('asks the host to type the details when Google cannot be searched', async () => {
@@ -190,8 +192,6 @@ describe('OwnVenuePlaceSearch', () => {
       <OwnVenuePlaceSearch locationId="loc1" sessionToken="tok" onPick={vi.fn()} />,
     );
     type('Chai');
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      'Google search is not available right now. Type the details below.',
-    );
+    expect(await screen.findByText(unavailable)).toHaveAttribute('role', 'status');
   });
 });

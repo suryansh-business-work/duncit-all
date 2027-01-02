@@ -259,7 +259,7 @@ describe('reading item tickets', () => {
   it('summarises an order with no parcel yet, and answers null once it is gone', async () => {
     const asha = await member();
     const { order } = await orderOf(asha);
-    await ProductOrderModel.collection.updateOne({ _id: order._id }, { $unset: { shiprocket: '', payment_ref: '' } });
+    await ProductOrderModel.collection.updateOne({ _id: order._id }, { $unset: { shiprocket: '', payment_ref: '', delivered_at: '' } });
 
     await expect(ticketOrderSummary(String(order._id))).resolves.toMatchObject({
       payment_ref: '',

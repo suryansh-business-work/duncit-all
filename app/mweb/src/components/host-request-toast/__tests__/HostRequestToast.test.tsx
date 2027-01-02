@@ -128,7 +128,8 @@ function Where() {
   const navigate = useNavigate();
   return (
     <>
-      <output data-testid="where">{pathname}</output>
+      {/* Not an <output>: that is a status region too, and the card has its own. */}
+      <span data-testid="where">{pathname}</span>
       <button type="button" onClick={() => navigate('/explore')}>
         leave home
       </button>

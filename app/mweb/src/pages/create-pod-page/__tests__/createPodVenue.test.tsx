@@ -12,6 +12,8 @@ import { fallbackT } from '../../../i18n/fallback';
 
 // The Minimum Advance Days rule has its own suite (createPodMinAdvance); here it is unknown.
 vi.mock('../create-pod/usePodMinAdvance', () => ({ usePodMinAdvance: () => null }));
+// The Duncit-or-own venue choice reads the server; it has its own suite (ownVenueChoice).
+vi.mock('../create-pod/own-venue/VenueSourceChoice', () => ({ default: () => <div data-testid="source-choice" /> }));
 
 const h = vi.hoisted(() => ({
   calendar: { loading: false, error: null as unknown, tiles: [] as unknown[], endsFor: vi.fn() },
@@ -123,6 +125,7 @@ describe('VenueSlotStep', () => {
 
   it('lists only the venues of the club in the pod city, or says there are none, with the venue error', async () => {
     step({}, { clubVenueIds: ['v1', 'v2'] });
+    expect(screen.getByTestId('source-choice')).toBeInTheDocument();
     expect(screen.getByTestId('create-pod-venue-v1')).toBeInTheDocument();
     expect(screen.queryByTestId('create-pod-venue-v2')).not.toBeInTheDocument();
   });

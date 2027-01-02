@@ -2,6 +2,7 @@ import { fireEvent, screen } from '@testing-library/react-native';
 
 import { PodActionsSheet } from '@/components/host-manage/PodActionsSheet/PodActionsSheet';
 import type { PodActionsSheetProps } from '@/components/host-manage/PodActionsSheet/types';
+import { useThemeStore } from '@/stores/theme.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
 const handlers = () => ({
@@ -43,6 +44,10 @@ const open = (over: Partial<PodActionsSheetProps> = {}) => {
 const press = (testID: string) => fireEvent.press(screen.getByTestId(testID));
 
 describe('PodActionsSheet', () => {
+  // The sheet's Modal repaints in the app's chosen mode: keep it the same as
+  // the light provider around it, as the app root does.
+  beforeEach(() => useThemeStore.setState({ scheme: 'light' }));
+
   it('puts the everyday actions in tiles and runs each one', () => {
     const props = open();
     press('pod-action-scan');

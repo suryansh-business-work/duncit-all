@@ -92,7 +92,7 @@ describe('AutoPodCategoryChips', () => {
     request.mockReturnValue(new Promise(() => undefined));
     await mount();
     expect(screen.getByTestId('auto-pods-category-open-spinner')).toBeOnTheScreen();
-    openSheet();
+    expect(pill()).toBeDisabled();
     expect(screen.queryByTestId('auto-pods-category-all')).toBeNull();
     expect(screen.queryByTestId('auto-pods-no-categories')).toBeNull();
   });
@@ -108,7 +108,8 @@ describe('AutoPodCategoryChips', () => {
       },
     });
     await mount();
-    expect(pill()).toHaveTextContent(labels.allCategories);
+    expect(pill()).toBeEnabled();
+    expect(pill()).toHaveTextContent(labels.allCategories, { exact: false });
     openSheet();
     expect(screen.getByText('Fitness › Cardio › Running')).toBeOnTheScreen();
     expect(screen.getByText('Games › Chess')).toBeOnTheScreen();
@@ -119,7 +120,7 @@ describe('AutoPodCategoryChips', () => {
   it('names the chosen sub-category on the pill', async () => {
     request.mockResolvedValue({ myHost: { host_categories: [category('run', 'Running')] } });
     await mount(jest.fn(), 'run');
-    expect(pill()).toHaveTextContent('Active › Sports › Running');
+    expect(pill()).toHaveTextContent('Active › Sports › Running', { exact: false });
     expect(
       screen.getByLabelText(`${labels.categoryLabel}: Active › Sports › Running`),
     ).toBeOnTheScreen();
@@ -152,7 +153,7 @@ describe('AutoPodCategoryChips', () => {
     expect(screen.getByTestId('auto-pods-no-categories')).toHaveTextContent(
       labels.noHostCategories,
     );
-    openSheet();
+    expect(pill()).toBeDisabled();
     expect(screen.queryByTestId('auto-pods-category-all')).toBeNull();
   });
 

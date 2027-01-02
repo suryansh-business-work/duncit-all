@@ -219,7 +219,10 @@ describe("The order's note for the kitchen", () => {
     ]);
     expect(screen.queryByTestId('pos-note')).toBeNull();
     expect(screen.getByTestId('pos-bill-note')).toHaveTextContent('Note: Serve together');
-    expect(screen.getByTestId('pos-bill-note-edit')).toHaveTextContent('Change the note');
+    // The button leads with its note icon's glyph.
+    expect(screen.getByTestId('pos-bill-note-edit')).toHaveTextContent('Change the note', {
+      exact: false,
+    });
   });
 
   it('starts from the saved note, refuses one too long, and clears it when emptied', async () => {

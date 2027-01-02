@@ -144,7 +144,12 @@ describe('PublicProfileBadges', () => {
     h.useQuery.mockReturnValue({ data: { userBadges: badges }, loading: false });
     render(<PublicProfileBadges userId="u1" />);
     expect(h.useQuery.mock.calls[0][1]).toMatchObject({ variables: { user_id: 'u1' } });
-    expect(screen.getByTestId('public-profile-badges')).toHaveTextContent('(3)');
+    expect(screen.getByTestId('public-profile-badges')).toHaveTextContent(fallbackT('mweb.badges.unlockedCount', { vars: { unlocked: 3 } }));
+    // Folded to one row until tapped.
+    expect(screen.getByTestId('public-profile-badges-toggle')).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByTestId('public-profile-badges-grid')).not.toBeInTheDocument();
+    unfold();
+    expect(screen.getByTestId('public-profile-badges-toggle')).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByTestId('public-profile-badges-badge-b1')).toHaveAccessibleName('View badge Host Hero');
     expect(screen.getByTestId('public-profile-badges-badge-b3')).toHaveAccessibleName('View badge');
     fireEvent.click(screen.getByTestId('public-profile-badges-badge-b1'));

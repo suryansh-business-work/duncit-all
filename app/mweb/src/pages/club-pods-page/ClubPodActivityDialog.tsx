@@ -63,7 +63,7 @@ export default function ClubPodActivityDialog({ pod, onClose }: Readonly<Props>)
       onClose={onClose}
       title={pod ? t('clubAdmin.pods.activity', { vars: { title: pod.pod_title } }) : undefined}
       actions={
-        <DuncitButton data-testid="club-pod-activity-dialog-close" variant="outlined" color="inherit" fullWidth onClick={onClose}>
+        <DuncitButton data-testid="club-pod-activity-dialog-dismiss" variant="outlined" color="inherit" fullWidth onClick={onClose}>
           {t('mweb.common.close')}
         </DuncitButton>
       }

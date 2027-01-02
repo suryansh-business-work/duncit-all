@@ -139,7 +139,7 @@ describe('Refunds on a paid bill', () => {
     fireEvent.click(await screen.findByTestId('pos-refund-reject-r-1'));
     const dialog = await screen.findByTestId('refund-reject-dialog');
     // Turning a refund down is the destructive step, so it is outlined in red.
-    expect(within(dialog).getByTestId('refund-reject-submit').className).toContain('MuiButton-outlinedError');
+    expect(within(dialog).getByTestId('refund-reject-submit')).toHaveClass('MuiButton-outlined', 'MuiButton-colorError');
     fireEvent.click(within(dialog).getByTestId('refund-reject-submit'));
     expect(await within(dialog).findByText('Write a reason')).toBeTruthy();
     fireEvent.change(within(dialog).getByLabelText('Reason'), { target: { value: ' Ate it all ' } });

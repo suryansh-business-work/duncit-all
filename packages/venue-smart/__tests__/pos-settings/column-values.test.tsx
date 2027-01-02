@@ -106,7 +106,8 @@ describe('POS column values', () => {
   it('filters on the words a phone shows for a person', async () => {
     asPhone();
     const noPin = staff({ id: 's-2', name: 'Arun Das', pin_set: false });
-    mountSettings({ answers: { WebPosStaff: q({ venueStaffMembers: [staff(), noPin] }) } });
+    // A phone opens on the tills, so the staff tab is asked for.
+    mountSettings({ settingsTab: tab('staff'), answers: { WebPosStaff: q({ venueStaffMembers: [staff(), noPin] }) } });
     await screen.findByText('Arun Das');
     expect(await holding('active', 'no pin yet')).toEqual(['s-2']);
   });

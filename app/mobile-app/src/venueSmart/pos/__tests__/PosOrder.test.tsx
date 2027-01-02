@@ -234,7 +234,7 @@ describe('Ringing up: customising a dish', () => {
     fireEvent.press(await screen.findByTestId('pos-menu-d2'));
     expect(screen.getByTestId('pos-dish-qty-less').props['aria-disabled']).toBe(true);
     // The dish's price under its name, and the stepper spread across the sheet.
-    expect(screen.getByText('₹150')).toBeTruthy();
+    expect(within(screen.getByTestId('pos-dish')).getByText('₹150')).toBeTruthy();
     expect(screen.getByTestId('pos-dish-qty')).toHaveStyle({ justifyContent: 'space-between' });
     fireEvent.press(screen.getByTestId('pos-dish-close'));
     expect(screen.queryByTestId('pos-dish')).toBeNull();

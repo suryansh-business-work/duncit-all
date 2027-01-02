@@ -51,7 +51,8 @@ export default function PoliciesListPage() {
   }
 
   return (
-    <Stack spacing={2} sx={{ pb: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="policies-list-page">
+    // Flex gap, not margins: a spaced Stack zeroes its children's margins, the list's bleed among them.
+    <Stack spacing={2} useFlexGap sx={{ pb: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="policies-list-page">
       <PageBackHeader title={t('mweb.common.policies')} backLabel={t('mweb.common.goBack')} />
       {body}
     </Stack>

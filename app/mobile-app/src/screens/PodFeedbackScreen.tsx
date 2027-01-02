@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   buildPodFeedbackInput,
   canSubmitPodFeedback,
@@ -129,7 +130,14 @@ export function PodFeedbackScreen() {
 
   return (
     <StackScreen title={t('mweb.podFeedback.pageTitle')} testID="pod-feedback-screen">
-      <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
+      <RefreshScrollView
+        flex={1}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 32,
+        }}
+      >
         <YStack gap={12}>{body}</YStack>
       </RefreshScrollView>
     </StackScreen>

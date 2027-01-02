@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { PublishPageCard } from '@/components/public-page';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -18,7 +19,11 @@ function PublishFrame({
     <StackScreen title={title} testID={testID}>
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>{children}</YStack>
       </RefreshScrollView>

@@ -2,6 +2,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Separator, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { isTourCompleted, toursForRoles, type TourDefinition } from '@duncit/tours';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -111,7 +112,7 @@ export function TourGuideScreen() {
   return (
     <StackScreen title={t('mweb.tourGuide.tourGuide')} testID="tour-guide-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack padding={16} paddingBottom={40}>
+        <YStack paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={40}>
           <SurfaceCard padding={0} overflow="hidden">
             {tours.map((tour, index) => (
               <YStack key={tour.id}>

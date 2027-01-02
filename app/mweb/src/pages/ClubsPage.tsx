@@ -101,8 +101,9 @@ export default function ClubsPage({
     [data, superCategorySlug],
   );
   // Category chips follow the header's selected super category.
+  // In name order, as the native chip row lists them.
   const categoryOptions = useMemo(
-    () => scopeCategoryButtons(buttons, all, selectedSuperId),
+    () => [...scopeCategoryButtons(buttons, all, selectedSuperId)].sort((a, b) => a.name.localeCompare(b.name)),
     [buttons, all, selectedSuperId],
   );
 
@@ -162,10 +163,10 @@ export default function ClubsPage({
   return (
     <Stack
       spacing={2}
+      // Flex gap: the screen-reader title pushes nothing down, and the chip rail keeps its bleed.
+      useFlexGap
       data-testid="clubs-screen"
       sx={{
-        mx: { xs: -1.25, sm: -2 },
-        px: { xs: 1.25, sm: 2 },
         py: 0.5,
         minHeight: '100%',
       }}

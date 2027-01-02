@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { StackScreen } from '@/components/StackScreen';
@@ -74,7 +75,7 @@ export function ClubAutoPodEditorScreen() {
         </YStack>
       ) : null}
       {editor.hasError ? (
-        <YStack padding={16}>
+        <YStack paddingVertical={16} paddingHorizontal={spacing.screen}>
           <LoadErrorNotice testID="club-auto-pod-editor-error" onRetry={editor.refetch} />
         </YStack>
       ) : null}
@@ -84,7 +85,12 @@ export function ClubAutoPodEditorScreen() {
         </Text>
       ) : null}
       {club && !club.category_id ? (
-        <YStack padding={16} gap={12} alignItems="flex-start">
+        <YStack
+          paddingVertical={16}
+          paddingHorizontal={spacing.screen}
+          gap={12}
+          alignItems="flex-start"
+        >
           <Text
             testID="club-auto-pod-editor-no-category"
             role="alert"
@@ -124,7 +130,7 @@ export function ClubAutoPodEditorScreen() {
             </YStack>
           }
         >
-          <YStack padding={16} gap={16}>
+          <YStack paddingVertical={16} paddingHorizontal={spacing.screen} gap={16}>
             <YStack gap={4}>
               <Text fontSize={12} color="$muted">
                 {t('mweb.autoPods.clubEyebrow', { vars: { club: club.club_name } })}

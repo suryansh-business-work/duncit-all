@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { FeedList } from '@/components/FeedList';
 import { FeedPostCard } from '@/components/following/FeedPostCard';
@@ -63,7 +64,7 @@ export function FollowingScreen() {
         testID="following-tabs"
         role="tablist"
         gap={8}
-        paddingHorizontal={16}
+        paddingHorizontal={spacing.screen}
         paddingVertical={8}
       >
         {TABS.map((value) => {

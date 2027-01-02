@@ -25,7 +25,7 @@ export default function HostEventRequestsPage() {
   const inbox = useHostEventRequests(useDebouncedValue(search, 300));
 
   return (
-    <Stack spacing={2} sx={{ p: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="host-event-requests-page">
+    <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="host-event-requests-page">
       <StudioPageHeader icon={<EventNoteRoundedIcon fontSize="small" />} title={t('mweb.studioOptions.eventRequests')} />
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         {t('publicPage.eventRequests.ownerHostSubtitle')}

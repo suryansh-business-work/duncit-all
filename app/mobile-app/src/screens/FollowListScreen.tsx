@@ -4,6 +4,7 @@ import { AppImage } from '@/components/AppImage';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { followButtonLabelKey, readFollowStatus } from '@duncit/utils';
 
 import { FeedList } from '@/components/FeedList';
@@ -111,7 +112,7 @@ export function FollowListScreen() {
         testID="follow-tabs"
         role="tablist"
         gap={8}
-        paddingHorizontal={16}
+        paddingHorizontal={spacing.screen}
         paddingTop={8}
         paddingBottom={4}
       >

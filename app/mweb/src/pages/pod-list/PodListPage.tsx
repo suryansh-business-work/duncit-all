@@ -151,7 +151,7 @@ export default function PodListPage(props: Readonly<PodListPageProps>) {
   }
 
   return (
-    <Stack data-testid="pod-list-page" spacing={2} sx={{ p: { xs: 1.5, sm: 2 }, minHeight: '100%' }}>
+    <Stack data-testid="pod-list-page" spacing={2} sx={{ minHeight: '100%' }}>
       <PageHeader
         testId="pod-list-page-header"
         title={title}

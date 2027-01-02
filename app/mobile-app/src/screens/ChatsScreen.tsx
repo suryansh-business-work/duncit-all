@@ -3,6 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Input, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { ChatPodFilter, type ChatPodFilterValue } from '@/components/chat/ChatPodFilter';
 import { ChatRoomCard } from '@/components/chat/ChatRoomCard';
@@ -65,7 +66,7 @@ export function ChatsScreen() {
       <XStack
         alignItems="center"
         gap={8}
-        marginHorizontal={16}
+        marginHorizontal={spacing.screen}
         marginTop={12}
         paddingHorizontal={16}
         height={50}

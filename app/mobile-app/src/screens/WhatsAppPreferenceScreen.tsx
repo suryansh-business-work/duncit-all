@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AuthMessagesCard, OptOutReasonCard } from '@/components/comm-preference';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
@@ -64,7 +65,15 @@ export function WhatsAppPreferenceScreen() {
       </Text>
     </YStack>
   ) : (
-    <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
+    <RefreshScrollView
+      flex={1}
+      contentContainerStyle={{
+        padding: 16,
+        paddingHorizontal: spacing.screen,
+        gap: 16,
+        paddingBottom: 32,
+      }}
+    >
       <Text fontSize={14} color="$muted">
         {t('whatsappPreference.subtitle', { vars: { destination: preference.destination } })}
       </Text>

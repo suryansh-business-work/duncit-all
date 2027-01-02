@@ -53,6 +53,8 @@ export default function HeaderLocationRow({
         minWidth: 0,
         maxWidth: '100%',
         px: flat ? 0 : 1.5,
+        // The pin glyph has air inside its box: pull it back so its ink sits on the gutter.
+        ml: flat ? -0.5 : 0,
         boxSizing: 'border-box',
         borderRadius: 999,
         cursor: 'pointer',

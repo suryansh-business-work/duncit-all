@@ -1,6 +1,7 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -102,7 +103,10 @@ export function PublicProfileScreen() {
   } else if (user) {
     body = (
       <YStack flex={1}>
-        <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 20 }}>
+        <RefreshScrollView
+          flex={1}
+          contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 20 }}
+        >
           <PublicProfileHeader user={user} />
           <ProfileBlockNotices blocked={blocked} error={block.error} />
           {isOwner || blocked ? null : (

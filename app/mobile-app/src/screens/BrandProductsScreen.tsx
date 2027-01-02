@@ -3,6 +3,7 @@ import { useNavigation, useRoute, type RouteProp } from '@react-navigation/nativ
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { ProductDialogs } from '@/components/brand-products/ProductDialogs';
 import { ProductRow } from '@/components/brand-products/ProductRow';
@@ -60,7 +61,11 @@ export function BrandProductsScreen() {
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>
           <Text fontSize={13} color="$muted">

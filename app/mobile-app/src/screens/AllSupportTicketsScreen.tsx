@@ -1,7 +1,9 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { ListSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -99,12 +101,9 @@ export function AllSupportTicketsScreen() {
     body = (
       <SurfaceCard padding={0} overflow="hidden">
         {rows.map((row, index) => (
-          <TicketLine
-            key={`${row.source}-${row.id}`}
-            row={row}
-            isFirst={index === 0}
-            onOpen={open}
-          />
+          <RiseItem key={`${row.source}-${row.id}`} index={index}>
+            <TicketLine row={row} isFirst={index === 0} onOpen={open} />
+          </RiseItem>
         ))}
       </SurfaceCard>
     );
@@ -112,7 +111,14 @@ export function AllSupportTicketsScreen() {
 
   return (
     <StackScreen title={t('mweb.common.allSupportTickets')} testID="all-support-tickets-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 24 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 12,
+          paddingBottom: 24,
+        }}
+      >
         {body}
       </RefreshScrollView>
     </StackScreen>

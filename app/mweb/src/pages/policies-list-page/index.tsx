@@ -47,7 +47,7 @@ export default function PoliciesListPage() {
   }
 
   return (
-    <Stack spacing={2} sx={{ py: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="policies-list-page">
+    <Stack spacing={2} sx={{ pb: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="policies-list-page">
       <Stack sx={{ px: 2 }}>
         <PageBackHeader title={t('mweb.common.policies')} backLabel={t('mweb.common.goBack')} />
       </Stack>

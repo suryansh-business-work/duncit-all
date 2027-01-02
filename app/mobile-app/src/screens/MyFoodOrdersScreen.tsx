@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MY_FOOD_ORDERS_PAGE_SIZE, type MyVenueFoodOrder } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 
 import { RefreshScrollView, useRefreshRegistration } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
@@ -42,7 +43,12 @@ export function MyFoodOrdersScreen() {
     <StackScreen title={t('mweb.venueFood.myOrders.title')} testID="food-orders-screen">
       <RefreshScrollView
         flex={1}
-        contentContainerStyle={{ padding: 16, gap: 24, paddingBottom: 32 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 24,
+          paddingBottom: 32,
+        }}
       >
         <FoodOrdersSection
           testID="food-orders-current"

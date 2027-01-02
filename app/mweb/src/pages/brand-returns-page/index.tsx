@@ -22,7 +22,7 @@ export default function BrandReturnsPage() {
   const desk = useBrandReturns();
   const { selected } = desk;
   return (
-    <Stack spacing={2.5} sx={{ p: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-returns-page">
+    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-returns-page">
       <StudioPageHeader icon={<AssignmentReturnRoundedIcon fontSize="small" />} title={t('mweb.studioOptions.productReturns')} />
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>{t('partners.returns.intro')}</Typography>
       <DeskSearch value={desk.search} onChange={desk.setSearch} label={t('partners.returns.searchPlaceholder')} testId="brand-returns-search" />

@@ -1,6 +1,7 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -62,7 +63,7 @@ export function ClubPodDetailsScreen() {
       right={editAction}
     >
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {detail.isLoading && !pod ? (
             <Spinner
               role="progressbar"

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { GiftCardRedeemPanel, type GiftCardByCode } from '@/components/gift-cards';
 import { StackScreen } from '@/components/StackScreen';
@@ -72,7 +73,7 @@ export function GiftCardClaimScreen() {
   return (
     <StackScreen title={t('mweb.giftCards.title')} testID="gift-card-claim-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {body}
         </YStack>
       </RefreshScrollView>

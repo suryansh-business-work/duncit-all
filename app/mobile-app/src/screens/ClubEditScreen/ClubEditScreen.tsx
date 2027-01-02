@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -52,7 +53,7 @@ export function ClubEditScreen() {
   return (
     <StackScreen title={t('mweb.meta.clubEdit.title')} testID="club-edit-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {club ? <TwoToneHeading lead={club.club_name} fontSize={20} /> : null}
           <Text
             testID="club-edit-back-to-pods"

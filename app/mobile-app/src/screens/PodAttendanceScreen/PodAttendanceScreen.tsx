@@ -3,6 +3,7 @@ import type { RouteProp } from '@react-navigation/native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { mwebAttendanceLabels, splitAttendance } from '@duncit/utils';
 
 import { LoadingIndicator } from '@/components/LoadingIndicator';
@@ -83,7 +84,13 @@ export function PodAttendanceScreen() {
 
   return (
     <StackScreen title={labels.pageTitle} testID="pod-attendance-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 40,
+        }}
+      >
         {body()}
       </RefreshScrollView>
 

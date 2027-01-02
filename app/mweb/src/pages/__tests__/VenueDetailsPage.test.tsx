@@ -218,6 +218,8 @@ describe('VenueDetailsPage', () => {
     );
     expect(await screen.findByTestId('venue-details-load-failed')).toBeInTheDocument();
     expect(screen.queryByText('Venue not found')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('venue-details-header-back'));
+    expect(navigate).toHaveBeenCalledWith(-1);
   });
 
   it('omits optional sections when the venue has no extras', async () => {

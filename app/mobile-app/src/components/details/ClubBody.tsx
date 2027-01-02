@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { ClubInfoCard } from '@/components/details/club/ClubInfoCard';
 import { ClubSegments } from '@/components/details/club/ClubSegments';
@@ -55,7 +56,7 @@ export function ClubBody({
   const canPostStory = isClubAdminOf(club.club_admins, viewerId);
 
   return (
-    <YStack padding={16} gap={24}>
+    <YStack paddingVertical={16} paddingHorizontal={spacing.screen} gap={24}>
       <ClubSummary club={club} categoryCrumbs={categoryCrumbs} />
       <ClubInfoCard
         locality={club.locality}

@@ -75,7 +75,7 @@ export default function ClubAutoPodsPage({ locationId }: Readonly<Props>) {
   const [target, setTarget] = useState<AutoPodRow | null>(null);
 
   return (
-    <Stack data-testid="club-auto-pods-page" spacing={2.5} sx={{ p: 2, pb: 4 }}>
+    <Stack data-testid="club-auto-pods-page" spacing={2.5} sx={{ pb: 4 }}>
       <StudioPageHeader title={queue.labels.clubTitle} info={t('studioMenu.info.clubAutoPods')} />
 
       <AutoPodLocationBar locationId={locationId} cityLabel={cityLabel} labels={queue.labels} />

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Share } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SearchPill } from '@/components/pod-list/SearchPill';
 import { StackScreen } from '@/components/StackScreen';
@@ -127,7 +128,14 @@ export function PodIdeasScreen() {
         />
       </XStack>
 
-      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingTop: 12, paddingBottom: 32 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingTop: 12,
+          paddingBottom: 32,
+        }}
+      >
         {/* The two filter groups and the list are one stack with a real gap:
             as siblings they sat flush, which is why the chips ran straight into
             "Your submissions" with no breathing room. */}

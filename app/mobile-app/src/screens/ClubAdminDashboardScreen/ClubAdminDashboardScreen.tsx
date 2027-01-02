@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   DEFAULT_CLUB_ADMIN_RANGE,
   clubAdminRangeLabels,
@@ -40,7 +41,7 @@ export function ClubAdminDashboardScreen() {
   return (
     <StackScreen header title={t('mweb.meta.clubDashboard.title')} testID="club-dashboard-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={24} padding={16} paddingBottom={48}>
+        <YStack gap={24} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <ChipSelectField
             label={t('clubAdmin.dashboard.range')}
             options={rangeOptions}

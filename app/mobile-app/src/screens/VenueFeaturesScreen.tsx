@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { venueFeatureSections } from '@duncit/utils';
 
 import { EmptyState } from '@/components/EmptyState';
@@ -88,7 +89,7 @@ export function VenueFeaturesScreen() {
       testID="venue-features-screen"
     >
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <Features />
         </YStack>
       </RefreshScrollView>

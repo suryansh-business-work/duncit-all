@@ -87,7 +87,7 @@ export default function PublicProfilePage() {
   const blocked = Boolean(u.blocked_by_viewer);
 
   return (
-    <Stack data-testid="public-profile-page" spacing={3} sx={{ pt: 1, pb: 4 }}>
+    <Stack data-testid="public-profile-page" spacing={3} sx={{ pb: 4 }}>
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <DuncitIconButton
           data-testid="public-profile-page-back"

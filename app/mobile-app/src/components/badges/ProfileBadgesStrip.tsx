@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { sortBadgeProgress } from '@duncit/utils';
 import { BadgeArt } from '@/components/badges/BadgeArt';
@@ -48,11 +49,12 @@ function StripBody({ isLoading, earned }: Readonly<StripBodyProps>) {
     );
   }
   return (
-    <XStack gap={8} flexWrap="wrap">
+    // Four to a row; the 8px taken back from the sides lines them up with mWeb's grid.
+    <XStack marginHorizontal={-8} rowGap={12} flexWrap="wrap">
       {earned.map((row) => (
-        <YStack key={row.badge.id} width={72} alignItems="center" gap={6}>
-          <BadgeArt uri={row.badge.image_url} width={56} height={58} iconColor={accent} />
-          <Text fontSize={11} fontWeight="600" color="$color" textAlign="center">
+        <YStack key={row.badge.id} width="25%" alignItems="center" gap={8}>
+          <BadgeArt uri={row.badge.image_url} width={52} height={58} iconColor={accent} />
+          <Text fontSize={11} lineHeight={14} color="$color" textAlign="center">
             {row.badge.title}
           </Text>
         </YStack>
@@ -76,7 +78,7 @@ export function ProfileBadgesStrip() {
   const earned = sortBadgeProgress(rows).filter((row) => row.achieved);
 
   return (
-    <YStack testID="profile-badges" gap={12} paddingHorizontal={24} paddingTop={32}>
+    <YStack testID="profile-badges" gap={12} paddingHorizontal={spacing.screen} paddingTop={32}>
       <XStack alignItems="center" justifyContent="space-between" gap={8}>
         <Text role="heading" flexShrink={1} fontSize={15} fontWeight="700" color="$color">
           {t('mweb.profile.badges')}
@@ -87,11 +89,11 @@ export function ProfileBadgesStrip() {
           onPress={() => navigation.navigate('Badges')}
           hitSlop={10}
           fontSize={13}
-          fontWeight="600"
+          fontWeight="700"
           color="$accent"
           pressStyle={PRESS_STYLE.inline}
         >
-          {t('mweb.badges.viewAll')}
+          {t('mweb.podDetails.viewAll')}
         </Text>
       </XStack>
       <StripBody isLoading={isLoading} earned={earned} />

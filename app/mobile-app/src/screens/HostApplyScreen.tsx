@@ -3,6 +3,7 @@ import { AppImage } from '@/components/AppImage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AppBackground } from '@/components/AppBackground';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
@@ -45,7 +46,7 @@ export function HostApplyScreen() {
             />
           </XStack>
         ) : null}
-        <XStack alignItems="center" gap={12} paddingHorizontal={16} paddingVertical={8}>
+        <XStack alignItems="center" gap={12} paddingHorizontal={spacing.screen} paddingVertical={8}>
           <XStack
             testID="host-apply-back"
             tabIndex={0}

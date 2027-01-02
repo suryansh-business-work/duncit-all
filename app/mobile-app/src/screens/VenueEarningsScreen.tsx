@@ -1,6 +1,7 @@
-import { Fragment } from 'react';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -90,7 +91,7 @@ export function VenueEarningsScreen() {
   return (
     <StackScreen header title={t('mweb.venueEarnings.earnings')} testID="venue-earnings-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={24} padding={16} paddingBottom={48}>
+        <YStack gap={24} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {isLoading ? (
             <Spinner
               role="progressbar"
@@ -110,10 +111,10 @@ export function VenueEarningsScreen() {
                   </Text>
                 ) : null}
                 {payouts.map((payout, index) => (
-                  <Fragment key={payout.id}>
+                  <RiseItem key={payout.id} index={index}>
                     {index > 0 ? <RowDivider /> : null}
                     <PayoutRow payout={payout} symbol={symbol} />
-                  </Fragment>
+                  </RiseItem>
                 ))}
               </SurfaceCard>
             ) : null}

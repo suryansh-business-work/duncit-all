@@ -4,6 +4,7 @@ import type { RouteProp } from '@react-navigation/native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
@@ -90,7 +91,13 @@ export function HostPodChallengesScreen() {
 
   return (
     <StackScreen title={t('mweb.challenge.hostTitle')} testID="host-pod-challenges-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 40,
+        }}
+      >
         <YStack gap={16}>
           {setupQuery.isLoading ? <LoadingIndicator /> : null}
           {error ? <NoticeCard tone="danger" title={error} /> : null}

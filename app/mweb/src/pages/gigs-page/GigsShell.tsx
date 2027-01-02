@@ -41,7 +41,7 @@ export default function GigsShell({ children, testId, backTo = GIG_JOBS_PATH }: 
   );
 
   return (
-    <Stack data-testid={testId} spacing={2} sx={{ maxWidth: 720, mx: 'auto', width: '100%', px: 2, py: 1, pb: { xs: 10, sm: 8 } }}>
+    <Stack data-testid={testId} spacing={2} sx={{ maxWidth: 720, mx: 'auto', width: '100%', pb: { xs: 10, sm: 8 } }}>
       <GigSurfaceProvider value={surface}>{children}</GigSurfaceProvider>
       {canReport && <ReportContentDialog targetId={reportedId} kind="GIG" onClose={() => setReportedId(null)} />}
     </Stack>

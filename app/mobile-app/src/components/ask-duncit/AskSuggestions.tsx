@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ScrollView } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { alertText, suggestionText, type AskOrbState } from '@duncit/utils';
 
@@ -75,7 +76,7 @@ export function AskSuggestionBubbles({
       keyboardShouldPersistTaps="handled"
       accessibilityLabel={t('askDuncit.suggestionsLabel')}
       style={{ flexGrow: 0 }}
-      contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}
+      contentContainerStyle={{ gap: 8, paddingHorizontal: spacing.screen }}
     >
       {bubbles}
     </ScrollView>

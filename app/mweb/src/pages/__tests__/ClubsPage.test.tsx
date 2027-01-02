@@ -150,6 +150,16 @@ describe('ClubsPage', () => {
     expect(screen.getByText('Club 1')).toBeInTheDocument();
   });
 
+  it('lists the category chips by name, whatever order the server sends them in', async () => {
+    const reversed = { request: catMock.request, result: { data: { categories: [...categoriesData].reverse() } } };
+    setup([allClubsMock(noVars, [club('1')]), reversed, adMock()], <ClubsPage />);
+
+    const tennis = await screen.findByRole('button', { name: 'Tennis' });
+    const badminton = screen.getByRole('button', { name: 'Badminton' });
+
+    expect(badminton.compareDocumentPosition(tennis) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('filters clubs by the search input and shows the empty state', async () => {
     setup(
       [allClubsMock(noVars, [club('1'), club('2')]), catMock, adMock()],

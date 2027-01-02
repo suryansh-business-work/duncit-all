@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { podsByPhase, VENUE_POD_PHASES, type VenuePodPhase } from '@duncit/utils';
 
 import { GiftCardSegmented, type SegmentOption } from '@/components/gift-cards/GiftCardSegmented';
@@ -61,7 +62,11 @@ export function VenuePodsScreen() {
     <StackScreen title={t('mweb.studioOptions.venuePods')} testID="venue-pods-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>
           <SelectedVenueBar

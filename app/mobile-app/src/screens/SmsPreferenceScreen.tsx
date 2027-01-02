@@ -1,4 +1,5 @@
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { findCommChannel } from '@duncit/utils';
 
 import { AuthMessagesCard } from '@/components/comm-preference';
@@ -38,7 +39,15 @@ export function SmsPreferenceScreen() {
       </Text>
     </YStack>
   ) : (
-    <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
+    <RefreshScrollView
+      flex={1}
+      contentContainerStyle={{
+        padding: 16,
+        paddingHorizontal: spacing.screen,
+        gap: 16,
+        paddingBottom: 32,
+      }}
+    >
       <Text fontSize={14} color="$muted">
         {subtitle}
       </Text>

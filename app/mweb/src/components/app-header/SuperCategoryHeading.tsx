@@ -22,7 +22,6 @@ export default function SuperCategoryHeading({ superCats, value, onChange }: Rea
         maxWidth: APP_SHELL_MAX_WIDTH,
         mx: 'auto',
         px: AIRY.gutter,
-        pb: 1,
         boxSizing: 'border-box',
         display: 'flex',
         gap: 3,

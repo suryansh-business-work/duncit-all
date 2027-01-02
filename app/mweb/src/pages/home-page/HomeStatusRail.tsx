@@ -113,14 +113,14 @@ export default function HomeStatusRail({
 
   return (
     <>
-      {/* A tile is wider than its ring by 4px a side: 20px of inset puts the first
-          ring on the page's 24px gutter. */}
+      {/* A tile is wider than its ring by 4px a side: 4px less inset puts the first
+          ring on the page gutter. */}
       <ScrollRail
         testId="home-status-rail"
         gap={AIRY.title}
         alignItems="flex-start"
         arrows={false}
-        sx={{ mx: -AIRY.gutter, px: 2.5, pb: 0, overflowY: 'hidden', scrollPaddingInline: 20 }}
+        sx={{ mx: -AIRY.gutter, px: AIRY.gutter - 0.5, pb: 0, overflowY: 'hidden', scrollPaddingInline: (AIRY.gutter - 0.5) * 8 }}
       >
         {/* Duncit's own status is pinned ahead of every other tile. */}
         {officialEntry && (

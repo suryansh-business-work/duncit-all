@@ -47,7 +47,9 @@ export default function SearchPage() {
   };
 
   return (
-    <Container data-testid="search-page" maxWidth="md" sx={{ pb: 2 }}>
+    <Container data-testid="search-page" maxWidth="md"
+      disableGutters
+      sx={{ pb: 2 }}>
       <PageHeader testId="search-page-header" title={t('mweb.common.search')} onBack={() => navigate(-1)} />
       <Box
         data-testid="search-page-search-bar"

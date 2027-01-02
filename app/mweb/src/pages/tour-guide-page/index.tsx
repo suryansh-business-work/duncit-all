@@ -41,7 +41,7 @@ export default function TourGuidePage() {
     <Stack
       data-testid="tour-guide-page"
       spacing={2}
-      sx={{ maxWidth: 720, mx: 'auto', width: '100%', px: 2, pt: 1, pb: { xs: 10, sm: 8 } }}
+      sx={{ maxWidth: 720, mx: 'auto', width: '100%', pb: { xs: 10, sm: 8 } }}
     >
       {/* The inner-page header, as native's StackScreen draws it. */}
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>

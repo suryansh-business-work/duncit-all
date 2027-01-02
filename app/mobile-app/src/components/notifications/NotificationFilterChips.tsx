@@ -1,5 +1,6 @@
 import { ScrollView } from 'react-native';
 import { Text, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { NotificationChip, NotificationFilterKey } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -20,7 +21,7 @@ export function NotificationFilterChips({ chips, value, onChange }: Readonly<Pro
       // react-native-web puts flexGrow/flexShrink: 1 on every ScrollView, so a
       // horizontal one in a flex column steals half the screen from the list.
       style={{ flexGrow: 0, flexShrink: 0 }}
-      contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 12, gap: 8 }}
+      contentContainerStyle={{ paddingHorizontal: spacing.screen, paddingBottom: 12, gap: 8 }}
     >
       {chips.map((chip) => {
         const active = value === chip.key;

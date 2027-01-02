@@ -29,7 +29,7 @@ export default function RegisterVenuePage() {
   const { venueId } = useParams();
   const navigate = useNavigate();
   return (
-    <Box sx={{ p: 2, maxWidth: 1080, mx: 'auto', width: '100%' }} data-testid="register-venue-page">
+    <Box sx={{ maxWidth: 1080, mx: 'auto', width: '100%' }} data-testid="register-venue-page">
       <VenueRegistration
         // Each venue is its own form: moving from one to another starts afresh.
         key={venueId ?? 'new'}

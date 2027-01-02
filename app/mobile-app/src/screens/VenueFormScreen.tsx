@@ -1,6 +1,7 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { RegisterVenueMode } from '@duncit/forms/schemas';
 
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
@@ -64,7 +65,7 @@ export function VenueFormScreen() {
   return (
     <StackScreen title={title} testID="venue-form-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <Text fontSize={13} color="$muted">
             {t('partners.registerVenuePage.completeEachSection')}
           </Text>

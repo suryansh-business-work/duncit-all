@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import type { PostComment, PostDetail } from '@/hooks/usePostViewer';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -78,7 +79,10 @@ export function PostViewerBody({ post, meId, onToggleLike, onDeleteComment }: Re
   const { muted, danger } = useThemeColors();
 
   return (
-    <RefreshScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16 }}>
+    <RefreshScrollView
+      style={{ flex: 1 }}
+      contentContainerStyle={{ paddingHorizontal: spacing.screen }}
+    >
       {post.caption ? (
         <Text fontSize={14} color="$color" paddingVertical={8}>
           {post.caption}

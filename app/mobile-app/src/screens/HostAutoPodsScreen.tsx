@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { autoPodActionable, autoPodWithdrawable, type AutoPodRow } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -79,7 +80,13 @@ export function HostAutoPodsScreen() {
       testID="host-auto-pods-screen"
       info={t('studioMenu.info.hostAutoPods')}
     >
-      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 40,
+        }}
+      >
         <YStack gap={16}>
           <AutoPodLocationRow labels={labels} />
           <AutoPodCategoryChips value={subCategoryId} onChange={setSubCategoryId} labels={labels} />

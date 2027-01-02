@@ -1,4 +1,5 @@
 import type { PodChangeRole } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
 import { ChangeRequestBoard } from '@/components/change-requests/ChangeRequestBoard';
@@ -20,7 +21,13 @@ function ChangeRequestsBody({ role, testID }: Readonly<{ role?: PodChangeRole; t
 
   return (
     <StackScreen title={t('changeRequest.sectionTitle')} testID={testID}>
-      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 32,
+        }}
+      >
         <ChangeRequestBoard role={role} testID={role ? `change-requests-${role}` : undefined} />
       </RefreshScrollView>
     </StackScreen>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AuthMessagesCard, OptOutReasonCard } from '@/components/comm-preference';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
@@ -68,7 +69,15 @@ export function MailPreferenceScreen() {
       </Text>
     </YStack>
   ) : (
-    <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
+    <RefreshScrollView
+      flex={1}
+      contentContainerStyle={{
+        padding: 16,
+        paddingHorizontal: spacing.screen,
+        gap: 16,
+        paddingBottom: 32,
+      }}
+    >
       <Text fontSize={14} color="$muted">
         {t('mailPreference.subtitle', { vars: { email: preference.email } })}
       </Text>
@@ -107,7 +116,12 @@ export function MailPreferenceScreen() {
   );
 
   const addEmail = (
-    <YStack testID="mail-preference-no-email" padding={16} gap={12}>
+    <YStack
+      testID="mail-preference-no-email"
+      paddingVertical={16}
+      paddingHorizontal={spacing.screen}
+      gap={12}
+    >
       <Text fontSize={14} color="$muted">
         {t('mweb.profile.addEmailHint')}
       </Text>

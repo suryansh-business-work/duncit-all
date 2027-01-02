@@ -27,7 +27,7 @@ export default function VenueRequestsPage() {
   const tabs = useTabParam({ items, fallback: 'bookings' });
 
   return (
-    <Stack spacing={2} sx={{ p: 2 }} data-testid="venue-requests-page">
+    <Stack spacing={2} data-testid="venue-requests-page">
       <StudioPageHeader icon={<EventAvailableRoundedIcon fontSize="small" />} title={t('venuePricing.requests.title')} />
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         {t('venuePricing.requests.subtitle')}

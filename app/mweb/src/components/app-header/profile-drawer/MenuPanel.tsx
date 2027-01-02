@@ -1,6 +1,7 @@
 import { Box } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { DuncitRoundButton } from '@duncit/buttons';
+import { spacing } from '@duncit/auth-tokens';
 import { useNavigate } from 'react-router';
 import { useStudioMode } from '../../../StudioModeContext';
 import { useAutoPodCounts } from '../../../hooks/useAutoPodCounts';
@@ -76,7 +77,7 @@ export default function MenuPanel({
       data-testid="menu-panel"
       sx={{ display: 'flex', flexDirection: 'column', minHeight: '100%' }}
     >
-      <Box sx={{ px: 2, py: 1, display: 'flex', justifyContent: 'flex-end' }}>
+      <Box sx={{ px: `${spacing.screen}px`, py: 1, display: 'flex', justifyContent: 'flex-end' }}>
         <DuncitRoundButton
           data-testid="menu-close"
           tone="paper"

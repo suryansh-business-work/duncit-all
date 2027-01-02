@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { ScrollView, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import type { PodIdeaDetail } from '@/hooks/usePodIdeas';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -27,7 +28,7 @@ export function IdeaDetailsBody({ idea, myId, onToggleLike, onDeleteComment }: R
   const initial = (author?.first_name?.[0] ?? author?.full_name?.[0] ?? 'U').toUpperCase();
 
   return (
-    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16 }}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: spacing.screen }}>
       <XStack gap={10} alignItems="center" paddingBottom={12}>
         <YStack
           width={40}

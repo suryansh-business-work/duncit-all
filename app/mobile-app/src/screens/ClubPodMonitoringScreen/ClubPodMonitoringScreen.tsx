@@ -1,5 +1,6 @@
 import { Fragment, useMemo, useState } from 'react';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { PodAuditLog } from '@duncit/utils';
 
 import { Field } from '@/components/Field';
@@ -38,7 +39,7 @@ export function ClubPodMonitoringScreen() {
   return (
     <StackScreen header title={t('mweb.meta.clubMonitoring.title')} testID="club-monitoring-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={20} padding={16} paddingBottom={48}>
+        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <Field label={searchLabel} testID="club-monitoring-search">
             <XStack>
               <SearchPill

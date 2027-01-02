@@ -3,6 +3,7 @@ import type { ScrollView } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { FOOD_ORDER_STATUS_KEYS, buildFoodOrderTimeline, type VenueFoodOrder } from '@duncit/utils';
 
 import { RazorpayWebView } from '@/components/checkout/RazorpayWebView';
@@ -100,7 +101,12 @@ export function VenueFoodOrderScreen() {
       <RefreshScrollView
         ref={scroll}
         flex={1}
-        contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 16,
+          paddingBottom: 32,
+        }}
       >
         <SurfaceCard gap={4} testID="food-order-head">
           <Text role="heading" fontSize={18} fontWeight="700" color="$color">
@@ -163,7 +169,7 @@ export function VenueFoodOrderScreen() {
     );
   } else {
     body = (
-      <YStack flex={1} padding={16} gap={16}>
+      <YStack flex={1} paddingVertical={16} paddingHorizontal={spacing.screen} gap={16}>
         <EmptyState
           testID="food-order-missing"
           icon="receipt-long"

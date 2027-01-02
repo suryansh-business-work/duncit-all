@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
 import { VenueSwitcher } from '@/components/studio';
@@ -48,7 +49,7 @@ export function VenuePricingScreen() {
   return (
     <StackScreen title={t('availability.pricingModule.title')} testID="venue-pricing-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={20} padding={16} paddingBottom={48}>
+        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {isLoading || pricingState.isLoading ? (
             <Spinner
               role="progressbar"

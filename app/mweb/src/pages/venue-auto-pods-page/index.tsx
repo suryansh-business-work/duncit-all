@@ -57,7 +57,7 @@ export default function VenueAutoPodsPage({ locationId }: Readonly<Props>) {
   const earnings = useAutoPodEarnings();
 
   return (
-    <Stack data-testid="venue-auto-pods-page" spacing={2.5} sx={{ p: 2, pb: 4 }}>
+    <Stack data-testid="venue-auto-pods-page" spacing={2.5} sx={{ pb: 4 }}>
       <StudioPageHeader title={queue.labels.venueTitle} info={t('studioMenu.info.venueAutoPods')} />
 
       <AutoPodVenuePicker value={venue} onChange={(next) => next && selectVenue(next.id)} labels={queue.labels} />

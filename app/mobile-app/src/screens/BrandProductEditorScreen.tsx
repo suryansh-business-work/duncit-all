@@ -1,6 +1,7 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { ProductReviews } from '@/components/brand-products/detail/ProductReviews';
 import { ListingForm } from '@/components/brand-products/editor/ListingForm';
@@ -66,7 +67,7 @@ export function BrandProductEditorScreen() {
       testID="brand-product-editor-screen"
     >
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack padding={16} paddingBottom={48}>
+        <YStack paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <EditorForm brandId={brandId} product={null} />
         </YStack>
       </RefreshScrollView>

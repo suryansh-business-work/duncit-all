@@ -157,9 +157,9 @@ describe('PodHistoryDetailsPage — states', () => {
     expect(h.stateOptions.at(-1)).toEqual(expect.objectContaining({ skip: true, variables: { pod_doc_id: '' } }));
   });
 
-  it('titles the page with the pod, passes the attempt state down and goes back to the list', () => {
+  it('titles the page as the booking, passes the attempt state down and goes back to the list', () => {
     renderPage();
-    expect(screen.getByTestId('pod-history-details-title')).toHaveTextContent('Sunday Hike');
+    expect(screen.getByTestId('pod-history-details-title')).toHaveTextContent('Your booking');
     expect(h.stateOptions.at(-1)).toEqual(expect.objectContaining({ skip: false, variables: { pod_doc_id: 'pod-doc-1' } }));
     const details = screen.getByTestId('details-stub');
     expect(details).toHaveAttribute('data-item', 'm1');
@@ -167,7 +167,7 @@ describe('PodHistoryDetailsPage — states', () => {
     expect(details).toHaveAttribute('data-cancel-maxed', 'false');
     expect(details).toHaveAttribute('data-cancelling', 'true');
 
-    click('Back to pod history');
+    click('Go back');
     expect(screen.getByTestId('history-list-route')).toBeInTheDocument();
   });
 
@@ -291,10 +291,10 @@ describe('PodHistoryDetailsPage — rejoin', () => {
 });
 
 describe('PodHistoryDetailsPage — a record whose pod is gone', () => {
-  it('falls back to the generic title and sends nothing for any action', async () => {
+  it('keeps the booking title and sends nothing for any action', async () => {
     h.memberships = { loading: false, data: { myPodMemberships: [{ id: 'm1', seats: null, pod: null }] } };
     renderPage();
-    expect(screen.getByTestId('pod-history-details-title')).toHaveTextContent('Pod details');
+    expect(screen.getByTestId('pod-history-details-title')).toHaveTextContent('Your booking');
 
     click('open-backout');
     expect(screen.getByTestId('backout-dialog')).toHaveAttribute('data-seats', '1');

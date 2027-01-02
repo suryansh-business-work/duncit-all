@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { HealthBreakdown, HealthMeter } from '@/components/health';
 import { StackScreen } from '@/components/StackScreen';
@@ -31,7 +32,10 @@ export function AccountHealthScreen() {
     );
   } else if (health) {
     body = (
-      <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 20 }}>
+      <RefreshScrollView
+        flex={1}
+        contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 20 }}
+      >
         <YStack alignItems="center">
           <HealthMeter
             score={health.total_score}

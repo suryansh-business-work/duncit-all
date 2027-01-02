@@ -25,6 +25,7 @@ export const VENUES_EXPLORE = gql`
       cover_image_url
       gallery
       city
+      state
       locality
       amenities
       pod_count
@@ -103,8 +104,10 @@ export default function VenuesPage({ locationId, superCategorySlug }: Readonly<P
   return (
     <Stack
       data-testid="venues-page"
-      spacing={1.5}
-      sx={{ width: '100%', p: { xs: 1.5, sm: 2 }, pb: { xs: 10, sm: 8 } }}
+      spacing={2}
+      // Flex gap, so the screen-reader title out of the flow pushes nothing down.
+      useFlexGap
+      sx={{ width: '100%', pb: { xs: 10, sm: 8 } }}
     >
       {/* No visible title: the coral Venues tab already names the page, as on the
           native Venues tab (rule 27). The h1 is for screen readers only. */}

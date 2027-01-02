@@ -99,7 +99,7 @@ export default function LeaderboardPage() {
   }
 
   return (
-    <Box data-testid="leaderboard-page" sx={{ p: 2 }}>
+    <Box data-testid="leaderboard-page">
       <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
         <Typography component="h1" data-testid="leaderboard-page-title" sx={{ fontSize: 20, fontWeight: 600 }}>
           {t('mweb.leaderboard.title')}

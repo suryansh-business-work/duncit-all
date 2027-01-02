@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { companyDetails, grievanceOfficerDetails } from '@duncit/i18n';
+import { spacing } from '@duncit/auth-tokens';
 import { Text } from 'tamagui';
 import {
   grievanceDraftFromUser,
@@ -61,7 +62,14 @@ export function GrievanceScreen() {
 
   return (
     <StackScreen title={t('grievance.title')} testID="grievance-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 24 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 16,
+          paddingBottom: 24,
+        }}
+      >
         {sent ? (
           <SurfaceCard testID="grievance-sent" gap={6}>
             <Text fontSize={16} fontWeight="600" color="$color">

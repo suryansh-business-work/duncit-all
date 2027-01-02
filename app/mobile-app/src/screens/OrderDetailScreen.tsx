@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { buildDetailedOrderTimeline, orderSupportDraft } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -137,7 +138,11 @@ export function OrderDetailScreen() {
     <StackScreen title={t('mweb.orderDetail.title')} testID="order-detail-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>
           {notice ? (

@@ -2,6 +2,7 @@ import type { RouteProp } from '@react-navigation/native';
 import { useRoute } from '@react-navigation/native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { CHALLENGE_STATUS_KEYS, isChallengeFinished, parseJsonObject } from '@duncit/utils';
 
 import { LoadingIndicator } from '@/components/LoadingIndicator';
@@ -156,7 +157,13 @@ export function ChallengeArenaScreen() {
       title={challenge?.name ?? t('mweb.challenge.arenaTitle')}
       testID="challenge-arena-screen"
     >
-      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 40,
+        }}
+      >
         {scan ? (
           <YStack marginBottom={16}>
             <NoticeCard tone={scan.tone} title={scan.message} testID="challenge-checkpoint-scan" />

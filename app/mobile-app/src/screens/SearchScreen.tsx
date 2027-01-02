@@ -3,6 +3,7 @@ import type { TextInput } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
 import { SearchPill } from '@/components/pod-list/SearchPill';
@@ -60,7 +61,7 @@ export function SearchScreen() {
 
   return (
     <StackScreen title={t('mweb.common.search')} testID="search-screen">
-      <XStack paddingHorizontal={16} paddingTop={4}>
+      <XStack paddingHorizontal={spacing.screen} paddingTop={4}>
         <SearchPill
           inputRef={inputRef}
           testID="search-input"
@@ -76,7 +77,13 @@ export function SearchScreen() {
       <SearchSuggestions suggestions={showSuggest ? suggestions : []} onPick={pickSuggestion} />
 
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack padding={16} paddingTop={20} gap={20} paddingBottom={40}>
+        <YStack
+          paddingVertical={16}
+          paddingHorizontal={spacing.screen}
+          paddingTop={20}
+          gap={20}
+          paddingBottom={40}
+        >
           {active ? (
             <SearchResults
               happening={happening}

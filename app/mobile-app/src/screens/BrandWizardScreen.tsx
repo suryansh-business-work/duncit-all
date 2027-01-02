@@ -1,6 +1,7 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { BrandWizardForm } from '@/components/brand-wizard/BrandWizardForm';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
@@ -26,7 +27,7 @@ function WizardPage({ id, step }: Readonly<{ id: string | null; step: string | u
   return (
     <StackScreen title={title} testID="brand-wizard-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {error ? (
             <LoadErrorNotice testID="brand-wizard-load-error" message={error} onRetry={reload} />
           ) : null}

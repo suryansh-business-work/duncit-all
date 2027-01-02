@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import {
   CheckoutSuccess,
@@ -29,7 +30,7 @@ export function CheckoutScreen() {
     checkoutBody = <TipsLoader testID="checkout-loading" />;
   } else if (breakup) {
     checkoutBody = payment ? (
-      <RefreshScrollView contentContainerStyle={{ padding: 16 }}>
+      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen }}>
         <CheckoutSuccess
           payment={payment}
           pod={pod}

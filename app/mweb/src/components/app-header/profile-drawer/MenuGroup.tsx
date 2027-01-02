@@ -1,4 +1,5 @@
 import { Children, Fragment, isValidElement, type ReactNode } from 'react';
+import { spacing } from '@duncit/auth-tokens';
 import { Box, Divider } from '@mui/material';
 import SectionHeader from '../../SectionHeader';
 import { SURFACE_SX } from '../../../theme';
@@ -17,7 +18,7 @@ export default function MenuGroup({
   const rows = Children.toArray(children).filter(isValidElement);
   const sectionTestId = testId ? `${testId}-header` : undefined;
   return (
-    <Box sx={{ px: 2, pb: 1.5 }}>
+    <Box sx={{ px: `${spacing.screen}px`, pb: 1.5 }}>
       {title ? (
         <Box sx={{ mb: 1 }}>
           <SectionHeader title={title} testId={sectionTestId} />

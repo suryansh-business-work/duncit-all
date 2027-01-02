@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { HealthBreakdown, HealthMeter } from '@/components/health';
 import { StackScreen } from '@/components/StackScreen';
@@ -39,7 +40,10 @@ export function VenueHealthScreen() {
     );
   } else if (health) {
     body = (
-      <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 24 }}>
+      <RefreshScrollView
+        flex={1}
+        contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 24 }}
+      >
         <SurfaceCard alignItems="center" padding={24}>
           <HealthMeter
             score={health.total_score}

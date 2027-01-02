@@ -46,7 +46,7 @@ export default function HostAutoPodsPage({ locationId }: Readonly<Props>) {
   const earnings = useAutoPodEarnings();
 
   return (
-    <Stack data-testid="host-auto-pods-screen" spacing={2} sx={{ p: 2, pb: 4 }}>
+    <Stack data-testid="host-auto-pods-screen" spacing={2} sx={{ pb: 4 }}>
       <StudioPageHeader title={queue.labels.hostTitle} info={t('studioMenu.info.hostAutoPods')} />
 
       <AutoPodLocationBar locationId={locationId} cityLabel={cityLabel} labels={queue.labels} />

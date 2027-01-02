@@ -25,7 +25,8 @@ function SyncOutcome({ result }: Readonly<{ result: BrandPickupSync }>) {
   return (
     <Alert severity="success" data-testid="brand-warehouses-synced">
       {t('mweb.brandWarehouses.synced')}
-      {result.adopted > 0 && ` ${t('mweb.brandWarehouses.adopted', { count: result.adopted, vars: { count: result.adopted } })}`}
+      {result.adopted > 0 &&
+        ` ${t('mweb.brandWarehouses.adopted', { count: result.adopted, vars: { count: result.adopted } })}`}
     </Alert>
   );
 }
@@ -76,7 +77,7 @@ export default function BrandWarehousesPage() {
   }
 
   return (
-    <Stack spacing={2.5} sx={{ p: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-warehouses-page">
+    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-warehouses-page">
       <StudioPageHeader icon={<WarehouseRoundedIcon fontSize="small" />} title={t('mweb.studioOptions.brandWarehouses')} />
       {desk.brands.length > 1 && (
         <TextField

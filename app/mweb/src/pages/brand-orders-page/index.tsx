@@ -12,6 +12,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import BrandOrderCard from './BrandOrderCard';
 import BrandOrdersFilters from './BrandOrdersFilters';
 import { BRAND_ORDERS_TABLE } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** The URL of one view — only what differs from the default is written. */
 function viewParams(status: string, q: string, page: number): URLSearchParams {
@@ -81,7 +82,7 @@ export default function BrandOrdersPage() {
     const pages = brandOrdersPageCount(table?.total ?? 0, table?.page_size);
     body = (
       <>
-        <Stack component="ul" data-testid="brand-orders-list" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+        <Stack component="ul" data-testid="brand-orders-list" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }}>
           {rows.map((order) => (
             <BrandOrderCard key={order.id} order={order} />
           ))}
@@ -106,7 +107,7 @@ export default function BrandOrdersPage() {
   }
 
   return (
-    <Stack spacing={2.5} sx={{ p: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-orders-page">
+    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-orders-page">
       <StudioPageHeader icon={<LocalShippingRoundedIcon fontSize="small" />} title={t('mweb.studioOptions.brandOrders')} />
       <BrandOrdersFilters search={search} status={status} onSearch={setSearch} onStatus={(next) => setView(next, 1)} />
       {body}

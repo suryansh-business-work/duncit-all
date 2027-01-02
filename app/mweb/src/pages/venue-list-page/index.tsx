@@ -76,7 +76,7 @@ export default function VenueListPage() {
   }
 
   return (
-    <Stack spacing={2.5} sx={{ p: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="venue-list-page">
+    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="venue-list-page">
       <StudioPageHeader
         icon={<StoreRoundedIcon fontSize="small" />}
         title={t('mweb.studioOptions.yourVenues')}

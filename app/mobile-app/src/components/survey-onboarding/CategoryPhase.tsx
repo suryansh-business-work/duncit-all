@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -126,7 +127,12 @@ export function CategoryPhase({
   const initialLoad = supersLoading && supers.length === 0;
   return (
     <RefreshScrollView
-      contentContainerStyle={{ padding: 16, paddingBottom: bottomInset + 16, gap: 16 }}
+      contentContainerStyle={{
+        padding: 16,
+        paddingHorizontal: spacing.screen,
+        paddingBottom: bottomInset + 16,
+        gap: 16,
+      }}
     >
       {initialLoad ? <LoadingIndicator testID="category-loading" /> : null}
       {initialLoad ? null : group('Super Category *', 'super_category_id', supers)}

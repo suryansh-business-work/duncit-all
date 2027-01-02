@@ -1,5 +1,6 @@
 import { Box, ButtonBase, Link, Typography } from '@mui/material';
 import { FEATURED_QUICK_ACCESS, type ProfileMenuKey } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 import { RADIUS, SURFACE_SX } from '../../../theme';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { profileIcon } from './profileIcons';
@@ -123,7 +124,7 @@ interface Props {
 export default function QuickActionGrid({ tiles, badgeCounts, onEdit, onNavigate }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Box component="section" aria-labelledby="sidebar-quick-title" sx={{ px: 2, pb: 2 }}>
+    <Box component="section" aria-labelledby="sidebar-quick-title" sx={{ px: `${spacing.screen}px`, pb: 2 }}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.25 }}>
         <Typography id="sidebar-quick-title" component="h2" sx={{ fontSize: 16, fontWeight: 700 }}>
           {t('mweb.sidebar.quickAccess')}

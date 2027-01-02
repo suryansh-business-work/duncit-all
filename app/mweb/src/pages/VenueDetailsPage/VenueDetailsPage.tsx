@@ -64,7 +64,8 @@ export default function VenueDetailsPage() {
 
   if (error) {
     return (
-      <Stack spacing={2} sx={{ py: 2 }} data-testid="venue-details-error">
+      <Stack spacing={2} data-testid="venue-details-error">
+        <PageHeader testId="venue-details-header" title={t('mweb.nav.venues')} onBack={() => navigate(-1)} />
         <EmptyState
           testId="venue-details-load-failed"
           icon={<ErrorOutlineIcon />}
@@ -81,7 +82,7 @@ export default function VenueDetailsPage() {
 
   if (!venue) {
     return (
-      <Stack spacing={2} sx={{ py: 2 }} data-testid="venue-details-missing">
+      <Stack spacing={2} data-testid="venue-details-missing">
         <PageHeader testId="venue-details-header" title={t('mweb.venueDetailsPage.venueNotFound')} onBack={() => navigate(-1)} />
         <EmptyState
           testId="venue-details-empty"

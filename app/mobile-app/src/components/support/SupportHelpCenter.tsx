@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { Skeleton } from '@/components/Skeleton';
@@ -49,7 +50,14 @@ export function SupportHelpCenter() {
 
   return (
     <>
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 24, paddingBottom: 28 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 24,
+          paddingBottom: 28,
+        }}
+      >
         <YStack gap={16}>
           <TwoToneHeading
             testID="support-hero-title"

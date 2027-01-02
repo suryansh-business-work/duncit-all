@@ -1,5 +1,6 @@
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
@@ -28,7 +29,7 @@ export function ClubWhatsappScreen() {
   return (
     <StackScreen title={t('directory.clubs.tabWhatsapp')} testID="club-whatsapp-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <WhatsappSettingsCard state={settings} />
           {/* A save re-reads the preview, as the MUI panel refetches it. */}
           <WhatsappPreviewCard

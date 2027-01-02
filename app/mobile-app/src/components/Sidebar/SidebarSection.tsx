@@ -2,6 +2,7 @@ import { Children, Fragment, isValidElement, useState, type ReactNode } from 're
 import { LayoutAnimation } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Separator, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -51,7 +52,7 @@ export function SidebarSection({
   const shown = open ? null : teaser;
 
   return (
-    <YStack paddingHorizontal={16} paddingBottom={12}>
+    <YStack paddingHorizontal={spacing.screen} paddingBottom={12}>
       <SurfaceCard padding={0} overflow="hidden" testID={`sidebar-section-${id}`}>
         <XStack
           testID={`sidebar-section-${id}-toggle`}

@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { CheckoutSuccess } from '@/components/checkout';
 import { StackScreen } from '@/components/StackScreen';
@@ -59,7 +60,7 @@ export function FreeJoinSuccessScreen() {
     );
   } else {
     body = (
-      <RefreshScrollView contentContainerStyle={{ padding: 16 }}>
+      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen }}>
         <CheckoutSuccess
           payment={null}
           pod={pod}

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
@@ -24,7 +25,11 @@ function EntryFrame({
       <RefreshScrollView
         flex={1}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 32,
+        }}
       >
         <YStack gap={24}>{children}</YStack>
       </RefreshScrollView>

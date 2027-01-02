@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AppBackground } from '@/components/AppBackground';
 import { useGoBack } from '@/hooks/useGoBack';
@@ -33,7 +34,7 @@ export function PlaceholderScreen({
     <YStack flex={1} testID="placeholder-screen">
       <AppBackground />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-        <XStack alignItems="center" gap={12} paddingHorizontal={16} paddingVertical={8}>
+        <XStack alignItems="center" gap={12} paddingHorizontal={spacing.screen} paddingVertical={8}>
           <XStack
             testID="placeholder-back"
             role="button"

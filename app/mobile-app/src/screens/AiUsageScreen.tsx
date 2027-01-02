@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AiUsagePanel, AiUsageRequestDialog } from '@/components/ai-usage';
 import { DuncitButton } from '@/components/DuncitButton';
@@ -23,7 +24,12 @@ export function AiUsageScreen() {
     <StackScreen title={t('aiLimits.page.title')} testID="ai-usage-page">
       <RefreshScrollView
         flex={1}
-        contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 16,
+          paddingBottom: 32,
+        }}
       >
         <Text fontSize={14} color="$muted">
           {t('aiLimits.page.subtitle')}

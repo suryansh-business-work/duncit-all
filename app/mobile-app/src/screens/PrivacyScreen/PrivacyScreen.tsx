@@ -1,4 +1,5 @@
 import { ScrollView } from 'react-native';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -13,7 +14,14 @@ export function PrivacyScreen() {
   const { t } = useTranslation();
   return (
     <StackScreen title={t('privacy.page.title')} testID="privacy-page">
-      <ScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
+      <ScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 16,
+          paddingBottom: 32,
+        }}
+      >
         <TrackingChoicesCard />
         <DataExportCard />
       </ScrollView>

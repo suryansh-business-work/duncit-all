@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { PillTabs, type PillTab } from '@/components/PillTabs';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -56,7 +57,9 @@ export function VenueEventRequestsScreen() {
         ariaLabel={t('availability.eventInbox.tabsLabel')}
         testIDPrefix="venue-event-requests-tab"
       />
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
+      <RefreshScrollView
+        contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 16 }}
+      >
         {tab === 'bookings' && (
           <SlotRequestQueue
             onDecided={() => undefined}

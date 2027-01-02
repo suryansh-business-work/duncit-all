@@ -38,6 +38,8 @@ export function HeaderLocationRow({ onOpen, flat = false }: Readonly<Props>) {
       gap={6}
       height={40}
       paddingHorizontal={flat ? 0 : 12}
+      // The pin glyph has air inside its box: pull it back so its ink sits on the gutter.
+      marginLeft={flat ? -4 : 0}
       minWidth={0}
       flexShrink={1}
       borderRadius={999}

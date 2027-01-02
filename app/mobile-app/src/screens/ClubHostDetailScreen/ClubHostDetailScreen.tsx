@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { hostEngagementValuesOf } from '@duncit/forms/schemas';
 
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -41,7 +42,7 @@ export function ClubHostDetailScreen() {
   return (
     <StackScreen title={host?.name ?? t('clubAdmin.hosts.hostsAction')} testID="club-host-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {detail.isLoading && !host ? (
             <Spinner
               role="progressbar"

@@ -1,4 +1,5 @@
 import { XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { Skeleton, useLoadingRegion } from '@/components/Skeleton';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -28,7 +29,7 @@ function TileSkeleton() {
 
 function CardSkeleton() {
   return (
-    <YStack paddingHorizontal={16} paddingBottom={12}>
+    <YStack paddingHorizontal={spacing.screen} paddingBottom={12}>
       <SurfaceCard flexDirection="row" alignItems="center" gap={12}>
         <Skeleton width={44} height={44} radius={22} />
         <YStack flex={1} gap={6}>
@@ -42,7 +43,7 @@ function CardSkeleton() {
 
 function ListSkeleton() {
   return (
-    <YStack paddingHorizontal={16} paddingBottom={12} gap={8}>
+    <YStack paddingHorizontal={spacing.screen} paddingBottom={12} gap={8}>
       <Skeleton width="35%" height={16} />
       <SurfaceCard paddingVertical={0}>
         {LIST_ROWS.map((row) => (
@@ -66,7 +67,7 @@ export function SidebarSkeleton() {
   const region = useLoadingRegion();
   return (
     <YStack testID="sidebar-skeleton" {...region}>
-      <YStack paddingHorizontal={16} paddingBottom={12}>
+      <YStack paddingHorizontal={spacing.screen} paddingBottom={12}>
         <SurfaceCard flexDirection="row" alignItems="center" gap={14}>
           <Skeleton width={52} height={52} radius={26} />
           <YStack flex={1} gap={6}>
@@ -90,7 +91,7 @@ export function SidebarSkeleton() {
         ))}
       </XStack>
 
-      <YStack paddingHorizontal={16} paddingBottom={12}>
+      <YStack paddingHorizontal={spacing.screen} paddingBottom={12}>
         <Skeleton width="100%" height={132} radius={16} />
       </YStack>
 

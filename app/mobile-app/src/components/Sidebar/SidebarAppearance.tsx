@@ -1,6 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
-import { colorThemeDefaults, colorThemes } from '@duncit/auth-tokens';
+import { colorThemeDefaults, colorThemes, spacing } from '@duncit/auth-tokens';
 import { colorModeName, colorThemeName } from '@duncit/i18n';
 import { colorThemePalettes, type ColorModePreference } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -39,7 +39,7 @@ export function SidebarAppearance() {
   const setTheme = useThemeStore((s) => s.setTheme);
 
   return (
-    <YStack testID="sidebar-appearance" paddingHorizontal={16} paddingTop={12}>
+    <YStack testID="sidebar-appearance" paddingHorizontal={spacing.screen} paddingTop={12}>
       <SurfaceCard gap={12}>
         <XStack alignItems="center" gap={8}>
           <MaterialIcons name="palette" size={22} color={accent} />

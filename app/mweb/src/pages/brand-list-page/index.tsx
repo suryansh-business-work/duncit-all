@@ -20,6 +20,7 @@ import DeletionRequestDialog from './deletion-request/DeletionRequestDialog';
 import type { BrandDeletionTarget } from './deletion-request/useCatalogDeletionRequest';
 import type { BrandListRow } from './queries';
 import { useBrandList } from './useBrandList';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Brand Studio → Your Brands (/products/brands): the partner's brands with
@@ -52,7 +53,7 @@ export default function BrandListPage() {
   };
 
   return (
-    <Stack spacing={2.5} sx={{ p: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-list-page">
+    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-list-page">
       <StudioPageHeader
         icon={<StorefrontRoundedIcon fontSize="small" />}
         title={t('mweb.studioOptions.yourBrands')}
@@ -74,7 +75,9 @@ export default function BrandListPage() {
         onRetry={desk.retry}
         testId="brand-list"
       >
-        <Box component="ul" data-testid="brand-list-rows" sx={{ ...SURFACE_SX, overflow: 'hidden', listStyle: 'none', m: 0, p: 0 }}>
+        <Box component="ul" data-testid="brand-list-rows" sx={{ ...SURFACE_SX, overflow: 'hidden', listStyle: 'none', m: 0, p: 0,
+            ...RISE_CHILDREN_SX,
+          }}>
           {desk.rows.map((brand, index) => (
             <Box component="li" key={brand.id}>
               {index > 0 && <Divider />}

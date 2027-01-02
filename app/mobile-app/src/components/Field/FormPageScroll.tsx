@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { spacing } from '@duncit/auth-tokens';
 import { View } from 'react-native';
 
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -25,7 +26,11 @@ export function FormPageScroll({ children, registry }: Readonly<Props>) {
     <FieldErrorContext.Provider value={errors}>
       <RefreshScrollView
         ref={errors.attach}
-        contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 32,
+        }}
       >
         {/* What scrolls, as one view the errors are measured against. Never
             flattened away, or Android would have nothing to measure. */}

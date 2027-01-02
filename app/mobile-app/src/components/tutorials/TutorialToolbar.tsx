@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ScrollView } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import type { TutorialFilters } from '@duncit/utils';
 
@@ -113,7 +114,7 @@ export function TutorialToolbar({ filters, topics, searchOpen, onChange }: Reado
           horizontal
           showsHorizontalScrollIndicator={false}
           style={{ flexGrow: 0 }}
-          contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}
+          contentContainerStyle={{ gap: 8, paddingHorizontal: spacing.screen }}
         >
           <XStack gap={8} role="group" aria-label={t('mweb.tutorials.topicsLabel')}>
             <TopicChip

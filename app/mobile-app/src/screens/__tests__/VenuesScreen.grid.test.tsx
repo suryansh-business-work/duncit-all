@@ -101,28 +101,28 @@ describe('VenuesScreen grid', () => {
   });
 
   it('sits two cards to a row from the 600px breakpoint up, the banner spanning the row', async () => {
-    // 768 wide: (768 − 2 × 16 padding − 16 gap) / 2 = 360 per card.
+    // 768 wide: (768 − 2 × 15 screen gutter − 16 gap) / 2 = 361 per card.
     setWindowWidth(768);
     renderWithProviders(<VenuesScreen />);
     const first = await screen.findByTestId('venue-card-v1');
-    expect(cellOf(first)).toHaveStyle({ width: 360 });
-    expect(cellOf(screen.getByTestId('venue-card-v2'))).toHaveStyle({ width: 360 });
+    expect(cellOf(first)).toHaveStyle({ width: 361 });
+    expect(cellOf(screen.getByTestId('venue-card-v2'))).toHaveStyle({ width: 361 });
     // The sponsored banner woven in after the fourth venue still takes a full row.
     expect(cellOf(screen.getByTestId('ad-card-ad1'))).toHaveStyle({ width: '100%' });
   });
 
   it('switches to two columns exactly at 600px', async () => {
-    // (600 − 32 − 16) / 2 = 276.
+    // (600 − 30 − 16) / 2 = 277.
     setWindowWidth(600);
     renderWithProviders(<VenuesScreen />);
-    expect(cellOf(await screen.findByTestId('venue-card-v1'))).toHaveStyle({ width: 276 });
+    expect(cellOf(await screen.findByTestId('venue-card-v1'))).toHaveStyle({ width: 277 });
   });
 
   it('floors an odd half so two cards never overflow the row', async () => {
-    // (601 − 32 − 16) / 2 = 276.5 → 276.
+    // (601 − 30 − 16) / 2 = 277.5 → 277.
     setWindowWidth(601);
     renderWithProviders(<VenuesScreen />);
-    expect(cellOf(await screen.findByTestId('venue-card-v1'))).toHaveStyle({ width: 276 });
+    expect(cellOf(await screen.findByTestId('venue-card-v1'))).toHaveStyle({ width: 277 });
   });
 
   it('keeps one column just under the breakpoint', async () => {

@@ -3,7 +3,9 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { BrandActionsSheet } from '@/components/brand-list/BrandActionsSheet';
 import { BrandConfirmDialog } from '@/components/brand-list/BrandConfirmDialog';
 import { BrandRow } from '@/components/brand-list/BrandRow';
@@ -60,7 +62,11 @@ export function BrandListScreen() {
     <StackScreen title={t('partners.ecommBrandPage.yourBrands')} testID="brand-list-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>
           <XStack alignItems="center" gap={12}>
@@ -93,18 +99,16 @@ export function BrandListScreen() {
           >
             <SurfaceCard testID="brand-list-rows" padding={0} paddingVertical={4} overflow="hidden">
               {desk.rows.map((brand, index) => (
-                <YStack
-                  key={brand.id}
-                  borderTopWidth={index === 0 ? 0 : 1}
-                  borderColor="$borderColor"
-                >
-                  <BrandRow
-                    brand={brand}
-                    request={desk.deletionFor(brand.id)}
-                    onOpen={() => navigation.navigate('BrandDetails', { id: brand.id })}
-                    onMenu={() => setMenuFor(brand)}
-                  />
-                </YStack>
+                <RiseItem key={brand.id} index={index}>
+                  <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
+                    <BrandRow
+                      brand={brand}
+                      request={desk.deletionFor(brand.id)}
+                      onOpen={() => navigation.navigate('BrandDetails', { id: brand.id })}
+                      onMenu={() => setMenuFor(brand)}
+                    />
+                  </YStack>
+                </RiseItem>
               ))}
             </SurfaceCard>
             <DeskPager

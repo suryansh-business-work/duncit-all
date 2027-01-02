@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   HOST_POD_TABS,
   activeHostPodFilterCount,
@@ -139,7 +140,7 @@ export function HostPodsTabScreen({
   return (
     <StackScreen header title={title} testID={testID}>
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {createAtEnd ? null : createButton}
           {before}
           {tabs.length > 1 ? (

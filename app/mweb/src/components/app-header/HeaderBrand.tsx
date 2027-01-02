@@ -32,12 +32,14 @@ export default function HeaderBrand({ tagline }: Readonly<HeaderBrandProps>) {
   return (
     <Typography
       component="h1"
-      sx={{ mt: 1, fontSize: 14, fontWeight: 400, lineHeight: '20px', color: 'text.secondary', minWidth: 0 }}
+      sx={{ fontSize: 14, fontWeight: 400, lineHeight: '20px', color: 'text.secondary', minWidth: 0 }}
     >
       <ButtonBase
         data-testid="header-brand-tagline"
         onClick={goHome}
-        sx={{ font: 'inherit', color: 'inherit', textAlign: 'left', overflowWrap: 'anywhere', borderRadius: 1 }}
+        // 20px of layout, as native's line: the 24px hit area (the AA minimum) spills 2px each side,
+        // and the coarse-pointer 44px rule is kept off it.
+        sx={{ display: 'flex', minHeight: 24, my: '-2px', font: 'inherit', color: 'inherit', textAlign: 'left', overflowWrap: 'anywhere', borderRadius: 1 }}
       >
         {line}
       </ButtonBase>

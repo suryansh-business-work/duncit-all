@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { profilePostColumns } from '@duncit/utils';
 
 import { PostViewerSheet } from '@/components/profile/post-viewer/PostViewerSheet';
@@ -30,7 +31,7 @@ export function ProfilePostsGrid({
   const [active, setActive] = useState<ProfilePost | null>(null);
 
   return (
-    <YStack padding={16} paddingBottom={96}>
+    <YStack padding={16} paddingHorizontal={spacing.screen} paddingBottom={96}>
       {posts.length === 0 ? (
         <YStack testID="profile-no-posts" alignItems="center" gap={12} paddingVertical={28}>
           <YStack

@@ -5,6 +5,7 @@ import {
   ScrollView as RNScrollView,
 } from 'react-native';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import {
   TicketMessageBubble,
@@ -33,7 +34,7 @@ export const TicketThread = forwardRef<RNScrollView, Props>(function TicketThrea
       flex={1}
       onScroll={onScroll}
       scrollEventThrottle={64}
-      contentContainerStyle={{ padding: 16, gap: 10 }}
+      contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 10 }}
       onContentSizeChange={onContentSizeChange}
     >
       {messages.map((m, i) => (

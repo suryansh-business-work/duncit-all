@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -36,7 +37,12 @@ export function VenueSetupFrame({ title, hint, info, testID, children }: Readonl
     <StackScreen title={title} testID={testID} info={info}>
       <ScreenFooterProvider>
         <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-          <YStack gap={20} padding={16} paddingBottom={48}>
+          <YStack
+            gap={20}
+            paddingVertical={16}
+            paddingHorizontal={spacing.screen}
+            paddingBottom={48}
+          >
             <Text fontSize={13} color="$muted">
               {hint}
             </Text>

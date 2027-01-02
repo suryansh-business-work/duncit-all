@@ -1,3 +1,5 @@
+import { spacing } from '@duncit/auth-tokens';
+
 /**
  * The Home design standard's measurements — the approved redesign mockup
  * (scratchpad redesign/base.css + home.html, 4px grid) in one place, so every
@@ -14,7 +16,7 @@
  * - `tight` — between tiles in a rail, an icon and its label.
  */
 export const UI_SPACE = {
-  gutter: 16,
+  gutter: spacing.screen,
   section: 20,
   cluster: 12,
   inner: 12,
@@ -25,12 +27,12 @@ export const UI_SPACE = {
  * Home and the pod page: one more step of air than the rest of the app, all on
  * the 8px grid.
  *
- * - `gutter` the page's left/right inset.
+ * - `gutter` the page's left/right inset (`spacing.screen`, as everywhere).
  * - `section` between sections; `cluster` between rows of the top group.
  * - `title` between a section's title and its content, and between cards.
  */
 export const AIRY_SPACE = {
-  gutter: 24,
+  gutter: spacing.screen,
   section: 40,
   cluster: 24,
   title: 16,

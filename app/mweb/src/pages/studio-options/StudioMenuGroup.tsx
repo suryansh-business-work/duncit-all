@@ -43,9 +43,9 @@ export default function StudioMenuGroup({ id, title, rows, fold }: Readonly<Prop
       ))}
     </Box>
   );
-  if (title === null) return <Box sx={{ px: 2 }}>{card}</Box>;
+  if (title === null) return <Box>{card}</Box>;
   return (
-    <Box component="section" sx={{ px: 2 }}>
+    <Box component="section">
       <ButtonBase
         onClick={toggle}
         aria-label={fold?.label}

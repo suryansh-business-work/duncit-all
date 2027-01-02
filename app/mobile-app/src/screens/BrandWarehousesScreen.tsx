@@ -4,6 +4,7 @@ import { useNavigation, useRoute, type RouteProp } from '@react-navigation/nativ
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { ChoiceChip } from '@/components/brand-orders/ChoiceChip';
 import { DeskNotice } from '@/components/brand-studio/DeskNotice';
@@ -46,7 +47,11 @@ export function BrandWarehousesScreen() {
     <StackScreen title={t('mweb.studioOptions.brandWarehouses')} testID="brand-warehouses-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>
           {!routeBrandId && desk.brands.length > 1 ? (

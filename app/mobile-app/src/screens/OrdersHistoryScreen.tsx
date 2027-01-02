@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
 import {
@@ -80,26 +82,28 @@ export function OrdersHistoryScreen() {
     );
   } else {
     body = (
-      <YStack gap={16} padding={16}>
-        {orders.map((order) => (
-          <SurfaceCard key={order.id} gap={8} testID={`orders-history-order-${order.id}`}>
-            {order.pod?.pod_title ? (
-              <Text fontSize={12} fontWeight="600" color="$muted" numberOfLines={1}>
-                {order.pod.pod_title}
-              </Text>
-            ) : null}
-            <OrderCardHeader
-              order={order}
-              onOpen={() => navigation.navigate('OrderDetail', { orderId: order.id })}
-            />
-            <PodProductOrderItem order={order} />
-            <OrderReturnsSection
-              order={order}
-              returns={byOrder.get(order.id) ?? NO_RETURNS}
-              onReturn={setReturnOrder}
-              onCancelReturn={cancel.ask}
-            />
-          </SurfaceCard>
+      <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen}>
+        {orders.map((order, index) => (
+          <RiseItem key={order.id} index={index}>
+            <SurfaceCard gap={8} testID={`orders-history-order-${order.id}`}>
+              {order.pod?.pod_title ? (
+                <Text fontSize={12} fontWeight="600" color="$muted" numberOfLines={1}>
+                  {order.pod.pod_title}
+                </Text>
+              ) : null}
+              <OrderCardHeader
+                order={order}
+                onOpen={() => navigation.navigate('OrderDetail', { orderId: order.id })}
+              />
+              <PodProductOrderItem order={order} />
+              <OrderReturnsSection
+                order={order}
+                returns={byOrder.get(order.id) ?? NO_RETURNS}
+                onReturn={setReturnOrder}
+                onCancelReturn={cancel.ask}
+              />
+            </SurfaceCard>
+          </RiseItem>
         ))}
       </YStack>
     );

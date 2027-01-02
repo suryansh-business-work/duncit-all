@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { CheckoutSuccess, ProcessingOverlay, RazorpayWebView } from '@/components/checkout';
 import { ProductDetailSheet } from '@/components/details/ProductDetailSheet';
@@ -26,7 +27,7 @@ export function ProductCheckoutScreen() {
   let body: ReactNode;
   if (payment) {
     body = (
-      <RefreshScrollView contentContainerStyle={{ padding: 16 }}>
+      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen }}>
         <CheckoutSuccess
           payment={payment}
           onDownloadInvoice={() => downloadInvoice(payment.id, payment.invoice_no ?? 'invoice')}

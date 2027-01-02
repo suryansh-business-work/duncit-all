@@ -3,6 +3,7 @@ import { Linking } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { isBackoutMaxed } from '@duncit/utils';
 
 import { PodHistoryDetails, PodHistoryDialogs } from '@/components/pod-history';
@@ -27,6 +28,7 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
 import { TipsLoader } from '@/components/TipsLoader';
 import { useLegalUrls } from '@/hooks/useLegalUrls';
 
+const CONTENT = { padding: spacing.screen, paddingBottom: 32 };
 /** Pod History details — status, actions (pod details, backout, refund, invoice,
  * support), terms links and timeline. RN twin of mWeb's PodHistoryDetailsPage. */
 export function PodHistoryDetailsScreen() {
@@ -45,9 +47,7 @@ export function PodHistoryDetailsScreen() {
   const [backoutOpen, setBackoutOpen] = useState(false);
   const [rejoinOpen, setRejoinOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-
   const selected = items.find((item) => item.id === membershipId) ?? null;
-  const title = selected?.pod?.pod_title ?? t('mweb.podHistory.podDetailsTitle');
   const { orders: productOrders, isLoading: ordersLoading } = useProductOrders(selected?.pod?.id);
   // Attempts left, from the state the backout mutation itself guards on — the
   // button was offered on a pod that had none, and every press of it failed.
@@ -55,7 +55,6 @@ export function PodHistoryDetailsScreen() {
     selected?.pod?.id,
   );
   const backoutMaxed = isBackoutMaxed(backoutAttempts);
-
   // Both reads, every time — a backout changes the booking AND the attempts;
   // refetching only the memberships froze the attempt counter beside them.
   const refresh = async () => {
@@ -126,7 +125,7 @@ export function PodHistoryDetailsScreen() {
     );
   } else if (selected) {
     body = (
-      <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
+      <RefreshScrollView flex={1} contentContainerStyle={CONTENT}>
         <PodHistoryDetails
           item={selected}
           backoutMaxed={backoutMaxed}
@@ -163,6 +162,8 @@ export function PodHistoryDetailsScreen() {
           }
           onBackoutTerms={() => navigation.navigate('Policy', { slug: 'backout-terms' })}
           onGeneralTerms={() => Linking.openURL(termsUrl)}
+          onRate={() => navigation.navigate('PodFeedback', { podId: selected.pod?.id ?? '' })}
+          onPhotos={() => navigation.navigate('PodMedia', { podId: selected.pod?.id ?? '' })}
         />
       </RefreshScrollView>
     );
@@ -175,7 +176,7 @@ export function PodHistoryDetailsScreen() {
   }
 
   return (
-    <StackScreen title={title} testID="pod-history-details-screen">
+    <StackScreen title={t('mweb.podHistory.bookingTitle')} testID="pod-history-details-screen">
       {body}
 
       <PodHistoryDialogs

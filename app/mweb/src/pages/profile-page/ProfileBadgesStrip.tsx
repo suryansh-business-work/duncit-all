@@ -67,12 +67,12 @@ function StripBody({ loading, earned }: Readonly<StripBodyProps>) {
         <Stack
           key={row.badge.id}
           data-testid={`profile-badges-strip-badge-${row.badge.id}`}
-          spacing={0.75}
+          spacing={1}
           sx={{ alignItems: 'center', minWidth: 0 }}
         >
-          <BadgeArt src={row.badge.image_url} width={56} height={58} />
+          <BadgeArt src={row.badge.image_url} width={52} height={58} />
           <Typography
-            sx={{ fontSize: 11, fontWeight: 600, textAlign: 'center', lineHeight: 1.3 }}
+            sx={{ fontSize: 11, textAlign: 'center', lineHeight: 1.3 }}
           >
             {row.badge.title}
           </Typography>
@@ -101,14 +101,15 @@ export default function ProfileBadgesStrip() {
   const earned = sortBadgeProgress(data?.myBadgeProgress ?? []).filter((row) => row.achieved);
 
   return (
-    <Box data-testid="profile-badges-strip" sx={{ px: 1 }}>
+    <Box data-testid="profile-badges-strip">
       <Box sx={{ mb: 1.5 }}>
         <SectionHeader
           testId="profile-badges-strip-header"
           actionTestId="profile-badges-strip-view-all"
           title={t('mweb.profile.badges')}
-          actionLabel={t('mweb.badges.viewAll')}
+          actionLabel={t('mweb.podDetails.viewAll')}
           onAction={() => navigate('/badges')}
+          compact
         />
       </Box>
       <StripBody loading={loading && !data} earned={earned} />

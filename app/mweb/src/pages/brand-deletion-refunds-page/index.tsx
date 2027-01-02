@@ -34,7 +34,7 @@ export default function BrandDeletionRefundsPage() {
     extra: { brandId: brandId || null },
   });
   return (
-    <Stack spacing={2.5} sx={{ p: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-deletion-refunds-page">
+    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-deletion-refunds-page">
       <StudioPageHeader icon={<CurrencyRupeeRoundedIcon fontSize="small" />} title={t('mweb.studioOptions.deletionRefunds')} />
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>{t('partners.deletionRefunds.intro')}</Typography>
       <BrandPickerChips brands={brands} value={brandId} onChange={setBrandId} testId="deletion-refunds-brand" />

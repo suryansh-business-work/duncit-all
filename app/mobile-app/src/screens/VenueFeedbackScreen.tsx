@@ -1,5 +1,6 @@
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { VENUE_FEEDBACK_WINDOW_DAYS } from '@duncit/utils';
 
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -53,7 +54,14 @@ export function VenueFeedbackScreen() {
 
   return (
     <StackScreen title={t('venueFeedback.form.title')} testID="venue-feedback-screen">
-      <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
+      <RefreshScrollView
+        flex={1}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 32,
+        }}
+      >
         {body}
       </RefreshScrollView>
     </StackScreen>

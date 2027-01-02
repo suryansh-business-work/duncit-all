@@ -35,7 +35,7 @@ export default function HostPodChallengesPage() {
   const challenges = list.data?.podChallenges ?? [];
 
   return (
-    <Stack spacing={2.5} sx={{ p: 2, pb: 4 }} data-testid="host-pod-challenges-page">
+    <Stack spacing={2.5} sx={{ pb: 4 }} data-testid="host-pod-challenges-page">
       <PageBackHeader title={t('mweb.challenge.hostTitle')} backLabel={t('mweb.challenge.back')} />
       {(setup.loading || list.loading) && !config && <CircularProgress aria-label={t('mweb.challenge.loading')} />}
       {setup.error && <Alert severity="error">{setup.error.message}</Alert>}

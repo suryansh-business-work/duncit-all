@@ -1,5 +1,6 @@
 import { ScrollView } from 'react-native';
 import { Text, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import {
   LEADERBOARD_CATEGORIES,
@@ -67,7 +68,7 @@ export function LeaderboardCategoryTabs({
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }}
+      contentContainerStyle={{ paddingHorizontal: spacing.screen, gap: 8 }}
       role="tablist"
     >
       {LEADERBOARD_CATEGORIES.map((category) => (

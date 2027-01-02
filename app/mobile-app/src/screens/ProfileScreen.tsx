@@ -4,8 +4,8 @@ import { useNavigation, useRoute, type RouteProp } from '@react-navigation/nativ
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
-import { AppBackground } from '@/components/AppBackground';
 import { EmailVerificationSection } from '@/components/account';
 import { useGoBack } from '@/hooks/useGoBack';
 import { ProfileBadgesStrip } from '@/components/badges';
@@ -82,7 +82,7 @@ export function ProfileScreen() {
           <ProfileShortcuts me={me} onOpenHost={openHost} onOpenVenue={openVenue} />
           <YStack
             testID="profile-verify-anchor"
-            paddingHorizontal={16}
+            paddingHorizontal={spacing.screen}
             paddingTop={me.is_email_verified ? 0 : 24}
             onLayout={(e) => setVerifyY(e.nativeEvent.layout.y)}
           >
@@ -129,8 +129,7 @@ export function ProfileScreen() {
   );
 
   return (
-    <YStack flex={1} testID="profile-screen">
-      <AppBackground />
+    <YStack flex={1} testID="profile-screen" backgroundColor="$surface">
       {/* Pushed screen with no floating tab bar, so it owns both edges — the
           edge-to-edge window would otherwise clip the last row of the grid
           behind the Android navigation bar. */}

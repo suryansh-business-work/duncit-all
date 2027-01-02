@@ -105,7 +105,11 @@ function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<
       )}
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <Box sx={{ flex: 1, minWidth: 0, '& .MuiOutlinedInput-root': { borderRadius: 999, minHeight: 52, bgcolor: 'background.paper' } }}>
-          <StudioSearchField value={list.search} onChange={list.setSearch} />
+          <StudioSearchField
+            value={list.search}
+            onChange={list.setSearch}
+            copy={{ label: t('studioMenu.pods.searchLabel'), placeholder: t('studioMenu.pods.searchLabel'), clear: t('studioMenu.search.clear'), testId: 'studio-search' }}
+          />
         </Box>
         <IconButton
           aria-label={filterCount ? t('studioMenu.pods.filterCount', { vars: { count: filterCount } }) : t('studioMenu.pods.filter')}
@@ -150,7 +154,7 @@ function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<
 export default function HostPodsTabPage({ page, titleKey, testId, renderRow, before, createAtEnd = false }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%', py: 2 }} data-testid={testId}>
+    <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%', pb: 2 }} data-testid={testId}>
       <StudioPageHeader title={t(titleKey)} back />
       {createAtEnd ? null : <CreatePodButton testId={testId} variant="contained" />}
       <HostPodActionsBridge>

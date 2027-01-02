@@ -1,5 +1,6 @@
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { EmptyState } from '@/components/EmptyState';
 import { RefreshScrollView, useRefreshRegistration } from '@/components/PullToRefresh';
@@ -52,7 +53,12 @@ export function HostPageScreen() {
     body = (
       <RefreshScrollView
         flex={1}
-        contentContainerStyle={{ padding: 16, gap: 20, paddingBottom: 32 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 20,
+          paddingBottom: 32,
+        }}
       >
         {ownPage ? <OwnPublicPageNotice kind="HOST" /> : null}
         <HostPageHeader host={host} name={name} />

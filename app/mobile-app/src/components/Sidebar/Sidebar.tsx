@@ -3,6 +3,7 @@ import { StackActions, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AppBackground } from '@/components/AppBackground';
 import { useLogout } from '@/hooks/useLogout';
@@ -100,7 +101,7 @@ export function Sidebar({ onClose }: Readonly<{ onClose: () => void }>) {
     <YStack flex={1} testID="sidebar-panel">
       <AppBackground />
       <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
-        <XStack justifyContent="flex-end" paddingHorizontal={16} paddingVertical={8}>
+        <XStack justifyContent="flex-end" paddingHorizontal={spacing.screen} paddingVertical={8}>
           <XStack
             testID="sidebar-close"
             role="button"

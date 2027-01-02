@@ -1,4 +1,5 @@
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { ReturnDetailSheet } from '@/components/brand-returns/ReturnDetailSheet';
 import { ReturnRow } from '@/components/brand-returns/ReturnRow';
@@ -26,7 +27,11 @@ export function BrandReturnsScreen() {
     <StackScreen title={t('mweb.studioOptions.productReturns')} testID="brand-returns-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>
           <Text fontSize={13} color="$muted">

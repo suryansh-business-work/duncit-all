@@ -2,6 +2,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   buildCommPreferenceLabels,
   commChannelSummary,
@@ -59,7 +60,15 @@ export function CommPreferenceScreen() {
       </Text>
     </YStack>
   ) : (
-    <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}>
+    <RefreshScrollView
+      flex={1}
+      contentContainerStyle={{
+        padding: 16,
+        paddingHorizontal: spacing.screen,
+        gap: 12,
+        paddingBottom: 32,
+      }}
+    >
       <SurfaceCard padding={0} overflow="hidden">
         {COMM_CHANNELS.map((channel, index) => {
           const row = findCommChannel(state.preference?.channels, channel);
@@ -97,7 +106,12 @@ export function CommPreferenceScreen() {
       {/* Three placeholders, matching what is about to arrive — a spinner
           would collapse the screen and shove everything below it. */}
       {state.isLoading ? (
-        <YStack padding={16} gap={12} testID="comm-preference-loading">
+        <YStack
+          paddingVertical={16}
+          paddingHorizontal={spacing.screen}
+          gap={12}
+          testID="comm-preference-loading"
+        >
           <ListSkeleton count={3} />
         </YStack>
       ) : (

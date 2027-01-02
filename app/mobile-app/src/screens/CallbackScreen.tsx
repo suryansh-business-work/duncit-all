@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { Linking } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, TextArea, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { SUPPORT_FLAGS } from '@duncit/utils';
-
 import { AddContactButton } from '@/components/contact-change/AddContactButton';
 import { Field } from '@/components/Field';
 import { StackScreen } from '@/components/StackScreen';
@@ -108,7 +108,7 @@ function CallbackContent() {
 
   return (
     <StackScreen title={t('mweb.common.callbackRequest')} testID="callback-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
+      <RefreshScrollView contentContainerStyle={{ padding: spacing.screen, gap: 16 }}>
         <CallNowCard target={target} />
 
         <SurfaceCard gap={12}>

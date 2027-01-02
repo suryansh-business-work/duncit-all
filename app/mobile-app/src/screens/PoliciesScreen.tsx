@@ -2,6 +2,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { ListSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
@@ -26,7 +27,14 @@ export function PoliciesScreen() {
       {isLoading && policies.length === 0 ? (
         <ListSkeleton testID="policies-loading" count={5} />
       ) : (
-        <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 24 }}>
+        <RefreshScrollView
+          contentContainerStyle={{
+            padding: 16,
+            paddingHorizontal: spacing.screen,
+            gap: 12,
+            paddingBottom: 24,
+          }}
+        >
           {policies.length === 0 ? (
             <Text testID="policies-empty" textAlign="center" color="$muted" paddingVertical={40}>
               No policies available.

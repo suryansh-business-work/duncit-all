@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { AppImage } from '@/components/AppImage';
@@ -30,7 +31,7 @@ export function SurveyHeader({ title, onBack }: Readonly<Props>) {
           />
         </XStack>
       ) : null}
-      <XStack alignItems="center" gap={12} paddingHorizontal={16} paddingVertical={8}>
+      <XStack alignItems="center" gap={12} paddingHorizontal={spacing.screen} paddingVertical={8}>
         <XStack
           testID="onboarding-back"
           role="button"

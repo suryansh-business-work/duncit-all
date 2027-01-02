@@ -23,6 +23,7 @@ import { useStatusUpload } from '../../components/status-upload/StatusUploadProv
 import { PodDetailsSkeleton } from '../pod-details-page/queries';
 import BookingTermsCard from '../../components/booking-terms/BookingTermsCard';
 import ScheduleChangeCard from '../../components/booking-terms/ScheduleChangeCard';
+import DetailNotice from '../../components/DetailNotice';
 import PodCommerceSection from './PodCommerceSection';
 import { usePodRentalPicks } from '../pod-rent/usePodRentalPicks';
 import PodDetailsDialogs from './PodDetailsDialogs';
@@ -66,8 +67,8 @@ export default function PodDetailsPage() {
   // found.": the page reads as a deleted pod and hides the only thing that
   // would explain it. Report whichever query actually failed.
   const failure = slugResolution.error ?? error;
-  if (failure) return <Alert severity="error" data-testid="pod-details-error">{failure.message}</Alert>;
-  if (!pod) return <Alert severity="warning" data-testid="pod-details-not-found">{t('mweb.podDetails.notFound')}</Alert>;
+  if (failure) return <DetailNotice severity="error" message={failure.message} testId="pod-details-error" />;
+  if (!pod) return <DetailNotice severity="warning" message={t('mweb.podDetails.notFound')} testId="pod-details-not-found" />;
 
   const club = (data?.clusters ?? data?.clubs ?? []).find((c: any) => c.id === pod.club_id) ?? null;
   const clubCategoryCrumbs = categoryPath(data?.categories ?? [], club?.super_category_id, club?.category_id);
@@ -96,7 +97,7 @@ export default function PodDetailsPage() {
         // Out of the shell's own padding: the cover is edge to edge, the rest
         // sits on the 24px gutter.
         mt: -2,
-        mx: -2,
+        mx: -AIRY.gutter,
         px: AIRY.gutter,
         // Kept on the page, unlike the other surfaces: the shell already
         // reserves the bottom bar, but StickyPodActionPanel puts a second

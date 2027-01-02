@@ -3,6 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import {
   GIG_STUDIO_APP,
@@ -91,7 +92,12 @@ export function GigJobsScreen() {
       <RefreshScrollView
         flex={1}
         // The room under the list keeps its last card clear of the floating button.
-        contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: canPost ? 96 : 32 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 16,
+          paddingBottom: canPost ? 96 : 32,
+        }}
       >
         <GigFilters categories={categories} value={filter} onChange={onFilter} />
         {viewer && !viewer.is_freelancer ? <GigFreelancerBanner onJoin={toProfile} /> : null}

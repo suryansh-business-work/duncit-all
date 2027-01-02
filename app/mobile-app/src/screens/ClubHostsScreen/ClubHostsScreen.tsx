@@ -2,6 +2,7 @@ import { Fragment, useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { Field } from '@/components/Field';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -42,7 +43,7 @@ export function ClubHostsScreen() {
   return (
     <StackScreen title={t('clubAdmin.hosts.hostsAction')} testID="club-hosts-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={20} padding={16} paddingBottom={48}>
+        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <YStack gap={4}>
             <Text fontSize={12} fontWeight="600" color="$muted">
               {t('clubAdmin.hosts.eyebrow')}

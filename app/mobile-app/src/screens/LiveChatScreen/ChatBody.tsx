@@ -5,6 +5,7 @@ import {
   ScrollView as RNScrollView,
 } from 'react-native';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { ChatHistoryTop } from '@/components/chat/ChatHistoryTop';
 import { SupportChatBubble } from '@/components/support-chat/SupportChatBubble';
@@ -75,7 +76,7 @@ export const ChatBody = forwardRef<RNScrollView, Props>(function ChatBody(
       flex={1}
       onScroll={onScroll}
       scrollEventThrottle={64}
-      contentContainerStyle={{ padding: 16, gap: 10 }}
+      contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 10 }}
       onContentSizeChange={onContentSizeChange}
       maintainVisibleContentPosition={KEEP_POSITION}
     >

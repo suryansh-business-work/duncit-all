@@ -25,7 +25,7 @@ export default function VenueHealthPage() {
   });
 
   return (
-    <Stack spacing={3} sx={{ mx: { xs: -0.25, sm: 0 } }} data-testid="venue-health-page">
+    <Stack spacing={3} data-testid="venue-health-page">
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <DuncitRoundButton tone="paper" size="large" onClick={() => navigate(-1)} aria-label={t('mweb.common.back')} data-testid="venue-health-page-back">
           <ArrowBackRoundedIcon />

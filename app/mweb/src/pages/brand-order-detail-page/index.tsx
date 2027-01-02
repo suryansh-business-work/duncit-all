@@ -84,7 +84,7 @@ export default function BrandOrderDetailPage() {
   }
 
   return (
-    <Stack spacing={2} sx={{ p: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-order-detail-page">
+    <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-order-detail-page">
       <StudioPageHeader icon={<ReceiptLongRoundedIcon fontSize="small" />} title={t('mweb.brandOrders.detailTitle')} />
       {body}
     </Stack>

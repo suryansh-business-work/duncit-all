@@ -1,4 +1,5 @@
 import { Box, Skeleton, Stack, Typography, useTheme } from '@mui/material';
+import { spacing } from '@duncit/auth-tokens';
 import MonetizationOnIcon from '@mui/icons-material/MonetizationOn';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { COIN_DESTINATION } from './profileSections';
@@ -23,7 +24,7 @@ export default function DuncitCoinCard({ onNavigate }: Readonly<{ onNavigate: (t
   const earnPct = coinBalance?.earn_pct ?? 0;
 
   return (
-    <Box sx={{ px: 2, pb: 1.5 }}>
+    <Box sx={{ px: `${spacing.screen}px`, pb: 1.5 }}>
       <Stack
         data-testid="sidebar-duncit-coin"
         direction="row"

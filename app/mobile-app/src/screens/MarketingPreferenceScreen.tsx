@@ -1,4 +1,5 @@
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { MarketingConsentRow, PushOffNotice } from '@/components/comm-preference';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -14,7 +15,15 @@ export function MarketingPreferenceScreen() {
   const { consents, isLoading, saveFailed, busy, answer } = useMarketingConsents();
 
   const body = consents ? (
-    <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
+    <RefreshScrollView
+      flex={1}
+      contentContainerStyle={{
+        padding: 16,
+        paddingHorizontal: spacing.screen,
+        gap: 16,
+        paddingBottom: 32,
+      }}
+    >
       <Text fontSize={14} color="$muted">
         {t('privacy.marketing.subtitle')}
       </Text>

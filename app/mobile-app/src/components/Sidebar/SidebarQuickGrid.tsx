@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { FEATURED_QUICK_ACCESS } from '@duncit/utils';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -109,7 +110,7 @@ export function SidebarQuickGrid({
 }>) {
   const { t } = useTranslation();
   return (
-    <YStack paddingHorizontal={16} paddingBottom={16} gap={10}>
+    <YStack paddingHorizontal={spacing.screen} paddingBottom={16} gap={10}>
       <XStack alignItems="center" justifyContent="space-between">
         <Text role="heading" fontSize={16} fontWeight="700" color="$color">
           {t('mweb.sidebar.quickAccess')}

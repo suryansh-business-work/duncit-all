@@ -1,4 +1,5 @@
 import { ScrollView, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -76,7 +77,7 @@ export function MembershipPlanCards({
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 12, paddingHorizontal: 16 }}
+        contentContainerStyle={{ gap: 12, paddingHorizontal: spacing.screen }}
       >
         {plans.map((plan) => (
           <PlanCard key={plan.id} plan={plan} accent={plan.accent_color || '$accent'} />

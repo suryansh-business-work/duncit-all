@@ -57,7 +57,7 @@ export default function ProfilePodsPanel({ userId, kind, requestFromHost }: Read
     );
   }
   return (
-    <Stack spacing={2} data-testid={`profile-pods-${kind}`} sx={{ pt: 2, minWidth: 0 }}>
+    <Stack spacing={2} data-testid={`profile-pods-${kind}`} sx={{ pt: 2.5, minWidth: 0 }}>
       <ProfilePodLists pods={pods} kind={kind} />
       {request}
     </Stack>

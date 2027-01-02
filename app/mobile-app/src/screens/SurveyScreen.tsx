@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AppHeader } from '@/components/AppHeader';
 import { DuncitButton } from '@/components/DuncitButton';
@@ -104,7 +105,7 @@ export function SurveyScreen() {
         <RefreshScrollView
           testID="survey-screen"
           contentContainerStyle={{
-            paddingHorizontal: 16,
+            paddingHorizontal: spacing.screen,
             paddingBottom: footerHeight + 16,
             paddingTop: 8,
           }}

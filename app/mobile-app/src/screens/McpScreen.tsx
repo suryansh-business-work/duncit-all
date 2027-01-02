@@ -1,4 +1,5 @@
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { heldMcpConnectors, MCP_SAFETY_KEYS } from '@duncit/utils';
@@ -64,7 +65,7 @@ export function McpScreen() {
   return (
     <StackScreen header title={t('partners.mcp.title')} testID="mcp-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <SurfaceCard gap={12}>
             <Text role="heading" fontSize={17} fontWeight="700" color="$color">
               {t('partners.mcp.introTitle')}

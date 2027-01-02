@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { ProcessingOverlay, RazorpayWebView } from '@/components/checkout';
 import { GiftCardPurchaseSuccess, GiftCardVisual } from '@/components/gift-cards';
@@ -130,7 +131,7 @@ export function GiftCardCheckoutScreen() {
   let body: ReactNode;
   if (payment) {
     body = (
-      <RefreshScrollView contentContainerStyle={{ padding: 16 }}>
+      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen }}>
         <GiftCardPurchaseSuccess
           payment={payment}
           recipientEmail={selection.recipient_email}

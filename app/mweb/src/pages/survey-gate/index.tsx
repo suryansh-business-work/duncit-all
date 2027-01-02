@@ -159,7 +159,7 @@ export default function SurveyGatePage() {
     : '';
 
   return (
-    <Box data-testid="survey-gate-page" sx={{ maxWidth: 680, mx: 'auto', px: 2, pt: 1.5, pb: { xs: 10, sm: 8 } }}>
+    <Box data-testid="survey-gate-page" sx={{ maxWidth: 680, mx: 'auto', pb: { xs: 10, sm: 8 } }}>
       <GateHeader title={heading} onBack={goBackStep} />
       {step === 'intro' && (
         <IntroStep html={introFieldFor(kind, introData?.onboardingIntro)} onContinue={() => setStep('category')} />

@@ -5,6 +5,7 @@ import {
   type ProfileMenuFlags,
   type ProfileMenuKey,
 } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 import ProfileIdentity from './ProfileIdentity';
 import ProfileCompletion from './ProfileCompletion';
 import QuickAccess from './QuickAccess';
@@ -68,7 +69,7 @@ export default function UserModeContent({
       </Box>
       <QuickAccess flags={flags} badgeCounts={badgeCounts} onNavigate={onNavigate} />
       {inUserMode && <DuncitCoinCard onNavigate={onNavigate} />}
-      <AdSlot position="SIDEBAR" variant="card" sx={{ width: 'auto', mx: 2, mb: 1.5 }} />
+      <AdSlot position="SIDEBAR" variant="card" sx={{ width: 'auto', mx: `${spacing.screen}px`, mb: 1.5 }} />
     </>
   );
 }

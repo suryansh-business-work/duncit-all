@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { Stars } from '@/components/details/ProductReviews/Stars';
 import { DuncitButton } from '@/components/DuncitButton';
@@ -81,7 +82,14 @@ export function VenueFeedbackHistoryScreen() {
 
   return (
     <StackScreen title={t('venueFeedback.history.title')} testID="venue-feedback-history-screen">
-      <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
+      <RefreshScrollView
+        flex={1}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 32,
+        }}
+      >
         {body}
       </RefreshScrollView>
     </StackScreen>

@@ -42,7 +42,7 @@ function VenueOptionsPicker({ venues, venueId, selectVenue }: Readonly<{ venues:
   const { t } = useTranslation();
   if (!canSwitchVenues(venues)) return null;
   return (
-    <Stack spacing={0.75} sx={{ px: 2 }} data-testid="studio-options-venue">
+    <Stack spacing={0.75} data-testid="studio-options-venue">
       <VenueSwitcher venues={venues} venueId={venueId} onChange={selectVenue} />
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {t('mweb.studioOptions.selectVenueHint')}
@@ -134,7 +134,7 @@ export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStud
   );
   if (loading) {
     body = (
-      <Box sx={{ px: 2 }} data-testid="studio-options-loading">
+      <Box data-testid="studio-options-loading">
         <Skeleton variant="rounded" height={240} />
       </Box>
     );
@@ -146,19 +146,19 @@ export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStud
   const title = t(entry.labelKey);
 
   return (
-    <Stack spacing={2} sx={{ py: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid={`studio-options-${mode.toLowerCase()}`}>
-      <Box sx={{ px: 2 }}>
+    <Stack spacing={2} sx={{ pb: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid={`studio-options-${mode.toLowerCase()}`}>
+      <Box>
         <StudioPageHeader icon={<AppsIcon fontSize="small" />} title={view === 'studio' ? title : t(STUDIO_HOMES[mode].nameKey)} />
       </Box>
       {view === 'studio' && <StudioRoleSwitcher modes={held} value={mode} onChange={switchRole} />}
       {view === 'studio' && !locked && !loading && (
-        <Box sx={{ px: 2 }}>
+        <Box>
           <StudioSearchField value={menu.query} onChange={menu.setQuery} focusOnOpen={params.get('search') === '1'} />
         </Box>
       )}
       {showPicker && <VenueOptionsPicker venues={venues} venueId={venueId} selectVenue={selectVenue} />}
-      {view === 'studio' || loading || locked ? body : <Box sx={{ px: 2 }}><StudioTab view={view} mode={mode} menu={menu} venue={venue} /></Box>}
-      {view === 'studio' && <StudioAppCard target={{ mode }} sx={{ mx: 2 }} />}
+      {view === 'studio' || loading || locked ? body : <Box><StudioTab view={view} mode={mode} menu={menu} venue={venue} /></Box>}
+      {view === 'studio' && <StudioAppCard target={{ mode }} />}
     </Stack>
   );
 }

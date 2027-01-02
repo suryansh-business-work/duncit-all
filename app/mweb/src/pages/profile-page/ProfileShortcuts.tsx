@@ -1,9 +1,9 @@
 import { useState, type ComponentProps, type JSX } from 'react';
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import LinkIcon from '@mui/icons-material/Link';
-import PetsIcon from '@mui/icons-material/PetsOutlined';
-import StoreIcon from '@mui/icons-material/StorefrontOutlined';
-import WorkIcon from '@mui/icons-material/WorkOutlineOutlined';
+import PetsIcon from '@mui/icons-material/Pets';
+import StoreIcon from '@mui/icons-material/Store';
+import WorkIcon from '@mui/icons-material/Work';
 import ResponsiveDialog from '../../components/ResponsiveDialog';
 import PetProfileSection from './PetProfileSection';
 import ProfileAboutSection from './ProfileAboutSection';
@@ -47,7 +47,7 @@ export default function ProfileShortcuts({ me, onSaved }: Readonly<{ me: Shortcu
   const close = () => setOpen(null);
 
   return (
-    <Stack data-testid="profile-shortcuts" direction="row" sx={{ justifyContent: 'space-between', px: 1 }}>
+    <Stack data-testid="profile-shortcuts" direction="row" sx={{ justifyContent: 'space-between' }}>
       {items.map((item) => (
         <ButtonBase
           key={item.key}

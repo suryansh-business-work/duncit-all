@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router';
+import { Box } from '@mui/material';
 import { HostApplyFlow } from '@duncit/earn';
 import AuthLogo from '../../components/AuthLogo';
 import { notifyError } from '../../components/notify';
@@ -18,13 +19,16 @@ const scrollToTop = () => scrollPageTo(0);
 export default function HostApplyPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  // The shared flow pads itself; the page already sits in the screen gutter.
   return (
-    <HostApplyFlow
-      t={t}
-      logo={<AuthLogo />}
-      onExit={() => navigate('/host/pods')}
-      onError={notifyError}
-      onStepChange={scrollToTop}
-    />
+    <Box sx={{ mx: { xs: -1.5, sm: -2 }, mt: { xs: -1.5, sm: -2 } }}>
+      <HostApplyFlow
+        t={t}
+        logo={<AuthLogo />}
+        onExit={() => navigate('/host/pods')}
+        onError={notifyError}
+        onStepChange={scrollToTop}
+      />
+    </Box>
   );
 }

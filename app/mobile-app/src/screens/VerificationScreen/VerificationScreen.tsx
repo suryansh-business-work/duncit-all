@@ -5,6 +5,7 @@ import { useKycActions } from '@/hooks/useKycActions';
 import { useVerificationOptions } from '@/hooks/useVerificationOptions';
 import { useNumberVerification } from '@/hooks/useNumberVerification';
 import { isContactField } from '@duncit/verification';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AadhaarOtpCard } from './AadhaarOtpCard';
 import { AddressCard } from './AddressCard';
@@ -130,7 +131,14 @@ export function VerificationScreen() {
 
   return (
     <StackScreen header title={t('verification.title')} testID="verification-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 40 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 16,
+          paddingBottom: 40,
+        }}
+      >
         {items.map(renderCard)}
       </RefreshScrollView>
     </StackScreen>

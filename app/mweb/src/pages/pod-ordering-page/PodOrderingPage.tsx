@@ -32,7 +32,7 @@ export default function PodOrderingPage() {
   const sections = podOrderingSections(t);
 
   return (
-    <Stack data-testid="pod-ordering-page" spacing={2} sx={{ maxWidth: 720, mx: 'auto', px: 2, pb: 4 }}>
+    <Stack data-testid="pod-ordering-page" spacing={2} sx={{ maxWidth: 720, mx: 'auto', pb: 4 }}>
       <PageHeader testId="pod-ordering-header" title={t('mweb.podOrdering.title')} onBack={() => navigate(-1)} />
       <Typography variant="body1" sx={{ color: 'text.secondary' }}>
         {t('mweb.podOrdering.intro')}

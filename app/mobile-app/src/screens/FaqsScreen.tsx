@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Input, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { Reveal } from '@/animations/Reveal';
@@ -109,7 +110,12 @@ function FaqsContent() {
         </YStack>
       ) : (
         <RefreshScrollView
-          contentContainerStyle={{ padding: 16, paddingTop: 12, paddingBottom: 24 }}
+          contentContainerStyle={{
+            padding: 16,
+            paddingHorizontal: spacing.screen,
+            paddingTop: 12,
+            paddingBottom: 24,
+          }}
         >
           <YStack marginBottom={16}>
             <HowToBookLink />

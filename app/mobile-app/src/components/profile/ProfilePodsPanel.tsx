@@ -1,4 +1,5 @@
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { nothingUpcoming } from '@duncit/utils';
 
 import { RequestEventCard } from '@/components/event-request';
@@ -7,7 +8,7 @@ import { ListSkeleton } from '@/components/Skeleton';
 import { useProfilePods, type ProfilePodsKind } from '@/hooks/useProfilePods';
 import { useTranslation } from '@/hooks/useTranslation';
 
-const SIDE_PADDING = 16;
+const SIDE_PADDING = spacing.screen;
 
 interface Props {
   userId: string;
@@ -62,7 +63,7 @@ export function ProfilePodsPanel({ userId, kind, requestFromHost }: Readonly<Pro
       testID={`profile-pods-${kind}`}
       gap={16}
       paddingHorizontal={SIDE_PADDING}
-      paddingTop={16}
+      paddingTop={20}
       paddingBottom={24}
     >
       <ProfilePodLists pods={pods} kind={kind} />

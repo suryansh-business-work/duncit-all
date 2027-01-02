@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { GiftCardBuySection, GiftCardOrdersList, MyGiftCardsList } from '@/components/gift-cards';
 import { GiftCardSegmented, type SegmentOption } from '@/components/gift-cards/GiftCardSegmented';
@@ -94,7 +95,7 @@ export function GiftCardsScreen() {
   return (
     <StackScreen title={t('mweb.giftCards.title')} testID="gift-cards-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={20} padding={16} paddingBottom={48}>
+        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <GiftCardSegmented options={tabs} value={tab} onChange={setTab} />
           {body}
         </YStack>

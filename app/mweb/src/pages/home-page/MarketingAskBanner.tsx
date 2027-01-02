@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import { Alert, Stack, Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { DuncitButton, DuncitRoundButton } from '@duncit/buttons';
+import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { asksForMarketingAnswer } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import { SURFACE_SX } from '../../theme';
 import { rememberMarketingAskDismissal, wasMarketingAskDismissed } from '../../lib/marketing-ask-dismissal';
 import { MY_MARKETING_CONSENTS, type MarketingConsent } from '../marketing-preference-page/queries';
 
@@ -31,18 +32,25 @@ export default function MarketingAskBanner({ userId }: Readonly<{ userId?: strin
   };
 
   return (
-    <Alert data-testid="marketing-ask-banner" severity="info" icon={false} sx={{ '& .MuiAlert-message': { width: '100%' } }}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-        <Typography variant="body2" sx={{ flex: 1, minWidth: 0 }}>
-          {t('privacy.marketing.askTitle')}
-        </Typography>
-        <DuncitButton data-testid="marketing-ask-choose" size="small" variant="contained" onClick={() => navigate('/account/marketing-preference')}>
-          {t('privacy.marketing.askChoose')}
-        </DuncitButton>
-        <DuncitRoundButton data-testid="marketing-ask-close" tone="surface" aria-label={t('privacy.marketing.askDismiss')} onClick={close}>
-          <CloseIcon />
-        </DuncitRoundButton>
-      </Stack>
-    </Alert>
+    <Stack
+      data-testid="marketing-ask-banner"
+      direction="row"
+      spacing={1.5}
+      sx={{ ...SURFACE_SX, alignItems: 'center', px: 2, py: 1.75 }}
+    >
+      <Typography sx={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 600 }}>{t('privacy.marketing.askTitle')}</Typography>
+      <DuncitButton data-testid="marketing-ask-choose" size="small" variant="contained" onClick={() => navigate('/account/marketing-preference')}>
+        {t('privacy.marketing.askChoose')}
+      </DuncitButton>
+      <DuncitIconButton
+        data-testid="marketing-ask-close"
+        aria-label={t('privacy.marketing.askDismiss')}
+        onClick={close}
+        size="small"
+        sx={{ p: 0.25, color: 'text.secondary' }}
+      >
+        <CloseIcon sx={{ fontSize: 20 }} />
+      </DuncitIconButton>
+    </Stack>
   );
 }

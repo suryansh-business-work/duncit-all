@@ -3,6 +3,7 @@ import { useWindowDimensions } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { sharedVenueCity } from '@duncit/utils';
 
 import { TabScreen } from '@/components/TabScreen';
@@ -24,7 +25,7 @@ import { useLoadingRegion } from '@/components/Skeleton';
 /** From mWeb's MUI `sm` breakpoint up (tablets, open foldables) the venues
  * sit two to a row, as the mWeb grid does; below it, one full-width card. */
 const TWO_COLUMN_MIN_WIDTH = 600;
-const SIDE_PADDING = 16;
+const SIDE_PADDING = spacing.screen;
 const GAP = 16;
 
 /** Venues discovery — venues in the header's selected location with a
@@ -56,7 +57,12 @@ export function VenuesScreen() {
       <RefreshScrollView showsVerticalScrollIndicator={false}>
         {/* A tab, not a pushed screen, since the bar carries Venues now — so the
             last venue has to clear the floating bar itself. */}
-        <YStack gap={GAP} padding={SIDE_PADDING} paddingBottom={bottomSpace}>
+        <YStack
+          gap={GAP}
+          padding={GAP}
+          paddingHorizontal={SIDE_PADDING}
+          paddingBottom={bottomSpace}
+        >
           <XStack>
             <SearchPill
               testID="venues-search"

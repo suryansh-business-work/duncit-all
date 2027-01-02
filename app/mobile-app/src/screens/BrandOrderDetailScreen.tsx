@@ -1,5 +1,6 @@
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { buildOrderTimeline } from '@duncit/utils';
 
 import { BrandOrderActions } from '@/components/brand-orders/BrandOrderActions';
@@ -113,7 +114,11 @@ export function BrandOrderDetailScreen() {
     <StackScreen title={t('mweb.brandOrders.detailTitle')} testID="brand-order-detail-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>
           {desk.notice ? (

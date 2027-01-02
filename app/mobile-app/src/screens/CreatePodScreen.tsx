@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { Reveal } from '@/animations/Reveal';
 import { clubCityName, type DraftAutosaveHandle } from '@duncit/utils';
@@ -141,7 +142,7 @@ export function CreatePodScreen() {
                 <Reveal>
                   <CommissionOfferBanner kind="HOST" inset />
                   {copied ? (
-                    <YStack paddingHorizontal={16} paddingTop={12}>
+                    <YStack paddingHorizontal={spacing.screen} paddingTop={12}>
                       <HostAgainNotice
                         sourceTitle={copied.source_title}
                         notices={copied.notices}

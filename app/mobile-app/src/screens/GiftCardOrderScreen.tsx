@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 import { Separator, Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { GIFT_CARD_ORDER_POLL_MS, giftCardOrderSteps, isGiftCardOrderLive } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -206,7 +207,7 @@ export function GiftCardOrderScreen() {
       testID="gift-card-order-screen"
     >
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack padding={16} paddingBottom={48}>
+        <YStack paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {body}
         </YStack>
       </RefreshScrollView>

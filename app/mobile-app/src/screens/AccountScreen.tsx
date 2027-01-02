@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import {
   AccountHealthCard,
@@ -53,7 +54,12 @@ export function AccountScreen() {
     ) : (
       <RefreshScrollView
         flex={1}
-        contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 24,
+          paddingBottom: 32,
+        }}
       >
         {/* One order on both apps (rule 27): who you are, your details, how the
             account is doing, then the settings, with log out last. */}
@@ -158,7 +164,7 @@ export function AccountScreen() {
     );
 
   return (
-    <StackScreen title={t('mweb.account.profileSettings')} testID="account-screen">
+    <StackScreen title={t('mweb.account.profileSettings')} testID="account-screen" centred>
       {isLoading && !me ? <DetailSkeleton testID="account-loading" /> : loaded}
 
       <EditAccountDialog

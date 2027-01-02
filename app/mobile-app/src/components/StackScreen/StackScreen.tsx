@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AppBackground } from '@/components/AppBackground';
 import { AppHeader } from '@/components/AppHeader';
@@ -24,6 +25,8 @@ interface StackScreenProps {
   titleAfter?: ReactNode;
   /** What the screen is for, behind an ⓘ beside the title (`studioMenu.info.*`). */
   info?: string;
+  /** A plain back arrow with the title in the middle, as on your profile. */
+  centred?: boolean;
 }
 
 /** Shared scaffold for pushed (stack) screens: the app ground + a back-bar with
@@ -38,11 +41,12 @@ export function StackScreen({
   header = false,
   info,
   titleAfter,
+  centred = false,
 }: Readonly<StackScreenProps>) {
   const goBack = useGoBack();
   const { color: ink } = useThemeColors();
   const { t } = useTranslation();
-  const titleAlign = right ? 'center' : 'left';
+  const titleAlign = right || centred ? 'center' : 'left';
   const beside = info ? (
     <InfoTip title={title} text={info} testID={`${testID}-info`} />
   ) : (
@@ -60,7 +64,7 @@ export function StackScreen({
           `useBottomNavSpace`, so adding it here too would double it.) */}
       <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
         {header ? <AppHeader /> : null}
-        <XStack alignItems="center" gap={12} paddingHorizontal={16} paddingVertical={8}>
+        <XStack alignItems="center" gap={12} paddingHorizontal={spacing.screen} paddingVertical={8}>
           <XStack
             testID={`${testID}-back`}
             role="button"
@@ -73,9 +77,9 @@ export function StackScreen({
             alignItems="center"
             justifyContent="center"
             borderRadius={20}
-            borderWidth={1}
+            borderWidth={centred ? 0 : 1}
             borderColor="$cardBorder"
-            backgroundColor="$surface"
+            backgroundColor={centred ? 'transparent' : '$surface'}
             pressStyle={PRESS_STYLE.control}
           >
             <MaterialIcons name="arrow-back" size={20} color={ink} />
@@ -97,6 +101,8 @@ export function StackScreen({
           </Text>
           {beside ? <XStack flex={1}>{beside}</XStack> : null}
           {right}
+          {/* As wide as the back button, so the title sits in the true middle. */}
+          {centred && !right ? <XStack width={40} /> : null}
         </XStack>
         <KeyboardScreen>{children}</KeyboardScreen>
       </SafeAreaView>

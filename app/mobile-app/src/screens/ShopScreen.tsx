@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 import { logs } from '@duncit/logs';
 
@@ -126,7 +127,7 @@ export function ShopScreen() {
     body = <EmptyState testID="shop-empty" icon="search-off" title={t('mweb.shop.emptyState')} />;
   } else {
     body = (
-      <YStack gap={12} paddingHorizontal={16} paddingTop={4}>
+      <YStack gap={12} paddingHorizontal={spacing.screen} paddingTop={4}>
         <SectionHeader testID="shop-featured-heading" title={t('mweb.shop.featured')} />
         {notice ? (
           <NoticeCard testID="shop-quick-add-notice" tone={notice.tone} title={notice.message} />
@@ -162,7 +163,7 @@ export function ShopScreen() {
     >
       {/* Where the shop's orders ship to — the shop's stand-in for the city pill. */}
       <DeliveryAddressBar onPincodeChange={setPincode} />
-      <YStack paddingHorizontal={16} paddingTop={8}>
+      <YStack paddingHorizontal={spacing.screen} paddingTop={8}>
         <PillTabs
           tabs={SHOP_TABS}
           value={tab}

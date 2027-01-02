@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { findFoodItem } from '@duncit/utils';
 
 import { FoodItemDetails } from '@/components/details/venue-food/FoodItemDetails';
@@ -52,7 +53,12 @@ export function VenueFoodItemScreen() {
     body = (
       <RefreshScrollView
         flex={1}
-        contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 16,
+          paddingBottom: 32,
+        }}
       >
         <FoodItemDetails venue={venue} item={item} />
         {backToMenu}
@@ -70,7 +76,7 @@ export function VenueFoodItemScreen() {
     );
   } else {
     body = (
-      <YStack flex={1} padding={16} gap={16}>
+      <YStack flex={1} paddingVertical={16} paddingHorizontal={spacing.screen} gap={16}>
         <EmptyState
           testID="food-item-missing"
           icon="restaurant-menu"

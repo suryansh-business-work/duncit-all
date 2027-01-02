@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Input, Text, TextArea, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { StepProgressBar } from '@/components/StepProgressBar';
@@ -79,7 +80,12 @@ export function SurveyPhase({ survey, answer, busy, error, onSubmit, footer }: R
 
   return (
     <RefreshScrollView
-      contentContainerStyle={{ padding: 16, paddingBottom: bottomInset + 16, gap: 16 }}
+      contentContainerStyle={{
+        padding: 16,
+        paddingHorizontal: spacing.screen,
+        paddingBottom: bottomInset + 16,
+        gap: 16,
+      }}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="interactive"
     >

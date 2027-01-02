@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { RollingNumber } from '@/animations/RollingNumber';
 import { DuncitButton } from '@/components/DuncitButton';
@@ -52,7 +53,7 @@ export function WalletScreen() {
   return (
     <StackScreen header title={t('mweb.studioOptions.withdrawal')} testID="wallet-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={20} padding={16} paddingBottom={48}>
+        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {isLoading && !wallet ? (
             <Spinner testID="wallet-loading" color="$primary" {...loadingRegion} />
           ) : null}

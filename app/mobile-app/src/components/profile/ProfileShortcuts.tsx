@@ -1,6 +1,7 @@
 import { useState, type ComponentProps } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { DuncitDialog } from '@/components/DuncitDialog/DuncitDialog';
@@ -64,7 +65,7 @@ export function ProfileShortcuts({
   const close = () => setOpen(null);
 
   return (
-    <XStack justifyContent="space-between" paddingHorizontal={24} paddingTop={32}>
+    <XStack justifyContent="space-between" paddingHorizontal={spacing.screen} paddingTop={32}>
       <Shortcut
         testID="profile-host"
         icon="work"

@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { BrandPickerChips } from '@/components/brand-studio/BrandPickerChips';
 import { DeletionRefundRow } from '@/components/brand-studio/DeletionRefundRow';
@@ -31,7 +32,11 @@ export function BrandDeletionRefundsScreen() {
     >
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>
           <Text fontSize={13} color="$muted">

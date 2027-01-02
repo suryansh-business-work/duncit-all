@@ -14,6 +14,7 @@ import ProfilePostsGrid from './ProfilePostsGrid';
 import UploadDialog from './UploadDialog';
 import { ProfilePodsPanel, ProfileTabs, useProfileTabs } from '../../components/profile-tabs';
 import { useTranslation } from '../../i18n/useTranslation';
+import { AIRY } from '../../components/ui-standard/layout';
 
 export default function ProfilePage() {
   const { t } = useTranslation();
@@ -69,14 +70,20 @@ export default function ProfilePage() {
   }
 
   return (
-    <Stack data-testid="profile-page" spacing={3} sx={{ maxWidth: 935, mx: 'auto', pb: 10 }}>
-      <ProfileTopBar username={me.username ?? null} onSettings={() => navigate('/account')} />
-      <ProfileHeader
-        me={me}
-        postsCount={posts.length}
-        onEdit={() => navigate('/account')}
-        onChanged={() => refetch()}
-      />
+    // The profile sits on the surface colour and fills the screen, past the shell's gutters.
+    <Box data-testid="profile-page-surface" sx={{ my: -2, mx: -AIRY.gutter, px: AIRY.gutter, pt: 1, pb: 3, minHeight: '100dvh', bgcolor: 'background.paper' }}>
+    <Stack data-testid="profile-page" spacing={4} sx={{ maxWidth: 935, mx: 'auto' }}>
+      <Box>
+        <Box sx={{ mx: -1, mb: 1 }}>
+          <ProfileTopBar username={me.username ?? null} onSettings={() => navigate('/account')} />
+        </Box>
+        <ProfileHeader
+          me={me}
+          postsCount={posts.length}
+          onEdit={() => navigate('/account')}
+          onChanged={() => refetch()}
+        />
+      </Box>
 
       {/* Directly under the followers / following row in the header — the
           badges a member has actually earned, with the full catalogue one tap
@@ -90,18 +97,20 @@ export default function ProfilePage() {
         onVerified={() => refetch()}
         autoSend={verifyEmailRequested}
       />
-      {/* The tabs stay put once reached. */}
-      <Box sx={{ position: 'sticky', top: 0, zIndex: 4, bgcolor: 'background.default' }}>
-        <ProfileTabs tabs={tabs} />
-      </Box>
-      {tabs.value === 'posts' && (
-        <Box data-testid="profile-posts-panel">
-          <ProfilePostsGrid posts={posts} onOpenPost={setOpenPostId} onNewPost={() => setUploadOpen(true)} />
-          <AddPostFab onClick={() => setUploadOpen(true)} />
+      <Box data-testid="profile-sections" sx={{ '&&': { mt: 3 } }}>
+        {/* The tabs run edge to edge and stay put once reached. */}
+        <Box sx={{ position: 'sticky', top: 0, zIndex: 4, mx: -AIRY.gutter, bgcolor: 'background.paper' }}>
+          <ProfileTabs tabs={tabs} />
         </Box>
-      )}
-      {tabs.value === 'joined' && <ProfilePodsPanel userId={me.user_id} kind="joined" />}
-      {tabs.value === 'hosted' && isHost && <ProfilePodsPanel userId={me.user_id} kind="hosted" />}
+        {tabs.value === 'posts' && (
+          <Box data-testid="profile-posts-panel" sx={{ pt: 2 }}>
+            <ProfilePostsGrid posts={posts} onOpenPost={setOpenPostId} onNewPost={() => setUploadOpen(true)} />
+            <AddPostFab onClick={() => setUploadOpen(true)} />
+          </Box>
+        )}
+        {tabs.value === 'joined' && <ProfilePodsPanel userId={me.user_id} kind="joined" />}
+        {tabs.value === 'hosted' && isHost && <ProfilePodsPanel userId={me.user_id} kind="hosted" />}
+      </Box>
 
       <PostDialog
         postId={openPostId}
@@ -132,5 +141,6 @@ export default function ProfilePage() {
         message={snack ?? ''}
       />
     </Stack>
+    </Box>
   );
 }

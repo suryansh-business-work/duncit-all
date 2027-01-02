@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
@@ -28,7 +29,7 @@ export function HostEventRequestsScreen() {
   return (
     <StackScreen title={t('mweb.studioOptions.eventRequests')} testID="host-event-requests-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <Text fontSize={13} color="$muted">
             {t('publicPage.eventRequests.ownerHostSubtitle')}
           </Text>

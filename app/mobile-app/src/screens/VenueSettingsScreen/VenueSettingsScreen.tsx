@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
 import { VenueSwitcher } from '@/components/studio';
@@ -60,7 +61,7 @@ export function VenueSettingsScreen() {
   return (
     <StackScreen title={t('mweb.venueSettingsPage.title')} testID="venue-settings-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={20} padding={16} paddingBottom={48}>
+        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {isLoading ? (
             <Spinner
               role="progressbar"

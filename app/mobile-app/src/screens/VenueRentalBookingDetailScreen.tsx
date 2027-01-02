@@ -1,5 +1,6 @@
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -67,7 +68,11 @@ export function VenueRentalBookingDetailScreen() {
     >
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         {body}
       </RefreshScrollView>

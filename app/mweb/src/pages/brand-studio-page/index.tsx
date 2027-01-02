@@ -32,7 +32,7 @@ export type BrandStudioPageKey = keyof typeof PAGES;
 export default function BrandStudioPage({ page }: Readonly<{ page: BrandStudioPageKey }>) {
   return (
     <BrandStudioHost apiOrigin={urlConfigs.apiBaseUrl}>
-      <Box sx={{ p: 2, maxWidth: 1080, mx: 'auto', width: '100%' }} data-testid={`brand-studio-${page}`}>
+      <Box sx={{ maxWidth: 1080, mx: 'auto', width: '100%' }} data-testid={`brand-studio-${page}`}>
         {PAGES[page]}
       </Box>
     </BrandStudioHost>

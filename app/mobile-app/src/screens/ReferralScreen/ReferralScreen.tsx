@@ -2,6 +2,7 @@ import { Fragment, useState } from 'react';
 import { Share } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
 import { useLoadingRegion } from '@/components/Skeleton';
@@ -73,7 +74,12 @@ export function ReferralScreen() {
         </YStack>
       ) : (
         <RefreshScrollView showsVerticalScrollIndicator={false}>
-          <YStack gap={16} padding={16} paddingBottom={48}>
+          <YStack
+            gap={16}
+            paddingVertical={16}
+            paddingHorizontal={spacing.screen}
+            paddingBottom={48}
+          >
             {referral ? (
               <ReferralCodeCard
                 referral={referral}

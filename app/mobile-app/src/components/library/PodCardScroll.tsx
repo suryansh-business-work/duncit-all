@@ -1,6 +1,8 @@
 import { useWindowDimensions } from 'react-native';
 import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { PodCard } from '@/components/home/PodCard';
 import { ListSkeleton } from '@/components/Skeleton';
 import type { SavedPod } from '@/hooks/useSavedPods';
@@ -34,7 +36,12 @@ export function PodCardScroll({
     <RefreshScrollView
       flex={1}
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 24 }}
+      contentContainerStyle={{
+        padding: 16,
+        paddingHorizontal: spacing.screen,
+        gap: 14,
+        paddingBottom: 24,
+      }}
     >
       {pods.length === 0 ? (
         <Text
@@ -48,8 +55,10 @@ export function PodCardScroll({
           {emptyText}
         </Text>
       ) : (
-        pods.map((pod) => (
-          <PodCard key={pod.id} pod={pod} width={cardWidth} onPress={() => onOpen(pod)} />
+        pods.map((pod, index) => (
+          <RiseItem key={pod.id} index={index}>
+            <PodCard pod={pod} width={cardWidth} onPress={() => onOpen(pod)} />
+          </RiseItem>
         ))
       )}
     </RefreshScrollView>

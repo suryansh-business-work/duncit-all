@@ -2,7 +2,9 @@ import { useState, type ReactNode } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { EmptyState } from '@/components/EmptyState';
 import { HostCard, VenueCard } from '@/components/hosts-venues';
 import { MeetingStatusCard } from '@/components/hosts-venues/MeetingStatusCard';
@@ -38,16 +40,17 @@ export function HostsVenuesScreen() {
           testID="hosts-empty"
         />
       ) : (
-        hosts.map((host) => (
-          <HostCard
-            key={host.id}
-            host={host}
-            isMe={host.user_id === meId}
-            status={statusFor(host.user_id)}
-            pending={pendingFollow === host.user_id}
-            onOpen={() => navigation.navigate('PublicProfile', { userId: host.user_id })}
-            onToggleFollow={() => fireAndForget(toggleFollow(host.user_id))}
-          />
+        hosts.map((host, index) => (
+          <RiseItem key={host.id} index={index}>
+            <HostCard
+              host={host}
+              isMe={host.user_id === meId}
+              status={statusFor(host.user_id)}
+              pending={pendingFollow === host.user_id}
+              onOpen={() => navigation.navigate('PublicProfile', { userId: host.user_id })}
+              onToggleFollow={() => fireAndForget(toggleFollow(host.user_id))}
+            />
+          </RiseItem>
         ))
       );
   } else {
@@ -55,12 +58,13 @@ export function HostsVenuesScreen() {
       venues.length === 0 ? (
         <EmptyState icon="storefront" title="No approved venues yet." testID="venues-empty" />
       ) : (
-        venues.map((venue) => (
-          <VenueCard
-            key={venue.id}
-            venue={venue}
-            onOpen={() => navigation.navigate('VenueDetails', { venueId: venue.id })}
-          />
+        venues.map((venue, index) => (
+          <RiseItem key={venue.id} index={index}>
+            <VenueCard
+              venue={venue}
+              onOpen={() => navigation.navigate('VenueDetails', { venueId: venue.id })}
+            />
+          </RiseItem>
         ))
       );
   }
@@ -80,7 +84,10 @@ export function HostsVenuesScreen() {
     );
   } else {
     hostsVenuesBody = (
-      <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 12 }}>
+      <RefreshScrollView
+        flex={1}
+        contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 12 }}
+      >
         <MeetingStatusCard kind="HOST" />
         <MeetingStatusCard kind="VENUE" />
         {tabContent}

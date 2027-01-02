@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { EmptyState } from '@/components/EmptyState';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -69,7 +70,11 @@ export function VenueSmartPage({ title, testID, on, children }: Readonly<Props>)
       <VenueSmartGate on={on}>
         <RefreshScrollView
           flex={1}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 32 }}
+          contentContainerStyle={{
+            paddingHorizontal: spacing.screen,
+            paddingTop: 8,
+            paddingBottom: 32,
+          }}
           showsVerticalScrollIndicator={false}
         >
           <YStack gap={16}>

@@ -1,4 +1,5 @@
 import { StackScreen } from '@/components/StackScreen';
+import { spacing } from '@duncit/auth-tokens';
 import { NearbySearchBody } from '@/components/nearby-partners/NearbySearchBody';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { useNearbyVenues } from '@/hooks/useNearbyVenues';
@@ -18,7 +19,11 @@ export function NearbyVenuesScreen() {
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <NearbySearchBody
           kind="VENUE"

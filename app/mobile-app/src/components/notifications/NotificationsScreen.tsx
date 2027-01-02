@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { FlatList, Modal } from 'react-native';
+import { Modal } from 'react-native';
 import { ModalSafeArea } from '@/components/ModalSafeArea';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
@@ -12,13 +12,11 @@ import {
 import { AppBackground } from '@/components/AppBackground';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { ModalThemeScope } from '@/components/ModalThemeScope';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useNotificationPrefsStore } from '@/stores/notification-prefs.store';
 import type { UserNotification } from '@/hooks/useNotifications';
-import { GroupedRow } from './GroupedRow';
 import { NotificationFilterChips } from './NotificationFilterChips';
-import { NotificationRow } from './NotificationRow';
+import { NotificationList } from './NotificationList';
 import { NotificationsHero } from './NotificationsHero';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -145,33 +143,13 @@ export function NotificationsScreen({
 
             <NotificationFilterChips chips={chips} value={activeFilter} onChange={setFilter} />
 
-            <FlatList
-              style={{ flex: 1 }}
-              contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24 }}
-              data={visible}
-              keyExtractor={(item) => item.id}
-              renderItem={({ item, index }) => (
-                <GroupedRow testID={`grouped-row-${item.id}`} index={index} count={visible.length}>
-                  <NotificationRow
-                    item={item}
-                    busy={busyId === item.id || markAllBusy}
-                    onPress={() => onNotifClick(item)}
-                    onAnswered={onRefresh}
-                  />
-                </GroupedRow>
-              )}
-              ListEmptyComponent={
-                <SurfaceCard
-                  testID="notifications-empty"
-                  role="status"
-                  padding={24}
-                  alignItems="center"
-                >
-                  <Text fontSize={14} color="$muted">
-                    {emptyText}
-                  </Text>
-                </SurfaceCard>
-              }
+            <NotificationList
+              items={visible}
+              emptyText={emptyText}
+              busyId={busyId}
+              markAllBusy={markAllBusy}
+              onNotifClick={onNotifClick}
+              onRefresh={onRefresh}
             />
           </ModalSafeArea>
         </YStack>

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AppBackground } from '@/components/AppBackground';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -36,7 +37,11 @@ export function StudioFrame({ testID, title, leading, bell = true, children }: R
         </XStack>
         <RefreshScrollView
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ padding: 16, paddingBottom: bottom }}
+          contentContainerStyle={{
+            padding: 16,
+            paddingHorizontal: spacing.screen,
+            paddingBottom: bottom,
+          }}
         >
           <YStack gap={32}>{children}</YStack>
         </RefreshScrollView>

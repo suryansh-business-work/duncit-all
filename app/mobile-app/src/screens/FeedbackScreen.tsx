@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -36,7 +37,14 @@ export function FeedbackScreen() {
 
   return (
     <StackScreen title={t('mweb.common.reportAProblem')} testID="feedback-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 24 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 16,
+          paddingBottom: 24,
+        }}
+      >
         {sent ? (
           <SurfaceCard testID="feedback-sent" gap={6}>
             <Text fontSize={16} fontWeight="600" color="$color">

@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SimpleBarChart } from '@/components/SimpleBarChart';
 import { StackScreen } from '@/components/StackScreen';
@@ -20,7 +21,7 @@ export function ProductsManageScreen() {
   if (!showProducts) {
     return (
       <StackScreen header title={t('mweb.studioOptions.dashboard')} testID="products-manage-screen">
-        <YStack padding={16}>
+        <YStack paddingVertical={16} paddingHorizontal={spacing.screen}>
           <Text testID="products-unavailable" fontSize={14} color="$muted">
             Product features are not available right now.
           </Text>
@@ -41,7 +42,7 @@ export function ProductsManageScreen() {
   return (
     <StackScreen header title={t('mweb.studioOptions.dashboard')} testID="products-manage-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {isLoading ? (
             <Spinner
               role="progressbar"

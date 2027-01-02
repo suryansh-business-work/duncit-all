@@ -14,9 +14,30 @@ const BOTTOM_NAV_HEIGHT = 'var(--duncit-bottom-nav-height, 64px)';
 /** Ask Duncit: a new chat, or one with its own address. */
 const isAskDuncitRoute = (pathname: string) => /^\/ask-duncit(\/|$)/.test(pathname);
 
-/** The menu and Ask Duncit carry their own title bar and take the whole screen:
- * no app header and no bottom bar. */
-export const ownsScreen = (pathname: string): boolean => pathname === '/menu' || pathname === '/menu/' || isAskDuncitRoute(pathname);
+/** Your own profile and Profile Settings, pushed screens as on native. */
+const isOwnProfileRoute = (pathname: string) =>
+  /^\/(profile|account)\/?$/.test(pathname);
+
+/** The Pod Shop and a product page run edge to edge, with their own top bar. */
+export const isPodShopRoute = (pathname: string): boolean =>
+  /^\/(shop|product\/[^/]+)\/?$/.test(pathname);
+
+/** A club's, a pod's and a venue's page, Pod History with its booking, and the
+ * pod editors: native pushes each over the tabs with its own back bar. */
+const isPushedRoute = (pathname: string) =>
+  /^\/((venue|club)\/[^/]+|club\/[^/]+\/pod\/[^/]+|pod-history(\/[^/]+)?)\/?$/.test(
+    pathname,
+  ) || isCreatePodRoute(pathname);
+
+/** The menu, Ask Duncit, your profile and its settings, the Pod Shop screens and
+ * the pushed pages carry their own title bar and take the whole screen: no app
+ * header and no bottom bar. */
+export const ownsScreen = (pathname: string): boolean =>
+  isPushedRoute(pathname) ||
+  pathname === '/menu' || pathname === '/menu/' || isAskDuncitRoute(pathname) ||
+  isOwnProfileRoute(pathname) ||
+  isPodShopRoute(pathname) ||
+  /^\/product-checkout\/?$/.test(pathname);
 
 /** What tells one page from another for the page wrapper's key. A new Ask Duncit
  * chat gets its address with the first answer: it is the same page, and a fresh
@@ -41,6 +62,16 @@ export const isCreatePodRoute = (pathname: string) =>
  * bottom nav rather than stacking on it (two bars would eat the screen).
  */
 export const isHostCreatePodRoute = (pathname: string) => /^\/create-pod(\/|$)/.test(pathname);
+
+/** The tab screens (native pads them 16) and the pages whose first block bleeds
+ * to the top edge with its own -16 margin. */
+const FULL_TOP =
+  /^\/((explore|clubs|venues|cart)\/?|(profile|account)\/?|ask-duncit(\/.*)?|city-launch\/[^/]+|club\/[^/]+(\/pod\/[^/]+)?\/?)?$/;
+
+/** The space over a page's first line, in theme units: a pushed page starts 8px
+ * under the top, as native's back bar does; the rest keep 16px. */
+export const pageTopPadding = (pathname: string): number =>
+  FULL_TOP.test(pathname) ? 2 : 1;
 
 /** What the page region reserves for the bottom bar on this route. */
 export function bottomNavReserve(showBottomNav: boolean, pathname: string): string {

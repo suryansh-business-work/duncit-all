@@ -3,6 +3,7 @@ import { useNavigation, useRoute, type RouteProp } from '@react-navigation/nativ
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -53,7 +54,14 @@ export function SupportTicketsScreen() {
 
   return (
     <StackScreen title={t('mweb.common.createSupportTickets')} testID="support-tickets-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 24 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 16,
+          paddingBottom: 24,
+        }}
+      >
         <SurfaceCard testID="tickets-help-banner" flexDirection="row" alignItems="center" gap={12}>
           <IconDisc name="support-agent" />
           <YStack flex={1}>

@@ -41,7 +41,7 @@ export default function EarnPage() {
     <Stack
       data-testid="earn-page"
       spacing={1.5}
-      sx={{ maxWidth: 720, mx: 'auto', width: '100%', px: 2, py: 1, pb: { xs: 10, sm: 8 } }}
+      sx={{ maxWidth: 720, mx: 'auto', width: '100%', pb: { xs: 10, sm: 8 } }}
     >
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <DuncitRoundButton

@@ -116,7 +116,7 @@ export default function PodFeedbackPage() {
   }
 
   return (
-    <Stack data-testid="pod-feedback-page" sx={{ py: 1 }}>
+    <Stack data-testid="pod-feedback-page">
       <PodFeedbackCard
         podTitle={form.pod.title}
         // Saved this visit counts too: the answers are stored, so the page must

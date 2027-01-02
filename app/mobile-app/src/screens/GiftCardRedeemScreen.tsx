@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import {
   GiftCardCodeRedeem,
@@ -35,7 +36,7 @@ export function GiftCardRedeemScreen() {
   return (
     <StackScreen title={t('mweb.giftCards.redeemTitle')} testID="gift-card-redeem-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <GiftCardSegmented options={modes} value={mode} onChange={setMode} />
           {mode === 'physical' ? <GiftCardPhysicalRedeem /> : <GiftCardCodeRedeem />}
           <GiftCardHowItWorks />

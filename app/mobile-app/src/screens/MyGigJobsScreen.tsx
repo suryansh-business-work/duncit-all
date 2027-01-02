@@ -1,4 +1,5 @@
 import { useNavigation } from '@react-navigation/native';
+import { spacing } from '@duncit/auth-tokens';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { GigList } from '@/components/gigs/GigList';
@@ -19,7 +20,12 @@ export function MyGigJobsScreen() {
     <StackScreen title={t('gigJobs.mine.title')} testID="my-gigs-screen">
       <RefreshScrollView
         flex={1}
-        contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 96 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 14,
+          paddingBottom: 96,
+        }}
       >
         <GigList
           rows={mine.rows}

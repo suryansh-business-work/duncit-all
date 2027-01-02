@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, TextArea, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { Field } from '@/components/Field';
@@ -94,7 +95,9 @@ function SosContent() {
 
   return (
     <StackScreen title="SOS" testID="sos-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
+      <RefreshScrollView
+        contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 16 }}
+      >
         <PodPicker options={options} selectedId={selectedId} onChange={setSelectedId} />
 
         {active ? (

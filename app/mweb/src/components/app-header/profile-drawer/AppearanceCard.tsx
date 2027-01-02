@@ -1,6 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material';
 import PaletteRoundedIcon from '@mui/icons-material/PaletteRounded';
-import { colorThemeDefaults, colorThemes } from '@duncit/auth-tokens';
+import { colorThemeDefaults, colorThemes, spacing } from '@duncit/auth-tokens';
 import { ColorModeChoice, ColorThemeSwatches } from '@duncit/ui';
 import { colorThemeName } from '@duncit/app-settings';
 import { SURFACE_SX } from '../../../theme';
@@ -23,7 +23,7 @@ export default function AppearanceCard() {
   const showReset = appearance.themeId !== colorThemeDefaults.theme;
 
   return (
-    <Box data-testid="sidebar-appearance" sx={{ px: 2, pt: 1.5 }}>
+    <Box data-testid="sidebar-appearance" sx={{ px: `${spacing.screen}px`, pt: 1.5 }}>
       <Box sx={{ ...SURFACE_SX, p: 2 }}>
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1.5 }}>
           <PaletteRoundedIcon sx={{ color: 'accent.main' }} aria-hidden />

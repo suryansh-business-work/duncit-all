@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DeskBody } from '@/components/brand-studio/DeskBody';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -25,7 +26,11 @@ export function ProductPage({ title, testID, right, desk, children }: Readonly<P
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <DeskBody
           isLoading={desk.isLoading}

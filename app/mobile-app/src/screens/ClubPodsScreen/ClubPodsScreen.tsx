@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { podRowStatusOptions, type PodRowStatusFilter } from '@duncit/utils';
 
 import { Field } from '@/components/Field';
@@ -72,7 +73,7 @@ export function ClubPodsScreen() {
   return (
     <StackScreen title={t('mweb.meta.clubPods.title')} testID="club-pods-screen" right={newPod}>
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={20} padding={16} paddingBottom={48}>
+        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {/* The club's WhatsApp, as the Partners club pods header links it. */}
           <ClubWhatsappLink clubId={clubId} />
           {/* Server-side, like mWeb's: a club with two hundred pods paged

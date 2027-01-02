@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AccountButton } from '@/components/AccountButton';
 import { LocationDialog } from '@/components/LocationDialog';
@@ -93,7 +94,7 @@ export function AppHeader({ minimal = false, home = false }: Readonly<Props>) {
     <YStack
       testID="app-header"
       backgroundColor="$background"
-      paddingHorizontal={16}
+      paddingHorizontal={spacing.screen}
       paddingTop={8}
       paddingBottom={12}
     >

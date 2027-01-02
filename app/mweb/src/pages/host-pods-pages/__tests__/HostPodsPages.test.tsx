@@ -208,6 +208,7 @@ describe('Your Pods', () => {
     renderAt(<HostYourPodsPage />, [upcoming([pod('a')]), upcoming([pod('yoga')], 1, { search: 'yoga' }), countsMock]);
     await screen.findByTestId('pod-row-a');
 
+    expect(screen.getByTestId('studio-search')).toHaveAttribute('placeholder', 'Search pods by title or ID');
     fireEvent.change(screen.getByTestId('studio-search'), { target: { value: '  yoga ' } });
 
     expect(await screen.findByTestId('pod-row-yoga')).toBeInTheDocument();

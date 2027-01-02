@@ -61,8 +61,6 @@ export default function FollowPage({ superCategorySlug }: Readonly<{ superCatego
       spacing={2}
       data-testid="following-screen"
       sx={{
-        mx: { xs: -1.25, sm: -2 },
-        px: { xs: 1.25, sm: 2 },
         py: 1.5,
         minHeight: '100%',
       }}

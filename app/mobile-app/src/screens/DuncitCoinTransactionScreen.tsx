@@ -1,6 +1,7 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { coinSupportDraft } from '@duncit/utils';
 
 import { CoinTransactionDetails } from '@/components/duncit-coin';
@@ -80,7 +81,11 @@ export function DuncitCoinTransactionScreen() {
     <StackScreen title={t('mweb.coin.detailTitle')} testID="duncit-coin-transaction-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         {body}
       </RefreshScrollView>

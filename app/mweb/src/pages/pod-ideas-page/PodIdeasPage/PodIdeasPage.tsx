@@ -104,7 +104,7 @@ export default function PodIdeasPage() {
   };
 
   return (
-    <Box data-testid="pod-ideas-page" sx={{ maxWidth: 720, mx: 'auto', py: { xs: 1, sm: 2 } }}>
+    <Box data-testid="pod-ideas-page" sx={{ maxWidth: 720, mx: 'auto', pb: { xs: 1, sm: 2 } }}>
       <PodIdeasHeader
         search={search}
         setSearch={setSearch}

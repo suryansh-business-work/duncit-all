@@ -16,7 +16,7 @@ export default function AccountHealthPage() {
   });
 
   return (
-    <Stack spacing={3} sx={{ mx: { xs: -0.25, sm: 0 } }} data-testid="account-health-screen">
+    <Stack spacing={3} data-testid="account-health-screen">
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <DuncitIconButton
           data-testid="account-health-back"

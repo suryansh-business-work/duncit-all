@@ -192,7 +192,7 @@ export default function CreatePodPage() {
   }
 
   return (
-    <Stack data-testid="create-pod-page" spacing={2.5} sx={{ p: 2, maxWidth: 720, mx: 'auto', minHeight: '100%' }}>
+    <Stack data-testid="create-pod-page" spacing={2.5} sx={{ maxWidth: 720, mx: 'auto', minHeight: '100%' }}>
       <CreatePodHeader autosave={autosave} />
       {body}
     </Stack>

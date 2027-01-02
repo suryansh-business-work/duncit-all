@@ -1,7 +1,7 @@
 import { useEntityPageMeta } from '../../app/pageMeta';
 import { useQuery } from '@apollo/client/react';
 import { useNavigate, useParams } from 'react-router';
-import { Alert, Stack } from '@mui/material';
+import { Stack } from '@mui/material';
 import { isClubAdminOf } from '@duncit/utils';
 import { useFollowedClubs } from '../../hooks/useFollowedClubs';
 import { notify } from '../../components/notify';
@@ -27,6 +27,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import { useLocationMismatch } from '../../hooks/useLocationMismatch';
 import LocationMismatchDialog from '../../components/LocationMismatchDialog';
 import ChatPreviewCard from '../../components/chat-preview/ChatPreviewCard';
+import DetailNotice from '../../components/DetailNotice';
 
 export default function ClubDetailsPage() {
   const { t } = useTranslation();
@@ -69,8 +70,8 @@ export default function ClubDetailsPage() {
   // "Club not found.": the page reads as a deleted club and hides the only thing
   // that would explain it. Report whichever query actually failed.
   const failure = slugQuery.error ?? error;
-  if (failure) return <Alert severity="error" data-testid="club-details-error">{failure.message}</Alert>;
-  if (!club) return <Alert severity="warning" data-testid="club-details-not-found">{t('mweb.clubDetailsPage.clubNotFound')}</Alert>;
+  if (failure) return <DetailNotice severity="error" message={failure.message} testId="club-details-error" />;
+  if (!club) return <DetailNotice severity="warning" message={t('mweb.clubDetailsPage.clubNotFound')} testId="club-details-not-found" />;
 
   const featureMedia = club.club_feature_images_and_videos ?? [];
   const pods = data?.clubPods ?? [];
@@ -132,8 +133,6 @@ export default function ClubDetailsPage() {
       spacing={3}
       data-testid="club-details-screen"
       sx={{
-        mx: { xs: -1.25, sm: -2 },
-        px: { xs: 1.25, sm: 2 },
         pt: 0,
         // Room for the join bar pinned under the page.
         pb: 11,

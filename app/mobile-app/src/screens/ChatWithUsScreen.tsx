@@ -2,6 +2,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { SUPPORT_FLAGS } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -25,7 +26,14 @@ function ChatWithUsContent() {
 
   return (
     <StackScreen title={t('mweb.common.chatWithUs')} testID="chat-with-us-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 24 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 12,
+          paddingBottom: 24,
+        }}
+      >
         <SurfaceCard
           testID="chat-live-card"
           role="button"

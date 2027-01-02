@@ -19,7 +19,7 @@ export function HomeHero({ onOpenLocation }: Readonly<{ onOpenLocation: () => vo
 
   return (
     <YStack testID="home-hero" paddingHorizontal={AIRY_SPACE.gutter} paddingTop={8}>
-      <XStack height={48} alignItems="center" justifyContent="space-between" gap={16}>
+      <XStack height={40} alignItems="center" justifyContent="space-between" gap={16}>
         <XStack flex={1} minWidth={0}>
           <HeaderLocationRow flat onOpen={onOpenLocation} />
         </XStack>
@@ -39,7 +39,6 @@ export function HomeHero({ onOpenLocation }: Readonly<{ onOpenLocation: () => vo
           fontSize={14}
           lineHeight={20}
           color="$muted"
-          marginTop={8}
         >
           {tagline}
         </Text>

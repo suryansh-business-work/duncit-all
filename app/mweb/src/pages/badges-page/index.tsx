@@ -5,6 +5,7 @@ import TwoToneHeading from '../../components/TwoToneHeading';
 import BadgeProgressCard from './BadgeProgressCard';
 import { MY_BADGE_PROGRESS, type MyBadgeProgressData } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * The Badges section — every badge Duncit publishes, each stating the goal it
@@ -47,6 +48,7 @@ export default function BadgesPage() {
           display: 'grid',
           gap: 1.5,
           gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))' },
+          ...RISE_CHILDREN_SX,
         }}
       >
         {rows.map((row) => (
@@ -63,7 +65,7 @@ export default function BadgesPage() {
   return (
     <Stack
       spacing={2.5}
-      sx={{ maxWidth: 720, mx: 'auto', px: { xs: 0.5, sm: 0 }, pb: 6 }}
+      sx={{ maxWidth: 720, mx: 'auto', pb: 6 }}
       data-testid="badges-screen"
     >
       <TwoToneHeading lead={t('mweb.badges.title')} trail={summary} stacked />

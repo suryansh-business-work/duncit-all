@@ -35,7 +35,7 @@ export default function StudioOptionFrame({ entity, titleKey, hintKey, testId, c
 
   if (entity === 'HOST') {
     return (
-      <Stack spacing={2.5} sx={{ p: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid={testId}>
+      <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid={testId}>
         <StudioPageHeader icon={<ImageRoundedIcon fontSize="small" />} title={t(titleKey)} />
         <Typography variant="body2" sx={HINT_SX}>
           {t(hintKey)}

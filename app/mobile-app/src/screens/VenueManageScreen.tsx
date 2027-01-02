@@ -1,4 +1,5 @@
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SimpleBarChart, buildMonthlyCounts } from '@/components/SimpleBarChart';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -44,7 +45,7 @@ export function VenueManageScreen() {
   return (
     <StackScreen header title={t('mweb.studioOptions.dashboard')} testID="venue-manage-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={24} padding={16} paddingBottom={48}>
+        <YStack gap={24} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {isLoading ? (
             <Spinner
               role="progressbar"

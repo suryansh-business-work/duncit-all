@@ -1,7 +1,9 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { BrandOrderRow } from '@/components/brand-orders/BrandOrderRow';
 import { BrandOrdersFilters } from '@/components/brand-orders/BrandOrdersFilters';
 import { DuncitButton } from '@/components/DuncitButton';
@@ -62,12 +64,14 @@ export function BrandOrdersScreen() {
       <YStack gap={12}>
         <SurfaceCard testID="brand-orders-list" padding={0} paddingVertical={4} overflow="hidden">
           {desk.rows.map((order, index) => (
-            <YStack key={order.id} borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
-              <BrandOrderRow
-                order={order}
-                onOpen={() => navigation.navigate('BrandOrderDetail', { id: order.id })}
-              />
-            </YStack>
+            <RiseItem key={order.id} index={index}>
+              <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
+                <BrandOrderRow
+                  order={order}
+                  onOpen={() => navigation.navigate('BrandOrderDetail', { id: order.id })}
+                />
+              </YStack>
+            </RiseItem>
           ))}
         </SurfaceCard>
         {desk.pages > 1 ? (
@@ -106,7 +110,11 @@ export function BrandOrdersScreen() {
     <StackScreen title={t('mweb.studioOptions.brandOrders')} testID="brand-orders-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>
           <BrandOrdersFilters

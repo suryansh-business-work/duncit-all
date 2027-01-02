@@ -1,5 +1,5 @@
 import { Navigate, Route } from 'react-router';
-import { AccountHealthPage, AiUsagePage, AllTicketsPage, AskDuncitPage, BadgesPage, BookingPage, CallbackPage, CommPreferencePage, DuncitCoinPage, DuncitCoinTransactionPage, FaqsPage, FeedbackPage, LearningsPage, GiftCardCheckoutPage, GiftCardClaimPage, GiftCardOrderPage, GiftCardRedeemPage, GiftCardsPage, GrievancePage, LeaderboardPage, LiveTicketsPage, MailPreferencePage, MarketingPreferencePage, McpPage, MembershipPage, PodHistoryDetailsPage, PodHistoryPage, PodIdeasPage, PodPlansPage, PoliciesListPage, PolicyPage, PrivacyPage, ReferralPage, SignupReferralPage, SignupSurveyPage, SmsPreferencePage, SosPage, SupportChatPage, SupportHubPage, SupportTicketsPage, TicketDetailPage, VenueHealthPage, WhatsAppPreferencePage } from './lazyPages';
+import { AccountHealthPage, AiUsagePage, AllTicketsPage, AskDuncitPage, BadgesPage, BookingPage, CallbackPage, CommPreferencePage, CouponsPage, DuncitCoinPage, DuncitCoinTransactionPage, FaqsPage, FeedbackPage, LearningsPage, GiftCardCheckoutPage, GiftCardClaimPage, GiftCardOrderPage, GiftCardRedeemPage, GiftCardsPage, GrievancePage, LeaderboardPage, LiveTicketsPage, MailPreferencePage, MarketingPreferencePage, McpPage, MembershipPage, PodHistoryDetailsPage, PodHistoryPage, PodIdeasPage, PodPlansPage, PoliciesListPage, PolicyPage, PrivacyPage, ReferralPage, SignupReferralPage, SignupSurveyPage, SmsPreferencePage, SosPage, SupportChatPage, SupportHubPage, SupportTicketsPage, TicketDetailPage, VenueHealthPage, WhatsAppPreferencePage } from './lazyPages';
 import { AI_USAGE_PATH, TUTORIALS_PATH } from '@duncit/utils';
 import { withAuth } from './routeGuards';
 
@@ -15,6 +15,8 @@ export function accountRoutes() {
         <Route path="/policies/:slug" element={withAuth(<PolicyPage />)} />
         <Route path="/pod-ideas" element={withAuth(<PodIdeasPage />)} />
         <Route path="/referral" element={withAuth(<ReferralPage />)} />
+        {/* A timed offer's notification lands here. */}
+        <Route path="/coupons" element={withAuth(<CouponsPage />)} />
         <Route path="/duncit-coin" element={withAuth(<DuncitCoinPage />)} />
         <Route path="/duncit-coin/:txnId" element={withAuth(<DuncitCoinTransactionPage />)} />
         <Route path="/leaderboard" element={withAuth(<LeaderboardPage />)} />

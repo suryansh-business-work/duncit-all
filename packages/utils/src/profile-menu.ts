@@ -35,6 +35,7 @@ export type ProfileMenuKey =
   | 'food-orders'
   | 'gift-cards-buy'
   | 'gift-cards-redeem'
+  | 'coupons'
   | 'orders'
   | 'addresses'
   | 'rentals'
@@ -165,6 +166,8 @@ export const PROFILE_MENU_ITEMS: Readonly<Record<ProfileMenuKey, ProfileMenuItem
     flag: 'gift_cards',
     subtitleKey: 'mweb.giftCards.title',
   },
+  // The discount codes the member can use, with the running timed offers on top.
+  coupons: { key: 'coupons', labelKey: 'mweb.coupons.title' },
   orders: { key: 'orders', labelKey: 'mweb.sidebar.productOrders', flag: 'products' },
   addresses: { key: 'addresses', labelKey: 'mweb.addressBook.addressBook', flag: 'products' },
   // Rented items ride on pod bookings, not on the product shop — no flag.
@@ -338,11 +341,11 @@ export const PROFILE_MENU_SECTIONS: readonly ProfileMenuSectionDef[] = [
   { id: 'explore', titleKey: 'mweb.sidebar.sectionExplore', items: ['ask-duncit', 'ideas', 'leaderboard', 'badges'] },
   { id: 'work', titleKey: 'mweb.sidebar.sectionWork', items: ['gigs', 'membership'] },
   // Everything a member earns or spends as a reward, in one card: the coin
-  // wallet, gift cards and referrals (the Loyalty console's three areas).
+  // wallet, coupons, gift cards and referrals (the Loyalty console's areas).
   {
     id: 'loyalty',
     titleKey: 'mweb.sidebar.sectionLoyalty',
-    items: ['duncit-coin', 'gift-cards-buy', 'gift-cards-redeem', 'referral'],
+    items: ['duncit-coin', 'coupons', 'gift-cards-buy', 'gift-cards-redeem', 'referral'],
   },
   {
     id: 'shopping',

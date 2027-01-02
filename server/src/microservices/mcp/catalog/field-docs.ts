@@ -6,6 +6,7 @@ import { CAMPAIGN_SOCIAL_DOCS } from './docs/campaigns-social.docs';
 import { CAMPAIGN_WHATSAPP_DOCS } from './docs/campaigns-whatsapp.docs';
 import { CAMPAIGN_DOCS } from './docs/campaigns.docs';
 import { COMMISSION_OFFER_DOCS } from './docs/commission-offers.docs';
+import { TIMED_OFFER_DOCS } from './docs/timed-offers.docs';
 import { COIN_PAYOUT_CONVERSION_DOCS } from './docs/coin-payout-conversions.docs';
 import { COMPETITOR_DOCS } from './docs/competitors.docs';
 import { CRM_LEAD_FUNNEL_DOCS } from './docs/crm-lead-funnel.docs';
@@ -89,6 +90,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...CAMPAIGN_APP_DOCS,
     ...CAMPAIGN_SOCIAL_DOCS,
     ...COMMISSION_OFFER_DOCS,
+    ...TIMED_OFFER_DOCS,
     ...COIN_PAYOUT_CONVERSION_DOCS,
     ...COMPETITOR_DOCS,
     ...CRM_LEAD_FUNNEL_DOCS,

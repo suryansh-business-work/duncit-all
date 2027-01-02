@@ -52,7 +52,7 @@ describe('SidebarSections', () => {
     // Flags off: a subtitle lists only the rows that are there.
     expect(subtitle('explore')).toHaveTextContent('Pod Ideas, Badges');
     expect(subtitle('work')).toHaveTextContent('Gig Jobs');
-    expect(subtitle('loyalty')).toHaveTextContent('Duncit Coin, Refer & Earn');
+    expect(subtitle('loyalty')).toHaveTextContent('Duncit Coin, Coupons, Refer & Earn');
     expect(subtitle('shopping')).toHaveTextContent('Food, My Rented Items');
     expect(subtitle('support')).toHaveTextContent('Help, FAQs, Learnings, Policies');
     expect(screen.queryByTestId('sidebar-item-ideas')).toBeNull();
@@ -79,7 +79,7 @@ describe('SidebarSections', () => {
     const { onNavigate } = renderSections({ flags: ALL_ON });
     expect(subtitle('explore')).toHaveTextContent('Pod Ideas, Leaderboard, Badges');
     expect(subtitle('work')).toHaveTextContent('Gig Jobs, Membership');
-    expect(subtitle('loyalty')).toHaveTextContent('Duncit Coin, Gift Cards, Refer & Earn');
+    expect(subtitle('loyalty')).toHaveTextContent('Duncit Coin, Coupons, Gift Cards, Refer & Earn');
     expect(subtitle('shopping')).toHaveTextContent(
       'Pod Shop, Cart, Food, My Product Order History, Address Book, My Rented Items',
     );

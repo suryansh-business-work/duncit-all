@@ -246,6 +246,8 @@ export type RootStackParamList = {
   TicketDetails: { ticketId: string };
   PodIdeas: undefined;
   Referral: undefined;
+  /** `code`: the one a tapped offer notification named, shown first. */
+  Coupons: { code?: string } | undefined;
   DuncitCoin: undefined;
   /** One row of the member's coin ledger — mWeb's /duncit-coin/:txnId. */
   DuncitCoinTransaction: { txnId: string };

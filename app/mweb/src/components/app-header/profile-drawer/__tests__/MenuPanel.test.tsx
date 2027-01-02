@@ -215,7 +215,7 @@ describe('MenuPanel', () => {
       'Pod Shop, Cart, Food, My Product Order History, Address Book, My Rented Items'
     );
     expect(screen.getByTestId('sidebar-section-loyalty-subtitle')).toHaveTextContent(
-      'Duncit Coin, Gift Cards, Refer & Earn'
+      'Duncit Coin, Coupons, Gift Cards, Refer & Earn'
     );
     expand('loyalty');
     fireEvent.click(screen.getByTestId('sidebar-item-duncit-coin'));

@@ -62,8 +62,8 @@ export const couponResolvers = {
       requireRole(ctx, POD_PAGE_READ);
       return couponService.tableForPod(args.pod_id, args.query);
     },
-    availableCouponsForPod: (_p: unknown, args: { pod_id?: string }) =>
-      couponService.listAvailableForPod(args.pod_id ?? null),
+    availableCouponsForPod: (_p: unknown, args: { pod_id?: string }, ctx: GraphQLContext) =>
+      couponService.listAvailableForPod(args.pod_id ?? null, ctx.user?.id),
     previewCoupon: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
       const u = requireAuth(ctx);
       const input = await validate(couponPreviewSchema, args.input);

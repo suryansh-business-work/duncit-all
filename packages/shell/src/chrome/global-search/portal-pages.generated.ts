@@ -380,6 +380,7 @@ export const PORTAL_PAGES: readonly ManifestPage[] = [
   {"portal":"loyalty","path":"/commission-offers/dashboard","label":"Dashboard","labelKey":"shell.nav.dashboard","section":"Commission Offers"},
   {"portal":"loyalty","path":"/commission-offers/all","label":"All Offers","labelKey":"shell.nav.commissionOfferList","section":"Commission Offers"},
   {"portal":"loyalty","path":"/commission-offers/pods","label":"Pods on Offer","labelKey":"shell.nav.commissionOfferPods","section":"Commission Offers"},
+  {"portal":"loyalty","path":"/offer-notifications","label":"Offer Notifications","labelKey":"shell.nav.offerNotifications"},
   {"portal":"loyalty","path":"/coupons","label":"Coupons","labelKey":"shell.nav.coupons"},
   {"portal":"loyalty","path":"/gift-cards/orders","label":"Gift Card Orders","labelKey":"shell.nav.giftCardOrders","section":"Cards"},
   {"portal":"loyalty","path":"/gift-cards/designs","label":"Gift Card Designs","labelKey":"shell.nav.giftCardDesigns","section":"Cards"},

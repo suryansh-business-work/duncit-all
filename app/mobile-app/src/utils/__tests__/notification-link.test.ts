@@ -40,6 +40,13 @@ describe('resolveNotificationLink', () => {
     expect(resolveNotificationLink('/earn')).toEqual({ kind: 'screen', route: 'Earn' });
   });
 
+  it('opens Coupons from an offer push, carrying the code it named', () => {
+    const target = resolveNotificationLink('/coupons?code=POD10');
+    expect(target.kind).toBe('route');
+    expect(JSON.stringify(target)).toContain('"name":"Coupons"');
+    expect(JSON.stringify(target)).toContain('"code":"POD10"');
+  });
+
   it('returns none for an unrecognised in-app path', () => {
     expect(resolveNotificationLink('/unknown')).toEqual({ kind: 'none' });
   });

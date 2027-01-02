@@ -4,6 +4,8 @@ import { CATALOGUE_FALLBACK } from "./catalogue/catalogue.bundle";
 import { CORE_EMAIL_FALLBACK } from "./catalogue/catalogue.bundle.core";
 import { LIFECYCLE_FALLBACK } from "./catalogue/catalogue.lifecycle.bundle";
 import { VENUE_OFFER_EMAIL_FALLBACK } from "./catalogue/catalogue.offers";
+import { VENUE_REQUEST_FALLBACK } from "./catalogue/catalogue.venueRequest";
+import { HOST_VENUE_FALLBACK } from "./catalogue/catalogue.hostVenue";
 import { VENUE_AGREEMENT_EMAIL_FALLBACK } from "./catalogue/catalogue.agreements";
 import { HOST_PERFORMANCE_EMAIL_FALLBACK } from "./catalogue/catalogue.hostPerformance";
 import { TARGETS_EMAIL_FALLBACK } from "./catalogue/catalogue.targets";
@@ -14,6 +16,7 @@ import { RENTAL_EMAIL_FALLBACK } from "./catalogue/catalogue.rentals";
 import { GIFT_CARD_ORDER_EMAIL_FALLBACK } from "./catalogue/catalogue.giftCardOrders";
 import { COMMISSION_OFFER_EMAIL_FALLBACK } from "./catalogue/catalogue.commissionOffers";
 import { AI_LIMIT_EMAIL_FALLBACK } from "./catalogue/catalogue.aiLimits";
+import { TIMED_OFFER_FALLBACK } from "./catalogue/catalogue.timedOffers";
 import { SLACK_ALERT_FALLBACK } from "./catalogue/catalogue.slackAlerts";
 import { SURVEY_EMAIL_FALLBACK } from "./catalogue/catalogue.surveys";
 import { CAREERS_EMAIL_FALLBACK } from "./catalogue/catalogue.careers";
@@ -45,6 +48,10 @@ export const EMAIL_FALLBACK: Record<string, string> = {
   ...CORE_EMAIL_FALLBACK,
   ...LIFECYCLE_FALLBACK,
   ...VENUE_OFFER_EMAIL_FALLBACK,
+  // The answer-by sentences and push copy of a booking request.
+  ...VENUE_REQUEST_FALLBACK,
+  // What the host of an own-venue pod is told about Duncit's review of it.
+  ...HOST_VENUE_FALLBACK,
   ...VENUE_AGREEMENT_EMAIL_FALLBACK,
   ...HOST_PERFORMANCE_EMAIL_FALLBACK,
   ...TARGETS_EMAIL_FALLBACK,
@@ -55,6 +62,8 @@ export const EMAIL_FALLBACK: Record<string, string> = {
   ...GIFT_CARD_ORDER_EMAIL_FALLBACK,
   ...COMMISSION_OFFER_EMAIL_FALLBACK,
   ...AI_LIMIT_EMAIL_FALLBACK,
+  // The push a timed coupon offer sends.
+  ...TIMED_OFFER_FALLBACK,
   ...SLACK_ALERT_FALLBACK,
   ...SURVEY_EMAIL_FALLBACK,
   ...CAREERS_EMAIL_FALLBACK,

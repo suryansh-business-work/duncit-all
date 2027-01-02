@@ -49,6 +49,7 @@ import RestaurantMenuIcon from '@mui/icons-material/RestaurantMenu';
 import WorkOutlineIcon from '@mui/icons-material/WorkOutlineOutlined';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 import LoyaltyIcon from '@mui/icons-material/Loyalty';
+import LocalOfferIcon from '@mui/icons-material/LocalOfferOutlined';
 import AssistantIcon from '@mui/icons-material/Assistant';
 import GavelIcon from '@mui/icons-material/Gavel';
 import EditNoteIcon from '@mui/icons-material/EditNote';
@@ -81,6 +82,7 @@ const ICONS: Record<ProfileIconKey, JSX.Element> = {
   rentals: <HandshakeIcon />,
   wallet: <AccountBalanceWalletIcon />,
   coin: <MonetizationOnIcon />,
+  coupons: <LocalOfferIcon />,
   leaderboard: <EmojiEventsIcon />,
   membership: <CardMembershipIcon />,
   // CardGiftcard is already the referral icon, so gift cards wear Redeem —

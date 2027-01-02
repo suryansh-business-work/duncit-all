@@ -33,6 +33,13 @@ const toPub = (c: ICoupon) => ({
 
 const toDate = (v?: string | null) => (v ? new Date(v) : null);
 
+/** What a coupon sent to chosen members adds to one made in the console. */
+export type CouponExtra = Pick<ICoupon, 'valid_until' | 'member_only' | 'timed_offer'> & Pick<Partial<ICoupon>, 'member_ids'>;
+
+/** Whether a member-only code was sent to this account. A guest never was. */
+const sentTo = async (couponId: unknown, userId?: string | null) =>
+  !!userId && !!(await CouponModel.exists({ _id: couponId, member_ids: userId }));
+
 /** Well-formed product ids only; a code that is not STORE-scoped applies to no products at all. */
 const productIdsOf = (scope: string, ids: unknown) =>
   scope === 'STORE' && Array.isArray(ids)
@@ -210,6 +217,8 @@ async function evaluate(
   if (!coupon?.is_active) return fail('Invalid or inactive coupon code');
   const rejection = couponTermsRejection(coupon, podId, original, redeem?.channel);
   if (rejection) return fail(rejection);
+  if (coupon.member_only && !(await sentTo(coupon._id, userId)))
+    return fail('This coupon was sent to other members');
   const redeemer = redeemerFilter(userId, redeem?.email);
   if (coupon.per_user_limit != null && redeemer) {
     const used = await PaymentModel.countDocuments({
@@ -361,8 +370,9 @@ export const couponService = {
   },
 
   // Active + currently-valid coupons a shopper can apply: every GLOBAL coupon
-  // plus the ones scoped to this pod. Public (checkout "available coupons").
-  async listAvailableForPod(podId?: string | null) {
+  // plus the ones scoped to this pod. Public (checkout "available coupons"); a
+  // member-only code is listed to the accounts it was sent to and nobody else.
+  async listAvailableForPod(podId?: string | null, userId?: string | null) {
     const now = new Date();
     const scopes: any[] = [{ scope: 'GLOBAL' }];
     if (podId && Types.ObjectId.isValid(podId)) {
@@ -374,18 +384,19 @@ export const couponService = {
       $and: [
         { $or: [{ valid_from: null }, { valid_from: { $lte: now } }] },
         { $or: [{ valid_until: null }, { valid_until: { $gte: now } }] },
+        { $or: [{ member_only: { $ne: true } }, ...(userId ? [{ member_ids: new Types.ObjectId(userId) }] : [])] },
       ],
     }).sort({ discount_pct: -1 });
     return docs.map(toPub);
   },
 
-  async create(input: any) {
+  async create(input: any, extra?: CouponExtra) {
     const existing = await CouponModel.findOne({ code: String(input.code).toUpperCase().trim() });
     if (existing)
       throw new GraphQLError('A coupon with this code already exists', {
         extensions: { code: 'BAD_USER_INPUT' },
       });
-    const doc = await CouponModel.create(buildDoc(input));
+    const doc = await CouponModel.create({ ...buildDoc(input), ...extra });
     return toPub(doc);
   },
 

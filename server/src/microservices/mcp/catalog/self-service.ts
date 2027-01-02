@@ -36,6 +36,7 @@ export const MEMBER_SELF_SERVICE_FIELDS: ReadonlySet<string> = new Set([
   'myGiftCardOrders',
   'myGiftCardOrder',
   'myCommissionOffers',
+  'myCoupons',
   // Hosting
   'myHostRequest',
   'myHostRequests',
@@ -136,6 +137,8 @@ export const CONSOLE_SHARED_FIELDS: ReadonlyArray<readonly [McpCategoryKey, Read
       'MUTATION:createCoupon',
       'MUTATION:updateCoupon',
       'MUTATION:deleteCoupon',
+      // The city picker of a timed offer's audience.
+      'QUERY:locations',
     ]),
   ],
   [

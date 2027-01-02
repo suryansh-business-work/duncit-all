@@ -9,6 +9,23 @@ export interface ICouponHold {
   expires_at: Date;
 }
 
+export const OFFER_AUDIENCES = ['ALL', 'CITY', 'MEMBERS'] as const;
+export type OfferAudience = (typeof OFFER_AUDIENCES)[number];
+
+/** What a timed offer notification said and who it went to. The code, discount
+ * and expiry are the coupon's own. */
+export interface ITimedOffer {
+  title: string;
+  message: string;
+  audience: OfferAudience;
+  /** One per send, so pressing Send twice sends once. */
+  request_key: string;
+  sent_by: Types.ObjectId;
+  sent_at: Date;
+  recipient_count: number;
+  delivered_count: number;
+}
+
 /**
  * Discount coupon. `scope = POD` binds it to a single pod (per-pod offer codes);
  * `GLOBAL` applies to any paid pod; `STORE` only to a pet-store checkout
@@ -37,6 +54,12 @@ export interface ICoupon extends Document {
   new_customers_only: boolean;
   /** Uses taken by checkouts still open (coupon.holds.ts). Never read with the coupon. */
   holds?: ICouponHold[];
+  /** Only the accounts in `member_ids` may see or use the code. */
+  member_only: boolean;
+  /** Never read with the coupon: a city's offer names thousands. */
+  member_ids?: Types.ObjectId[];
+  /** Set on a code that was sent as a timed offer notification. */
+  timed_offer?: ITimedOffer | null;
   created_at: Date;
   updated_at: Date;
 }
@@ -63,8 +86,31 @@ const couponSchema = new Schema<ICoupon>(
       default: undefined,
       select: false,
     },
+    member_only: { type: Boolean, default: false },
+    member_ids: { type: [Schema.Types.ObjectId], ref: 'User', default: undefined, select: false },
+    timed_offer: {
+      type: new Schema<ITimedOffer>(
+        {
+          title: { type: String, required: true },
+          message: { type: String, required: true },
+          audience: { type: String, enum: OFFER_AUDIENCES, required: true },
+          request_key: { type: String, required: true },
+          sent_by: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+          sent_at: { type: Date, required: true },
+          recipient_count: { type: Number, default: 0 },
+          delivered_count: { type: Number, default: 0 },
+        },
+        { _id: false }
+      ),
+      default: undefined,
+    },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
+);
+
+couponSchema.index(
+  { 'timed_offer.request_key': 1 },
+  { unique: true, partialFilterExpression: { 'timed_offer.request_key': { $type: 'string' } } }
 );
 
 export const CouponModel = model<ICoupon>('Coupon', couponSchema);

@@ -98,13 +98,7 @@ export function LedgerRow({ view, testID, divided, icon, children }: Readonly<Pr
         </Text>
       ))}
       {view.reference ? (
-        <Text
-          testID={`${testID}-reference`}
-          selectable
-          fontSize={12}
-          color="$muted"
-          marginTop={4}
-        >
+        <Text testID={`${testID}-reference`} selectable fontSize={12} color="$muted" marginTop={4}>
           {view.reference}
         </Text>
       ) : null}

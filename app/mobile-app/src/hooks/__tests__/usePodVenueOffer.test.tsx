@@ -15,7 +15,13 @@ jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 const mockRequest = graphqlRequest as jest.Mock;
 const mockWarn = jest.fn();
 jest.mock('@duncit/logs', () => ({
-  logs: { mobileApp: { info: jest.fn(), warn: (...args: unknown[]) => mockWarn(...args), error: jest.fn() } },
+  logs: {
+    mobileApp: {
+      info: jest.fn(),
+      warn: (...args: unknown[]) => mockWarn(...args),
+      error: jest.fn(),
+    },
+  },
 }));
 
 const live = counteredOffer();

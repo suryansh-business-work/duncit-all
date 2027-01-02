@@ -6,7 +6,9 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 describe('ReviewSection — the GST business type', () => {
   it('names the business type the venue declared', () => {
-    renderWithProviders(<ReviewSection values={{ ...blankRegisterVenueValues, tax_category: 'HOTEL' }} />);
+    renderWithProviders(
+      <ReviewSection values={{ ...blankRegisterVenueValues, tax_category: 'HOTEL' }} />,
+    );
     expect(screen.getByText('Business type for GST')).toBeTruthy();
     expect(screen.getByText('Hotel')).toBeTruthy();
   });

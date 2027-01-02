@@ -1,5 +1,5 @@
 import { Share, StyleSheet } from 'react-native';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen } from '@testing-library/react-native';
 import { logs } from '@duncit/logs';
 
 import {

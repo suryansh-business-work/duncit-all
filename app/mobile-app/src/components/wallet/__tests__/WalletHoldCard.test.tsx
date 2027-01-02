@@ -39,7 +39,11 @@ describe('WalletHoldCard', () => {
 
   it('says nothing about accounts the server did not describe', () => {
     renderWithProviders(
-      <WalletHoldCard testID="hold" title="Before you withdraw" view={{ held: [], account: null, notes: [] }} />,
+      <WalletHoldCard
+        testID="hold"
+        title="Before you withdraw"
+        view={{ held: [], account: null, notes: [] }}
+      />,
     );
     expect(screen.queryByTestId('hold-account')).toBeNull();
   });

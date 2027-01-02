@@ -23,9 +23,10 @@ export const ORDER_ITEM_ISSUE_PHOTOS_MAX = 5;
 /** The order line a problem is about. */
 export interface ReportableLine {
   product_id: string;
-  variant_id: string;
+  /** Left off by an order line with no variant. */
+  variant_id?: string;
   name: string;
-  variant_label: string;
+  variant_label?: string;
 }
 
 /** One of the buyer's tickets on an order, as the order screen reads it. */

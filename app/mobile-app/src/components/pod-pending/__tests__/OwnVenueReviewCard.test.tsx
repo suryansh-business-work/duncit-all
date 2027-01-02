@@ -11,7 +11,7 @@ jest.mock('@/hooks/useHostVenueOptions', () => ({
   useHostVenueOptions: () => ({ google_search_enabled: mockSearch, max_images: 5 }),
 }));
 jest.mock('@/components/create-pod/own-venue/SavedVenuePicker', () => {
-  const { Pressable, Text } = require('react-native');
+  const { Pressable, Text } = jest.requireActual('react-native');
   return {
     SavedVenuePicker: ({ picked, onPick }: { picked: string; onPick: (venue: object) => void }) => (
       <Pressable
@@ -34,7 +34,7 @@ jest.mock('@/components/create-pod/own-venue/SavedVenuePicker', () => {
   };
 });
 jest.mock('@/components/create-pod/own-venue/OwnVenuePlaceSearch', () => {
-  const { Pressable } = require('react-native');
+  const { Pressable } = jest.requireActual('react-native');
   return {
     OwnVenuePlaceSearch: ({ onPick }: { onPick: (id: string, typed: string) => void }) => (
       <Pressable testID="search" onPress={() => onPick('gp2', 'lake hou')} />
@@ -42,7 +42,7 @@ jest.mock('@/components/create-pod/own-venue/OwnVenuePlaceSearch', () => {
   };
 });
 jest.mock('@/components/create-pod/own-venue/OwnVenuePlacePreview', () => {
-  const { Pressable, Text } = require('react-native');
+  const { Pressable, Text } = jest.requireActual('react-native');
   return {
     OwnVenuePlacePreview: ({ placeId, onRemove }: { placeId: string; onRemove: () => void }) => (
       <Pressable testID="preview" onPress={onRemove}>
@@ -52,7 +52,7 @@ jest.mock('@/components/create-pod/own-venue/OwnVenuePlacePreview', () => {
   };
 });
 jest.mock('@/components/create-pod/MediaUploadField', () => {
-  const { Pressable } = require('react-native');
+  const { Pressable } = jest.requireActual('react-native');
   return {
     MediaUploadField: ({ onChange }: { onChange: (text: string) => void }) => (
       <Pressable testID="photos" onPress={() => onChange('https://img/new.jpg')} />
@@ -60,7 +60,7 @@ jest.mock('@/components/create-pod/MediaUploadField', () => {
   };
 });
 jest.mock('@/components/host-request-toast/HostQuickResubmit', () => {
-  const { Pressable } = require('react-native');
+  const { Pressable } = jest.requireActual('react-native');
   return {
     HostQuickResubmit: ({ onClose, onSent }: { onClose: () => void; onSent: () => void }) => (
       <>

@@ -27,8 +27,14 @@ describe('PayoutStatementButton', () => {
     renderWithProviders(<PayoutStatementButton transactionId="t1" />);
     expect(screen.getByText(fallbackT('withdraw.ledger.downloadPayout'))).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId(button));
-    await waitFor(() => expect(share).toHaveBeenCalledWith('QUJD', 'payout.pdf', 'application/pdf'));
-    expect(request).toHaveBeenCalledWith(expect.anything(), { transaction_id: 't1' }, { auth: true });
+    await waitFor(() =>
+      expect(share).toHaveBeenCalledWith('QUJD', 'payout.pdf', 'application/pdf'),
+    );
+    expect(request).toHaveBeenCalledWith(
+      expect.anything(),
+      { transaction_id: 't1' },
+      { auth: true },
+    );
     await waitFor(() => expect(screen.getByTestId(button).props['aria-busy']).toBe(false));
     expect(errorText()).toBeNull();
   });
@@ -38,7 +44,9 @@ describe('PayoutStatementButton', () => {
     request.mockRejectedValueOnce(new Error('offline'));
     renderWithProviders(<PayoutStatementButton transactionId="t1" />);
     fireEvent.press(screen.getByTestId(button));
-    await waitFor(() => expect(errorText()).toHaveTextContent(fallbackT('withdraw.ledger.downloadFailed')));
+    await waitFor(() =>
+      expect(errorText()).toHaveTextContent(fallbackT('withdraw.ledger.downloadFailed')),
+    );
     expect(warn).toHaveBeenCalledWith('WalletScreen', 'downloadPayoutStatement', {
       error: expect.any(Error),
     });

@@ -64,7 +64,7 @@ export function CreatePodStepper(props: Readonly<CreatePodStepperProps>) {
     venues,
     onAutosave,
   });
-  const { t, form, flow, step, busy, error, blocked } = state;
+  const { t, form, flow, busy, error, blocked } = state;
   const { screen, isLast } = flow;
   // Where the steps' error lines are, so a blocked Next can scroll to the first.
   const [errors] = useState(createFieldErrorRegistry);

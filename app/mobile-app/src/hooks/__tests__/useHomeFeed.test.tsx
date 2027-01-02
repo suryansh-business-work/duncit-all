@@ -426,8 +426,17 @@ describe('deriveHome edge cases', () => {
 
 describe('sign-up interests', () => {
   const mine = (id: string, date: string, marked: boolean, end: string | null = null) =>
-    ({ ...(pod(id, 'c1', date, end) as Record<string, unknown>), matches_interests: marked }) as never;
-  const chip = (id: string, name: string, level: string, parent: string | null, marked: boolean) => ({
+    ({
+      ...(pod(id, 'c1', date, end) as Record<string, unknown>),
+      matches_interests: marked,
+    }) as never;
+  const chip = (
+    id: string,
+    name: string,
+    level: string,
+    parent: string | null,
+    marked: boolean,
+  ) => ({
     id,
     name,
     slug: id,

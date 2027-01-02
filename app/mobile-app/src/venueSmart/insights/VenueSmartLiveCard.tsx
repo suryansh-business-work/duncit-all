@@ -34,12 +34,15 @@ function LiveFigures({
             testID="venue-smart-live-inside"
             label={t('venueSmartCameras.insights.live.insideNow')}
             value={people?.inside_now ?? 0}
-            strong
+            plain
+            centered
           />
           <Figure
             testID="venue-smart-live-in"
             label={t('venueSmartCameras.insights.live.todayIn')}
             value={people?.total_in ?? 0}
+            plain
+            centered
           />
         </LoadStates>
       ) : null}
@@ -51,6 +54,8 @@ function LiveFigures({
             value={t('venueSmartCameras.insights.floor.ofTables', {
               vars: { used: tables?.tables_in_use ?? 0, total: tables?.total_tables ?? 0 },
             })}
+            plain
+            centered
           />
         </LoadStates>
       ) : null}

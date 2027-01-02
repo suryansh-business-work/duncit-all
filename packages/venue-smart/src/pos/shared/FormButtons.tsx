@@ -1,5 +1,6 @@
 import { Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { onPhone } from '../../common/phone';
 import { useVenueSmartCopy } from './copy';
 
 interface Props {
@@ -16,11 +17,11 @@ export default function FormButtons({ submitLabel, busy, onCancel, testId }: Rea
   return (
     <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
       {onCancel ? (
-        <DuncitButton onClick={onCancel} disabled={busy} data-testid={`${testId}-cancel`}>
+        <DuncitButton onClick={onCancel} disabled={busy} sx={onPhone({ flex: 1 })} data-testid={`${testId}-cancel`}>
           {t('venueSmartWebPos.common.cancel')}
         </DuncitButton>
       ) : null}
-      <DuncitButton type="submit" variant="contained" disabled={busy} data-testid={`${testId}-submit`}>
+      <DuncitButton type="submit" variant="contained" disabled={busy} sx={onPhone({ flex: 1, minHeight: 56 })} data-testid={`${testId}-submit`}>
         {busy ? t('venueSmartWebPos.common.saving') : submitLabel}
       </DuncitButton>
     </Stack>

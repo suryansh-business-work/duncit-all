@@ -3,9 +3,11 @@ import { useQuery } from '@apollo/client/react';
 import { Alert, Stack, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { DuncitButton } from '@duncit/buttons';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { useFloorCopy } from '../common/copy';
 import LoadState from '../common/LoadState';
 import { useReread } from '../common/host';
+import { onPhone } from '../common/phone';
 import AddDeviceDialog from './AddDeviceDialog';
 import DeviceDialog from './DeviceDialog';
 import DeviceGroup from './DeviceGroup';
@@ -22,9 +24,11 @@ export default function DevicesBoard({ venueId }: Readonly<{ venueId: string }>)
   const reload = reread(refetch, 'reloadDevices');
   return (
     <Stack spacing={2}>
-      <DuncitButton variant="contained" startIcon={<AddIcon />} onClick={() => setAdding(true)} sx={{ alignSelf: 'flex-start' }} data-testid="devices-add">
-        {t('venueSmartCameras.devices.add')}
-      </DuncitButton>
+      <PinnedAction testId="devices-add-bar">
+        <DuncitButton variant="contained" startIcon={<AddIcon />} onClick={() => setAdding(true)} sx={[{ alignSelf: 'flex-start' }, onPhone({ alignSelf: 'stretch', minHeight: 56 })]} data-testid="devices-add">
+          {t('venueSmartCameras.devices.add')}
+        </DuncitButton>
+      </PinnedAction>
       <LoadState loading={!list} error={list ? null : error} failedKey="venueSmartCameras.common.loadFailed" onRetry={reread(refetch, 'devices')} testId="devices">
         {list && list.management.length + list.local_ai.length > 0 ? (
           <>

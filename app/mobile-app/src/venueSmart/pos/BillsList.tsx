@@ -87,6 +87,7 @@ export function BillsList({ venueId }: Readonly<{ venueId: string }>) {
       {isLiveBill(status) ? null : (
         <ChoiceChips
           testID="pos-bills-period"
+          segmented
           label={t('venueSmartPos.home.periodLabel')}
           choices={VENUE_POS_BILL_PERIODS.map((value) => ({
             value,

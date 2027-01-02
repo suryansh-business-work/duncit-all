@@ -1,17 +1,24 @@
-import { useMemo } from 'react';
-import { MaterialIcons } from '@expo/vector-icons';
-import { VENUE_SMART_FLAGS, venuePosOpeningChecks } from '@duncit/utils';
+import { useMemo, type ComponentProps } from 'react';
+import type { MaterialIcons } from '@expo/vector-icons';
+import { VENUE_SMART_FLAGS, venuePosOpeningChecks, type VenuePosCheck } from '@duncit/utils';
 import { Text, XStack, YStack } from 'tamagui';
 
 import type { VsPosRegisterFragment } from '@/generated/graphql/graphql';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { IconDisc } from '@/studio/components/IconDisc';
 
 import { VenueSmartDevicesDocument } from '../devices/queries';
 import { useVenueSmartFlags } from '../shared/useVenueSmartFlags';
 import { SectionTitle } from './PosBits';
 import { usePosLoad } from './usePosLoad';
 import { usePosRequest } from './usePosRequest';
+
+const CHECK_ICON: Readonly<Record<VenuePosCheck['key'], ComponentProps<typeof MaterialIcons>['name']>> = {
+  kitchen: 'kitchen',
+  counter: 'tablet-android',
+  printer: 'print',
+  card: 'credit-card',
+};
 
 /**
  * Before the till opens: whether the kitchen screen and counter devices are
@@ -23,7 +30,6 @@ export function OpeningChecks({
   register,
 }: Readonly<{ venueId: string; register: VsPosRegisterFragment }>) {
   const { t } = useTranslation();
-  const { success, danger } = useThemeColors();
   const isOn = useVenueSmartFlags();
   const request = usePosRequest();
   const devicesOn = isOn(VENUE_SMART_FLAGS.DEVICES);
@@ -42,18 +48,30 @@ export function OpeningChecks({
     <YStack gap={8} testID="pos-open-checks">
       <SectionTitle>{t('venueSmartPos.checks.title')}</SectionTitle>
       {checks.map((check) => (
-        <XStack key={check.key} testID={`pos-open-check-${check.key}`} alignItems="center" gap={8}>
-          <MaterialIcons
-            name={check.ok ? 'check-circle' : 'error-outline'}
-            size={20}
-            color={check.ok ? success : danger}
-          />
+        <XStack key={check.key} testID={`pos-open-check-${check.key}`} alignItems="center" gap={12}>
+          <IconDisc name={CHECK_ICON[check.key]} />
           <Text flex={1} fontSize={15} color="$color">
             {check.label}
           </Text>
-          <Text fontSize={14} fontWeight="600" color={check.ok ? '$muted' : '$danger'}>
-            {check.detail}
-          </Text>
+          <XStack
+            flexShrink={1}
+            alignItems="center"
+            gap={8}
+            paddingHorizontal={12}
+            paddingVertical={8}
+            borderRadius={999}
+            backgroundColor="$soft"
+          >
+            <YStack
+              width={8}
+              height={8}
+              borderRadius={999}
+              backgroundColor={check.ok ? '$success' : '$danger'}
+            />
+            <Text fontSize={14} fontWeight="600" color="$color">
+              {check.detail}
+            </Text>
+          </XStack>
         </XStack>
       ))}
       {checks.every((check) => check.ok) ? null : (

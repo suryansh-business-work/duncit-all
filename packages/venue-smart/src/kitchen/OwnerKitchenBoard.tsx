@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Alert, Box, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { DuncitTabs, tabPanelProps } from '@duncit/tabs';
+import { stationChipsSx, segmentedTabsSx } from './boardPhone';
 import { useVenueSmartCopy } from '../pos/shared/copy';
 import LoadState from '../pos/shared/LoadState';
 import { useToolTab, type ToolTabControl } from '../pos/shared/useToolTab';
@@ -46,6 +47,7 @@ export default function OwnerKitchenBoard({ venueId, tab }: Readonly<{ venueId: 
               if (next) setStation(next);
             }}
             aria-label={t('venueSmartWebPos.kitchen.station')}
+            sx={stationChipsSx}
           >
             {STATIONS.map((each) => (
               <ToggleButton key={each} value={each} data-testid={`kitchen-station-${each}`}>
@@ -59,7 +61,7 @@ export default function OwnerKitchenBoard({ venueId, tab }: Readonly<{ venueId: 
             </Typography>
           ) : null}
         </Stack>
-        <DuncitTabs {...tabs} idPrefix={TAB_PREFIX} aria-label={t('venueSmartWebPos.kitchen.tabsLabel')} searchable={false} />
+        <DuncitTabs {...tabs} idPrefix={TAB_PREFIX} aria-label={t('venueSmartWebPos.kitchen.tabsLabel')} searchable={false} sx={segmentedTabsSx} />
         <Box {...tabPanelProps(TAB_PREFIX, tabs.value)}>
           {cards.length === 0 ? (
             <Typography color="text.secondary" data-testid="kitchen-empty">

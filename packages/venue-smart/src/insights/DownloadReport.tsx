@@ -2,6 +2,7 @@ import { useQuery } from '@apollo/client/react';
 import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
 import { useDateFormat } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { downloadTextFile, venueReportCsv, venueReportLines } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
 import { useCurrencySymbol } from '../common/useCurrencySymbol';
@@ -39,8 +40,10 @@ export default function DownloadReport({ venueId, window, timeZone, withFootfall
     downloadTextFile(venueReportCsv(t, title, lines), `venue-report-${days}.csv`, 'text/csv');
   };
   return (
-    <DuncitButton variant="outlined" startIcon={<FileDownloadOutlinedIcon />} onClick={download} sx={{ alignSelf: 'flex-start' }} data-testid="report-download">
-      {t('venueSmartCameras.insights.report.download')}
-    </DuncitButton>
+    <PinnedAction testId="report-download-bar">
+      <DuncitButton variant="outlined" startIcon={<FileDownloadOutlinedIcon />} onClick={download} sx={{ alignSelf: 'flex-start' }} data-testid="report-download">
+        {t('venueSmartCameras.insights.report.download')}
+      </DuncitButton>
+    </PinnedAction>
   );
 }

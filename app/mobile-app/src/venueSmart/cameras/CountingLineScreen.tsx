@@ -11,6 +11,7 @@ import {
 } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { VenueCountingLineSide } from '@/generated/graphql/graphql';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -99,16 +100,18 @@ function LineEditor({ camera, onDone }: Readonly<{ camera: CameraDetail; onDone:
         fullWidth
         onPress={() => setInside(otherVenueLineSide(inside, Object.values(VenueCountingLineSide)))}
       />
-      <ActionError message={action.error} testID="venue-smart-line-error" />
-      <DuncitButton
-        testID="venue-smart-line-save"
-        label={t('venueSmartCameras.common.save')}
-        size="lg"
-        fullWidth
-        disabled={!line || tooShort}
-        loading={action.busy}
-        onPress={() => void send(line)}
-      />
+      <PinnedActions>
+        <ActionError message={action.error} testID="venue-smart-line-error" />
+        <DuncitButton
+          testID="venue-smart-line-save"
+          label={t('venueSmartCameras.common.save')}
+          size="lg"
+          fullWidth
+          disabled={!line || tooShort}
+          loading={action.busy}
+          onPress={() => void send(line)}
+        />
+      </PinnedActions>
       {camera.counting_line ? (
         <DuncitButton
           testID="venue-smart-line-remove"

@@ -8,6 +8,7 @@ import { addVenueCameraDefaults, makeAddVenueCameraSchema } from '@duncit/forms/
 import { anyVenueCameraOn } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { StepProgressBar } from '@/components/StepProgressBar';
 import { VenueCameraKind, VenueCameraPurpose } from '@/generated/graphql/graphql';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -55,6 +56,8 @@ function AddCameraFlow({ venueId }: Readonly<{ venueId: string }>) {
   /** This phone has its own one tap under the choice, so there is no step to go on to. */
   const thisPhone = kind === 'THIS_PHONE';
   const ready = step === 1 ? kind !== null : purpose !== null;
+  /** A pairing QR and This phone carry their own way on, so neither has a Next. */
+  const next = !pairing && !thisPhone;
 
   const open = (id: string) => navigation.replace('VenueSmartCamera', { id });
   const save = handleSubmit(async (values) => {
@@ -116,38 +119,42 @@ function AddCameraFlow({ venueId }: Readonly<{ venueId: string }>) {
         />
       ) : null}
       <ActionError message={cameras.error} testID="venue-smart-camera-save-error" />
-      <XStack gap={12}>
-        {step > 1 ? (
-          <YStack flex={1}>
-            <DuncitButton
-              testID="venue-smart-camera-back"
-              label={t('venueSmartCameras.common.back')}
-              variant="outline"
-              fullWidth
-              onPress={() => {
-                setByHand(false);
-                setStep(step - 1);
-              }}
-            />
-          </YStack>
-        ) : null}
-        {pairing || thisPhone ? null : (
-          <YStack flex={1}>
-            <DuncitButton
-              testID="venue-smart-camera-next"
-              label={t(
-                step === STEPS.length
-                  ? 'venueSmartCameras.cameras.add.save'
-                  : 'venueSmartCameras.common.next',
-              )}
-              fullWidth
-              disabled={step < STEPS.length && !ready}
-              loading={cameras.busy}
-              onPress={step === STEPS.length ? () => void save() : () => setStep(step + 1)}
-            />
-          </YStack>
-        )}
-      </XStack>
+      {step > 1 || next ? (
+        <PinnedActions>
+          <XStack gap={12}>
+            {step > 1 ? (
+              <YStack flex={1}>
+                <DuncitButton
+                  testID="venue-smart-camera-back"
+                  label={t('venueSmartCameras.common.back')}
+                  variant="outline"
+                  fullWidth
+                  onPress={() => {
+                    setByHand(false);
+                    setStep(step - 1);
+                  }}
+                />
+              </YStack>
+            ) : null}
+            {next ? (
+              <YStack flex={1}>
+                <DuncitButton
+                  testID="venue-smart-camera-next"
+                  label={t(
+                    step === STEPS.length
+                      ? 'venueSmartCameras.cameras.add.save'
+                      : 'venueSmartCameras.common.next',
+                  )}
+                  fullWidth
+                  disabled={step < STEPS.length && !ready}
+                  loading={cameras.busy}
+                  onPress={step === STEPS.length ? () => void save() : () => setStep(step + 1)}
+                />
+              </YStack>
+            ) : null}
+          </XStack>
+        </PinnedActions>
+      ) : null}
     </YStack>
   );
 }

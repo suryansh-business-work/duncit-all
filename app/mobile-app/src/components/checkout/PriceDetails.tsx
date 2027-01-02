@@ -1,16 +1,17 @@
 import { YStack } from 'tamagui';
-import { priceDetailLines, type exclusiveOfGstBill } from '@duncit/utils';
+import { priceDetailLines, type ExclusiveOfGstBill } from '@duncit/utils';
 
 import { SummaryRow as Row } from '@/components/checkout/SummaryRow';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { CheckoutBreakup } from '@/utils/checkout-math';
 
+import type { CheckoutDiscount } from './OrderSummary';
 import { SheetRow } from './SheetRow';
 
 interface Props {
   ticket: { label: string; value: string };
   /** The bill read like a GST invoice: subtotal and discounts before tax. */
-  bill: ReturnType<typeof exclusiveOfGstBill>;
+  bill: ExclusiveOfGstBill<CheckoutDiscount>;
   breakup: CheckoutBreakup;
   roundOff: number;
   total: string;

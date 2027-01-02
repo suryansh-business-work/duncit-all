@@ -101,6 +101,14 @@ describe('VenueSmartHome', () => {
     );
   });
 
+  it('says when the day is better than yesterday', async () => {
+    serve({ ...HOME, venueTodaySummary: { ...HOME.venueTodaySummary, vs_previous_pct: 12 } });
+    render();
+    expect(await screen.findByTestId('venue-smart-home-sales-trend')).toHaveTextContent(
+      'Up 12% on yesterday',
+    );
+  });
+
   it('lists what needs doing, and opens the orders and the tables from it', async () => {
     serve(HOME);
     render();

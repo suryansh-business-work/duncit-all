@@ -21,7 +21,7 @@ export const TABLE_STATUS_ORDER: readonly VenueTableStatus[] = inVenueSmartOrder
 /** Each status's theme colour; the word beside it says the same, so colour is never the only cue. */
 export const STATUS_TONE: Readonly<Record<VenueTableStatus, string>> = {
   [VenueTableStatus.Available]: '$success',
-  [VenueTableStatus.InUse]: '$danger',
+  [VenueTableStatus.InUse]: '$primary',
   [VenueTableStatus.Cleaning]: '$warning',
   [VenueTableStatus.Reserved]: '$info',
 };

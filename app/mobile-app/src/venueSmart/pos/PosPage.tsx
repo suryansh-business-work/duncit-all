@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 import { YStack } from 'tamagui';
-import { dock, spacing } from '@duncit/auth-tokens';
+import { spacing } from '@duncit/auth-tokens';
 
-import { FLOATING_SURFACE } from '@/components/FloatingBar';
+import { FooterBar } from '@/components/PinnedActions';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 
@@ -44,16 +44,5 @@ export function PosScroll({ children }: Readonly<{ children: ReactNode }>) {
 
 /** The one main action, floating under the page. */
 export function PosFooter({ children }: Readonly<{ children: ReactNode }>) {
-  return (
-    <YStack
-      testID="pos-footer"
-      marginHorizontal={dock.inset}
-      marginBottom={dock.gap}
-      padding={spacing.md}
-      gap={8}
-      {...FLOATING_SURFACE}
-    >
-      {children}
-    </YStack>
-  );
+  return <FooterBar testID="pos-footer">{children}</FooterBar>;
 }

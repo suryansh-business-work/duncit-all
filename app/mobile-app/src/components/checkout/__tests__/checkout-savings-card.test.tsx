@@ -3,6 +3,7 @@ import { Modal } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { CheckoutSavingsCard } from '@/components/checkout/CheckoutSavingsCard';
+import { CouponScope } from '@/generated/graphql/graphql';
 import type { CouponPreview } from '@/hooks/useCheckout';
 import { renderWithProviders } from '@/utils/test-utils';
 
@@ -24,7 +25,7 @@ const offer = (id: string) => ({
   description: '',
   discount_pct: 10,
   min_order_amount: 0,
-  scope: 'GLOBAL' as const,
+  scope: CouponScope.Global,
 });
 
 const press = (testID: string) => fireEvent.press(screen.getByTestId(testID));

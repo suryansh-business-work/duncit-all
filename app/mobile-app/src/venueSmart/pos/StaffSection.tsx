@@ -1,10 +1,13 @@
 import { useCallback, useState } from 'react';
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { VsPosStaffMemberFragment } from '@/generated/graphql/graphql';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import { PinDialog } from './PinDialog';
@@ -27,6 +30,7 @@ function pinState(t: (key: string) => string, person: Person) {
 /** The counter and kitchen people: tap one to change them, set a PIN, or add someone. */
 export function StaffSection({ venueId }: Readonly<{ venueId: string }>) {
   const { t } = useTranslation();
+  const { onPrimary } = useThemeColors();
   const request = usePosRequest();
   const [editing, setEditing] = useState<Person | null | undefined>(undefined);
   const [pinFor, setPinFor] = useState<Person | null>(null);
@@ -74,13 +78,16 @@ export function StaffSection({ venueId }: Readonly<{ venueId: string }>) {
                 </XStack>
               </SurfaceCard>
             ))}
-            <DuncitButton
-              testID="pos-settings-add-staff"
-              label={t('venueSmartPos.staff.add')}
-              variant="outline"
-              fullWidth
-              onPress={() => setEditing(null)}
-            />
+            <PinnedActions>
+              <DuncitButton
+                testID="pos-settings-add-staff"
+                label={t('venueSmartPos.staff.add')}
+                icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
+                size="lg"
+                fullWidth
+                onPress={() => setEditing(null)}
+              />
+            </PinnedActions>
           </YStack>
         )}
       </PosStates>

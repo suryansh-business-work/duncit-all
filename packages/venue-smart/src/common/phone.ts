@@ -1,0 +1,55 @@
+/**
+ * The phone look (mWeb, and a portal opened at phone width): the Venue Studio
+ * app's flat cards, dot statuses and grouped rows. Everything here is behind
+ * the `sm` breakpoint, so a desktop screen is drawn as before.
+ */
+import type { SxProps, Theme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { layout, radii, spacing } from '@duncit/auth-tokens';
+
+type SystemStyles = Exclude<SxProps<Theme>, ((theme: Theme) => unknown) | ReadonlyArray<unknown>>;
+
+const phoneQuery = (theme: Theme) => theme.breakpoints.down('sm');
+
+/** Whether this is a phone-width screen, for the parts whose markup differs there. */
+export const useIsPhone = (): boolean => useMediaQuery(phoneQuery, { noSsr: true });
+
+/** Styles that apply at phone width only. */
+export const onPhone =
+  (styles: SystemStyles) =>
+  (theme: Theme): SystemStyles => ({ [phoneQuery(theme)]: styles });
+
+/** The app's soft ground under chips, discs and tracks (mWeb sets the variable; a portal falls back). */
+export const softGround = (theme: Theme): string => `var(--duncit-soft, ${theme.palette.action.hover})`;
+
+/** A status chip as the app draws it: a dot in the tone, then the word. */
+export const dotStatusSx = (tone: string) =>
+  onPhone({
+    height: 'auto',
+    gap: `${spacing.sm}px`,
+    border: 0,
+    bgcolor: 'transparent',
+    color: 'text.primary',
+    '& .MuiChip-label': { px: 0 },
+    '&::before': { content: '""', width: spacing.sm, height: spacing.sm, flexShrink: 0, borderRadius: '50%', bgcolor: `${tone}.main` },
+  });
+
+/** A list as one white rounded card with a hairline between its rows. */
+export const groupedListSx = onPhone({
+  py: 0,
+  overflow: 'hidden',
+  bgcolor: 'background.paper',
+  borderRadius: `${radii.xl}px`,
+  '& > * + *': { borderTop: 1, borderColor: 'divider' },
+});
+
+/** An icon on its soft round disc: the app's IconDisc. Spread on the icon itself. */
+export const iconDiscSx = (theme: Theme): SystemStyles => ({
+  [phoneQuery(theme)]: {
+    width: layout.touchTargetIos,
+    height: layout.touchTargetIos,
+    p: 1.25,
+    borderRadius: '50%',
+    bgcolor: softGround(theme),
+  },
+});

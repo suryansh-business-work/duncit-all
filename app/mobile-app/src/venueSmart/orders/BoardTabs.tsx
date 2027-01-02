@@ -43,12 +43,12 @@ export function BoardTabs({ value, counts, onChange }: Readonly<Props>) {
             alignItems="center"
             justifyContent="center"
             borderRadius={999}
-            backgroundColor={selected ? '$primary' : 'transparent'}
+            backgroundColor={selected ? '$surface' : 'transparent'}
           >
-            <Text fontSize={16} fontWeight="700" color={selected ? '$onPrimary' : '$color'}>
+            <Text fontSize={16} fontWeight="700" color="$color">
               {name}
             </Text>
-            <Text fontSize={16} fontWeight="700" color={selected ? '$onPrimary' : '$muted'}>
+            <Text fontSize={16} fontWeight="700" color={selected ? '$color' : '$muted'}>
               {counts[tab]}
             </Text>
           </XStack>

@@ -1,14 +1,15 @@
 import { Divider, Stack } from '@mui/material';
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
-import { priceDetailLines, type exclusiveOfGstBill } from '@duncit/utils';
+import { priceDetailLines, type ExclusiveOfGstBill } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import type { CheckoutDiscount } from './OrderSummaryCard';
 import SheetRow from './SheetRow';
 import Row from './SummaryRow';
 
 interface Props {
   ticket: { label: string; value: string };
   /** The bill read like a GST invoice: subtotal and discounts before tax. */
-  bill: ReturnType<typeof exclusiveOfGstBill>;
+  bill: ExclusiveOfGstBill<CheckoutDiscount>;
   breakup: { subtotal: number; gst: number; gstPct: number };
   roundOff: number;
   total: string;

@@ -10,6 +10,7 @@ import {
 } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { StatementChoice } from '@/components/wallet/StatementDialog/StatementChoice';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -129,16 +130,18 @@ export function ZoneEditor({
           {t('venueSmartCameras.cameras.zones.tooSmall')}
         </Text>
       ) : null}
-      <ActionError message={action.error} testID="venue-smart-zones-error" />
-      <DuncitButton
-        testID="venue-smart-zones-save"
-        label={t('venueSmartCameras.common.save')}
-        size="lg"
-        fullWidth
-        disabled={waitsWrong}
-        loading={action.busy}
-        onPress={() => void save()}
-      />
+      <PinnedActions>
+        <ActionError message={action.error} testID="venue-smart-zones-error" />
+        <DuncitButton
+          testID="venue-smart-zones-save"
+          label={t('venueSmartCameras.common.save')}
+          size="lg"
+          fullWidth
+          disabled={waitsWrong}
+          loading={action.busy}
+          onPress={() => void save()}
+        />
+      </PinnedActions>
       {current ? (
         <>
           <DuncitButton

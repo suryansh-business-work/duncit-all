@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import { useVenueSmartFlags } from '../shared/useVenueSmartFlags';
@@ -54,7 +55,11 @@ export function PosSettingsScreen() {
   const { t } = useTranslation();
   return (
     <PosPage title={t('venueSmart.more.posSettings')} testID="venue-smart-pos-settings-screen">
-      {(venueId) => <Settings venueId={venueId} />}
+      {(venueId) => (
+        <ScreenFooterProvider>
+          <Settings venueId={venueId} />
+        </ScreenFooterProvider>
+      )}
     </PosPage>
   );
 }

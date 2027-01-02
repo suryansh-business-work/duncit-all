@@ -15,7 +15,19 @@ interface Props<V extends string> {
   label: string;
   testID: string;
   multiple?: boolean;
+  /** One equal-width strip with a white pill on the picked one, for a short run of periods. */
+  segmented?: boolean;
 }
+
+/** A chip's colours: filled with the theme colour when picked. */
+const chipLook = (on: boolean) =>
+  on
+    ? ({ border: '$primary', fill: '$primary', text: '$onPrimary' } as const)
+    : ({ border: '$cardBorder', fill: '$soft', text: '$color' } as const);
+
+/** A segment's colours: a white pill on the strip when picked. */
+const segmentLook = (on: boolean) =>
+  ({ border: 'transparent', fill: on ? '$surface' : 'transparent', text: '$color' }) as const;
 
 /** Big tappable chips: pick one (radio) or several (checkbox). */
 export function ChoiceChips<V extends string>({
@@ -25,17 +37,22 @@ export function ChoiceChips<V extends string>({
   label,
   testID,
   multiple = false,
+  segmented = false,
 }: Readonly<Props<V>>) {
   return (
     <XStack
       testID={testID}
       role={multiple ? 'group' : 'radiogroup'}
       aria-label={label}
-      flexWrap="wrap"
-      gap={8}
+      flexWrap={segmented ? 'nowrap' : 'wrap'}
+      gap={segmented ? 4 : 8}
+      padding={segmented ? 4 : 0}
+      borderRadius={999}
+      backgroundColor={segmented ? '$soft' : 'transparent'}
     >
       {choices.map((choice) => {
         const on = picked.includes(choice.value);
+        const look = segmented ? segmentLook(on) : chipLook(on);
         return (
           <XStack
             key={choice.value}
@@ -47,14 +64,16 @@ export function ChoiceChips<V extends string>({
             onPress={() => onPick(choice.value)}
             pressStyle={PRESS_STYLE.control}
             minHeight={48}
-            paddingHorizontal={18}
+            flex={segmented ? 1 : undefined}
+            paddingHorizontal={segmented ? 8 : 18}
             alignItems="center"
+            justifyContent="center"
             borderRadius={999}
             borderWidth={1}
-            borderColor={on ? '$primary' : '$cardBorder'}
-            backgroundColor={on ? '$primary' : '$soft'}
+            borderColor={look.border}
+            backgroundColor={look.fill}
           >
-            <Text fontSize={15} fontWeight="600" color={on ? '$onPrimary' : '$color'}>
+            <Text fontSize={15} fontWeight="600" color={look.text}>
               {choice.label}
             </Text>
           </XStack>

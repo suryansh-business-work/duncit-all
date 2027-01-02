@@ -8,6 +8,7 @@ import { useFloorCopy } from '../common/copy';
 import type { SmartFlags } from '../common/flags';
 import LoadState from '../common/LoadState';
 import { useReread } from '../common/host';
+import { onPhone } from '../common/phone';
 import FloorPlan from './FloorPlan';
 import StaffTasks from './StaffTasks';
 import TableFormDialog from './TableFormDialog';
@@ -32,10 +33,10 @@ export default function TablesBoard({ venueId, isOn }: Readonly<Props>) {
   return (
     <Stack spacing={2}>
       <Stack direction="row" spacing={2} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-        <Typography variant="h6" component="h2">
+        <Typography variant="h6" component="h2" sx={onPhone({ typography: 'h5', fontWeight: 700 })}>
           {t('venueSmartFloor.tables.heading')}
         </Typography>
-        <DuncitButton variant="contained" startIcon={<AddIcon />} onClick={() => setAdding(true)} data-testid="tables-add">
+        <DuncitButton variant="contained" startIcon={<AddIcon />} onClick={() => setAdding(true)} sx={onPhone({ minHeight: 48, px: 3 })} data-testid="tables-add">
           {t('venueSmartFloor.tables.add')}
         </DuncitButton>
       </Stack>

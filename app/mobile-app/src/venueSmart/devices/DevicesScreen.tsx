@@ -5,6 +5,7 @@ import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -56,14 +57,16 @@ function DevicesBody({ venueId }: Readonly<{ venueId: string }>) {
 
   return (
     <YStack gap={16}>
-      <DuncitButton
-        testID="venue-smart-devices-add"
-        label={t('venueSmartCameras.devices.add')}
-        icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
-        size="lg"
-        fullWidth
-        onPress={() => setAdding(true)}
-      />
+      <PinnedActions>
+        <DuncitButton
+          testID="venue-smart-devices-add"
+          label={t('venueSmartCameras.devices.add')}
+          icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
+          size="lg"
+          fullWidth
+          onPress={() => setAdding(true)}
+        />
+      </PinnedActions>
       <LoadStates state={devices} testID="venue-smart-devices">
         {empty ? (
           <EmptyState

@@ -6,6 +6,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { useConfirm } from '@duncit/dialogs';
 import { fireAndForget } from '@duncit/logs';
 import { DuncitTable, clientTableFetch } from '@duncit/table';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { POS_STAFF } from '../../pos/pos.documents';
 import type { PosStaff } from '../../pos/pos.types';
 import { useVenueSmartCopy } from '../../pos/shared/copy';
@@ -76,11 +77,13 @@ export default function StaffTab({ venueId }: Readonly<{ venueId: string }>) {
 
   return (
     <Stack spacing={1.5} data-testid="settings-staff">
-      <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
-        <DuncitButton variant="contained" startIcon={<PersonAddIcon />} onClick={() => setDialog({ kind: 'edit', staff: null })} data-testid="staff-add">
-          {t('venueSmartWebPos.settings.staff.add')}
-        </DuncitButton>
-      </Stack>
+      <PinnedAction testId="staff-add-bar">
+        <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
+          <DuncitButton variant="contained" startIcon={<PersonAddIcon />} onClick={() => setDialog({ kind: 'edit', staff: null })} data-testid="staff-add">
+            {t('venueSmartWebPos.settings.staff.add')}
+          </DuncitButton>
+        </Stack>
+      </PinnedAction>
       <LoadState loading={!data} error={data ? null : error} onRetry={reread(refetch, 'pos.settings.staff')} testId="settings-staff">
         <DuncitTable
           tableId="venue-smart-pos-staff"

@@ -13,6 +13,7 @@ import {
 import { spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -73,14 +74,16 @@ function CamerasBody({ venueId }: Readonly<{ venueId: string }>) {
   return (
     <YStack gap={16}>
       {list.length > 0 ? <LiveCard key={round} cameras={list} /> : null}
-      <DuncitButton
-        testID="venue-smart-cameras-add"
-        label={t('venueSmartCameras.cameras.add.title')}
-        icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
-        size="lg"
-        fullWidth
-        onPress={() => navigation.navigate('VenueSmartAddCamera')}
-      />
+      <PinnedActions>
+        <DuncitButton
+          testID="venue-smart-cameras-add"
+          label={t('venueSmartCameras.cameras.add.title')}
+          icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
+          size="lg"
+          fullWidth
+          onPress={() => navigation.navigate('VenueSmartAddCamera')}
+        />
+      </PinnedActions>
       <LoadStates state={cameras} testID="venue-smart-cameras">
         {list.length === 0 ? (
           <EmptyState

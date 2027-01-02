@@ -23,10 +23,10 @@ function filledFrom(item: Banner, product: StoreProductCard | undefined, money: 
   return { ...item, image_url: item.image_url || product.image_url, title: item.title || product.title, subtitle: item.subtitle.replaceAll('{price}', money(product.price)) || money(product.price) };
 }
 
-const TILE_SX = { position: 'relative', display: 'block', height: { xs: 220, md: 380 }, borderRadius: `${T.radius.tile}px`, overflow: 'hidden', bgcolor: T.brandTint, color: T.ink } as const;
+const TILE_SX = { position: 'relative', display: 'block', height: { xs: 260, md: 380 }, borderRadius: `${T.radius.tile}px`, overflow: 'hidden', bgcolor: T.brandTint, color: T.ink } as const;
 
-/** The tile is a crop of its photo, so the picture fills it, keeping the upper middle where a face is. */
-const PHOTO_SX = { width: '100%', height: '100%', aspectRatio: 'auto', objectFit: 'cover', objectPosition: '50% 35%' } as const;
+/** The tile is a crop of its photo, so the picture fills it from the top: a pet's ears and face are never cut. */
+const PHOTO_SX = { width: '100%', height: '100%', aspectRatio: 'auto', objectFit: 'cover', objectPosition: '50% 0%' } as const;
 
 const CARD_SX = {
   position: 'absolute',

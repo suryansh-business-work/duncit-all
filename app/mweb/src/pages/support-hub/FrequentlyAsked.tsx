@@ -4,6 +4,7 @@ import SectionHeader from '../../components/SectionHeader';
 import { SURFACE_SX } from '../../theme';
 import type { FaqItem } from './faqQueries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { AIRY } from '../../components/ui-standard/layout';
 
 interface FrequentlyAskedProps {
   faqs: FaqItem[];
@@ -19,8 +20,8 @@ export default function FrequentlyAsked({ faqs, onOpen }: Readonly<FrequentlyAsk
       <SectionHeader testId="frequently-asked-header" title={t('mweb.supportHub.frequentlyAsked')} />
       <Box
         sx={{
-          mx: { xs: -1.25, sm: -2 },
-          px: { xs: 1.25, sm: 2 },
+          mx: -AIRY.gutter,
+          px: AIRY.gutter,
           overflowX: 'auto',
           overflowY: 'hidden',
           scrollbarWidth: 'none',

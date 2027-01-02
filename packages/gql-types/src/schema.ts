@@ -3610,6 +3610,10 @@ export type AppSettings = {
   venue_offer_min_guests_default: Scalars['Int']['output'];
   /** Hours the other side has to answer a venue booking offer or counter before it expires, when the venue has set no response time of its own (1-720). */
   venue_offer_response_hours_default: Scalars['Int']['output'];
+  /** Minutes between the phone reminders a venue gets while a booking request waits for its answer (15-1440, default 60; 0 sends no reminders). Email and WhatsApp go once, with the request. */
+  venue_request_reminder_minutes: Scalars['Int']['output'];
+  /** Minutes left at which a booking request's notification countdown turns from yellow to red (1-1440, default 60). */
+  venue_request_urgent_minutes: Scalars['Int']['output'];
   /** How many hours before the requested slot a venue still sitting on an unanswered pod slot request is chased. */
   venue_slot_reminder_lead_hours: Scalars['Int']['output'];
 };
@@ -13850,6 +13854,8 @@ export type CreatePodInput = {
   co_host_user_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   /** Required when a host makes the pod FREE (pod_type FREE): why it is free, and the host accepts Duncit's free policy. */
   free_justification?: InputMaybe<FreeJustificationInput>;
+  /** An external venue, for a pod at a place Duncit has not onboarded: send no venue_id, slot or offer. The pod waits for Duncit's review. */
+  host_venue?: InputMaybe<HostVenueInput>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
   location_id?: InputMaybe<Scalars['ID']['input']>;
   meeting_notes?: InputMaybe<Scalars['String']['input']>;
@@ -19666,6 +19672,7 @@ export type EnvCategory =
   | 'JAMENDO'
   | 'MCP_SERVER'
   | 'MEETING_WORKER'
+  | 'MOBILE_PUSH'
   | 'MONGODB'
   | 'MSG91'
   | 'OPENAI'
@@ -20536,6 +20543,73 @@ export type ExternalSurveyVerifyResult = {
   verified: Scalars['Boolean']['output'];
 };
 
+/** One external venue in full. */
+export type ExternalVenue = {
+  __typename?: 'ExternalVenue';
+  /** Photos its hosts uploaded. */
+  image_urls: Array<Scalars['String']['output']>;
+  landmark: Scalars['String']['output'];
+  /** Opens the place in Google Maps. */
+  maps_url: Scalars['String']['output'];
+  row: ExternalVenueRow;
+};
+
+/** A pod held at an external venue. */
+export type ExternalVenuePodRow = {
+  __typename?: 'ExternalVenuePodRow';
+  attended_seats: Scalars['Int']['output'];
+  booked_seats: Scalars['Int']['output'];
+  cancelled: Scalars['Boolean']['output'];
+  club_admin_names: Array<Scalars['String']['output']>;
+  club_name: Scalars['String']['output'];
+  host_name: Scalars['String']['output'];
+  /** The pod's document id. */
+  id: Scalars['ID']['output'];
+  pod_code: Scalars['String']['output'];
+  pod_date_time: Scalars['String']['output'];
+  pod_title: Scalars['String']['output'];
+  review_status: HostVenueReviewStatus;
+};
+
+export type ExternalVenuePodTable = {
+  __typename?: 'ExternalVenuePodTable';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<ExternalVenuePodRow>;
+  total: Scalars['Int']['output'];
+};
+
+/** A place hosts have used that Duncit has not onboarded, across all their pods there. */
+export type ExternalVenueRow = {
+  __typename?: 'ExternalVenueRow';
+  /** The address as typed; empty when the host only picked the Google place. */
+  address: Scalars['String']['output'];
+  /** Seats checked in across its pods. */
+  attended_seats: Scalars['Int']['output'];
+  /** Seats booked across its pods. */
+  booked_seats: Scalars['Int']['output'];
+  city_name: Scalars['String']['output'];
+  first_used_at: Scalars['String']['output'];
+  google_place_id?: Maybe<Scalars['String']['output']>;
+  hosts_count: Scalars['Int']['output'];
+  /** Opens this venue in externalVenue; one of its pods' document ids. */
+  id: Scalars['ID']['output'];
+  last_used_at: Scalars['String']['output'];
+  /** Review status of the latest pod sent there. */
+  latest_status: HostVenueReviewStatus;
+  /** The venue's name as the latest host typed it. */
+  name: Scalars['String']['output'];
+  pods_count: Scalars['Int']['output'];
+};
+
+export type ExternalVenueTable = {
+  __typename?: 'ExternalVenueTable';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<ExternalVenueRow>;
+  total: Scalars['Int']['output'];
+};
+
 /** What the AI note suggests. Advice only: the refund rules and Razorpay's live check decide. */
 export type FailedPaymentAiRecommendation =
   | 'DO_NOT_REFUND'
@@ -21058,6 +21132,8 @@ export type FinanceSettings = {
   default_club_admin_pct: Scalars['Float']['output'];
   default_host_commission_pct: Scalars['Float']['output'];
   default_host_share_pct: Scalars['Float']['output'];
+  /** Duncit's commission on a pod at an external venue; null = external venues are not offered. */
+  default_own_venue_commission_pct?: Maybe<Scalars['Float']['output']>;
   default_product_commission_pct: Scalars['Float']['output'];
   default_venue_commission_pct: Scalars['Float']['output'];
   default_venue_share_pct: Scalars['Float']['output'];
@@ -23243,6 +23319,10 @@ export type GstSetup = {
   legal_name: Scalars['String']['output'];
   /** Duncit is GST-registered: while it is not, no booking or shop order is charged GST. */
   registered: Scalars['Boolean']['output'];
+  /** The pod shop is held as view only until Duncit holds a GSTIN and a TAN. */
+  shop_needs_tax_ids: Scalars['Boolean']['output'];
+  /** The pod shop takes orders now. */
+  shop_open: Scalars['Boolean']['output'];
   shop_rates: Array<GstCategoryRate>;
   tan: Scalars['String']['output'];
   types: Array<GstTypeRate>;
@@ -23258,6 +23338,8 @@ export type GstSetupInput = {
   /** Duncit's 15-character GSTIN, or empty. */
   gstin?: InputMaybe<Scalars['String']['input']>;
   legal_name?: InputMaybe<Scalars['String']['input']>;
+  /** true: the pod shop is view only until GSTIN and TAN are on file. */
+  shop_needs_tax_ids?: InputMaybe<Scalars['Boolean']['input']>;
   shop_rates?: InputMaybe<Array<GstCategoryRateInput>>;
   /** Duncit's 10-character TAN, or empty. */
   tan?: InputMaybe<Scalars['String']['input']>;
@@ -23431,6 +23513,8 @@ export type Host = {
   /** Other ID documents collected (Driving licence, Voter ID, Passport, Electricity bill). */
   id_documents: Array<IdDocument>;
   is_active: Scalars['Boolean']['output'];
+  /** The commission set on this host for pods at an external venue, or null when they follow Finance's default. Admin/onboarding queries only. */
+  own_venue_commission_override?: Maybe<Scalars['Float']['output']>;
   pan_image_url: Scalars['String']['output'];
   pan_number: Scalars['String']['output'];
   pan_required: Scalars['Boolean']['output'];
@@ -23729,6 +23813,8 @@ export type HostPodPendingView = {
   expected_earnings: Scalars['Float']['output'];
   /** The pod itself, in the same public shape as the pod query. */
   pod: Pod;
+  /** The venue's counter, rejection or the auto-cancel on this pod's request, for its hosts. Null while nothing needs them. */
+  request_update?: Maybe<HostVenueRequestUpdate>;
   /** Null for virtual pods and location-only pods (no venue attached). */
   venue?: Maybe<HostPodPendingVenue>;
 };
@@ -23790,6 +23876,8 @@ export type HostResubmitPodInput = {
   available_perks?: InputMaybe<Array<Scalars['String']['input']>>;
   /** Required when a host makes the pod FREE (pod_type FREE): why it is free, and the host accepts Duncit's free policy. */
   free_justification?: InputMaybe<FreeJustificationInput>;
+  /** Send the pod to Duncit's review again at an external venue (corrected details, or a switch to one). */
+  host_venue?: InputMaybe<HostVenueInput>;
   location_id?: InputMaybe<Scalars['ID']['input']>;
   meeting_notes?: InputMaybe<Scalars['String']['input']>;
   meeting_platform?: InputMaybe<Scalars['String']['input']>;
@@ -23930,6 +24018,195 @@ export type HostUpdatePodInput = {
   ticket_discount_enabled?: InputMaybe<Scalars['Boolean']['input']>;
   /** @deprecated The multi-ticket discount was removed. Ignored. */
   ticket_discount_tiers?: InputMaybe<Array<PodTicketDiscountTierInput>>;
+};
+
+/** What Google says about a place right now. Only place_id may be stored. */
+export type HostVenueGooglePlace = {
+  __typename?: 'HostVenueGooglePlace';
+  address: Scalars['String']['output'];
+  business_status?: Maybe<Scalars['String']['output']>;
+  is_business: Scalars['Boolean']['output'];
+  maps_url?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  photos: Array<HostVenuePlacePhoto>;
+  place_id: Scalars['String']['output'];
+};
+
+/** Whether Google knows an external venue. UNAVAILABLE: the check could not run. */
+export type HostVenueGoogleStatus =
+  | 'FOUND'
+  | 'NOT_FOUND'
+  | 'UNAVAILABLE';
+
+/** An external venue the host chose and manages: one Duncit has not onboarded. */
+export type HostVenueInput = {
+  /** Typed address (5 to 300 characters); required without google_place_id. */
+  address?: InputMaybe<Scalars['String']['input']>;
+  /** The Google place the host picked, if any. */
+  google_place_id?: InputMaybe<Scalars['String']['input']>;
+  /** The photos of the venue the host uploaded. */
+  image_urls?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Nearby landmark, up to 120 characters. */
+  landmark?: InputMaybe<Scalars['String']['input']>;
+  /** The venue's name, in the host's words (2 to 120 characters). */
+  name: Scalars['String']['input'];
+};
+
+/** What Create a Pod needs to offer the venue choice. */
+export type HostVenueOptions = {
+  __typename?: 'HostVenueOptions';
+  /** Duncit's commission percent for this host on a Duncit approved venue. */
+  duncit_venue_commission_pct: Scalars['Float']['output'];
+  /** False: no Google search, the host types the address. */
+  google_search_enabled: Scalars['Boolean']['output'];
+  /** How many venue photos the host may upload. */
+  max_images: Scalars['Int']['output'];
+  /** Duncit's commission percent for this host at an external venue; null when not offered. */
+  own_venue_commission_pct?: Maybe<Scalars['Float']['output']>;
+  /** False while no external-venue commission rate is configured: the choice is not shown. */
+  own_venue_enabled: Scalars['Boolean']['output'];
+};
+
+/** A Google photo, read live. Show the author beside it; never store it. */
+export type HostVenuePlacePhoto = {
+  __typename?: 'HostVenuePlacePhoto';
+  author_name: Scalars['String']['output'];
+  author_url?: Maybe<Scalars['String']['output']>;
+  url: Scalars['String']['output'];
+};
+
+/** One Google suggestion for what the host has typed. Show it with Google Maps attribution. */
+export type HostVenuePlaceSuggestion = {
+  __typename?: 'HostVenuePlaceSuggestion';
+  place_id: Scalars['String']['output'];
+  primary_text: Scalars['String']['output'];
+  secondary_text: Scalars['String']['output'];
+};
+
+/** Why a reviewer rejected an external venue. OTHER needs the reviewer's own words. */
+export type HostVenueRejectReason =
+  | 'NOT_ENOUGH_DETAILS'
+  | 'NOT_FOUND'
+  | 'NO_PHOTOS'
+  | 'OTHER'
+  | 'UNSUITABLE';
+
+/** Why a host's venue request is in front of them again. */
+export type HostVenueRequestKind =
+  /** The venue sent its own terms; the host answers before they run out. */
+  | 'COUNTERED'
+  /** Nobody answered in time, so the request cancelled itself. */
+  | 'EXPIRED'
+  /** The host turned the venue's counter down themselves (only on the slot request page, never in the list). */
+  | 'HOST_REJECTED'
+  /** The venue turned the request down. */
+  | 'REJECTED';
+
+/** The host's own last terms to a venue, to start a new request from. */
+export type HostVenueRequestTerms = {
+  __typename?: 'HostVenueRequestTerms';
+  model: VenueOfferModel;
+  note: Scalars['String']['output'];
+  offerings: Array<Scalars['String']['output']>;
+  pets: Scalars['Boolean']['output'];
+  rate: Scalars['Float']['output'];
+  space_label: Scalars['String']['output'];
+};
+
+/** A venue request waiting on the host, or one that ended without a booking. */
+export type HostVenueRequestUpdate = {
+  __typename?: 'HostVenueRequestUpdate';
+  /** Seconds left to answer a counter before it cancels itself; null once the request has ended. */
+  auto_cancel_in_seconds?: Maybe<Scalars['Int']['output']>;
+  end_at: Scalars['String']['output'];
+  /** When the counter arrived, or the request ended (ISO). */
+  happened_at: Scalars['String']['output'];
+  kind: HostVenueRequestKind;
+  no_of_spots: Scalars['Int']['output'];
+  /** True for a venue the host chose themselves, rejected by Duncit: venue_id is empty. */
+  own_venue: Scalars['Boolean']['output'];
+  pod_id: Scalars['ID']['output'];
+  pod_title: Scalars['String']['output'];
+  pod_type: Scalars['String']['output'];
+  /** The venue's words when it rejected the request. */
+  reason?: Maybe<Scalars['String']['output']>;
+  /** The window that was asked for (ISO). */
+  start_at: Scalars['String']['output'];
+  /** Null on a request made before offers. */
+  terms?: Maybe<HostVenueRequestTerms>;
+  venue_id: Scalars['ID']['output'];
+  venue_name: Scalars['String']['output'];
+};
+
+/** One review request in full. */
+export type HostVenueReview = {
+  __typename?: 'HostVenueReview';
+  ai_checked_at?: Maybe<Scalars['String']['output']>;
+  ai_summary: Scalars['String']['output'];
+  commission_pct: Scalars['Float']['output'];
+  decided_at?: Maybe<Scalars['String']['output']>;
+  decided_by_name: Scalars['String']['output'];
+  google_checked_at?: Maybe<Scalars['String']['output']>;
+  /** Google's current record of the place, read live; null when there is none. */
+  google_place?: Maybe<HostVenueGooglePlace>;
+  google_place_id?: Maybe<Scalars['String']['output']>;
+  image_urls: Array<Scalars['String']['output']>;
+  landmark: Scalars['String']['output'];
+  maps_url: Scalars['String']['output'];
+  /** The reviewer's own words. */
+  note: Scalars['String']['output'];
+  reason_codes: Array<HostVenueRejectReason>;
+  /** What the host reads: the chosen reasons in their language, then the note. */
+  rejection_reason: Scalars['String']['output'];
+  /** Every decision so far, oldest first. */
+  rounds: Array<HostVenueReviewRound>;
+  row: HostVenueReviewRow;
+};
+
+/** One earlier decision on this pod's external venue. */
+export type HostVenueReviewRound = {
+  __typename?: 'HostVenueReviewRound';
+  decided_at: Scalars['String']['output'];
+  decided_by_name: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+  reason_codes: Array<HostVenueRejectReason>;
+  status: HostVenueReviewStatus;
+  venue_address: Scalars['String']['output'];
+  /** What the host had sent that time. */
+  venue_name: Scalars['String']['output'];
+};
+
+/** One row of the Pods console's external venue review queue. */
+export type HostVenueReviewRow = {
+  __typename?: 'HostVenueReviewRow';
+  /** AI's advisory confidence (0 to 100) that the venue exists; null when not scored. */
+  ai_confidence?: Maybe<Scalars['Int']['output']>;
+  city_name: Scalars['String']['output'];
+  google_status?: Maybe<HostVenueGoogleStatus>;
+  host_name: Scalars['String']['output'];
+  /** The pod's document id. */
+  id: Scalars['ID']['output'];
+  pod_code: Scalars['String']['output'];
+  pod_date_time: Scalars['String']['output'];
+  pod_title: Scalars['String']['output'];
+  review_status: HostVenueReviewStatus;
+  submitted_at: Scalars['String']['output'];
+  venue_address: Scalars['String']['output'];
+  venue_name: Scalars['String']['output'];
+};
+
+/** Where Duncit's review of an external venue stands. */
+export type HostVenueReviewStatus =
+  | 'APPROVED'
+  | 'PENDING'
+  | 'REJECTED';
+
+export type HostVenueReviewTable = {
+  __typename?: 'HostVenueReviewTable';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<HostVenueReviewRow>;
+  total: Scalars['Int']['output'];
 };
 
 /** A Duncit account HR can hire into. */
@@ -25996,6 +26273,16 @@ export type IosSigningFileKind =
   | 'P12'
   /** The App Store provisioning profile (.mobileprovision). */
   | 'PROFILE';
+
+/** The signing of one app's countdown widget (its iOS Live Activity extension). CI only. */
+export type IosWidgetSigning = {
+  __typename?: 'IosWidgetSigning';
+  /** The widget's own App ID: the app's bundle ID plus .countdown. */
+  bundle_id: Scalars['String']['output'];
+  profile_base64: Scalars['String']['output'];
+  profile_name: Scalars['String']['output'];
+  profile_uuid: Scalars['String']['output'];
+};
 
 /** A public careers-page application, triaged in the Website portal. */
 export type JobApplication = {
@@ -31291,6 +31578,12 @@ export type Mutation = {
   decideAiLimitRequest: AiLimitDecision;
   /** Approve or reject a proposed change. Permission is re-checked when it runs. */
   decideAskDuncitAction: AskDuncitAction;
+  /**
+   * Approve (the pod goes on sale) or reject an external venue. A rejection needs at
+   * least one of `reasons`; `reason` is the reviewer's own words (up to 500
+   * characters), required with OTHER. The host is told both.
+   */
+  decideHostVenueReview: HostVenueReview;
   /** HR console: approve a change (it becomes the salary account on the HR record) or decline it with a reason. Never your own. */
   decideHrBankChangeRequest: HrBankChangeRequest;
   /** Approve or decline a waiting request: as the employee's reporting manager, or as HR. Never your own. */
@@ -32026,6 +32319,13 @@ export type Mutation = {
   /** Add people to a channel by member id or work email. */
   inviteToSlackChannel: SlackChannel;
   /**
+   * The App Store profile of an app's countdown widget, on the member app's
+   * current certificate. The first call registers the widget's App ID and makes
+   * the profile, which is why this is a mutation. DUNCIT or a studio app.
+   * Tech/Super admin only.
+   */
+  iosWidgetSigning: IosWidgetSigning;
+  /**
    * Mint a CI credential for the caller, to paste into the GitHub repo secret.
    * Grants nothing the caller does not already hold — it re-signs their own
    * identity — but it is audited, because a copyable long-lived token is worth
@@ -32403,6 +32703,8 @@ export type Mutation = {
   recalculateCrmLeadQualityScores: CrmLeadQualityJobRef;
   /** Partner: check the saved credential again without changing it. */
   recheckBrandIntegration: BrandIntegrationStatus;
+  /** Run the Google and AI checks again. */
+  recheckHostVenueReview: HostVenueReview;
   /** Partner: check a saved connection again; every brand using it takes the new result. */
   recheckPartnerIntegration: PartnerIntegration;
   /** What to make next, from this reel's numbers and the account's recent posts. */
@@ -32538,6 +32840,8 @@ export type Mutation = {
   register: AuthPayload;
   /** Register the location with ShipRocket so SHIP orders can pick up from it. */
   registerBrandPickupWithShiprocket: BrandPickupLocation;
+  /** An iPhone reporting the token of a Live Activity a push started, so it can be changed and ended. No sign-in: the ticket, which only that phone was sent, is the proof. False when there is no such card or it is already over. */
+  registerLiveActivity: Scalars['Boolean']['output'];
   /** Point the Meta app's webhook (Instagram and Page events) at our URL with the entry's verify token. Meta checks the URL there and then. Refused with NOT_CONFIGURED when the entry lacks a key or the verify token. */
   registerSocialWebhook: SocialWebhookAppStatus;
   /** Reopen a former employee's record with a new joining date and job, and give the Employee console back. */
@@ -33264,7 +33568,7 @@ export type Mutation = {
   saveEcommBrand: EcommBrand;
   /** Save an email campaign, and start it now, schedule it or keep it as a draft. */
   saveEmailCampaign: Campaign;
-  /** Register a native (Expo) push token for the signed-in device. */
+  /** Register the signed-in phone for push. token: its Expo token, or the device token when it has none. deviceToken: its own FCM or APNs token, which the server pushes to directly once that credential is configured. countdown: this build draws a live countdown notification and takes it down again. liveStartToken: an iPhone's push-to-start token, so a countdown can be started as a Live Activity. */
   saveExpoPushToken: Scalars['Boolean']['output'];
   /** Public (duncit.com): autosave the answers so far. */
   saveExternalSurveyProgress: ExternalSurveyProgress;
@@ -33453,6 +33757,8 @@ export type Mutation = {
   sendStaffMessage: StaffMessage;
   sendSupportChatMessage: SupportChatMessage;
   sendTestEmail: EmailTestResult;
+  /** Create the coupon and push the offer to its audience, at once. Members who switched promotional push off get it in their inbox only. */
+  sendTimedOffer: TimedOffer;
   /** Post to a venue booking's chat (TEXT, or IMAGE with an uploaded https URL). */
   sendVenueChatMessage: PodMessage;
   /** Send the lines not sent yet to the kitchen: one ticket per station. A resend sends nothing twice. */
@@ -34735,6 +35041,8 @@ export type Mutation = {
    * pictures the app ships with.
    */
   updateStudioLoginSlides: StudioLoginSlides;
+  /** Replace a studio app's boot splash (Admin > Branding). */
+  updateStudioSplash: StudioSplash;
   updateSurvey: Survey;
   updateTelemetrySettings: TelemetrySettings;
   updateTestsSettings: TestsSettings;
@@ -37273,6 +37581,14 @@ export type MutationDecideAskDuncitActionArgs = {
 };
 
 
+export type MutationDecideHostVenueReviewArgs = {
+  approve: Scalars['Boolean']['input'];
+  pod_doc_id: Scalars['ID']['input'];
+  reason?: InputMaybe<Scalars['String']['input']>;
+  reasons?: InputMaybe<Array<HostVenueRejectReason>>;
+};
+
+
 export type MutationDecideHrBankChangeRequestArgs = {
   approve: Scalars['Boolean']['input'];
   id: Scalars['ID']['input'];
@@ -39198,6 +39514,11 @@ export type MutationInviteToSlackChannelArgs = {
 };
 
 
+export type MutationIosWidgetSigningArgs = {
+  app: AppBuildApp;
+};
+
+
 export type MutationJoinFreePodArgs = {
   pod_doc_id: Scalars['ID']['input'];
   referral_token?: InputMaybe<Scalars['String']['input']>;
@@ -39917,6 +40238,11 @@ export type MutationRecheckBrandIntegrationArgs = {
 };
 
 
+export type MutationRecheckHostVenueReviewArgs = {
+  pod_doc_id: Scalars['ID']['input'];
+};
+
+
 export type MutationRecheckPartnerIntegrationArgs = {
   id: Scalars['ID']['input'];
 };
@@ -40223,6 +40549,12 @@ export type MutationRegisterArgs = {
 
 export type MutationRegisterBrandPickupWithShiprocketArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationRegisterLiveActivityArgs = {
+  activityToken: Scalars['String']['input'];
+  ticket: Scalars['String']['input'];
 };
 
 
@@ -41736,6 +42068,9 @@ export type MutationSaveEmailCampaignArgs = {
 
 
 export type MutationSaveExpoPushTokenArgs = {
+  countdown?: InputMaybe<Scalars['Boolean']['input']>;
+  deviceToken?: InputMaybe<Scalars['String']['input']>;
+  liveStartToken?: InputMaybe<Scalars['String']['input']>;
   platform?: InputMaybe<Scalars['String']['input']>;
   token: Scalars['String']['input'];
 };
@@ -42235,6 +42570,11 @@ export type MutationSendTestEmailArgs = {
 };
 
 
+export type MutationSendTimedOfferArgs = {
+  input: SendTimedOfferInput;
+};
+
+
 export type MutationSendVenueChatMessageArgs = {
   image_url?: InputMaybe<Scalars['String']['input']>;
   pod_id: Scalars['ID']['input'];
@@ -42531,6 +42871,7 @@ export type MutationSetHostActiveArgs = {
 export type MutationSetHostDeductionsArgs = {
   exact?: InputMaybe<Scalars['Boolean']['input']>;
   host_commission_pct?: InputMaybe<Scalars['Float']['input']>;
+  own_venue_commission_pct?: InputMaybe<Scalars['Float']['input']>;
   user_id: Scalars['ID']['input'];
 };
 
@@ -45873,6 +46214,12 @@ export type MutationUpdateStudioLoginSlidesArgs = {
 };
 
 
+export type MutationUpdateStudioSplashArgs = {
+  app: AppBuildApp;
+  input: StudioSplashInput;
+};
+
+
 export type MutationUpdateSurveyArgs = {
   id: Scalars['ID']['input'];
   input: UpdateSurveyInput;
@@ -46663,6 +47010,22 @@ export type MyCommissionOffer = {
   /** The venue it was given to; null on a host's offer. */
   venue_id?: Maybe<Scalars['ID']['output']>;
   venue_name: Scalars['String']['output'];
+};
+
+/** A code the signed-in member can use now. */
+export type MyCoupon = {
+  __typename?: 'MyCoupon';
+  code: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  discount_pct: Scalars['Float']['output'];
+  /** Seconds until it ends, as the server counts them. */
+  expires_in_seconds?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  min_order_amount: Scalars['Float']['output'];
+  offer_message?: Maybe<Scalars['String']['output']>;
+  /** Set on a code that came as a timed offer. */
+  offer_title?: Maybe<Scalars['String']['output']>;
+  valid_until?: Maybe<Scalars['String']['output']>;
 };
 
 /** The signed-in member's own open request to one host or venue. */
@@ -51081,6 +51444,8 @@ export type Pod = {
   /** Why this pod was hidden. Consoles only — every other audience reads null. */
   hidden_reason?: Maybe<Scalars['String']['output']>;
   host_names: Array<Scalars['String']['output']>;
+  /** Set when the pod is at an external venue rather than a Duncit approved one. */
+  host_venue?: Maybe<PodHostVenue>;
   id: Scalars['ID']['output'];
   is_active: Scalars['Boolean']['output'];
   is_deleted: Scalars['Boolean']['output'];
@@ -52844,6 +53209,25 @@ export type PodHelpStatus =
   | 'NO_CLUB_ADMIN'
   | 'SENT';
 
+/** An external venue on a pod: one Duncit has not onboarded, does not own and does not manage. */
+export type PodHostVenue = {
+  __typename?: 'PodHostVenue';
+  address: Scalars['String']['output'];
+  /** True once the pod's date passed without an approval: it cannot be sent again. */
+  closed: Scalars['Boolean']['output'];
+  /** Commission percent frozen on this pod; the pod's hosts and staff only. */
+  commission_pct?: Maybe<Scalars['Float']['output']>;
+  google_place_id?: Maybe<Scalars['String']['output']>;
+  image_urls: Array<Scalars['String']['output']>;
+  landmark: Scalars['String']['output'];
+  /** Opens the place in Google Maps. */
+  maps_url: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  /** Why Duncit rejected it; the pod's hosts and staff only. */
+  rejection_reason?: Maybe<Scalars['String']['output']>;
+  review_status: HostVenueReviewStatus;
+};
+
 export type PodIdea = {
   __typename?: 'PodIdea';
   author?: Maybe<User>;
@@ -54103,6 +54487,14 @@ export type PodSettlementStatus =
   | 'LIVE'
   | 'PENDING_APPROVAL'
   | 'SETTLED';
+
+/** What buyer apps read to show Coming soon in the pod shop. */
+export type PodShopOrdering = {
+  __typename?: 'PodShopOrdering';
+  /** Brands that are still view only while the shop is open. */
+  closed_product_ids: Array<Scalars['ID']['output']>;
+  open: Scalars['Boolean']['output'];
+};
 
 /** A pod-shop buyer sending goods back inside the brand's return window. */
 export type PodShopReturn = {
@@ -56008,6 +56400,8 @@ export type PublicClientConfig = {
   apple_web_redirect_uri: Scalars['String']['output'];
   /** The server behind the Duncit CRM app's demo workspace (sample data only, for app store reviewers); blank when there is none, and the app then offers no demo workspace. */
   crm_demo_server_url: Scalars['String']['output'];
+  /** The Android apps' google-services.json (Tech → Environment → Mobile push), client values only; blank when unset. The Android builds compile it in. */
+  firebase_google_services_json: Scalars['String']['output'];
   /** Google sign-in on the Android app — its Android OAuth client. Blank: the app falls back to google_client_id. */
   google_android_client_id: Scalars['String']['output'];
   google_client_id: Scalars['String']['output'];
@@ -57134,6 +57528,8 @@ export type Query = {
    * onboarding staff have no business reading.
    */
   defaultHostCommissionPct: Scalars['Float']['output'];
+  /** Finance's default commission on a pod at an external venue; null while external venues are not offered. */
+  defaultOwnVenueCommissionPct?: Maybe<Scalars['Float']['output']>;
   /**
    * The same, for product sales — the Onboarding console's Review Brand dialog
    * seeds its commission field from this whenever the brand has no override, so
@@ -57338,6 +57734,12 @@ export type Query = {
   externalSurveyResponsesTable: ExternalSurveyResponseTablePage;
   /** Onboarding: server-side table of external surveys. */
   externalSurveysTable: ExternalSurveyTablePage;
+  /** Venues console: one external venue's details and totals. */
+  externalVenue: ExternalVenue;
+  /** Venues console: the pods held at one external venue, with host, club admins and attendance. */
+  externalVenuePodsTable: ExternalVenuePodTable;
+  /** Venues console: places hosts use that are not onboarded, one row per place. */
+  externalVenuesTable: ExternalVenueTable;
   /** One failed-payment case with booking, user, Razorpay error, evidence, verification, review, refund and ticket. */
   failedPayment?: Maybe<FailedPaymentDetail>;
   /** The payment's event timeline (oldest first). */
@@ -57595,6 +57997,18 @@ export type Query = {
   hostRequest?: Maybe<HostRequest>;
   hostRequests: Array<HostRequest>;
   hostRequestsTable: HostRequestTablePage;
+  /** Whether the signed-in host may use an external venue, and both commission rates. */
+  hostVenueOptions: HostVenueOptions;
+  /** Host: Google's record and photos of one picked place, read live. */
+  hostVenuePlace?: Maybe<HostVenueGooglePlace>;
+  /** Host: Google places and addresses matching the typed text (3+ characters), near the chosen city. */
+  hostVenuePlaceSearch: Array<HostVenuePlaceSuggestion>;
+  /** The signed-in host's venue requests that need them: a counter to answer, or one rejected or cancelled in the last 7 days. */
+  hostVenueRequestUpdates: Array<HostVenueRequestUpdate>;
+  /** Pods console: one request with the AI and Google checks. */
+  hostVenueReview: HostVenueReview;
+  /** Pods console: the queue of pods at external venues. */
+  hostVenueReviewsTable: HostVenueReviewTable;
   hosts: Array<Host>;
   /** Admin/onboarding table page over all hosts (shared table engine). */
   hostsTable: HostTablePage;
@@ -58126,6 +58540,7 @@ export type Query = {
   myConnectedAccounts: ConnectedAccounts;
   /** The viewer's last contacts sync, or null when they have never synced. */
   myContactsSync?: Maybe<ContactsSyncStatus>;
+  myCoupons: Array<MyCoupon>;
   /**
    * The signed-in user's layout for one dashboard, or null when they have
    * never saved one. Always scoped to the caller — a layout is a personal
@@ -58198,6 +58613,8 @@ export type Query = {
   myHostRequest?: Maybe<HostRequest>;
   myHostRequests: Array<HostRequest>;
   myHostTakenCategoryIds: Array<Scalars['ID']['output']>;
+  /** Host: the external venues they used before, one per place, latest first (at most 20). */
+  myHostVenues: Array<SavedHostVenue>;
   /** Employee console: holidays, your leave, your team's leave, payday and target due dates in a month (YYYY-MM). */
   myHrCalendar: MyHrCalendar;
   /** Employee console: your own HR record. Null until HR has added you. */
@@ -58682,6 +59099,8 @@ export type Query = {
    * (gst_amount) is the government's and is never Duncit's.
    */
   podSettlementPreview: PodSettlement;
+  /** Public: whether the pod shop takes orders. */
+  podShopOrdering: PodShopOrdering;
   /** Products team: every return (optionally one brand's). Partner: their own brands' returns. */
   podShopReturnsTable: PodShopReturnTablePage;
   /**
@@ -59710,6 +60129,13 @@ export type Query = {
    */
   studioOptionFlags: Array<FeatureFlag>;
   /**
+   * A studio app's own boot splash (Admin > Branding). Public: it is drawn
+   * before anyone signs in. Blank addresses mean the app shows its own mark on
+   * the brand colour. Only the studio apps (VENUE, HOST, CLUB, BRAND, GIG) have
+   * one.
+   */
+  studioSplash: StudioSplash;
+  /**
    * Suggested ₹x99 ticket prices for Create-a-Pod Step 4 — the same input
    * surface as potentialPodEarnings minus the ticket price. Walks 99, 199, 299…
    * and returns the first candidates whose projected host payout is strictly
@@ -59807,6 +60233,8 @@ export type Query = {
   /** Transcript of a ticket (.txt or .docx) — accessible to its owner or a support agent. */
   ticketTranscript: SupportChatTranscript;
   tickets: TicketPage;
+  /** Loyalty: the timed offers that were sent. */
+  timedOffersTable: TimedOfferTablePage;
   /**
    * Where a grievance stands, for whoever holds its number and the email it was
    * raised with. Null when the pair does not match.
@@ -62613,6 +63041,22 @@ export type QueryExternalSurveysTableArgs = {
 };
 
 
+export type QueryExternalVenueArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryExternalVenuePodsTableArgs = {
+  id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryExternalVenuesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryFailedPaymentArgs = {
   id: Scalars['ID']['input'];
 };
@@ -63285,6 +63729,29 @@ export type QueryHostRequestsArgs = {
 
 
 export type QueryHostRequestsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryHostVenuePlaceArgs = {
+  place_id: Scalars['String']['input'];
+  session_token?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryHostVenuePlaceSearchArgs = {
+  location_id?: InputMaybe<Scalars['ID']['input']>;
+  query: Scalars['String']['input'];
+  session_token: Scalars['String']['input'];
+};
+
+
+export type QueryHostVenueReviewArgs = {
+  pod_doc_id: Scalars['ID']['input'];
+};
+
+
+export type QueryHostVenueReviewsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
 
@@ -65417,6 +65884,7 @@ export type QueryPostsArgs = {
 export type QueryPotentialPodEarningsArgs = {
   min_spots?: InputMaybe<Scalars['Int']['input']>;
   no_of_spots: Scalars['Int']['input'];
+  own_venue?: InputMaybe<Scalars['Boolean']['input']>;
   pod_amount: Scalars['Float']['input'];
   pod_type?: InputMaybe<PodType>;
   venue_amount?: InputMaybe<Scalars['Float']['input']>;
@@ -67177,8 +67645,14 @@ export type QueryStudioOptionFlagsArgs = {
 };
 
 
+export type QueryStudioSplashArgs = {
+  app: AppBuildApp;
+};
+
+
 export type QuerySuggestedTicketPricesArgs = {
   no_of_spots: Scalars['Int']['input'];
+  own_venue?: InputMaybe<Scalars['Boolean']['input']>;
   venue_amount?: InputMaybe<Scalars['Float']['input']>;
   venue_id?: InputMaybe<Scalars['ID']['input']>;
 };
@@ -67348,6 +67822,11 @@ export type QueryTicketsArgs = {
   sort_by?: InputMaybe<Scalars['String']['input']>;
   sort_dir?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<TicketStatus>;
+};
+
+
+export type QueryTimedOffersTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -71294,6 +71773,21 @@ export type SaveVenueTableInput = {
   venue_id: Scalars['ID']['input'];
 };
 
+/** One external venue the host used before, to fill Create a Pod again. Only what they entered and the place_id. */
+export type SavedHostVenue = {
+  __typename?: 'SavedHostVenue';
+  address: Scalars['String']['output'];
+  google_place_id?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  image_urls: Array<Scalars['String']['output']>;
+  landmark: Scalars['String']['output'];
+  last_used_at: Scalars['String']['output'];
+  maps_url: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  /** How Duncit answered the latest time it was sent. */
+  review_status: HostVenueReviewStatus;
+};
+
 /** Sort order for the viewer's saved pods. RECENT = most recently saved first. */
 export type SavedPodSort =
   | 'DATE_ASC'
@@ -71725,6 +72219,24 @@ export type SendSocialChatMessageInput = {
   location?: InputMaybe<SocialChatLocationInput>;
   /** Links in it go out as tracked duncit.com links. */
   text?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SendTimedOfferInput = {
+  audience: TimedOfferAudience;
+  /** The coupon code to create; it must not exist yet. */
+  code: Scalars['String']['input'];
+  discount_pct: Scalars['Float']['input'];
+  /** How long the offer runs from now. */
+  duration_minutes: Scalars['Int']['input'];
+  location_id?: InputMaybe<Scalars['ID']['input']>;
+  max_uses?: InputMaybe<Scalars['Int']['input']>;
+  member_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  message: Scalars['String']['input'];
+  min_order_amount?: InputMaybe<Scalars['Float']['input']>;
+  per_user_limit?: InputMaybe<Scalars['Int']['input']>;
+  /** One per send (a random id): sending it again answers with the first send and sends nothing. */
+  request_key: Scalars['String']['input'];
+  title: Scalars['String']['input'];
 };
 
 export type SendWaCampaignInput = {
@@ -79820,6 +80332,8 @@ export type StoreHomeSectionKind =
   | 'FREE_DELIVERY'
   | 'HERO_SLIDER'
   | 'NEWSLETTER'
+  /** What a kilo costs in each pack of the first product_ids product. */
+  | 'PACK_VALUE'
   /** A heading block: title, subtitle and an optional call to action (a page's intro). */
   | 'PAGE_INTRO'
   /** The upcoming pet pods of the clubs picked in the settings (storePetPods lists them). */
@@ -80551,6 +81065,7 @@ export type StorePlaceOrderInput = {
   expected_total?: InputMaybe<Scalars['Float']['input']>;
   gstin?: InputMaybe<Scalars['String']['input']>;
   payment_method: StoreCheckoutMethod;
+  /** Ignored: the store takes no Duncit Coins. */
   redeem_coins?: InputMaybe<Scalars['Int']['input']>;
   shipping_address: StoreAddressInput;
   /** The terms_hash whose policies the checkout page showed the buyer; the order records that they agreed to it. */
@@ -80784,6 +81299,8 @@ export type StorePublicSettings = {
   home_greeting: Scalars['String']['output'];
   logo_url: Scalars['String']['output'];
   max_qty_per_line: Scalars['Int']['output'];
+  /** The Meta Pixel every store page loads once marketing cookies are allowed; empty loads none. */
+  meta_pixel_id: Scalars['String']['output'];
   min_order_value: Scalars['Float']['output'];
   /** The desktop header's links after Shop by pet; empty lists the menu aisles. */
   nav_links: Array<StoreNavLink>;
@@ -80820,6 +81337,7 @@ export type StoreQuoteInput = {
   email?: InputMaybe<Scalars['String']['input']>;
   payment_method?: InputMaybe<StoreCheckoutMethod>;
   pincode?: InputMaybe<Scalars['String']['input']>;
+  /** Ignored: the store takes no Duncit Coins. */
   redeem_coins?: InputMaybe<Scalars['Int']['input']>;
 };
 
@@ -81291,10 +81809,14 @@ export type StoreSettings = {
   flat_shipping_fee: Scalars['Float']['output'];
   footer_links: Array<StoreNavLink>;
   free_shipping_above: Scalars['Float']['output'];
+  /** The store's Google Analytics tag (the ECOMM website tag of Analytics > Google Analytics); empty when none is live. */
+  ga_measurement_id: Scalars['String']['output'];
   guest_checkout_enabled: Scalars['Boolean']['output'];
   home_greeting: Scalars['String']['output'];
   logo_url: Scalars['String']['output'];
   max_qty_per_line: Scalars['Int']['output'];
+  /** The Meta Pixel the store's pages load; empty when none. */
+  meta_pixel_id: Scalars['String']['output'];
   min_order_value: Scalars['Float']['output'];
   nav_links: Array<StoreNavLink>;
   occasions: Array<StoreOccasion>;
@@ -81349,10 +81871,14 @@ export type StoreSettingsInput = {
   flat_shipping_fee?: InputMaybe<Scalars['Float']['input']>;
   footer_links?: InputMaybe<Array<StoreNavLinkInput>>;
   free_shipping_above?: InputMaybe<Scalars['Float']['input']>;
+  /** A GA4 measurement ID (G-…) for the store's pages; empty switches the store's tag off. */
+  ga_measurement_id?: InputMaybe<Scalars['String']['input']>;
   guest_checkout_enabled?: InputMaybe<Scalars['Boolean']['input']>;
   home_greeting?: InputMaybe<Scalars['String']['input']>;
   logo_url?: InputMaybe<Scalars['String']['input']>;
   max_qty_per_line?: InputMaybe<Scalars['Int']['input']>;
+  /** A Meta Pixel ID (digits) for the store's pages; empty loads none. */
+  meta_pixel_id?: InputMaybe<Scalars['String']['input']>;
   min_order_value?: InputMaybe<Scalars['Float']['input']>;
   nav_links?: InputMaybe<Array<StoreNavLinkInput>>;
   occasions?: InputMaybe<Array<StoreOccasionInput>>;
@@ -83086,6 +83612,30 @@ export type StudioLoginSlides = {
   app: AppBuildApp;
   /** https:// picture addresses, in slider order. Empty = the app's own pictures. */
   image_urls: Array<Scalars['String']['output']>;
+};
+
+/** One studio app's boot splash. */
+export type StudioSplash = {
+  __typename?: 'StudioSplash';
+  app: AppBuildApp;
+  splash_fold_type: Scalars['String']['output'];
+  /** The splash on a wide screen (an unfolded phone, a tablet); empty keeps splash_url. */
+  splash_fold_url: Scalars['String']['output'];
+  /** IMAGE or VIDEO. */
+  splash_type: Scalars['String']['output'];
+  /** An https:// address, or empty. */
+  splash_url: Scalars['String']['output'];
+};
+
+export type StudioSplashInput = {
+  /** IMAGE or VIDEO. */
+  splash_fold_type: Scalars['String']['input'];
+  /** An https:// address, or empty. */
+  splash_fold_url: Scalars['String']['input'];
+  /** IMAGE or VIDEO. */
+  splash_type: Scalars['String']['input'];
+  /** An https:// address, or empty. */
+  splash_url: Scalars['String']['input'];
 };
 
 export type SubmitAccountDeletionRequestInput = {
@@ -85168,6 +85718,44 @@ export type TimeSource =
   /** The server's clock — the default, keeps every device in step. */
   | 'SERVER';
 
+/** A coupon that ends at a moment, announced with a countdown notification. */
+export type TimedOffer = {
+  __typename?: 'TimedOffer';
+  audience: TimedOfferAudience;
+  code: Scalars['String']['output'];
+  /** Devices that accepted the push. */
+  delivered_count: Scalars['Int']['output'];
+  discount_pct: Scalars['Float']['output'];
+  expires_at?: Maybe<Scalars['String']['output']>;
+  /** The coupon's id. */
+  id: Scalars['ID']['output'];
+  /** Still usable: switched on and not past its end. */
+  is_running: Scalars['Boolean']['output'];
+  message: Scalars['String']['output'];
+  /** Members it was addressed to. */
+  recipient_count: Scalars['Int']['output'];
+  sent_at: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  used_count: Scalars['Int']['output'];
+};
+
+/** Who a timed offer is sent to. */
+export type TimedOfferAudience =
+  /** Every active member. */
+  | 'ALL'
+  /** Members whose city is location_id. */
+  | 'CITY'
+  /** The members named in member_ids. */
+  | 'MEMBERS';
+
+export type TimedOfferTablePage = {
+  __typename?: 'TimedOfferTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<TimedOffer>;
+  total: Scalars['Int']['output'];
+};
+
 export type TodayDownloads = {
   __typename?: 'TodayDownloads';
   /** Each store's figure for its newest published day — what to quote while today is NOT_YET_REPORTED. */
@@ -86577,6 +87165,10 @@ export type UpdateAppSettingsInput = {
   venue_offer_min_guests_default?: InputMaybe<Scalars['Int']['input']>;
   /** Hours to answer a venue booking offer or counter, when the venue set none (1-720). */
   venue_offer_response_hours_default?: InputMaybe<Scalars['Int']['input']>;
+  /** Minutes between booking request phone reminders, 15-1440; 0 sends none (an out-of-range number is held to the nearest end). */
+  venue_request_reminder_minutes?: InputMaybe<Scalars['Int']['input']>;
+  /** Minutes left at which the booking request countdown turns red, 1-1440 (held to the nearest end). */
+  venue_request_urgent_minutes?: InputMaybe<Scalars['Int']['input']>;
   /** How many hours before the requested slot an unanswered venue slot request is chased (1-8760). */
   venue_slot_reminder_lead_hours?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -86992,6 +87584,8 @@ export type UpdateFinanceSettingsInput = {
   default_club_admin_pct?: InputMaybe<Scalars['Float']['input']>;
   default_host_commission_pct?: InputMaybe<Scalars['Float']['input']>;
   default_host_share_pct?: InputMaybe<Scalars['Float']['input']>;
+  /** Commission on a pod at an external venue. null stops offering external venues; omitted = unchanged. */
+  default_own_venue_commission_pct?: InputMaybe<Scalars['Float']['input']>;
   default_product_commission_pct?: InputMaybe<Scalars['Float']['input']>;
   default_venue_commission_pct?: InputMaybe<Scalars['Float']['input']>;
   default_venue_share_pct?: InputMaybe<Scalars['Float']['input']>;
@@ -92007,6 +92601,12 @@ export type VenueSlotDecisionKind =
 /** A PENDING slot hold awaiting the venue owner's decision, with pod + host contact. */
 export type VenueSlotRequest = {
   __typename?: 'VenueSlotRequest';
+  /**
+   * Seconds left, when this was answered, until the request cancels itself
+   * unanswered: its offer's deadline, else the slot's start. Counted on the
+   * server, so a wrong device clock cannot move it. 0 once it has passed.
+   */
+  auto_cancel_in_seconds?: Maybe<Scalars['Int']['output']>;
   end_at: Scalars['String']['output'];
   host_email: Scalars['String']['output'];
   host_name: Scalars['String']['output'];

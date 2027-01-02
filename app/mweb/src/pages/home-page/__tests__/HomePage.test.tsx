@@ -209,6 +209,21 @@ describe('HomePage', () => {
     expect(navigateMock).toHaveBeenCalledWith('/earn');
   });
 
+  it.each([
+    ['an unverified email', { email: 'a@x.com', is_email_verified: false }, true],
+    ['a verified email', { email: 'a@x.com', is_email_verified: true }, false],
+    ['no email at all', { email: '', is_email_verified: false }, false],
+  ])('asks to verify only for %s', (_case, account, asked) => {
+    useHomeDataMock.mockReturnValue({ ...baseReturn(), me: { user_id: 'u1', ...account } });
+    renderPage();
+    const banner = screen.queryByTestId('verify-email-banner');
+    expect(banner !== null).toBe(asked);
+    if (banner) {
+      fireEvent.click(banner);
+      expect(navigateMock).toHaveBeenCalledWith('/profile?verifyEmail=1');
+    }
+  });
+
   it('uses the dark icon of a category that has one', () => {
     useHomeDataMock.mockReturnValue({ ...baseReturn(), categoryOf: () => ({ id: 'dark', icon: 'light.png' }) });
     renderPage();

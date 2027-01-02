@@ -4,6 +4,7 @@ import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import BottomNav from '../BottomNav';
+import { setVenueToastRoom } from '../venue-request-toast/toastRoom';
 
 const navigateMock = vi.fn();
 const cartState = { totalCount: 0 };
@@ -295,5 +296,17 @@ describe('BottomNav swipes', () => {
     renderWithPage('/club/c1');
     swipe(320, 100);
     expect(navigateMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('BottomNav with the venue requests card on it', () => {
+  it('publishes its offset over the card, so what floats above clears both', () => {
+    const offset = () => document.documentElement.style.getPropertyValue('--duncit-bottom-nav-overlay-offset');
+    renderAt('/');
+    expect(offset()).toBe('10px');
+    act(() => setVenueToastRoom(90));
+    expect(offset()).toBe('100px');
+    act(() => setVenueToastRoom(0));
+    expect(offset()).toBe('10px');
   });
 });

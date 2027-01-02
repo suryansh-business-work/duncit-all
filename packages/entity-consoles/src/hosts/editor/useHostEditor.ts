@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { usePricingInclusionDefaults } from '@duncit/availability-calendar';
 import { notifySuccess } from '@duncit/dialogs';
 import { useTranslation } from '@duncit/shell';
-import { commissionValue, podMinAdvanceDaysOrNull } from '@duncit/utils';
+import { podMinAdvanceDaysOrNull } from '@duncit/utils';
 import { podRequestOverrideInput } from '../../shared/podRequestLimit';
 import { pricingInclusionChanges, pricingInclusionValues } from '../../shared/pricingInclusion';
 import { useConsoleAccess } from '../../shared/useConsoleAccess';
@@ -23,6 +23,7 @@ import {
   type HostDetail,
 } from '../queries';
 import {
+  hostRateChanges,
   hostToValues,
   valuesToHostCategories,
   valuesToHostStep1,
@@ -90,10 +91,8 @@ export function useHostEditor(hostId: string) {
    */
   const applyGovernance = useCallback(
     async (id: string, values: HostFormValues) => {
-      const commission = commissionValue(values.host_commission_pct);
-      if (commission !== (host?.host_commission_override ?? null)) {
-        await setDeductions({ variables: { user_id: values.user_id, host_commission_pct: commission, exact: true } });
-      }
+      const rates = hostRateChanges(values, host);
+      if (rates) await setDeductions({ variables: rates });
       const pricing = pricingInclusionChanges(values.pricing_inclusion, host, 'HOST');
       if (pricing) await setPricingInclusion({ variables: { user_id: values.user_id, input: pricing } });
       if (values.is_active !== (host?.is_active ?? true)) {

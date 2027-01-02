@@ -89,6 +89,18 @@ describe('NotifyHost', () => {
     await waitFor(() => expect(screen.queryByText('Bye')).not.toBeInTheDocument());
   });
 
+  it('keeps its words and colour while it fades out, never an empty bar', async () => {
+    render(<NotifyHost />);
+    fire({ message: 'Counter sent', severity: 'success' });
+    await screen.findByText('Counter sent');
+
+    fireEvent.click(screen.getByRole('button', { name: /close/i }));
+
+    expect(screen.getByTestId('notify-host-alert')).toHaveTextContent('Counter sent');
+    expect(screen.getByTestId('notify-host-alert')).toHaveClass('MuiAlert-colorSuccess');
+    await waitFor(() => expect(screen.queryByText('Counter sent')).not.toBeInTheDocument());
+  });
+
   it('does not close on clickaway reason', async () => {
     render(<NotifyHost />);
     fire({ message: 'Sticky', severity: 'warning' });
@@ -105,5 +117,16 @@ describe('NotifyHost', () => {
     unmount();
     expect(removeSpy).toHaveBeenCalledWith(EVENT, expect.any(Function));
     removeSpy.mockRestore();
+  });
+});
+
+describe('NotifyHost above the venue requests card', () => {
+  it('stands above the menu offset, with the open request list added', () => {
+    render(<NotifyHost />);
+    fire({ message: 'Above', severity: 'info' });
+    const bar = screen.getByTestId('notify-host');
+    expect(getComputedStyle(bar).bottom).toBe(
+      'calc(var(--duncit-bottom-nav-overlay-offset, calc(88px + var(--duncit-venue-toast-room, 0px))) + var(--duncit-venue-toast-list, 0px))',
+    );
   });
 });

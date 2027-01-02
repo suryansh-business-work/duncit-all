@@ -221,8 +221,8 @@ describe('AppHeader', () => {
     expect(screen.queryByTestId('search')).toBeNull();
     expect(screen.getByTestId('bell')).toBeInTheDocument();
     expect(screen.getByTestId('tabs')).toHaveTextContent('tabs:all');
-    // is_email_verified === false -> alert shown
-    expect(await screen.findByText('Verify your email')).toBeInTheDocument();
+    // The verify nudge is Home's own card (as on native), never the header's.
+    expect(screen.queryByText('Verify your email')).toBeNull();
   });
 
   it.each([
@@ -252,13 +252,6 @@ describe('AppHeader', () => {
     // The pill is a skeleton until the city has loaded, so wait for its text.
     await screen.findByText('Delhi · North');
     expect(screen.getByTestId('header-location')).toHaveTextContent('Delhi · North');
-  });
-
-  it('navigates to profile verify page when the alert is clicked', async () => {
-    renderHeader();
-    const alert = await screen.findByText('Verify your email');
-    fireEvent.click(alert);
-    expect(mockNavigate).toHaveBeenCalledWith('/profile?verifyEmail=1');
   });
 
   it('opens the location dialog from the city pill and applies a draft selection', async () => {
@@ -392,12 +385,5 @@ describe('AppHeader', () => {
     renderHeader({ minimal: true });
     await screen.findByTestId('survey-actions');
     expect(screen.queryByRole('button', { name: /open cart/i })).toBeNull();
-  });
-
-  it('does not render the verify alert when the email is already verified', async () => {
-    const verified = { ...headerData, me: { ...headerData.me, is_email_verified: true } };
-    renderHeader({}, [...headerMocks(verified), policiesMock]);
-    await screen.findByTestId('header-home-hero');
-    expect(screen.queryByText('Verify your email')).toBeNull();
   });
 });

@@ -906,6 +906,9 @@ importers:
 
   packages/auto-pods:
     dependencies:
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/availability-calendar':
         specifier: workspace:*
         version: link:../availability-calendar
@@ -1094,6 +1097,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -1228,6 +1234,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -1675,6 +1684,9 @@ importers:
 
   packages/club-form:
     dependencies:
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -2347,6 +2359,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -2755,6 +2770,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -2846,6 +2864,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -3022,6 +3043,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -3412,6 +3436,9 @@ importers:
 
   packages/pod-form:
     dependencies:
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -3515,6 +3542,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -3640,6 +3670,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -4386,6 +4419,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -4557,6 +4593,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -4645,6 +4684,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/availability-calendar':
         specifier: workspace:*
         version: link:../availability-calendar
@@ -4763,6 +4805,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -4842,6 +4887,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons
@@ -5044,6 +5092,9 @@ importers:
       '@duncit/app-settings':
         specifier: workspace:*
         version: link:../app-settings
+      '@duncit/auth-tokens':
+        specifier: workspace:*
+        version: link:../auth-tokens
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../buttons

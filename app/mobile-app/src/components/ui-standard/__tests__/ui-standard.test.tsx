@@ -13,8 +13,8 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { renderWithProviders } from '@/utils/test-utils';
 
 describe('the Home standard measurements', () => {
-  it('keeps the mockup grid: 16 gutter, 20 between sections, 12 in a cluster, 44px taps', () => {
-    expect(UI_SPACE).toMatchObject({ gutter: 16, section: 20, cluster: 12, inner: 12, tight: 8 });
+  it('keeps the mockup grid: 15 gutter, 20 between sections, 12 in a cluster, 44px taps', () => {
+    expect(UI_SPACE).toMatchObject({ gutter: 15, section: 20, cluster: 12, inner: 12, tight: 8 });
     expect(UI_RADIUS).toMatchObject({ tile: 16, card: 20, pill: 999 });
     expect(UI_SIZE.cta).toBeGreaterThanOrEqual(40);
     expect(UI_SIZE.iconButton).toBeGreaterThanOrEqual(44);
@@ -22,7 +22,10 @@ describe('the Home standard measurements', () => {
   });
 
   it('keeps every airy step on the 8px grid', () => {
-    for (const step of Object.values(AIRY_SPACE)) expect(step % 8).toBe(0);
+    // The page gutter is the token's 15px; every other step stays on the 8px grid.
+    const { gutter, ...steps } = AIRY_SPACE;
+    expect(gutter).toBe(15);
+    for (const step of Object.values(steps)) expect(step % 8).toBe(0);
   });
 });
 

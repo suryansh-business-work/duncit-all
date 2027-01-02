@@ -1,6 +1,7 @@
 import { Box, Chip, Stack } from '@mui/material';
 import type { SearchCategory } from '../search-page/useSearchDiscovery';
 import { useTranslation } from '../../i18n/useTranslation';
+import { AIRY } from '../../components/ui-standard/layout';
 
 interface ClubCategoryChipsProps {
   categories: SearchCategory[];
@@ -9,8 +10,8 @@ interface ClubCategoryChipsProps {
 }
 
 const railSx = {
-  mx: { xs: -1.25, sm: -2 },
-  px: { xs: 1.25, sm: 2 },
+  mx: -AIRY.gutter,
+  px: AIRY.gutter,
   overflowX: 'auto',
   scrollbarWidth: 'none',
   '&::-webkit-scrollbar': { display: 'none' },

@@ -8,6 +8,7 @@ import CityLaunchHero from './CityLaunchHero';
 import CityLaunchRoleSection from './CityLaunchRoleSection';
 import { LOCATION_LAUNCH_STATUS, type CityLaunchStatus } from './queries';
 import { useLaunchViewportHeight } from './useLaunchViewportHeight';
+import { AIRY } from '../ui-standard/layout';
 
 interface Props {
   /** The city's slug from a shared link, or its `Location.id` (Home, older links)
@@ -45,7 +46,7 @@ export default function CityLaunchView({ locationId, onBack }: Readonly<Props>) 
     // Edge to edge: the shell's 16px gutters are undone so every screen's
     // video reaches the sides, the way the native twin draws it.
     return (
-      <Box data-testid="city-launch-view" sx={{ mx: -2, mt: -2, minWidth: 0 }}>
+      <Box data-testid="city-launch-view" sx={{ mx: -AIRY.gutter, mt: -2, minWidth: 0 }}>
         <CityLaunchHero
           status={status}
           city={city}

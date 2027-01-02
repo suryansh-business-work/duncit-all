@@ -20,12 +20,13 @@ import { useLearningFeed } from './useLearningFeed';
 import { useLearningMenu } from './useLearningMenu';
 import { useLearningOptions } from './useLearningOptions';
 import { LEARNING_TOPICS, type LearningCard, type LearningTopicsData } from './queries';
+import { AIRY } from '../../components/ui-standard/layout';
 
 /** What the toolbar leaves, with the state centred in it — as on native. */
 const STATE_SX = { flex: 1, minHeight: 0, alignItems: 'center', justifyContent: 'center' } as const;
 
 /** The reel fills the same space, edge to edge: it steps out of the shell's 16px gutter. */
-const REEL_SX = { flex: 1, minHeight: 0, mx: -2, position: 'relative', overflow: 'hidden' } as const;
+const REEL_SX = { flex: 1, minHeight: 0, mx: -AIRY.gutter, position: 'relative', overflow: 'hidden' } as const;
 
 /** What decides the list: a change of any of these is a new feed, read from its top. */
 const feedKey = (filters: TutorialFilters) =>

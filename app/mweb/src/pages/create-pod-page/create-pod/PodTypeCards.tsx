@@ -27,7 +27,7 @@ interface CardProps {
 
 /** A selection tile: outlined, with the accent ring and a soft wash when picked
  * (native twin: TypeCard in PodTypeCards). */
-function TypeCard({ testId, label, caption, icon, selected, onClick }: Readonly<CardProps>) {
+export function TypeCard({ testId, label, caption, icon, selected, onClick }: Readonly<CardProps>) {
   return (
     <Card
       data-testid={testId}

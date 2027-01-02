@@ -733,3 +733,27 @@ describe('venueToValues — records with gaps', () => {
     ]);
   });
 });
+
+describe('the GST declaration of a venue', () => {
+  const profile = { registration: 'REGISTERED', category: 'HOTEL', room_tariff: 9000, specified_premises_opted_in: false };
+
+  it('hydrates the stored declaration into the form', () => {
+    expect(venueToValues({ id: 'v1', tax_profile: profile }, [], account)).toMatchObject({
+      tax_scheme: 'REGISTERED',
+      tax_category: 'HOTEL',
+      room_tariff: 9000,
+      specified_premises_opted_in: false,
+    });
+  });
+
+  it('sends it with step 2 and with an approved venue’s documents', () => {
+    const values = { ...filled, tax_category: 'HOTEL', room_tariff: '9000' };
+    expect(toStep2Input(values)).toMatchObject({ tax_profile: profile });
+    expect(toApprovedUpdateInput('documents', values, 0)).toMatchObject({ tax_profile: profile });
+  });
+
+  it('declares a venue with its GSTIN switched off unregistered', () => {
+    const values = { ...filled, has_gstin: false, tax_category: 'RESTAURANT' };
+    expect(toStep2Input(values)).toMatchObject({ tax_profile: { registration: 'UNREGISTERED' } });
+  });
+});

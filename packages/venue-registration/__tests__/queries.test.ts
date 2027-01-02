@@ -210,6 +210,8 @@ describe('REGISTRATION_CONFIG', () => {
       'food_video_limit',
       'food_table_limit',
       'venue_video_limit',
+      // Finance's rates a GST declaration is billed by.
+      'tax_rates',
     ]);
   });
 });

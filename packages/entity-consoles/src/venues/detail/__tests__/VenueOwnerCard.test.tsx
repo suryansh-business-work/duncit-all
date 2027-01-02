@@ -45,3 +45,16 @@ describe('VenueOwnerCard', () => {
     expect(screen.queryByText('Account number')).not.toBeInTheDocument();
   });
 });
+
+describe('VenueOwnerCard — GST declaration', () => {
+  it('dashes a venue that declared nothing', () => {
+    render(<VenueOwnerCard venue={makeVenue()} />);
+    expect(row('GST registration')).toHaveTextContent('GST registration—');
+  });
+
+  it('reads the business type and how it is registered', () => {
+    const tax_profile = { registration: 'COMPOSITION', category: 'RESTAURANT', room_tariff: null, specified_premises_opted_in: false };
+    render(<VenueOwnerCard venue={makeVenue({ tax_profile })} />);
+    expect(row('GST registration')).toHaveTextContent('Restaurant or cafe · Composition scheme');
+  });
+});

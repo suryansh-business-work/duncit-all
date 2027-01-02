@@ -11,6 +11,7 @@ import { VenueSlotModel, type IVenueSlot } from '@modules/venues/venueSlot/venue
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { venueGstPct } from '@modules/finance/finance/gstRegistration';
 import { venueRentGstPct } from '@modules/finance/finance/gstRates';
+import { collectibleGstin } from '@modules/venues/venue/venue.tax';
 import { resolveEffectiveRates } from '@modules/finance/finance/settlement.service';
 import { resolvePricingInclusion } from '@modules/finance/finance/pricingInclusion';
 import { getAppTimeZone } from '@utils/app-time';
@@ -95,12 +96,12 @@ export async function moneyRates(venueId: string, hostUserId?: string | null) {
     resolveEffectiveRates({ venueId }),
     getFinanceSettings(),
     resolvePricingInclusion({ hostUserId, venueId }),
-    VenueModel.findById(venueId).select('gstin').lean(),
+    VenueModel.findById(venueId).select('gstin tax_profile.registration').lean(),
   ]);
   return {
     commissionPct: rates.venue_commission_percent,
-    // The venue's own GST on its price: none while it has no GSTIN.
-    gstPct: venueGstPct(venueRentGstPct(fs), venue?.gstin),
+    // The venue's own GST on its price: none without its GSTIN, or while it is a composition taxpayer.
+    gstPct: venueGstPct(venueRentGstPct(fs), collectibleGstin(venue)),
     gstInclusive: inclusion.gst_inclusive,
     commissionInclusive: inclusion.commission_inclusive,
   };

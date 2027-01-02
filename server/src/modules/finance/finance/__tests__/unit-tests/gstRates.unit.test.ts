@@ -57,6 +57,15 @@ describe('gstSetupOf', () => {
   });
 });
 
+describe('specified premises', () => {
+  it('reads the shipped rule on a record with none saved, and what was saved otherwise', () => {
+    expect(gstSetupOf({}).specified_premises).toEqual({ tariff_threshold: 7500, restaurant_rate: 18 });
+    expect(gstSetupOf({ gst_setup: setup() }).specified_premises).toEqual({ tariff_threshold: 7500, restaurant_rate: 18 });
+    const stored = setup({}, { specified_premises: { tariff_threshold: 9000, restaurant_rate: 0 } });
+    expect(gstSetupOf({ gst_setup: stored }).specified_premises).toEqual({ tariff_threshold: 9000, restaurant_rate: 0 });
+  });
+});
+
 describe('configuredPct and venueRentGstPct', () => {
   it('keeps the previous rule while off and uses the configured rate while on', () => {
     expect(configuredPct(doc(setup()), 'venue_rent', 12)).toBe(12);

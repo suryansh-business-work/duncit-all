@@ -6,8 +6,15 @@ import { CategoryModel } from '@modules/pods/category/category.model';
 import { VENUE_FOOD_GST_PCT_MAX } from '@modules/venues/venue/venue.constants';
 import { FinanceSettingsModel, getFinanceSettings, type IFinanceSettings } from './finance.model';
 import { assertBusinessGstin, effectiveGstPct, GST_PCT_MAX, isGstRegistered, normalizeGstin } from './gstRegistration';
-import { GST_APPLIED_TYPES, GST_TYPE_KEYS, TAN_PATTERN, type GstTypeKey, type IGstCategoryRate } from './gstDefaults';
-import { gstSetupOf, podBookingGstPct } from './gstRates';
+import {
+  GST_APPLIED_TYPES,
+  GST_TYPE_KEYS,
+  TAN_PATTERN,
+  type GstTypeKey,
+  type IGstCategoryRate,
+  type IGstSpecifiedPremises,
+} from './gstDefaults';
+import { gstSetupOf, podBookingGstPct, specifiedPremisesOf } from './gstRates';
 import { isPodShopOpen } from './podShopOrdering';
 
 /**
@@ -22,6 +29,8 @@ const HSN_PATTERN = /^\d{4,8}$/;
 const SAC_PATTERN = /^99\d{4}$/;
 const MAX_ROWS = 200;
 const MAX_SLABS = 20;
+/** Rupees per room per day: a sanity bound, not a tax rule. */
+const MAX_TARIFF_THRESHOLD = 10_000_000;
 
 export interface GstTypeRateInput {
   type: string;
@@ -48,6 +57,7 @@ export interface GstSetupInput {
   valid_slabs?: number[] | null;
   /** Hold the pod shop as view only until GSTIN and TAN are on file (finance/podShopOrdering). */
   shop_needs_tax_ids?: boolean | null;
+  specified_premises?: IGstSpecifiedPremises | null;
 }
 
 const bad = (message: string, field: string): never => {
@@ -143,6 +153,16 @@ function slabsOf(input: readonly number[]): number[] {
   return [...new Set(input.map((slab) => percent(slab, 'valid_slabs')))].sort((a, b) => a - b);
 }
 
+/** The room rate that makes a hotel "specified premises", and what its restaurant is billed at. */
+function specifiedPremisesSet(input: IGstSpecifiedPremises): IGstSpecifiedPremises {
+  const { tariff_threshold: threshold, restaurant_rate: rate } = input;
+  if (!Number.isFinite(threshold) || threshold <= 0 || threshold > MAX_TARIFF_THRESHOLD) {
+    bad(`Enter a room rate from 1 to ${MAX_TARIFF_THRESHOLD}`, 'specified_premises');
+  }
+  // A food bill carries a whole percent, the same bound as the restaurant type.
+  return { tariff_threshold: threshold, restaurant_rate: typeRate('restaurant_order', rate) };
+}
+
 /** The `$set` for the tax identity fields that were sent. */
 function identitySet(input: GstSetupInput, current: IFinanceSettings): Record<string, unknown> {
   const set: Record<string, unknown> = {};
@@ -169,6 +189,7 @@ export function gstSetupPublic(doc: IFinanceSettings) {
     event_rates: setup.event_rates,
     shop_rates: setup.shop_rates,
     valid_slabs: setup.valid_slabs,
+    specified_premises: specifiedPremisesOf(doc),
     shop_needs_tax_ids: doc.pod_shop_needs_tax_ids === true,
     shop_open: isPodShopOpen(doc),
     updated_at: doc.updated_at.toISOString(),
@@ -190,6 +211,7 @@ export async function updateGstSetup(input: GstSetupInput, actorId: string | nul
   if (input.shop_rates) set['gst_setup.shop_rates'] = shopRows(input.shop_rates);
   if (input.valid_slabs) set['gst_setup.valid_slabs'] = slabsOf(input.valid_slabs);
   if (typeof input.shop_needs_tax_ids === 'boolean') set.pod_shop_needs_tax_ids = input.shop_needs_tax_ids;
+  if (input.specified_premises) set['gst_setup.specified_premises'] = specifiedPremisesSet(input.specified_premises);
   await FinanceSettingsModel.updateOne({ singleton_key: 'finance' }, { $set: set });
   const after = await getGstSetup();
   const { updated_at: _before, ...was } = before;

@@ -44,6 +44,8 @@ export interface FoodInvoiceData {
   venue_name: string;
   venue_address: string;
   venue_gstin: string;
+  /** The venue's GST registration when ordered; COMPOSITION makes the document a bill of supply. */
+  venue_tax_registration?: string;
   /** The venue's FSSAI licence number as it was when the order was placed; blank prints nothing. */
   venue_fssai?: string;
   customer_name: string;
@@ -69,12 +71,20 @@ export interface FoodInvoiceData {
   refund_note: string;
 }
 
+/** A composition taxpayer issues a bill of supply, not an invoice (CGST Act s.31(3)(c)). */
+const isBillOfSupply = (data: Pick<FoodInvoiceData, 'venue_tax_registration' | 'gst_pct'>) =>
+  data.venue_tax_registration === 'COMPOSITION' && data.gst_pct <= 0;
+
 /** A TAX INVOICE needs both a GST number and a GST charged; anything less is a plain invoice. */
-export const invoiceTitle = (data: Pick<FoodInvoiceData, 'venue_gstin' | 'gst_pct'>) =>
-  isTaxInvoice(data.gst_pct, data.venue_gstin) ? 'TAX INVOICE' : 'INVOICE';
+export const invoiceTitle = (data: Pick<FoodInvoiceData, 'venue_gstin' | 'gst_pct' | 'venue_tax_registration'>) => {
+  if (isBillOfSupply(data)) return 'BILL OF SUPPLY';
+  return isTaxInvoice(data.gst_pct, data.venue_gstin) ? 'TAX INVOICE' : 'INVOICE';
+};
 
 /** The line under the totals that says how the prices meet the GST. */
-export const taxNote = (data: Pick<FoodInvoiceData, 'tax_mode' | 'gst_pct'>) => {
+export const taxNote = (data: Pick<FoodInvoiceData, 'tax_mode' | 'gst_pct' | 'venue_tax_registration'>) => {
+  // The wording CGST Rules, rule 5(1)(f) puts on a composition taxpayer's bill.
+  if (isBillOfSupply(data)) return 'Composition taxable person, not eligible to collect tax on supplies.';
   if (data.gst_pct <= 0) return 'No GST is charged on this order.';
   return data.tax_mode === 'EXCLUSIVE' ? 'GST added to prices.' : 'Prices include GST.';
 };

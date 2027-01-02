@@ -55,6 +55,10 @@ export function ReviewSection({ values }: Readonly<{ values: RegisterVenueValues
       rows: [
         [t('partners.registerVenuePage.documents'), lines.documents],
         ['GSTIN', values.has_gstin ? values.gstin : ''],
+        [
+          t('shell.venueTax.category'),
+          values.tax_category ? t(`shell.venueTax.categories.${values.tax_category}`) : '',
+        ],
         ['PAN', values.has_pan ? values.pan : ''],
       ],
     },

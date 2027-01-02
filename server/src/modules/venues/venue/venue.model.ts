@@ -20,6 +20,8 @@ import {
   VENUE_FOOD_SPICE_LEVELS,
   VENUE_FOOD_TAX_DEFAULTS,
   VENUE_FOOD_TAX_MODES,
+  VENUE_TAX_CATEGORIES,
+  VENUE_TAX_REGISTRATIONS,
   VENUE_SPACE_KINDS,
   VENUE_SPACE_KIND_OTHER_MAX,
 } from './venue.constants';
@@ -28,6 +30,7 @@ import { venuePricingSchema } from '@modules/venues/venuePricing/venuePricing.sc
 import type { VenuePricing } from '@modules/venues/venuePricing/venuePricing.types';
 import type { IVenueOfferSettings } from './venue.offerSettings';
 import { venueFoodPosSchemaFields, type VenueFoodPosFields } from '@modules/venues/venuePos/venuePos.menu';
+import type { IVenueTaxProfile } from './venue.tax';
 
 export type VenueFoodTaxMode = (typeof VENUE_FOOD_TAX_MODES)[number];
 
@@ -253,6 +256,8 @@ export interface IVenue extends Document {
   // Step 2: Documentation
   documents: IVenueDocument[];
   gstin: string;
+  /** The venue's GST declaration (venue.tax); null on a venue that has made none. */
+  tax_profile?: IVenueTaxProfile | null;
   pan: string;
   bank_account: IBankAccountVerification;
   // Step 3: Owner details
@@ -515,6 +520,18 @@ const venueSchema = new Schema<IVenue>(
     lng: { type: Number, default: null },
     documents: { type: [venueDocumentSchema], default: [] },
     gstin: { type: String, default: '' },
+    tax_profile: {
+      type: new Schema<IVenueTaxProfile>(
+        {
+          registration: { type: String, enum: VENUE_TAX_REGISTRATIONS, required: true },
+          category: { type: String, enum: VENUE_TAX_CATEGORIES, required: true },
+          room_tariff: { type: Number, default: null, min: 0 },
+          specified_premises_opted_in: { type: Boolean, default: false },
+        },
+        { _id: false }
+      ),
+      default: null,
+    },
     pan: { type: String, default: '' },
     bank_account: { type: bankAccountSchema, default: blankBankAccount },
     owner_name: { type: String, default: '' },

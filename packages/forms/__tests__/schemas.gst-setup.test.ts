@@ -6,6 +6,7 @@ import {
   makeGstCategoriesSchema,
   makeGstRatesSchema,
   makeShopOrderingSchema,
+  makeSpecifiedPremisesSchema,
 } from '../src/schemas';
 
 /** Messages come back as their keys, so a rule is asserted by WHICH one fired. */
@@ -133,5 +134,32 @@ describe('makeShopOrderingSchema', () => {
     expect(schema.parse({ shop_needs_tax_ids: true })).toEqual({ shop_needs_tax_ids: true });
     expect(schema.safeParse({ shop_needs_tax_ids: 'yes' }).success).toBe(false);
     expect(schema.safeParse({}).success).toBe(false);
+  });
+});
+
+describe('GST specified premises', () => {
+  const premises = makeSpecifiedPremisesSchema(t);
+
+  it('reads the threshold and rate as numbers', () => {
+    expect(premises.parse({ tariff_threshold: ' 7500 ', restaurant_rate: '18' })).toEqual({
+      tariff_threshold: 7500,
+      restaurant_rate: 18,
+    });
+    expect(premises.parse({ tariff_threshold: 10_000_000, restaurant_rate: 0 })).toEqual({
+      tariff_threshold: 10_000_000,
+      restaurant_rate: 0,
+    });
+  });
+
+  it.each(['0', '-5', '', 'abc', '10000001'])('refuses the threshold %s', (tariff_threshold) => {
+    expect(errorsOf(premises.safeParse({ tariff_threshold, restaurant_rate: '18' }))).toEqual([
+      `tariff_threshold=${key('tariffThreshold')}`,
+    ]);
+  });
+
+  it.each(['12.5', '29', '-1', ''])('refuses the restaurant rate %s', (restaurant_rate) => {
+    expect(errorsOf(premises.safeParse({ tariff_threshold: '7500', restaurant_rate }))).toContain(
+      `restaurant_rate=${key('restaurantRate')}`
+    );
   });
 });

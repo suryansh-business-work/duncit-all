@@ -61,6 +61,14 @@ const VENUE_STEP2: Args = {
   'documents[].url': 'URL of the uploaded file. A document with no type or url is dropped.',
   gstin: "The venue's 15-character GSTIN, printed on its food invoices.",
   pan: "The venue's or owner's PAN.",
+  tax_profile: "The venue's GST declaration; decides the GST on its new bills. Left out, the stored one is kept. Never guess it: ask the user.",
+  'tax_profile.registration':
+    'REGISTERED, COMPOSITION (charges its guests no GST) or UNREGISTERED. The first two need the GSTIN; UNREGISTERED needs there to be none.',
+  'tax_profile.category': 'RESTAURANT (cafe or restaurant), HOTEL (restaurant or venue inside a hotel) or OTHER.',
+  'tax_profile.room_tariff':
+    'HOTEL only: the highest room rate in rupees per day of the previous financial year. Required unless it opted in.',
+  'tax_profile.specified_premises_opted_in':
+    'HOTEL only: true when it declared itself specified premises whatever its room rate.',
 };
 const VENUE_STEP3: Args = {
   owner_name: "The owner's name.",

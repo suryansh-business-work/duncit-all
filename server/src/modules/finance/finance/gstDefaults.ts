@@ -54,7 +54,26 @@ export interface IGstTypeRate {
   rate: number;
 }
 
+/**
+ * Restaurant service inside "specified premises" (a hotel whose room rate passed
+ * the threshold in the previous financial year, or that opted in) is billed at
+ * its own rate, with input tax credit. Notification 11/2017-CT(Rate) Sl. 7 as
+ * amended by 05/2025. Only a venue that declares itself a hotel is priced by it.
+ */
+export interface IGstSpecifiedPremises {
+  /** Rupees per room per day; a value above it makes the premises specified. */
+  tariff_threshold: number;
+  restaurant_rate: number;
+}
+
+export const GST_DEFAULT_SPECIFIED_PREMISES: Readonly<IGstSpecifiedPremises> = {
+  tariff_threshold: 7500,
+  restaurant_rate: 18,
+};
+
 export interface IGstSetup {
+  /** Absent on a record saved before it existed: the defaults above. */
+  specified_premises?: IGstSpecifiedPremises;
   types: Record<GstTypeKey, IGstTypeRate>;
   event_rates: IGstCategoryRate[];
   shop_rates: IGstCategoryRate[];

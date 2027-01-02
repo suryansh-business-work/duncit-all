@@ -203,7 +203,7 @@ staff-only ones follow.
 | 2 | Type & Capacity | venue type, total capacity, named spaces | yes |
 | 3 | Food Menu | offers food, the dishes | yes (plus QR ordering) |
 | 4 | Amenities & Security | amenities, facilities, security | yes |
-| 5 | Venue Documents | GSTIN, PAN, uploads | yes |
+| 5 | Venue Documents | GSTIN, GST declaration, PAN, uploads | yes |
 | 6 | Owner Details | owner account (create only), name, email, phone, DOB, address | yes |
 | 7 | Payout Method | method, holder, account number, IFSC, UPI | yes |
 | 8 | Leaves & Holidays | closed dates | yes |
@@ -257,6 +257,10 @@ remove the last space.
 and the postal code from `@duncit/forms`; the owner's phone (`PHONE_INTL_PLUS`),
 the account number, the IFSC and the UPI id from `@duncit/regex`. What differs
 is only what may be left EMPTY — nearly everything, for staff.
+
+**GST declaration.** `VenueTaxFields` from `@duncit/forms` asks the same questions as on the owner's
+form, and `valuesToStep2` sends `tax_profile` only once a business type is picked. The Owner card of
+the detail page reads it back.
 
 ### The food menu
 

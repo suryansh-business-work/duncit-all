@@ -79,6 +79,10 @@ export default function ReviewSection({ form }: Readonly<Props>) {
         <Divider flexItem sx={{ my: 0.5 }} />
         <Row label={t('shell.nav.documents')} value={lines.documents} />
         <Row label="GSTIN" value={values.has_gstin ? values.gstin : ''} />
+        <Row
+          label={t('shell.venueTax.category')}
+          value={values.tax_category ? t(`shell.venueTax.categories.${values.tax_category}`) : ''}
+        />
         <Row label="PAN" value={values.has_pan ? values.pan : ''} />
         <Divider flexItem sx={{ my: 0.5 }} />
         <Row label={t('partners.registerVenuePage.owner')} value={values.owner_name} />

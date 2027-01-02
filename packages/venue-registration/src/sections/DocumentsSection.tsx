@@ -4,6 +4,7 @@ import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { taxDocumentRows, venueDocumentPlan } from '@duncit/forms/schemas';
+import { VenueTaxFields } from '@duncit/forms';
 import MediaPickerDialog from '@duncit/media-picker';
 import TaxIdField from './TaxIdField';
 import TaxDocumentField from './TaxDocumentField';
@@ -75,6 +76,7 @@ export default function DocumentsSection({ form, config, mode, lockedDocCount = 
       >
         {taxDocument('has_gstin')}
       </TaxIdField>
+      <VenueTaxFields control={control} t={t} hasGstin={watch('has_gstin')} rates={config.tax_rates} />
       <TaxIdField
         form={form}
         toggleName="has_pan"

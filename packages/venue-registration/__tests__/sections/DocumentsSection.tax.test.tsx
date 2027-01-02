@@ -230,3 +230,14 @@ describe('TaxDocumentField', () => {
     expect(onRemove).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('DocumentsSection — the GST declaration', () => {
+  it('asks the business type, and offers a scheme only once the venue has a GSTIN', () => {
+    mount({ mode: 'register', defaults: { has_gstin: false } });
+    expect(screen.getByTestId('venue-tax-fields')).toBeTruthy();
+    expect(screen.getByRole('combobox', { name: 'Business type for GST' })).toBeTruthy();
+    expect(screen.queryByRole('combobox', { name: 'How is your business registered?' })).toBeNull();
+    fireEvent.click(gstSwitch());
+    expect(screen.getByRole('combobox', { name: 'How is your business registered?' })).toBeTruthy();
+  });
+});

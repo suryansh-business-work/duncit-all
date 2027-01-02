@@ -1048,6 +1048,25 @@ It also refuses more units than `max`, an empty reason, and comments over `RETUR
   `0, 5, 18`. An empty rate box is refused, never read as 0.
 - `makeGstCategoriesSchema(t)` — event-category rows (optional `SAC_CODE`) and shop rows (`HSN_CODE`),
   each category or HSN once. The server checks every rule again.
+- `makeSpecifiedPremisesSchema(t)` — the room-rate threshold (above 0) and the food GST at specified
+  premises (a whole number up to `GST_SETUP_RESTAURANT_MAX`).
+
+### A venue's GST declaration — `venue-tax`
+
+The scheme (regular or composition), business type and, for a hotel, the highest room rate of last
+financial year or the opt-in. Venue registration and the Venues console editor share it; the server
+(`venue.tax.ts`) checks every rule again. The GSTIN stays the form's own field: without one the venue
+is unregistered and no GST is collected.
+
+- `venueTaxShape` + `makeVenueTaxRefinement(t)` — a hotel states its room rate unless it opted in.
+- `toVenueTaxValues(profile)` / `toVenueTaxInput(values, hasGstin)` — the input is `{}` until a business
+  type is picked, so a save keeps what the server holds.
+- `venueTaxNotes(values, hasGstin, rates)` — the hints and warnings, as translation keys.
+- `VenueTaxFields` (package root, MUI) draws them:
+
+```tsx
+<VenueTaxFields control={control} t={t} hasGstin={!!gstin.trim()} rates={config.tax_rates} />
+```
 
 ### A brand partner's Brand Studio — `brand`, `brand-integration`, `brand-integration-guide`, `return-decision`, `catalog-deletion`
 

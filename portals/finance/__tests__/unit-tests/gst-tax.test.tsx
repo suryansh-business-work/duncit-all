@@ -282,3 +282,34 @@ describe('GstTaxPage — category rates', () => {
     expect(update.sent[0]).toMatchObject({ event_rates: [{ category_id: 'c-old', label: 'Old category', rate: 5 }] });
   });
 });
+
+describe('GstTaxPage — hotel premises', () => {
+  const form = () => screen.findByRole('form', { name: 'Restaurants in hotels (specified premises)' });
+  const threshold = () => screen.getByRole('spinbutton', { name: /Room charge threshold/ });
+  const rate = () => screen.getByRole('spinbutton', { name: /Food GST at specified premises/ });
+
+  it('opens on the saved threshold and rate, and sends what Finance changes them to', async () => {
+    const update = updateGstSetupMock();
+    open('premises', [gstSetupMock(), update.mock]);
+    await form();
+    expect(threshold()).toHaveValue(7500);
+    expect(rate()).toHaveValue(18);
+    type(threshold(), '10000');
+    type(rate(), '12');
+    fireEvent.click(saveButton());
+    await waitFor(() => expect(update.sent).toHaveLength(1));
+    expect(update.sent[0]).toEqual({ specified_premises: { tariff_threshold: 10000, restaurant_rate: 12 } });
+  });
+
+  it('refuses a threshold of zero and a part rate', async () => {
+    const update = updateGstSetupMock();
+    open('premises', [gstSetupMock(), update.mock]);
+    await form();
+    type(threshold(), '0');
+    type(rate(), '12.5');
+    fireEvent.click(saveButton());
+    expect(await screen.findByText('Enter a room charge above 0 and up to 10000000')).toBeInTheDocument();
+    expect(screen.getByText('Restaurant GST must be a whole number from 0 to 28')).toBeInTheDocument();
+    expect(update.sent).toEqual([]);
+  });
+});

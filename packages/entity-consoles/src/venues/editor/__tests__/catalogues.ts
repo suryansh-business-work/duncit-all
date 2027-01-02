@@ -92,5 +92,11 @@ export const registrationConfig = (
   food_video_limit: 2,
   food_table_limit: 50,
   venue_video_limit: 3,
+  tax_rates: {
+    __typename: 'VenueTaxRates',
+    standard_food_gst_pct: 5,
+    specified_premises_gst_pct: 18,
+    tariff_threshold: 7500,
+  } as VenueRegistrationConfig['tax_rates'],
   ...over,
 });

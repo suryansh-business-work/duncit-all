@@ -31,6 +31,7 @@ export const makeGstSetup = (over: Partial<GstSetupRow> = {}) =>
       gstType('PLATFORM_COMMISSION', 18, false, false),
       gstType('DELIVERY_FEE', 18),
     ],
+    specified_premises: typed('GstSpecifiedPremises', { tariff_threshold: 7500, restaurant_rate: 18 }),
     event_rates: [],
     shop_rates: [gstCategory('', 'Toys', '9503', 5)],
     valid_slabs: [0, 5, 18, 40],

@@ -225,6 +225,23 @@ export {
   type FoodCouponFormValues,
   type FoodCouponInput,
 } from './food-coupon';
+// A venue's GST declaration: one set of values and rules for every venue form.
+export {
+  blankVenueTaxValues,
+  makeVenueTaxRefinement,
+  toVenueTaxInput,
+  toVenueTaxValues,
+  VENUE_TAX_CATEGORIES,
+  VENUE_TAX_SCHEMES,
+  venueTaxNotes,
+  venueTaxShape,
+  type VenueTaxCategory,
+  type VenueTaxNote,
+  type VenueTaxProfileRecord,
+  type VenueTaxRates,
+  type VenueTaxScheme,
+  type VenueTaxValues,
+} from './venue-tax';
 export {
   makeFoodGstinRule,
   makeFoodTaxDefaultsSchema,
@@ -250,6 +267,9 @@ export {
   type ShopOrderingValues,
   makeGstCategoriesSchema,
   makeGstRatesSchema,
+  makeSpecifiedPremisesSchema,
+  type SpecifiedPremisesOutput,
+  type SpecifiedPremisesValues,
   type GstBusinessOutput,
   type GstBusinessValues,
   type GstCategoriesOutput,

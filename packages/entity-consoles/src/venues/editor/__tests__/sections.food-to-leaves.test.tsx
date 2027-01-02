@@ -151,6 +151,20 @@ describe('DocumentsSection', () => {
   });
 });
 
+describe('DocumentsSection / GST declaration', () => {
+  it('offers a GST scheme only for a venue with a GSTIN', () => {
+    renderForm<VenueFormValues>(venueValues({ gstin: '' }), ({ control }) => (
+      <DocumentsSection control={control} config={registrationConfig()} onPick={vi.fn<PickMedia>()} />
+    ));
+    const section = within(sectionCard('documents', 'Venue Documents'));
+
+    expect(section.getByRole('combobox', { name: 'Business type for GST' })).toBeInTheDocument();
+    expect(section.queryByRole('combobox', { name: 'How is your business registered?' })).not.toBeInTheDocument();
+    fireEvent.change(section.getByRole('textbox', { name: 'GSTIN' }), { target: { value: '29ABCDE1234F1Z5' } });
+    expect(section.getByRole('combobox', { name: 'How is your business registered?' })).toBeInTheDocument();
+  });
+});
+
 describe('DocumentsSection / removing a document', () => {
   it('removes only the document whose button was pressed', async () => {
     const onPick = vi.fn<PickMedia>().mockResolvedValue(null);

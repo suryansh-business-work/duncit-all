@@ -25,6 +25,17 @@ export default function VenueOwnerCard({ venue }: Readonly<{ venue: AdminVenueDe
         />
         <InfoRow label={t('admin.venueDetails.ownerAddress')} value={orDash(venue.owner_address)} />
         <InfoRow label={t('admin.venueDetails.gstin')} value={orDash(venue.gstin)} />
+        <InfoRow
+          label={t('shell.venueTax.title')}
+          value={orDash(
+            venue.tax_profile?.category
+              ? [
+                  t(`shell.venueTax.categories.${venue.tax_profile.category}`),
+                  t(`shell.venueTax.registrations.${venue.tax_profile.registration}`),
+                ].join(' · ')
+              : null
+          )}
+        />
         <InfoRow label={t('admin.venueDetails.pan')} value={orDash(venue.pan)} />
       </Stack>
 

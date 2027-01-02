@@ -83,3 +83,10 @@ registerVenueSchema(t).safeParse(blankRegisterVenueValues).success; // false, on
 
 `npx vitest run --coverage` in the package: the form spec (`register-venue.form.cy.tsx`) and
 `__tests__/`. The shared rules are tested in `@duncit/forms`.
+
+## GST declaration
+
+The Documents step draws `VenueTaxFields` (`@duncit/forms`) under the GSTIN: the GST scheme once
+there is a GSTIN, the business type and, for a hotel, the highest room rate of last financial year or
+the specified premises opt-in. The rates its hints state come from
+`venueRegistrationConfig.tax_rates`. The native app asks the same questions.

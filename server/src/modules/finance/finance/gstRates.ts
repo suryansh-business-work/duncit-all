@@ -2,11 +2,13 @@ import { effectiveGstPct, isGstRegistered } from './gstRegistration';
 import {
   GST_DEFAULT_SHOP_RATES,
   GST_DEFAULT_SLABS,
+  GST_DEFAULT_SPECIFIED_PREMISES,
   GST_TYPE_DEFAULT_RATES,
   GST_TYPE_KEYS,
   type GstTypeKey,
   type IGstCategoryRate,
   type IGstSetup,
+  type IGstSpecifiedPremises,
   type IGstTypeRate,
 } from './gstDefaults';
 import type { IFinanceSettings } from './finance.model';
@@ -34,6 +36,16 @@ export function gstSetupOf(doc: Pick<IFinanceSettings, 'gst_setup'>): IGstSetup 
     event_rates: rows(stored?.event_rates ?? []),
     shop_rates: rows(stored?.shop_rates ?? GST_DEFAULT_SHOP_RATES),
     valid_slabs: [...(stored?.valid_slabs ?? GST_DEFAULT_SLABS)],
+    specified_premises: specifiedPremisesOf(doc),
+  };
+}
+
+/** The specified premises rule as saved, or the shipped one on an older record. */
+export function specifiedPremisesOf(doc: Pick<IFinanceSettings, 'gst_setup'>): IGstSpecifiedPremises {
+  const stored = doc.gst_setup?.specified_premises;
+  return {
+    tariff_threshold: stored?.tariff_threshold ?? GST_DEFAULT_SPECIFIED_PREMISES.tariff_threshold,
+    restaurant_rate: stored?.restaurant_rate ?? GST_DEFAULT_SPECIFIED_PREMISES.restaurant_rate,
   };
 }
 

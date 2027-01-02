@@ -470,3 +470,17 @@ describe('brand deactivate + developer hard-delete', () => {
     expect(await EcommBrandModel.findById(bid)).toBeNull();
   });
 });
+
+describe('the brand GSTIN', () => {
+  it('is stored upper-cased, refused when malformed, and one saved before the check never blocks a save', async () => {
+    const owner = new Types.ObjectId().toString();
+    const draft = await ecommBrandService.save(owner, null, { brand_name: 'Taxed', gstin: ' 29aabca1234f1zp ' });
+    expect(draft.gstin).toBe('29AABCA1234F1ZP');
+    await expect(ecommBrandService.save(owner, draft.id, { gstin: '29AABCA' })).rejects.toThrow('valid 15-character GSTIN');
+
+    await EcommBrandModel.updateOne({ _id: draft.id }, { $set: { gstin: 'OLD-VALUE' } });
+    const resaved = await ecommBrandService.save(owner, draft.id, { gstin: 'OLD-VALUE', tagline: 'Still saves' });
+    expect(resaved).toMatchObject({ gstin: 'OLD-VALUE', tagline: 'Still saves' });
+    expect((await ecommBrandService.save(owner, draft.id, { gstin: '' })).gstin).toBe('');
+  });
+});

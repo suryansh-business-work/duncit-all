@@ -216,7 +216,21 @@ export const financeTypeDefs = /* GraphQL */ `
     shop_needs_tax_ids: Boolean!
     "The pod shop takes orders now."
     shop_open: Boolean!
+    "When a hotel venue's restaurant is billed at its own rate (specified premises)."
+    specified_premises: GstSpecifiedPremises!
     updated_at: String!
+  }
+
+  type GstSpecifiedPremises {
+    "Rupees per room per day; a hotel above it is specified premises."
+    tariff_threshold: Float!
+    "GST percent on food at specified premises."
+    restaurant_rate: Int!
+  }
+
+  input GstSpecifiedPremisesInput {
+    tariff_threshold: Float!
+    restaurant_rate: Int!
   }
 
   "Only the fields sent change. A list sent replaces the stored list; a type sent replaces that type."
@@ -233,6 +247,7 @@ export const financeTypeDefs = /* GraphQL */ `
     valid_slabs: [Float!]
     "true: the pod shop is view only until GSTIN and TAN are on file."
     shop_needs_tax_ids: Boolean
+    specified_premises: GstSpecifiedPremisesInput
   }
 
   "What buyer apps read to show Coming soon in the pod shop."

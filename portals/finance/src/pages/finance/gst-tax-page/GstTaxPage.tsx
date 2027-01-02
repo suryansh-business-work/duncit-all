@@ -7,14 +7,15 @@ import { parseApiError } from '@duncit/utils';
 import GstRegistrationCard from '../default-deductions-page/GstRegistrationCard';
 import BusinessTab from './BusinessTab';
 import CategoriesTab from './CategoriesTab';
+import PremisesTab from './PremisesTab';
 import RatesTab from './RatesTab';
 import { gstWarnings } from './warnings';
 import { GST_SETUP, type GstSetupData, type GstSetupRow } from './queries';
 
-type GstTab = 'registration' | 'business' | 'rates' | 'categories';
+type GstTab = 'registration' | 'business' | 'rates' | 'categories' | 'premises';
 
 const TAB_IDS = 'gst-tax';
-const TABS: readonly GstTab[] = ['registration', 'business', 'rates', 'categories'];
+const TABS: readonly GstTab[] = ['registration', 'business', 'rates', 'categories', 'premises'];
 
 /** The government rules the saved setup breaks, then the open tab. */
 function Loaded({ setup, onSaved }: Readonly<{ setup: GstSetupRow; onSaved: () => void }>) {
@@ -34,6 +35,7 @@ function Loaded({ setup, onSaved }: Readonly<{ setup: GstSetupRow; onSaved: () =
         {tabs.value === 'business' && <BusinessTab setup={setup} />}
         {tabs.value === 'rates' && <RatesTab setup={setup} />}
         {tabs.value === 'categories' && <CategoriesTab setup={setup} />}
+        {tabs.value === 'premises' && <PremisesTab setup={setup} />}
       </Box>
     </Stack>
   );

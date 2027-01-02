@@ -19,6 +19,7 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 import { DocumentFileControl } from './DocumentFileControl';
 import { TaxIdField } from './TaxIdField';
 import { useVenueDocuments } from './useVenueDocuments';
+import { VenueTaxFields } from './VenueTaxFields';
 
 interface Props {
   form: UseFormReturn<RegisterVenueValues, unknown, RegisterVenueValues>;
@@ -86,6 +87,7 @@ export function DocumentsSection({ form, config, approved, lockedDocs }: Readonl
           {taxDocument(toggle)}
         </TaxIdField>
       ))}
+      <VenueTaxFields control={control} rates={config.tax_rates} />
       <YStack gap={4}>
         <FieldLabel
           label={t('partners.registerVenuePage.documents')}

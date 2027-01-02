@@ -4,6 +4,7 @@ import { duplicateCategoryRows, isCompleteCategory, type AdminCategoryValue } fr
 import { BANK_PAYOUT_METHODS, PERSON_NAME_PATTERN, POSTAL_CODE_PATTERN } from '../../patterns';
 import { NO_FOOD_MENU_LIMITS, type FoodMenuLimits } from '../food-menu';
 import type { Translate } from '../translate';
+import { makeVenueTaxRefinement, venueTaxShape } from '../venue-tax';
 import {
   foodLicencesShape,
   foodMenuShape,
@@ -180,6 +181,7 @@ export const makeVenueRegistrationSchema = (
   gstin: z.string().trim(),
   has_pan: z.boolean(),
   pan: z.string().trim(),
+  ...venueTaxShape,
   owner_name: z
     .string()
     .trim()
@@ -230,6 +232,7 @@ export const makeVenueRegistrationSchema = (
   .superRefine((values, ctx) => {
     if (scope === 'setup') makeFoodRefinement(t, foodLimits)(values, ctx);
   })
+  .superRefine(makeVenueTaxRefinement(t))
   // Which payout fields are required depends on the selected method, so this
   // is a superRefine rather than per-field .min() — RHF keeps every payout
   // field registered while the reader switches the Payout Method dropdown.
@@ -309,7 +312,17 @@ export const SECTION_FIELDS: Record<Exclude<VenueSectionKey, 'review' | 'leaves'
   'type-capacity': ['venue_type', 'capacity_items'],
   food: ['offers_food', 'food_menu', 'food_ordering', 'food_licences', 'food_tables', 'food_gstin'],
   amenities: ['amenities', 'facilities', 'security'],
-  documents: ['documents', 'has_gstin', 'gstin', 'has_pan', 'pan'],
+  documents: [
+    'documents',
+    'has_gstin',
+    'gstin',
+    'has_pan',
+    'pan',
+    'tax_scheme',
+    'tax_category',
+    'room_tariff',
+    'specified_premises_opted_in',
+  ],
   owner: ['owner_name', 'owner_email', 'owner_phone', 'owner_dob', 'owner_address'],
   payout: ['payout_method', 'account_holder_name', 'account_number', 'ifsc_code', 'upi_id'],
 };

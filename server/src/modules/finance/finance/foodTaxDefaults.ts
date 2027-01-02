@@ -4,11 +4,12 @@ import {
   VENUE_FOOD_TAX_DEFAULTS,
   VENUE_FOOD_TAX_MODES,
 } from '@modules/venues/venue/venue.constants';
+import { collectibleGstin, isSpecifiedPremises, type VenueTaxSource } from '@modules/venues/venue/venue.tax';
 import { logs } from '@observability/log';
 import type { VenueFoodTaxMode } from '@modules/venues/venue/venue.model';
 import { FinanceSettingsModel, getFinanceSettings, type IFinanceSettings } from './finance.model';
 import { venueGstPct } from './gstRegistration';
-import { configuredPct } from './gstRates';
+import { configuredPct, specifiedPremisesOf } from './gstRates';
 
 /**
  * GST on venue food orders: Finance's default (Finance → Food Menu Defaults),
@@ -109,5 +110,33 @@ export function effectiveFoodTax(
   return {
     tax_mode: isFoodTaxMode(own?.tax_mode) ? own.tax_mode : defaults.tax_mode,
     gst_pct: venueGstPct(own?.gst_pct ?? defaults.gst_pct, venueGstin),
+  };
+}
+
+type VenueFoodTaxSource = VenueTaxSource & { food_ordering?: FoodTaxOverride | null };
+
+/**
+ * What one venue's orders are priced with, its GST declaration included: a
+ * composition taxpayer charges none, and specified premises take Finance's rate
+ * for them in place of the default. A venue's own override still wins, and one
+ * with no declaration is priced by `effectiveFoodTax` alone.
+ */
+export function venueFoodTax(venue: VenueFoodTaxSource, finance: FoodTaxSource): FoodTax {
+  const defaults = foodTaxDefaultsOf(finance);
+  const rule = specifiedPremisesOf(finance);
+  const base = isSpecifiedPremises(venue.tax_profile, rule.tariff_threshold)
+    ? { ...defaults, gst_pct: rule.restaurant_rate }
+    : defaults;
+  return effectiveFoodTax(venue.food_ordering, base, collectibleGstin(venue));
+}
+
+/** The rates a GST declaration is billed by, for the venue forms to state. */
+export async function getVenueTaxRates() {
+  const doc = await getFinanceSettings();
+  const rule = specifiedPremisesOf(doc);
+  return {
+    standard_food_gst_pct: foodTaxDefaultsOf(doc).gst_pct,
+    specified_premises_gst_pct: rule.restaurant_rate,
+    tariff_threshold: rule.tariff_threshold,
   };
 }

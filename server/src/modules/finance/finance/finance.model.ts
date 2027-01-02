@@ -9,6 +9,7 @@ import { isDuplicateKeyError } from '@utils/mongo-error';
 import {
   GST_DEFAULT_SHOP_RATES,
   GST_DEFAULT_SLABS,
+  GST_DEFAULT_SPECIFIED_PREMISES,
   GST_TYPE_DEFAULT_RATES,
   GST_TYPE_KEYS,
   type IGstCategoryRate,
@@ -260,6 +261,21 @@ const gstSetupSchema = new Schema<IGstSetup>(
     event_rates: { type: [gstCategorySchema], default: () => [] },
     shop_rates: { type: [gstCategorySchema], default: () => GST_DEFAULT_SHOP_RATES.map((row) => ({ ...row })) },
     valid_slabs: { type: [Number], default: () => [...GST_DEFAULT_SLABS] },
+    specified_premises: {
+      type: new Schema(
+        {
+          tariff_threshold: { type: Number, default: GST_DEFAULT_SPECIFIED_PREMISES.tariff_threshold, min: 0 },
+          restaurant_rate: {
+            type: Number,
+            default: GST_DEFAULT_SPECIFIED_PREMISES.restaurant_rate,
+            min: 0,
+            max: VENUE_FOOD_GST_PCT_MAX,
+          },
+        },
+        { _id: false }
+      ),
+      default: () => ({}),
+    },
   },
   { _id: false }
 );

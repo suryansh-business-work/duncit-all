@@ -27,6 +27,10 @@ const GST_SETUP_FIELDS = gql`
       rate
     }
     valid_slabs
+    specified_premises {
+      tariff_threshold
+      restaurant_rate
+    }
     shop_needs_tax_ids
     shop_open
     updated_at

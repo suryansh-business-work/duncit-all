@@ -1031,6 +1031,16 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
         business: 'Business details',
         rates: 'Rates',
         categories: 'Category rates',
+        premises: 'Hotel premises',
+      },
+      premises: {
+        title: 'Restaurants in hotels (specified premises)',
+        intro:
+          'A hotel venue whose room charge was above this amount last financial year, or that opted in, bills food at the rate below. Other venues are not changed.',
+        threshold: 'Room charge threshold (₹ per night)',
+        thresholdHint: 'A hotel is specified premises only when a room charge is above this amount.',
+        rate: 'Food GST at specified premises (%)',
+        rateHint: 'A whole number. A venue that sets its own food GST keeps that rate.',
       },
       shop: {
         formLabel: 'Pod shop ordering',
@@ -1135,6 +1145,7 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
         tooLong: 'Use at most {max} characters',
         rate: 'Enter a percent from 0 to {max}',
         restaurantRate: 'Restaurant GST must be a whole number from 0 to {max}',
+        tariffThreshold: 'Enter a room charge above 0 and up to {max}',
         slabs: 'Enter 1 to {count} percentages from 0 to {max}, separated by commas',
         category: 'Choose an event category',
         categoryRepeat: 'This category already has a rate',

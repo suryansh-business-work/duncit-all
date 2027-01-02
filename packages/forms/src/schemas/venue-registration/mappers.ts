@@ -10,6 +10,7 @@ import {
   type AdminCategoryValue,
   type VenueCategoryEntry,
 } from '@duncit/utils';
+import { toVenueTaxInput, toVenueTaxValues } from '../venue-tax';
 import { blankRegisterVenueValues, type RegisterVenueValues, type VenueLocationValues } from './values';
 
 const cityName = (location: any) => location.city || location.location_name || '';
@@ -130,6 +131,7 @@ export function venueToValues(
     pan: venue.pan || '',
     has_gstin: Boolean(venue.gstin),
     has_pan: Boolean(venue.pan),
+    ...toVenueTaxValues(venue.tax_profile),
     owner_name: venue.owner_name || account.name,
     owner_email: account.email || venue.owner_email || '',
     owner_phone: venue.owner_phone || '',
@@ -190,6 +192,8 @@ export function toStep2Input(values: RegisterVenueValues) {
       .map((doc) => ({ type: doc.type, url: doc.url })),
     gstin: values.has_gstin ? values.gstin : '',
     pan: values.has_pan ? values.pan : '',
+    // Nothing while no business type is picked, so the server keeps what it has.
+    ...toVenueTaxInput(values, values.has_gstin),
   };
 }
 
@@ -257,6 +261,8 @@ export function toApprovedUpdateInput(
         .slice(originalDocCount)
         .filter((doc) => doc.type && doc.url)
         .map((doc) => ({ type: doc.type, url: doc.url })),
+      // The GSTIN is locked after approval; what the venue declares about it stays open.
+      ...toVenueTaxInput(values, values.has_gstin),
     };
   }
   return {

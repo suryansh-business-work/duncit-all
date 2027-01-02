@@ -52,6 +52,8 @@ export interface IVenueFoodOrder extends Document<Types.ObjectId> {
   venue_address: string;
   /** The venue's FSSAI licence number at place time — printed on the invoice. Absent on older orders. */
   venue_fssai?: string;
+  /** The venue's GST registration at place time (venue.tax); empty when it had declared none. Absent on older orders. */
+  venue_tax_registration?: string;
   /** The signed-in account that ordered; null for a guest. */
   user_id: Types.ObjectId | null;
   customer_name: string;
@@ -145,6 +147,7 @@ const venueFoodOrderSchema = new Schema<IVenueFoodOrder>(
     venue_gstin: { type: String, default: '' },
     venue_address: { type: String, default: '' },
     venue_fssai: { type: String, default: '' },
+    venue_tax_registration: { type: String, default: '' },
     user_id: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     customer_name: { type: String, required: true, trim: true, maxlength: 80 },
     customer_phone: { type: String, required: true, trim: true },

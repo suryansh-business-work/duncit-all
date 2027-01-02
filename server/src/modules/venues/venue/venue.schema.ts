@@ -301,6 +301,8 @@ export const venueTypeDefs = /* GraphQL */ `
 
   "Registration option catalogs — clients render these instead of hardcoding."
   type VenueRegistrationConfig {
+    "The GST rates a venue declaration is billed by."
+    tax_rates: VenueTaxRates!
     venue_types: [String!]!
     doc_types: [String!]!
     "The doc_types entry uploaded beside a GSTIN, not from the general list."
@@ -639,6 +641,8 @@ export const venueTypeDefs = /* GraphQL */ `
     lng: Float
     documents: [VenueDocument!]!
     gstin: String!
+    "The venue's GST declaration; null when it has made none, and always null on public reads."
+    tax_profile: VenueTaxProfile
     pan: String!
     bank_account: BankAccountVerification!
     owner_name: String!
@@ -733,10 +737,55 @@ export const venueTypeDefs = /* GraphQL */ `
     tags: [String!]
   }
 
+  "How a venue is registered for GST. A COMPOSITION venue charges its guests no GST."
+  enum VenueTaxRegistration {
+    REGISTERED
+    COMPOSITION
+    UNREGISTERED
+  }
+
+  "What the business is. A HOTEL above the room rate threshold is specified premises."
+  enum VenueTaxCategory {
+    RESTAURANT
+    HOTEL
+    OTHER
+  }
+
+  "The venue's GST declaration."
+  type VenueTaxProfile {
+    registration: VenueTaxRegistration!
+    category: VenueTaxCategory!
+    "A hotel's highest room rate per day in the previous financial year; null otherwise."
+    room_tariff: Float
+    "A hotel that declared itself specified premises whatever its room rate."
+    specified_premises_opted_in: Boolean!
+  }
+
+  input VenueTaxProfileInput {
+    "REGISTERED and COMPOSITION need the venue's GSTIN; UNREGISTERED needs there to be none."
+    registration: VenueTaxRegistration!
+    category: VenueTaxCategory!
+    "Required for a HOTEL that has not opted in."
+    room_tariff: Float
+    specified_premises_opted_in: Boolean
+  }
+
+  "The rates a venue's GST declaration is billed by, from Finance."
+  type VenueTaxRates {
+    "Food GST percent of a venue that sets none of its own."
+    standard_food_gst_pct: Int!
+    "Food GST percent at specified premises."
+    specified_premises_gst_pct: Int!
+    "Rupees per room per day; a hotel above it is specified premises."
+    tariff_threshold: Float!
+  }
+
   input VenueStep2Input {
     documents: [VenueDocumentInput!]!
     gstin: String
     pan: String
+    "Omitted keeps the stored declaration."
+    tax_profile: VenueTaxProfileInput
   }
 
   input VenueStep3Input {
@@ -777,6 +826,8 @@ export const venueTypeDefs = /* GraphQL */ `
     may change it. Sending the saved number again is a no-op; empty is ignored.
     """
     gstin: String
+    "Omitted keeps the stored declaration."
+    tax_profile: VenueTaxProfileInput
     add_documents: [VenueDocumentInput!]
     owner_name: String
     owner_phone: String
@@ -809,6 +860,8 @@ export const venueTypeDefs = /* GraphQL */ `
     food_tables: [String!]
     "The venue's GST number for its food invoices. Accepted only while the venue has none."
     gstin: String
+    "Omitted keeps the stored declaration."
+    tax_profile: VenueTaxProfileInput
   }
 
   "Derived lifecycle bucket of a pod at a venue."

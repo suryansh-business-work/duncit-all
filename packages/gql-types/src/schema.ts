@@ -23342,6 +23342,8 @@ export type GstSetup = {
   /** The pod shop takes orders now. */
   shop_open: Scalars['Boolean']['output'];
   shop_rates: Array<GstCategoryRate>;
+  /** When a hotel venue's restaurant is billed at its own rate (specified premises). */
+  specified_premises: GstSpecifiedPremises;
   tan: Scalars['String']['output'];
   types: Array<GstTypeRate>;
   updated_at: Scalars['String']['output'];
@@ -23359,10 +23361,24 @@ export type GstSetupInput = {
   /** true: the pod shop is view only until GSTIN and TAN are on file. */
   shop_needs_tax_ids?: InputMaybe<Scalars['Boolean']['input']>;
   shop_rates?: InputMaybe<Array<GstCategoryRateInput>>;
+  specified_premises?: InputMaybe<GstSpecifiedPremisesInput>;
   /** Duncit's 10-character TAN, or empty. */
   tan?: InputMaybe<Scalars['String']['input']>;
   types?: InputMaybe<Array<GstTypeRateInput>>;
   valid_slabs?: InputMaybe<Array<Scalars['Float']['input']>>;
+};
+
+export type GstSpecifiedPremises = {
+  __typename?: 'GstSpecifiedPremises';
+  /** GST percent on food at specified premises. */
+  restaurant_rate: Scalars['Int']['output'];
+  /** Rupees per room per day; a hotel above it is specified premises. */
+  tariff_threshold: Scalars['Float']['output'];
+};
+
+export type GstSpecifiedPremisesInput = {
+  restaurant_rate: Scalars['Int']['input'];
+  tariff_threshold: Scalars['Float']['input'];
 };
 
 /** One kind of payment's GST rate and its switch. Off: that payment is billed as it was before this setup. */
@@ -58699,6 +58715,8 @@ export type Query = {
   myPayments: Array<Payment>;
   /** The signed-in person's verified payout accounts, for the withdraw picker. */
   myPayoutAccounts: Array<MyPayoutAccount>;
+  /** The payout statement PDF behind one of the caller's own earnings (see has_payout_statement). */
+  myPayoutStatementFile: WalletStatementFile;
   myPayslip: MyPayslip;
   myPayslipPdfBase64: Scalars['String']['output'];
   /** Employee console: your payslips, newest month first (the last three years). */
@@ -64904,6 +64922,11 @@ export type QueryMyPartnerIntegrationsArgs = {
 
 export type QueryMyPaymentArgs = {
   payment_doc_id: Scalars['ID']['input'];
+};
+
+
+export type QueryMyPayoutStatementFileArgs = {
+  transaction_id: Scalars['ID']['input'];
 };
 
 
@@ -87284,6 +87307,8 @@ export type UpdateApprovedVenueInput = {
   rental_items?: InputMaybe<Array<VenueRentalItemInput>>;
   /** The venue's own rental terms (rich-text HTML). Omitted keeps the stored terms. */
   rental_terms_html?: InputMaybe<Scalars['String']['input']>;
+  /** Omitted keeps the stored declaration. */
+  tax_profile?: InputMaybe<VenueTaxProfileInput>;
   /** Omitted keeps the stored list. */
   videos?: InputMaybe<Array<Scalars['String']['input']>>;
 };
@@ -89047,6 +89072,8 @@ export type Venue = {
   /** Super/Category/Sub the owner picked in the venue onboarding survey (from their OnboardingMeeting). Pre-fills Edit Venue when the venue has none; null when there is no survey scope. */
   survey_category?: Maybe<VenueCategory>;
   tags: Array<Scalars['String']['output']>;
+  /** The venue's GST declaration; null when it has made none, and always null on public reads. */
+  tax_profile?: Maybe<VenueTaxProfile>;
   updated_at: Scalars['String']['output'];
   /** Every category the venue belongs to, primary first. Empty only while the venue has none. */
   venue_categories: Array<VenueCategory>;
@@ -92211,6 +92238,8 @@ export type VenueRegistrationConfig = {
   table_label_max_length: Scalars['Int']['output'];
   /** People one TABLE space may hold. */
   table_seats_max: Scalars['Int']['output'];
+  /** The GST rates a venue declaration is billed by. */
+  tax_rates: VenueTaxRates;
   venue_types: Array<Scalars['String']['output']>;
   /** Videos the venue page may carry. */
   venue_video_limit: Scalars['Int']['output'];
@@ -92507,6 +92536,8 @@ export type VenueSetupInput = {
   gstin?: InputMaybe<Scalars['String']['input']>;
   offers_food?: InputMaybe<Scalars['Boolean']['input']>;
   security?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Omitted keeps the stored declaration. */
+  tax_profile?: InputMaybe<VenueTaxProfileInput>;
   /** One of venueRegistrationConfig.venue_types. Locked for the owner once the venue is approved. */
   venue_type?: InputMaybe<Scalars['String']['input']>;
 };
@@ -92895,6 +92926,8 @@ export type VenueStep2Input = {
   documents: Array<VenueDocumentInput>;
   gstin?: InputMaybe<Scalars['String']['input']>;
   pan?: InputMaybe<Scalars['String']['input']>;
+  /** Omitted keeps the stored declaration. */
+  tax_profile?: InputMaybe<VenueTaxProfileInput>;
 };
 
 export type VenueStep3Input = {
@@ -93105,6 +93138,49 @@ export type VenueTableZoneInput = {
   /** 10 to 1800; defaults to 120. */
   vacant_after_sec?: InputMaybe<Scalars['Int']['input']>;
 };
+
+/** What the business is. A HOTEL above the room rate threshold is specified premises. */
+export type VenueTaxCategory =
+  | 'HOTEL'
+  | 'OTHER'
+  | 'RESTAURANT';
+
+/** The venue's GST declaration. */
+export type VenueTaxProfile = {
+  __typename?: 'VenueTaxProfile';
+  category: VenueTaxCategory;
+  registration: VenueTaxRegistration;
+  /** A hotel's highest room rate per day in the previous financial year; null otherwise. */
+  room_tariff?: Maybe<Scalars['Float']['output']>;
+  /** A hotel that declared itself specified premises whatever its room rate. */
+  specified_premises_opted_in: Scalars['Boolean']['output'];
+};
+
+export type VenueTaxProfileInput = {
+  category: VenueTaxCategory;
+  /** REGISTERED and COMPOSITION need the venue's GSTIN; UNREGISTERED needs there to be none. */
+  registration: VenueTaxRegistration;
+  /** Required for a HOTEL that has not opted in. */
+  room_tariff?: InputMaybe<Scalars['Float']['input']>;
+  specified_premises_opted_in?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** The rates a venue's GST declaration is billed by, from Finance. */
+export type VenueTaxRates = {
+  __typename?: 'VenueTaxRates';
+  /** Food GST percent at specified premises. */
+  specified_premises_gst_pct: Scalars['Int']['output'];
+  /** Food GST percent of a venue that sets none of its own. */
+  standard_food_gst_pct: Scalars['Int']['output'];
+  /** Rupees per room per day; a hotel above it is specified premises. */
+  tariff_threshold: Scalars['Float']['output'];
+};
+
+/** How a venue is registered for GST. A COMPOSITION venue charges its guests no GST. */
+export type VenueTaxRegistration =
+  | 'COMPOSITION'
+  | 'REGISTERED'
+  | 'UNREGISTERED';
 
 /** Home: today so far, against yesterday, and what is still open at the counter. */
 export type VenueTodaySummary = {
@@ -95177,13 +95253,35 @@ export type Wallet = {
   /** Role-wise minimum withdrawal amount that applies to this wallet. */
   min_withdrawal_amount: Scalars['Float']['output'];
   next_payout_at: Scalars['String']['output'];
+  /** Withdrawals requested and not yet paid or rejected. Already taken out of balance. */
+  on_hold_amount: Scalars['Float']['output'];
   /** The cycle this person's withdrawal requests follow: their own choice, else Duncit's default for their role. */
   payout_mode: PayoutMode;
   /** The person's own payout cycle. Null = they follow Duncit's default. */
   payout_mode_choice?: Maybe<PayoutMode>;
+  /** Payouts raised for the caller that Finance has not decided yet. Not in balance. */
+  pending_payouts_amount: Scalars['Float']['output'];
+  /** The caller's verified payout accounts, masked. Empty = no withdrawal can be requested. */
+  verified_payout_accounts: Array<MyPayoutAccount>;
   /** Which of the four capacities this wallet withdraws in (precedence: VENUE_OWNER, CLUB_ADMIN, ECOMM_MANAGER, HOST). */
   withdrawer_role: WithdrawerRole;
 };
+
+export type WalletDeduction = {
+  __typename?: 'WalletDeduction';
+  amount: Scalars['Float']['output'];
+  /** The rate the line was worked out at, where the payout recorded one. */
+  pct?: Maybe<Scalars['Float']['output']>;
+  type: WalletDeductionType;
+};
+
+/** What was taken from a payout. NOT_APPROVED is the part Finance did not approve. */
+export type WalletDeductionType =
+  | 'COMMISSION'
+  | 'DUNCIT_SHARE'
+  | 'GST'
+  | 'NOT_APPROVED'
+  | 'VENUE_BILL';
 
 /**
  * The signed-in user's wallet account statement for a period.
@@ -95278,10 +95376,27 @@ export type WalletTransaction = {
   amount: Scalars['Float']['output'];
   balance_after: Scalars['Float']['output'];
   created_at: Scalars['String']['output'];
+  /** Each recorded deduction between gross_amount and amount. */
+  deductions: Array<WalletDeduction>;
+  /**
+   * The amount before deductions, as frozen on the payout. Null when no recorded
+   * figures add up to this credit; amount is then the only figure to show.
+   */
+  gross_amount?: Maybe<Scalars['Float']['output']>;
+  /** myPayoutStatementFile answers a PDF for this entry. */
+  has_payout_statement: Scalars['Boolean']['output'];
   id: Scalars['ID']['output'];
+  /** The payout leg an earning was raised as; null for a withdrawal or a reversal. */
+  payout_kind?: Maybe<PaymentReleaseKind>;
   pod_id?: Maybe<Scalars['ID']['output']>;
+  /** The pod an earning came from; empty for a withdrawal. */
+  pod_title: Scalars['String']['output'];
   reason: Scalars['String']['output'];
+  /** The withdrawal id, else the payout release id, else the entry's own id. */
+  reference: Scalars['String']['output'];
   source: Scalars['String']['output'];
+  /** Where the entry stands today, worded as on the account statement. */
+  status: WalletStatementRowStatus;
   type: Scalars['String']['output'];
 };
 
@@ -95299,6 +95414,8 @@ export type WalletWithdrawal = {
   beneficiary_name: Scalars['String']['output'];
   created_at: Scalars['String']['output'];
   decision_reason: Scalars['String']['output'];
+  /** Where the money goes, with the account number or UPI id masked. */
+  destination_masked: Scalars['String']['output'];
   /** The one label to show: the decision until a payout starts, then the payout's state. */
   display_status: MoneyOutStatus;
   id: Scalars['ID']['output'];

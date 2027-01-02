@@ -1,5 +1,5 @@
 import { isCompleteCategory, type AdminCategoryValue } from '@duncit/category';
-import { spacesTotal, toVenueSpaceInput, venueSpacesOf } from '@duncit/forms/schemas';
+import { spacesTotal, toVenueSpaceInput, toVenueTaxInput, toVenueTaxValues, venueSpacesOf } from '@duncit/forms/schemas';
 import {
   foodDishToValues,
   foodLicencesToValues,
@@ -92,6 +92,7 @@ export function venueToValues(
 
     documents: venue.documents.map((doc) => ({ type: doc.type, url: doc.url })),
     gstin: venue.gstin,
+    ...toVenueTaxValues(venue.tax_profile),
     pan: venue.pan,
 
     owner_name: venue.owner_name,
@@ -188,6 +189,8 @@ export const valuesToStep2 = (values: VenueFormValues) => ({
   documents: values.documents.filter((doc) => doc.type && doc.url),
   gstin: values.gstin,
   pan: values.pan,
+  // Nothing while no business type is picked, so the server keeps what it has.
+  ...toVenueTaxInput(values, Boolean(values.gstin.trim())),
 });
 
 /** Step 3 — who runs it, and where the money goes. */

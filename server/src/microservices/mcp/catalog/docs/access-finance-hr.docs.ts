@@ -314,6 +314,10 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
       'input.valid_slabs': 'The GST slabs a rate is checked against, 1 to 20 percents. The list sent replaces the stored one.',
       'input.shop_needs_tax_ids':
         'true: the pod shop is view only (no orders) until Duncit is GST-registered with a GSTIN and holds a TAN. false: the shop sells as normal.',
+      'input.specified_premises':
+        'When the restaurant of a venue that declares itself a hotel is billed at its own rate. Both numbers are sent together.',
+      'input.specified_premises.tariff_threshold': 'Rupees per room per day; a hotel above it is specified premises.',
+      'input.specified_premises.restaurant_rate': pct('Food GST percent at specified premises, a whole number up to 28.', 28),
     },
   },
   'MUTATION:updateFoodTaxDefaults': {

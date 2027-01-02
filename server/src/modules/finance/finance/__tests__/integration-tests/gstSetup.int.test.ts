@@ -181,3 +181,24 @@ describe('GST & tax setup', () => {
     expect(after.business_name).toBe(before.business_name);
   });
 });
+
+describe('the specified premises rule', () => {
+  it('opens on Rs 7,500 and 18%, saves what Finance sets and keeps it through other saves', async () => {
+    expect((await read()).specified_premises).toEqual({ tariff_threshold: 7500, restaurant_rate: 18 });
+    const saved = await update({ specified_premises: { tariff_threshold: 9000, restaurant_rate: 12 } });
+    expect(saved.specified_premises).toEqual({ tariff_threshold: 9000, restaurant_rate: 12 });
+    expect((await update({ legal_name: 'Duncit' })).specified_premises).toEqual({ tariff_threshold: 9000, restaurant_rate: 12 });
+  });
+
+  it.each([0, -1, 10_000_001, Number.NaN])('refuses a threshold of %s', async (tariff_threshold) => {
+    await expect(update({ specified_premises: { tariff_threshold, restaurant_rate: 18 } })).rejects.toThrow(
+      'Enter a room rate from 1 to 10000000'
+    );
+    expect((await read()).specified_premises.tariff_threshold).toBe(7500);
+  });
+
+  it('refuses a rate a food bill cannot carry', async () => {
+    await expect(update({ specified_premises: { tariff_threshold: 7500, restaurant_rate: 12.5 } })).rejects.toThrow();
+    expect((await read()).specified_premises.restaurant_rate).toBe(18);
+  });
+});

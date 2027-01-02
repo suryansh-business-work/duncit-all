@@ -7,6 +7,7 @@ import {
   type FoodOrderingFormValues,
   type VenueFoodLicences,
 } from '@duncit/utils';
+import { blankVenueTaxValues, type VenueTaxRates, type VenueTaxValues } from '../venue-tax';
 import type { FoodMenuLimits } from '../food-menu';
 
 /** Location fields shared by the cascading pickers, geocoder finder and the
@@ -38,7 +39,7 @@ export interface DocRow {
   hash?: string;
 }
 
-export interface RegisterVenueValues extends VenueLocationValues {
+export interface RegisterVenueValues extends VenueLocationValues, VenueTaxValues {
   venue_name: string;
   description: string;
   cover_image_url: string;
@@ -122,6 +123,8 @@ export interface VenueRegistrationConfig extends FoodMenuLimits {
   food_spice_levels: string[];
   /** Videos the venue page may carry. Absent until the config has answered. */
   venue_video_limit?: number;
+  /** Finance's rates a GST declaration is billed by. Absent until the config has answered. */
+  tax_rates?: VenueTaxRates | null;
 }
 
 /** The optional tax-id switches. */
@@ -175,6 +178,7 @@ export const blankRegisterVenueValues: RegisterVenueValues = {
   pan: '',
   has_gstin: false,
   has_pan: false,
+  ...blankVenueTaxValues,
   owner_name: '',
   owner_email: '',
   owner_phone: '',

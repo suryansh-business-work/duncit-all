@@ -1,6 +1,6 @@
 import type { Types } from 'mongoose';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
-import { effectiveFoodTax, foodTaxDefaultsOf, type FoodTax } from '@modules/finance/finance/foodTaxDefaults';
+import { venueFoodTax, type FoodTax } from '@modules/finance/finance/foodTaxDefaults';
 import { VenueModel, type IVenueFoodItem } from '@modules/venues/venue/venue.model';
 import { VenueTableModel } from '@modules/venues/venueTable/venueTable.model';
 import { menuOf } from './venuePosOrder.lines';
@@ -20,7 +20,7 @@ export interface PosVenue {
 
 export async function loadPosVenue(venueId: string | Types.ObjectId): Promise<PosVenue> {
   const [venue, finance] = await Promise.all([
-    VenueModel.findById(oid(venueId)).select('venue_name locality city food_menu food_ordering gstin').lean(),
+    VenueModel.findById(oid(venueId)).select('venue_name locality city food_menu food_ordering gstin tax_profile').lean(),
     getFinanceSettings(),
   ]);
   if (!venue) return notFound('Venue');
@@ -32,7 +32,7 @@ export async function loadPosVenue(venueId: string | Types.ObjectId): Promise<Po
     menu: menuOf(dishes),
     dishes,
     // The same rule a QR order is priced with: the venue's own GST while it overrides, else Finance's default, and none without its GSTIN.
-    tax: effectiveFoodTax(venue.food_ordering, foodTaxDefaultsOf(finance), venue.gstin),
+    tax: venueFoodTax(venue, finance),
     razorpayIntegrationId: venue.food_ordering?.razorpay_integration_id ?? null,
     currencySymbol: finance.currency_symbol,
   };

@@ -131,6 +131,28 @@ export function makeGstCategoriesSchema(t: Translate) {
 export type GstCategoriesValues = z.input<ReturnType<typeof makeGstCategoriesSchema>>;
 export type GstCategoriesOutput = z.output<ReturnType<typeof makeGstCategoriesSchema>>;
 
+/** The highest room rate threshold Finance may set: the server's own bound. */
+const TARIFF_THRESHOLD_MAX = 10_000_000;
+
+/** When a hotel venue is specified premises, and what its restaurant is billed at. */
+export function makeSpecifiedPremisesSchema(t: Translate) {
+  const tariffMessage = t('finance.gstSetup.validation.tariffThreshold', { vars: { max: TARIFF_THRESHOLD_MAX } });
+  const rateMessage = t('finance.gstSetup.validation.restaurantRate', { vars: { max: GST_SETUP_RESTAURANT_MAX } });
+  return z.object({
+    tariff_threshold: z
+      .union([z.string(), z.number()])
+      .transform((value) => Number(String(value).trim()))
+      .refine((value) => value > 0 && value <= TARIFF_THRESHOLD_MAX, tariffMessage),
+    restaurant_rate: rate(rateMessage).refine(
+      (value) => Number.isInteger(value) && value <= GST_SETUP_RESTAURANT_MAX,
+      rateMessage
+    ),
+  });
+}
+
+export type SpecifiedPremisesValues = z.input<ReturnType<typeof makeSpecifiedPremisesSchema>>;
+export type SpecifiedPremisesOutput = z.output<ReturnType<typeof makeSpecifiedPremisesSchema>>;
+
 /** The pod shop's view-only hold: on, the shop takes no orders until GSTIN and TAN are on file. */
 export function makeShopOrderingSchema() {
   return z.object({ shop_needs_tax_ids: z.boolean() });

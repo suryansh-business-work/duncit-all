@@ -129,6 +129,10 @@ const VENUE_FIELDS: readonly DiffField[] = [
   // Paperwork
   { path: 'documents', label: 'Documents', ordered: true },
   { path: 'gstin', label: 'GSTIN' },
+  { path: 'tax_profile.registration', label: 'GST Registration' },
+  { path: 'tax_profile.category', label: 'GST Business Type' },
+  { path: 'tax_profile.room_tariff', label: 'Highest Room Rate' },
+  { path: 'tax_profile.specified_premises_opted_in', label: 'Specified Premises Opted In' },
   { path: 'pan', label: 'PAN' },
   ...bankFields('bank_account'),
 

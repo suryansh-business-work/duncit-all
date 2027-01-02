@@ -223,3 +223,23 @@ describe('invoiceTitle and taxNote', () => {
     expect(taxNote({ tax_mode: 'EXCLUSIVE', gst_pct: 0 })).toBe('No GST is charged on this order.');
   });
 });
+
+describe('a composition taxpayer’s bill', () => {
+  const composition = { ...full, venue_tax_registration: 'COMPOSITION', gst_pct: 0, cgst: 0, sgst: 0 };
+
+  it('is a bill of supply carrying the rule 5(1)(f) wording', async () => {
+    expect(invoiceTitle(composition)).toBe('BILL OF SUPPLY');
+    expect(taxNote(composition)).toBe('Composition taxable person, not eligible to collect tax on supplies.');
+    expect(await texts(composition)).toContain('BILL OF SUPPLY');
+  });
+
+  it('stays a tax invoice for an order that did charge GST', () => {
+    expect(invoiceTitle({ ...composition, gst_pct: 5 })).toBe('TAX INVOICE');
+  });
+
+  it('is only for composition: a regular venue at 0% gets a plain invoice', () => {
+    const regular = { ...composition, venue_tax_registration: 'REGISTERED' };
+    expect(invoiceTitle(regular)).toBe('INVOICE');
+    expect(taxNote(regular)).toBe('No GST is charged on this order.');
+  });
+});

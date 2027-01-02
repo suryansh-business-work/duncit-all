@@ -67,7 +67,16 @@ function ReceiptView({
     <>
       <PosScroll>
         <SurfaceCard alignItems="center" gap={spacing.sm}>
-          <MaterialIcons name="check-circle" size={48} color={success} />
+          <YStack
+            width={72}
+            height={72}
+            borderRadius={999}
+            backgroundColor="$soft"
+            alignItems="center"
+            justifyContent="center"
+          >
+            <MaterialIcons name="check-circle" size={48} color={success} />
+          </YStack>
           <Text
             testID="pos-receipt-received"
             fontSize={24}

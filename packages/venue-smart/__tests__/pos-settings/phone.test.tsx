@@ -10,6 +10,16 @@ afterEach(() => vi.unstubAllGlobals());
 const tab = (value: string) => ({ value, onChange: vi.fn() });
 
 describe('POS settings on a phone', () => {
+  it('opens on the tills, with the GST on a tab of its own', async () => {
+    mountSettings();
+    await screen.findByText('Front counter');
+    expect(screen.getAllByRole('tab').map((item) => item.textContent)).toEqual(['Tills', 'Staff', 'Tax on bills', 'Shifts', 'Today', 'Activity']);
+    expect(screen.queryByTestId('pos-settings-tax')).toBeNull();
+    fireEvent.click(screen.getByTestId('pos-settings-tab-tax'));
+    expect(await screen.findByTestId('pos-settings-tax')).toBeTruthy();
+    expect(screen.queryByText('Front counter')).toBeNull();
+  });
+
   it('lists each till with its state, and a tap on the row opens it', async () => {
     const ready = register({ id: 'reg-2', name: 'Bar counter', location: '', open_shift_id: null });
     const off = register({ id: 'reg-3', name: 'Old counter', location: '', open_shift_id: null, active: false });
@@ -31,7 +41,7 @@ describe('POS settings on a phone', () => {
       staff({ id: 's-3', name: 'Arun Das', pin_set: false }),
       staff({ id: 's-4', name: 'Old Hand', active: false }),
     ];
-    mountSettings({ answers: { WebPosStaff: q({ venueStaffMembers: team }) } });
+    mountSettings({ settingsTab: tab('staff'), answers: { WebPosStaff: q({ venueStaffMembers: team }) } });
     await screen.findByText('Ravi Kumar');
     expect(screen.getByText('People who open the till or approve changes with a PIN.')).toBeTruthy();
     expect(screen.getByText('PIN set')).toBeTruthy();
@@ -41,7 +51,7 @@ describe('POS settings on a phone', () => {
   });
 
   it('reaches the PIN and switching off from the person the row opens', async () => {
-    mountSettings();
+    mountSettings({ settingsTab: tab('staff') });
     fireEvent.click(await screen.findByText('Ravi Kumar'));
     fireEvent.click(await screen.findByTestId('staff-sheet-pin'));
     const pin = await screen.findByRole('dialog', { name: 'Set a PIN for Ravi Kumar' });

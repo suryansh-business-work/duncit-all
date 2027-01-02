@@ -5,7 +5,7 @@ import { layout } from '@duncit/auth-tokens';
 import { SURFACE_SX } from '../../theme';
 import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
-/** A fold the parent owns and remembers (Recent), shown as a word, not a chevron. */
+/** A fold the parent owns and remembers (Recent), shown as a word and a chevron. */
 export interface StudioGroupFold {
   open: boolean;
   onToggle: () => void;
@@ -58,16 +58,17 @@ export default function StudioMenuGroup({ id, title, rows, fold }: Readonly<Prop
         <Typography component="h2" sx={{ fontSize: 13, fontWeight: 600, letterSpacing: 0.6, textTransform: 'uppercase', color: 'text.secondary' }}>
           {title}
         </Typography>
-        {fold ? (
-          <Typography component="span" sx={{ fontSize: 14, fontWeight: 600, color: 'primary.main' }}>
-            {fold.text}
-          </Typography>
-        ) : (
+        <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+          {fold ? (
+            <Typography component="span" sx={{ fontSize: 14, fontWeight: 600, color: 'primary.main' }}>
+              {fold.text}
+            </Typography>
+          ) : null}
           <ExpandMoreIcon
             aria-hidden
             sx={{ color: 'text.secondary', transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 150ms' }}
           />
-        )}
+        </Box>
       </ButtonBase>
       <Collapse in={open} unmountOnExit={false}>
         {card}

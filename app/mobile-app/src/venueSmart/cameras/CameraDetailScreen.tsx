@@ -80,15 +80,14 @@ function CameraBody({ id }: Readonly<{ id: string }>) {
   useReloadOnReturn(camera.retry);
   const data = camera.data;
   const [more, setMore] = useState(false);
+  const { accent } = useThemeColors();
   return (
     <LoadStates state={camera} testID="venue-smart-camera">
       {data ? (
         <YStack gap={16}>
-          <Text role="heading" fontSize={22} fontWeight="700" color="$color">
-            {data.name}
-          </Text>
-          <LiveStage cameraId={id} name={data.name} />
-          <CameraSummaryCard camera={data} onSaved={camera.setData} onReload={camera.retry} />
+          <CameraSummaryCard camera={data} onSaved={camera.setData} onReload={camera.retry}>
+            <LiveStage cameraId={id} name={data.name} />
+          </CameraSummaryCard>
           <SetupRow
             camera={data}
             onOpen={() =>
@@ -113,7 +112,9 @@ function CameraBody({ id }: Readonly<{ id: string }>) {
             <DuncitButton
               testID="venue-smart-camera-more"
               label={t('venueSmartCameras.cameras.detail.more')}
-              variant="ghost"
+              variant="outline"
+              tone="neutral"
+              icon={<MaterialIcons name="tune" size={18} color={accent} />}
               fullWidth
               onPress={() => setMore(true)}
             />

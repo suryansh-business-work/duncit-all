@@ -283,7 +283,8 @@ describe('a new product', () => {
     // Preview, then the AI check and the save.
     const preview = screen.getByTestId('listing-preview');
     expect(screen.getByTestId('listing-step-count')).toHaveTextContent('Step 6 of 6');
-    expect(screen.getByTestId('listing-preview-image')).toBeTruthy();
+    // A photo's corner is 4px at most.
+    expect(screen.getByTestId('listing-preview-image')).toHaveStyle({ borderRadius: 4 });
     expect(preview).toHaveTextContent(/Pets › Supplies › Dogs/);
     expect(preview).toHaveTextContent(/Default/);
     expect(preview).toHaveTextContent(/₹499/);

@@ -51,7 +51,7 @@ export function PreviewStep({ values, pickups }: Readonly<Props>) {
         <AppImage
           testID="listing-preview-image"
           source={{ uri: hero }}
-          style={{ width: '100%', height: HERO, borderRadius: radii.md }}
+          style={{ width: '100%', height: HERO, borderRadius: radii.xs }}
         />
       ) : null}
       <YStack gap={4}>

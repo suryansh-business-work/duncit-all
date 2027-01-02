@@ -2,6 +2,7 @@ import { useQuery } from '@apollo/client/react';
 import {
   Avatar, Box, Chip, Divider, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography,
 } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { formatINR } from '@duncit/utils';
 import {
   MY_BRAND_WAREHOUSES,
@@ -66,7 +67,7 @@ export default function ListProductsPreview({ values, brandId, phone }: Readonly
   return (
     <Stack spacing={2} sx={phone ? { bgcolor: 'background.paper', borderRadius: 3, p: 2 } : undefined}>
       {phone && hero && (
-        <Box component="img" src={hero} alt="" data-testid="preview-hero" sx={{ width: '100%', height: 200, objectFit: 'cover', borderRadius: 2 }} />
+        <Box component="img" src={hero} alt="" data-testid="preview-hero" sx={{ width: '100%', height: 200, objectFit: 'cover', borderRadius: `${radii.xs}px` }} />
       )}
       <Box>
         <Typography variant="h6" component="h2" sx={{

@@ -92,7 +92,10 @@ describe('ClubPodMonitoringScreen', () => {
   it('starts with an empty search, and searches the trail on the server as the admin types', () => {
     mount();
     expect(logsMock).toHaveBeenCalledWith('');
-    fireEvent.changeText(screen.getByTestId('field-club-monitoring-search'), '  deleted  ');
+    const search = screen.getByTestId('field-club-monitoring-search');
+    expect(search).toHaveProp('placeholder', 'clubAdmin.monitoring.search');
+    expect(screen.queryByText('clubAdmin.monitoring.search')).toBeNull();
+    fireEvent.changeText(search, '  deleted  ');
     expect(logsMock).toHaveBeenLastCalledWith('deleted');
   });
 

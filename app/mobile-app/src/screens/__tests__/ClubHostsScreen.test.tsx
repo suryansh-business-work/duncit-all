@@ -101,7 +101,11 @@ describe('ClubHostsScreen', () => {
 
   it('searches the hosts on the server', () => {
     renderWithProviders(<ClubHostsScreen />);
-    fireEvent.changeText(screen.getByTestId('field-club-hosts-search'), '  asha ');
+    const search = screen.getByTestId('field-club-hosts-search');
+    // The pill names itself: no separate label above it, as on mWeb.
+    expect(search).toHaveProp('placeholder', 'clubAdmin.hosts.search');
+    expect(screen.queryByText('clubAdmin.hosts.search')).toBeNull();
+    fireEvent.changeText(search, '  asha ');
     expect(mockUseHosts).toHaveBeenLastCalledWith('c1', 'asha');
   });
 

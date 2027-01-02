@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
-import { Text, YStack } from 'tamagui';
+import { MaterialIcons } from '@expo/vector-icons';
+import { Text, XStack, YStack } from 'tamagui';
 import {
   anyVenueCameraOn,
   frameLineLength,
@@ -14,6 +15,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { PinnedActions } from '@/components/PinnedActions';
 import { VenueCountingLineSide } from '@/generated/graphql/graphql';
 import { graphqlRequest } from '@/services/graphql.client';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 
@@ -47,6 +49,7 @@ function toLine(line: Drawn, inside: VenueCountingLineSide) {
 /** Drag a line across the doorway, say which side is inside, save. */
 function LineEditor({ camera, onDone }: Readonly<{ camera: CameraDetail; onDone: () => void }>) {
   const { t } = useTranslation();
+  const { accent, danger } = useThemeColors();
   const [line, setLine] = useState<Drawn | null>(() => savedLine(camera));
   const [inside, setInside] = useState(camera.counting_line?.in_side ?? VenueCountingLineSide.Left);
   const action = useVenueSmartAction('cameraLine', t('venueSmartCameras.common.saveFailed'));
@@ -95,11 +98,21 @@ function LineEditor({ camera, onDone }: Readonly<{ camera: CameraDetail; onDone:
       <DuncitButton
         testID="venue-smart-line-swap"
         label={t('venueSmartCameras.cameras.line.swap')}
-        variant="outline"
+        variant="soft"
+        tone="neutral"
+        icon={<MaterialIcons name="swap-vert" size={18} color={accent} />}
         disabled={!line || tooShort}
         fullWidth
         onPress={() => setInside(otherVenueLineSide(inside, Object.values(VenueCountingLineSide)))}
       />
+      {camera.counting_line ? (
+        <XStack gap={8} padding={12} borderRadius={16} backgroundColor="$soft">
+          <MaterialIcons name="info-outline" size={18} color={accent} aria-hidden />
+          <Text testID="venue-smart-line-test-where" flex={1} fontSize={13} color="$color">
+            {t('venueSmartCameras.cameras.line.testWhere')}
+          </Text>
+        </XStack>
+      ) : null}
       <PinnedActions>
         <ActionError message={action.error} testID="venue-smart-line-error" />
         <DuncitButton
@@ -118,15 +131,11 @@ function LineEditor({ camera, onDone }: Readonly<{ camera: CameraDetail; onDone:
           label={t('venueSmartCameras.cameras.line.remove')}
           variant="ghost"
           tone="danger"
+          icon={<MaterialIcons name="delete-outline" size={18} color={danger} />}
           disabled={action.busy}
           fullWidth
           onPress={() => void send(null)}
         />
-      ) : null}
-      {camera.counting_line ? (
-        <Text testID="venue-smart-line-test-where" fontSize={13} color="$muted">
-          {t('venueSmartCameras.cameras.line.testWhere')}
-        </Text>
       ) : null}
     </YStack>
   );

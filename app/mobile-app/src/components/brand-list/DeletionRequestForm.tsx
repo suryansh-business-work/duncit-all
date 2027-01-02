@@ -4,6 +4,7 @@ import { format, parseISO } from 'date-fns';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { radii } from '@duncit/auth-tokens';
 import {
   DELETION_MODES,
   DELETION_REASON_MAX,
@@ -99,6 +100,10 @@ export function DeletionRequestForm({
                   tabIndex={0}
                   gap={8}
                   alignItems="flex-start"
+                  padding={12}
+                  borderRadius={radii.lg}
+                  borderWidth={1}
+                  borderColor={checked ? '$primary' : '$borderColor'}
                   pressStyle={PRESS_STYLE.row}
                   onPress={() => field.onChange(mode)}
                   testID={`deletion-mode-${copy.id}`}

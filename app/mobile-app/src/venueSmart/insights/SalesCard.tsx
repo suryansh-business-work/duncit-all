@@ -24,17 +24,22 @@ function SalesFigures({ sales, against }: Readonly<Props & { sales: SalesReport 
     <YStack gap={8}>
       <XStack gap={8} flexWrap="wrap">
         <Figure
+          plain
+          centered
           testID="venue-smart-sales-total"
           label={t('venueSmartCameras.insights.sales.total')}
           value={inRupees(sales.total_paise)}
-          strong
         />
         <Figure
+          plain
+          centered
           testID="venue-smart-sales-orders"
           label={t('venueSmartCameras.insights.sales.paidOrders')}
           value={sales.paid_orders}
         />
         <Figure
+          plain
+          centered
           testID="venue-smart-sales-average"
           label={t('venueSmartCameras.insights.sales.average')}
           value={venueAverageOrder(t, sales, inRupees)}

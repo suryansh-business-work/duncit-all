@@ -1,7 +1,8 @@
 import { useCallback } from 'react';
 import { venuePosTaxText } from '@duncit/utils';
-import { Text, YStack } from 'tamagui';
+import { Text } from 'tamagui';
 
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import { SectionTitle } from './PosBits';
@@ -20,7 +21,7 @@ export function TaxNote({ venueId }: Readonly<{ venueId: string }>) {
   const tax = usePosLoad(fetcher, 'settingsTax').data;
   if (!tax) return null;
   return (
-    <YStack gap={4} testID="pos-settings-tax">
+    <SurfaceCard gap={4} testID="pos-settings-tax">
       <SectionTitle>{t('venueSmartPos.tax.title')}</SectionTitle>
       <Text fontSize={15} color="$color">
         {venuePosTaxText(t, tax.tax_mode, tax.gst_pct)}
@@ -28,6 +29,6 @@ export function TaxNote({ venueId }: Readonly<{ venueId: string }>) {
       <Text fontSize={13} color="$muted">
         {t('venueSmartPos.tax.hint')}
       </Text>
-    </YStack>
+    </SurfaceCard>
   );
 }

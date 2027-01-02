@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { MaterialIcons } from '@expo/vector-icons';
 import { YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -9,6 +10,7 @@ import { ConfirmFooter } from '@/components/DuncitDialog/ConfirmFooter';
 import { FormTextField } from '@/components/FormTextField';
 import { StatementChoice } from '@/components/wallet/StatementDialog/StatementChoice';
 import { VenueReplyStyle } from '@/generated/graphql/graphql';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -43,6 +45,7 @@ const STYLES = Object.values(VenueReplyStyle);
 export function ReplyDialog({ open, venueId, review, ai, onClose, onSaved }: Readonly<Props>) {
   const { t } = useTranslation();
   const [style, setStyle] = useState<VenueReplyStyle>(ai.style);
+  const { accent } = useThemeColors();
   const action = useVenueSmartAction('saveReviewReply', t('venueReputation.common.failed'));
   const schema = useMemo(() => makeReplySchema(t), [t]);
   const { control, handleSubmit, reset, setValue } = useForm<ReplyValues>({
@@ -113,7 +116,10 @@ export function ReplyDialog({ open, venueId, review, ai, onClose, onSaved }: Rea
             <DuncitButton
               testID="reputation-reply-draft"
               label={t('venueReputation.reviews.draftAi')}
-              variant="outline"
+              variant="soft"
+              tone="neutral"
+              icon={<MaterialIcons name="auto-awesome" size={18} color={accent} />}
+              fullWidth
               disabled={action.busy}
               onPress={() => fireAndForget(draft())}
             />

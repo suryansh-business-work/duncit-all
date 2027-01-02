@@ -10,6 +10,7 @@ import {
   VenueReviewSource,
   type VenueSmartReputationReviewLinkQuery,
 } from '@/generated/graphql/graphql';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -56,48 +57,50 @@ export function ReviewQrSection({ venueId }: Readonly<{ venueId: string }>) {
   });
 
   return (
-    <SectionCard title={t('venueReputation.tabs.links')} testID="reputation-links-section">
-      <HelpLine text={t('venueReputation.links.intro')} />
-      {noPlace ? (
-        <HelpLine testID="reputation-links-no-place" text={t('venueReputation.links.noPlace')} />
-      ) : null}
-      <StatementChoice<VenueReviewSource>
-        testID="reputation-links-source"
-        label={t('venueReputation.links.source')}
-        options={SOURCES.map((value) => ({
-          value,
-          label: t(`venueReputation.links.sources.${value}`),
-        }))}
-        value={source}
-        onChange={(next) => {
-          setValue('source', next);
-          setLink(null);
-        }}
-      />
-      <FormTextField
-        control={control}
-        name="ref"
-        label={t('venueReputation.links.ref')}
-        hint={t('venueReputation.links.refHint')}
-        maxLength={REPUTATION_LIMITS.refMax}
-        autoCapitalize="none"
-      />
-      <DuncitButton
-        testID="reputation-links-make"
-        label={t('venueReputation.links.make')}
-        loading={action.busy}
-        disabled={action.busy}
-        onPress={() => fireAndForget(make())}
-      />
-      <ActionError message={action.error} testID="reputation-links-error" />
+    <YStack gap={16}>
+      <SectionCard title={t('venueReputation.tabs.links')} testID="reputation-links-section">
+        <HelpLine text={t('venueReputation.links.intro')} />
+        {noPlace ? (
+          <HelpLine testID="reputation-links-no-place" text={t('venueReputation.links.noPlace')} />
+        ) : null}
+        <StatementChoice<VenueReviewSource>
+          testID="reputation-links-source"
+          label={t('venueReputation.links.source')}
+          options={SOURCES.map((value) => ({
+            value,
+            label: t(`venueReputation.links.sources.${value}`),
+          }))}
+          value={source}
+          onChange={(next) => {
+            setValue('source', next);
+            setLink(null);
+          }}
+        />
+        <FormTextField
+          control={control}
+          name="ref"
+          label={t('venueReputation.links.ref')}
+          hint={t('venueReputation.links.refHint')}
+          maxLength={REPUTATION_LIMITS.refMax}
+          autoCapitalize="none"
+        />
+        <DuncitButton
+          testID="reputation-links-make"
+          label={t('venueReputation.links.make')}
+          loading={action.busy}
+          disabled={action.busy}
+          onPress={() => fireAndForget(make())}
+        />
+        <ActionError message={action.error} testID="reputation-links-error" />
+      </SectionCard>
       {link ? (
-        <YStack gap={8}>
+        <SurfaceCard gap={8}>
           <ReviewQrResult link={link} />
           {source === VenueReviewSource.Nfc ? (
             <HelpLine testID="reputation-links-nfc" text={t('venueReputation.links.nfcHint')} />
           ) : null}
-        </YStack>
+        </SurfaceCard>
       ) : null}
-    </SectionCard>
+    </YStack>
   );
 }

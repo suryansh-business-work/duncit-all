@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { venuePosEventActor, venuePosEventTitle } from '@duncit/utils';
-import { Text, YStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useDateFormat } from '@/hooks/useDateFormat';
@@ -37,14 +37,23 @@ export function ActivitySection({ venueId }: Readonly<{ venueId: string }>) {
             </Text>
           ) : null}
           {list.map((event) => (
-            <YStack key={event.id} testID={`pos-activity-${event.id}`} gap={2}>
-              <Text fontSize={15} fontWeight="600" color="$color">
-                {venuePosEventTitle(t, event, money)}
-              </Text>
-              <Text fontSize={13} color="$muted">
-                {`${venuePosEventActor(t, event)} · ${formatDateTime(event.created_at)}`}
-              </Text>
-            </YStack>
+            <XStack key={event.id} testID={`pos-activity-${event.id}`} gap={12}>
+              <YStack
+                width={8}
+                height={8}
+                marginTop={6}
+                borderRadius={999}
+                backgroundColor="$primary"
+              />
+              <YStack flex={1} gap={2}>
+                <Text fontSize={15} fontWeight="600" color="$color">
+                  {venuePosEventTitle(t, event, money)}
+                </Text>
+                <Text fontSize={13} color="$muted">
+                  {`${venuePosEventActor(t, event)} · ${formatDateTime(event.created_at)}`}
+                </Text>
+              </YStack>
+            </XStack>
           ))}
         </SurfaceCard>
       )}

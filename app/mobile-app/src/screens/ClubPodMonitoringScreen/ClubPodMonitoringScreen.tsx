@@ -3,12 +3,10 @@ import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import type { PodAuditLog } from '@duncit/utils';
 
-import { Field } from '@/components/Field';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { LoadMoreButton } from '@/components/club-admin/LoadMoreButton';
-import { RowDivider } from '@/components/club-admin/NavRow';
 import { toPodAuditLog } from '@/components/club-admin/audit-log';
 import { AuditLogRow } from '@/components/club-admin/monitoring/AuditLogRow';
 import { AuditLogSheet } from '@/components/club-admin/monitoring/AuditLogSheet';
@@ -41,17 +39,15 @@ export function ClubPodMonitoringScreen() {
     <StackScreen header title={t('mweb.meta.clubMonitoring.title')} testID="club-monitoring-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
-          <Field label={searchLabel} testID="club-monitoring-search">
-            <XStack>
-              <SearchPill
-                testID="field-club-monitoring-search"
-                ariaLabel={searchLabel}
-                placeholder=""
-                value={query}
-                onChangeText={setQuery}
-              />
-            </XStack>
-          </Field>
+          <XStack>
+            <SearchPill
+              testID="field-club-monitoring-search"
+              ariaLabel={searchLabel}
+              placeholder={searchLabel}
+              value={query}
+              onChangeText={setQuery}
+            />
+          </XStack>
           {logs.isLoading ? (
             <Spinner
               role="progressbar"
@@ -69,19 +65,20 @@ export function ClubPodMonitoringScreen() {
             </Text>
           ) : null}
           {rows.length > 0 ? (
-            <SurfaceCard padding={0} overflow="hidden">
+            <YStack gap={12}>
               {rows.map((log, index) => (
                 <RiseItem key={log.id} index={index}>
-                  {index > 0 ? <RowDivider /> : null}
-                  <AuditLogRow
-                    log={log}
-                    when={formatDateTime(log.created_at)}
-                    testID={`club-monitoring-row-${log.id}`}
-                    onPress={() => setOpen(log)}
-                  />
+                  <SurfaceCard padding={0} overflow="hidden">
+                    <AuditLogRow
+                      log={log}
+                      when={formatDateTime(log.created_at)}
+                      testID={`club-monitoring-row-${log.id}`}
+                      onPress={() => setOpen(log)}
+                    />
+                  </SurfaceCard>
                 </RiseItem>
               ))}
-            </SurfaceCard>
+            </YStack>
           ) : null}
           {logs.hasMore ? (
             <LoadMoreButton

@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { useDateFormat } from '@/hooks/useDateFormat';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -29,6 +31,7 @@ export function ImproveIdeas({
 }: Readonly<{ venueId: string; saved: Idea | null }>) {
   const { t } = useTranslation();
   const fmt = useDateFormat();
+  const { accent } = useThemeColors();
   const [idea, setIdea] = useState<Idea | null>(saved);
   const action = useVenueSmartAction('suggestImprovements', t('venueReputation.common.failed'));
 
@@ -58,16 +61,18 @@ export function ImproveIdeas({
           })}
         />
       ) : null}
+      <HelpLine text={t('venueReputation.overview.aiNote')} />
       <DuncitButton
         testID="reputation-ideas-button"
         label={t('venueReputation.overview.ideasButton')}
-        variant="outline"
+        variant="soft"
+        icon={<MaterialIcons name="auto-awesome" size={18} color={accent} />}
+        fullWidth
         loading={action.busy}
         disabled={action.busy}
         onPress={() => fireAndForget(suggest())}
       />
       <ActionError message={action.error} testID="reputation-ideas-error" />
-      <HelpLine text={t('venueReputation.overview.aiNote')} />
     </SectionCard>
   );
 }

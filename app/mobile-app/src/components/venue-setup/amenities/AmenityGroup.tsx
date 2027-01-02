@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useController, type Control } from 'react-hook-form';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -16,6 +17,12 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { OwnEntry } from './OwnEntry';
 import { hitSlopFor } from '@/utils/hit-slop';
 
+export interface AmenityValues {
+  amenities: string[];
+  facilities: string[];
+  security: string[];
+}
+
 export interface AmenityGroupDef {
   name: 'amenities' | 'facilities' | 'security';
   label: string;
@@ -25,9 +32,8 @@ export interface AmenityGroupDef {
 }
 
 interface Props {
+  control: Control<AmenityValues>;
   group: AmenityGroupDef;
-  value: string[];
-  onChange: (next: string[]) => void;
   search: string;
   limits: OwnOptionLimits;
 }
@@ -37,7 +43,9 @@ interface Props {
  * then the venue's own entries (removable), then "+" in the same row — all narrowed by the
  * page's one search. The Tamagui twin of the Partner app's AmenityGroup.
  */
-export function AmenityGroup({ group, value, onChange, search, limits }: Readonly<Props>) {
+export function AmenityGroup({ control, group, search, limits }: Readonly<Props>) {
+  const { field } = useController({ control, name: group.name });
+  const { value, onChange } = field;
   const { t } = useTranslation();
   const { onPrimary } = useThemeColors();
   const { taken, options, ownShown, term, nothingMatches, canAdd } = useMemo(

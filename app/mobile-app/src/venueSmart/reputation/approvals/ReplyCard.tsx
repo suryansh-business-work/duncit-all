@@ -1,4 +1,4 @@
-import { Text, XStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -23,13 +23,26 @@ export function ReplyCard({ reply, busy, onApprove, onReject }: Readonly<Props>)
   const testID = `reputation-reply-${reply.id}`;
   const meta = [
     t(`venueReputation.approvals.status.${reply.status}`),
-    reply.ai_drafted ? t('venueReputation.approvals.aiDrafted') : '',
     reply.created_at ? fmt.formatDateTime(reply.created_at) : '',
   ].filter(Boolean);
 
   return (
     <SurfaceCard testID={testID} gap={8}>
       <HelpLine testID={`${testID}-meta`} text={meta.join(' · ')} />
+      {reply.ai_drafted ? (
+        <XStack
+          testID={`${testID}-ai`}
+          alignSelf="flex-start"
+          paddingHorizontal={8}
+          paddingVertical={2}
+          borderRadius={999}
+          backgroundColor="$soft"
+        >
+          <Text fontSize={12} fontWeight="600" color="$color">
+            {t('venueReputation.approvals.aiDrafted')}
+          </Text>
+        </XStack>
+      ) : null}
       <Text fontSize={14} color="$color" lineHeight={20}>
         {reply.text}
       </Text>
@@ -39,11 +52,11 @@ export function ReplyCard({ reply, busy, onApprove, onReject }: Readonly<Props>)
         </Text>
       ) : null}
       {reply.status === VenueReplyStatus.PendingApproval ? (
-        <XStack flexWrap="wrap" gap={8}>
+        <YStack gap={8}>
           <DuncitButton
             testID={`${testID}-approve`}
             label={t('venueReputation.approvals.approve')}
-            size="sm"
+            fullWidth
             disabled={busy}
             onPress={onApprove}
           />
@@ -51,12 +64,12 @@ export function ReplyCard({ reply, busy, onApprove, onReject }: Readonly<Props>)
             testID={`${testID}-reject`}
             label={t('venueReputation.approvals.reject')}
             variant="outline"
-            tone="danger"
-            size="sm"
+            tone="neutral"
+            fullWidth
             disabled={busy}
             onPress={onReject}
           />
-        </XStack>
+        </YStack>
       ) : null}
     </SurfaceCard>
   );

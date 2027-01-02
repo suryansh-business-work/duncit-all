@@ -86,27 +86,39 @@ export function WarehouseForm({
         name="address_line2"
         label={t('partners.common.addressLine2')}
       />
-      <FormTextField control={control} name="city" label={t('partners.common.city')} required />
-      <FormTextField
-        control={control}
-        name="state"
-        label={t('partners.ecommBrandPage.state')}
-        required
-      />
-      <FormTextField
-        control={control}
-        name="pincode"
-        label={t('partners.ecommBrandPage.pincode')}
-        keyboardType="number-pad"
-        maxLength={6}
-        required
-      />
-      <FormTextField
-        control={control}
-        name="country"
-        label={t('partners.ecommBrandPage.country')}
-        required
-      />
+      <XStack gap={12} alignItems="flex-start" testID="warehouse-form-city-state">
+        <YStack flex={1}>
+          <FormTextField control={control} name="city" label={t('partners.common.city')} required />
+        </YStack>
+        <YStack flex={1}>
+          <FormTextField
+            control={control}
+            name="state"
+            label={t('partners.ecommBrandPage.state')}
+            required
+          />
+        </YStack>
+      </XStack>
+      <XStack gap={12} alignItems="flex-start" testID="warehouse-form-pincode-country">
+        <YStack flex={1}>
+          <FormTextField
+            control={control}
+            name="pincode"
+            label={t('partners.ecommBrandPage.pincode')}
+            keyboardType="number-pad"
+            maxLength={6}
+            required
+          />
+        </YStack>
+        <YStack flex={1}>
+          <FormTextField
+            control={control}
+            name="country"
+            label={t('partners.ecommBrandPage.country')}
+            required
+          />
+        </YStack>
+      </XStack>
       <Controller
         control={control}
         name="is_default"

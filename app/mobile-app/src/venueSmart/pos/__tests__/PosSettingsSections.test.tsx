@@ -65,15 +65,24 @@ afterEach(() => {
 
 const asked = (doc: unknown) =>
   mockRequest.mock.calls.filter(([call]) => call === doc).map(([, vars]) => vars);
-const open = async (section?: 'shifts' | 'today' | 'activity') => {
+const open = async (section?: 'staff' | 'tax' | 'shifts' | 'today' | 'activity') => {
   renderWithProviders(<PosSettingsScreen />);
   await screen.findByTestId('pos-settings-register-reg1');
   if (section) fireEvent.press(screen.getByTestId(`pos-settings-section-${section}`));
 };
 
 describe('POS settings sections', () => {
-  it('opens on the set-up, with the GST its bills are priced with and where to change it', async () => {
+  it('opens on the tills, with each section one tap away', async () => {
     await open();
+    for (const name of ['registers', 'staff', 'tax', 'shifts', 'today', 'activity']) {
+      expect(screen.getByTestId(`pos-settings-section-${name}`)).toBeTruthy();
+    }
+    expect(screen.queryByTestId('pos-settings-tax')).toBeNull();
+    expect(asked(VsPosStaffDocument)).toEqual([]);
+  });
+
+  it('shows the GST its bills are priced with and where to change it', async () => {
+    await open('tax');
     const tax = await screen.findByTestId('pos-settings-tax');
     expect(within(tax).getByText('GST 5%, already in your prices.')).toBeTruthy();
     expect(within(tax).getByText('Change it in your food menu settings.')).toBeTruthy();
@@ -82,7 +91,7 @@ describe('POS settings sections', () => {
 
   it('leaves the tax line out when it did not load', async () => {
     answers.set(VsPosTaxDocument, new Error('offline'));
-    await open();
+    await open('tax');
     await act(async () => undefined);
     expect(screen.queryByTestId('pos-settings-tax')).toBeNull();
     expect(warn).toHaveBeenCalledWith('venue-smart-pos', 'settingsTax', expect.anything());

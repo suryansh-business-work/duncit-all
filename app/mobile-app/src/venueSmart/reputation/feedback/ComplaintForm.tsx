@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { DuncitDialog } from '@/components/DuncitDialog';
@@ -86,25 +86,26 @@ export function ComplaintForm({
 
   return (
     <YStack gap={8}>
-      <XStack flexWrap="wrap" gap={8}>
+      <YStack gap={8}>
         <DuncitButton
           testID={`reputation-complaint-${feedbackId}-update`}
           label={t('venueReputation.feedback.update')}
-          variant="outline"
-          size="sm"
+          variant="soft"
+          tone="neutral"
+          fullWidth
           onPress={show}
         />
         {aiOn ? (
           <DuncitButton
             testID={`reputation-complaint-${feedbackId}-suggest`}
             label={t('venueReputation.feedback.suggest')}
-            variant="soft"
-            size="sm"
+            variant="ghost"
+            fullWidth
             disabled={action.busy}
             onPress={() => fireAndForget(suggest())}
           />
         ) : null}
-      </XStack>
+      </YStack>
       {open ? null : (
         <ActionError message={action.error} testID={`reputation-complaint-${feedbackId}-error`} />
       )}

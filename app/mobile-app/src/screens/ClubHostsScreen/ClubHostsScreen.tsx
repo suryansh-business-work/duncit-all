@@ -4,7 +4,6 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 
-import { Field } from '@/components/Field';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -69,17 +68,15 @@ export function ClubHostsScreen() {
           {summary ? <InactiveHostsNotice summary={summary} /> : null}
           {/* Server-side, like the console's table: paged twenty at a time, so
               filtering only what is on screen would miss hosts. */}
-          <Field label={searchLabel} testID="club-hosts-search">
-            <XStack>
-              <SearchPill
-                testID="field-club-hosts-search"
-                ariaLabel={searchLabel}
-                placeholder=""
-                value={query}
-                onChangeText={setQuery}
-              />
-            </XStack>
-          </Field>
+          <XStack>
+            <SearchPill
+              testID="field-club-hosts-search"
+              ariaLabel={searchLabel}
+              placeholder={searchLabel}
+              value={query}
+              onChangeText={setQuery}
+            />
+          </XStack>
           {hosts.isLoading ? (
             <Spinner
               role="progressbar"

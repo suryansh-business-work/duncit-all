@@ -3,6 +3,7 @@ import { Controller, useController, useForm, type Control, type Resolver } from 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { parseISO } from 'date-fns';
 import { Alert, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { DELETION_MODES, DELETION_REASON_MAX, deletionDateHint, makeDeletionRequestSchema } from '@duncit/forms/schemas';
 import DateField from '../../../../components/DateField';
@@ -75,7 +76,15 @@ export default function DeletionRequestForm({ earliest, latest, defaultValues, b
                   key={mode}
                   value={mode}
                   control={<Radio />}
-                  sx={{ alignItems: 'flex-start', mt: 1 }}
+                  sx={{
+                    alignItems: 'flex-start',
+                    mt: 1,
+                    mx: 0,
+                    p: 1.5,
+                    border: 1,
+                    borderColor: field.value === mode ? 'primary.main' : 'divider',
+                    borderRadius: `${radii.lg}px`,
+                  }}
                   label={
                     <Stack>
                       <Typography variant="body2" sx={{ fontWeight: 600 }}>{t(MODE_COPY[mode].title)}</Typography>

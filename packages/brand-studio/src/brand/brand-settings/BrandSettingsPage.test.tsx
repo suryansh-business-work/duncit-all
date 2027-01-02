@@ -229,6 +229,15 @@ describe('BrandSettingsPage pickup address dialog', () => {
     expect(await screen.findByText('New pickup address')).toBeTruthy();
     expect((screen.getByLabelText(/Address nickname/) as HTMLInputElement).value).toBe('');
     expect((screen.getByLabelText(/^Country/) as HTMLInputElement).value).toBe('India');
+    // The short fields share a line at every width.
+    for (const [first, second] of [
+      [/^City/, /^State/],
+      [/^Pincode/, /^Country/],
+    ]) {
+      const row = screen.getByLabelText(first).closest<HTMLElement>('.MuiStack-root');
+      expect(row?.contains(screen.getByLabelText(second))).toBe(true);
+      expect(row && getComputedStyle(row).flexDirection).toBe('row');
+    }
   });
 
   it('opens a prefilled Edit pickup address form and closes again', async () => {

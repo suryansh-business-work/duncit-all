@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { Stack, Typography } from '@mui/material';
+import { Stack } from '@mui/material';
+import TuneIcon from '@mui/icons-material/Tune';
 import { DuncitButton } from '@duncit/buttons';
 import { isVenueNetworkCameraKind, VENUE_CAMERA_REFRESH_MS, VENUE_SMART_FLAGS, type VenueSmartFlagKey } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
@@ -33,11 +34,9 @@ export default function CameraDetailBody({ cameraId, isOn }: Readonly<Props>) {
       {camera ? (
         <LiveCameraProvider cameraId={camera.id}>
           <Stack spacing={2.5}>
-            <Typography variant="h5" component="h2">
-              {camera.name}
-            </Typography>
-            <LiveStage name={camera.name} aspect={isVenueNetworkCameraKind(camera.kind) ? CCTV_ASPECT : PHONE_ASPECT} />
-            <CameraSummary camera={camera} onReload={reread(refetch, 'reloadCamera')} />
+            <CameraSummary camera={camera} onReload={reread(refetch, 'reloadCamera')}>
+              <LiveStage name={camera.name} aspect={isVenueNetworkCameraKind(camera.kind) ? CCTV_ASPECT : PHONE_ASPECT} />
+            </CameraSummary>
             {camera.purpose === 'ENTRY' ? <CountingLineEditor camera={camera} /> : <ZonesSection camera={camera} tablesOn={isOn(VENUE_SMART_FLAGS.TABLES)} />}
             {more ? (
               <>
@@ -45,7 +44,7 @@ export default function CameraDetailBody({ cameraId, isOn }: Readonly<Props>) {
                 <CameraManage camera={camera} />
               </>
             ) : (
-              <DuncitButton onClick={() => setMore(true)} sx={{ alignSelf: 'flex-start' }} data-testid="camera-more">
+              <DuncitButton variant="outlined" color="inherit" startIcon={<TuneIcon />} onClick={() => setMore(true)} data-testid="camera-more">
                 {t('venueSmartCameras.cameras.detail.more')}
               </DuncitButton>
             )}

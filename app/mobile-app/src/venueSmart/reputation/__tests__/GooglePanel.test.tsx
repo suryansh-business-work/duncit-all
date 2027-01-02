@@ -126,8 +126,8 @@ describe('Google Business Profile', () => {
     render();
     expect(await screen.findByText('Google sign-in expired')).toBeTruthy();
     expect(screen.getByLabelText('Connect again')).toBeTruthy();
-    expect(screen.getByText('Account: owner@cafeblue.in')).toBeTruthy();
-    expect(screen.getByText('Location: Cafe Blue, Hazratganj')).toBeTruthy();
+    expect(screen.getByLabelText('Account: owner@cafeblue.in')).toBeTruthy();
+    expect(screen.getByLabelText('Location: Cafe Blue, Hazratganj')).toBeTruthy();
     expect(screen.getByText(/^Last checked .+/)).toBeTruthy();
     expect(screen.getByTestId('reputation-reviews-not-connected')).toBeTruthy();
   });
@@ -155,8 +155,8 @@ describe('Google Business Profile', () => {
     );
     render();
     expect(await screen.findByTestId('reputation-reviews-not-connected')).toBeTruthy();
-    expect(screen.getByText('Location: Cafe Blue, Hazratganj')).toBeTruthy();
-    expect(screen.queryByText(/^Account:/)).toBeNull();
+    expect(screen.getByLabelText('Location: Cafe Blue, Hazratganj')).toBeTruthy();
+    expect(screen.queryByLabelText(/^Account:/)).toBeNull();
     expect(screen.queryByText(/^Last checked/)).toBeNull();
   });
 

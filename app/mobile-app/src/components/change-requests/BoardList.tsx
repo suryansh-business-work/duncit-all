@@ -51,6 +51,7 @@ export function BoardList({
             testID={`${testID}-${row.id}`}
             when={when(row.pod.pod_date_time)}
             filedOn={filedOn(row.created_at)}
+            slot={row.offer?.slot_start_at ? filedOn(row.offer.slot_start_at) : undefined}
             busy={busy}
             onApprove={onApprove ? () => onApprove(row) : undefined}
             onPass={onPass ? () => onPass(row) : undefined}

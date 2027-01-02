@@ -25,17 +25,21 @@ function Today({ summary }: Readonly<{ summary: Summary }>) {
   return (
     <YStack gap={16}>
       <SurfaceCard gap={8} testID="pos-today-sales">
-        <MoneyRow
-          testID="pos-today-total"
-          label={t('venueSmartPos.today.total')}
-          value={money(summary.total_paise)}
-          strong
-        />
+        <YStack testID="pos-today-total" gap={4}>
+          <Text fontSize={13} color="$muted">
+            {t('venueSmartPos.today.total')}
+          </Text>
+          <Text fontSize={32} fontWeight="800" color="$color">
+            {money(summary.total_paise)}
+          </Text>
+        </YStack>
         <Text testID="pos-today-compare" fontSize={13} color="$muted">
           {pct === null
             ? t('venueSmartPos.today.noCompare')
             : t('venueSmartPos.today.vsYesterday', { vars: { pct: Math.round(pct) } })}
         </Text>
+      </SurfaceCard>
+      <SurfaceCard gap={8} testID="pos-today-bills">
         <MoneyRow label={t('venueSmartPos.today.paidOrders')} value={String(summary.paid_orders)} />
         {average === null ? null : (
           <MoneyRow

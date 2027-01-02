@@ -1,8 +1,15 @@
 import { useMemo } from 'react';
+import { useController, type Control } from 'react-hook-form';
 import { Chip, Stack, Typography } from '@mui/material';
 import { addOwnEntry, optionKey, ownOptionListView, toggleOption, type OwnOptionLimits } from '@duncit/forms/schemas';
 import { useTranslation } from '../../i18n/useTranslation';
 import { OwnEntryForm } from './own-entry-form';
+
+export interface AmenityValues {
+  amenities: string[];
+  facilities: string[];
+  security: string[];
+}
 
 export interface AmenityGroupDef {
   name: 'amenities' | 'facilities' | 'security';
@@ -13,9 +20,8 @@ export interface AmenityGroupDef {
 }
 
 interface Props {
+  control: Control<AmenityValues>;
   group: AmenityGroupDef;
-  value: string[];
-  onChange: (next: string[]) => void;
   search: string;
   limits: OwnOptionLimits;
 }
@@ -25,7 +31,9 @@ interface Props {
  * then the venue's own entries (removable), then "+" in the same row — all narrowed by the
  * page's one search. The native app's and the Partner app's AmenityGroup.
  */
-export default function AmenityGroup({ group, value, onChange, search, limits }: Readonly<Props>) {
+export default function AmenityGroup({ control, group, search, limits }: Readonly<Props>) {
+  const { field } = useController({ control, name: group.name });
+  const { value, onChange } = field;
   const { t } = useTranslation();
   const view = useMemo(() => ownOptionListView(value, group.options, search, limits.limit), [value, group.options, search, limits.limit]);
   const { taken, options, ownShown, term } = view;

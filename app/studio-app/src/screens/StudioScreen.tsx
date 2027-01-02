@@ -1,6 +1,8 @@
 import type { PartnerStudioMode } from '@duncit/utils';
+import { Text } from 'tamagui';
 
 import { useMe } from '@/hooks/useMe';
+import { useTranslation } from '@/hooks/useTranslation';
 import { useStudioEmailGate } from '@/hooks/useStudioEmailGate';
 import { StudioEmailGateNotice } from '@/components/studio-options/StudioEmailGateNotice';
 import { StudioOptionsList } from '@/components/studio-options/StudioOptionsList';
@@ -13,10 +15,16 @@ import { currentStudio } from '@studio/variant/currentStudio';
 function StudioOptions({ mode }: Readonly<{ mode: PartnerStudioMode }>) {
   const menu = useStudioAppMenu(mode);
   const emailGate = useStudioEmailGate();
+  const { t } = useTranslation();
   const locked = !!useMe().data?.me && emailGate.blocks(mode);
   if (locked) return <StudioEmailGateNotice onVerify={emailGate.verifyEmail} />;
   return (
     <>
+      {mode === 'VENUE' ? (
+        <Text testID="studio-venue-hint" fontSize={12} color="$muted">
+          {t('mweb.studioOptions.selectVenueHint')}
+        </Text>
+      ) : null}
       <StudioSearchField value={menu.query} onChange={menu.setQuery} />
       <StudioOptionsList
         mode={mode}

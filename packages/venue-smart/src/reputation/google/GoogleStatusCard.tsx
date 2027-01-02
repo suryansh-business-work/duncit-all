@@ -13,6 +13,20 @@ import Panel from '../Panel';
 import GoogleLocations from './GoogleLocations';
 import { GOOGLE_REFRESH } from './googleRefresh';
 
+/** One fact about the linked profile: its name on the left, the value on the right. */
+function LinkedRow({ label, value, testId }: Readonly<{ label: string; value: string; testId: string }>) {
+  return (
+    <Stack direction="row" sx={{ justifyContent: 'space-between', gap: 1.5 }} data-testid={testId}>
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+        {label}
+      </Typography>
+      <Typography variant="body2" sx={{ fontWeight: 600, textAlign: 'right', wordBreak: 'break-word' }}>
+        {value}
+      </Typography>
+    </Stack>
+  );
+}
+
 /**
  * The Google link's state in words, the account and location in use, and the
  * owner's buttons: Connect (Google's own sign-in page), Disconnect after a
@@ -43,12 +57,8 @@ export default function GoogleStatusCard({ venueId, status }: Readonly<{ venueId
   return (
     <Panel title={t(`venueReputation.google.states.${state}`)} testId="reputation-google">
       <Typography variant="body2">{t(`venueReputation.google.help.${state}`)}</Typography>
-      {status.google_email ? (
-        <Typography variant="body2" data-testid="reputation-google-account">{`${t('venueReputation.google.account')}: ${status.google_email}`}</Typography>
-      ) : null}
-      {status.location_title ? (
-        <Typography variant="body2" data-testid="reputation-google-location">{`${t('venueReputation.google.location')}: ${status.location_title}`}</Typography>
-      ) : null}
+      {status.google_email ? <LinkedRow label={t('venueReputation.google.account')} value={status.google_email} testId="reputation-google-account" /> : null}
+      {status.location_title ? <LinkedRow label={t('venueReputation.google.location')} value={status.location_title} testId="reputation-google-location" /> : null}
       {status.last_sync_at ? (
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {t('venueReputation.google.lastSync', { vars: { date: formatDateTime(status.last_sync_at) } })}
@@ -66,7 +76,7 @@ export default function GoogleStatusCard({ venueId, status }: Readonly<{ venueId
           </DuncitButton>
         ) : null}
         {state === 'NOT_CONNECTED' ? null : (
-          <DuncitButton color="error" startIcon={<LinkOffIcon />} disabled={action.busy} onClick={askDisconnect} data-testid="reputation-google-disconnect">
+          <DuncitButton color="error" variant="outlined" startIcon={<LinkOffIcon />} disabled={action.busy} onClick={askDisconnect} data-testid="reputation-google-disconnect">
             {t('venueReputation.google.disconnect')}
           </DuncitButton>
         )}

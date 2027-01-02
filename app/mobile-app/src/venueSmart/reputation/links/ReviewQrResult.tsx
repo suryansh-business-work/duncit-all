@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Share } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { AppImage } from '@/components/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
 import { useMyVenues } from '@/hooks/useMyVenues';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 
@@ -20,6 +22,7 @@ const QR_SIZE = 220;
 export function ReviewQrResult({ link }: Readonly<{ link: ReviewLink }>) {
   const { t } = useTranslation();
   const { venue } = useMyVenues();
+  const { accent } = useThemeColors();
   const [copied, setCopied] = useState(false);
   const action = useVenueSmartAction('shareReviewLink', t('venueReputation.common.failed'));
 
@@ -59,13 +62,17 @@ export function ReviewQrResult({ link }: Readonly<{ link: ReviewLink }>) {
         <DuncitButton
           testID="reputation-links-share"
           label={t('venueReputation.links.share')}
-          variant="outline"
+          variant="soft"
+          tone="neutral"
+          icon={<MaterialIcons name="share" size={18} color={accent} />}
           onPress={share}
         />
         <DuncitButton
           testID="reputation-links-copy"
           label={t('venueReputation.links.copy')}
           variant="outline"
+          tone="neutral"
+          icon={<MaterialIcons name="content-copy" size={18} color={accent} />}
           onPress={() => fireAndForget(copy())}
         />
       </XStack>

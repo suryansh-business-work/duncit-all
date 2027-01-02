@@ -78,14 +78,14 @@ function AddCameraFlow({ venueId }: Readonly<{ venueId: string }>) {
   }
   return (
     <YStack gap={16}>
+      <Text testID="venue-smart-camera-step" fontSize={13} color="$muted">
+        {t('venueSmartCameras.cameras.add.stepOf', { vars: { step, total: STEPS.length } })}
+      </Text>
       <StepProgressBar
         steps={STEPS}
         current={step}
         label={t('venueSmartCameras.cameras.add.stepOf', { vars: { step, total: STEPS.length } })}
       />
-      <Text testID="venue-smart-camera-step" fontSize={13} color="$muted">
-        {t('venueSmartCameras.cameras.add.stepOf', { vars: { step, total: STEPS.length } })}
-      </Text>
       {step === 1 ? (
         <KindStep
           options={kindOptions(t, isOn)}

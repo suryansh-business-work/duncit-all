@@ -23,8 +23,12 @@ describe('Google Business Profile: where the link stands', () => {
     const card = await screen.findByTestId('reputation-google');
     expect(within(card).getByRole('heading', { name: 'Google Business Profile connected' })).toBeInTheDocument();
     expect(card).toHaveTextContent('Reviews are read live from Google and are not stored by Duncit.');
-    expect(screen.getByTestId('reputation-google-account')).toHaveTextContent('Account: owner@bluekettle.in');
-    expect(screen.getByTestId('reputation-google-location')).toHaveTextContent('Location: Blue Kettle Indiranagar');
+    const account = screen.getByTestId('reputation-google-account');
+    expect(within(account).getByText('Account')).toBeInTheDocument();
+    expect(within(account).getByText('owner@bluekettle.in')).toBeInTheDocument();
+    const location = screen.getByTestId('reputation-google-location');
+    expect(within(location).getByText('Location')).toBeInTheDocument();
+    expect(within(location).getByText('Blue Kettle Indiranagar')).toBeInTheDocument();
     expect(card).toHaveTextContent('Last checked 16 Dec 2026');
     expect(card).toHaveTextContent('Duncit is not endorsed by or affiliated with Google.');
     expect(within(card).getByRole('button', { name: 'Connect again' })).toBeInTheDocument();

@@ -34,6 +34,15 @@ export const dotStatusSx = (tone: string) =>
     '&::before': { content: '""', width: spacing.sm, height: spacing.sm, flexShrink: 0, borderRadius: '50%', bgcolor: `${tone}.main` },
   });
 
+/**
+ * A report card's row of figures as the app draws it: no tiles, each figure
+ * centred with its number over its name. Spread on the row that holds them.
+ */
+export const reportFiguresSx = onPhone({
+  flexWrap: 'nowrap',
+  '& > *': { flex: 1, minWidth: 0, p: 0, bgcolor: 'transparent', display: 'flex', flexDirection: 'column-reverse', textAlign: 'center' },
+});
+
 /** A list as one white rounded card with a hairline between its rows. */
 export const groupedListSx = onPhone({
   py: 0,

@@ -96,7 +96,8 @@ export function RefundSection({ venueId, bill, onBill }: Readonly<Props>) {
         <DuncitButton
           testID="pos-refund-start"
           label={t('venueSmartPos.refund.start')}
-          variant="outline"
+          variant="soft"
+          tone="neutral"
           fullWidth
           onPress={() => setAsking(true)}
         />

@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import {
@@ -265,6 +266,12 @@ describe('BrandListScreen', () => {
     expect(screen.getByTestId('deletion-product-paused-p2')).toBeTruthy();
     fireEvent.press(screen.getByTestId('deletion-mode-cancel'));
     expect(screen.getByTestId('deletion-mode-cancel')).toHaveProp('aria-checked', true);
+    // Each way is its own outlined card; only the picked one takes the accent edge.
+    const edge = (id: string) =>
+      StyleSheet.flatten(screen.getByTestId(`deletion-mode-${id}`).props.style);
+    expect(edge('cancel').borderTopWidth).toBe(1);
+    expect(edge('wait').borderTopWidth).toBe(1);
+    expect(edge('cancel').borderTopColor).not.toEqual(edge('wait').borderTopColor);
     fireEvent.changeText(screen.getByTestId('field-reason'), '  Closing the label  ');
     // A day past the window is refused by the shared rule, then one inside it is taken.
     fireEvent.press(screen.getByTestId('deletion-request-date-open'));

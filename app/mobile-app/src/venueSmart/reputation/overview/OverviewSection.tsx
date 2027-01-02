@@ -27,16 +27,22 @@ function Counters({ data }: Readonly<{ data: ReputationDashboard }>) {
       <SectionCard title={t('venueReputation.overview.scans')} testID="reputation-links">
         <XStack flexWrap="wrap" gap={8}>
           <Figure
+            plain
+            centered
             testID="reputation-scans"
             label={t('venueReputation.overview.scans')}
             value={links.scans}
           />
           <Figure
+            plain
+            centered
             testID="reputation-google-clicks"
             label={t('venueReputation.overview.googleClicks')}
             value={links.google_clicks}
           />
           <Figure
+            plain
+            centered
             testID="reputation-feedback-clicks"
             label={t('venueReputation.overview.feedbackClicks')}
             value={links.feedback_clicks}
@@ -50,17 +56,22 @@ function Counters({ data }: Readonly<{ data: ReputationDashboard }>) {
       >
         <XStack flexWrap="wrap" gap={8}>
           <Figure
+            plain
+            centered
             testID="reputation-complaints-open"
             label={t('venueReputation.overview.complaintsOpen')}
             value={complaints.open}
-            strong
           />
           <Figure
+            plain
+            centered
             testID="reputation-complaints-in-progress"
             label={t('venueReputation.overview.complaintsInProgress')}
             value={complaints.in_progress}
           />
           <Figure
+            plain
+            centered
             testID="reputation-complaints-resolved"
             label={t('venueReputation.overview.complaintsResolved')}
             value={complaints.resolved}

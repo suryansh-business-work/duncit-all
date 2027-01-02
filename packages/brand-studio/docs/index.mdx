@@ -116,3 +116,7 @@ dialog. Without a frame (the partners portal) nothing changes.
 ## Phone layout of the ad sheet, product wizard and brand wizard
 
 Only an app that passes its own frame gets it: `foldAdOptional` on `useListingManager`, `ActionsFrame` on `ProductListingEditorPage` (variant chips, folded options and parcel) and `Frame` on `BrandWizardRoute`. The Partner portal passes none and is unchanged.
+
+## Short fields and photos
+
+The pickup address form keeps City with State, and Pincode with Country, side by side at every width, as the native form does. The photo that leads the phone preview of a listing uses the 4px photo radius (`radii.xs`).

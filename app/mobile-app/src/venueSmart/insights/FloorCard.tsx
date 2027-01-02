@@ -19,19 +19,24 @@ function FloorFigures({ stats }: Readonly<{ stats: FloorStats }>) {
   return (
     <XStack gap={8} flexWrap="wrap">
       <Figure
+        plain
+        centered
         testID="venue-smart-floor-in-use"
         label={t('venueSmartCameras.insights.floor.inUse')}
         value={t('venueSmartCameras.insights.floor.ofTables', {
           vars: { used: stats.tables_in_use, total: stats.total_tables },
         })}
-        strong
       />
       <Figure
+        plain
+        centered
         testID="venue-smart-floor-visits"
         label={t('venueSmartCameras.insights.floor.visits')}
         value={stats.visits}
       />
       <Figure
+        plain
+        centered
         testID="venue-smart-floor-stay"
         label={t('venueSmartCameras.insights.floor.averageStay')}
         value={stay}

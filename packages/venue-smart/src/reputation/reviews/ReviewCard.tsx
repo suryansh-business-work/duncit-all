@@ -6,6 +6,7 @@ import EditIcon from '@mui/icons-material/EditOutlined';
 import type { VenueReplyStyle } from '@duncit/gql-types';
 import { useDateFormat } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
+import { onPhone } from '../../common/phone';
 import { useReputationCopy } from '../copy';
 import type { GoogleReview } from '../reputation.documents';
 import ReplyDialog from './ReplyDialog';
@@ -33,12 +34,12 @@ export default function ReviewCard({ venueId, review, ai, style }: Readonly<Prop
             <Typography variant="subtitle1" component="h4">
               {review.reviewer || t('venueReputation.reviews.anonymous')}
             </Typography>
-            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-              {formatDate(review.created_at)}
-            </Typography>
+            <Rating value={review.rating} readOnly size="small" aria-label={stars} />
           </Stack>
-          <Rating value={review.rating} readOnly size="small" aria-label={stars} />
-          <Typography variant="body2" sx={{ fontStyle: review.comment ? 'normal' : 'italic' }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+            {formatDate(review.created_at)}
+          </Typography>
+          <Typography variant="body2" sx={{ fontStyle: review.comment ? 'normal' : 'italic', fontWeight: 600 }}>
             {review.comment || t('venueReputation.reviews.noComment')}
           </Typography>
           {review.reply ? (
@@ -50,7 +51,7 @@ export default function ReviewCard({ venueId, review, ai, style }: Readonly<Prop
             </Box>
           ) : null}
           {review.reply_pending ? <Chip size="small" color="info" label={t('venueReputation.reviews.pending')} sx={{ alignSelf: 'flex-start' }} /> : null}
-          <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
+          <Stack direction="row" sx={[{ flexWrap: 'wrap', gap: 1 }, onPhone({ flexDirection: 'column' })]}>
             {ai ? (
               <DuncitButton size="small" variant="outlined" startIcon={<AutoAwesomeIcon />} disabled={actions.busy} onClick={() => actions.draft(style)} data-testid="reputation-review-draft">
                 {t('venueReputation.reviews.draftAi')}

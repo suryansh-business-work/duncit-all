@@ -4,6 +4,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { IconDisc } from '@/studio/components/IconDisc';
 
 export interface ChoiceRowOption<T extends string> {
   value: T;
@@ -34,7 +35,7 @@ export function ChoiceRows<T extends string>({
   onChange,
   testID,
 }: Readonly<Props<T>>) {
-  const { accent, muted } = useThemeColors();
+  const { accent } = useThemeColors();
   return (
     <YStack gap={8}>
       <Text fontSize={15} fontWeight="600" color="$color">
@@ -62,7 +63,7 @@ export function ChoiceRows<T extends string>({
               borderColor={selected ? '$primary' : '$cardBorder'}
               backgroundColor={selected ? '$primarySoft' : '$surface'}
             >
-              <MaterialIcons name={option.icon} size={24} color={accent} />
+              <IconDisc name={option.icon} />
               <YStack flex={1} gap={2}>
                 <Text fontSize={15} fontWeight="600" color="$color">
                   {option.label}
@@ -71,11 +72,9 @@ export function ChoiceRows<T extends string>({
                   {option.hint}
                 </Text>
               </YStack>
-              <MaterialIcons
-                name={selected ? 'radio-button-checked' : 'radio-button-unchecked'}
-                size={22}
-                color={selected ? accent : muted}
-              />
+              {selected ? (
+                <MaterialIcons name="check-circle" size={22} color={accent} aria-hidden />
+              ) : null}
             </XStack>
           );
         })}

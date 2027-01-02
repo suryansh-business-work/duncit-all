@@ -174,7 +174,8 @@ export function SurveyPhase({ survey, answer, busy, error, onSubmit, footer }: R
             <DuncitButton
               testID="survey-back"
               label={t('mweb.common.back')}
-              variant="ghost"
+              variant="soft"
+              tone="neutral"
               size="lg"
               fullWidth
               disabled={busy}

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { Alert, Stack, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
+import SwapVertIcon from '@mui/icons-material/SwapVert';
 import type { VenueCountingLineSide } from '@duncit/gql-types';
 import { DuncitButton } from '@duncit/buttons';
 import { frameLineLength, lineSideMarker, otherVenueLineSide, tidyFramePoint, VENUE_LINE_MIN_LENGTH, VENUE_LINE_SIDES, type VenueFramePoint } from '@duncit/utils';
@@ -86,22 +88,22 @@ export default function CountingLineEditor({ camera }: Readonly<{ camera: Camera
         </Alert>
       ) : null}
       <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
-        <DuncitButton variant="outlined" disabled={!shown} onClick={() => setInside(otherVenueLineSide(inside, VENUE_LINE_SIDES))} data-testid="camera-line-swap">
+        <DuncitButton variant="outlined" startIcon={<SwapVertIcon />} disabled={!shown} onClick={() => setInside(otherVenueLineSide(inside, VENUE_LINE_SIDES))} data-testid="camera-line-swap">
           {t('venueSmartCameras.cameras.line.swap')}
         </DuncitButton>
         <DuncitButton variant="contained" disabled={!shown || action.busy} onClick={() => send(line)} data-testid="camera-line-save">
           {t('venueSmartCameras.common.save')}
         </DuncitButton>
         {camera.counting_line ? (
-          <DuncitButton color="error" disabled={action.busy} onClick={() => send(null)} data-testid="camera-line-remove">
+          <DuncitButton color="error" startIcon={<DeleteOutlineIcon />} disabled={action.busy} onClick={() => send(null)} data-testid="camera-line-remove">
             {t('venueSmartCameras.cameras.line.remove')}
           </DuncitButton>
         ) : null}
       </Stack>
       {camera.counting_line ? (
-        <Typography variant="body2" color="text.secondary" data-testid="camera-line-test-where">
+        <Alert severity="info" role="note" data-testid="camera-line-test-where">
           {t('venueSmartCameras.cameras.line.testWhere')}
-        </Typography>
+        </Alert>
       ) : null}
       {saved ? (
         <Alert severity="success" role="status" data-testid="camera-line-saved">

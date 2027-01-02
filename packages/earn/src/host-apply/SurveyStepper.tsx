@@ -100,7 +100,7 @@ export function SurveyStepper({
       <Stack direction="row" spacing={1.5} sx={{
         justifyContent: "space-between"
       }}>
-        <DuncitButton size="large" disabled={step === 0 || submitting} onClick={() => setStep((s) => Math.max(0, s - 1))} sx={{ flex: 1 }} data-testid="survey-back">{t('mweb.common.back')}</DuncitButton>
+        <DuncitButton variant="outlined" color="inherit" size="large" disabled={step === 0 || submitting} onClick={() => setStep((s) => Math.max(0, s - 1))} sx={{ flex: 1 }} data-testid="survey-back">{t('mweb.common.back')}</DuncitButton>
         {isLast ? (
           <DuncitButton variant="contained" size="large" onClick={submit} disabled={submitting} sx={{ flex: 1 }} data-testid="primary-action">{submitting ? 'Submitting…' : submitLabelText}</DuncitButton>
         ) : (

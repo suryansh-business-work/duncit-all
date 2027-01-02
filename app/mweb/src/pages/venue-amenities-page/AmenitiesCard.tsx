@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { Stack, Typography } from '@mui/material';
 import { ownOptionLimitsOf } from '@duncit/forms/schemas';
 import { fireAndForget, logs } from '@duncit/logs';
@@ -9,13 +9,7 @@ import StudioSearchField from '../studio-options/StudioSearchField';
 import type { LoadedSetup } from '../venue-setup-shared/VenueSetupBody';
 import SetupSaveBar from '../venue-setup-shared/SetupSaveBar';
 import { useSetupSave } from '../venue-setup-shared/useSetupSave';
-import AmenityGroup, { type AmenityGroupDef } from './AmenityGroup';
-
-interface AmenityValues {
-  amenities: string[];
-  facilities: string[];
-  security: string[];
-}
+import AmenityGroup, { type AmenityGroupDef, type AmenityValues } from './AmenityGroup';
 
 /**
  * Amenities & Security: the three chip lists from `venueRegistrationConfig`
@@ -58,14 +52,7 @@ export default function AmenitiesCard({ venue, config, save }: Readonly<LoadedSe
         }}
       />
       {groups.map((group) => (
-        <Controller
-          key={group.name}
-          control={form.control}
-          name={group.name}
-          render={({ field }) => (
-            <AmenityGroup group={group} value={field.value} onChange={field.onChange} search={search} limits={limits} />
-          )}
-        />
+        <AmenityGroup key={group.name} control={form.control} group={group} search={search} limits={limits} />
       ))}
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {t('partners.venueSetup.amenitiesFootnote')}

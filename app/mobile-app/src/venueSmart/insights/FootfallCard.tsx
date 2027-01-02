@@ -49,20 +49,25 @@ function FootfallFigures({ footfall }: Readonly<{ footfall: Footfall }>) {
     <YStack gap={12}>
       <XStack gap={8} flexWrap="wrap">
         <Figure
+          plain
+          centered
           testID="venue-smart-footfall-in"
           label={t('venueSmartCameras.insights.footfall.in')}
           value={footfall.total_in}
         />
         <Figure
+          plain
+          centered
           testID="venue-smart-footfall-out"
           label={t('venueSmartCameras.insights.footfall.out')}
           value={footfall.total_out}
         />
         <Figure
+          plain
+          centered
           testID="venue-smart-footfall-inside"
           label={t('venueSmartCameras.insights.footfall.insideNow')}
           value={footfall.inside_now}
-          strong
         />
       </XStack>
       <Text testID="venue-smart-footfall-peak" fontSize={14} color="$color">

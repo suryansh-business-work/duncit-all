@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { PinnedActions } from '@/components/PinnedActions';
@@ -11,9 +11,9 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import { PinDialog } from './PinDialog';
-import { SectionTitle } from './PosBits';
 import { PosStates } from './PosStates';
 import { VsPosStaffDocument } from './queries';
+import { SettingsRow } from './SettingsRow';
 import { StaffDialog } from './StaffDialog';
 import { usePosLoad } from './usePosLoad';
 import { usePosRequest } from './usePosRequest';
@@ -25,6 +25,24 @@ function pinState(t: (key: string) => string, person: Person) {
   if (!person.active) return t('venueSmartPos.staff.off');
   if (person.pin_locked_until) return t('venueSmartPos.staff.locked');
   return t(person.pin_set ? 'venueSmartPos.staff.pinSet' : 'venueSmartPos.staff.noPin');
+}
+
+/** A person's first letter on the soft disc, in place of a picture. */
+function Initial({ name }: Readonly<{ name: string }>) {
+  return (
+    <YStack
+      width={40}
+      height={40}
+      borderRadius={999}
+      backgroundColor="$soft"
+      alignItems="center"
+      justifyContent="center"
+    >
+      <Text fontSize={16} fontWeight="700" color="$accent" aria-hidden>
+        {name.charAt(0).toUpperCase()}
+      </Text>
+    </YStack>
+  );
 }
 
 /** The counter and kitchen people: tap one to change them, set a PIN, or add someone. */
@@ -46,38 +64,30 @@ export function StaffSection({ venueId }: Readonly<{ venueId: string }>) {
   };
   return (
     <YStack gap={8}>
-      <SectionTitle>{t('venueSmartPos.staff.heading')}</SectionTitle>
       <Text fontSize={13} color="$muted">
         {t('venueSmartPos.staff.hint')}
       </Text>
       <PosStates load={staff} testID="pos-settings-staff">
         {(people) => (
           <YStack gap={8}>
-            {people.map((person) => (
-              <SurfaceCard
-                key={person.id}
-                testID={`pos-settings-staff-${person.id}`}
-                role="button"
-                aria-label={t('venueSmartPos.staff.editLabel', { vars: { name: person.name } })}
-                tabIndex={0}
-                onPress={() => setEditing(person)}
-                opacity={person.active ? 1 : 0.6}
-              >
-                <XStack justifyContent="space-between" alignItems="center" gap={8}>
-                  <YStack flex={1}>
-                    <Text fontSize={16} fontWeight="700" color="$color">
-                      {person.name}
-                    </Text>
-                    <Text fontSize={13} color="$muted">
-                      {t(`venueSmartPos.role.${person.role}`)}
-                    </Text>
-                  </YStack>
-                  <Text fontSize={13} fontWeight="600" color="$muted">
-                    {pinState(t, person)}
-                  </Text>
-                </XStack>
+            {people.length === 0 ? null : (
+              <SurfaceCard padding={0} overflow="hidden">
+                {people.map((person, index) => (
+                  <SettingsRow
+                    key={person.id}
+                    testID={`pos-settings-staff-${person.id}`}
+                    label={t('venueSmartPos.staff.editLabel', { vars: { name: person.name } })}
+                    onPress={() => setEditing(person)}
+                    leading={<Initial name={person.name} />}
+                    title={person.name}
+                    subtitle={t(`venueSmartPos.role.${person.role}`)}
+                    badge={pinState(t, person)}
+                    dimmed={!person.active}
+                    first={index === 0}
+                  />
+                ))}
               </SurfaceCard>
-            ))}
+            )}
             <PinnedActions>
               <DuncitButton
                 testID="pos-settings-add-staff"

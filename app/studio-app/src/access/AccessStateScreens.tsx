@@ -51,6 +51,7 @@ export function AccessErrorScreen() {
       <DuncitButton
         testID="studio-gate-retry"
         label={t('studioApp.gate.retry')}
+        size="lg"
         onPress={recheck}
       />
       <SignOutButton />

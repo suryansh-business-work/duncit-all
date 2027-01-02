@@ -41,7 +41,7 @@ export default function CameraManage({ camera }: Readonly<{ camera: CameraDetail
         <Stack spacing={1.5}>
           <CameraNameForm key={camera.name} name={camera.name} busy={action.busy} onSubmit={rename} />
           {isVenueNetworkCameraKind(camera.kind) ? <CameraAddressForm key={JSON.stringify(camera.network)} camera={camera} busy={action.busy} onSubmit={readdress} /> : null}
-          <DuncitButton color="error" startIcon={<DeleteOutlineIcon />} disabled={action.busy} onClick={askDelete} sx={{ alignSelf: 'flex-start' }} data-testid="camera-delete">
+          <DuncitButton variant="outlined" color="error" startIcon={<DeleteOutlineIcon />} disabled={action.busy} onClick={askDelete} data-testid="camera-delete">
             {t('venueSmartCameras.cameras.detail.delete')}
           </DuncitButton>
           {action.error ? (

@@ -3,6 +3,7 @@ import { Card, CardContent, Stack, Typography } from '@mui/material';
 import { useFloorCopy } from '../common/copy';
 import { useReread } from '../common/host';
 import LoadState from '../common/LoadState';
+import { reportFiguresSx } from '../common/phone';
 import Figure from './Figure';
 import { WEB_FLOOR_STATS, type FloorStats } from './insights.documents';
 import { floorVars, type InsightWindow } from './insightWindow';
@@ -15,7 +16,7 @@ function FloorFigures({ stats }: Readonly<{ stats: FloorStats }>) {
       ? t('venueSmartCameras.insights.floor.minutes', { vars: { count: minutes } })
       : t('venueSmartCameras.insights.floor.noStays');
   return (
-    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
+    <Stack direction="row" sx={[{ flexWrap: 'wrap', gap: 1 }, reportFiguresSx]}>
       <Figure
         testId="floor-in-use"
         label={t('venueSmartCameras.insights.floor.inUse')}

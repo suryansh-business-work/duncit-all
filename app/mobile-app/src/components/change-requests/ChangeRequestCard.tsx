@@ -33,6 +33,8 @@ interface Props {
   /** Already formatted in the admin's date/time settings by the section. */
   when: string;
   filedOn: string;
+  /** The slot a venue was offered, already formatted. */
+  slot?: string;
   testID: string;
   busy: boolean;
   /** Set on the "waiting on you" list. */
@@ -54,6 +56,7 @@ export function ChangeRequestCard({
   row,
   when,
   filedOn,
+  slot,
   testID,
   busy,
   onApprove,
@@ -110,6 +113,7 @@ export function ChangeRequestCard({
         {row.health_penalty > 0 ? (
           <Fact label={t('changeRequest.pointsDeducted')} value={`-${row.health_penalty}`} />
         ) : null}
+        {slot ? <Fact label={t('changeRequest.slot')} value={slot} /> : null}
       </XStack>
 
       <YStack gap={2}>

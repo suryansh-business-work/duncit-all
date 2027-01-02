@@ -1,4 +1,5 @@
 import { Stack, Typography } from '@mui/material';
+import { onPhone } from '../../common/phone';
 import Figure from '../../insights/Figure';
 import { useReputationCopy } from '../copy';
 import type { Dashboard } from '../reputation.documents';
@@ -16,7 +17,7 @@ export default function Counters({ links, complaints }: Readonly<Props>) {
   const most = Math.max(0, ...links.sources.map((source) => source.scans));
   return (
     <Stack spacing={2}>
-      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
+      <Stack direction="row" sx={[{ flexWrap: 'wrap', gap: 1 }, onPhone({ '& > *': { flex: '1 1 0', textAlign: 'center' } })]}>
         <Figure testId="reputation-scans" label={t('venueReputation.overview.scans')} value={links.scans} />
         <Figure testId="reputation-google-clicks" label={t('venueReputation.overview.googleClicks')} value={links.google_clicks} />
         <Figure testId="reputation-feedback-clicks" label={t('venueReputation.overview.feedbackClicks')} value={links.feedback_clicks} />

@@ -64,11 +64,11 @@ export default function WarehouseForm({ defaultValues, busy, apiError = null, on
         hint={t('partners.warehouses.addressHint')}
       />
       <RhfTextField control={control} name="address_line2" label={t('partners.common.addressLine2')} />
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+      <Stack direction="row" spacing={2}>
         <RhfTextField control={control} name="city" label={t('partners.common.city')} required />
         <RhfTextField control={control} name="state" label={t('partners.ecommBrandPage.state')} required />
       </Stack>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+      <Stack direction="row" spacing={2}>
         <RhfTextField
           control={control}
           name="pincode"

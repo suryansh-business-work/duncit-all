@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import { PickupOwnerKind } from '@/generated/graphql/graphql';
 import {
@@ -115,6 +115,19 @@ describe('BrandWarehousesScreen — managing pickup addresses', () => {
     );
     expect(screen.getByTestId('pickup-primary-w1')).toHaveProp('aria-disabled', true);
     expect(screen.getByTestId('pickup-primary-w3')).toHaveProp('aria-disabled', true);
+  });
+
+  it('pairs City with State and Pincode with Country on one line each', async () => {
+    renderWithProviders(<BrandWarehousesScreen />);
+    fireEvent.press(await screen.findByTestId('brand-warehouses-add'));
+    for (const [row, fields] of [
+      ['warehouse-form-city-state', ['city', 'state']],
+      ['warehouse-form-pincode-country', ['pincode', 'country']],
+    ] as const) {
+      const line = screen.getByTestId(row);
+      expect(line).toHaveStyle({ flexDirection: 'row' });
+      fields.forEach((field) => expect(within(line).getByTestId(`field-${field}`)).toBeTruthy());
+    }
   });
 
   it('adds a pickup address with the ShipRocket rules, and says it was saved', async () => {

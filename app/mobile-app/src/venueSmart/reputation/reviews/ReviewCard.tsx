@@ -11,7 +11,7 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 
 import { useVenueSmartAction } from '../../devices/useVenueSmartAction';
 import { VenueSmartReputationDeleteReplyDocument } from '../mutations';
-import { HelpLine } from '../parts';
+import { HelpLine, Stars } from '../parts';
 import type { GoogleReview } from '../useReputation';
 import { ReplyDialog } from './ReplyDialog';
 import type { ReplyAi } from './ReviewList';
@@ -32,7 +32,6 @@ export function ReviewCard({ venueId, review, ai, onChanged }: Readonly<Props>) 
   const action = useVenueSmartAction('deleteGoogleReply', t('venueReputation.common.failed'));
   const testID = `reputation-review-${review.name}`;
   const reviewer = review.reviewer || t('venueReputation.reviews.anonymous');
-  const stars = t('venueReputation.common.stars', { vars: { count: review.rating } });
   const writeLabel = t(
     review.reply ? 'venueReputation.reviews.edit' : 'venueReputation.reviews.write',
   );
@@ -52,18 +51,16 @@ export function ReviewCard({ venueId, review, ai, onChanged }: Readonly<Props>) 
 
   return (
     <SurfaceCard testID={testID} gap={8}>
-      <XStack justifyContent="space-between" gap={8}>
+      <XStack alignItems="center" justifyContent="space-between" gap={8}>
         <Text flexShrink={1} fontSize={15} fontWeight="600" color="$color">
           {reviewer}
         </Text>
-        <Text fontSize={13} color="$muted">
-          {fmt.formatDate(review.created_at)}
-        </Text>
+        <Stars count={review.rating} />
       </XStack>
-      <Text fontSize={14} fontWeight="600" color="$accent">
-        {stars}
+      <Text fontSize={13} color="$muted">
+        {fmt.formatDate(review.created_at)}
       </Text>
-      <Text fontSize={14} color={review.comment ? '$color' : '$muted'}>
+      <Text fontSize={14} fontWeight="600" color={review.comment ? '$color' : '$muted'}>
         {review.comment || t('venueReputation.reviews.noComment')}
       </Text>
       {review.reply ? (
@@ -85,12 +82,13 @@ export function ReviewCard({ venueId, review, ai, onChanged }: Readonly<Props>) 
       {review.reply_pending ? (
         <HelpLine testID={`${testID}-pending`} text={t('venueReputation.reviews.pending')} />
       ) : null}
-      <XStack flexWrap="wrap" gap={8}>
+      <YStack gap={8}>
         <DuncitButton
           testID={`${testID}-write`}
           label={writeLabel}
-          variant="outline"
-          size="sm"
+          variant="soft"
+          tone="neutral"
+          fullWidth
           accessibilityLabel={`${writeLabel}: ${reviewer}`}
           onPress={() => setDialog('reply')}
         />
@@ -98,13 +96,13 @@ export function ReviewCard({ venueId, review, ai, onChanged }: Readonly<Props>) 
           <DuncitButton
             testID={`${testID}-delete`}
             label={t('venueReputation.reviews.deleteReply')}
-            variant="soft"
-            tone="danger"
-            size="sm"
+            variant="outline"
+            tone="neutral"
+            fullWidth
             onPress={() => setDialog('delete')}
           />
         ) : null}
-      </XStack>
+      </YStack>
       <ReplyDialog
         open={dialog === 'reply'}
         venueId={venueId}

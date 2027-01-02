@@ -8,20 +8,18 @@ interface Props {
   testID: string;
   label: string;
   selected: boolean;
-  /** Multi-select questions draw a tick box; single-select ones a radio. */
+  /** Multi-select questions are read as tick boxes; single-select ones as radios. */
   multi: boolean;
   onPress: () => void;
 }
 
 /**
- * One MCQ answer: a real checkbox / radio glyph (never a UTF "●"), the option
- * in ink, green once chosen — the same two controls mWeb's
- * SurveyQuestionField renders with MUI.
+ * One MCQ answer as its own card: the option in ink, the chosen one outlined
+ * in the brand colour with a green check. Read as a checkbox or a radio, the
+ * two controls mWeb's SurveyQuestionField renders with MUI.
  */
 export function SurveyOption({ testID, label, selected, multi, onPress }: Readonly<Props>) {
-  const { accent, muted } = useThemeColors();
-  const onIcon = multi ? 'check-box' : 'radio-button-checked';
-  const offIcon = multi ? 'check-box-outline-blank' : 'radio-button-unchecked';
+  const { success } = useThemeColors();
 
   return (
     <XStack
@@ -31,19 +29,23 @@ export function SurveyOption({ testID, label, selected, multi, onPress }: Readon
       aria-label={label}
       tabIndex={0}
       onPress={onPress}
-      minHeight={44}
+      minHeight={52}
       alignItems="center"
       gap={8}
+      paddingHorizontal={16}
+      paddingVertical={12}
+      borderRadius={16}
+      borderWidth={2}
+      borderColor={selected ? '$primary' : '$borderColor'}
+      backgroundColor="$surface"
       pressStyle={PRESS_STYLE.row}
     >
-      <MaterialIcons
-        name={selected ? onIcon : offIcon}
-        size={22}
-        color={selected ? accent : muted}
-      />
-      <Text flex={1} fontSize={14} color="$color">
+      <Text flex={1} fontSize={14} fontWeight="600" color="$color">
         {label}
       </Text>
+      {selected ? (
+        <MaterialIcons name="check-circle" size={22} color={success} aria-hidden />
+      ) : null}
     </XStack>
   );
 }

@@ -28,6 +28,7 @@ describe('Duncit feedback: what each guest said', () => {
     expect(card).toHaveTextContent('Slow service');
     expect(card).toHaveTextContent('parking');
     expect(card).toHaveTextContent('Happy to be contacted');
+    expect(within(card).getByTestId('reputation-feedback-flag')).toHaveTextContent('Complaint');
     const complaint = within(card).getByTestId('reputation-complaint');
     expect(complaint).toHaveTextContent('Open');
     const notes = within(complaint).getByTestId('reputation-complaint-notes');
@@ -50,6 +51,7 @@ describe('Duncit feedback: what each guest said', () => {
     expect(card).not.toHaveTextContent('2026');
     expect(card).not.toHaveTextContent('Service');
     expect(card).toHaveTextContent('Did not ask to be contacted');
+    expect(within(card).queryByTestId('reputation-feedback-flag')).toBeNull();
     expect(within(card).queryByTestId('reputation-complaint')).toBeNull();
   });
 

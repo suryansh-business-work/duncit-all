@@ -6,6 +6,15 @@ import { devicesAnswer } from '../devices/deviceFixtures';
 import { camera } from './cameraFixtures';
 import { list, mountCameras as mount, next, openAdd, phone, processor, row, without } from './camerasMount';
 
+/** The list's own rule, at any width, for every row after the first. */
+const rowHairline = (list: HTMLElement) => {
+  const doubled = Array.from(list.classList, (name) => `.${name}.${name}>*+*`);
+  const rules = Array.from(document.styleSheets).flatMap((sheet) => Array.from(sheet.cssRules));
+  return rules
+    .filter((rule): rule is CSSStyleRule => rule instanceof CSSStyleRule)
+    .find((rule) => doubled.includes(rule.selectorText.replaceAll(' ', '')))?.style;
+};
+
 describe('Cameras tool: the list', () => {
   it('shows the calm notice while no camera kind is on', async () => {
     mount({ flags: without(VENUE_SMART_FLAGS.PHONE_CAMERAS, VENUE_SMART_FLAGS.NETWORK_CAMERAS) });
@@ -31,9 +40,9 @@ describe('Cameras tool: the list', () => {
     expect(screen.getByTestId('camera-cam-2')).toHaveTextContent('Tables · Another phone');
     expect(screen.getByTestId('camera-cam-2')).toHaveTextContent('Video lost');
     expect(screen.getByTestId('camera-cam-3')).toHaveTextContent('Not counting yet');
-    // A hairline between the rows, none above the first.
-    expect(getComputedStyle(screen.getByTestId('camera-cam-2')).borderTopWidth).toBe('1px');
-    expect(getComputedStyle(screen.getByTestId('camera-cam-1')).borderTopWidth).not.toBe('1px');
+    // A hairline between the rows, none above the first. A browser lets the list's doubled class outrank
+    // the button's own `border: 0`; jsdom does not, so read the list's rule itself.
+    expect(rowHairline(screen.getByTestId('cameras-list'))?.borderTopWidth).toBe('1px');
     fireEvent.click(screen.getByTestId('camera-cam-2'));
     expect(host.onNavigate).toHaveBeenCalledWith({ to: 'camera', id: 'cam-2' });
   });

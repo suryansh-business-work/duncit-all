@@ -97,11 +97,11 @@ describe('the queue and its readers', () => {
     const id = await seedPod(hostId);
     await decideHostVenueReview(id, { approve: false, reasons: ['NOT_FOUND'] }, reviewer);
     const pod = await PodModel.findById(id).lean();
-    const mine = hostVenueResolvers.Pod.host_venue(pod as never, makeContext({ id: hostId }));
+    const mine = hostVenueResolvers.Pod.host_venue(pod as never, {}, makeContext({ id: hostId }));
     expect(mine).toMatchObject({ review_status: 'REJECTED', commission_pct: 18, closed: false });
     expect(mine?.rejection_reason).toBeTruthy();
-    const other = hostVenueResolvers.Pod.host_venue(pod as never, makeContext({}));
+    const other = hostVenueResolvers.Pod.host_venue(pod as never, {}, makeContext({}));
     expect(other).toMatchObject({ rejection_reason: null, commission_pct: null });
-    expect(hostVenueResolvers.Pod.host_venue({}, makeContext(null))).toBeNull();
+    expect(hostVenueResolvers.Pod.host_venue({}, {}, makeContext(null))).toBeNull();
   });
 });

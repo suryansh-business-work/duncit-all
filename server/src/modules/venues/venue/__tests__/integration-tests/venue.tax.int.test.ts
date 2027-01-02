@@ -80,7 +80,8 @@ describe('admin create and update', () => {
     const made = await create({ gstin: GSTIN, tax_profile: hotel });
     expect(made.tax_profile).toMatchObject(hotel);
     const edit = (step2: Record<string, unknown>) =>
-      venueService.adminUpdate(made.id, { step1: {}, step2, step3, actorId: owner });
+      // Step 1 is always sent whole by the console: an edit names the venue's location again.
+      venueService.adminUpdate(made.id, { step1: { city: 'Pune' }, step2, step3, actorId: owner });
     expect((await edit({})).tax_profile).toMatchObject(hotel);
     const changed = await edit({ tax_profile: { registration: 'COMPOSITION', category: 'RESTAURANT' } });
     expect(changed.tax_profile).toMatchObject({ registration: 'COMPOSITION', category: 'RESTAURANT', room_tariff: null });

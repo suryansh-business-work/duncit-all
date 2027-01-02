@@ -59,7 +59,8 @@ describe('The venue’s view of a rental', () => {
     tableControls.rows = [makeRentalRow({ status: 'BOOKED', refund_state: 'AWAITING_RETURN' })];
     mountVenue([]);
     expect(await screen.findByRole('button', { name: 'Mark Racket' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Open the rental of Racket' })).toBeInTheDocument();
+    // Beside Mark the button is the short, worded one; its name still says which item.
+    expect(screen.getByRole('button', { name: 'Open, Racket' })).toBeInTheDocument();
   });
 });
 

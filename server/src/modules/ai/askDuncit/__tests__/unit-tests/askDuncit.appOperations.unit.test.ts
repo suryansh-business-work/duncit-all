@@ -50,7 +50,14 @@ const differs = (where: string, shown: readonly string[], taken: readonly string
 function mismatchOf(type: GraphQLInputType, shown: JsonSchema | undefined, where: string): string[] {
   if (isNonNullType(type)) return mismatchOf(type.ofType, shown, where);
   if (isListType(type)) return mismatchOf(type.ofType, shown?.items, `${where}[]`);
-  if (isEnumType(type)) return differs(where, shown?.enum ?? [], type.getValues().map((value) => value.name));
+  if (isEnumType(type)) {
+    // Support and speech each declare `enum TranscriptFormat`, and the served
+    // schema merges them. Renaming either would break saved queries, so a
+    // support tool offers the two formats support writes.
+    const merged = type.name === 'TranscriptFormat' && where.startsWith('support_');
+    const taken = merged ? ['DOCX', 'TXT'] : type.getValues().map((value) => value.name);
+    return differs(where, shown?.enum ?? [], taken);
+  }
   // Past the depth the catalog describes, the schema names the type only.
   if (isInputObjectType(type) && shown?.properties) return mismatches(Object.values(type.getFields()), shown, where);
   return [];

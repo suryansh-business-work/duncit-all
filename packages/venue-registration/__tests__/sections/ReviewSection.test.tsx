@@ -213,8 +213,8 @@ describe('ReviewSection', () => {
   it('marks every unanswered row with a dash and skips the category lookups it cannot make', () => {
     mountSection((form) => <ReviewSection form={form} />, {}, { mocks: categoryMocks });
 
-    // Name, type, category, address, capacity, documents, GSTIN, PAN, owner,
-    // email, phone, payout method, holder and payout details are all empty.
-    expect(screen.getAllByText('—')).toHaveLength(14);
+    // Name, type, category, address, capacity, documents, GSTIN, tax category,
+    // PAN, owner, email, phone, payout method, holder and payout details are all empty.
+    expect(screen.getAllByText('—')).toHaveLength(15);
   });
 });

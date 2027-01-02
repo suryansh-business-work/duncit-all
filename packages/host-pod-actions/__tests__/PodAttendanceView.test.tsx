@@ -668,7 +668,7 @@ describe('PodAttendanceView, calm', () => {
     );
 
   it('puts the count, the payout rule and the deadline in one card above the scanner', async () => {
-    mountCalm({ complete_deadline: '2026-08-31T14:00:00.000Z' });
+    mountCalm({ lock: 'OPEN', complete_deadline: '2026-08-31T14:00:00.000Z' });
     await settle();
 
     const card = await screen.findByTestId('attendance-summary');

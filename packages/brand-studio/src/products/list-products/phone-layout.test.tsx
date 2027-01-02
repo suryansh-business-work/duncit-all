@@ -52,7 +52,7 @@ describe('the app layout of the listing wizard', () => {
   });
 
   it('leads the preview with the first variant image', () => {
-    const variants = [{ option_label: 'Chicken', image_urls: ['https://img.example.test/a.jpg'] }];
+    const variants = [{ option_label: 'Chicken', option_values: [], image_urls: ['https://img.example.test/a.jpg'] }];
     renderPhoneStep(5, { variants: variants as ProductListingValues['variants'] });
     expect(screen.getByTestId('preview-hero').getAttribute('src')).toBe('https://img.example.test/a.jpg');
     expect(getComputedStyle(screen.getByTestId('preview-hero')).borderRadius).toBe('4px');

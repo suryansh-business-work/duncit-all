@@ -482,7 +482,8 @@ export const ecommBrandService = {
         });
       }
     } else {
-      brand = await EcommBrandModel.create({ owner_user_id: new Types.ObjectId(userId) });
+      // Saved once, after the input is accepted: a refused field leaves no empty draft behind.
+      brand = new EcommBrandModel({ owner_user_id: new Types.ObjectId(userId) });
     }
     applyInput(brand, input);
     if (brand.status === 'REJECTED') brand.status = 'DRAFT';

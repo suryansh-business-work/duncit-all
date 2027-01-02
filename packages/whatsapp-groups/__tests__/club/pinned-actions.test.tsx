@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { screen, within } from '@testing-library/react';
 import { PinnedActionProvider } from '@duncit/ui/pinned-action';
 import { renderWithProviders } from '../testkit';
 import PreviewCard from '../../src/club/PreviewCard';
 import { FollowerMessageCard } from '../../src/club/follower-message';
+
+// Sending asks first; the app shell provides that dialog, which is not under test here.
+vi.mock('@duncit/dialogs', async (io) => ({ ...(await io<typeof import('@duncit/dialogs')>()), useConfirm: () => vi.fn() }));
 
 const Bar = ({ children, testId }: Readonly<{ children: ReactNode; testId: string }>) => <div data-testid={testId}>{children}</div>;
 

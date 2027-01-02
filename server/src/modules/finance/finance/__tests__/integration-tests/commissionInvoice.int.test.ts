@@ -2,6 +2,7 @@ jest.mock('@services/email/email.service', () => ({ sendEmail: jest.fn().mockRes
 
 import { Types } from 'mongoose';
 import type { GraphQLContext } from '@context';
+import { FINANCE_READER } from '@middleware/rbac';
 import { logs } from '@observability/log';
 import { useReplicaSet } from '@test/replica-set';
 import { capturePdfText } from '@test/pdf-text';
@@ -377,7 +378,7 @@ describe('downloading the commission invoice', () => {
       actor_id: String(seller._id),
     });
     await expect(download(releaseId)).resolves.toMatchObject({ mime: 'application/pdf' });
-    await expect(download(releaseId, as(['FINANCE_READER']))).resolves.toMatchObject({ mime: 'application/pdf' });
+    await expect(download(releaseId, as([FINANCE_READER]))).resolves.toMatchObject({ mime: 'application/pdf' });
   });
 
   it('shows IGST to a seller in another state, and names the currency the font cannot draw', async () => {

@@ -190,6 +190,8 @@ describe('REGISTRATION_CONFIG', () => {
       // The doc types the GST and PAN toggles upload against.
       'gstin_doc_type',
       'pan_doc_type',
+      // The food GST rates a venue's tax category is explained with.
+      'tax_rates',
       'capacity_item_limit',
       // How many categories a venue may have — never a number written in the client.
       'category_limit',

@@ -98,8 +98,10 @@ describe('productListingSchema', () => {
     expect(messages(blank)).toMatch(/enter the variant stock/i);
   });
 
-  it('requires a tax slab between 0 and 28 percent', () => {
-    expect(productListingSchema.safeParse({ ...validListing, tax_percent: 29 }).success).toBe(false);
+  // The ceiling is 50 so the 40% GST slab can be picked.
+  it('requires a tax slab between 0 and 50 percent', () => {
+    expect(productListingSchema.safeParse({ ...validListing, tax_percent: 51 }).success).toBe(false);
+    expect(productListingSchema.safeParse({ ...validListing, tax_percent: 40 }).success).toBe(true);
     expect(productListingSchema.safeParse({ ...validListing, tax_percent: -1 }).success).toBe(false);
     expect(productListingSchema.safeParse({ ...validListing, tax_percent: 0 }).success).toBe(true);
   });

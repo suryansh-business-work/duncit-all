@@ -150,7 +150,7 @@ describe('WalletPage', () => {
 
   it('disables Withdraw on a zero balance', async () => {
     renderWallet([walletMock({ balance: 0 })]);
-    expect(await screen.findByTestId('wallet-balance')).toHaveTextContent('₹0.00');
+    expect((await screen.findByTestId('wallet-balance')).textContent).toContain('₹0.00');
     expect(screen.getByRole('button', { name: 'Withdraw' }).hasAttribute('disabled')).toBe(true);
   });
 
@@ -162,7 +162,7 @@ describe('WalletPage', () => {
 
   it('says nothing about a minimum when the wallet has none', async () => {
     renderWallet([walletMock({ balance: 0, min_withdrawal_amount: 0, can_withdraw: false } as never)]);
-    expect(await screen.findByTestId('wallet-balance')).toHaveTextContent('₹0.00');
+    expect((await screen.findByTestId('wallet-balance')).textContent).toContain('₹0.00');
     expect(screen.queryByText(/You can withdraw once/)).toBeNull();
   });
 
@@ -423,7 +423,7 @@ describe('WalletPage', () => {
         },
       },
     ]);
-    expect(await screen.findByTestId('wallet-balance')).toHaveTextContent('₹0.00');
+    expect((await screen.findByTestId('wallet-balance')).textContent).toContain('₹0.00');
     expect(screen.getByRole('button', { name: 'Withdraw' }).hasAttribute('disabled')).toBe(true);
   });
 });

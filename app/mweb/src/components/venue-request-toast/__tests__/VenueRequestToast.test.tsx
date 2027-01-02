@@ -130,16 +130,18 @@ describe('VenueRequestToast', () => {
     expect(screen.getByRole('timer')).toHaveTextContent('0:01:30');
     expect(screen.getByRole('timer')).toHaveAttribute('data-urgent', 'true');
 
-    fireEvent.click(main());
-    expect(main()).toHaveAttribute('aria-expanded', 'true');
+    // The open list's rows are buttons named "View details of…" too, so hold on to the header's own.
+    const head = main();
+    fireEvent.click(head);
+    expect(head).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getAllByRole('timer')).toHaveLength(3);
     expect(listVar()).not.toBe('');
-    fireEvent.keyDown(main(), { key: 'Tab' });
-    fireEvent.keyDown(main(), { key: 'Escape' });
+    fireEvent.keyDown(head, { key: 'Tab' });
+    fireEvent.keyDown(head, { key: 'Escape' });
     expect(screen.queryByRole('list', { name: 'Waiting booking requests' })).not.toBeInTheDocument();
     expect(listVar()).toBe('');
 
-    fireEvent.click(main());
+    fireEvent.click(head);
     fireEvent.click(screen.getByRole('button', { name: 'View details of Pod a at Venue a' }));
     expect(screen.getByTestId('where')).toHaveTextContent('/venue-chat/pod-a');
     expect(screen.queryByRole('list', { name: 'Waiting booking requests' })).not.toBeInTheDocument();

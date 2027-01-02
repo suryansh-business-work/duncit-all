@@ -81,6 +81,8 @@ const pod = (id: string, extra: Partial<HostPodsPageRow> = {}) => ({
   venue_approval_status: null,
   venue_offer_status: null,
   venue_decline_reason: null,
+  // Asked for by the page query; a row without it never reaches the cache that Show more appends to.
+  host_venue: null,
   is_active: true,
   completed_at: null,
   created_at: '2026-12-01T10:00:00.000Z',

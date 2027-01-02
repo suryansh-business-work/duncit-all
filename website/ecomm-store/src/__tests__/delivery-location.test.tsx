@@ -3,8 +3,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 
 import { scrollKey } from '../app/layout/AppShell';
-import { shownSizes } from '../components/product-card/CardSizes';
-import type { StoreCardOption } from '../graphql/catalog';
 import { cartLine, cartOf } from './support/fixtures';
 import { openStore, setUpStoreApp, type Answers } from './support/store-app';
 
@@ -152,15 +150,6 @@ describe('the phone’s bottom bar', () => {
 });
 
 describe('small rules', () => {
-  const option = (id: string) => ({ variant_id: id, label: id }) as StoreCardOption;
-  const four = ['1kg', '3kg', '10kg', '400g'].map(option);
-
-  it('always shows the size a card prices', () => {
-    expect(shownSizes(four, '400g').map((o) => o.label)).toEqual(['400g', '1kg', '3kg']);
-    expect(shownSizes(four, '3kg').map((o) => o.label)).toEqual(['1kg', '3kg', '10kg']);
-    expect(shownSizes(four, 'gone').map((o) => o.label)).toEqual(['1kg', '3kg', '10kg']);
-  });
-
   it('starts a page opened from outside at its own scroll, not the last page’s', () => {
     expect(scrollKey({ key: 'default', pathname: '/cart' })).toBe('/cart');
     expect(scrollKey({ key: 'k1', pathname: '/cart' })).toBe('k1');

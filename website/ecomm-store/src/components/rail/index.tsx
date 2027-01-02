@@ -30,6 +30,7 @@ interface RailProps {
   subtitle?: string;
   /** "View all" target; omitted hides the link. */
   viewAll?: string;
+  viewAllLabel?: string;
   /** A button beside the heading. */
   actions?: ReactNode;
   /** Between the heading and the row: a rail's tabs. */
@@ -45,7 +46,7 @@ interface RailProps {
  * title on a desktop that switch off at either end and hide when everything
  * fits. The arrows scroll instantly for someone who asked for reduced motion.
  */
-export function Rail({ title, subtitle, viewAll, actions, tabs, cardWidth, gap = { xs: '14px', md: '20px' }, items }: Readonly<RailProps>) {
+export function Rail({ title, subtitle, viewAll, viewAllLabel, actions, tabs, cardWidth, gap = { xs: '14px', md: '20px' }, items }: Readonly<RailProps>) {
   const { t } = useStoreT();
   const { track, edges, measure, scroll } = useRail(items.length);
   const fits = edges.start && edges.end;
@@ -61,7 +62,7 @@ export function Rail({ title, subtitle, viewAll, actions, tabs, cardWidth, gap =
   );
   return (
     <Box component="section" aria-label={title}>
-      <SectionHeading title={title} subtitle={subtitle} viewAll={viewAll} actions={actions || arrows ? <>{actions}{arrows}</> : null} />
+      <SectionHeading title={title} subtitle={subtitle} viewAll={viewAll} viewAllLabel={viewAllLabel} actions={actions || arrows ? <>{actions}{arrows}</> : null} />
       {tabs}
       <Stack ref={track} component="ul" direction="row" aria-label={title} tabIndex={0} onScroll={measure} sx={{ ...TRACK_SX, gap }}>
         {items.map(({ key, node }) => (

@@ -25,6 +25,12 @@ const FORM_SX = {
   '& input::placeholder': { color: T.subtle, opacity: 1 },
 } as const;
 
+/** The desktop header's slim cream pill. */
+const COMPACT_SX = {
+  ...FORM_SX,
+  '& .MuiAutocomplete-inputRoot.MuiOutlinedInput-root': { height: 44, minHeight: 44, py: 0, pl: '36px', borderRadius: `${T.radius.pill}px`, backgroundColor: T.brandTint, fontSize: '0.875rem' },
+} as const;
+
 function toOptions(found: StoreSuggest | undefined, q: string, searchLabel: string): SuggestOption[] {
   if (!q) return [];
   const query: SuggestOption = { kind: 'query', id: `q:${q}`, label: searchLabel, to: paths.search(q) };
@@ -47,10 +53,13 @@ interface SearchFormProps {
   /** Called after navigating away (the mobile drawer closes itself). */
   onDone?: () => void;
   id: string;
+  compact?: boolean;
+  /** Put the cursor in the field as it appears (the search a header icon opens). */
+  autoFocus?: boolean;
 }
 
 /** Store search with a debounced type-ahead of products, aisles and brands. */
-export function SearchForm({ onDone, id }: Readonly<SearchFormProps>) {
+export function SearchForm({ onDone, id, compact = false, autoFocus = false }: Readonly<SearchFormProps>) {
   const { t } = useStoreT();
   const navigate = useNavigate();
   const { control, handleSubmit, watch, reset } = useForm<SearchValues>({
@@ -79,7 +88,7 @@ export function SearchForm({ onDone, id }: Readonly<SearchFormProps>) {
   });
 
   return (
-    <Box component="form" role="search" onSubmit={submit} sx={FORM_SX} noValidate>
+    <Box component="form" role="search" onSubmit={submit} sx={compact ? COMPACT_SX : FORM_SX} noValidate>
       <Controller
         control={control}
         name="q"
@@ -101,6 +110,7 @@ export function SearchForm({ onDone, id }: Readonly<SearchFormProps>) {
             renderInput={(params) => (
               <TextField
                 {...params}
+                autoFocus={autoFocus}
                 placeholder={t('ecommStore.search.placeholder')}
                 slotProps={{
                   ...params.slotProps,
@@ -111,7 +121,7 @@ export function SearchForm({ onDone, id }: Readonly<SearchFormProps>) {
           />
         )}
       />
-      <SearchSubmit />
+      <SearchSubmit compact={compact} />
     </Box>
   );
 }

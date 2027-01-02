@@ -88,6 +88,7 @@ export const card = (id: string, over: Partial<StoreProductCard> = {}): StorePro
     is_bestseller: false,
     rating: 0,
     rating_count: 0,
+    short_description: '',
     offer_text: '',
     options: [],
     ...typed('StoreProductCard'),

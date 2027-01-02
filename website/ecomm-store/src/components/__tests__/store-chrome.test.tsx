@@ -191,7 +191,7 @@ describe('the header', () => {
   it('leads to the account once signed in, and remembers the pincode', async () => {
     localStorage.setItem('ecomm_pincode', '226010');
     await openStore('/contact', signInAs());
-    expect((await screen.findByRole('link', { name: 'Account' })).getAttribute('href')).toBe('/account');
+    expect(await screen.findByRole('button', { name: 'Account menu' })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: 'Deliver to 226010, change pincode' })).toHaveLength(2);
   });
 
@@ -259,18 +259,21 @@ describe('the footer', () => {
       }),
       ...withNavigation({ pages: [{ id: 'size-guide', title: 'Size guide', slug: 'size-guide', __typename: 'StorePageLink' }] }),
     });
-    const about = within(await footer().findByRole('region', { name: 'About' }));
+    const about = within(await footer().findByRole('navigation', { name: 'More from the store' }));
     expect((await about.findByRole('link', { name: 'care@duncit.com' })).getAttribute('href')).toBe('mailto:care@duncit.com');
     // Reached by email and tickets: a number left in the settings is not printed.
     expect(about.queryByText('+919000000000')).toBeNull();
-    expect(about.getByRole('link', { name: 'Pet care blog' }).getAttribute('href')).toBe('/blog');
+    const duncit = within(footer().getByRole('region', { name: 'Duncit' }));
+    expect(duncit.getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([['Pet pods', '/pet-pods'], ['Breeds', '/breeds'], ['Pet care blog', '/blog'], ['My account', '/account']]);
     const social = within(footer().getByRole('list', { name: 'Follow us' }));
     expect(social.getAllByRole('link').map((a) => [a.getAttribute('aria-label'), a.querySelector('svg')?.getAttribute('data-testid')])).toEqual([['Follow us on Instagram', 'InstagramIcon'], ['Follow us on Our forum', 'PublicRoundedIcon']]);
-    expect(within(footer().getByRole('region', { name: 'Pets' })).getAllByRole('link').map((a) => a.textContent)).toEqual(['Everything for Dogs', 'Breeds', 'Pet pods']);
+    expect(about.getByRole('link', { name: 'Everything for Dogs' })).toBeTruthy();
+    expect(about.getByRole('link', { name: 'Combos' }).getAttribute('href')).toBe('/combos');
     expect(about.getByRole('link', { name: 'Gift cards' }).getAttribute('href')).toBe('/pages/gifts');
     expect(about.getByRole('link', { name: /Blog/ }).textContent).toContain('opens in a new tab');
     expect((await footer().findByTestId('footer-page-size-guide')).getAttribute('href')).toBe('/pages/size-guide');
-    expect(within(footer().getByRole('region', { name: 'Shop' })).getAllByRole('link').map((a) => a.textContent)).toEqual(['Dog food', 'Dog accessories', 'Combos', 'Deals']);
+    expect(within(footer().getByRole('region', { name: 'Shop' })).getAllByRole('link').map((a) => a.textContent)).toEqual(['Dog food', 'Dog accessories', 'Deals & combos']);
+    expect(within(footer().getByRole('region', { name: 'Help' })).getAllByRole('link').map((a) => a.textContent)).toEqual(['Track an order', 'Returns & refunds', 'Shipping policy', 'Contact us']);
     expect(footer().getByRole('img', { name: 'UPI' })).toBeTruthy();
     expect(footer().queryByRole('img', { name: 'No mark' })).toBeNull();
   });
@@ -307,7 +310,7 @@ describe('the newsletter', () => {
   it('trusts a signed-in shopper, and repeats the server’s answer when it is no', async () => {
     const no = { subscribeNewsletter: { ok: false, message: 'Already on the list', __typename: 'NewsletterResult' } };
     const { user, form, asked, unmount } = await signUp(no, signInAs());
-    await screen.findByRole('link', { name: 'Account' });
+    await screen.findByRole('button', { name: 'Account menu' });
     await user.type(form.getByRole('textbox', { name: 'Email address' }), 'asha@example.com');
     expect(form.getAllByRole('textbox')).toHaveLength(1);
     await user.click(form.getByRole('button', { name: 'Subscribe' }));
@@ -315,7 +318,7 @@ describe('the newsletter', () => {
     expect(asked('EcommStoreSubscribeNewsletter')[0]).toEqual({ input: { email: 'asha@example.com', source: 'ECOMM_STORE' } });
     unmount();
     const failed = await signUp(() => { throw new Error('Mail is down'); }, signInAs());
-    await screen.findByRole('link', { name: 'Account' });
+    await screen.findByRole('button', { name: 'Account menu' });
     await failed.user.type(failed.form.getByRole('textbox', { name: 'Email address' }), 'asha@example.com');
     await failed.user.click(failed.form.getByRole('button', { name: 'Subscribe' }));
     expect(await failed.form.findByText('Mail is down')).toBeTruthy();
@@ -323,7 +326,7 @@ describe('the newsletter', () => {
 });
 
 describe('the phone’s bottom bar', () => {
-  const tabs = () => screen.queryByRole('navigation', { name: /^(?!Shop menu|Breadcrumb).+/ });
+  const tabs = () => screen.queryByRole('navigation', { name: /^(?!Shop menu|Breadcrumb|More from the store).+/ });
 
   it('marks where the shopper is, and stays out of checkout', async () => {
     const { unmount } = await openStore('/c/dog-food', { ...withSettings({ autoship_enabled: true }), EcommStoreCategory: { storeCategory: null } });

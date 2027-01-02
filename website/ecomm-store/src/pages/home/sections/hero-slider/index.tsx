@@ -9,7 +9,6 @@ import { CircleButton } from '../../../../components/CircleButton';
 import { useStoreT } from '../../../../i18n';
 import { paths } from '../../../../lib/paths';
 import { useSwipe } from '../../../../lib/useSwipe';
-import { CONTENT_SX, FULL_BLEED_SX } from '../../../../theme/layout';
 import { STORE_TOKENS as T } from '../../../../theme/tokens';
 import type { SectionProps } from '../types';
 import { CarouselTabs } from './CarouselTabs';
@@ -35,10 +34,10 @@ export function HeroSlider({ section }: Readonly<SectionProps>) {
       component="section"
       aria-roledescription={t('ecommStore.hero.carousel')}
       aria-label={section.title || t('ecommStore.hero.label')}
-      sx={FULL_BLEED_SX}
+      sx={{ mx: { xs: '-4px', md: 0 } }}
       {...carousel.bind}
     >
-      <Box sx={{ overflow: 'hidden', background: T.heroGradient }}>
+      <Box sx={{ overflow: 'hidden', background: T.heroGradient, borderRadius: { xs: `${T.radius.tile}px`, md: `${T.radius.hero}px` } }}>
         <Box
           id={regionId}
           aria-live={carousel.playing ? 'off' : 'polite'}
@@ -60,7 +59,7 @@ export function HeroSlider({ section }: Readonly<SectionProps>) {
         </Box>
       </Box>
       {total > 1 ? (
-        <Stack direction="row" sx={{ ...CONTENT_SX, alignItems: 'center', gap: { xs: '10px', md: '8px' }, pt: '16px' }}>
+        <Stack direction="row" sx={{ alignItems: 'center', gap: { xs: '10px', md: '8px' }, pt: '16px' }}>
           <CarouselTabs slides={slides} index={carousel.index} playing={carousel.playing} goTo={carousel.goTo} />
           {carousel.canAutoplay ? (
             <CircleButton aria-label={carousel.paused ? t('ecommStore.hero.play') : t('ecommStore.hero.pause')} onClick={carousel.togglePaused} sx={CONTROL_SX}>

@@ -11457,10 +11457,10 @@ importers:
       '@emotion/styled':
         specifier: ^11.14.1
         version: 11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1)
+      '@fontsource-variable/bricolage-grotesque':
+        specifier: 6.0.3
+        version: 6.0.3
       '@fontsource-variable/figtree':
-        specifier: ^6.0.0
-        version: 6.0.0
-      '@fontsource-variable/gabarito':
         specifier: ^6.0.0
         version: 6.0.0
       '@hookform/resolvers':
@@ -13129,11 +13129,11 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
+  '@fontsource-variable/bricolage-grotesque@6.0.3':
+    resolution: {integrity: sha512-vaPBb1TRsju5c9G6yrDN/ALR3qn3TTZYCl7SqBS0Z8kxi4Fok8N8UQWs6kPwExitAiYR+T6Mjz7RzxmQ2nUntg==}
+
   '@fontsource-variable/figtree@6.0.0':
     resolution: {integrity: sha512-fJjZUuNjKa3b/zyJzZC6+47M28sVtfJbaQjHziDSazPwhd+YpV9M967ygkPwVSvm6KHoZWBLG1aOruprrYh2Iw==}
-
-  '@fontsource-variable/gabarito@6.0.0':
-    resolution: {integrity: sha512-IN/BAAkPkBMyVUvlE+abc/rVHFctQQgOViJtjvDubX369nPmrybDFkXvW9r64W+aVgm+E8Xwr6l3HLo9U6+auA==}
 
   '@fontsource-variable/quicksand@5.3.0':
     resolution: {integrity: sha512-EMyoXnGC0uIbjyHDB01MTJoQuODsMo7Q/4XLEwN97YJEeV1WIVFI0QBiW2exGnxvhnMHb+IwQ9E5QZDgGMWCHw==}
@@ -24624,9 +24624,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource-variable/figtree@6.0.0': {}
+  '@fontsource-variable/bricolage-grotesque@6.0.3': {}
 
-  '@fontsource-variable/gabarito@6.0.0': {}
+  '@fontsource-variable/figtree@6.0.0': {}
 
   '@fontsource-variable/quicksand@5.3.0': {}
 

@@ -18,15 +18,8 @@ const NOTICE_CENTRED = { top: '50%', transform: 'translate(-50%, -50%)' } as con
 
 const QUANTITY_SX = { height: 44, borderRadius: T.radius.pill, justifyContent: 'space-between', px: 0.5 } as const;
 
-/** "+ Add"; on a phone the plus alone, in a 44px circle. */
-const ADD_SX = {
-  minWidth: 44,
-  px: { xs: 0, md: '18px' },
-  pl: { md: '14px' },
-  gap: '6px',
-  fontSize: '0.9375rem',
-  '& > span': { display: { xs: 'none', md: 'inline' } },
-} as const;
+/** A 44px round "+" on the light red. */
+const ADD_SX = { minWidth: 44, width: 44, px: 0, bgcolor: T.soft, color: T.ctaInk, '&:hover, &:active': { bgcolor: T.softBar } } as const;
 
 /** The cart line holding exactly what the card shows; for a product with options, the variant it prices. */
 function useCardLine(product: StoreProductCard) {
@@ -105,7 +98,7 @@ export function CardCartControl({ product }: Readonly<{ product: StoreProductCar
         />
       ) : (
         <DuncitButton
-          variant="contained"
+          variant="text"
           aria-label={t('ecommStore.card.addNamed', { vars: { name: product.title } })}
           aria-disabled={busy || undefined}
           // Nothing may be bought when the per-line cap is zero.
@@ -114,8 +107,7 @@ export function CardCartControl({ product }: Readonly<{ product: StoreProductCar
           data-testid="product-card-add"
           sx={ADD_SX}
         >
-          <AddRoundedIcon fontSize="small" aria-hidden />
-          <span>{t('ecommStore.card.add')}</span>
+          <AddRoundedIcon aria-hidden />
         </DuncitButton>
       )}
     </Box>

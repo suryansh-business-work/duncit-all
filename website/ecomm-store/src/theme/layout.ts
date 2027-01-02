@@ -5,10 +5,10 @@ import { STORE_TOKENS as T } from './tokens';
 export const PAGE_WIDTH = `var(${PAGE_WIDTH_VAR}, 100vw)`;
 
 /** The page's side gutters, in px. */
-export const GUTTER = { xs: '20px', md: '80px' } as const;
+export const GUTTER = { xs: '16px', md: '80px' } as const;
 
 /** The air between two sections of a page, in px. */
-export const SECTION_GAP = { xs: '56px', md: '112px' } as const;
+export const SECTION_GAP = { xs: '32px', md: '64px' } as const;
 
 /** The centred content column every band of a page lines up with. */
 export const CONTENT_SX = { width: '100%', maxWidth: T.contentMax, mx: 'auto', px: GUTTER } as const;

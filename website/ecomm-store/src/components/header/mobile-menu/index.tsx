@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
+import NotesRoundedIcon from '@mui/icons-material/NotesRounded';
 
 import { useStoreT } from '../../../i18n';
 import { CircleButton, PLAIN_ICON_SX } from '../../CircleButton';
@@ -24,7 +24,7 @@ export function MobileMenuButton() {
         data-testid="mobile-menu-open"
         sx={PLAIN_ICON_SX}
       >
-        <MenuRoundedIcon />
+        <NotesRoundedIcon />
       </CircleButton>
       <MobileMenuDrawer id={drawerId} open={open} onClose={() => setOpen(false)} />
     </>

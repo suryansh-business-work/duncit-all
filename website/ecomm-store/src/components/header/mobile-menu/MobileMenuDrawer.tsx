@@ -22,7 +22,7 @@ interface MobileMenuDrawerProps {
 const PAPER_SX = { width: 'min(100vw, 360px)' } as const;
 
 /**
- * The whole store in a left drawer: search, pets and their aisles, the
+ * The whole store in a drawer from the right, where its button is: search, pets and their aisles, the
  * operator's header links, the shop links, the account, and help. Every
  * link closes it as it navigates.
  */
@@ -31,7 +31,7 @@ export function MobileMenuDrawer({ id, open, onClose }: Readonly<MobileMenuDrawe
   const nav = useNavigationData();
   const titleId = useId();
   return (
-    <Drawer anchor="left" open={open} onClose={onClose} slotProps={{ paper: { id, role: 'dialog', 'aria-labelledby': titleId, sx: PAPER_SX } }}>
+    <Drawer anchor="right" open={open} onClose={onClose} slotProps={{ paper: { id, role: 'dialog', 'aria-labelledby': titleId, sx: PAPER_SX } }}>
       <Stack sx={{ height: '100%' }} data-testid="mobile-menu-drawer">
         <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', px: 2, py: 1.5 }}>
           <Typography id={titleId} variant="h3" component="h2">

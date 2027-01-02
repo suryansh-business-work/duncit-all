@@ -11,6 +11,7 @@ import { FaqsSection } from './FaqsSection';
 import { FlashSale } from './flash-sale';
 import { FreeDeliverySection } from './FreeDeliverySection';
 import { HeroSlider } from './hero-slider';
+import { PackValueSection } from './PackValueSection';
 import { PageIntroSection } from './PageIntroSection';
 import { PetPodsSection } from './PetPodsSection';
 import { PetTypesSection } from './pet-types';
@@ -53,6 +54,7 @@ export const SECTION_RENDERERS: Record<StoreHomeSectionKind, ComponentType<Secti
   REVIEWS: ReviewsSection,
   COMBOS: CombosSection,
   BREEDS: BreedsSection,
+  PACK_VALUE: PackValueSection,
 };
 
 /** One arranged section through its renderer; a kind this build does not know draws nothing. */

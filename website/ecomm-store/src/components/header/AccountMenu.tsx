@@ -26,13 +26,12 @@ export function AccountMenu() {
 
   if (!signedIn) {
     const signIn = t('ecommStore.auth.signIn');
-    return <HeaderAction icon={<PersonOutlineIcon />} caption={signIn} aria-label={signIn} aria-haspopup="dialog" onClick={openSignIn} testId="header-sign-in" />;
+    return <HeaderAction icon={<PersonOutlineIcon />} aria-label={signIn} aria-haspopup="dialog" onClick={openSignIn} testId="header-sign-in" />;
   }
   return (
     <>
       <HeaderAction
         icon={<PersonOutlineIcon />}
-        caption={t('ecommStore.header.account')}
         aria-label={t('ecommStore.account.menu')}
         aria-haspopup="menu"
         aria-expanded={Boolean(anchor)}

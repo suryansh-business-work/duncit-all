@@ -47,9 +47,9 @@ describe('the store’s theme', () => {
 
   it('swaps every face for the device’s own when a plain font is asked for', () => {
     const plain = buildStoreTheme('light', undefined, { textScale: 1.25, underlineLinks: true, reduceMotion: true, readableFont: true });
-    expect(plain.typography.h1.fontFamily).not.toContain('Gabarito');
+    expect(plain.typography.h1.fontFamily).not.toContain('Bricolage');
     expect(plain.typography.fontFamily).not.toContain('Figtree');
-    expect(buildStoreTheme('light').typography.h1.fontFamily).toContain('Gabarito');
+    expect(buildStoreTheme('light').typography.h1.fontFamily).toContain('Bricolage');
     expect(plain.components?.MuiLink?.defaultProps?.underline).toBe('always');
     const css = plain.components?.MuiCssBaseline?.styleOverrides as Record<string, Record<string, string>>;
     expect(css.html.fontSize).toBe('125%');

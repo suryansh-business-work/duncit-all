@@ -83,8 +83,9 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     // reached: pod challenges, a host's previews, message preferences, uploads,
     // the member's own bookings, onboarding meetings and lookups, and the
     // studio's banner kit, a brand's change log, Discover nearby's location and the
-    // studio apps' store links (Get the app), a Learnings video's subtitles and
-    // the slides a first visit sees before signing in.
+    // studio apps' store links (Get the app), their splash, a Learnings video's
+    // subtitles, whether the Pod Shop takes orders yet and the slides a first
+    // visit sees before signing in.
     new Set([
       'QUERY:accountDeletionSettings',
       'QUERY:activeSurveyFor',
@@ -109,6 +110,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:podChallengeSetup',
       'QUERY:podChallenges',
       'QUERY:podSettlementPreview',
+      'QUERY:podShopOrdering',
       'QUERY:potentialPodEarnings',
       'QUERY:previewCoupon',
       'QUERY:productShippingQuote',
@@ -116,6 +118,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:publicSomethingForYou',
       'QUERY:smartIncentiveSettings',
       'QUERY:studioApps',
+      'QUERY:studioSplash',
       'QUERY:suggestedTicketPrices',
       'QUERY:videoCaptions',
       'QUERY:videoCompressionJob',

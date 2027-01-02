@@ -89,6 +89,7 @@ const ROUTES = [
   '/startup-dashboard',
   '/default-deductions',
   '/food-menu-defaults',
+  '/gst-tax',
   '/pod-finance',
   '/pod-finance/smoke-id',
   '/backout-refunds',

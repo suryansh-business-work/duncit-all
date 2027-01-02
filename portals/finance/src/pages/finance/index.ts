@@ -1,5 +1,6 @@
 export { default as DefaultDeductionsPage } from './default-deductions-page';
 export { default as FoodMenuDefaultsPage } from './food-menu-defaults-page';
+export { default as GstTaxPage } from './gst-tax-page';
 export { default as RentedItemsPage } from './rented-items-page';
 export { default as RentedItemsSettingsPage } from './rented-items-settings-page';
 export { PodFinancePage, PodFinanceDetailPage } from './pod-finance-page';

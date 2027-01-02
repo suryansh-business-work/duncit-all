@@ -1,25 +1,13 @@
-import { useEffect, useMemo, type ReactNode } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Alert, Box, Stack } from '@mui/material';
+import { Alert, Stack } from '@mui/material';
 import { RhfSwitch, RhfTextField } from '@duncit/forms';
 import { GST_REGISTRATION_PCT_MAX, makeGstRegistrationSchema } from '@duncit/forms/schemas';
 import { DuncitButton } from '@duncit/buttons';
-import { HelpTip } from '@duncit/ui';
 import { useTranslation } from '@duncit/app-settings';
+import WithInfo from '../../../../components/WithInfo';
 import type { GstRegistrationFormProps, GstRegistrationOutput, GstRegistrationValues } from './gst-registration.types';
-
-/** A field with its info button beside it. */
-function WithInfo({ info, label, children }: Readonly<{ info: string; label: string; children: ReactNode }>) {
-  return (
-    <Stack direction="row" spacing={0.5} sx={{ alignItems: 'flex-start' }}>
-      <Box sx={{ flex: 1 }}>{children}</Box>
-      <Box sx={{ pt: 1 }}>
-        <HelpTip title={info} label={label} />
-      </Box>
-    </Stack>
-  );
-}
 
 /**
  * Duncit's GST registration: whether it charges GST at all, its GSTIN and the

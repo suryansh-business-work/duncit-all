@@ -1038,6 +1038,16 @@ It also refuses more units than `max`, an empty reason, and comments over `RETUR
 (2000, the server's limit). Defaults and the mutation input come from `returnFormDefaults` /
 `toReturnInput` in `@duncit/utils`.
 
+### Finance › GST & tax — `gst-setup`
+
+- `makeGstBusinessSchema(t)` — Duncit's legal name, GSTIN, TAN and address. Every one may be empty; a
+  GSTIN or TAN that is typed must match `GSTIN` / `TAN` and is upper-cased.
+- `makeGstRatesSchema(t)` — one switch and rate per payment type (0 to `GST_SETUP_RATE_MAX`; the
+  restaurant rate is a whole number up to `GST_SETUP_RESTAURANT_MAX`) and the slab list, typed as
+  `0, 5, 18`. An empty rate box is refused, never read as 0.
+- `makeGstCategoriesSchema(t)` — event-category rows (optional `SAC_CODE`) and shop rows (`HSN_CODE`),
+  each category or HSN once. The server checks every rule again.
+
 ### A brand partner's Brand Studio — `brand`, `brand-integration`, `brand-integration-guide`, `return-decision`, `catalog-deletion`
 
 Moved out of the Partner app (`ecomm-brand-page`) so the native Brand Studio validates exactly the
@@ -1047,6 +1057,8 @@ same way. These are Partner Brand rules; the ecomm.duncit.com store keeps its ow
   formed (`PUBLIC_URL_PATTERN` links, `EMAIL`, a ten-digit mobile, `GSTIN`, `PAN`, `YEAR_4`, a
   ten-character street line, `PINCODE`, `IFSC`, `BRAND_UPI_ID`). `toBrandFormValues(brand, email)` /
   `toBrandSaveInput(values)` go to and from the server; `brandSchema` is the lenient draft shape.
+  `tan` is optional and checked against `TAN` (either case); `toBrandFormValues` carries it only when
+  the server sent it, so a client that does not query the field never blanks a stored TAN.
 - `makeIntegrationSchema(t, provider, hasSecret, hasSandboxSecret?)` and `makeConnectionSchema(...)` —
   ShipRocket and Razorpay credentials. A secret already on file may stay blank and is then left out of
   `toShiprocketInput` / `toRazorpayInput` / `toConnectionInput`, so the server keeps it. ShipRocket in

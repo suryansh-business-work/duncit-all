@@ -17,6 +17,7 @@ import {
   isGstRegistered,
   updateGstRegistration,
 } from './gstRegistration';
+import { getGstSetup, updateGstSetup, type GstSetupInput } from './gstSetup';
 import { paymentReleaseService } from './paymentRelease.service';
 import { paymentReleaseGroupService } from './paymentReleaseGroup.service';
 import { computePodSettlement, venueUsageOf } from './settlement.service';
@@ -245,6 +246,10 @@ export const financeResolvers = {
     gstRegistration: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       requireRole(ctx, FINANCE_READ);
       return getGstRegistration();
+    },
+    gstSetup: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      requireRole(ctx, FINANCE_READ);
+      return getGstSetup();
     },
     publicFinanceSettings: async () => {
       const doc = await getFinanceSettings();
@@ -492,6 +497,11 @@ export const financeResolvers = {
       const user = requireRole(ctx, ADMIN_RW);
       assertPlatformFinanceWrite(ctx, ADMIN_RW);
       return updateGstRegistration(args.input, user.id);
+    },
+    updateGstSetup: async (_p: unknown, args: { input: GstSetupInput }, ctx: GraphQLContext) => {
+      const user = requireRole(ctx, ADMIN_RW);
+      assertPlatformFinanceWrite(ctx, ADMIN_RW);
+      return updateGstSetup(args.input, user.id);
     },
     createPaymentReleaseRequest: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_POD);

@@ -115,3 +115,28 @@ describe('toBrandSaveInput', () => {
     expect(toBrandSaveInput({ ...blankBrand, established_year: 'abcd' }).established_year).toBeNull();
   });
 });
+
+describe('the optional TAN', () => {
+  it('accepts no TAN, a blank one and a well-formed one in either case', () => {
+    expect(errorsOf(filled)).toEqual([]);
+    expect(errorsOf({ ...filled, tan: '' })).toEqual([]);
+    expect(errorsOf({ ...filled, tan: 'PNEA12345B' })).toEqual([]);
+    expect(errorsOf({ ...filled, tan: ' pnea12345b ' })).toEqual([]);
+  });
+
+  it('refuses a malformed TAN with its own sentence', () => {
+    expect(errorsOf({ ...filled, tan: 'PNEA1234B' })).toEqual(['tan=partners.brandWizard.validation.tan']);
+  });
+
+  it('carries a TAN into the form and the save input only when the server sent one', () => {
+    const asked = toBrandFormValues({ brand_name: 'Paws', tan: 'PNEA12345B' }, '');
+    expect(asked.tan).toBe('PNEA12345B');
+    expect(toBrandSaveInput(asked)).toHaveProperty('tan', 'PNEA12345B');
+    expect(toBrandFormValues({ brand_name: 'Paws', tan: '' }, '').tan).toBe('');
+
+    const notAsked = toBrandFormValues({ brand_name: 'Paws' }, '');
+    expect(toBrandSaveInput(notAsked)).not.toHaveProperty('tan');
+    expect(toBrandSaveInput(toBrandFormValues({ brand_name: 'Paws', tan: null }, ''))).not.toHaveProperty('tan');
+    expect(toBrandSaveInput(toBrandFormValues(null, 'a@duncit.com'))).not.toHaveProperty('tan');
+  });
+});

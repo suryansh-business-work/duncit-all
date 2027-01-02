@@ -79,6 +79,9 @@ the same thing. `ListingStatus` shows a switched-off listing as Paused, never as
 | The ad request form | `@duncit/forms/schemas` → `ad-request` |
 | Analytics tiles, change log cards | `@duncit/utils` → `brand-console` |
 
+The wizard's business step also takes the brand's optional TAN. It is sent only by a client that
+reads it, so a save from an app that does not ask for the field keeps the stored value.
+
 Only an `ECOMM_MANAGER` may change listings. The pages hide what a partner cannot do and the server
 refuses it again.
 

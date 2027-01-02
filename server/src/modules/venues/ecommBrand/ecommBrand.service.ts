@@ -88,6 +88,7 @@ const toPub = (b: IEcommBrand) => ({
   product_commission_pct: b.product_commission_pct ?? 0,
   product_commission_override: commissionOverride(b.product_commission_pct, b.product_commission_zero),
   pan: b.pan ?? '',
+  tan: b.tan ?? '',
   established_year: b.established_year ?? null,
   address_line1: b.address_line1 ?? '',
   city: b.city ?? '',
@@ -129,15 +130,27 @@ const TEXT_FIELDS = [
 
 /** Text fields a buyer must never read off the public brand card. */
 const PRIVATE_TEXT_FIELDS = [
-  'contact_person', 'contact_email', 'contact_phone', 'registered_business_name', 'gstin', 'pan',
+  'contact_person', 'contact_email', 'contact_phone', 'registered_business_name', 'gstin', 'pan', 'tan',
   'address_line1', 'postal_code', 'account_holder_name', 'account_number', 'ifsc_code', 'upi_id',
   'reviewer_notes',
 ] as const;
+
+/** A TAN as stored: upper-cased, blank or well-formed (@duncit/regex `TAN`, restated: server/src imports no @duncit/* package). */
+function tanOf(value: unknown): string {
+  const tan = str(value).toUpperCase();
+  if (tan && !/^[A-Z]{4}\d{5}[A-Z]$/.test(tan)) {
+    throw new GraphQLError('Enter a valid 10-character TAN', { extensions: { code: 'BAD_USER_INPUT', field: 'tan' } });
+  }
+  return tan;
+}
 
 function applyInput(brand: IEcommBrand, input: any) {
   for (const field of TEXT_FIELDS) {
     if (input[field] !== undefined) (brand as any)[field] = str(input[field]);
   }
+  // Not in TEXT_FIELDS: an app installed from before TAN never sends it, and one
+  // that does must send a well-formed one.
+  if (input.tan !== undefined) brand.tan = tanOf(input.tan);
   if (input.product_categories !== undefined) {
     brand.product_categories = (input.product_categories as string[]).map(str).filter(Boolean).slice(0, 30);
   }

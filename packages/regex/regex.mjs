@@ -116,6 +116,12 @@ export const GSTIN = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]$/;
 /** Indian PAN (Permanent Account Number) — 5 letters, 4 digits, 1 letter, uppercase. */
 export const PAN = /^[A-Z]{5}\d{4}[A-Z]$/;
 
+/** TAN (Tax Deduction Account Number) — 4 letters, 5 digits, 1 letter, uppercase. */
+export const TAN = /^[A-Z]{4}\d{5}[A-Z]$/;
+
+/** A GST SAC (Services Accounting Code): 6 digits starting 99 (restaurant 996331). */
+export const SAC_CODE = /^99\d{4}$/;
+
 /**
  * The name on a bank account, as a payout form takes it: words of letters, one space
  * apart. Stricter than PERSON_NAME on purpose: no dots, digits or apostrophes.
@@ -281,6 +287,8 @@ export const isBankAccountNumber = (v) => BANK_ACCOUNT_NUMBER.test(v);
 export const isGstin = (v) => GSTIN.test(v);
 /** PAN shape check — uppercase, 10 characters. */
 export const isPan = (v) => PAN.test(v);
+/** TAN shape check — uppercase, 10 characters. */
+export const isTan = (v) => TAN.test(v);
 /**
  * Verhoeff check, the digit UIDAI puts last in an Aadhaar number. d is the
  * dihedral group D5's multiplication; p applies the base permutation i times.

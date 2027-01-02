@@ -8,6 +8,7 @@ import { logs } from '@observability/log';
 import type { VenueFoodTaxMode } from '@modules/venues/venue/venue.model';
 import { FinanceSettingsModel, getFinanceSettings, type IFinanceSettings } from './finance.model';
 import { venueGstPct } from './gstRegistration';
+import { configuredPct } from './gstRates';
 
 /**
  * GST on venue food orders: Finance's default (Finance → Food Menu Defaults),
@@ -49,16 +50,32 @@ export function foodTaxMode(raw: unknown): VenueFoodTaxMode {
   return raw as VenueFoodTaxMode;
 }
 
-/** Finance's default out of a settings document already read. One written before this existed reads the shipped default. */
-export const foodTaxDefaultsOf = (doc: Pick<IFinanceSettings, 'food_tax_mode' | 'food_gst_pct'>): FoodTax => ({
+type FoodTaxSource = Pick<IFinanceSettings, 'food_tax_mode' | 'food_gst_pct' | 'gst_setup'>;
+
+/** Finance › Food Menu Defaults as saved. One written before this existed reads the shipped default. */
+const storedFoodTaxOf = (doc: FoodTaxSource): FoodTax => ({
   tax_mode: isFoodTaxMode(doc.food_tax_mode) ? doc.food_tax_mode : VENUE_FOOD_TAX_DEFAULTS.tax_mode,
   gst_pct: doc.food_gst_pct ?? VENUE_FOOD_TAX_DEFAULTS.gst_pct,
 });
 
-/** Finance's default, with when the settings last changed. */
+/**
+ * The default that venues without their own are billed by: the saved one, at the
+ * GST & tax restaurant rate while that type is switched on.
+ */
+export const foodTaxDefaultsOf = (doc: FoodTaxSource): FoodTax => {
+  const stored = storedFoodTaxOf(doc);
+  return { ...stored, gst_pct: configuredPct(doc, 'restaurant_order', stored.gst_pct) };
+};
+
+/** Finance's saved default, with when the settings last changed: what its form edits. */
 export async function getFoodTaxDefaults(): Promise<FoodTax & { updated_at: string }> {
   const doc = await getFinanceSettings();
-  return { ...foodTaxDefaultsOf(doc), updated_at: doc.updated_at.toISOString() };
+  return { ...storedFoodTaxOf(doc), updated_at: doc.updated_at.toISOString() };
+}
+
+/** The default in force now, for a venue's public reading. */
+export async function getEffectiveFoodTaxDefaults(): Promise<FoodTax> {
+  return foodTaxDefaultsOf(await getFinanceSettings());
 }
 
 /**

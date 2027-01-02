@@ -10,7 +10,7 @@ import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { getFinanceSettings } from './finance.model';
 import { podTicketPayments, ticketMoneyOfPayment } from './podTicketMoney';
-import { effectiveGstPct } from './gstRegistration';
+import { podBookingGstPct } from './gstRates';
 import { commissionOverride } from './commissionOverride';
 import { podCompleteDeadline } from '@modules/pods/ticket/attendance.service';
 import {
@@ -364,8 +364,9 @@ export async function resolveEffectiveRates(options: {
     : null;
 
   const standard: BreakdownRates = {
-    // 0 while Duncit is not GST-registered (finance/gstRegistration).
-    gst_percent: clampPct(effectiveGstPct(fs)),
+    // 0 while Duncit is not GST-registered (finance/gstRegistration). A settled
+    // pod uses the rate its bills were charged at instead (withChargedGst).
+    gst_percent: clampPct(podBookingGstPct(fs)),
     platform_fee_percent: clampPct(fs.platform_fee_pct),
     host_commission_percent: clampPct(
       commissionOverride(hostUser?.finance?.host_commission_pct, hostUser?.finance?.host_commission_zero) ??

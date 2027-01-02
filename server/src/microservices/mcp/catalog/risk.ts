@@ -201,6 +201,8 @@ const CONFIRM_FIELDS = new Set([
   'updateFinanceSettings',
   // Whether any GST is charged at all on every new bill.
   'updateGstRegistration',
+  // Which GST rate every new bill of each kind is charged, and Duncit's GSTIN and TAN.
+  'updateGstSetup',
   'setHostDeductions',
   'setVenueDeductions',
   'setClubAdminCommission',

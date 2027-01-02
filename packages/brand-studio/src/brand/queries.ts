@@ -18,6 +18,7 @@ const BRAND_FIELDS = `
   registered_business_name
   gstin
   pan
+  tan
   established_year
   address_line1
   city
@@ -260,6 +261,8 @@ export interface EcommBrand {
   registered_business_name: string;
   gstin: string;
   pan: string;
+  /** Optional deductor account number; blank when the brand has none. */
+  tan?: string;
   established_year: number | null;
   address_line1: string;
   city: string;

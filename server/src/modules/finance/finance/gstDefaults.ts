@@ -1,0 +1,75 @@
+/**
+ * Finance › GST & tax: one GST rate per kind of payment, each with its own
+ * switch. A switch that is off changes nothing — that payment keeps the rule it
+ * had before this setup existed — so no bill moves until an admin turns one on.
+ *
+ * The rates below are only what a new settings record is filled with; Finance
+ * edits every one of them. A CA must confirm them: GST rates change.
+ * Sources: Notification 11/2017-Central Tax (Rate) (services, as amended by
+ * 15/2025 and 6/2026) and Notification 9/2025-Central Tax (Rate) (goods).
+ *
+ * This file imports nothing, so the settings model can build its schema from it.
+ */
+export const GST_TYPE_KEYS = [
+  'pod_booking',
+  'venue_rent',
+  'restaurant_order',
+  'shop_product',
+  'platform_commission',
+  'delivery_fee',
+] as const;
+export type GstTypeKey = (typeof GST_TYPE_KEYS)[number];
+
+export const GST_TYPE_DEFAULT_RATES: Readonly<Record<GstTypeKey, number>> = {
+  pod_booking: 18,
+  venue_rent: 18,
+  restaurant_order: 5,
+  shop_product: 18,
+  platform_commission: 18,
+  delivery_fee: 18,
+};
+
+/**
+ * Types whose rate reaches a bill. Commission is recorded for the CA only: GST on
+ * it would change every payout, and is not wired until the CA decides how.
+ */
+export const GST_APPLIED_TYPES: ReadonlySet<GstTypeKey> = new Set(
+  GST_TYPE_KEYS.filter((key) => key !== 'platform_commission')
+);
+
+/** A rate for one category: `code` is its SAC (events) or HSN (shop goods). */
+export interface IGstCategoryRate {
+  /** The event category's id; empty on a shop row, which is matched by HSN. */
+  category_id: string;
+  label: string;
+  code: string;
+  rate: number;
+}
+
+export interface IGstTypeRate {
+  enabled: boolean;
+  rate: number;
+}
+
+export interface IGstSetup {
+  types: Record<GstTypeKey, IGstTypeRate>;
+  event_rates: IGstCategoryRate[];
+  shop_rates: IGstCategoryRate[];
+  /** The slabs a rate is checked against; one outside them is warned about. */
+  valid_slabs: number[];
+}
+
+const shopRow = (label: string, code: string, rate: number): IGstCategoryRate => ({ category_id: '', label, code, rate });
+
+/** Pet-store goods under Notification 9/2025-Central Tax (Rate). */
+export const GST_DEFAULT_SHOP_RATES: readonly IGstCategoryRate[] = [
+  shopRow('Dog and cat food', '2309', 18),
+  shopRow('Toys (not electronic)', '9503', 5),
+  shopRow('Collars, leads and harnesses', '4201', 18),
+  shopRow('Grooming and toilet preparations', '3307', 18),
+  shopRow('Medicines, veterinary included', '3004', 5),
+  shopRow('Plastic bowls and household articles', '3924', 18),
+  shopRow('Pet beds and cushions', '9404', 18),
+];
+
+export const GST_DEFAULT_SLABS: readonly number[] = [0, 0.25, 1.5, 3, 5, 18, 40];

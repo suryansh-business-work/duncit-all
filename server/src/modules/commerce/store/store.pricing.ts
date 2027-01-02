@@ -7,6 +7,8 @@ import { couponService } from '@modules/finance/coupon/coupon.service';
 import { CouponModel } from '@modules/finance/coupon/coupon.model';
 import { applyCoins, computeQuote, type QuoteBreakup } from '@modules/finance/payment/payment.service';
 import { logs } from '@observability/log';
+import { getFinanceSettings } from '@modules/finance/finance/finance.model';
+import { cartGstPct } from '@modules/finance/finance/gstRates';
 import type { IStoreSettings } from './storeSettings.model';
 import { isPincodeServed } from './storeServiceablePincode.model';
 import { StoreProductModel } from './storeProduct.model';
@@ -70,6 +72,8 @@ export interface StoreLine {
   cod_available: boolean;
   returnable: boolean;
   warehouse_id: string;
+  /** The product's HSN code, which picks its category's GST rate. */
+  hsn_code: string;
   /** One unit's packed parcel (variant, else product) — what the courier rates. */
   weight_kg: number;
   length_cm: number;
@@ -112,6 +116,7 @@ function blankLine(input: StoreLineInput, issue: StoreLineIssue): StoreLine {
     cod_available: false,
     returnable: false,
     warehouse_id: '',
+    hsn_code: '',
     weight_kg: 0,
     length_cm: 0,
     breadth_cm: 0,
@@ -159,6 +164,7 @@ function buildLine(input: StoreLineInput, p: any, settings: IStoreSettings): Sto
     cod_available: listing.cod_available,
     returnable: listing.returnable,
     warehouse_id: p.pickup_location_id ? String(p.pickup_location_id) : '',
+    hsn_code: p.hsn_code ?? '',
     ...effectiveDims(p, variant),
     fulfilment_method: 'SHIP',
     issue,
@@ -459,7 +465,14 @@ export async function priceStoreCart(input: StoreQuoteInput): Promise<StoreQuote
   const shipping = await quoteStoreShipping(buyable, input.pincode, s, { goodsTotal: itemsTotal, cod });
   const codFee = cod ? round2(s.cod_fee) : 0;
   const payable = round2(afterCoupon - prepaidDiscount - autoshipDiscount + shipping.total + codFee);
-  const baseQuote = await computeQuote(payable);
+  const delivery = round2(shipping.total + codFee);
+  const gstPct = cartGstPct(
+    await getFinanceSettings(),
+    buyable.map((l) => ({ amount: l.gross, hsn: l.hsn_code })),
+    round2(payable - delivery),
+    delivery
+  );
+  const baseQuote = await computeQuote(payable, { gstPct });
   // Always settled through the checkout's one rule — it rounds the bill up to a
   // whole rupee whether or not coins are spent (a guest simply has none), so a
   // COD parcel is collected, and a card is charged, in whole rupees.

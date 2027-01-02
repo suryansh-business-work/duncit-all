@@ -8,6 +8,7 @@ import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { PaymentReleaseModel, type IPaymentRelease } from './paymentRelease.model';
 import { getFinanceSettings } from './finance.model';
 import { venueGstPct } from './gstRegistration';
+import { venueRentGstPct } from './gstRates';
 import {
   collectedSplitForPod,
   freePodWaterfall,
@@ -408,7 +409,7 @@ async function venueCostReducer(opts: {
   // An offer's GST is the VENUE's, inside its agreed price — the same rate its
   // quote used (venuePricing moneyRates): none without the venue's GSTIN,
   // whatever Duncit's own GST registration says about the ticket.
-  const offerGstPct = venueGstPct(fs.gst_pct, venue?.gstin);
+  const offerGstPct = venueGstPct(venueRentGstPct(fs), venue?.gstin);
   return (cost) =>
     discountedVenueCost(cost, {
       discountPct: opts.discount.VENUE_COMMISSION,

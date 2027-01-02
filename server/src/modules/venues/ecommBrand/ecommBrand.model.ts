@@ -97,6 +97,8 @@ export interface IEcommBrand extends Document {
   registered_business_name: string;
   gstin: string;
   pan: string;
+  /** Tax Deduction Account Number, when the business holds one. */
+  tan: string;
   established_year: number | null;
   // Address
   address_line1: string;
@@ -225,6 +227,7 @@ const ecommBrandSchema = new Schema<IEcommBrand>(
     registered_business_name: { type: String, default: '' },
     gstin: { type: String, default: '' },
     pan: { type: String, default: '' },
+    tan: { type: String, default: '' },
     established_year: { type: Number, default: null },
     address_line1: { type: String, default: '' },
     city: { type: String, default: '' },

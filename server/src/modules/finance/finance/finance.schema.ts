@@ -155,6 +155,78 @@ export const financeTypeDefs = /* GraphQL */ `
     gst_pct: Float
   }
 
+  "The kinds of payment Finance › GST & tax sets a GST rate for."
+  enum GstPaymentType {
+    POD_BOOKING
+    VENUE_RENT
+    RESTAURANT_ORDER
+    SHOP_PRODUCT
+    PLATFORM_COMMISSION
+    DELIVERY_FEE
+  }
+
+  "One kind of payment's GST rate and its switch. Off: that payment is billed as it was before this setup."
+  type GstTypeRate {
+    type: GstPaymentType!
+    enabled: Boolean!
+    rate: Float!
+    "False for a type whose rate is only recorded and not yet added to any bill."
+    applied: Boolean!
+  }
+
+  input GstTypeRateInput {
+    type: GstPaymentType!
+    enabled: Boolean!
+    rate: Float!
+  }
+
+  "One category's own GST rate."
+  type GstCategoryRate {
+    "The event category; empty on a shop row, which is matched by HSN."
+    category_id: String!
+    label: String!
+    "SAC for an event category, HSN for shop goods."
+    code: String!
+    rate: Float!
+  }
+
+  input GstCategoryRateInput {
+    category_id: String
+    label: String!
+    code: String
+    rate: Float!
+  }
+
+  "Duncit's tax identity and GST rates (Finance › GST & tax)."
+  type GstSetup {
+    legal_name: String!
+    gstin: String!
+    tan: String!
+    address: String!
+    "Duncit is GST-registered: while it is not, no booking or shop order is charged GST."
+    registered: Boolean!
+    types: [GstTypeRate!]!
+    event_rates: [GstCategoryRate!]!
+    shop_rates: [GstCategoryRate!]!
+    "The GST slabs a rate is checked against."
+    valid_slabs: [Float!]!
+    updated_at: String!
+  }
+
+  "Only the fields sent change. A list sent replaces the stored list; a type sent replaces that type."
+  input GstSetupInput {
+    legal_name: String
+    "Duncit's 15-character GSTIN, or empty."
+    gstin: String
+    "Duncit's 10-character TAN, or empty."
+    tan: String
+    address: String
+    types: [GstTypeRateInput!]
+    event_rates: [GstCategoryRateInput!]
+    shop_rates: [GstCategoryRateInput!]
+    valid_slabs: [Float!]
+  }
+
   type PublicFinanceSettings {
     platform_fee_pct: Float!
     "The GST percent new bills are charged at: 0 while Duncit is not GST-registered."
@@ -844,6 +916,8 @@ export const financeTypeDefs = /* GraphQL */ `
     foodTaxDefaults: FoodTaxDefaults!
     "Finance roles: whether Duncit is GST-registered, its GSTIN and the GST rate bills are charged at."
     gstRegistration: GstRegistration!
+    "Finance roles: Duncit's tax identity and the GST rate of each kind of payment."
+    gstSetup: GstSetup!
     """
     Just the global default host commission % (Finance → Default Deductions).
     Split out of financeSettings because the Onboarding console's Review Host
@@ -1003,6 +1077,8 @@ export const financeTypeDefs = /* GraphQL */ `
     updateFoodTaxDefaults(input: FoodTaxDefaultsInput!): FoodTaxDefaults!
     "Finance admins: switch GST registration on (needs a valid GSTIN) or off. Applies to new bills only."
     updateGstRegistration(input: GstRegistrationInput!): GstRegistration!
+    "Finance admins: change Duncit's tax identity or GST rates. Applies to new bills only."
+    updateGstSetup(input: GstSetupInput!): GstSetup!
     createPaymentReleaseRequest(input: CreatePaymentReleaseInput!): PaymentReleaseRequest!
     reviewPaymentReleaseRequest(request_id: ID!, input: ReviewPaymentReleaseInput!): PaymentReleaseRequest!
     """

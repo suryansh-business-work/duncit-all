@@ -240,6 +240,21 @@ export {
   type GstRegistrationOutput,
   type GstRegistrationValues,
 } from './gst-registration';
+// Finance › GST & tax: Duncit's tax identity and the GST rate per kind of payment.
+export {
+  GST_SETUP_MAX_ROWS,
+  GST_SETUP_RATE_MAX,
+  GST_SETUP_RESTAURANT_MAX,
+  makeGstBusinessSchema,
+  makeGstCategoriesSchema,
+  makeGstRatesSchema,
+  type GstBusinessOutput,
+  type GstBusinessValues,
+  type GstCategoriesOutput,
+  type GstCategoriesValues,
+  type GstRatesOutput,
+  type GstRatesValues,
+} from './gst-setup';
 export { makeRentalItemsSchema, type RentalItemsOutput } from './rental-items';
 export { makeMarkRentalSchema, type MarkRentalOutput, type MarkRentalValues } from './mark-rental';
 export { makeRentalProofSchema, type RentalProofFormValues, type RentalProofOutput } from './rental-proof';

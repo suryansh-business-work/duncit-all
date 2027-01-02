@@ -128,6 +128,12 @@ const verhoeffValid = (digits) => [...digits].reverse().reduce((c, d, i) => verh
 
 /** Indian PAN — 5 letters, 4 digits, 1 letter. See regex.mjs. */
 const PAN = /^[A-Z]{5}\d{4}[A-Z]$/;
+
+/** TAN — 4 letters, 5 digits, 1 letter. See regex.mjs. */
+const TAN = /^[A-Z]{4}\d{5}[A-Z]$/;
+
+/** GST SAC — 6 digits starting 99. See regex.mjs. */
+const SAC_CODE = /^99\d{4}$/;
 /** The name on a bank account. See regex.mjs. */
 const ACCOUNT_HOLDER_NAME = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
 
@@ -332,6 +338,8 @@ module.exports = {
   HSN_CODE,
   GSTIN,
   PAN,
+  TAN,
+  SAC_CODE,
   ACCOUNT_HOLDER_NAME,
   AADHAAR,
   DRIVING_LICENCE,
@@ -404,6 +412,7 @@ module.exports = {
   isBankAccountNumber: (v) => BANK_ACCOUNT_NUMBER.test(v),
   isGstin: (v) => GSTIN.test(v),
   isPan: (v) => PAN.test(v),
+  isTan: (v) => TAN.test(v),
   isAadhaar: (v) => AADHAAR.test(v) && verhoeffValid(v),
   isElectricityConsumerNumber: (v) => ELECTRICITY_CONSUMER_NUMBER.test(v),
   isPassportNumber: (v) => PASSPORT_NUMBER.test(v),

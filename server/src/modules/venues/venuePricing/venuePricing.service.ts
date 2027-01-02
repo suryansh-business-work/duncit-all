@@ -10,6 +10,7 @@ import { VenueModel } from '@modules/venues/venue/venue.model';
 import { VenueSlotModel, type IVenueSlot } from '@modules/venues/venueSlot/venueSlot.model';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { venueGstPct } from '@modules/finance/finance/gstRegistration';
+import { venueRentGstPct } from '@modules/finance/finance/gstRates';
 import { resolveEffectiveRates } from '@modules/finance/finance/settlement.service';
 import { resolvePricingInclusion } from '@modules/finance/finance/pricingInclusion';
 import { getAppTimeZone } from '@utils/app-time';
@@ -99,7 +100,7 @@ export async function moneyRates(venueId: string, hostUserId?: string | null) {
   return {
     commissionPct: rates.venue_commission_percent,
     // The venue's own GST on its price: none while it has no GSTIN.
-    gstPct: venueGstPct(fs.gst_pct, venue?.gstin),
+    gstPct: venueGstPct(venueRentGstPct(fs), venue?.gstin),
     gstInclusive: inclusion.gst_inclusive,
     commissionInclusive: inclusion.commission_inclusive,
   };

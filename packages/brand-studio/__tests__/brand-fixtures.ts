@@ -21,6 +21,7 @@ export const brandRow = (over: Over = {}) => ({
   registered_business_name: 'Aurora Pets LLP',
   gstin: '',
   pan: '',
+  tan: '',
   established_year: 2020,
   address_line1: '',
   city: 'Pune',

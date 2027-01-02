@@ -6,6 +6,15 @@ import {
 } from '@modules/venues/venue/venue.constants';
 import type { VenueFoodTaxMode } from '@modules/venues/venue/venue.model';
 import { isDuplicateKeyError } from '@utils/mongo-error';
+import {
+  GST_DEFAULT_SHOP_RATES,
+  GST_DEFAULT_SLABS,
+  GST_TYPE_DEFAULT_RATES,
+  GST_TYPE_KEYS,
+  type IGstCategoryRate,
+  type IGstSetup,
+  type IGstTypeRate,
+} from './gstDefaults';
 
 export interface IFinanceSettings extends Document {
   singleton_key: string;
@@ -55,6 +64,11 @@ export interface IFinanceSettings extends Document {
   business_name: string;
   business_address: string;
   business_gstin: string;
+  /** Duncit's registered legal name and TAN (Finance › GST & tax). Empty until entered. */
+  business_legal_name: string;
+  business_tan: string;
+  /** The per-payment-type GST rates (finance/gstRates); every switch off by default. */
+  gst_setup?: IGstSetup;
   // Whether Duncit is GST-registered (finance/gstRegistration). Off = no GST is
   // charged on any bill. null on a document saved before the switch existed:
   // it reads ON when it already charges GST or holds a valid GSTIN, so no
@@ -210,6 +224,40 @@ const minWithdrawalSchema = new Schema<IMinWithdrawal>(
   { _id: false }
 );
 
+const gstTypeSchema = (rate: number) =>
+  new Schema<IGstTypeRate>(
+    { enabled: { type: Boolean, default: false }, rate: { type: Number, default: rate, min: 0, max: 50 } },
+    { _id: false }
+  );
+
+const gstCategorySchema = new Schema<IGstCategoryRate>(
+  {
+    category_id: { type: String, default: '' },
+    label: { type: String, required: true, trim: true, maxlength: 80 },
+    code: { type: String, default: '', trim: true, maxlength: 8 },
+    rate: { type: Number, required: true, min: 0, max: 50 },
+  },
+  { _id: false }
+);
+
+const gstSetupSchema = new Schema<IGstSetup>(
+  {
+    types: {
+      type: new Schema(
+        Object.fromEntries(
+          GST_TYPE_KEYS.map((key) => [key, { type: gstTypeSchema(GST_TYPE_DEFAULT_RATES[key]), default: () => ({}) }])
+        ),
+        { _id: false }
+      ),
+      default: () => ({}),
+    },
+    event_rates: { type: [gstCategorySchema], default: () => [] },
+    shop_rates: { type: [gstCategorySchema], default: () => GST_DEFAULT_SHOP_RATES.map((row) => ({ ...row })) },
+    valid_slabs: { type: [Number], default: () => [...GST_DEFAULT_SLABS] },
+  },
+  { _id: false }
+);
+
 const financeSettingsSchema = new Schema<IFinanceSettings>(
   {
     singleton_key: { type: String, required: true, unique: true, default: 'finance' },
@@ -242,6 +290,9 @@ const financeSettingsSchema = new Schema<IFinanceSettings>(
     business_address: { type: String, default: '' },
     business_gstin: { type: String, default: '' },
     gst_registered: { type: Boolean, default: null },
+    business_legal_name: { type: String, default: '', trim: true, maxlength: 200 },
+    business_tan: { type: String, default: '' },
+    gst_setup: { type: gstSetupSchema, default: () => ({}) },
     invoice_label: { type: String, default: 'TAX INVOICE' },
     invoice_support_email: { type: String, default: '' },
     invoice_support_phone: { type: String, default: '' },

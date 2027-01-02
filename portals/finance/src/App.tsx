@@ -6,6 +6,7 @@ import PodProfitCalculatorPage from './pages/calculators/pod-profit';
 import {
   DefaultDeductionsPage,
   FoodMenuDefaultsPage,
+  GstTaxPage,
   RentedItemsPage,
   RentedItemsSettingsPage,
   PodFinancePage,
@@ -74,6 +75,7 @@ export default function App() {
       <Route path="/startup-dashboard" element={authed(<StartupDashboardPage />)} />
       <Route path="/default-deductions" element={authed(<DefaultDeductionsPage />)} />
       <Route path="/food-menu-defaults" element={authed(<FoodMenuDefaultsPage />)} />
+      <Route path="/gst-tax" element={authed(<GstTaxPage />)} />
       <Route path="/rented-items" element={authed(<RentedItemsPage />)} />
       <Route path="/rented-items/settings" element={authed(<RentedItemsSettingsPage />)} />
       <Route path="/pod-finance" element={authed(<PodFinancePage />)} />

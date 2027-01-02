@@ -10,7 +10,8 @@ import {
   type ServiceabilityQuote,
 } from '@modules/commerce/shiprocket/shiprocket.gateway';
 import { BrandPickupLocationModel } from '@modules/venues/brandPickupLocation/brandPickupLocation.model';
-import { priceStoreCart, quoteStoreShipping, type CodBlock, type StoreLine } from '../../store.pricing';
+import { priceStoreCart, quoteStoreShipping, resolveStoreLines, type CodBlock, type StoreLine } from '../../store.pricing';
+import { StoreProductModel } from '../../storeProduct.model';
 import { StoreSettingsModel } from '../../storeSettings.model';
 
 /**
@@ -61,6 +62,7 @@ const jerky = (warehouseId: unknown, over: Partial<StoreLine> = {}): StoreLine =
   cod_available: true,
   returnable: true,
   warehouse_id: String(warehouseId),
+  hsn_code: '',
   weight_kg: 0.25,
   length_cm: 20,
   breadth_cm: 14,
@@ -201,6 +203,21 @@ describe('quoteStoreShipping', () => {
     expect(quote.total).toBe(136);
     const empty = await quoteStoreShipping([jerky(noida._id, { quantity: 0 })], GURUGRAM_PIN, settings(), { goodsTotal: 0, cod: false });
     expect(empty).toEqual({ total: 0, breakup: [], all_quoted: true, serviceable: true, cod_serviceable: true, etd: '' });
+  });
+});
+
+describe('resolveStoreLines — HSN', () => {
+  it("carries the product's HSN onto the line, and an empty one for a product stored without any", async () => {
+    const add = (sku: string, hsn_code: string) =>
+      StoreProductModel.create({ product_name: sku, sku, unit_cost: 100, inventory_count: 5, status: 'PUBLISHED', hsn_code, store: { slug: sku.toLowerCase() } });
+    const coded = await add('HSN-1', '9503');
+    const older = await add('HSN-2', '');
+    await StoreProductModel.collection.updateOne({ _id: older._id }, { $unset: { hsn_code: '' } });
+    const lines = await resolveStoreLines(
+      [coded, older].map((p) => ({ product_id: String(p._id), variant_id: '', qty: 1 })),
+      settings()
+    );
+    expect(lines.map((l) => [l.issue, l.hsn_code])).toEqual([[null, '9503'], [null, '']]);
   });
 });
 

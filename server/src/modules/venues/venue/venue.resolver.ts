@@ -5,7 +5,7 @@ import { venuePodsService } from './venuePods.service';
 import { userService } from '@modules/access/user/user.service';
 import {
   effectiveFoodTax,
-  getFoodTaxDefaults,
+  getEffectiveFoodTaxDefaults,
   type FoodTaxOverride,
 } from '@modules/finance/finance/foodTaxDefaults';
 import { PodModel } from '@modules/pods/pod/pod.model';
@@ -51,12 +51,12 @@ function uid(ctx: GraphQLContext) {
  * Finance's food GST default, read once per request however many venues the
  * request resolves — keyed on the request's own context object.
  */
-const foodTaxDefaultsByRequest = new WeakMap<object, ReturnType<typeof getFoodTaxDefaults>>();
+const foodTaxDefaultsByRequest = new WeakMap<object, ReturnType<typeof getEffectiveFoodTaxDefaults>>();
 type FoodTaxParent = FoodTaxOverride & { venue_gstin?: string | null };
 const foodTaxFor = async (parent: FoodTaxParent, ctx: GraphQLContext) => {
   let defaults = foodTaxDefaultsByRequest.get(ctx);
   if (!defaults) {
-    defaults = getFoodTaxDefaults();
+    defaults = getEffectiveFoodTaxDefaults();
     foodTaxDefaultsByRequest.set(ctx, defaults);
   }
   return effectiveFoodTax(parent, await defaults, parent.venue_gstin);

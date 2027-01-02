@@ -31,6 +31,7 @@ import { aiUsageDemo } from './forms/AiUsageDemo';
 import { waPairingDemo } from './forms/WaPairingDemo';
 import { crmLeadStagesDemo } from './forms/crm-lead-stages-demo';
 import { gstRegistrationDemo } from './forms/gst-registration-demo';
+import { gstSetupDemo } from './forms/gst-setup-demo';
 import { legalDetailsDemo } from './forms/legal-details-demo';
 import { appPageDemo, captionCuesDemo } from './forms/app-page-demo';
 import { addVenueCameraDemo, venueTableDemo } from './forms/venue-smart-demo';
@@ -79,7 +80,7 @@ export default defineDemos('forms', [
   aiUsageDemo,
   waPairingDemo,
   crmLeadStagesDemo,
-  gstRegistrationDemo, legalDetailsDemo,
+  gstRegistrationDemo, gstSetupDemo, legalDetailsDemo,
   appPageDemo,
   captionCuesDemo,
   venueTableDemo,

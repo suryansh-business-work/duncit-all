@@ -288,6 +288,32 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
   },
 
   // ---------------------------------------------------------------- finance settings and releases
+  'MUTATION:updateGstSetup': {
+    summary:
+      "Super Admin or Finance Manager (not a City Admin): change Duncit's tax identity and the GST rate of each kind of payment. Only what is sent changes, and it applies to new bills only. A CA should confirm every rate; ask the user before changing any.",
+    args: {
+      input: 'Only the fields sent change. Never fill a number the user has not given.',
+      'input.legal_name': "Duncit's registered legal name, at most 200 characters.",
+      'input.gstin': "Duncit's 15-character GSTIN, or empty. Cannot be emptied while GST registration is on.",
+      'input.tan': "Duncit's 10-character TAN (4 letters, 5 digits, 1 letter), or empty.",
+      'input.address': 'Registered address, at most 500 characters. The same address invoices print.',
+      'input.types': 'Payment types to change: each one sent replaces that type.',
+      'input.types[].type': 'POD_BOOKING, VENUE_RENT, RESTAURANT_ORDER, SHOP_PRODUCT, PLATFORM_COMMISSION (recorded only, not yet billed) or DELIVERY_FEE.',
+      'input.types[].enabled': 'true: bill this payment at the rate below. false: bill it as before this setup.',
+      'input.types[].rate': pct('GST percent, 0 to 50. RESTAURANT_ORDER takes a whole number up to 28.', 50),
+      'input.event_rates': 'The event categories with their own rate. The list sent replaces the stored one.',
+      'input.event_rates[].category_id': 'The event category id from the categories list.',
+      'input.event_rates[].label': "The category's name, at most 80 characters.",
+      'input.event_rates[].code': 'SAC: 6 digits starting 99, or empty.',
+      'input.event_rates[].rate': pct('GST percent for this category, 0 to 50.', 50),
+      'input.shop_rates': 'Shop goods rates by HSN. The list sent replaces the stored one.',
+      'input.shop_rates[].category_id': 'Ignored for shop rows.',
+      'input.shop_rates[].label': "The category's name, at most 80 characters.",
+      'input.shop_rates[].code': 'HSN code, 4 to 8 digits; a product takes the longest row its HSN starts with.',
+      'input.shop_rates[].rate': pct('GST percent for these goods, 0 to 50.', 50),
+      'input.valid_slabs': 'The GST slabs a rate is checked against, 1 to 20 percents. The list sent replaces the stored one.',
+    },
+  },
   'MUTATION:updateGstRegistration': {
     summary:
       'Super Admin or Finance Manager (not a City Admin): switch GST registration on or off. Off: no GST is charged on any new bill and invoices are plain invoices. On: needs a valid 15-character GSTIN and charges the configured GST percent. Affects new bookings only; ask the user before changing it.',

@@ -319,7 +319,9 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     'finance',
     // Backout refunds, payroll runs and expense claims are paid from Finance;
     // Settings › Slack alerts picks where each money event is posted on Slack.
+    // Settings › GST & tax names the event categories a rate is set for.
     new Set([
+      'QUERY:categories',
       'QUERY:backoutRefundRequest',
       'QUERY:backoutRefundRequests',
       'QUERY:backoutRefundRequestsTable',

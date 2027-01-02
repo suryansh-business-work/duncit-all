@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { BRAND_UPI_ID, EMAIL, GSTIN, IFSC, PAN, PHONE_NUMBER_IN, PINCODE, YEAR_4, toDigits } from '@duncit/regex';
+import { BRAND_UPI_ID, EMAIL, GSTIN, IFSC, PAN, PHONE_NUMBER_IN, PINCODE, TAN, YEAR_4, toDigits } from '@duncit/regex';
 
 import { PUBLIC_URL_PATTERN } from '../patterns';
 import type { Translate } from './translate';
@@ -30,6 +30,9 @@ export const brandSchema = z.object({
   registered_business_name: z.string().trim().max(200),
   gstin: z.string().trim().max(20),
   pan: z.string().trim().max(20),
+  // Optional on purpose: a client that does not ask the server for the TAN must
+  // not send one back, or saving there would wipe the stored value.
+  tan: z.string().trim().max(20).optional(),
   established_year: z.string().trim().max(4),
   address_line1: z.string().trim().max(300),
   city: z.string().trim().max(120),
@@ -84,6 +87,12 @@ export const makeBrandSchema = (t: Translate) =>
       ),
     gstin: whenFilled(GSTIN, t('partners.brandWizard.validation.gstin')),
     pan: whenFilled(PAN, t('partners.brandWizard.validation.pan')),
+    // The server stores it upper-cased, so a lower-case entry is the same TAN.
+    tan: z
+      .string()
+      .trim()
+      .refine((value) => value === '' || TAN.test(value.toUpperCase()), t('partners.brandWizard.validation.tan'))
+      .optional(),
     established_year: whenFilled(YEAR_4, t('partners.brandWizard.validation.establishedYear')),
     address_line1: z
       .string()
@@ -154,6 +163,8 @@ export function toBrandFormValues(brand: BrandSource | null | undefined, account
     established_year: brand.established_year ? String(brand.established_year) : '',
     product_categories: [...(brand.product_categories ?? [])],
     documents: (brand.documents ?? []).map((d) => ({ type: d.type, url: d.url })),
+    // Carried only when the server sent it (see the schema's note on `tan`).
+    ...(typeof brand.tan === 'string' ? { tan: brand.tan } : {}),
   };
 }
 

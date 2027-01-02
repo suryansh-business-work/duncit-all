@@ -283,6 +283,7 @@ const BRAND_FIELDS: readonly DiffField[] = [
   { path: 'registered_business_name', label: 'Registered Business Name' },
   { path: 'gstin', label: 'GSTIN' },
   { path: 'pan', label: 'PAN' },
+  { path: 'tan', label: 'TAN' },
   { path: 'address_line1', label: 'Address Line 1' },
   { path: 'city', label: 'City' },
   { path: 'state', label: 'State' },

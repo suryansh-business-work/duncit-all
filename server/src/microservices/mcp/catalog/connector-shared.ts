@@ -628,6 +628,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     // the AI connection page: their studio connectors, and its how-to videos with captions.
     new Set([
       'QUERY:adPricing',
+      'QUERY:commissionGstTerms',
       'QUERY:hostInsights',
       'QUERY:locations',
       'QUERY:me',

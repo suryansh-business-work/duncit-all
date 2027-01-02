@@ -66,13 +66,13 @@ describe('ProductFacts', () => {
 
   it('opens the brand from the seller row', () => {
     const onBrand = renderFacts();
-    fireEvent.click(screen.getByTestId('product-detail-brand'));
+    fireEvent.click(screen.getByTestId('product-fact-about-brand'));
     expect(onBrand).toHaveBeenCalledWith('b1');
   });
 
   it('names a seller that has no brand page without offering one', () => {
     renderFacts({ brand: { id: null, name: 'FitCo' } });
     expect(screen.getByTestId('product-fact-seller')).toHaveTextContent('Sold by FitCo');
-    expect(screen.queryByTestId('product-detail-brand')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('product-fact-about-brand')).not.toBeInTheDocument();
   });
 });

@@ -41,6 +41,13 @@ describe('ecommBrand TAN', () => {
     expect(again.tan).toBe('');
   });
 
+  it('reads an empty TAN for a brand whose stored value is null', async () => {
+    const draft = await draftWith(newOwner(), {});
+    await EcommBrandModel.collection.updateOne({ _id: new Types.ObjectId(draft.id) }, { $set: { tan: null } });
+    const again = await ecommBrandService.adminUpdate(draft.id, { description: 'Null record' });
+    expect(again.tan).toBe('');
+  });
+
   it('clears the TAN only when an empty value is sent', async () => {
     const owner = newOwner();
     const draft = await draftWith(owner, { tan: 'PNEA12345B' });

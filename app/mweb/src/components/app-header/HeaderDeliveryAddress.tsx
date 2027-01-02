@@ -48,9 +48,14 @@ export default function HeaderDeliveryAddress({ signedIn }: Readonly<{ signedIn:
         {loading ? (
           <Skeleton variant="text" width={120} height={16} />
         ) : (
-          <Typography data-testid="header-delivery-address-line" noWrap sx={{ fontSize: 12, color: 'text.secondary', minWidth: 0 }}>
-            {line}
-          </Typography>
+          <>
+            <Typography noWrap sx={{ fontSize: 12, fontWeight: 600, color: 'text.secondary', maxWidth: '55%', mr: 0.5 }}>
+              {selected ? `${t('mweb.checkout.deliverTo')} · ${selected.label}` : t('mweb.checkout.deliverTo')}
+            </Typography>
+            <Typography data-testid="header-delivery-address-line" noWrap sx={{ fontSize: 12, color: 'text.secondary', minWidth: 0 }}>
+              {line}
+            </Typography>
+          </>
         )}
         <KeyboardArrowDownIcon sx={{ fontSize: 16, color: 'text.secondary', flex: '0 0 auto' }} />
       </ButtonBase>

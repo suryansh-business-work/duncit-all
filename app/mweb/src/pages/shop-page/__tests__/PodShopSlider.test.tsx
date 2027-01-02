@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import type { ReactNode } from 'react';
+import { cloneElement, type ReactElement, type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter } from 'react-router';
@@ -11,9 +11,27 @@ vi.mock('react-router', async (io) => {
   const actual = await io<typeof import('react-router')>();
   return { ...actual, useNavigate: () => mockNavigate };
 });
-// react-slick measures the DOM; render its children directly for a deterministic test.
+// react-slick measures the DOM; render its children directly for a deterministic
+// test, with the arrows handed their click handlers as slick hands them.
+const mockPrev = vi.fn();
+const mockNext = vi.fn();
 vi.mock('react-slick', () => ({
-  default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  default: (props: {
+    children: ReactNode;
+    arrows: boolean;
+    prevArrow: ReactElement<{ onClick: () => void }>;
+    nextArrow: ReactElement<{ onClick: () => void }>;
+  }) => (
+    <div>
+      {props.children}
+      {props.arrows ? (
+        <>
+          {cloneElement(props.prevArrow, { onClick: mockPrev })}
+          {cloneElement(props.nextArrow, { onClick: mockNext })}
+        </>
+      ) : null}
+    </div>
+  ),
 }));
 // VideoMedia mounts a <video> element — keep it lightweight in the test.
 vi.mock('../../../components/media/VideoMedia', () => ({
@@ -96,6 +114,25 @@ describe('PodShopSlider', () => {
     expect(screen.getByText('Top picks')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Shop Now' }));
     expect(mockNavigate).toHaveBeenCalledWith('/shop');
+  });
+
+  it('steps back and forward from the arrows', async () => {
+    renderSlider([
+      slide({ url: 'https://cdn/a.jpg', type: 'IMAGE', order: 0 }),
+      slide({ url: 'https://cdn/b.jpg', type: 'IMAGE', order: 1 }),
+    ]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Scroll left' }));
+    expect(mockPrev).toHaveBeenCalledTimes(1);
+    expect(mockNext).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Scroll right' }));
+    expect(mockNext).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers no arrows for a single slide', async () => {
+    renderSlider([slide({ url: 'https://cdn/a.jpg', type: 'IMAGE', order: 0 })]);
+    await screen.findByTestId('pod-shop-slider');
+    expect(screen.queryByTestId('pod-shop-slider-prev')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('pod-shop-slider-next')).not.toBeInTheDocument();
   });
 
   it('lets the shopper stop the slideshow and start it again', async () => {

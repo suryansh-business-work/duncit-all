@@ -10,8 +10,11 @@ import { RADIUS } from '../../theme';
 import { notify } from '../../components/notify';
 import { useTranslation } from '../../i18n/useTranslation';
 import { formatRupees } from '../pod-details-page/product-specs';
+import ProductQuantityBar from '../pod-details-page/ProductQuantityBar';
 
 interface Props {
+  /** The product, for the cart control's accessible names. */
+  name: string;
   price: number;
   /** What the cart already holds of this line. */
   inCart: number;
@@ -25,8 +28,16 @@ interface Props {
 
 const CTA_SX = { flex: 1, height: 52, borderRadius: `${RADIUS.input}px`, fontSize: 16, fontWeight: 700 } as const;
 
-/** The product page's bottom bar: how many, then one button that adds them. */
-export default function ProductBuyBar({ price, inCart, maxQuantity, comingSoon, onUpdate }: Readonly<Props>) {
+/** The product page's bottom bar: how many, then one button that adds them.
+ * What the cart already holds is changed or removed on the line above. */
+export default function ProductBuyBar({
+  name,
+  price,
+  inCart,
+  maxQuantity,
+  comingSoon,
+  onUpdate,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [picked, setPicked] = useState(1);
@@ -61,6 +72,7 @@ export default function ProductBuyBar({ price, inCart, maxQuantity, comingSoon, 
           bottom: FLOATING_BAR_BOTTOM,
           zIndex: 5,
           display: 'flex',
+          flexWrap: 'wrap',
           gap: 1.5,
           mx: `${dock.inset}px`,
           mb: `calc(${dock.gap}px + env(safe-area-inset-bottom, 0px))`,
@@ -68,6 +80,15 @@ export default function ProductBuyBar({ price, inCart, maxQuantity, comingSoon, 
         },
       ]}
     >
+      {inCart > 0 && (
+        <ProductQuantityBar
+          name={name}
+          quantity={inCart}
+          // View only: what is in the cart can come down, never go up.
+          maxQuantity={comingSoon ? inCart : maxQuantity}
+          onUpdate={onUpdate}
+        />
+      )}
       <Stack
         direction="row"
         role="group"

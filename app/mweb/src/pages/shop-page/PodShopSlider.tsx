@@ -13,6 +13,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '../../i18n/useTranslation';
 import VideoMedia from '../../components/media/VideoMedia';
 import SlideshowToggle from '../pod-details-page/SlideshowToggle';
+import { NextArrow, PrevArrow } from './SliderArrows';
 
 export const POD_SHOP_SLIDER = gql`
   query PodShopSlider {
@@ -143,7 +144,9 @@ export default function PodShopSlider() {
     <Box data-testid="pod-shop-slider" sx={{ position: 'relative', overflow: 'hidden', ...DOTS_SX }}>
       <Slider
         dots={media.length > 1}
-        arrows={false}
+        arrows={media.length > 1}
+        prevArrow={<PrevArrow />}
+        nextArrow={<NextArrow />}
         infinite={media.length > 1}
         autoplay={playing}
         autoplaySpeed={4500}

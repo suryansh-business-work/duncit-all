@@ -7,6 +7,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { dock, spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { ProductQuantityBar } from '@/components/details/ProductQuantityBar';
 import { DuncitButton } from '@/components/DuncitButton';
 import { FLOATING_SURFACE } from '@/components/FloatingBar';
 import { QuantityStepper } from '@/components/product-page/QuantityStepper';
@@ -18,6 +19,8 @@ import { formatRupees } from '@/utils/product-specs';
 const NOTICE_MS = 3000;
 
 interface Props {
+  /** The product, for the cart control's spoken names. */
+  name: string;
   price: number;
   /** What the cart already holds of this line. */
   inCart: number;
@@ -31,8 +34,10 @@ interface Props {
 
 /** The product page's bottom bar: how many, then one button that adds them. RN
  * twin of mWeb's ProductBuyBar; the "Item added" line stands in for mWeb's
- * snackbar, which the app has no twin of. */
+ * snackbar, which the app has no twin of. What the cart already holds is
+ * changed or removed on the line above. */
 export function ProductBuyBar({
+  name,
   price,
   inCart,
   maxQuantity,
@@ -82,6 +87,15 @@ export function ProductBuyBar({
         padding={spacing.md}
         {...FLOATING_SURFACE}
       >
+        {inCart > 0 ? (
+          <ProductQuantityBar
+            name={name}
+            quantity={inCart}
+            // View only: what is in the cart can come down, never go up.
+            maxQuantity={comingSoon ? inCart : maxQuantity}
+            onUpdate={onUpdate}
+          />
+        ) : null}
         {added ? (
           <XStack
             testID="product-added-notice"

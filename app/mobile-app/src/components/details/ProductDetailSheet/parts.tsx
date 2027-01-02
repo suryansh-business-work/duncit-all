@@ -108,11 +108,15 @@ export function BrandPill({
   brandId,
   brandName,
   onOpenBrand,
+  outlined = false,
 }: Readonly<{
-  brandId: string | null;
+  brandId?: string | null;
   brandName: string;
   onOpenBrand: (brandId: string) => void;
+  /** Edged, for a ground of the pill's own colour. */
+  outlined?: boolean;
 }>) {
+  const { t } = useTranslation();
   return (
     <XStack
       testID="product-detail-brand"
@@ -126,10 +130,12 @@ export function BrandPill({
       paddingHorizontal={14}
       borderRadius={999}
       backgroundColor="$surface"
+      borderWidth={outlined ? 1 : 0}
+      borderColor="$borderColor"
       pressStyle={brandId ? PRESS_STYLE.control : undefined}
     >
       <Text fontSize={13} fontWeight="600" color="$color">
-        by {brandName}
+        {t('mweb.productDetailPage.byBrand', { vars: { brand: brandName } })}
       </Text>
     </XStack>
   );

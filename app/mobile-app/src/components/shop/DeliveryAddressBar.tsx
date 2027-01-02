@@ -42,6 +42,9 @@ export function DeliveryAddressBar({
     navigation.navigate('AddressBook');
   };
   const line = selected ? deliveryAreaLine(selected) : t('mweb.shop.addDeliveryAddress');
+  const caption = selected
+    ? `${t('mweb.checkout.deliverTo')} · ${selected.label}`
+    : t('mweb.checkout.deliverTo');
 
   let status;
   if (loading) {
@@ -95,15 +98,27 @@ export function DeliveryAddressBar({
         {loading ? (
           <Skeleton testID="shop-delivery-address-loading" width={120} height={12} />
         ) : (
-          <Text
-            testID="shop-delivery-address-line"
-            flexShrink={1}
-            fontSize={12}
-            color="$muted"
-            numberOfLines={1}
-          >
-            {line}
-          </Text>
+          <>
+            <Text
+              fontSize={12}
+              fontWeight="600"
+              color="$muted"
+              maxWidth="55%"
+              marginRight={4}
+              numberOfLines={1}
+            >
+              {caption}
+            </Text>
+            <Text
+              testID="shop-delivery-address-line"
+              flexShrink={1}
+              fontSize={12}
+              color="$muted"
+              numberOfLines={1}
+            >
+              {line}
+            </Text>
+          </>
         )}
         <MaterialIcons name="keyboard-arrow-down" size={16} color={muted} />
       </XStack>

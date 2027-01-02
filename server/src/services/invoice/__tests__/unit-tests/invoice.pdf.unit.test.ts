@@ -503,3 +503,62 @@ describe('what the ticket price includes', () => {
     expect(await pages({ ...base, items, ticket_parts })).toBe(2);
   });
 });
+
+describe('generateInvoicePdf buyer, delivery and HSN details', () => {
+  const detailed: InvoiceData = {
+    ...base,
+    customer_gstin: '27ABCDE1234F1Z5',
+    customer_state: 'UP',
+    deliver_to_lines: ['7 Lake View', 'Lucknow'],
+    items: [
+      { description: 'Board game', qty: 1, unit_price: 500, amount: 500, hsn: '9504' },
+      { description: 'Gift wrap', qty: 1, unit_price: 347.46, amount: 347.46 },
+    ],
+  };
+
+  it('prints them on a tax invoice', async () => {
+    const text = await texts(detailed);
+
+    expect(text).toEqual(
+      expect.arrayContaining(['HSN', '9504', 'GSTIN: 27ABCDE1234F1Z5', 'State: Uttar Pradesh (09)', 'Delivery address: 7 Lake View, Lucknow'])
+    );
+  });
+
+  it('names no tax detail on a plain invoice, and puts the charged tax back inside the line prices', async () => {
+    const text = await texts({ ...detailed, business_gstin: '', invoice_label: 'TAX INVOICE' });
+
+    expect(text).not.toContain('HSN');
+    expect(text).not.toContain('TAX INVOICE');
+    expect(text.some((t) => t.startsWith('State:') || t.startsWith('GSTIN:'))).toBe(false);
+    expect(text).toEqual(expect.arrayContaining(['INVOICE', 'Delivery address: 7 Lake View, Lucknow', 'INR 590.00', 'INR 410.00', 'INR 1000.00']));
+  });
+
+  it('leaves the lines as they are when there is nothing to spread the tax over', async () => {
+    const text = await texts({ ...base, business_gstin: '', items: [{ description: 'Free seat', qty: 1, unit_price: 0, amount: 0 }] });
+
+    expect(text).toContain('INR 0.00');
+  });
+
+  it('draws the loaded photo beside its line and an initial tile for a line without one', async () => {
+    const url = 'https://ik.imagekit.io/duncit/cover.png';
+    const photo = fs.readFileSync(path.resolve(__dirname, '../../../_assets/duncit-mark-white.png'));
+    const data: InvoiceData = {
+      ...base,
+      items: [
+        { description: 'Pod cover line', qty: 1, unit_price: 500, amount: 500, image_url: url },
+        { description: 'Bare line', qty: 1, unit_price: 347.46, amount: 347.46 },
+      ],
+    };
+    const doc = new PDFDocument(INVOICE_PAGE);
+    const image = jest.spyOn(doc, 'image');
+
+    const text = await capturePdfText(() => {
+      drawInvoice(doc, data, null, new Map([[url, photo]]));
+      doc.end();
+    });
+
+    expect(image.mock.calls.filter((call) => call[0] === photo)).toHaveLength(1);
+    expect(text.map((entry) => entry.text)).toContain('B');
+    expect(text.map((entry) => entry.text)).not.toContain('P');
+  });
+});

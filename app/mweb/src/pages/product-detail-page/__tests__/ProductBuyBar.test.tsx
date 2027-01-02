@@ -9,7 +9,7 @@ vi.mock('../../../components/notify', () => ({ notify: (...args: unknown[]) => n
 
 const renderBar = (props: Partial<Parameters<typeof ProductBuyBar>[0]> = {}) => {
   const onUpdate = vi.fn();
-  render(<ProductBuyBar price={100} inCart={0} maxQuantity={5} comingSoon={false} onUpdate={onUpdate} {...props} />);
+  render(<ProductBuyBar name="Mat" price={100} inCart={0} maxQuantity={5} comingSoon={false} onUpdate={onUpdate} {...props} />);
   return onUpdate;
 };
 
@@ -30,6 +30,27 @@ describe('ProductBuyBar', () => {
     expect(notify).toHaveBeenCalledWith('Item added', 'success', 3000, expect.objectContaining({ label: 'Go to cart' }));
     notify.mock.calls[0][3].onClick();
     expect(navigate).toHaveBeenCalledWith('/cart');
+  });
+
+  it('changes what the cart already holds from the line above', () => {
+    const onUpdate = renderBar({ inCart: 2 });
+    expect(screen.getByTestId('product-detail-count')).toHaveTextContent('2');
+    fireEvent.click(screen.getByTestId('product-detail-increase'));
+    expect(onUpdate).toHaveBeenLastCalledWith(3);
+    fireEvent.click(screen.getByTestId('product-detail-decrease'));
+    expect(onUpdate).toHaveBeenLastCalledWith(1);
+  });
+
+  it('shows no cart line control until the product is in the cart', () => {
+    renderBar();
+    expect(screen.queryByTestId('product-quantity-bar')).not.toBeInTheDocument();
+  });
+
+  it('only lets the cart line come down while ordering is not open', () => {
+    const onUpdate = renderBar({ comingSoon: true, inCart: 1 });
+    expect(screen.getByTestId('product-detail-increase')).toBeDisabled();
+    fireEvent.click(screen.getByTestId('product-detail-decrease'));
+    expect(onUpdate).toHaveBeenCalledWith(0);
   });
 
   it('never lets the stepper pass the stock that is left', () => {

@@ -7,7 +7,7 @@ import { canOrderProduct, productTermRows } from '@duncit/utils';
 
 import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { BrandDetailSheet } from '@/components/details/BrandDetailSheet';
-import { ProductInfoCard } from '@/components/details/ProductDetailSheet/parts';
+import { BrandPill, ProductInfoCard } from '@/components/details/ProductDetailSheet/parts';
 import { lineStock } from '@/components/details/ProductDetailSheet/types';
 import { ProductReviews } from '@/components/details/ProductReviews';
 import { ZoomableImageModal } from '@/components/details/ZoomableImageModal';
@@ -136,11 +136,19 @@ export function ProductDetailScreen() {
               price={price}
               mrp={detail.mrp}
             />
-            {detail.variants.length > 0 ? (
+            {selectedVariant ? (
               <ProductVariantPills
                 variants={detail.variants}
-                selectedId={selectedVariant?.id ?? null}
+                selectedId={selectedVariant.id}
                 onSelect={detail.pickVariant}
+              />
+            ) : null}
+            {brand ? (
+              <BrandPill
+                outlined
+                brandId={brand.id}
+                brandName={brand.name}
+                onOpenBrand={setBrandOpen}
               />
             ) : null}
             <ProductFacts
@@ -175,6 +183,7 @@ export function ProductDetailScreen() {
           <ProductBuyBar
             // One bar per cart line: another variant is another line, not this one emptied.
             key={`${pod.pod_id}:${lineKey}`}
+            name={product.product_name}
             price={price}
             inCart={lineQuantity}
             maxQuantity={maxQuantity}

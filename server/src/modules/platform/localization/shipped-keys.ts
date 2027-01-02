@@ -37336,6 +37336,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "mweb.productDetailPage.aboutBrand": "About {brand}",
   "mweb.productDetailPage.addToCart": "Add to cart · {price}",
   "mweb.productDetailPage.bestBefore": "Best before",
+  "mweb.productDetailPage.byBrand": "by {brand}",
   "mweb.productDetailPage.changeAddress": "Change delivery address",
   "mweb.productDetailPage.delivery": "Delivery",
   "mweb.productDetailPage.deliveryAtCheckout": "The charge shows at checkout",

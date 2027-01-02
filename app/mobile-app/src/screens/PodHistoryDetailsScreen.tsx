@@ -125,6 +125,8 @@ export function PodHistoryDetailsScreen() {
       </Text>
     );
   } else if (selected) {
+    // Rating and photos are offered only for a pod that still exists, so both have its id.
+    const podId = selected.pod?.id ?? '';
     body = (
       <RefreshScrollView flex={1} contentContainerStyle={CONTENT}>
         <PodHistoryDetails
@@ -163,8 +165,8 @@ export function PodHistoryDetailsScreen() {
           }
           onBackoutTerms={() => navigation.navigate('Policy', { slug: 'backout-terms' })}
           onGeneralTerms={() => Linking.openURL(termsUrl)}
-          onRate={() => navigation.navigate('PodFeedback', { podId: selected.pod?.id ?? '' })}
-          onPhotos={() => navigation.navigate('PodMedia', { podId: selected.pod?.id ?? '' })}
+          onRate={() => navigation.navigate('PodFeedback', { podId })}
+          onPhotos={() => navigation.navigate('PodMedia', { podId })}
         />
       </RefreshScrollView>
     );

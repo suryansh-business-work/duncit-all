@@ -18,6 +18,7 @@ import ProductBuyBar from '../product-detail-page/ProductBuyBar';
 import ProductFacts from '../product-detail-page/ProductFacts';
 import ProductSellerInfo from '../product-detail-page/ProductSellerInfo';
 import ProductTopBar from '../product-detail-page/ProductTopBar';
+import BrandPill from '../product-detail-page/BrandPill';
 import ProductHeadline from '../product-detail-page/ProductHeadline';
 import { useProductCartLine } from '../product-detail-page/useProductCartLine';
 import { useShopOrdering } from '../../hooks/useShopOrdering';
@@ -137,6 +138,7 @@ export default function ProductDetailPage() {
         {variants.length > 0 && (
           <VariantPills variants={variants} selectedId={selectedVariant?.id} onSelect={setVariantId} />
         )}
+        {brand && <BrandPill brandName={brand.name} brandId={brand.id} onOpen={setBrandOpen} />}
         <Box>
           <ProductFacts
             line={
@@ -173,6 +175,7 @@ export default function ProductDetailPage() {
         <ProductBuyBar
           // One bar per cart line: another variant is another line, not this one emptied.
           key={`${pod.pod_id}:${lineKey}`}
+          name={product.product_name}
           price={price}
           inCart={lineQuantity}
           maxQuantity={pod.available_count}

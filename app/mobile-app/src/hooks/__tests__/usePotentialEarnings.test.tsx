@@ -238,6 +238,19 @@ describe('usePotentialEarnings', () => {
     );
   });
 
+  it('asks for the host’s own-venue commission when the venue is their own', async () => {
+    mockRequest.mockResolvedValue(preview);
+    renderHook(() => usePotentialEarnings(1000, 2, null, null, true));
+    act(() => jest.advanceTimersByTime(400));
+    await waitFor(() =>
+      expect(mockRequest).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({ own_venue: true, venue_id: null }),
+        { auth: true },
+      ),
+    );
+  });
+
   it('ignores a resolution after unmount', async () => {
     let resolve!: (value: unknown) => void;
     mockRequest.mockReturnValue(

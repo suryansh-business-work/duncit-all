@@ -2,10 +2,12 @@
  * The countdown notification follows the bargaining: it is on the venue's phone
  * exactly while the next answer is the venue's.
  */
+import { Types } from 'mongoose';
 import { venueOfferService } from '../../venueOffer.service';
 import { venueOfferReviseService as revise } from '../../venueOffer.revise';
 import { VenueRequestPushModel } from '../../venueRequestPush.model';
 import { venueSlotService } from '../../../venueSlot/venueSlot.service';
+import { PodModel } from '@modules/pods/pod/pod.model';
 import * as pushGateway from '@modules/engagement/notification/notification.push';
 import {
   announced,
@@ -25,8 +27,8 @@ let phones: jest.SpyInstance;
 beforeEach(() => {
   messages = stubOfferMessages();
   jest.spyOn(pushGateway, 'ensureVapid').mockResolvedValue(undefined);
-  phones = jest.spyOn(pushGateway, 'pushToPhones').mockResolvedValue(undefined as never);
-  jest.spyOn(pushGateway, 'pushToBrowsers').mockResolvedValue(undefined as never);
+  phones = jest.spyOn(pushGateway, 'pushToPhones').mockResolvedValue([]);
+  jest.spyOn(pushGateway, 'pushToBrowsers').mockResolvedValue([]);
 });
 
 afterEach(() => {
@@ -43,6 +45,20 @@ async function venueCounters(w: World, slotId: string) {
 }
 
 describe('the countdown notification through a negotiation', () => {
+  it("still reaches the venue for the host's changed counter on a pod with no stored title", async () => {
+    const w = await seedWorld();
+    const slotId = await placeOffer(messages, w);
+    await venueCounters(w, slotId);
+    await venueOfferService.hostCounter(w.hostId, w.podId, { model: 'PER_GUEST', rate: 550, min_guests: 7 }, 'Halfway?', 2);
+    await announced(messages, w, slotId, { event: 'COUNTER', round: 3, notified: 'VENUE_OFFER_RECEIVED' });
+    await PodModel.collection.updateOne({ _id: new Types.ObjectId(w.podId) }, { $unset: { pod_title: '' } });
+
+    await revise.editCounter(w.hostId, w.podId, { model: 'PER_GUEST', rate: 560, min_guests: 7 }, 'A little more', 3);
+
+    expect(pushed().at(-1)).toBe('Host countered: ');
+    expect(await VenueRequestPushModel.findOne({ slot_id: slotId }).lean()).toMatchObject({ round: 4, pod_title: '' });
+  });
+
   it("is sent for the offer with a silent inbox note, taken down for the venue's counter, and sent again for the host's", async () => {
     const w = await seedWorld();
     const slotId = await placeOffer(messages, w);

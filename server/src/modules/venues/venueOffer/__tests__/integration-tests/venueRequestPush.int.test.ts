@@ -31,8 +31,9 @@ let logError: jest.SpyInstance;
 
 beforeEach(() => {
   jest.spyOn(pushGateway, 'ensureVapid').mockResolvedValue(undefined);
-  phones = jest.spyOn(pushGateway, 'pushToPhones').mockResolvedValue(undefined as never);
-  browsers = jest.spyOn(pushGateway, 'pushToBrowsers').mockResolvedValue(undefined as never);
+  // Both answer with their outcomes: the sender spreads them, so anything else throws after the send.
+  phones = jest.spyOn(pushGateway, 'pushToPhones').mockResolvedValue([]);
+  browsers = jest.spyOn(pushGateway, 'pushToBrowsers').mockResolvedValue([]);
   cancel = jest.spyOn(pushGateway, 'pushCountdownCancel').mockResolvedValue(undefined);
   logError = jest.spyOn(logs.server, 'error').mockImplementation(() => undefined as never);
 });
@@ -105,6 +106,7 @@ describe('a request reaching the venue', () => {
     expect(sent()[0].body).toMatch(/^Accept or decline by .+ \(12 h left\), or it is cancelled automatically\.$/);
     expect(phones).toHaveBeenCalledWith(sent()[0], [String(owner._id)]);
     expect(browsers).toHaveBeenCalledWith(sent()[0], [String(owner._id)]);
+    expect(logError).not.toHaveBeenCalled();
   });
 
   it("says the host countered on a later round, and uses the slot's start for a request made before offers", async () => {
@@ -167,6 +169,7 @@ describe('the reminders', () => {
     expect(sent()[1].body).toContain('(8 h left)');
     expect(sent()[1].tag).toBe(venueRequestTag(slot._id));
     expect((await rowOf(slot._id))?.reminders).toBe(4);
+    expect(logError).not.toHaveBeenCalled();
   });
 
   it('is sent by one server only when two sweep the same interval', async () => {
@@ -179,6 +182,7 @@ describe('the reminders', () => {
 
     expect(first.reminded + second.reminded).toBe(1);
     expect(phones).toHaveBeenCalledTimes(1);
+    expect(logError).not.toHaveBeenCalled();
   });
 
   it('sends none when the interval is set to 0, and still takes an answered request down', async () => {
@@ -231,6 +235,7 @@ describe('the reminders', () => {
     phones.mockRejectedValueOnce(new Error('expo down'));
 
     expect(await runVenueRequestPushSweep(await after(second._id, HOUR + 60_000))).toEqual({ reminded: 1, closed: 0 });
+    expect(logError).toHaveBeenCalledTimes(1);
     expect(logError).toHaveBeenCalledWith('venueRequestPush', 'sweep', expect.objectContaining({ slot_id: expect.any(String) }));
   });
 

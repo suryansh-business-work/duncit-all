@@ -5669,6 +5669,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       soldBy: 'Sold by {brand}',
       marketplace: 'Duncit runs the marketplace',
       aboutBrand: 'About {brand}',
+      byBrand: 'by {brand}',
       changeAddress: 'Change delivery address',
       addToCart: 'Add to cart · {price}',
       goToCart: 'Go to cart',

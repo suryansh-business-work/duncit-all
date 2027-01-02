@@ -14,6 +14,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import { SlideOverlay } from './SlideOverlay';
+import { SliderArrow } from './SliderArrow';
 import type { SliderMedia } from './types';
 
 const SLIDE_HEIGHT = 300;
@@ -25,7 +26,7 @@ const AUTOPLAY_MS = 4500;
  * configured. RN twin of mWeb's shop-page slider. */
 export function PodShopSlider() {
   const { t } = useTranslation();
-  const { color: ink } = useThemeColors();
+  const { color: ink, surface } = useThemeColors();
   const { width } = useWindowDimensions();
   const reduceMotion = useReduceMotion();
   const [media, setMedia] = useState<SliderMedia[]>([]);
@@ -67,6 +68,12 @@ export function PodShopSlider() {
       active = false;
     };
   }, []);
+
+  const goToIndex = (next: number) => {
+    const clamped = Math.max(0, Math.min(media.length - 1, next));
+    listRef.current?.scrollToOffset({ offset: clamped * width, animated: true });
+    setIndex(clamped);
+  };
 
   if (media.length === 0) return null;
 
@@ -145,6 +152,26 @@ export function PodShopSlider() {
             <MaterialIcons name={playing ? 'pause' : 'play-arrow'} size={20} color={ink} />
           </XStack>
         </>
+      ) : null}
+      {media.length > 1 && index > 0 ? (
+        <SliderArrow
+          testID="pod-shop-slider-prev"
+          direction="left"
+          label={t('ui.scrollRail.previous')}
+          color={ink}
+          surface={surface}
+          onPress={() => goToIndex(index - 1)}
+        />
+      ) : null}
+      {media.length > 1 && index < media.length - 1 ? (
+        <SliderArrow
+          testID="pod-shop-slider-next"
+          direction="right"
+          label={t('ui.scrollRail.next')}
+          color={ink}
+          surface={surface}
+          onPress={() => goToIndex(index + 1)}
+        />
       ) : null}
     </YStack>
   );

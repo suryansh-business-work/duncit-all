@@ -125,6 +125,12 @@ describe('pod shop view-only hold', () => {
     });
   });
 
+  it('stays closed when the stored TAN is null rather than blank', async () => {
+    await register();
+    await FinanceSettingsModel.updateOne({ singleton_key: 'finance' }, { $set: { pod_shop_needs_tax_ids: true, business_tan: null } });
+    expect(await ordering()).toEqual({ open: false, closed_product_ids: [] });
+  });
+
   it('opens once GSTIN and TAN are on file, and stays closed for a brand with no GSTIN', async () => {
     const user = await seedUser();
     const good = (await seedBrand(GSTIN)).insertedId;

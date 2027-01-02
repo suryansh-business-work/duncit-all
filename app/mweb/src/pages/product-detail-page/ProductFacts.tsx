@@ -81,7 +81,7 @@ export default function ProductFacts({ line, returnDays, terms, brand, onBrand }
         >
           {brand.id ? (
             <DuncitButton
-              data-testid="product-detail-brand"
+              data-testid="product-fact-about-brand"
               size="small"
               onClick={() => onBrand(brand.id as string)}
               sx={{ fontWeight: 700 }}

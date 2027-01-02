@@ -48,6 +48,7 @@ describe('HeaderDeliveryAddress', () => {
     pill(true);
     expect(h.delivery).toHaveBeenCalledWith(true);
     expect(screen.getByTestId('header-delivery-address-line')).toHaveTextContent('Bengaluru 560001');
+    expect(screen.getByText(`${fallbackT('mweb.checkout.deliverTo')} · ${ADDRESS.label}`)).toBeInTheDocument();
     expect(screen.getByTestId('header-delivery-address')).toHaveAccessibleName(
       `${fallbackT('mweb.shop.changeDeliveryAddress')}: Bengaluru 560001`
     );
@@ -57,6 +58,7 @@ describe('HeaderDeliveryAddress', () => {
     h.delivery.mockReturnValue(delivery({ addresses: [], selected: null }));
     pill(true);
     expect(screen.getByTestId('header-delivery-address-line')).toHaveTextContent(fallbackT('mweb.shop.addDeliveryAddress'));
+    expect(screen.getByText(fallbackT('mweb.checkout.deliverTo'))).toBeInTheDocument();
   });
 
   it('shows a skeleton instead of the line while loading', () => {

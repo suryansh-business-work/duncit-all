@@ -45,6 +45,7 @@ describe('DeliveryAddressBar', () => {
     renderWithProviders(<DeliveryAddressBar onPincodeChange={onPincodeChange} />);
 
     expect(screen.getByTestId('shop-delivery-address-line')).toHaveTextContent('Pune 411001');
+    expect(screen.getByText('Deliver to · Home')).toBeOnTheScreen();
     expect(screen.getByTestId('shop-delivery-address').props['aria-label']).toBe(
       'Change delivery address: Pune 411001',
     );
@@ -71,6 +72,7 @@ describe('DeliveryAddressBar', () => {
     expect(screen.getByTestId('shop-delivery-address-line')).toHaveTextContent(
       'Add a delivery address',
     );
+    expect(screen.getByText('Deliver to')).toBeOnTheScreen();
     open();
     expect(screen.getByTestId('delivery-address-empty')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('delivery-address-manage'));

@@ -202,6 +202,14 @@ describe('ProductDetailPage', () => {
   it('opens the brand dialog from the seller row', async () => {
     renderPage(fullProduct, [reviewsMock, brandMock]);
     await screen.findByText('Yoga Mat');
+    fireEvent.click(screen.getByTestId('product-fact-about-brand'));
+    expect(await screen.findByText('Sports gear brand')).toBeInTheDocument();
+  });
+
+  it('opens the brand dialog from the "by" pill', async () => {
+    renderPage(fullProduct, [reviewsMock, brandMock]);
+    await screen.findByText('Yoga Mat');
+    expect(screen.getByTestId('product-detail-brand')).toHaveTextContent('by FitCo');
     fireEvent.click(screen.getByTestId('product-detail-brand'));
     expect(await screen.findByText('Sports gear brand')).toBeInTheDocument();
   });
@@ -231,7 +239,11 @@ describe('ProductDetailPage', () => {
     expect(screen.getAllByRole('img', { name: 'Yoga Mat' })).toHaveLength(2);
     // The seller is named with no brand page to open (brand_id null).
     expect(screen.getByTestId('product-fact-seller')).toHaveTextContent('Sold by FitCo');
-    expect(screen.queryByTestId('product-detail-brand')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('product-fact-about-brand')).not.toBeInTheDocument();
+    // The pill still names the brand, with nothing to open.
+    const pill = screen.getByTestId('product-detail-brand');
+    expect(pill).toHaveTextContent('by FitCo');
+    expect(pill).not.toHaveAttribute('role', 'button');
   });
 
   it('uses short_description when description is empty', async () => {

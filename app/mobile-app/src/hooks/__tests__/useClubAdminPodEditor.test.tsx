@@ -292,6 +292,22 @@ describe('useClubAdminPodEditor — actions', () => {
     expect(sent).toMatchObject({ club_id: 'c1', pod_hosts_id: ['h1'] });
   });
 
+  it('leaves a pod’s own venue as it is, sending no venue or slot with the edit', async () => {
+    serve({ pod });
+    const { result } = await mount('p1');
+    const ownVenue = {
+      ...input,
+      venue_id: 'v1',
+      host_venue: { name: 'My terrace' },
+    } as unknown as CreatePodInput;
+    await expect(result.current.submit(ownVenue, ['h1'])).resolves.toBe('updated');
+    const sent = mockRequest.mock.calls.at(-1)?.[1].input;
+    expect(sent).not.toHaveProperty('venue_id');
+    expect(sent).not.toHaveProperty('venue_slot_id');
+    expect(sent).not.toHaveProperty('host_venue');
+    expect(sent).toMatchObject({ pod_title: 'Sunday Run', club_id: 'c1', pod_hosts_id: ['h1'] });
+  });
+
   it('sends the slot when it changed, and treats two missing slots as the same', async () => {
     serve({ pod });
     const { result } = await mount('p1');

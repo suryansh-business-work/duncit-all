@@ -281,6 +281,30 @@ describe('ProductDetailScreen', () => {
     expect(lines()[0]?.quantity).toBe(4);
   });
 
+  it('changes what the cart already holds from the buy bar', async () => {
+    useCartStore.setState({ lines: [line({ quantity: 2 })], hydrated: true });
+    await renderPage();
+    await screen.findByTestId('product-add-to-cart');
+    expect(screen.getByTestId('product-detail-qty')).toHaveTextContent('2');
+    press('product-detail-inc');
+    expect(lines()[0]?.quantity).toBe(3);
+    press('product-detail-dec');
+    press('product-detail-dec');
+    press('product-detail-dec');
+    expect(lines()).toEqual([]);
+    expect(screen.queryByTestId('product-detail-qty')).toBeNull();
+  });
+
+  it('only lets the cart line come down while ordering is not open', async () => {
+    mockOrdering.open = false;
+    useCartStore.setState({ lines: [line({ quantity: 1 })], hydrated: true });
+    await renderPage();
+    await screen.findByTestId('product-add-to-cart');
+    expect(screen.getByTestId('product-detail-inc').props['aria-disabled']).toBe(true);
+    press('product-detail-dec');
+    expect(lines()).toEqual([]);
+  });
+
   it('holds a variant to its own stock, and says when there is none', async () => {
     await renderPage(
       product({
@@ -374,7 +398,7 @@ describe('ProductDetailScreen', () => {
 
     press('product-fact-seller-header');
     await act(async () => {
-      press('product-detail-brand');
+      press('product-fact-about-brand');
     });
     expect(screen.getByTestId('brand-detail-sheet')).toBeOnTheScreen();
     await act(async () => {
@@ -383,7 +407,16 @@ describe('ProductDetailScreen', () => {
     expect(screen.queryByTestId('brand-detail-sheet')).toBeNull();
     // A second tap folds the row again.
     press('product-fact-seller-header');
-    expect(screen.queryByTestId('product-detail-brand')).toBeNull();
+    expect(screen.queryByTestId('product-fact-about-brand')).toBeNull();
+  });
+
+  it('opens the brand from the "by" pill', async () => {
+    await renderPage();
+    expect(screen.getByTestId('product-detail-brand')).toHaveTextContent('by FitCo');
+    await act(async () => {
+      press('product-detail-brand');
+    });
+    expect(screen.getByTestId('brand-detail-sheet')).toBeOnTheScreen();
   });
 
   it('says free delivery, no returns, and names an unlinked brand plainly', async () => {
@@ -405,7 +438,10 @@ describe('ProductDetailScreen', () => {
     expect(screen.getByText('No description provided.')).toBeOnTheScreen();
     expect(screen.queryByTestId('product-gallery')).toBeNull();
     press('product-fact-seller-header');
-    expect(screen.queryByTestId('product-detail-brand')).toBeNull();
+    expect(screen.queryByTestId('product-fact-about-brand')).toBeNull();
+    // The pill still names the brand, with nothing to open.
+    press('product-detail-brand');
+    expect(screen.queryByTestId('brand-detail-sheet')).toBeNull();
     // Once over the name, once inside the opened seller row.
     expect(screen.getAllByText('FitCo')).toHaveLength(2);
   });

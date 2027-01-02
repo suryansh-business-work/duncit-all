@@ -125,6 +125,12 @@ describe('migrateHomeDesign', () => {
     expect(settings.announcement_text).toMatch(/^Free delivery on orders .499\+ · 7-day returns$/);
   });
 
+  it('keeps a header line the operator wrote on a store that has no tagline', async () => {
+    await StoreSettingsModel.collection.insertOne({ singleton_key: 'store', home_design: 3, announcement_text: 'Own words', free_shipping_above: 499 } as never);
+    await migrateHomeDesign();
+    expect((await getStoreSettings()).announcement_text).toBe('Own words');
+  });
+
   it('leaves out what the store does not sell or offer, and a club choice already made', async () => {
     await StoreSettingsModel.create({ singleton_key: 'store', pet_pod_clubs: ['dog-walkers'], free_shipping_above: 0, returns_enabled: false, cod_enabled: false });
     await migrateHomeDesign();

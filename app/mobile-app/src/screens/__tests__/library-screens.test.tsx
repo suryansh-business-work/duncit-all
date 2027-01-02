@@ -195,6 +195,23 @@ describe('PoliciesScreen', () => {
   });
 });
 
+describe('PoliciesScreen list', () => {
+  it('draws a divider above every policy but the first', () => {
+    mockedPolicies.mockReturnValue({
+      data: {
+        publicPolicies: [
+          { id: 'pol1', slug: 'terms', title: 'Terms' },
+          { id: 'pol2', slug: 'privacy', title: 'Privacy' },
+        ],
+      },
+      isLoading: false,
+    });
+    renderWithProviders(<PoliciesScreen />);
+    expect(screen.getByTestId('policy-terms')).toHaveStyle({ borderTopWidth: 0 });
+    expect(screen.getByTestId('policy-privacy')).toHaveStyle({ borderTopWidth: 1 });
+  });
+});
+
 describe('FaqsScreen Support flag', () => {
   it('switched off shows the note under the FAQs header instead of the questions', () => {
     mockFlags = { support_faq: false };

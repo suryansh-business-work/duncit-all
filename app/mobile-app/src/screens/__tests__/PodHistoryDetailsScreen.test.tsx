@@ -197,6 +197,13 @@ describe('PodHistoryDetailsScreen actions', () => {
     expect(mockNavigate).toHaveBeenCalledWith('PodMedia', { podId: 'pod1' });
   });
 
+  it('offers no rating or photos for a booking whose pod is gone', () => {
+    setHistory({ items: [membership({ pod: null })] });
+    renderWithProviders(<PodHistoryDetailsScreen />);
+    expect(screen.queryByTestId('ph-rate-4')).toBeNull();
+    expect(screen.queryByTestId('ph-photos')).toBeNull();
+  });
+
   it('shows the refund status as a notice', () => {
     renderWithProviders(<PodHistoryDetailsScreen />);
     fireEvent.press(screen.getByTestId('ph-refund'));

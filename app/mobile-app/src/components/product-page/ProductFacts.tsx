@@ -119,7 +119,7 @@ export function ProductFacts({ line, returnDays, terms, brand, onBrand }: Readon
         >
           {brandId ? (
             <FactLink
-              testID="product-detail-brand"
+              testID="product-fact-about-brand"
               label={t('mweb.productDetailPage.aboutBrand', { vars: { brand: brand.name } })}
               onPress={() => onBrand(brandId)}
             />

@@ -114,6 +114,26 @@ describe('PodShopSlider', () => {
     }
   });
 
+  it('pages with the arrows, hiding each at its end', async () => {
+    const scroll = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+    mockRequest.mockResolvedValue(
+      sliderData([image('https://cdn/a.jpg', 0), image('https://cdn/b.jpg', 1)]),
+    );
+    renderWithProviders(<PodShopSlider />);
+    await screen.findByTestId('pod-shop-slider');
+    expect(screen.queryByTestId('pod-shop-slider-prev')).toBeNull();
+
+    fireEvent.press(screen.getByTestId('pod-shop-slider-next'));
+    expect(scroll).toHaveBeenLastCalledWith(expect.objectContaining({ animated: true }));
+    expect(dotWidth(1)).toBe(20);
+    expect(screen.queryByTestId('pod-shop-slider-next')).toBeNull();
+
+    fireEvent.press(screen.getByTestId('pod-shop-slider-prev'));
+    expect(scroll).toHaveBeenLastCalledWith({ offset: 0, animated: true });
+    expect(dotWidth(0)).toBe(20);
+    scroll.mockRestore();
+  });
+
   it('starts paused when the device asks for less motion, and plays on request', async () => {
     // Already a mock in the React Native preset: restoring a spy would strip its answer.
     const reduce = jest.mocked(AccessibilityInfo.isReduceMotionEnabled);

@@ -2,7 +2,7 @@ import { Card, Chip, Stack, Typography } from '@mui/material';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import ShareIcon from '@mui/icons-material/Share';
 import { DuncitRoundButton } from '@duncit/buttons';
-import { formatMoney } from '@duncit/utils';
+import { formatMoney, giftCardValidityMonths } from '@duncit/utils';
 import { notifySuccess } from '../../components/notify';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useDateFormat } from '../../utils/dateFormat';
@@ -85,6 +85,7 @@ export default function MyCardTile({ card, currencySymbol, senderName, showRecip
         amount={card.initial_amount}
         currencySymbol={currencySymbol}
         code={card.code}
+        validityMonths={giftCardValidityMonths(card.created_at, card.expires_at)}
       />
       <Stack
         direction="row"

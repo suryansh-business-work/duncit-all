@@ -1,7 +1,7 @@
-import { alpha, Box, Dialog, Stack, Typography } from '@mui/material';
-import LocationOnIcon from '@mui/icons-material/LocationOn';
-import PlaceIcon from '@mui/icons-material/Place';
+import { Box, Dialog, Stack, Typography, useTheme } from '@mui/material';
+import { radii, spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
+import { LOCATION_ART_RATIO, locationAskArt } from '@duncit/utils';
 import ErrorBoundary from '../ErrorBoundary';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -13,27 +13,19 @@ export interface LocationAskProps {
   onManual: () => void;
 }
 
-const PIN_SX = { position: 'absolute', color: 'primary.main', opacity: 0.55 } as const;
+const BUTTON_SX = { minHeight: 56, borderRadius: `${radii.pill}px`, fontSize: 16, fontWeight: 700 } as const;
 
-/** A pin on a soft circle with two smaller ones around it. Decoration only. */
-function PinArt() {
+/** The little map with its pins. Decoration only. */
+function MapArt() {
+  const { palette } = useTheme();
   return (
     <Box
-      aria-hidden
-      sx={(theme) => ({
-        position: 'relative',
-        width: 200,
-        height: 200,
-        borderRadius: '50%',
-        display: 'grid',
-        placeItems: 'center',
-        bgcolor: alpha(theme.palette.primary.main, 0.12),
-      })}
-    >
-      <LocationOnIcon sx={{ fontSize: 88, color: 'primary.main' }} />
-      <PlaceIcon sx={{ ...PIN_SX, fontSize: 40, top: 28, left: 26 }} />
-      <PlaceIcon sx={{ ...PIN_SX, fontSize: 32, bottom: 36, right: 30 }} />
-    </Box>
+      component="img"
+      alt=""
+      data-testid="location-ask-art"
+      src={`data:image/svg+xml,${encodeURIComponent(locationAskArt(palette.mode))}`}
+      sx={{ width: '100%', maxWidth: 340, maxHeight: '40vh', aspectRatio: String(LOCATION_ART_RATIO), flexShrink: 1 }}
+    />
   );
 }
 
@@ -49,24 +41,27 @@ export default function LocationAsk({ open, locating, onAllow, onManual }: Reado
       fullScreen
       open={open}
       onClose={onManual}
+      slotProps={{ paper: { sx: { bgcolor: 'background.default', backgroundImage: 'none' } } }}
       aria-labelledby="location-ask-title"
       aria-describedby="location-ask-body"
     >
       <ErrorBoundary>
         <Stack
           data-testid="location-ask"
-          sx={{ minHeight: '100%', width: '100%', maxWidth: 480, mx: 'auto', px: 2, py: 3 }}
+          sx={{ minHeight: '100%', width: '100%', maxWidth: 480, mx: 'auto', px: `${spacing.xl}px`, pt: `${spacing.xl}px`, pb: `${spacing.xxl}px` }}
         >
-          <Stack spacing={2} sx={{ flex: 1, alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
-            <PinArt />
-            <Typography id="location-ask-title" variant="h5" component="h1" sx={{ fontWeight: 800 }}>
+          <Stack sx={{ flex: 1, alignItems: 'center', textAlign: 'center' }}>
+            <Stack sx={{ width: '100%', alignItems: 'center', mt: 'min(70px, 8vh)', mb: `${spacing.xl}px` }}>
+              <MapArt />
+            </Stack>
+            <Typography id="location-ask-title" component="h1" sx={{ fontSize: 27, lineHeight: '35px', fontWeight: 700 }}>
               {t('mweb.locationAsk.title')}
             </Typography>
-            <Typography id="location-ask-body" color="text.secondary">
+            <Typography id="location-ask-body" color="text.secondary" sx={{ fontSize: 16, lineHeight: '24px', mt: `${spacing.md}px` }}>
               {t('mweb.locationAsk.body')}
             </Typography>
           </Stack>
-          <Stack spacing={1}>
+          <Stack sx={{ gap: `${spacing.sm}px`, pt: `${spacing.lg}px` }}>
             <DuncitButton
               data-testid="location-ask-allow"
               variant="contained"
@@ -74,7 +69,7 @@ export default function LocationAsk({ open, locating, onAllow, onManual }: Reado
               fullWidth
               loading={locating}
               onClick={onAllow}
-              sx={{ minHeight: 48 }}
+              sx={BUTTON_SX}
             >
               {t('mweb.locationAsk.allow')}
             </DuncitButton>
@@ -83,7 +78,7 @@ export default function LocationAsk({ open, locating, onAllow, onManual }: Reado
               variant="text"
               fullWidth
               onClick={onManual}
-              sx={{ minHeight: 44 }}
+              sx={{ ...BUTTON_SX, color: 'text.primary' }}
             >
               {t('mweb.locationAsk.manual')}
             </DuncitButton>

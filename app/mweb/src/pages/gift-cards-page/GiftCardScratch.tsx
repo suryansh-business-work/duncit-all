@@ -1,9 +1,23 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { Box, Typography } from '@mui/material';
-import { colorThemes, light, radii } from '@duncit/auth-tokens';
-import { isScratchDone, SCRATCH_CELLS, SCRATCH_COLUMNS, scratchCellAt } from '@duncit/utils';
+import { light, spacing } from '@duncit/auth-tokens';
+import {
+  isScratchDone,
+  SCRATCH_CELLS,
+  SCRATCH_COLUMNS,
+  SCRATCH_FOIL,
+  SCRATCH_ROWS,
+  scratchCellAt,
+} from '@duncit/utils';
 
-const FOIL = [light.soft, light.border, light.soft, colorThemes.violet.accent.light];
+const FOIL = `linear-gradient(90deg, ${SCRATCH_FOIL.colors.map((colour, i) => `${colour} ${SCRATCH_FOIL.stops[i] * 100}%`).join(', ')})`;
+
+/** Each tile shows its own slice of one gradient, so the foil reads as a single sheet. */
+const tileSx = (cell: number) => ({
+  backgroundImage: FOIL,
+  backgroundSize: `${SCRATCH_COLUMNS * 100}% ${SCRATCH_ROWS * 100}%`,
+  backgroundPosition: `${((cell % SCRATCH_COLUMNS) / (SCRATCH_COLUMNS - 1)) * 100}% ${(Math.floor(cell / SCRATCH_COLUMNS) / (SCRATCH_ROWS - 1)) * 100}%`,
+});
 const CELLS = Array.from({ length: SCRATCH_CELLS }, (_, cell) => cell);
 const CENTRE_SX = { position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' } as const;
 
@@ -50,7 +64,7 @@ export default function GiftCardScratch({ code, label, revealed, onReveal }: Rea
       sx={{
         position: 'relative',
         minHeight: 48,
-        borderRadius: `${radii.lg}px`,
+        borderRadius: `${spacing.md}px`,
         overflow: 'hidden',
         bgcolor: light.surface,
         color: light.ink,
@@ -61,7 +75,7 @@ export default function GiftCardScratch({ code, label, revealed, onReveal }: Rea
     >
       {code && (
         <Box data-testid="gift-card-scratch-code" aria-hidden={!revealed} sx={CENTRE_SX}>
-          <Typography component="span" sx={{ fontFamily: 'monospace', fontWeight: 700, letterSpacing: 2 }}>
+          <Typography component="span" sx={{ fontWeight: 700, fontSize: 19, letterSpacing: 2 }}>
             {code}
           </Typography>
         </Box>
@@ -77,9 +91,10 @@ export default function GiftCardScratch({ code, label, revealed, onReveal }: Rea
               <Box
                 key={cell}
                 sx={{
-                  bgcolor: FOIL[cell % FOIL.length],
+                  ...tileSx(cell),
                   // A hairline of overlap, so no code shows between two tiles.
-                  boxShadow: `0 0 0 0.5px ${FOIL[cell % FOIL.length]}`,
+                  mr: '-0.5px',
+                  mb: '-0.5px',
                   visibility: scratched.current.has(cell) ? 'hidden' : 'visible',
                 }}
               />
@@ -87,7 +102,7 @@ export default function GiftCardScratch({ code, label, revealed, onReveal }: Rea
           </Box>
           {count === 0 && (
             <Box sx={{ ...CENTRE_SX, px: 1, textAlign: 'center' }}>
-              <Typography component="span" variant="body2" sx={{ fontWeight: 700 }}>
+              <Typography component="span" sx={{ fontSize: 12.5, fontWeight: 700, color: SCRATCH_FOIL.ink }}>
                 {label}
               </Typography>
             </Box>

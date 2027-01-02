@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react';
-import { Modal } from 'react-native';
-import { MaterialIcons } from '@expo/vector-icons';
+import { Modal, useWindowDimensions, View } from 'react-native';
+import { SvgXml } from 'react-native-svg';
 import { Text, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
+import { LOCATION_ART_RATIO, locationAskArt } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { ModalSafeArea } from '@/components/ModalSafeArea';
 import { ModalThemeScope } from '@/components/ModalThemeScope';
-import { useThemeColors } from '@/hooks/useThemeColors';
+import { useEffectiveScheme } from '@/hooks/useEffectiveScheme';
 import { useTranslation } from '@/hooks/useTranslation';
 
 interface Props {
@@ -20,29 +21,21 @@ interface Props {
   children?: ReactNode;
 }
 
-/** A pin on a soft circle with two smaller ones around it. Decoration only. */
-function PinArt() {
-  const { accent } = useThemeColors();
+/** The little map with its pins. Decoration only. */
+function MapArt() {
+  const mode = useEffectiveScheme();
+  const { width, height } = useWindowDimensions();
+  // As wide as the mockup draws it, narrower on a small or short phone.
+  const artWidth = Math.min(340, width - spacing.xl * 2, height * 0.4 * LOCATION_ART_RATIO);
   return (
-    <YStack
+    <View
+      testID="location-ask-art"
       aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      width={200}
-      height={200}
-      borderRadius={100}
-      backgroundColor="$soft"
-      alignItems="center"
-      justifyContent="center"
     >
-      <MaterialIcons name="location-on" size={88} color={accent} />
-      <YStack position="absolute" top={28} left={26} opacity={0.55}>
-        <MaterialIcons name="place" size={40} color={accent} />
-      </YStack>
-      <YStack position="absolute" bottom={36} right={30} opacity={0.55}>
-        <MaterialIcons name="place" size={32} color={accent} />
-      </YStack>
-    </YStack>
+      <SvgXml xml={locationAskArt(mode)} width={artWidth} height={artWidth / LOCATION_ART_RATIO} />
+    </View>
   );
 }
 
@@ -53,6 +46,7 @@ function PinArt() {
  */
 export function LocationAsk({ locating, onAllow, onManual, children }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { height } = useWindowDimensions();
   return (
     <Modal visible animationType="fade" onRequestClose={onManual}>
       <ModalThemeScope>
@@ -64,21 +58,31 @@ export function LocationAsk({ locating, onAllow, onManual, children }: Readonly<
                 width="100%"
                 maxWidth={480}
                 alignSelf="center"
-                paddingHorizontal={spacing.screen}
-                paddingVertical={spacing.xl}
+                paddingHorizontal={spacing.xl}
+                paddingTop={spacing.xl}
+                paddingBottom={spacing.xxl}
               >
-                <YStack flex={1} alignItems="center" justifyContent="center" gap={spacing.lg}>
-                  <PinArt />
+                <YStack flex={1} alignItems="center">
+                  <YStack marginTop={Math.min(70, height * 0.08)} marginBottom={spacing.xl}>
+                    <MapArt />
+                  </YStack>
                   <Text
                     role="heading"
-                    fontSize={24}
-                    fontWeight="800"
+                    fontSize={27}
+                    lineHeight={35}
+                    fontWeight="700"
                     color="$color"
                     textAlign="center"
                   >
                     {t('mweb.locationAsk.title')}
                   </Text>
-                  <Text fontSize={15} color="$muted" textAlign="center">
+                  <Text
+                    fontSize={16}
+                    lineHeight={24}
+                    color="$muted"
+                    textAlign="center"
+                    marginTop={spacing.md}
+                  >
                     {t('mweb.locationAsk.body')}
                   </Text>
                 </YStack>
@@ -95,6 +99,8 @@ export function LocationAsk({ locating, onAllow, onManual, children }: Readonly<
                     testID="location-ask-manual"
                     label={t('mweb.locationAsk.manual')}
                     variant="ghost"
+                    tone="neutral"
+                    size="lg"
                     fullWidth
                     onPress={onManual}
                   />

@@ -2,9 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { cancelSpotErrorKey, firstGraphQLError, isBackoutMaxed, isFreeSpotCancelMaxed } from '@duncit/utils';
-import { Alert, CircularProgress, Stack, Typography } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import { DuncitIconButton } from '@duncit/buttons';
+import { Alert, CircularProgress, Stack } from '@mui/material';
 import BackoutConfirmDialog from '../pod-details-page/BackoutConfirmDialog';
 import CancelSpotDialog from '../pod-details-page/CancelSpotDialog';
 import RejoinConfirmDialog from './RejoinConfirmDialog';
@@ -12,6 +10,7 @@ import { notify } from '../../components/notify';
 import { parseApiError } from '../../utils/parseApiError';
 import { useTranslation } from '../../i18n/useTranslation';
 import PodHistoryDetails from './PodHistoryDetails';
+import PageHeader from '../../components/PageHeader';
 import {
   BACKOUT_POD_HISTORY,
   CANCEL_FREE_SPOT_HISTORY,
@@ -28,7 +27,9 @@ export default function PodHistoryDetailsPage() {
   const [backoutOpen, setBackoutOpen] = useState(false);
   const [rejoinOpen, setRejoinOpen] = useState(false);
   const [cancelSpotOpen, setCancelSpotOpen] = useState(false);
-  const { data, loading, error, refetch } = useQuery<{ myPodMemberships: PodHistoryItem[] }>(MY_POD_MEMBERSHIPS, {
+  const { data, loading, error, refetch } = useQuery<{
+    myPodMemberships: PodHistoryItem[];
+  }>(MY_POD_MEMBERSHIPS, {
     fetchPolicy: 'cache-and-network',
   });
   const [backoutPod, backoutState] = useMutation<any>(BACKOUT_POD_HISTORY);
@@ -60,7 +61,9 @@ export default function PodHistoryDetailsPage() {
   const confirmBackout = async (seats?: number) => {
     if (!selected?.pod?.id) return;
     try {
-      await backoutPod({ variables: { pod_doc_id: selected.pod.id, seats: seats ?? null } });
+      await backoutPod({
+        variables: { pod_doc_id: selected.pod.id, seats: seats ?? null },
+      });
       notify(t('mweb.podHistory.backoutRecorded'), 'success');
       setBackoutOpen(false);
     } catch (backoutError) {
@@ -98,53 +101,34 @@ export default function PodHistoryDetailsPage() {
     }
   };
 
-  if (loading && items.length === 0) return (
-    <Stack
-      data-testid="pod-history-details-loading"
-      sx={{
-        alignItems: "center",
-        p: 6
-      }}><CircularProgress aria-label={t('mweb.a11y.loading')} /></Stack>
-  );
-  if (error) return (
-    <Alert severity="error" data-testid="pod-history-details-error">
-      {parseApiError(error)}
-    </Alert>
-  );
-  if (!selected) return (
-    <Alert severity="warning" data-testid="pod-history-details-missing">
-      {t('mweb.podHistory.notFound')}
-    </Alert>
-  );
+  if (loading && items.length === 0)
+    return (
+      <Stack
+        data-testid="pod-history-details-loading"
+        sx={{
+          alignItems: 'center',
+          p: 6,
+        }}
+      >
+        <CircularProgress aria-label={t('mweb.a11y.loading')} />
+      </Stack>
+    );
+  if (error)
+    return (
+      <Alert severity="error" data-testid="pod-history-details-error">
+        {parseApiError(error)}
+      </Alert>
+    );
+  if (!selected)
+    return (
+      <Alert severity="warning" data-testid="pod-history-details-missing">
+        {t('mweb.podHistory.notFound')}
+      </Alert>
+    );
 
   return (
     <Stack spacing={2} data-testid="pod-history-details-page" sx={{ maxWidth: 760, mx: 'auto' }}>
-      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-        <DuncitIconButton
-          onClick={() => navigate('/pod-history')}
-          aria-label={t('mweb.podHistory.backToPodHistory')}
-          data-testid="pod-history-details-back"
-          sx={{
-            width: 40,
-            height: 40,
-            minHeight: 40,
-            bgcolor: 'background.paper',
-            color: 'text.primary',
-            border: '1px solid var(--duncit-card-border)',
-            '&:hover': { bgcolor: 'background.paper' },
-          }}
-        >
-          <ArrowBackIcon fontSize="small" />
-        </DuncitIconButton>
-        <Typography
-          component="h1"
-          noWrap
-          data-testid="pod-history-details-title"
-          sx={{ minWidth: 0, fontSize: 20, fontWeight: 600 }}
-        >
-          {selected.pod?.pod_title ?? t('mweb.podHistory.podDetailsTitle')}
-        </Typography>
-      </Stack>
+      <PageHeader testId="pod-history-details" title={t('mweb.podHistory.bookingTitle')} onBack={() => navigate('/pod-history')} />
       <PodHistoryDetails
         item={selected}
         backoutMaxed={backoutMaxed}
@@ -156,9 +140,26 @@ export default function PodHistoryDetailsPage() {
         onRejoin={() => setRejoinOpen(true)}
         onCancelSpot={() => setCancelSpotOpen(true)}
       />
-      <BackoutConfirmDialog open={backoutOpen} onClose={() => setBackoutOpen(false)} busy={backoutState.loading} mySeats={selected?.seats ?? 1} onConfirm={confirmBackout} />
-      <CancelSpotDialog open={cancelSpotOpen} onClose={() => setCancelSpotOpen(false)} busy={cancelSpotState.loading} onConfirm={confirmCancelSpot} cancels={stateData?.podMembershipState} />
-      <RejoinConfirmDialog open={rejoinOpen} onClose={() => setRejoinOpen(false)} busy={rejoinState.loading} onConfirm={confirmRejoin} />
+      <BackoutConfirmDialog
+        open={backoutOpen}
+        onClose={() => setBackoutOpen(false)}
+        busy={backoutState.loading}
+        mySeats={selected?.seats ?? 1}
+        onConfirm={confirmBackout}
+      />
+      <CancelSpotDialog
+        open={cancelSpotOpen}
+        onClose={() => setCancelSpotOpen(false)}
+        busy={cancelSpotState.loading}
+        onConfirm={confirmCancelSpot}
+        cancels={stateData?.podMembershipState}
+      />
+      <RejoinConfirmDialog
+        open={rejoinOpen}
+        onClose={() => setRejoinOpen(false)}
+        busy={rejoinState.loading}
+        onConfirm={confirmRejoin}
+      />
     </Stack>
   );
 }

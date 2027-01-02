@@ -26,13 +26,16 @@ import type { PodHistoryCategory } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 
 /** A 40px round control; the filter widens to a pill while it shows a count. */
-const roundSx = { minWidth: 40, width: 'auto', height: 40, minHeight: 40, px: 0, borderRadius: 999 };
-const surfaceSx = {
-  bgcolor: 'background.paper',
-  color: 'text.primary',
-  border: '1px solid var(--duncit-card-border)',
-  '&:hover': { bgcolor: 'background.paper' },
+const roundSx = {
+  minWidth: 40,
+  width: 'auto',
+  height: 40,
+  minHeight: 40,
+  px: 0,
+  borderRadius: 999,
 };
+/** At rest the two icons sit on the page itself. */
+const surfaceSx = { color: 'text.primary' };
 
 interface Props {
   filters: PodHistoryFilters;
@@ -49,9 +52,7 @@ export default function PodHistoryToolbar({ filters, categories, onChange, onRes
   const supers = superCategories(categories);
   const cats = categoriesUnder(categories, filters.superId);
   const count = activePodHistoryFilterCount(filters);
-  const filterLabel = count
-    ? t('mweb.podHistory.filterCount', { vars: { count } })
-    : t('mweb.podHistory.filter');
+  const filterLabel = count ? t('mweb.podHistory.filterCount', { vars: { count } }) : t('mweb.podHistory.filter');
   const filterSx = count ? { ...roundSx, px: 1.5, gap: 0.5 } : { ...roundSx, ...surfaceSx };
   const superLabel = t('mweb.podHistory.superCategory');
   const categoryLabel = t('mweb.podHistory.category');
@@ -97,9 +98,13 @@ export default function PodHistoryToolbar({ filters, categories, onChange, onRes
         data-testid="pod-history-filter-popover"
       >
         <Box sx={{ p: 2, width: 290 }}>
-          <Typography variant="subtitle2" gutterBottom sx={{
-            fontWeight: 700
-          }}>
+          <Typography
+            variant="subtitle2"
+            gutterBottom
+            sx={{
+              fontWeight: 700,
+            }}
+          >
             {t('mweb.podHistory.filterByCategory')}
           </Typography>
           <FormControl fullWidth size="small" sx={{ mt: 1 }}>
@@ -144,10 +149,11 @@ export default function PodHistoryToolbar({ filters, categories, onChange, onRes
             <Typography
               variant="caption"
               sx={{
-                color: "text.secondary",
+                color: 'text.secondary',
                 mt: 0.75,
-                display: 'block'
-              }}>
+                display: 'block',
+              }}
+            >
               {t('mweb.podHistory.selectSuperFirst')}
             </Typography>
           )}

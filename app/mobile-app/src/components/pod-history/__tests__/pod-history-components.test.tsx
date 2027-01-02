@@ -4,13 +4,14 @@ import {
   BackoutConfirmDialog,
   KeepSpotDialog,
   PodHistoryActions,
-  PodHistoryCard,
+  PodHistoryRow,
   PodHistoryDetails,
   PodHistoryTimeline,
   RejoinConfirmDialog,
   ReplacementNotice,
 } from '@/components/pod-history';
 import { CancelSpotDialog } from '@/components/pod-history/CancelSpotDialog';
+import { LeaveRow } from '@/components/pod-history/PodHistoryActions/LeaveRow';
 import { usePolicy } from '@/hooks/usePolicies';
 import { renderWithProviders } from '@/utils/test-utils';
 import type { PodMembership } from '@/utils/pod-history';
@@ -26,6 +27,10 @@ jest.mock('@react-navigation/native', () => ({
 }));
 jest.mock('@/hooks/usePodChallenges', () => ({
   usePodChallenges: () => ({ challenges: [] }),
+}));
+// The door ticket and the payment have their own hook suite (useBookingFacts).
+jest.mock('@/hooks/useBookingFacts', () => ({
+  useBookingFacts: () => ({ ticket: null, payment: null }),
 }));
 
 const basePod = {
@@ -86,59 +91,28 @@ const handlers = () => ({
   onSupport: jest.fn(),
   onBackoutTerms: jest.fn(),
   onGeneralTerms: jest.fn(),
+  onRate: jest.fn(),
+  onPhotos: jest.fn(),
 });
 
 beforeEach(() =>
   mockedUsePolicy.mockReset().mockReturnValue({ isLoading: false, data: undefined }),
 );
 
-describe('PodHistoryCard', () => {
-  it('renders title + joined date and fires onPress (no image)', () => {
+describe('PodHistoryRow', () => {
+  it('names the pod and its state, and opens the booking', () => {
     const onPress = jest.fn();
-    renderWithProviders(<PodHistoryCard item={membership()} onPress={onPress} />);
-    expect(screen.getByText('Sunset Pod')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('pod-history-card-m1'));
-    expect(onPress).toHaveBeenCalled();
-  });
-
-  it('renders the pod image and a fallback title when pod is missing', () => {
-    renderWithProviders(
-      <PodHistoryCard
-        item={membership({
-          pod: { ...basePod, pod_images_and_videos: [{ url: 'http://i', type: 'IMAGE' }] },
-        })}
-        onPress={jest.fn()}
-      />,
-    );
-    expect(screen.getByText('Sunset Pod')).toBeOnTheScreen();
-    renderWithProviders(<PodHistoryCard item={membership({ pod: null })} onPress={jest.fn()} />);
-    expect(screen.getAllByText('Pod').length).toBeGreaterThan(0);
-  });
-});
-
-describe('PodHistoryCard, image first', () => {
-  it('leads with the photo, its status and day, under one spoken name', () => {
-    renderWithProviders(
-      <PodHistoryCard
-        item={membership({
-          pod: { ...futurePod, pod_images_and_videos: [{ url: 'http://i/clay', type: 'IMAGE' }] },
-        })}
-        onPress={jest.fn()}
-      />,
-    );
-    const card = screen.getByTestId('pod-history-card-m1');
-    expect(card.props['aria-label']).toMatch(/^Sunset Pod, Joined, .+, Joined .+/);
-    expect(screen.getByText('Joined')).toBeOnTheScreen();
-    // The day block is decoration to a screen reader; the card's name has the date.
-    expect(screen.getByText('01', { includeHiddenElements: true })).toBeTruthy();
-    expect(screen.getByText('Jan', { includeHiddenElements: true })).toBeTruthy();
-  });
-
-  it('names a booking without its pod, with no day to show', () => {
-    renderWithProviders(<PodHistoryCard item={membership({ pod: null })} onPress={jest.fn()} />);
+    renderWithProviders(<PodHistoryRow item={membership()} onPress={onPress} />);
     expect(screen.getByTestId('pod-history-card-m1').props['aria-label']).toMatch(
-      /^Pod, Joined, Joined /,
+      /^Sunset Pod, .+, Joined$/,
     );
+    fireEvent.press(screen.getByTestId('pod-history-card-m1'));
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('falls back to a plain title when the pod is gone', () => {
+    renderWithProviders(<PodHistoryRow item={membership({ pod: null })} onPress={jest.fn()} />);
+    expect(screen.getByText('Pod')).toBeOnTheScreen();
   });
 });
 
@@ -161,12 +135,24 @@ describe('PodHistoryDetails, photo first', () => {
   it('shows the cover with the status on it, then how many seats were booked', () => {
     show({ seats: 3 });
     expect(screen.getByTestId('ph-cover')).toHaveTextContent(/Joined/);
-    expect(screen.getByText('3 seats')).toBeOnTheScreen();
+    expect(screen.getByText('Seats')).toBeOnTheScreen();
+    expect(screen.getByText('3')).toBeOnTheScreen();
   });
 
-  it('adds no chip row for one seat with nothing to report', () => {
+  it('adds no chip row when there is nothing to report', () => {
     show({ seats: 1 });
-    expect(screen.queryByText('1 seats')).toBeNull();
+    expect(screen.queryByTestId('ph-refund-chip')).toBeNull();
+    expect(screen.queryByTestId('ph-coins-chip')).toBeNull();
+  });
+
+  it('says how many coins came back on a backout that spent them', () => {
+    show({
+      participation: baseParticipation({
+        backouts: [{ status: 'SPOT_FILLED', coins_refunded: 40, seats: 1, seats_before: 1 }],
+      }),
+    });
+    expect(screen.getByTestId('ph-coins-chip')).toHaveTextContent(/40/);
+    expect(screen.queryByTestId('ph-refund-chip')).toBeNull();
   });
 });
 
@@ -249,162 +235,165 @@ describe('PodHistoryTimeline', () => {
 });
 
 describe('PodHistoryActions', () => {
-  it('fires each enabled action', () => {
+  const tiles = (over: Record<string, unknown> = {}, busy = false) => {
     const h = handlers();
+    const view = renderWithProviders(
+      <PodHistoryActions item={membership(over)} invoiceBusy={busy} ticketBusy={busy} {...h} />,
+    );
+    return { h, view };
+  };
+
+  it('fires each shortcut, with photos only once there is a way to them', () => {
+    const { h } = tiles();
+    for (const id of ['ph-ticket', 'ph-photos', 'ph-invoice', 'ph-pod-details', 'ph-support']) {
+      fireEvent.press(screen.getByTestId(id));
+    }
+    expect(h.onTicket).toHaveBeenCalledTimes(1);
+    expect(h.onPhotos).toHaveBeenCalledTimes(1);
+    expect(h.onInvoice).toHaveBeenCalledTimes(1);
+    expect(h.onPodDetails).toHaveBeenCalledTimes(1);
+    expect(h.onSupport).toHaveBeenCalledTimes(1);
+  });
+
+  it('draws no photos tile for a pod still to come', () => {
     renderWithProviders(
       <PodHistoryActions
-        // Refund Status is only offered to someone who asked for a refund, so the
-        // booking that offers every button is one with a backout on it.
-        item={membership({
-          participation: baseParticipation({
-            backouts: [{ refund_status: 'PROCESSED', seats: 1, seats_before: 1 }],
-          }),
-        })}
-        backingOut={false}
-        rejoining={false}
+        item={membership()}
         invoiceBusy={false}
         ticketBusy={false}
-        {...h}
+        {...handlers()}
+        onPhotos={undefined}
       />,
     );
-    fireEvent.press(screen.getByTestId('ph-pod-details'));
-    fireEvent.press(screen.getByTestId('ph-backout'));
-    fireEvent.press(screen.getByTestId('ph-refund'));
-    fireEvent.press(screen.getByTestId('ph-invoice'));
-    fireEvent.press(screen.getByTestId('ph-ticket'));
-    fireEvent.press(screen.getByTestId('ph-support'));
-    expect(h.onPodDetails).toHaveBeenCalled();
-    expect(h.onBackout).toHaveBeenCalled();
-    expect(h.onRefundStatus).toHaveBeenCalled();
-    expect(h.onInvoice).toHaveBeenCalled();
-    expect(h.onTicket).toHaveBeenCalled();
-    expect(h.onSupport).toHaveBeenCalled();
+    expect(screen.queryByTestId('ph-photos')).toBeNull();
   });
 
   it('names the download after what the file holds: ticket and invoice when paid, ticket alone when not', () => {
-    const renderActions = (paymentId: string | null) =>
-      renderWithProviders(
-        <PodHistoryActions
-          item={membership({ payment_id: paymentId })}
-          backingOut={false}
-          rejoining={false}
-          invoiceBusy={false}
-          ticketBusy={false}
-          {...handlers()}
-        />,
-      );
-
-    const paid = renderActions('pay-1');
-    // The label's own text node: the button's icon adds text of its own to the whole.
-    expect(within(screen.getByTestId('ph-ticket')).getByText('Ticket & invoice')).toBeOnTheScreen();
+    const paid = tiles({ payment_id: 'pay-1' }).view;
+    expect(screen.getByTestId('ph-ticket').props['aria-label']).toBe('Ticket & invoice');
+    expect(within(screen.getByTestId('ph-ticket')).getByText('Ticket')).toBeOnTheScreen();
     paid.unmount();
 
-    renderActions(null);
-    expect(within(screen.getByTestId('ph-ticket')).getByText('Ticket')).toBeOnTheScreen();
-    expect(screen.queryByText('Ticket & invoice')).toBeNull();
+    tiles({ payment_id: null });
+    expect(screen.getByTestId('ph-ticket').props['aria-label']).toBe('Ticket');
   });
 
-  it('shows only Invoice + Support for a soft-deleted pod', () => {
-    const h = handlers();
-    renderWithProviders(
-      <PodHistoryActions
-        item={membership({ pod: { ...basePod, is_deleted: true } })}
-        backingOut={false}
-        rejoining={false}
-        invoiceBusy={false}
-        ticketBusy={false}
-        {...h}
-      />,
-    );
+  it('shows only Invoice + Support for a soft-deleted pod, and says why', () => {
+    const { h } = tiles({ pod: { ...basePod, is_deleted: true } });
+    expect(screen.getByTestId('ph-deleted-notice')).toBeOnTheScreen();
     expect(screen.queryByTestId('ph-pod-details')).toBeNull();
-    expect(screen.queryByTestId('ph-backout')).toBeNull();
-    expect(screen.queryByTestId('ph-rejoin')).toBeNull();
-    expect(screen.queryByTestId('ph-refund')).toBeNull();
     expect(screen.queryByTestId('ph-ticket')).toBeNull();
+    expect(screen.queryByTestId('ph-photos')).toBeNull();
     fireEvent.press(screen.getByTestId('ph-invoice'));
     fireEvent.press(screen.getByTestId('ph-support'));
     expect(h.onInvoice).toHaveBeenCalled();
     expect(h.onSupport).toHaveBeenCalled();
   });
 
-  it('disables backout/invoice/pod-details appropriately', () => {
-    const h = handlers();
-    renderWithProviders(
-      <PodHistoryActions
-        item={membership({ status: 'BACKED_OUT', pod: null, payment_id: null })}
-        backingOut
-        rejoining={false}
-        invoiceBusy
-        ticketBusy={false}
-        {...h}
-      />,
-    );
+  it('keeps the dead tiles on screen without firing them', () => {
+    const { h } = tiles({ status: 'BACKED_OUT', pod: null, payment_id: null });
     fireEvent.press(screen.getByTestId('ph-pod-details'));
-    fireEvent.press(screen.getByTestId('ph-backout'));
+    fireEvent.press(screen.getByTestId('ph-ticket'));
     fireEvent.press(screen.getByTestId('ph-invoice'));
     expect(h.onPodDetails).not.toHaveBeenCalled();
-    expect(h.onBackout).not.toHaveBeenCalled();
+    expect(h.onTicket).not.toHaveBeenCalled();
     expect(h.onInvoice).not.toHaveBeenCalled();
-    expect(screen.getByText('Backing out…')).toBeOnTheScreen();
-    expect(screen.getByText('Downloading…')).toBeOnTheScreen();
   });
 
-  it('shows Rejoin for an active backed-out pod and fires onRejoin', () => {
-    const h = handlers();
+  it('says it is downloading while a file is on its way', () => {
+    tiles({}, true);
+    expect(screen.getAllByText('Downloading…')).toHaveLength(2);
+    expect(screen.getByTestId('ph-ticket').props['aria-label']).toBe('Downloading…');
+  });
+});
+
+describe('LeaveRow', () => {
+  const row = (over: Partial<Parameters<typeof LeaveRow>[0]> = {}) => {
+    const h = {
+      onBackout: jest.fn(),
+      onBackoutBlocked: jest.fn(),
+      onRejoin: jest.fn(),
+      onRefundStatus: jest.fn(),
+      onCancelSpot: jest.fn(),
+    };
     renderWithProviders(
-      <PodHistoryActions
-        item={membership({ status: 'BACKED_OUT', pod: futurePod })}
+      <LeaveRow
+        item={membership()}
+        canBackout={false}
+        canCancelSpot={false}
+        cancellingSpot={false}
+        backoutMaxed={false}
+        showRefundState={false}
+        refundText="Refund initiated"
+        showRejoin={false}
         backingOut={false}
         rejoining={false}
-        invoiceBusy={false}
-        ticketBusy={false}
         {...h}
+        {...over}
       />,
     );
+    return h;
+  };
+
+  it('draws nothing when there is no way out, back in or refund', () => {
+    row({ canCancelSpot: true, onCancelSpot: undefined });
+    expect(screen.queryByText('Can’t make it?')).toBeNull();
+    expect(screen.queryByTestId('ph-cancel-spot')).toBeNull();
+  });
+
+  it('asks before backing out of a joined booking', () => {
+    const h = row({ canBackout: true });
+    expect(
+      screen.getByText('You can back out and we look for someone to take your spot.'),
+    ).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('ph-backout'));
+    expect(h.onBackout).toHaveBeenCalledTimes(1);
+  });
+
+  it('says it is backing out and takes no second press', () => {
+    const h = row({ canBackout: true, backingOut: true });
+    expect(screen.getByText('Backing out…')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('ph-backout'));
+    expect(h.onBackout).not.toHaveBeenCalled();
+    expect(h.onBackoutBlocked).not.toHaveBeenCalled();
+  });
+
+  it('says why once the attempts are used up', () => {
+    const h = row({ canBackout: true, backoutMaxed: true });
+    fireEvent.press(screen.getByTestId('ph-backout'));
+    expect(h.onBackout).not.toHaveBeenCalled();
+    expect(h.onBackoutBlocked).toHaveBeenCalledTimes(1);
+  });
+
+  it('cancels a free spot, with no word about a replacement', () => {
+    const h = row({ canCancelSpot: true });
+    expect(screen.getByText('Can’t make it?')).toBeOnTheScreen();
+    expect(
+      screen.queryByText('You can back out and we look for someone to take your spot.'),
+    ).toBeNull();
+    fireEvent.press(screen.getByTestId('ph-cancel-spot'));
+    expect(h.onCancelSpot).toHaveBeenCalledTimes(1);
+  });
+
+  it('says it is cancelling and takes no second press', () => {
+    const h = row({ canCancelSpot: true, cancellingSpot: true });
+    expect(screen.getByText('Cancelling…')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('ph-cancel-spot'));
+    expect(h.onCancelSpot).not.toHaveBeenCalled();
+  });
+
+  it('offers the way back in and the refund status', () => {
+    const h = row({ showRejoin: true, showRefundState: true });
+    expect(screen.queryByText('Can’t make it?')).toBeNull();
     fireEvent.press(screen.getByTestId('ph-rejoin'));
-    expect(h.onRejoin).toHaveBeenCalled();
-  });
-
-  it('hides Rejoin for a joined membership', () => {
-    renderWithProviders(
-      <PodHistoryActions
-        item={membership({ pod: futurePod })}
-        backingOut={false}
-        rejoining={false}
-        invoiceBusy={false}
-        ticketBusy={false}
-        {...handlers()}
-      />,
-    );
-    expect(screen.queryByTestId('ph-rejoin')).toBeNull();
-  });
-
-  it('hides Rejoin once the pod has ended', () => {
-    renderWithProviders(
-      <PodHistoryActions
-        item={membership({ status: 'BACKED_OUT', pod: endedPod })}
-        backingOut={false}
-        rejoining={false}
-        invoiceBusy={false}
-        ticketBusy={false}
-        {...handlers()}
-      />,
-    );
-    expect(screen.queryByTestId('ph-rejoin')).toBeNull();
+    fireEvent.press(screen.getByTestId('ph-refund'));
+    expect(h.onRejoin).toHaveBeenCalledTimes(1);
+    expect(h.onRefundStatus).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('Refund: Refund initiated')).toBeOnTheScreen();
   });
 
   it('disables Rejoin and shows a busy label while rejoining', () => {
-    const h = handlers();
-    renderWithProviders(
-      <PodHistoryActions
-        item={membership({ status: 'BACKED_OUT', pod: futurePod })}
-        backingOut={false}
-        rejoining
-        invoiceBusy={false}
-        ticketBusy={false}
-        {...h}
-      />,
-    );
+    const h = row({ showRejoin: true, rejoining: true });
     expect(screen.getByText('Rejoining…')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('ph-rejoin'));
     expect(h.onRejoin).not.toHaveBeenCalled();

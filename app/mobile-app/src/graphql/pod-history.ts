@@ -56,6 +56,8 @@ export const MyPodMembershipsDocument = gql(`
         pod_type
         is_deleted
         no_of_spots
+        locality
+        zone_name
         pod_images_and_videos {
           url
           type
@@ -195,6 +197,32 @@ export const TicketWalletLinksDocument = gql(`
     myEventTicketWalletLinks(pod_doc_id: $podId) {
       apple_pass_url
       google_save_url
+    }
+  }
+`);
+
+/** The door ticket as the booking screen draws it — mWeb's POD_HISTORY_BOOKING_TICKET. */
+export const PodBookingTicketDocument = gql(`
+  query MobilePodBookingTicket($podId: ID!) {
+    myEventTicketForPod(pod_doc_id: $podId) {
+      id
+      seats
+      venue_name
+      venue_address
+      qr_token_image
+    }
+  }
+`);
+
+/** What was actually paid for a booking — mWeb's POD_HISTORY_PAYMENT. */
+export const PodBookingPaymentDocument = gql(`
+  query MobilePodBookingPayment($id: ID!) {
+    myPayment(payment_doc_id: $id) {
+      id
+      total
+      coupon_discount
+      coins_redeemed
+      currency_symbol
     }
   }
 `);

@@ -7,11 +7,17 @@ import {
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
-import { colorThemes, light, radii, spacing } from '@duncit/auth-tokens';
-import { isScratchDone, SCRATCH_COLUMNS, SCRATCH_ROWS, scratchCellAt } from '@duncit/utils';
+import { LinearGradient } from 'expo-linear-gradient';
+import { light, spacing } from '@duncit/auth-tokens';
+import {
+  isScratchDone,
+  SCRATCH_COLUMNS,
+  SCRATCH_FOIL,
+  SCRATCH_ROWS,
+  scratchCellAt,
+} from '@duncit/utils';
 import { Text } from 'tamagui';
 
-const FOIL = [light.soft, light.border, light.soft, colorThemes.violet.accent.light];
 const ROWS = Array.from({ length: SCRATCH_ROWS }, (_, row) => row);
 const COLUMNS = Array.from({ length: SCRATCH_COLUMNS }, (_, column) => column);
 // React Native types `userSelect` on text only; on web the panel needs it too.
@@ -84,7 +90,7 @@ export function GiftCardScratch({ code, label, revealed, onReveal }: Readonly<Pr
             importantForAccessibility={revealed ? 'auto' : 'no-hide-descendants'}
             selectable={revealed}
             color={light.ink}
-            fontSize={17}
+            fontSize={19}
             fontWeight="700"
             letterSpacing={2}
           >
@@ -102,19 +108,24 @@ export function GiftCardScratch({ code, label, revealed, onReveal }: Readonly<Pr
                   <View
                     key={cell}
                     testID={`gift-card-foil-${cell}`}
-                    style={[
-                      styles.cell,
-                      { backgroundColor: FOIL[cell % FOIL.length] },
-                      scratched.current.has(cell) && styles.gone,
-                    ]}
-                  />
+                    style={[styles.cell, scratched.current.has(cell) && styles.gone]}
+                  >
+                    {/* This tile's slice of one gradient across the whole panel. */}
+                    <LinearGradient
+                      colors={SCRATCH_FOIL.colors}
+                      locations={SCRATCH_FOIL.stops}
+                      start={{ x: -column, y: 0 }}
+                      end={{ x: SCRATCH_COLUMNS - column, y: 0 }}
+                      style={StyleSheet.absoluteFill}
+                    />
+                  </View>
                 );
               })}
             </View>
           ))}
           {count === 0 ? (
             <View style={[StyleSheet.absoluteFill, styles.centre]}>
-              <Text color={light.ink} fontSize={14} fontWeight="700" textAlign="center">
+              <Text color={SCRATCH_FOIL.ink} fontSize={12.5} fontWeight="700" textAlign="center">
                 {label}
               </Text>
             </View>
@@ -128,7 +139,7 @@ export function GiftCardScratch({ code, label, revealed, onReveal }: Readonly<Pr
 const styles = StyleSheet.create({
   panel: {
     minHeight: 48,
-    borderRadius: radii.lg,
+    borderRadius: spacing.md,
     overflow: 'hidden',
     backgroundColor: light.surface,
     justifyContent: 'center',

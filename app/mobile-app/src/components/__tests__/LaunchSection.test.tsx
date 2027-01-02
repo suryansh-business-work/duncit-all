@@ -6,7 +6,7 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/components/city-launch/LaunchBackdrop', () => ({
   LaunchBackdrop: (props: object) =>
-    require('react').createElement(require('react-native').View, props),
+    jest.requireActual('react').createElement(jest.requireActual('react-native').View, props),
 }));
 
 describe('LaunchSection', () => {

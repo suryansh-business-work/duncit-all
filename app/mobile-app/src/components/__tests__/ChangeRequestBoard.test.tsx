@@ -23,7 +23,7 @@ jest.mock('@/hooks/useTranslation', () => ({
 }));
 jest.mock('@/components/club-admin/LoadErrorNotice', () => ({
   LoadErrorNotice: (props: object) =>
-    require('react').createElement(require('react-native').View, props),
+    jest.requireActual('react').createElement(jest.requireActual('react-native').View, props),
 }));
 
 describe('ChangeRequestBoard', () => {

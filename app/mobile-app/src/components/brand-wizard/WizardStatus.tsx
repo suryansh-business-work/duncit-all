@@ -1,4 +1,4 @@
-import { Text, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { EcommBrandStatus } from '@/generated/graphql/graphql';

@@ -30,7 +30,9 @@ jest.mock('@/components/studio-options/SelectedVenueBar', () => ({
 
 function mockStub(testID: string) {
   return (props: object) =>
-    require('react').createElement(require('react-native').View, { ...props, testID });
+    jest
+      .requireActual('react')
+      .createElement(jest.requireActual('react-native').View, { ...props, testID });
 }
 
 describe('Pod requests screens', () => {

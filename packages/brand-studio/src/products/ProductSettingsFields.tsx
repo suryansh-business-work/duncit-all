@@ -6,7 +6,7 @@ import { useTranslation } from '@duncit/app-settings';
 import ProductOriginFields from './ProductOriginFields';
 
 /** The stock alert, return window and origin of one listing. */
-export default function ProductSettingsFields({ control, available }: Readonly<{ control: Control<SettingsValues, any, SettingsValues>; available: number }>) {
+export default function ProductSettingsFields({ control, available }: Readonly<{ control: Control<SettingsValues>; available: number }>) {
   const { t } = useTranslation();
   return (
     <>

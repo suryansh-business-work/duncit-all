@@ -36,7 +36,7 @@ jest.mock('@/components/gigs/FreelancerFormFields', () => ({
 jest.mock('@/components/gigs/GigNote', () => ({
   ContactSharingNotice: () => null,
   GigNote: ({ testID }: { testID: string }) =>
-    require('react').createElement(require('react-native').View, { testID }),
+    jest.requireActual('react').createElement(jest.requireActual('react-native').View, { testID }),
 }));
 
 const mockRequest = graphqlRequest as jest.Mock;

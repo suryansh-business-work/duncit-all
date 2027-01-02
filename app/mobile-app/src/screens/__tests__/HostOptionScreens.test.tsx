@@ -24,7 +24,9 @@ jest.mock('@/components/host-manage/HostApplyBanner', () => ({
 
 function mockStub(testID: string) {
   return (props: object) =>
-    require('react').createElement(require('react-native').View, { ...props, testID });
+    jest
+      .requireActual('react')
+      .createElement(jest.requireActual('react-native').View, { ...props, testID });
 }
 
 const signedIn = (roles: string[]) => ({ data: { me: { roles } }, isLoading: false });

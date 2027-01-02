@@ -302,7 +302,7 @@ describe('handing the chat to a person', () => {
     );
     const { result } = open('c9');
     await waitFor(() => expect(result.current.loading).toBe(false));
-    const names: Array<string | null> = [];
+    const names: (string | null)[] = [];
     for (const next of [
       raised,
       { ticket_id: 't1', ticket_no: '' },

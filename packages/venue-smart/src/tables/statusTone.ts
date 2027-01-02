@@ -10,6 +10,8 @@ export const STATUS_TONE: Readonly<Record<VenueTableStatus, 'success' | 'error' 
 
 /** The dot's and the stripe's colour at phone width, as the app and its design draw them: a table in use is the theme colour. */
 export const PHONE_STATUS_TONE: Readonly<Record<VenueTableStatus, 'success' | 'primary' | 'warning' | 'info'>> = {
-  ...STATUS_TONE,
+  AVAILABLE: 'success',
   IN_USE: 'primary',
+  CLEANING: 'warning',
+  RESERVED: 'info',
 };

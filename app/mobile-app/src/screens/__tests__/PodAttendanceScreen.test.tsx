@@ -41,7 +41,9 @@ jest.mock('@/screens/PodAttendanceScreen/AttendanceBoardBody', () => ({
 
 function mockStub(testID: string) {
   return (props: object) =>
-    require('react').createElement(require('react-native').View, { ...props, testID });
+    jest
+      .requireActual('react')
+      .createElement(jest.requireActual('react-native').View, { ...props, testID });
 }
 
 const data = { pod_id: 'p1', pod_title: 'Badminton', rows: [], can_mark: true };

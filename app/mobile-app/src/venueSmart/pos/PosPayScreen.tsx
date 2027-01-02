@@ -62,7 +62,7 @@ function PayView({ bill, setBill, reload }: Readonly<PayViewProps>) {
 
   return (
     <PosScroll>
-      <SurfaceCard alignItems="center" gap={4} testID="pos-pay-due">
+      <SurfaceCard gap={4} testID="pos-pay-due">
         <Text fontSize={14} color="$muted">
           {t('venueSmartPos.pay.due')}
         </Text>
@@ -74,6 +74,15 @@ function PayView({ bill, setBill, reload }: Readonly<PayViewProps>) {
         </Text>
       </SurfaceCard>
       {split.shares.length > 0 ? <SplitChooser split={split} due={due} /> : null}
+      {split.amount > 0 || (due === 0 && waiting.length === 0) ? (
+        <PayMethods
+          due={due}
+          amount={split.amount}
+          upi={isOn(VENUE_SMART_FLAGS.POS_UPI)}
+          card={isOn(VENUE_SMART_FLAGS.POS_CARD)}
+          onPick={(method) => setStep({ method, amount: split.amount, lineIds: split.lineIds })}
+        />
+      ) : null}
       {waiting.map((payment) => (
         <SurfaceCard
           key={payment.id}
@@ -92,15 +101,6 @@ function PayView({ bill, setBill, reload }: Readonly<PayViewProps>) {
           </Text>
         </SurfaceCard>
       ))}
-      {split.amount > 0 || (due === 0 && waiting.length === 0) ? (
-        <PayMethods
-          due={due}
-          amount={split.amount}
-          upi={isOn(VENUE_SMART_FLAGS.POS_UPI)}
-          card={isOn(VENUE_SMART_FLAGS.POS_CARD)}
-          onPick={(method) => setStep({ method, amount: split.amount, lineIds: split.lineIds })}
-        />
-      ) : null}
       <PaymentDialogs bill={bill} step={step} onClose={closeStep} onBill={onBill} />
     </PosScroll>
   );

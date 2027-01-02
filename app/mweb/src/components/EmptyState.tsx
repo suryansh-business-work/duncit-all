@@ -18,6 +18,8 @@ interface Props {
   testId?: string;
   /** The button's own id when a screen already names it; else `${testId}-action`. */
   actionTestId?: string;
+  /** Optional glyph before the CTA's label. */
+  actionIcon?: ReactNode;
 }
 
 /**
@@ -33,6 +35,7 @@ export default function EmptyState({
   onAction,
   testId = 'empty-state',
   actionTestId,
+  actionIcon,
 }: Readonly<Props>) {
   return (
     <Stack data-testid={testId} spacing={1.5} sx={{ ...SURFACE_SX, textAlign: 'center', py: 3, px: 2 }}>
@@ -57,7 +60,7 @@ export default function EmptyState({
         ) : null}
       </Stack>
       {actionLabel && onAction ? (
-        <DuncitButton data-testid={actionTestId ?? `${testId}-action`} variant="contained" size="large" fullWidth onClick={onAction}>
+        <DuncitButton data-testid={actionTestId ?? `${testId}-action`} variant="contained" size="large" fullWidth startIcon={actionIcon} onClick={onAction}>
           {actionLabel}
         </DuncitButton>
       ) : null}

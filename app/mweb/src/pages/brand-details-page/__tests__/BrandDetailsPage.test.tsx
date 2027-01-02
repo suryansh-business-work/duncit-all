@@ -36,6 +36,18 @@ describe('BrandDetailsPage', () => {
     expect(where()).toBe(address);
   });
 
+  it('lists the doors as products, pickup addresses, setup, then settings', async () => {
+    renderDetails(brand({ status: 'APPROVED' }));
+    await screen.findByTestId('brand-details-setup');
+    const doors = screen.getAllByTestId(/^brand-details-(products|warehouses|setup|settings)$/);
+    expect(doors.map((door) => door.dataset.testid)).toEqual([
+      'brand-details-products',
+      'brand-details-warehouses',
+      'brand-details-setup',
+      'brand-details-settings',
+    ]);
+  });
+
   it('offers no products until the brand is approved, and its setup stays editable', async () => {
     renderDetails(brand({ status: 'DRAFT' }));
     expect(await screen.findByTestId('brand-details-setup')).toHaveTextContent('Edit setup');
@@ -196,7 +208,7 @@ describe('its sales and its activity log', () => {
     expect(row).toHaveTextContent('New value: Pet things');
     expect(row).toHaveTextContent('Old value: —');
     expect(row).toHaveTextContent('Asha · Owner · App');
-    fireEvent.click(screen.getByRole('button', { name: 'Page 2 of 3' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
     const asked = () => sent.filter(({ name }) => name === 'MwebBrandChangeLogs');
     await waitFor(() => expect(asked()).toHaveLength(2));
     expect(asked().map(({ variables }) => variables)).toMatchObject([

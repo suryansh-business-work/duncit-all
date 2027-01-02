@@ -220,10 +220,9 @@ describe('CheckoutSuccess', () => {
         onProfile={onProfile}
       />,
     );
-    // Two-tone heading: the ink lead with the muted overline stacked under it.
-    expect(screen.getByRole('heading', { name: /Payment successful/ })).toHaveTextContent(
-      'Payment successful\nYou are in',
-    );
+    // The heading, with the muted overline above it.
+    expect(screen.getByRole('heading', { name: 'Payment successful' })).toBeOnTheScreen();
+    expect(screen.getByTestId('success-overline')).toHaveTextContent('You are in');
     expect(screen.getByText('₹130.00')).toBeOnTheScreen();
     // Defaults to the pod-bookings label when no profileLabel is given.
     expect(screen.getByText('My bookings')).toBeOnTheScreen();
@@ -350,9 +349,8 @@ describe('CheckoutSuccess', () => {
           onProfile={jest.fn()}
         />,
       );
-      expect(screen.getByRole('heading', { name: /Spot confirmed/ })).toHaveTextContent(
-        'Spot confirmed\nYou are in',
-      );
+      expect(screen.getByRole('heading', { name: 'Spot confirmed' })).toBeOnTheScreen();
+      expect(screen.getByTestId('success-overline')).toHaveTextContent('You are in');
       expect(screen.getByText(/This pod is free, so there is nothing to pay\./)).toBeOnTheScreen();
       expect(screen.queryByText('Payment successful')).toBeNull();
       expect(screen.queryByText('Amount paid')).toBeNull();

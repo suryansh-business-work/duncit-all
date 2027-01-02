@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import EventNoteRoundedIcon from '@mui/icons-material/EventNoteRounded';
-import { DuncitButton } from '@duncit/buttons';
+import { DuncitRoundButton } from '@duncit/buttons';
 import { PodKindChooser, type PodKind } from '@duncit/auto-pods';
 import { mwebPodKindLabels } from '@duncit/utils';
 import EmptyState from '../../components/EmptyState';
@@ -60,16 +60,15 @@ export default function CreatePodLauncher({ clubId, normalTo, emptyText }: Reado
           onAction={start}
         />
       ) : (
-        <DuncitButton
+        <DuncitRoundButton
           data-testid="club-pods-page-new"
+          aria-label={podKindLabels.newPodCta}
           onClick={start}
-          variant="contained"
-          size="small"
-          startIcon={<AddRoundedIcon />}
-          sx={{ flexShrink: 0 }}
+          size="large"
+          sx={{ bgcolor: 'primary.main', color: 'primary.contrastText', '&:hover': { bgcolor: 'primary.dark' } }}
         >
-          {podKindLabels.newPodCta}
-        </DuncitButton>
+          <AddRoundedIcon />
+        </DuncitRoundButton>
       )}
 
       <PodKindChooser

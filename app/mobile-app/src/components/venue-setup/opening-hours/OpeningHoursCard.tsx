@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Controller, useForm, useWatch, type Control } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { weekdayLabels } from '@duncit/slots';
 import {
   makeOpeningHoursSchema,
@@ -37,7 +38,7 @@ function TimeField({
       control={control}
       name={name}
       render={({ field, fieldState }) => (
-        <YStack flex={1} gap={4}>
+        <YStack gap={4}>
           <TimePickerField
             testID={`opening-hours-${name}`}
             label={label}
@@ -101,10 +102,10 @@ export function OpeningHoursCard({ venueId, settings, onSaved }: Readonly<Props>
 
   return (
     <SurfaceCard gap={16} testID="opening-hours">
-      <XStack gap={12}>
+      <YStack gap={spacing.fieldField} testID="opening-hours-times">
         <TimeField control={control} name="open" label={t('partners.venueSetup.opensAt')} />
         <TimeField control={control} name="close" label={t('partners.venueSetup.closesAt')} />
-      </XStack>
+      </YStack>
       <Controller
         control={control}
         name="weekly_off_days"

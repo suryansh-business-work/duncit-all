@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { Alert, Box, Chip, Stack, Typography } from '@mui/material';
+import { Alert, Avatar, Box, Chip, Divider, Stack, Typography } from '@mui/material';
 import BarChartRoundedIcon from '@mui/icons-material/BarChartRounded';
+import Inventory2RoundedIcon from '@mui/icons-material/Inventory2Rounded';
+import { radii } from '@duncit/auth-tokens';
 import { fireAndForget, logs } from '@duncit/logs';
 import {
   BRAND_ANALYTICS_WINDOWS,
@@ -20,8 +22,10 @@ import { useDateFormat } from '../../utils/dateFormat';
 import DeskBody from '../brand-studio-shared/DeskBody';
 import { BRAND_ANALYTICS, type BrandAnalyticsAnswer } from './console-queries';
 
+const CARD_SX = { ...SURFACE_SX, p: 2 };
+
 function Heading({ text }: Readonly<{ text: string }>) {
-  return <Typography component="h3" variant="subtitle2" sx={{ fontWeight: 700 }}>{text}</Typography>;
+  return <Typography component="h2" variant="subtitle1" sx={{ fontWeight: 700 }}>{text}</Typography>;
 }
 
 /** Orders per day as plain bars, each scaled to the busiest; one image, described in a sentence. */
@@ -29,7 +33,7 @@ function TrendBars({ analytics }: Readonly<{ analytics: BrandAnalyticsAnswer }>)
   const { t } = useTranslation();
   const percents = trendBarPercents(analytics.trend);
   return (
-    <Stack spacing={1}>
+    <Stack spacing={1.5} sx={CARD_SX}>
       <Heading text={t('shell.brandConsole.trendTitle')} />
       <Box
         role="img"
@@ -38,7 +42,7 @@ function TrendBars({ analytics }: Readonly<{ analytics: BrandAnalyticsAnswer }>)
         sx={{ display: 'flex', alignItems: 'flex-end', gap: 0.25, height: (theme) => theme.spacing(15), borderBottom: 1, borderColor: 'divider' }}
       >
         {analytics.trend.map(({ date }, index) => (
-          <Box key={date} sx={{ flex: 1, height: `${percents[index]}%`, bgcolor: 'primary.main' }} />
+          <Box key={date} sx={{ flex: 1, height: `${percents[index]}%`, bgcolor: 'primary.main', borderRadius: `${radii.xs}px ${radii.xs}px 0 0` }} />
         ))}
       </Box>
     </Stack>
@@ -48,22 +52,27 @@ function TrendBars({ analytics }: Readonly<{ analytics: BrandAnalyticsAnswer }>)
 function TopProducts({ analytics }: Readonly<{ analytics: BrandAnalyticsAnswer }>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={1} data-testid="brand-analytics-top">
+    <Stack spacing={1.5} sx={CARD_SX} divider={<Divider />} data-testid="brand-analytics-top">
       <Heading text={t('shell.brandConsole.topTitle')} />
       {analytics.top_products.length === 0 && (
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>{t('shell.brandConsole.topEmpty')}</Typography>
       )}
       {analytics.top_products.map((product) => (
-        <Box key={product.product_id}>
-          <Typography variant="body2" sx={{ fontWeight: 600 }}>{product.name}</Typography>
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            {[
-              [t('shell.brandConsole.colUnits'), formatCount(product.units_sold)],
-              [t('shell.brandConsole.colGross'), formatINR(product.gross_revenue)],
-              [t('shell.brandConsole.colNet'), formatINR(product.net_earnings)],
-            ].map(([label, value]) => `${label}: ${value}`).join(' · ')}
-          </Typography>
-        </Box>
+        <Stack key={product.product_id} direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+          <Avatar aria-hidden sx={{ bgcolor: 'action.hover', color: 'primary.main' }}>
+            <Inventory2RoundedIcon fontSize="small" />
+          </Avatar>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Typography variant="body2" sx={{ fontWeight: 600 }}>{product.name}</Typography>
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+              {[
+                [t('shell.brandConsole.colUnits'), formatCount(product.units_sold)],
+                [t('shell.brandConsole.colGross'), formatINR(product.gross_revenue)],
+                [t('shell.brandConsole.colNet'), formatINR(product.net_earnings)],
+              ].map(([label, value]) => `${label}: ${value}`).join(' · ')}
+            </Typography>
+          </Box>
+        </Stack>
       ))}
     </Stack>
   );
@@ -84,9 +93,9 @@ function Report({ analytics }: Readonly<{ analytics: BrandAnalyticsAnswer }>) {
       )}
       <Box sx={{ display: 'grid', gap: 1, gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(4, 1fr)' } }}>
         {brandAnalyticsTiles(t, analytics).map((tile) => (
-          <Box key={tile.id} sx={{ p: 1.5, borderRadius: 2, bgcolor: 'action.hover', minWidth: 0 }} data-testid={`brand-analytics-tile-${tile.id}`}>
+          <Box key={tile.id} sx={{ ...SURFACE_SX, p: 2, minWidth: 0 }} data-testid={`brand-analytics-tile-${tile.id}`}>
+            <Typography variant="caption" component="p" sx={{ color: 'text.secondary', fontWeight: 600 }}>{tile.label}</Typography>
             <Typography variant="h6" component="p" sx={{ fontWeight: 800 }}>{tile.value}</Typography>
-            <Typography variant="caption" sx={{ color: 'text.secondary' }}>{tile.label}</Typography>
           </Box>
         ))}
       </Box>
@@ -104,17 +113,15 @@ export default function BrandAnalytics({ brandId }: Readonly<{ brandId: string }
   // Another window keeps the last figures up until its own arrive.
   const analytics = result.data?.brandAnalytics ?? result.previousData?.brandAnalytics ?? null;
   const failure = result.error ? parseApiError(result.error, t('shell.brandConsole.analyticsLoadFailed')) : null;
-  const title = t('shell.brandConsole.analyticsTitle');
   return (
-    <Stack spacing={2} sx={{ ...SURFACE_SX, p: 2 }} data-testid="brand-analytics">
-      <Typography component="h2" variant="subtitle1" sx={{ fontWeight: 700 }}>{title}</Typography>
+    <Stack spacing={2} data-testid="brand-analytics">
       <Stack direction="row" role="group" aria-label={t('shell.brandConsole.windowLabel')} sx={{ gap: 1, flexWrap: 'wrap' }}>
         {BRAND_ANALYTICS_WINDOWS.map((window) => (
           <Chip
             key={window}
             label={t('shell.brandConsole.windowDays', { vars: { days: window } })}
             color={days === window ? 'primary' : 'default'}
-            variant={days === window ? 'filled' : 'outlined'}
+            variant="filled"
             aria-pressed={days === window}
             onClick={() => setDays(window)}
             data-testid={`brand-analytics-window-${window}`}
@@ -126,7 +133,7 @@ export default function BrandAnalytics({ brandId }: Readonly<{ brandId: string }
         loading={result.loading}
         error={failure}
         empty={!analytics}
-        emptyTitle={title}
+        emptyTitle={t('shell.brandConsole.analyticsTitle')}
         emptyIcon={<BarChartRoundedIcon />}
         onRetry={() => fireAndForget(result.refetch(), logs.mWeb, 'BrandDetailsPage', 'analytics')}
         testId="brand-analytics"

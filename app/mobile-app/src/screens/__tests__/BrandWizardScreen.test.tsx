@@ -224,7 +224,8 @@ describe('opening the wizard', () => {
     expect(await screen.findByTestId('brand-wizard-panel-details')).toBeTruthy();
     expect(screen.getByTestId('brand-wizard-screen-title')).toHaveTextContent('New brand');
     expect(screen.getByTestId('field-contact_email').props.value).toBe('me@paws.in');
-    expect(screen.getByTestId('brand-wizard-back')).toBeDisabled();
+    // Nowhere to go back to from the first step.
+    expect(screen.queryByTestId('brand-wizard-back')).toBeNull();
     expect(
       within(screen.getByTestId('brand-wizard-footer')).getByTestId('brand-wizard-next'),
     ).toBeTruthy();

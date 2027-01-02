@@ -36,6 +36,9 @@ export function PayoutSection({ control, locked }: Readonly<Props>) {
         render={({ field, fieldState }) => (
           <YStack gap={spacing.labelField}>
             <FieldLabel label={label} required testID="venue-payout-method" />
+            <Text fontSize={12} color="$muted">
+              {t('partners.registerVenuePage.payoutMethodHint')}
+            </Text>
             <XStack gap={8} flexWrap="wrap" role="radiogroup" aria-label={label}>
               {(locked ? [field.value].filter(Boolean) : BANK_PAYOUT_METHODS).map((option) => (
                 <SelectChip
@@ -49,9 +52,6 @@ export function PayoutSection({ control, locked }: Readonly<Props>) {
               ))}
             </XStack>
             <FieldError message={fieldState.error?.message} testID="venue-payout-method-error" />
-            <Text fontSize={12} color="$muted">
-              {t('partners.registerVenuePage.payoutMethodHint')}
-            </Text>
           </YStack>
         )}
       />

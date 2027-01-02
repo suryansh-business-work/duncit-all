@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Avatar, Box, ButtonBase, Stack, Typography } from '@mui/material';
 import PlaceIcon from '@mui/icons-material/PlaceOutlined';
 import FollowListDialog from '../../components/FollowListDialog';
 import { SURFACE_SX } from '../../theme';
+import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
   user: {
@@ -17,6 +18,8 @@ interface Props {
     following_count?: number;
   };
   viewerId?: string;
+  /** What the viewer can do here (follow, or the owner's shortcuts). */
+  children?: ReactNode;
 }
 
 function CountStat({
@@ -29,23 +32,24 @@ function CountStat({
     <ButtonBase
       data-testid={testId}
       onClick={onClick}
-      sx={{ flex: 1, flexDirection: 'column', textAlign: 'center', py: 1.5 }}
+      sx={{ flex: 1, flexDirection: 'column', alignItems: 'flex-start', px: 1.5, py: 1 }}
     >
-      <Typography sx={{ display: 'block', fontSize: 18, fontWeight: 700, lineHeight: 1.2 }}>
-        {value}
-      </Typography>
-      <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500 }}>
+      <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
         {label}
+      </Typography>
+      <Typography sx={{ display: 'block', fontSize: 22, fontWeight: 700, lineHeight: 1.2 }}>
+        {value}
       </Typography>
     </ButtonBase>
   );
 }
 
-export default function PublicProfileHeader({ user, viewerId }: Readonly<Props>) {
+export default function PublicProfileHeader({ user, viewerId, children }: Readonly<Props>) {
+  const { t } = useTranslation();
   const [followTab, setFollowTab] = useState<'followers' | 'following' | null>(null);
 
   return (
-    <Stack data-testid="public-profile-header" spacing={2} sx={{ alignItems: 'center' }}>
+    <Stack data-testid="public-profile-header" spacing={2} sx={{ ...SURFACE_SX, alignItems: 'center', p: 2 }}>
       <Avatar
         data-testid="public-profile-header-avatar"
         alt=""
@@ -79,23 +83,23 @@ export default function PublicProfileHeader({ user, viewerId }: Readonly<Props>)
           </Typography>
         )}
       </Box>
-      <Stack
-        direction="row"
-        sx={{ ...SURFACE_SX, width: '100%', '& > * + *': { borderLeft: 1, borderColor: 'divider' } }}
-      >
+      <Stack direction="row" sx={{ width: '100%' }}>
         <CountStat
           testId="public-profile-header-stat-followers"
           value={user.followers_count ?? 0}
-          label="followers"
+          label={t('mweb.followList.followers')}
           onClick={() => setFollowTab('followers')}
         />
         <CountStat
           testId="public-profile-header-stat-following"
           value={user.following_count ?? 0}
-          label="following"
+          label={t('mweb.follow.following')}
           onClick={() => setFollowTab('following')}
         />
       </Stack>
+      <Box data-testid="public-profile-header-actions" sx={{ width: '100%', '&:empty': { display: 'none' } }}>
+        {children}
+      </Box>
       <FollowListDialog
         open={followTab !== null}
         onClose={() => setFollowTab(null)}

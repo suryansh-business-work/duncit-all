@@ -116,11 +116,11 @@ export default function GiftCardCheckoutPage() {
           <Typography data-testid="gift-card-checkout-recipient" variant="body2" sx={{ color: 'text.secondary' }}>
             {t('mweb.giftCards.checkoutFor', { vars: { who: forWhom } })}
           </Typography>
+          {printed && <DeliveryAddressCard control={deliveryForm.control} />}
           <OrderTotalCard totals={totals} currencySymbol={currencySymbol} />
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {printed ? t('mweb.giftCards.checkoutNotePrinted') : t('mweb.giftCards.checkoutNote')}
           </Typography>
-          {printed && <DeliveryAddressCard control={deliveryForm.control} />}
           <Card sx={{ p: 2 }}>
             {/* Contact (read-only) + the billing address and GST every invoice needs. */}
             <CheckoutContactFields

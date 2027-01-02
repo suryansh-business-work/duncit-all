@@ -73,6 +73,22 @@ describe('BrandWarehousesPage', () => {
     expect(screen.queryByTestId('brand-warehouses-brand')).toBeNull();
   });
 
+  it('picks between two brands with chips, and reads the picked brand’s addresses', async () => {
+    renderPage([
+      brandsMock([
+        { id: 'b1', brand_name: 'Paws' },
+        { id: 'b2', brand_name: 'Whiskers' },
+      ]),
+      listMock('b1', [warehouse('w1')]),
+      listMock('b2', [warehouse('w2')]),
+    ]);
+    expect(await screen.findByTestId('brand-warehouse-w1')).toBeInTheDocument();
+    expect(screen.getByTestId('brand-warehouses-brand-b1')).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByTestId('brand-warehouses-brand-b2'));
+    expect(await screen.findByTestId('brand-warehouse-w2')).toBeInTheDocument();
+    expect(screen.getByTestId('brand-warehouses-brand-b2')).toHaveAttribute('aria-pressed', 'true');
+  });
+
   it('syncs with ShipRocket: the list takes in what it found, and says how many', async () => {
     renderPage([
       brandsMock([{ id: 'b1', brand_name: 'Paws' }]),

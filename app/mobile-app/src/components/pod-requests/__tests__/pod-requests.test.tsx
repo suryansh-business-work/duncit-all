@@ -187,6 +187,12 @@ describe('PodRequestsSection', () => {
     await waitFor(() => expect(screen.getByTestId('pod-requests-incoming')).toBeOnTheScreen());
 
     expect(screen.getByTestId('pod-requests-title')).toHaveTextContent('Pod Requests from Venues');
+    // The tabs come first, over the group of received requests.
+    const drawn = JSON.stringify(screen.toJSON());
+    expect(drawn.indexOf('pod-requests-tab-requests')).toBeLessThan(
+      drawn.indexOf('pod-requests-title'),
+    );
+    expect(screen.UNSAFE_getByProps({ name: 'search' })).toBeTruthy();
     expect(screen.getByTestId('pod-requests-tab-accepted')).toHaveTextContent(
       'Venue Accepted Requests',
     );

@@ -43,6 +43,7 @@ function CartBody({ onExploreShop }: Readonly<{ onExploreShop: () => void }>) {
         testID="cart-empty"
         icon="shopping-cart"
         title={t('mweb.cart.empty')}
+        hint={t('mweb.cart.emptyBody')}
         actionLabel={t('mweb.cart.exploreShop')}
         onAction={onExploreShop}
         actionTestID="cart-explore-shop"
@@ -90,7 +91,7 @@ function CartBody({ onExploreShop }: Readonly<{ onExploreShop: () => void }>) {
         paddingVertical={spacing.sm}
         pressStyle={PRESS_STYLE.row}
       >
-        <Text fontSize={14} fontWeight="600" color="$danger">
+        <Text fontSize={14} fontWeight="600" color="$accent">
           {clearLabel}
         </Text>
       </XStack>

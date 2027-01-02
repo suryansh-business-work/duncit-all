@@ -70,7 +70,21 @@ describe('GiftCardOrderScreen', () => {
     const scans = screen.getAllByTestId('gift-card-order-scan');
     expect(scans[0]).toHaveTextContent('In transit', { exact: false });
     expect(scans[1]).toHaveTextContent('Picked up', { exact: false });
-    expect(screen.getByTestId('gift-card-order-live')).toBeOnTheScreen();
+    expect(screen.getByTestId('gift-card-order-live')).toHaveTextContent(
+      fallbackT('mweb.giftCards.orderLiveHint'),
+      { exact: false },
+    );
+    expect(screen.getByTestId('gift-card-order-ship-to')).toHaveTextContent(
+      'Priya Nair · 12 MG Road',
+      { exact: false },
+    );
+    // Delivery is read first, then what was paid, then the note that the screen keeps itself fresh.
+    const ids = screen.getAllByTestId(/^gift-card-order-(tracking|total|live)$/);
+    expect(ids.map((node) => node.props.testID)).toEqual([
+      'gift-card-order-tracking',
+      'gift-card-order-total',
+      'gift-card-order-live',
+    ]);
   });
 
   it('re-reads a live order and stops once it is delivered', async () => {

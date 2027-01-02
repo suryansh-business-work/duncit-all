@@ -78,45 +78,49 @@ export function FoodOrderCard({ order, onAdvance, onView, onCancel }: Readonly<P
           color={FOOD_PAYMENT_STATUS_COLORS[order.payment_status]}
         />
       </XStack>
-      <XStack gap={8} flexWrap="wrap">
-        {next ? (
-          <DuncitButton
-            testID={`food-order-advance-${order.id}`}
-            label={foodOrderAdvanceLabel(t, next)}
-            accessibilityLabel={`${foodOrderAdvanceLabel(t, next)} — ${t('venueFoodOwner.orders.orderNo', no)}`}
-            size="sm"
-            loading={moving}
-            disabled={moving}
-            onPress={() => fireAndForget(advance(next))}
-          />
-        ) : null}
+      {order.feedback ? (
+        <Text fontSize={12} color="$muted" testID={`food-order-rating-${order.id}`}>
+          {t('venueFoodOwner.orders.ratingOutOf', { vars: { rating: order.feedback.rating } })}
+        </Text>
+      ) : null}
+      {next ? (
         <DuncitButton
-          testID={`food-order-view-${order.id}`}
-          label={t('venueFoodOwner.orders.view')}
-          accessibilityLabel={t('venueFoodOwner.orders.viewOrder', no)}
-          size="sm"
-          variant="ghost"
-          onPress={() => onView(order)}
+          testID={`food-order-advance-${order.id}`}
+          label={foodOrderAdvanceLabel(t, next)}
+          accessibilityLabel={`${foodOrderAdvanceLabel(t, next)} — ${t('venueFoodOwner.orders.orderNo', no)}`}
+          size="lg"
+          fullWidth
+          loading={moving}
+          disabled={moving}
+          onPress={() => fireAndForget(advance(next))}
         />
-        {canCancelFoodOrder(order) ? (
+      ) : null}
+      <XStack gap={8}>
+        <YStack flex={1}>
           <DuncitButton
-            testID={`food-order-cancel-${order.id}`}
-            label={t('venueFoodOwner.orders.cancelRefund')}
-            accessibilityLabel={t('venueFoodOwner.orders.cancelOrder', no)}
-            size="sm"
-            variant="ghost"
-            tone="danger"
-            onPress={() => onCancel(order)}
+            testID={`food-order-view-${order.id}`}
+            label={t('venueFoodOwner.orders.view')}
+            accessibilityLabel={t('venueFoodOwner.orders.viewOrder', no)}
+            variant="outline"
+            tone="neutral"
+            fullWidth
+            onPress={() => onView(order)}
           />
+        </YStack>
+        {canCancelFoodOrder(order) ? (
+          <YStack flex={1}>
+            <DuncitButton
+              testID={`food-order-cancel-${order.id}`}
+              label={t('venueFoodOwner.orders.cancelRefund')}
+              accessibilityLabel={t('venueFoodOwner.orders.cancelOrder', no)}
+              variant="outline"
+              tone="danger"
+              fullWidth
+              onPress={() => onCancel(order)}
+            />
+          </YStack>
         ) : null}
       </XStack>
-      {order.feedback ? (
-        <YStack>
-          <Text fontSize={12} color="$muted">
-            {t('venueFoodOwner.orders.ratingOutOf', { vars: { rating: order.feedback.rating } })}
-          </Text>
-        </YStack>
-      ) : null}
     </SurfaceCard>
   );
 }

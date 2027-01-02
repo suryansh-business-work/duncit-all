@@ -16,86 +16,90 @@ import { useWishlistStore } from '@/stores/wishlist.store';
 
 const THUMB_STYLE = { width: '100%', height: '100%' } as const;
 
-/** One saved product: thumb, name, pod, unit price, Move to cart, remove. */
+/** One saved product: thumb, name, pod and price, over Move to cart and Remove. */
 function WishlistRow({ item, divided }: Readonly<{ item: CartLineMeta; divided: boolean }>) {
-  const { muted, primary } = useThemeColors();
+  const { color } = useThemeColors();
   const { t } = useTranslation();
   const moveToCart = useWishlistStore((s) => s.moveToCart);
   const remove = useWishlistStore((s) => s.remove);
   const key = wishlistKey(item);
   return (
-    <XStack
+    <YStack
       testID={`wishlist-item-${key}`}
       gap={12}
-      alignItems="flex-start"
       paddingVertical={12}
       borderTopWidth={divided ? 1 : 0}
       borderColor="$borderColor"
     >
-      <YStack
-        width={64}
-        height={64}
-        borderRadius={radii.xs}
-        overflow="hidden"
-        backgroundColor="$soft"
-      >
-        {item.image_url ? (
-          <AppImage source={{ uri: item.image_url }} style={THUMB_STYLE} resizeMode="cover" />
-        ) : null}
-      </YStack>
-      <YStack flex={1} minWidth={0} gap={4}>
-        <Text fontSize={14} fontWeight="600" color="$color" numberOfLines={2} lineHeight={18}>
-          {item.product_name}
-          {item.variant_label ? ` — ${item.variant_label}` : ''}
+      <XStack gap={12} alignItems="center">
+        <YStack
+          width={64}
+          height={64}
+          borderRadius={radii.xs}
+          overflow="hidden"
+          backgroundColor="$soft"
+        >
+          {item.image_url ? (
+            <AppImage source={{ uri: item.image_url }} style={THUMB_STYLE} resizeMode="cover" />
+          ) : null}
+        </YStack>
+        <YStack flex={1} minWidth={0} gap={4}>
+          <Text fontSize={14} fontWeight="600" color="$color" numberOfLines={2} lineHeight={18}>
+            {item.product_name}
+            {item.variant_label ? ` — ${item.variant_label}` : ''}
+          </Text>
+          <Text fontSize={12} color="$muted" numberOfLines={1}>
+            {item.pod_title}
+          </Text>
+        </YStack>
+        <Text testID={`wishlist-price-${key}`} fontSize={14} fontWeight="700" color="$color">
+          ₹{item.unit_cost}
         </Text>
-        <Text fontSize={12} color="$muted" numberOfLines={1}>
-          {item.pod_title}
-        </Text>
-        <Text fontSize={12} color="$muted">
-          {t('mweb.cart.unitEach', { vars: { price: `₹${item.unit_cost}` } })}
-        </Text>
+      </XStack>
+      <XStack gap={12}>
         <XStack
           testID={`wishlist-move-cart-${key}`}
           role="button"
           tabIndex={0}
           aria-label={t('mweb.cart.moveToCartItem', { vars: { name: item.product_name } })}
           onPress={() => moveToCart(item)}
-          hitSlop={6}
-          alignSelf="flex-start"
+          flex={1}
+          minHeight={44}
           gap={spacing.sm}
           alignItems="center"
-          marginTop={4}
-          paddingVertical={8}
-          paddingHorizontal={spacing.md}
+          justifyContent="center"
           borderRadius={999}
-          borderWidth={1}
-          borderColor="$primary"
+          backgroundColor="$primarySoft"
           pressStyle={PRESS_STYLE.control}
         >
-          <MaterialIcons name="add-shopping-cart" size={16} color={primary} />
-          <Text fontSize={13} fontWeight="600" color="$primary">
+          <MaterialIcons name="add-shopping-cart" size={16} color={color} />
+          <Text fontSize={13} fontWeight="600" color="$color">
             {t('mweb.cart.moveToCart')}
           </Text>
         </XStack>
-      </YStack>
-      <XStack
-        testID={`wishlist-remove-${key}`}
-        role="button"
-        tabIndex={0}
-        aria-label={t('mweb.cart.removeFromWishlist', { vars: { name: item.product_name } })}
-        hitSlop={4}
-        onPress={() => remove(item)}
-        width={36}
-        height={36}
-        alignItems="center"
-        justifyContent="center"
-        borderRadius={999}
-        backgroundColor="$soft"
-        pressStyle={PRESS_STYLE.control}
-      >
-        <MaterialIcons name="delete-outline" size={20} color={muted} />
+        <XStack
+          testID={`wishlist-remove-${key}`}
+          role="button"
+          tabIndex={0}
+          aria-label={t('mweb.cart.removeFromWishlist', { vars: { name: item.product_name } })}
+          onPress={() => remove(item)}
+          flex={1}
+          minHeight={44}
+          gap={spacing.sm}
+          alignItems="center"
+          justifyContent="center"
+          borderRadius={999}
+          borderWidth={1}
+          borderColor="$borderColor"
+          pressStyle={PRESS_STYLE.control}
+        >
+          <MaterialIcons name="delete-outline" size={16} color={color} />
+          <Text fontSize={13} fontWeight="600" color="$color">
+            {t('mweb.common.remove')}
+          </Text>
+        </XStack>
       </XStack>
-    </XStack>
+    </YStack>
   );
 }
 

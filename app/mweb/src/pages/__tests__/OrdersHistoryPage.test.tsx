@@ -100,6 +100,7 @@ describe('OrdersHistoryPage', () => {
     renderPage([ordersMock([])]);
     expect(await screen.findByText('No product orders yet')).toBeInTheDocument();
     expect(screen.getByTestId('orders-empty')).toBeInTheDocument();
+    expect(screen.getByTestId('ShoppingBagOutlinedIcon')).toBeInTheDocument();
     expect(screen.queryByTestId('orders-history-order-ord-1')).not.toBeInTheDocument();
   });
 

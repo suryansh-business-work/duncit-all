@@ -94,6 +94,7 @@ function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<
         icon={<EventRoundedIcon />}
         title={t(tab.emptyKey)}
         actionLabel={t('studioMenu.pods.createFirst')}
+        actionIcon={<AddIcon />}
         onAction={() => navigate('/create-pod')}
       />
     );
@@ -102,8 +103,9 @@ function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<
     body = list.rows.map((pod) => <RowGroup key={pod.id} rise={false}>{renderRow(pod, rowProps(pod))}</RowGroup>);
   }
   const listed = !list.loading && !list.errorMessage && list.rows.length > 0;
-  // The empty state already offers to create one.
+  // Empty offers to create one itself; with nothing to search or filter, neither is drawn.
   const empty = !list.loading && !list.errorMessage && list.rows.length === 0;
+  const bare = empty && !list.search && filterCount === 0;
 
   return (
     <Stack spacing={2}>
@@ -114,25 +116,27 @@ function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<
       ) : (
         <GroupLabel text={t(tabs[0].labelKey)} />
       )}
-      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-        <Box sx={{ flex: 1, minWidth: 0, '& .MuiOutlinedInput-root': { borderRadius: 999, minHeight: 52, bgcolor: 'background.paper' } }}>
-          <StudioSearchField
-            value={list.search}
-            onChange={list.setSearch}
-            copy={{ label: t('studioMenu.pods.searchLabel'), placeholder: t('studioMenu.pods.searchLabel'), clear: t('studioMenu.search.clear'), testId: 'studio-search' }}
-          />
-        </Box>
-        <IconButton
-          aria-label={filterCount ? t('studioMenu.pods.filterCount', { vars: { count: filterCount } }) : t('studioMenu.pods.filter')}
-          onClick={() => setFiltersOpen(true)}
-          data-testid={`${testId}-filters`}
-          sx={{ width: 52, height: 52, border: 1, borderColor: filterCount ? 'primary.main' : 'divider', bgcolor: filterCount ? 'primary.main' : 'background.paper', color: filterCount ? 'primary.contrastText' : 'text.primary', '&:hover': { bgcolor: filterCount ? 'primary.dark' : 'action.hover' } }}
-        >
-          <Badge badgeContent={filterCount} color="secondary">
-            <FilterListRoundedIcon />
-          </Badge>
-        </IconButton>
-      </Stack>
+      {bare ? null : (
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+          <Box sx={{ flex: 1, minWidth: 0, '& .MuiOutlinedInput-root': { borderRadius: 999, minHeight: 52, bgcolor: 'background.paper' } }}>
+            <StudioSearchField
+              value={list.search}
+              onChange={list.setSearch}
+              copy={{ label: t('studioMenu.pods.searchLabel'), placeholder: t('studioMenu.pods.searchLabel'), clear: t('studioMenu.search.clear'), testId: 'studio-search' }}
+            />
+          </Box>
+          <IconButton
+            aria-label={filterCount ? t('studioMenu.pods.filterCount', { vars: { count: filterCount } }) : t('studioMenu.pods.filter')}
+            onClick={() => setFiltersOpen(true)}
+            data-testid={`${testId}-filters`}
+            sx={{ width: 52, height: 52, border: 1, borderColor: filterCount ? 'primary.main' : 'divider', bgcolor: filterCount ? 'primary.main' : 'background.paper', color: filterCount ? 'primary.contrastText' : 'text.primary', '&:hover': { bgcolor: filterCount ? 'primary.dark' : 'action.hover' } }}
+          >
+            <Badge badgeContent={filterCount} color="secondary">
+              <FilterListRoundedIcon />
+            </Badge>
+          </IconButton>
+        </Stack>
+      )}
       {listed ? (
         <Stack spacing={1.5} sx={RISE_CHILDREN_SX}>
           {body}
@@ -155,9 +159,11 @@ function PodsTabBody({ page, testId, renderRow, before, createAtEnd }: Readonly<
         }}
         onClose={() => setFiltersOpen(false)}
       />
-      <Typography sx={{ fontSize: 13, color: 'text.secondary', textAlign: 'center' }} data-testid={`${testId}-total`}>
-        {t('studioMenu.pods.count', { vars: { count: list.total } })}
-      </Typography>
+      {bare ? null : (
+        <Typography sx={{ fontSize: 13, color: 'text.secondary', textAlign: 'center' }} data-testid={`${testId}-total`}>
+          {t('studioMenu.pods.count', { vars: { count: list.total } })}
+        </Typography>
+      )}
       {overlays}
     </Stack>
   );

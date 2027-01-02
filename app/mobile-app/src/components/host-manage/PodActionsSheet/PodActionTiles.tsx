@@ -27,7 +27,7 @@ export function PodActionTiles({
   onEdit,
 }: Readonly<PodActionsSheetProps>) {
   const { t } = useTranslation();
-  const { color: ink, primary, success } = useThemeColors();
+  const { primary } = useThemeColors();
   const showAttendeeActions = !venueRejected;
   const canScan = scanWindow === 'OPEN';
   // Only shown while the tile is inert, so "not yet" or else "too late".
@@ -54,7 +54,7 @@ export function PodActionTiles({
             testID="pod-action-attendance"
             icon="fact-check"
             label={t('mweb.attendance.menuItem')}
-            tint={success}
+            tint={primary}
             onPress={onSeeAttendance}
           />
         ) : null}
@@ -71,7 +71,7 @@ export function PodActionTiles({
           testID="pod-action-edit"
           icon="edit"
           label={t('mweb.hostManage.editPod')}
-          tint={ink}
+          tint={primary}
           disabled={!canAmend}
           onPress={onEdit}
         />

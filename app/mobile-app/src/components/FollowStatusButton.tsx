@@ -58,12 +58,15 @@ export function FollowStatusButton({
   busy,
   onPress,
   testID = 'public-profile-follow',
+  fullWidth = false,
 }: Readonly<{
   status: FollowStatus;
   label: string;
   busy: boolean;
   onPress: () => void;
   testID?: string;
+  /** The profile card's button: as wide as its card. */
+  fullWidth?: boolean;
 }>) {
   const { onPrimary, color: ink } = useThemeColors();
   const view = followView(status, onPrimary, ink);
@@ -77,8 +80,9 @@ export function FollowStatusButton({
       aria-busy={busy}
       tabIndex={0}
       onPress={busy ? undefined : onPress}
-      alignSelf="center"
+      alignSelf={fullWidth ? 'stretch' : 'center'}
       alignItems="center"
+      justifyContent="center"
       gap={8}
       height={44}
       paddingHorizontal={20}

@@ -472,6 +472,12 @@ describe('VenueFormScreen — documents', () => {
     section('documents');
   };
 
+  it('asks for the documents first, then the tax ids', async () => {
+    await open();
+    const tree = JSON.stringify(screen.toJSON());
+    expect(tree.indexOf('venue-document-add')).toBeLessThan(tree.indexOf('venue-has_pan-switch'));
+  });
+
   it('asks for the number and its proof only while a tax id is on', async () => {
     await open();
     expect(screen.queryByTestId('field-pan')).toBeNull();
@@ -604,6 +610,10 @@ describe('VenueFormScreen — owner and payout', () => {
     await mount();
     section('payout');
     expect(screen.getByTestId('field-upi_id')).toBeOnTheScreen();
+    // The payout sentence introduces the choices.
+    const tree = JSON.stringify(screen.toJSON());
+    expect(tree.indexOf('paid for bookings')).toBeGreaterThan(-1);
+    expect(tree.indexOf('paid for bookings')).toBeLessThan(tree.indexOf('venue-payout-NEFT'));
     press('venue-payout-NEFT');
     expect(screen.queryByTestId('field-upi_id')).toBeNull();
     type('account_number', '123456789012');
@@ -657,7 +667,10 @@ describe('VenueFormScreen — review', () => {
       documents: [pdf('Trade Licence'), pdf('GST Certificate'), pdf('PAN Card')],
     });
     section('review');
-    const review = screen.getByTestId('register-venue-review');
+    // The answers are gathered in their own card; the other sections sit on the page.
+    const review = within(screen.getByTestId('register-venue-review-card')).getByTestId(
+      'register-venue-review',
+    );
     for (const text of ['Blue Cafe', '27ABCDE1234F1Z5', 'ABCDE1234F', 'asha@okaxis', '40'])
       expect(within(review).getByText(text)).toBeOnTheScreen();
     expect(

@@ -178,6 +178,10 @@ behind one fold, and Host again, Pod Club Admin, Request Change Host and Cancel 
 `moreLabel`. Both folds start shut each time the sheet opens. mWeb uses this (the native twin is
 `PodActionsSheet`); a desktop console omits the prop and keeps the dropdown.
 
+The sheet draws its rows and folds flat, with a divider between folds rather than a bordered card
+around each. Every open action wears the brand colour there; only Cancel is red, and a disabled row
+keeps its own.
+
 ### "Request Change Host" is opt-in
 
 Pass `onRequestChange` and an already-translated `requestChangeLabel` and the menu grows one row,

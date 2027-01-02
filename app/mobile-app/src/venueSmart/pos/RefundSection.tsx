@@ -70,21 +70,21 @@ export function RefundSection({ venueId, bill, onBill }: Readonly<Props>) {
             <XStack gap={8}>
               <YStack flex={1}>
                 <DuncitButton
+                  testID={`pos-refund-approve-${refund.id}`}
+                  label={t('venueSmartPos.refund.approve')}
+                  fullWidth
+                  loading={write.busy === `approve:${refund.id}`}
+                  onPress={() => fireAndForget(approve(refund))}
+                />
+              </YStack>
+              <YStack flex={1}>
+                <DuncitButton
                   testID={`pos-refund-reject-${refund.id}`}
                   label={t('venueSmartPos.refund.reject')}
                   variant="outline"
                   tone="neutral"
                   fullWidth
                   onPress={() => setRejecting(refund)}
-                />
-              </YStack>
-              <YStack flex={1}>
-                <DuncitButton
-                  testID={`pos-refund-approve-${refund.id}`}
-                  label={t('venueSmartPos.refund.approve')}
-                  fullWidth
-                  loading={write.busy === `approve:${refund.id}`}
-                  onPress={() => fireAndForget(approve(refund))}
                 />
               </YStack>
             </XStack>

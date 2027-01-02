@@ -38,6 +38,9 @@ const pod = (over: Partial<ClubAdminPodRow> = {}): ClubAdminPodRow => ({
   pod_date_time: '2026-07-01T06:00:00.000Z',
   pod_attendees: ['a', 'b'],
   no_of_spots: 10,
+  // Two people, four seats: a booking with guests.
+  seats_taken: 4,
+  host_names: ['Asha', '', 'Ravi'],
   place_label: 'Cubbon Park',
   pod_type: 'PAID',
   pod_amount: 250,
@@ -127,8 +130,8 @@ describe('ClubPodRow', () => {
     expect(el).toHaveTextContent('3 / 4');
     expect(el).toHaveTextContent('250');
     expect(screen.getByTestId('club-pod-row-p1-status')).toBeInTheDocument();
-    expect(screen.getByTestId('club-pod-row-p1-attendees')).toHaveTextContent(`2${fallbackT('mweb.studioPods.attendees')}`);
-    expect(screen.getByTestId('club-pod-row-p1-spots')).toHaveTextContent(`10${fallbackT('mweb.studioPods.spots')}`);
+    expect(screen.getByTestId('club-pod-row-p1-spots')).toHaveTextContent(`4 / 10${fallbackT('mweb.studioPods.spots')}`);
+    expect(screen.getByTestId('club-pod-row-p1-hosts')).toHaveTextContent(`${fallbackT('mweb.studioPods.hosts')}: Asha, Ravi`);
     expect(screen.getByTestId('club-pod-row-p1-attended')).toHaveTextContent(`3 / 4${fallbackT('mweb.studioPods.attended')}`);
     expect(screen.getByTestId('club-pod-row-p1-ticket')).toHaveTextContent(fallbackT('mweb.studioPods.ticket'));
   });
@@ -139,6 +142,11 @@ describe('ClubPodRow', () => {
     expect(el).toHaveTextContent(fallbackT('mweb.studioPods.attendedNone'));
     expect(el).toHaveTextContent(fallbackT('mweb.podDetails.free'));
     expect(el).not.toHaveTextContent('Cubbon Park');
+  });
+
+  it('says no host is assigned when the pod has none', () => {
+    row(pod({ host_names: [] }));
+    expect(screen.getByTestId('club-pod-row-p1-hosts')).toHaveTextContent(fallbackT('mweb.studioPods.hostsNone'));
   });
 
   it('passes its own pod to the action handlers', () => {
@@ -164,8 +172,22 @@ describe('ClubPodsFilters', () => {
     expect(input).toHaveValue('run');
     fireEvent.change(input, { target: { value: 'yoga' } });
     expect(onSearch).toHaveBeenCalledWith('yoga');
-    fireEvent.click(screen.getByTestId('pill-chips-CANCELLED'));
+    const pill = screen.getByTestId('club-pods-status');
+    expect(pill).toHaveTextContent(`${fallbackT('clubAdmin.pods.statusFilter')}: `);
+    expect(screen.queryByTestId('club-pods-status-CANCELLED')).not.toBeInTheDocument();
+    fireEvent.click(pill);
+    expect(screen.getByTestId('club-pods-status-')).toHaveAttribute('aria-current', 'true');
+    fireEvent.click(screen.getByTestId('club-pods-status-CANCELLED'));
     expect(onStatus).toHaveBeenCalledWith('CANCELLED');
+  });
+
+  it('closes the status sheet without picking anything', async () => {
+    const onStatus = vi.fn();
+    render(<ClubPodsFilters search="" onSearch={vi.fn()} status="DRAFT" onStatus={onStatus} />);
+    fireEvent.click(screen.getByTestId('club-pods-status'));
+    fireEvent.click(screen.getByTestId('club-pods-status-sheet-close'));
+    await waitFor(() => expect(screen.queryByTestId('club-pods-status-DRAFT')).not.toBeInTheDocument());
+    expect(onStatus).not.toHaveBeenCalled();
   });
 });
 
@@ -175,7 +197,9 @@ describe('CreatePodLauncher', () => {
   it('opens the ordinary editor straight away when auto pods are off', () => {
     h.flag.mockReturnValue(false);
     launcher();
-    fireEvent.click(screen.getByTestId('club-pods-page-new'));
+    const button = screen.getByRole('button', { name: fallbackT('mweb.podKind.newPodCta') });
+    expect(button).toBe(screen.getByTestId('club-pods-page-new'));
+    fireEvent.click(button);
     expect(screen.getByTestId('where')).toHaveTextContent('/clubs/c1/pods/new');
   });
 

@@ -35,7 +35,7 @@ export interface VenueSpacesEditorProps {
 type Open = { index: number | null; space: VenueSpaceValues };
 
 /** The spaces as one list card, a hairline between rows. */
-const LIST_SX = { listStyle: 'none', p: 0, m: 0, border: 1, borderColor: 'divider', borderRadius: `${radii.md}px`, '& > li + li': { borderTop: 1, borderColor: 'divider' } } as const;
+const LIST_SX = { listStyle: 'none', p: 0, m: 0, border: 1, borderColor: 'divider', borderRadius: `${radii.md}px`, bgcolor: 'background.paper', '& > li + li': { borderTop: 1, borderColor: 'divider' } } as const;
 
 /** "Your spaces": every table, hall or area of a venue, each added and edited in its own drawer. */
 export default function VenueSpacesEditor({ spaces, limits, onChange, surface = 'PORTALS', mayBeEmpty = false, barAction }: Readonly<VenueSpacesEditorProps>) {

@@ -106,6 +106,7 @@ function BarcodeField({ dishes, onPick }: Readonly<Props>) {
               <DuncitButton
                 testID="pos-barcode-scan"
                 label={t('venueSmartPos.scan.camera')}
+                variant="soft"
                 fullWidth
                 onPress={() => setScanning(true)}
               />

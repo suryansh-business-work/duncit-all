@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
-import { DrawnTick } from '@/animations/DrawnTick';
 import { PageRise } from '@/animations/PageRise';
-import { RollingNumber } from '@/animations/RollingNumber';
+import { IconDisc } from '@/components/account/IconDisc';
 import { DuncitButton } from '@/components/DuncitButton';
+import { GiftCardReceiptRow } from '@/components/gift-cards/GiftCardReceiptRow';
 import { PinnedBottomBar } from '@/components/PinnedBottomBar';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -33,8 +33,8 @@ interface Props {
 }
 
 /** Purchase success — the card is created and emailed by the server, so this
- * panel only says where it went and hands over the receipt (rule 27 twin). The
- * look matches the checkout success: a tick drawn on its tonal disc. It owns
+ * panel only says where it went and hands over the receipt (rule 27 twin). It
+ * leads with a gift icon on its soft disc, rising in with the page, and owns
  * its scroll so Home and the next place to go can be pinned under it. */
 export function GiftCardPurchaseSuccess({
   payment,
@@ -79,14 +79,13 @@ export function GiftCardPurchaseSuccess({
         >
           <YStack testID="gift-card-purchase-success" alignItems="center" gap={16}>
             <YStack
-              width={80}
-              height={80}
-              borderRadius={40}
-              alignItems="center"
-              justifyContent="center"
-              backgroundColor="$primarySoft"
+              testID="gift-card-success-icon"
+              accessible
+              accessibilityRole="image"
+              role="img"
+              aria-label={t('mweb.paymentLottie.paymentSuccessful')}
             >
-              <DrawnTick size={56} label={t('mweb.paymentLottie.paymentSuccessful')} />
+              <IconDisc icon="card-giftcard" size={48} />
             </YStack>
             <YStack gap={8} alignItems="center">
               <TwoToneHeading lead={t('mweb.giftCards.successTitle')} align="center" />
@@ -95,16 +94,20 @@ export function GiftCardPurchaseSuccess({
               </Text>
             </YStack>
             <SurfaceCard alignSelf="stretch" gap={8}>
-              <Row label={t('mweb.checkout.invoiceLabel')} value={payment.invoice_no ?? '—'} />
-              <Row
+              <GiftCardReceiptRow
                 label={t('mweb.checkout.amountPaid')}
                 value={formatMoney(payment.currency_symbol, payment.total)}
                 bold
               />
-              <Row
+              <GiftCardReceiptRow
                 label={t('mweb.checkout.paidOn')}
                 value={formatDateTime(payment.paid_at ?? payment.created_at)}
               />
+              <GiftCardReceiptRow
+                label={t('mweb.checkout.invoiceLabel')}
+                value={payment.invoice_no ?? '—'}
+              />
+              <GiftCardReceiptRow label={t('mweb.checkout.paymentId')} value={payment.payment_id} />
             </SurfaceCard>
             {error ? (
               <Text testID="gift-card-invoice-error" role="alert" fontSize={13} color="$danger">
@@ -166,33 +169,5 @@ export function GiftCardPurchaseSuccess({
         </YStack>
       </PinnedBottomBar>
     </YStack>
-  );
-}
-
-function Row({
-  label,
-  value,
-  bold = false,
-}: Readonly<{ label: string; value: string; bold?: boolean }>) {
-  return (
-    <XStack justifyContent="space-between" gap={12}>
-      <Text fontSize={14} color="$muted">
-        {label}
-      </Text>
-      {/* Only the amount paid is bold: its digits roll. */}
-      {bold ? (
-        <RollingNumber
-          value={value}
-          fontSize={14}
-          lineHeight={20}
-          fontWeight="700"
-          color="$color"
-        />
-      ) : (
-        <Text flexShrink={1} fontSize={14} fontWeight="600" color="$color" textAlign="right">
-          {value}
-        </Text>
-      )}
-    </XStack>
   );
 }

@@ -195,7 +195,9 @@ describe('WithdrawDialog', () => {
     serve([UPI]);
     renderWithProviders(<WithdrawDialog {...props} minAmount={300} />);
     await screen.findByTestId('withdraw-account-USER:1');
-    expect(screen.getByText(/Minimum withdrawal ₹300.* · Up to ₹1,000/)).toBeOnTheScreen();
+    expect(screen.getByText(/Minimum withdrawal ₹300/)).toBeOnTheScreen();
+    expect(screen.getByText(/Amount \(max ₹1000\.00\)/)).toBeOnTheScreen();
+    expect(screen.getByText('Withdraw from wallet')).toBeOnTheScreen();
   });
 
   it('locks while requesting: neither cancel nor change account leaves mid-request', async () => {

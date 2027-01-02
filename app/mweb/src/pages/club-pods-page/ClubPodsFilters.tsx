@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { Stack } from '@mui/material';
 import { podRowStatusOptions, type PodRowStatusFilter } from '@duncit/utils';
-import PillChips from '../../components/club-admin/PillChips';
 import SearchPillField from '../pod-list/SearchPillField';
+import StatusPicker from './StatusPicker';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
@@ -13,7 +13,7 @@ interface Props {
 }
 
 /**
- * The search pill and the status pills over the club's pods. Both are query
+ * The search pill and the status picker over the club's pods. Both are query
  * arguments, so the server pages over the matching pods rather than the list
  * filtering the page it already fetched — and the status vocabulary is the one
  * `@duncit/utils` gives every surface, so a pod is filtered under the same
@@ -33,7 +33,13 @@ export default function ClubPodsFilters({ search, onSearch, status, onStatus }: 
         enterKeyHint="search"
         testId="club-pods-filters-search"
       />
-      <PillChips label={t('clubAdmin.pods.statusFilter')} options={options} value={status} onChange={onStatus} />
+      <StatusPicker
+        label={t('clubAdmin.pods.statusFilter')}
+        options={options}
+        value={status}
+        onChange={onStatus}
+        testId="club-pods-status"
+      />
     </Stack>
   );
 }

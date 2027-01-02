@@ -44,6 +44,7 @@ export function ClubAdminDashboardScreen() {
         <YStack gap={24} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <ChipSelectField
             label={t('clubAdmin.dashboard.range')}
+            hideLabel
             options={rangeOptions}
             value={range}
             onChange={(next) => setRange(next as ClubAdminRange)}

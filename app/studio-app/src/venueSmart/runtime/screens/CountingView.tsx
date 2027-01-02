@@ -1,7 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
-import { spacing } from '@duncit/auth-tokens';
+import { radii, spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -36,14 +36,26 @@ export function CountingView({ camera, token, onStop }: Readonly<Props>) {
   const status = STATUS_COPY[session.status];
   return (
     <YStack gap={16} testID="venue-smart-runtime-counting">
-      <XStack gap={8} alignItems="center" role="status" aria-live="polite">
-        <MaterialIcons name={status.icon} size={18} color={colors[status.tone]} />
+      <XStack
+        testID="venue-smart-runtime-status-pill"
+        alignSelf="flex-start"
+        maxWidth="100%"
+        gap={spacing.sm}
+        alignItems="center"
+        paddingHorizontal={spacing.md}
+        paddingVertical={spacing.sm}
+        borderRadius={radii.pill}
+        backgroundColor="$soft"
+        role="status"
+        aria-live="polite"
+      >
+        <MaterialIcons name={status.icon} size={14} color={colors[status.tone]} />
         <Text
           testID="venue-smart-runtime-status"
-          flex={1}
-          fontSize={16}
+          flexShrink={1}
+          fontSize={14}
           fontWeight="700"
-          color={`$${status.tone}`}
+          color="$color"
         >
           {t(status.key)}
         </Text>

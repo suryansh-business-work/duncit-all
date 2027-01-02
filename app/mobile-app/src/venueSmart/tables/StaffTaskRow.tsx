@@ -27,7 +27,13 @@ export function StaffTaskRow({ task, busy, onSettle }: Readonly<Props>) {
     ? formatTime(task.created_at)
     : t('venueSmartFloor.tasks.takenBy', { vars: { name: task.accepted_by } });
   return (
-    <YStack testID={`staff-task-${task.id}`} gap={8} paddingVertical={12}>
+    <YStack
+      testID={`staff-task-${task.id}`}
+      gap={8}
+      paddingVertical={12}
+      borderTopWidth={1}
+      borderColor="$borderColor"
+    >
       <XStack alignItems="center" gap={12}>
         <IconDisc name={icon} />
         <YStack flex={1} gap={2}>
@@ -55,6 +61,8 @@ export function StaffTaskRow({ task, busy, onSettle }: Readonly<Props>) {
           testID={`staff-task-done-${task.id}`}
           label={t('venueSmartFloor.tasks.done')}
           accessibilityLabel={t('venueSmartFloor.tasks.doneLabel', vars)}
+          variant="soft"
+          tone="neutral"
           size="sm"
           loading={busy === task.id}
           disabled={busy !== null && busy !== task.id}

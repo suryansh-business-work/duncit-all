@@ -54,6 +54,7 @@ export default function ClubAdminDashboardPage() {
         options={rangeOptions}
         value={range}
         onChange={setRange}
+        showLabel={false}
       />
 
       {error && <Alert data-testid="club-admin-dashboard-page-error" severity="error">{error.message}</Alert>}

@@ -113,12 +113,12 @@ export function HostPodsTabScreen({
         icon="event"
         title={t(tab.emptyKey)}
         actionLabel={t('studioMenu.pods.createFirst')}
+        actionIcon="add"
         actionTestID={`${testID}-create-first`}
         onAction={() => navigation.navigate('CreatePod')}
       />
     );
   } else {
-    // One card per pod.
     body = (
       <YStack gap={12}>
         {list.rows.map((pod, index) => (
@@ -130,8 +130,9 @@ export function HostPodsTabScreen({
     );
   }
   const listed = !list.isLoading && !list.failed && list.rows.length > 0;
-  // The empty state already offers to create one.
+  // Empty offers to create one itself; with nothing to search or filter, neither is drawn.
   const empty = !list.isLoading && !list.failed && list.rows.length === 0;
+  const bare = empty && !list.search && filterCount === 0;
   const createButton = <CreatePodButton testID={`${testID}-create`} quiet={createAtEnd} />;
 
   return (
@@ -152,13 +153,15 @@ export function HostPodsTabScreen({
           ) : (
             <GroupLabel text={t(tab.labelKey)} />
           )}
-          <HostPodsSearchRow
-            testID={testID}
-            search={list.search}
-            onSearch={list.setSearch}
-            filterCount={filterCount}
-            onFilters={() => setFiltersOpen(true)}
-          />
+          {bare ? null : (
+            <HostPodsSearchRow
+              testID={testID}
+              search={list.search}
+              onSearch={list.setSearch}
+              filterCount={filterCount}
+              onFilters={() => setFiltersOpen(true)}
+            />
+          )}
           {notice ? (
             <Text fontSize={13} color="$success">
               {notice}
@@ -175,9 +178,11 @@ export function HostPodsTabScreen({
             />
           ) : null}
           {createAtEnd && !empty ? createButton : null}
-          <Text fontSize={13} color="$muted" textAlign="center" testID={`${testID}-total`}>
-            {t('studioMenu.pods.count', { vars: { count: list.total } })}
-          </Text>
+          {bare ? null : (
+            <Text fontSize={13} color="$muted" textAlign="center" testID={`${testID}-total`}>
+              {t('studioMenu.pods.count', { vars: { count: list.total } })}
+            </Text>
+          )}
         </YStack>
       </RefreshScrollView>
       <HostPodFiltersSheet

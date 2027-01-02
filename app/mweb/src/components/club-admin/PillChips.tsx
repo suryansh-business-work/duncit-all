@@ -15,8 +15,8 @@ interface Props<T extends string> {
 }
 
 /**
- * A single-choice row of pill chips — the selected one green, the rest on the
- * surface. The dashboard range, the trend series and the pods status filter
+ * A single-choice row of pill chips — the selected one in the primary colour, the
+ * rest on the soft fill. The dashboard range, the trend series and the pods status filter
  * all pick through it, the same pills the native ChipSelectField draws.
  */
 export default function PillChips<T extends string>({
@@ -45,7 +45,7 @@ export default function PillChips<T extends string>({
               clickable
               aria-pressed={selected}
               color={selected ? 'primary' : 'default'}
-              variant={selected ? 'filled' : 'outlined'}
+              variant="filled"
               onClick={() => onChange(option.value)}
               sx={{ height: 36, minHeight: 36, px: 0.5 }}
             />

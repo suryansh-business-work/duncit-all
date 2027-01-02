@@ -1,8 +1,6 @@
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
-import { Field } from '@/components/Field';
 import { SearchPill } from '@/components/pod-list/SearchPill';
-import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { AdminClubsState } from '@/hooks/useClubAdminClubs';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -22,7 +20,8 @@ interface Props {
 }
 
 /** "Your clubs" — every club the admin runs, one card each, above Club
- * Studio's pods. */
+ * Studio's pods. The screen header names the section, so the list opens on its
+ * search. */
 export function YourClubsSection({
   state,
   query,
@@ -37,20 +36,17 @@ export function YourClubsSection({
 
   return (
     <YStack gap={12} testID="club-studio-clubs">
-      <SectionHeader title={t('mweb.clubStudio.yourClubs')} />
       {/* Server-side: the list is capped at fifty, so filtering what is already
           on screen would hide clubs past the cap from the admin who runs most. */}
-      <Field label={searchLabel} testID="club-studio-clubs-search">
-        <XStack>
-          <SearchPill
-            testID="field-club-studio-clubs-search"
-            ariaLabel={searchLabel}
-            placeholder=""
-            value={query}
-            onChangeText={onQuery}
-          />
-        </XStack>
-      </Field>
+      <XStack>
+        <SearchPill
+          testID="field-club-studio-clubs-search"
+          ariaLabel={searchLabel}
+          placeholder={searchLabel}
+          value={query}
+          onChangeText={onQuery}
+        />
+      </XStack>
       {state.isLoading ? (
         <SurfaceCard alignItems="center">
           <Spinner

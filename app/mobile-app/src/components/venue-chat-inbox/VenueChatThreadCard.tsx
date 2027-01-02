@@ -45,13 +45,18 @@ export function VenueChatThreadCard({
         <Text fontSize={13} color="$muted" numberOfLines={1}>
           {`${row.host_name} · ${previewOf(row, t)}`}
         </Text>
+      </YStack>
+      <YStack alignItems="flex-end" gap={4}>
         {row.last_message_at ? (
           <Text fontSize={11} color="$muted">
             {formatDateTime(row.last_message_at)}
           </Text>
         ) : null}
+        <ChatUnreadBadge
+          count={row.unread_count}
+          testID={`venue-chat-thread-${row.pod_id}-unread`}
+        />
       </YStack>
-      <ChatUnreadBadge count={row.unread_count} testID={`venue-chat-thread-${row.pod_id}-unread`} />
       <MaterialIcons name="chevron-right" size={22} color={muted} />
     </XStack>
   );

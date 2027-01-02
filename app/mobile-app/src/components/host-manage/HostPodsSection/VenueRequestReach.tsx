@@ -68,11 +68,11 @@ export function VenueRequestReach({ podId }: Readonly<{ podId: string }>) {
         <YStack flex={1}>
           <DuncitButton
             testID={`venue-request-contact-${podId}`}
-            label={t('availability.offers.chat.contact')}
+            label={t('mweb.createPod.callVenue')}
             variant="soft"
             fullWidth
             loading={loading}
-            icon={<MaterialIcons name="contact-phone" size={18} color={accent} />}
+            icon={<MaterialIcons name="call" size={18} color={accent} />}
             onPress={() => fireAndForget(showContact())}
           />
         </YStack>

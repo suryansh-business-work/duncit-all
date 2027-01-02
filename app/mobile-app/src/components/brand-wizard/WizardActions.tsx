@@ -19,11 +19,14 @@ interface Props {
   onFinish: () => void;
 }
 
-/** Back / Save draft / Next under the open step, Submit above them on Review and Consent. Web twin: brand-wizard-page/WizardFooter. */
+/** Back / Save draft / Next under the open step, Submit above them on Review and
+ * Consent. The first step has nowhere to go back to, so Next takes the row.
+ * Web twin: brand-wizard-page/WizardFooter. */
 export function WizardActions(props: Readonly<Props>) {
   const { index, locked, busy, canSubmit } = props;
   const { t } = useTranslation();
   const key = BRAND_WIZARD_STEPS[index]?.key;
+  const first = index === 0;
   const isLast = index === BRAND_WIZARD_STEPS.length - 1;
   const editing = !locked && !isLast;
   const submitStep = editing && (key === 'review' || key === 'consent');
@@ -40,25 +43,27 @@ export function WizardActions(props: Readonly<Props>) {
         />
       ) : null}
       <XStack gap={spacing.md}>
-        <YStack flex={1}>
-          <DuncitButton
-            label={t('partners.brandWizard.back')}
-            variant="outline"
-            tone="neutral"
-            size="lg"
-            fullWidth
-            disabled={index === 0 || busy}
-            testID="brand-wizard-back"
-            onPress={props.onBack}
-          />
-        </YStack>
-        {editing ? (
+        {first ? null : (
           <YStack flex={1}>
+            <DuncitButton
+              label={t('partners.brandWizard.back')}
+              variant="outline"
+              tone="neutral"
+              size="lg"
+              fullWidth
+              disabled={busy}
+              testID="brand-wizard-back"
+              onPress={props.onBack}
+            />
+          </YStack>
+        )}
+        {editing ? (
+          <YStack flex={first ? undefined : 1}>
             <DuncitButton
               label={t('partners.brandWizard.saveDraft')}
               variant="soft"
               size="lg"
-              fullWidth
+              fullWidth={!first}
               loading={busy}
               testID="brand-wizard-save-draft"
               onPress={props.onSaveDraft}

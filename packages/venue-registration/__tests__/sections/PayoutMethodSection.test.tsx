@@ -12,6 +12,8 @@ describe('PayoutMethodSection — before a method is chosen', () => {
     mountSection((form) => <PayoutMethodSection form={form} />);
 
     expect(screen.getByText("How you'll be paid for bookings at this venue once approved.")).toBeTruthy();
+    // A plain line under the tabs, not an alert box.
+    expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.getByRole('combobox', { name: /Payout method/ })).toBeTruthy();
     expect(screen.getByText('Letters and spaces only')).toBeTruthy();
     expect(screen.queryByText('UPI details')).toBeNull();

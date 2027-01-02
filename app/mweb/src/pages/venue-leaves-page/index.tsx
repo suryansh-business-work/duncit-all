@@ -14,7 +14,7 @@ export default function VenueLeavesPage() {
     <VenueSetupFrame
       icon={<EventBusyRoundedIcon fontSize="small" />}
       title={t('mweb.studioOptions.leaves')}
-      hint={t('mweb.studioOptions.leavesHint')}
+      hint={t('partners.venueSetup.leavesIntro')}
       testId="venue-leaves-page"
     >
       {(venue, refetch) => (

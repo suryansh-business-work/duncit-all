@@ -78,9 +78,9 @@ export default function BrandDetailsPage() {
               <BrandStatusChips brand={brand} request={null} />
             </Stack>
             <SettingsGroup testId="brand-details-links">
-              <SettingsRow testId="brand-details-setup" icon={<EditRoundedIcon />} title={t(locked ? 'partners.brandDetails.viewSetup' : 'partners.brandDetails.editSetup')} onClick={() => open('setup')} />
               {approved && <SettingsRow testId="brand-details-products" icon={<Inventory2RoundedIcon />} title={t('partners.ecommBrandPage.products')} onClick={() => open('products')} />}
               <SettingsRow testId="brand-details-warehouses" icon={<WarehouseRoundedIcon />} title={t('partners.brandDetails.tabWarehouses')} onClick={() => navigate(`/products/warehouses?brand=${encodeURIComponent(brand.id)}`)} />
+              <SettingsRow testId="brand-details-setup" icon={<EditRoundedIcon />} title={t(locked ? 'partners.brandDetails.viewSetup' : 'partners.brandDetails.editSetup')} onClick={() => open('setup')} />
               <SettingsRow testId="brand-details-settings" icon={<SettingsRoundedIcon />} title={t('partners.ecommBrandPage.brandSettings')} onClick={() => open('settings')} />
             </SettingsGroup>
             <DuncitTabs {...tabs} idPrefix={TAB_PREFIX} aria-label={t('partners.brandDetails.tabsLabel')} searchable={false} />

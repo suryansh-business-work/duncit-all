@@ -28,8 +28,8 @@ interface Props {
 
 /**
  * "How do you want to start?" — a new pod's first screen: start from scratch,
- * from one of their categories, or repeat one of the host's latest pods (Host
- * Again, which opens on the date). Nothing is saved until the host
+ * repeat one of the host's latest pods (Host Again, which opens on the date),
+ * or start from one of their categories. Nothing is saved until the host
  * picks. Past pods that cannot be read say so and leave the other starts
  * open. Native twin: CreatePodStart.
  */
@@ -61,14 +61,6 @@ export default function CreatePodStart({ hostCategories, categoryIcons = NO_ICON
       >
         {t('mweb.createPod.start.scratch')}
       </DuncitButton>
-      {categories.length > 0 ? (
-        <Stack spacing={1} component="section" aria-labelledby="create-pod-start-categories">
-          <Typography id="create-pod-start-categories" variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>
-            {t('mweb.createPod.start.categoriesTitle')}
-          </Typography>
-          <StartCategoryGrid categories={categories} categoryIcons={categoryIcons} onPick={onCategory} />
-        </Stack>
-      ) : null}
       {recent.loading && !recent.data ? <Skeleton data-testid="create-pod-start-loading" variant="rounded" height={72} /> : null}
       {recent.error ? (
         <Alert data-testid="create-pod-start-error" severity="warning">
@@ -96,6 +88,14 @@ export default function CreatePodStart({ hostCategories, categoryIcons = NO_ICON
               {t(allPods ? 'mweb.createPod.start.showLess' : 'mweb.createPod.start.showMore')}
             </DuncitButton>
           ) : null}
+        </Stack>
+      ) : null}
+      {categories.length > 0 ? (
+        <Stack spacing={1} component="section" aria-labelledby="create-pod-start-categories">
+          <Typography id="create-pod-start-categories" variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>
+            {t('mweb.createPod.start.categoriesTitle')}
+          </Typography>
+          <StartCategoryGrid categories={categories} categoryIcons={categoryIcons} onPick={onCategory} />
         </Stack>
       ) : null}
     </Stack>

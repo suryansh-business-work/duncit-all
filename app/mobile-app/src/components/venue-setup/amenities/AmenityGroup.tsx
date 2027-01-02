@@ -34,7 +34,7 @@ interface Props {
 
 /**
  * One list (Amenities, Facilities or Venue Security): the catalogue's options,
- * then the venue's own entries (removable), then "+" — all narrowed by the
+ * then the venue's own entries (removable), then "+" in the same row — all narrowed by the
  * page's one search. The Tamagui twin of the Partner app's AmenityGroup.
  */
 export function AmenityGroup({ group, value, onChange, search, limits }: Readonly<Props>) {
@@ -47,7 +47,7 @@ export function AmenityGroup({ group, value, onChange, search, limits }: Readonl
 
   return (
     <YStack gap={8} testID={`amenity-group-${group.name}`}>
-      <Text fontSize={14} fontWeight="700" color="$color">
+      <Text role="heading" fontSize={18} fontWeight="700" color="$color">
         {group.label}
       </Text>
       <Text fontSize={12} color="$muted">
@@ -87,17 +87,18 @@ export function AmenityGroup({ group, value, onChange, search, limits }: Readonl
             <MaterialIcons name="close" size={16} color={onPrimary} />
           </XStack>
         ))}
+        {canAdd ? (
+          <OwnEntry
+            groupLabel={group.label}
+            maxLength={limits.maxLength}
+            taken={taken}
+            initial={term}
+            onAdd={(entry) => onChange(addOwnEntry(value, group.options, entry))}
+            testID={`amenity-${group.name}-add`}
+          />
+        ) : null}
       </XStack>
-      {canAdd ? (
-        <OwnEntry
-          groupLabel={group.label}
-          maxLength={limits.maxLength}
-          taken={taken}
-          initial={term}
-          onAdd={(entry) => onChange(addOwnEntry(value, group.options, entry))}
-          testID={`amenity-${group.name}-add`}
-        />
-      ) : (
+      {canAdd ? null : (
         <Text testID={`amenity-${group.name}-limit`} fontSize={12} color="$muted">
           {t('partners.registerVenuePage.ownEntryLimitReached', { vars: { limit: limits.limit } })}
         </Text>

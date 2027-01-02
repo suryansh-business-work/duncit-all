@@ -34,6 +34,16 @@ jest.mock('@/components/wallet/WithdrawDialog', () => {
   };
 });
 
+// The dialog has its own coverage; here only that the row opens and closes it.
+jest.mock('@/components/wallet/StatementDialog', () => {
+  const { View: V } = jest.requireActual('react-native');
+  return {
+    StatementDialog: ({ onClose }: Readonly<{ onClose: () => void }>) => (
+      <V testID="mock-statement" onTouchEnd={onClose} />
+    ),
+  };
+});
+
 interface MockCycleProps {
   choice: string | null;
   fallback: string;
@@ -146,6 +156,17 @@ describe('WalletScreen', () => {
     fireEvent.press(screen.getByTestId('wallet-withdraw'));
     fireEvent(screen.getByTestId('mock-withdraw-done'), 'touchEnd');
     expect(hookApi.refetch).toHaveBeenCalled();
+  });
+
+  it('opens the statement download from its own row', () => {
+    mockedUse.mockReturnValue(api());
+    renderWithProviders(<WalletScreen />);
+    const row = screen.getByTestId('wallet-statement');
+    expect(row).toHaveTextContent(fallbackT('withdraw.statement.title'), { exact: false });
+    expect(screen.queryByTestId('mock-statement')).toBeNull();
+    fireEvent.press(row);
+    fireEvent(screen.getByTestId('mock-statement'), 'touchEnd');
+    expect(screen.queryByTestId('mock-statement')).toBeNull();
   });
 
   it("hands the cycle card the person's choice and Duncit's default, and reloads the wallet once it is saved", () => {

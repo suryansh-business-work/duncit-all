@@ -30,7 +30,8 @@ describe('BrandWizardStudioPage', () => {
     expect(screen.getByTestId('brand-wizard-all-steps')).toHaveTextContent('0% complete · All steps');
     expect(screen.queryByTestId('brand-wizard-stepper')).toBeNull();
     expect(screen.queryByTestId('brand-wizard-steps')).toBeNull();
-    expect(button('brand-wizard-back').disabled).toBe(true);
+    // Nowhere to go back to from the first step.
+    expect(screen.queryByTestId('brand-wizard-back')).toBeNull();
     expect(screen.getByTestId('brand-wizard-footer')).toHaveStyle({ position: 'sticky' });
 
     press('brand-wizard-all-steps');

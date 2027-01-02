@@ -6,10 +6,12 @@ import { useTranslation } from '../../i18n/useTranslation';
 import type { BrandWizardFrameProps } from './frame.types';
 
 /** Back / Save draft / Next under the open step, Submit above them on Review and
- * Consent. Native twin: brand-wizard/WizardActions. */
+ * Consent. The first step has nowhere to go back to, so Next takes the row.
+ * Native twin: brand-wizard/WizardActions. */
 export default function WizardFooter(props: Readonly<BrandWizardFrameProps['actions']>) {
   const { index, total, stepKey, locked, busy, canSubmit } = props;
   const { t } = useTranslation();
+  const first = index === 0;
   const isLast = index === total - 1;
   const editing = !locked && !isLast;
   const submitStep = editing && (stepKey === 'review' || stepKey === 'consent');
@@ -25,11 +27,13 @@ export default function WizardFooter(props: Readonly<BrandWizardFrameProps['acti
         </DuncitButton>
       ) : null}
       <Stack direction="row" spacing={`${spacing.md}px`}>
-        <DuncitButton variant="outlined" color="inherit" size="large" fullWidth disabled={index === 0 || busy} onClick={props.onBack} data-testid="brand-wizard-back">
-          {t('partners.brandWizard.back')}
-        </DuncitButton>
+        {first ? null : (
+          <DuncitButton variant="outlined" color="inherit" size="large" fullWidth disabled={busy} onClick={props.onBack} data-testid="brand-wizard-back">
+            {t('partners.brandWizard.back')}
+          </DuncitButton>
+        )}
         {editing ? (
-          <DuncitButton variant="text" size="large" fullWidth loading={busy} onClick={props.onSaveDraft} data-testid="brand-wizard-save-draft" sx={{ bgcolor: 'action.selected' }}>
+          <DuncitButton variant="text" size="large" fullWidth={!first} loading={busy} onClick={props.onSaveDraft} data-testid="brand-wizard-save-draft" sx={{ bgcolor: 'action.selected', flexShrink: 0 }}>
             {t('partners.brandWizard.saveDraft')}
           </DuncitButton>
         ) : null}

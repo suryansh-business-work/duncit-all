@@ -9,7 +9,6 @@ import { toggleDayKey } from '@duncit/utils';
 import { DuncitButton } from '@/components/DuncitButton';
 import { PinnedActions } from '@/components/PinnedActions';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { DateTimePickerField } from '@/components/venue-availability/DateTimePickerField';
 import { dayKeyOf } from '@/components/venue-availability/availability-grid';
@@ -80,37 +79,35 @@ export function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly<Props>)
   };
 
   return (
-    <SurfaceCard gap={spacing.lg} testID="venue-leaves-card">
-      <SectionHeader title={t('partners.registerVenuePage.leavesAndHolidays')} />
-      <Text fontSize={12} color="$muted">
-        {t('partners.venueSetup.leavesIntro')}
-      </Text>
-      <DateTimePickerField
-        testID="venue-leaves-date"
-        label={t('partners.registerVenuePage.addALeaveDate')}
-        hint={t('partners.registerVenuePage.pickADateThenPressAdd')}
-        value={picked}
-        onChange={setPicked}
-        minDateTime={startOfDay(appNow())}
-      />
-      <XStack>
+    <YStack gap={spacing.cardGap} testID="venue-leaves-card">
+      <SurfaceCard gap={spacing.md} testID="venue-leaves-add-card">
+        <DateTimePickerField
+          testID="venue-leaves-date"
+          label={t('partners.registerVenuePage.addALeaveDate')}
+          hint={t('partners.registerVenuePage.pickADateThenPressAdd')}
+          value={picked}
+          onChange={setPicked}
+          minDateTime={startOfDay(appNow())}
+        />
         <DuncitButton
           testID="venue-leaves-add"
           label={t('partners.venueSetup.addLeave')}
           icon={<MaterialIcons name="add" size={18} color={ink} />}
           onPress={add}
           disabled={!pickedKey}
-          variant="outline"
+          variant="soft"
           tone="neutral"
-          size="sm"
+          size="lg"
+          fullWidth
         />
-      </XStack>
-      {dates.length === 0 ? (
-        <Text testID="venue-leaves-empty" fontSize={14} color="$muted">
-          {t('partners.registerVenuePage.noLeaveDatesYet')}
-        </Text>
-      ) : (
-        <YStack testID="venue-leaves-list">
+        {dates.length === 0 ? (
+          <Text testID="venue-leaves-empty" fontSize={14} color="$muted">
+            {t('partners.registerVenuePage.noLeaveDatesYet')}
+          </Text>
+        ) : null}
+      </SurfaceCard>
+      {dates.length > 0 ? (
+        <SurfaceCard paddingVertical={spacing.sm} testID="venue-leaves-list">
           {dates.map((date, index) => (
             <XStack
               key={date}
@@ -139,8 +136,8 @@ export function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly<Props>)
               </XStack>
             </XStack>
           ))}
-        </YStack>
-      )}
+        </SurfaceCard>
+      ) : null}
       <PinnedActions>
         {feedback ? (
           <Text
@@ -160,6 +157,6 @@ export function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly<Props>)
           loading={saving}
         />
       </PinnedActions>
-    </SurfaceCard>
+    </YStack>
   );
 }

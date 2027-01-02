@@ -94,6 +94,14 @@ describe('VenueSmartHome', () => {
     expect(screen.getByTestId('venue-smart-home-sales-trend')).toHaveTextContent(
       'Down 8% on yesterday',
     );
+    // A worse day draws no rising arrow; orders and average read name first.
+    expect(screen.UNSAFE_queryByProps({ name: 'trending-up' })).toBeNull();
+    expect(screen.getByTestId('venue-smart-home-sales-orders')).toHaveStyle({
+      flexDirection: 'column-reverse',
+    });
+    expect(screen.getByTestId('venue-smart-home-sales-total')).toHaveStyle({
+      flexDirection: 'column',
+    });
     expect(mockRequest).toHaveBeenCalledWith(
       VenueSmartHomeDocument,
       { venue_id: 'v1', sales: true, orders: true, tables: true, cameras: true },
@@ -107,6 +115,7 @@ describe('VenueSmartHome', () => {
     expect(await screen.findByTestId('venue-smart-home-sales-trend')).toHaveTextContent(
       'Up 12% on yesterday',
     );
+    expect(screen.UNSAFE_getByProps({ name: 'trending-up' })).toBeTruthy();
   });
 
   it('lists what needs doing, and opens the orders and the tables from it', async () => {

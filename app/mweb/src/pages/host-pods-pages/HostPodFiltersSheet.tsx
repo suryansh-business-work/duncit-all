@@ -33,7 +33,7 @@ function ChipGroup<T extends string>({
 }>) {
   return (
     <Stack spacing={1} role="radiogroup" aria-label={title}>
-      <Typography sx={{ fontSize: 13, fontWeight: 600, letterSpacing: 0.6, textTransform: 'uppercase', color: 'text.secondary' }}>
+      <Typography sx={{ fontSize: 14, fontWeight: 600 }}>
         {title}
       </Typography>
       <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }}>

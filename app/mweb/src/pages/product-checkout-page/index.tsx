@@ -2,9 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useWatch } from 'react-hook-form';
 import { Box, Skeleton, Stack } from '@mui/material';
-import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import { useCart } from '../../components/cart/CartContext';
-import EmptyState from '../../components/EmptyState';
 import PageHeader from '../../components/PageHeader';
 import { RISE_IN_SX } from '../../components/motion/riseChildren';
 import GrievanceContact from '../../components/booking-terms/GrievanceContact';
@@ -15,6 +13,7 @@ import GatewayChip from '../checkout-page/GatewayChip';
 import PaymentDetailsCard from '../checkout-page/PaymentDetailsCard';
 import ProcessingBackdrop from '../checkout-page/ProcessingBackdrop';
 import SavedAddressPicker from '../checkout-page/SavedAddressPicker';
+import ProductCheckoutEmpty from './ProductCheckoutEmpty';
 import ProductDetailDialog from '../pod-details-page/ProductDetailDialog';
 import { useCheckoutSession } from '../checkout-page/useCheckoutSession';
 import { DELIVERY_QUOTE_BLOCK_KEYS, canOrderAll, settleBill } from '@duncit/utils';
@@ -92,15 +91,7 @@ export default function ProductCheckoutPage() {
   }
 
   if (lines.length === 0) {
-    return (
-      <EmptyState
-        testId="product-checkout-empty"
-        icon={<ShoppingBagOutlinedIcon />}
-        title={t('mweb.checkout.nothingToCheckout')}
-        actionLabel={t('mweb.checkout.backToCart')}
-        onAction={() => navigate('/cart')}
-      />
-    );
+    return <ProductCheckoutEmpty onBack={() => navigate(-1)} onCart={() => navigate('/cart')} />;
   }
   if (session.financeLoading || !breakup) return <ProductCheckoutSkeleton />;
 

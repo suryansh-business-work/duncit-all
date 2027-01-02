@@ -70,6 +70,7 @@ describe('Close shift', () => {
 
   it('shows the takings by method and what the drawer should hold', async () => {
     const takings = await open();
+    expect(within(takings).getByText('Shift summary')).toBeTruthy();
     expect(within(takings).getByText('4 paid bills')).toBeTruthy();
     expect(within(takings).getByText('₹1,500')).toBeTruthy();
     expect(within(takings).getByText('₹800')).toBeTruthy();

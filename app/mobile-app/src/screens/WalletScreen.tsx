@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { MaterialIcons } from '@expo/vector-icons';
-import { Spinner, Text, XStack } from 'tamagui';
+import { Spinner, Text } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import { walletHoldView } from '@duncit/utils';
 
 import { RiseStack } from '@/animations/RiseStack';
 import { RollingNumber } from '@/animations/RollingNumber';
-import { DuncitButton } from '@/components/DuncitButton';
+import { RowCard } from '@/components/checkout/RowCard';
+import { SummaryNavRow } from '@/components/checkout/SummaryNavRow';
 import { StackScreen } from '@/components/StackScreen';
 import { PAGE_CONTENT } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -18,7 +18,6 @@ import { WithdrawDialog } from '@/components/wallet/WithdrawDialog';
 import { WalletHoldCard } from '@/components/wallet/WalletHoldCard';
 import { fmtDate, TxnRow, WalletSection, WithdrawalRow } from '@/components/wallet/WalletRows';
 import { useLedgerFormat } from '@/hooks/useLedgerFormat';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useWallet } from '@/hooks/useWallet';
 import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -35,7 +34,6 @@ export function WalletScreen() {
   const { wallet, transactions, withdrawals, isLoading, refetch } = useWallet();
   const [open, setOpen] = useState(false);
   const [statementOpen, setStatementOpen] = useState(false);
-  const { color: ink } = useThemeColors();
   const loadingRegion = useLoadingRegion();
   const symbol = wallet?.currency_symbol ?? '₹';
   const balance = wallet?.balance ?? 0;
@@ -91,16 +89,6 @@ export function WalletScreen() {
               disabled={!eligible || balance <= 0}
               onPress={() => setOpen(true)}
             />
-            <XStack marginTop={8}>
-              <DuncitButton
-                testID="wallet-statement"
-                label={t('withdraw.statement.title')}
-                variant="outline"
-                tone="neutral"
-                icon={<MaterialIcons name="download" size={18} color={ink} />}
-                onPress={() => setStatementOpen(true)}
-              />
-            </XStack>
           </SurfaceCard>
 
           {wallet ? (
@@ -110,6 +98,15 @@ export function WalletScreen() {
               view={walletHoldView(wallet, ledgerFormat)}
             />
           ) : null}
+
+          <RowCard>
+            <SummaryNavRow
+              testID="wallet-statement"
+              icon="download"
+              title={t('withdraw.statement.title')}
+              onPress={() => setStatementOpen(true)}
+            />
+          </RowCard>
 
           {wallet ? (
             <PayoutCycleCard

@@ -180,11 +180,13 @@ describe('Orders board lists', () => {
     expect(screen.queryByText('Guest QR order. Move it on the food orders screen.')).toBeNull();
   });
 
-  it("shows the whole order's note above its dishes", async () => {
+  it("shows the whole order's note under its dishes", async () => {
     boards([ticket({ note: 'Serve everything together' }), ticket({ id: 'k2' })]);
     show();
     const note = await screen.findByTestId('order-note-k1');
-    expect(within(note).getByText('Serve everything together')).toBeTruthy();
+    expect(within(note).getByText('Note: Serve everything together')).toBeTruthy();
+    const parts = screen.getAllByTestId(/^order-(line|note)-k1/).map((part) => part.props.testID);
+    expect(parts.at(-1)).toBe('order-note-k1');
     expect(screen.getByLabelText('Note: Serve everything together')).toBeTruthy();
     expect(screen.queryByTestId('order-note-k2')).toBeNull();
   });
@@ -194,6 +196,7 @@ describe('Orders board lists', () => {
     show();
     expect(await screen.findByText('QR order')).toBeTruthy();
     expect(screen.getByText('Guest QR order. Move it on the food orders screen.')).toBeTruthy();
+    expect(screen.getByTestId('order-qr-note-q1')).toBeTruthy();
     expect(screen.getByText('F-104 · Waiting 8m')).toBeTruthy();
     expect(screen.queryByTestId('order-move-q1')).toBeNull();
   });

@@ -20,7 +20,7 @@ interface Props {
 /**
  * One pod of the club as its own card: its name, when and where it runs, where
  * it sits in the booking cycle (the same status vocabulary the Partners console
- * chips), who is in, and the row's actions behind its ⋮.
+ * chips), who is in, who hosts it, and the row's actions behind its ⋮.
  */
 export default function ClubPodRow({
   pod,
@@ -39,6 +39,8 @@ export default function ClubPodRow({
     ? [pod.attendance.attended_seats, pod.attendance.booked_seats].join(' / ')
     : t('mweb.studioPods.attendedNone');
   const price = podPriceLabel(pod, currency, t('mweb.podDetails.free'));
+  const spots = [pod.seats_taken, pod.no_of_spots].join(' / ');
+  const hosts = pod.host_names.filter(Boolean).join(', ') || t('mweb.studioPods.hostsNone');
 
   return (
     <Card data-testid={`club-pod-row-${pod.id}`} sx={{ px: 2, py: 1.5 }}>
@@ -71,12 +73,14 @@ export default function ClubPodRow({
         </Stack>
         <StatStrip
           stats={[
-            { testId: `club-pod-row-${pod.id}-attendees`, label: t('mweb.studioPods.attendees'), value: String(pod.pod_attendees.length) },
-            { testId: `club-pod-row-${pod.id}-spots`, label: t('mweb.studioPods.spots'), value: String(pod.no_of_spots) },
+            { testId: `club-pod-row-${pod.id}-spots`, label: t('mweb.studioPods.spots'), value: spots },
             { testId: `club-pod-row-${pod.id}-attended`, label: t('mweb.studioPods.attended'), value: attended },
             { testId: `club-pod-row-${pod.id}-ticket`, label: t('mweb.studioPods.ticket'), value: price },
           ]}
         />
+        <Typography data-testid={`club-pod-row-${pod.id}-hosts`} variant="caption" sx={{ color: 'text.secondary' }}>
+          {t('mweb.studioPods.hosts')}: {hosts}
+        </Typography>
       </Stack>
     </Card>
   );

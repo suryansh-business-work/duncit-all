@@ -38,6 +38,7 @@ describe('VenueRequestReach', () => {
   it('reads the venue’s contact only when asked, then shows it', async () => {
     loadRoom.mockResolvedValue({ data: { venueChatRoom: { host: {}, venue: {} } } });
     renderReach();
+    expect(screen.getByTestId('venue-request-contact-p1')).toHaveTextContent('Call Venue');
     expect(screen.queryByTestId('contact-sheet')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('venue-request-contact-p1'));
     expect(await screen.findByTestId('contact-sheet')).toBeInTheDocument();

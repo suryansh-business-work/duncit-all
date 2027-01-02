@@ -18,7 +18,8 @@ import { radii } from '@duncit/auth-tokens';
  */
 export default function AdminClubRowCard({ club }: Readonly<{ club: AdminClubRow }>) {
   const { t } = useTranslation();
-  const where = [club.category, club.locality].filter(Boolean).join(' · ');
+  const category = [club.super_category, club.category].filter(Boolean).join(' › ');
+  const where = [category, club.locality].filter(Boolean).join(' · ');
   const clubPath = `/clubs/${club.id}`;
 
   return (
@@ -29,7 +30,7 @@ export default function AdminClubRowCard({ club }: Readonly<{ club: AdminClubRow
             variant="rounded"
             src={club.cover_image_url ?? undefined}
             alt={club.club_name}
-            sx={{ width: 56, height: 56, borderRadius: `${radii.xs}px`, bgcolor: 'action.hover', color: 'secondary.main' }}
+            sx={{ width: 72, height: 72, borderRadius: `${radii.xs}px`, bgcolor: 'action.hover', color: 'secondary.main' }}
           >
             <GroupsRoundedIcon />
           </Avatar>
@@ -63,7 +64,7 @@ export default function AdminClubRowCard({ club }: Readonly<{ club: AdminClubRow
           component={RouterLink}
           to={`${clubPath}/pods`}
           variant="contained"
-          size="small"
+          size="large"
           fullWidth
           startIcon={<EventNoteRoundedIcon />}
         >
@@ -75,7 +76,6 @@ export default function AdminClubRowCard({ club }: Readonly<{ club: AdminClubRow
             component={RouterLink}
             to={`${clubPath}/edit`}
             variant="outlined"
-            size="small"
             startIcon={<EditRoundedIcon />}
             sx={{ flex: 1 }}
           >
@@ -86,7 +86,6 @@ export default function AdminClubRowCard({ club }: Readonly<{ club: AdminClubRow
             component={RouterLink}
             to={`${clubPath}/hosts`}
             variant="outlined"
-            size="small"
             startIcon={<PeopleAltRoundedIcon />}
             sx={{ flex: 1 }}
           >

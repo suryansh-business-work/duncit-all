@@ -83,7 +83,7 @@ export function BrandListScreen() {
             error={desk.error}
             isEmpty={desk.rows.length === 0}
             emptyTitle={t('partners.ecommBrandPage.noBrandsYetCreateYourFirst')}
-            emptyIcon="storefront"
+            emptyIcon="sell"
             onRetry={desk.reload}
             testID="brand-list"
           >

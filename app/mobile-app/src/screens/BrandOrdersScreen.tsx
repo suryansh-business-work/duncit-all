@@ -55,7 +55,7 @@ export function BrandOrdersScreen() {
     body = (
       <EmptyState
         testID="brand-orders-empty"
-        icon="local-shipping"
+        icon="receipt-long"
         title={t(desk.filtered ? 'mweb.brandOrders.emptyFiltered' : 'mweb.brandOrders.empty')}
       />
     );

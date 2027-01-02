@@ -32,6 +32,9 @@ interface Props {
   rentalDepositRefundable?: boolean;
 }
 
+/** A soft, ink-coloured action: the downloads and the way home. */
+const SOFT_SX = { bgcolor: 'action.hover' } as const;
+
 /** The confirmation after a paid checkout — or a free pod's instant join: a
  * calm success mark, the receipt (paid only), the booked pod, the ticket, and
  * what to do next. Native twin: checkout/CheckoutSuccess. */
@@ -107,22 +110,26 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
         >
           <PaymentLottie variant="success" size={64} brand />
         </Box>
-        <TwoToneHeading
-          lead={payment ? t('mweb.checkout.successTitle') : t('mweb.checkout.freeJoinTitle')}
-          trail={t('mweb.checkout.successOverline')}
-          stacked
-          align="center"
-        />
+        <Box>
+          <Typography variant="body2" data-testid="success-overline" sx={{ color: 'text.secondary' }}>
+            {t('mweb.checkout.successOverline')}
+          </Typography>
+          <TwoToneHeading lead={payment ? t('mweb.checkout.successTitle') : t('mweb.checkout.freeJoinTitle')} align="center" />
+        </Box>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           {payment ? t('mweb.checkout.successSubtitle') : t('mweb.checkout.freeJoinSubtitle')}
         </Typography>
         {payment && <SuccessReceiptCard payment={payment} />}
         {payment && <RentalSuccessCard lines={payment.rental_lines} currency={payment.currency_symbol} depositRefundable={rentalDepositRefundable} />}
+        {venueNote && (
+          <Alert severity="info" data-testid="success-venue-note" sx={{ textAlign: 'left' }}>
+            {venueNote}
+          </Alert>
+        )}
         {pod && (
           <SuccessPodCard
             title={pod.pod_title}
             when={formatDateTime(pod.pod_date_time)}
-            venueNote={venueNote}
             appleWalletUrl={wallet.apple_pass_url}
             googleWalletUrl={wallet.google_save_url}
           />
@@ -133,7 +140,8 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
             <DuncitButton
               fullWidth
               size="large"
-              variant="contained"
+              color="inherit"
+              sx={SOFT_SX}
               startIcon={<DownloadIcon />}
               onClick={downloadTicket}
               disabled={ticketLoading}
@@ -147,7 +155,8 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
             <DuncitButton
               fullWidth
               size="large"
-              variant="outlined"
+              color="inherit"
+              sx={SOFT_SX}
               startIcon={<DownloadIcon />}
               onClick={downloadInvoice}
               disabled={!payment.invoice_no || invoiceLoading}
@@ -158,10 +167,9 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
           )}
           <PinnedBottomBar testId="success-nav">
             <DuncitButton
-              fullWidth
-              variant="outlined"
+              color="inherit"
               onClick={onHome}
-              sx={{ minHeight: 48 }}
+              sx={{ ...SOFT_SX, minHeight: 48, flexShrink: 0 }}
               data-testid="success-home"
             >
               {t('mweb.checkout.home')}

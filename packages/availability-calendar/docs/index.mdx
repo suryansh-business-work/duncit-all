@@ -846,8 +846,8 @@ host, and the capacity ("11 paid guests + you").
 Once both sides agreed, `VenueBookingOffer.agreement` and `Pod.my_venue_agreement` carry the
 reader's side of the contract (`VENUE_AGREEMENT_FIELDS`). `VenueAgreementCard` draws it: ✓ Host
 agreed ✓ Venue agreed, the venue cost, the ticket, the paid guests, the cutoff and the go-ahead rule,
-the private payout, where it stands (`agreementStateKey`) and **View contract (PDF)** — the signed
-`pdf_url` in a new tab (`rel="noopener noreferrer"`). `OfferChatCard` puts it under the accept
+the private payout, where it stands (`agreementStateKey`) and **View contract (PDF)**, the card's full-width
+primary button, opening the signed `pdf_url` in a new tab (`rel="noopener noreferrer"`). `OfferChatCard` puts it under the accept
 that closed the bargain; mWeb's pending card and pod page, and the Partners request page, show it
 too. The PDF, email and WhatsApp are the server's.
 
@@ -894,6 +894,10 @@ import { PricingInclusionFields, PricingInclusionForm } from '@duncit/availabili
 
 The Finance portal does not depend on this package: its Default Deductions card draws the same
 two switches from the same `@duncit/utils` metadata and `@duncit/forms` schema.
+
+## Layout
+
+The calendar's hint sits under the month navigator, above the grid. In the fees form the deposit comes after the other fees. Type & Capacity draws the venue type in a card and the spaces as their own list card below it.
 
 ## Localization
 

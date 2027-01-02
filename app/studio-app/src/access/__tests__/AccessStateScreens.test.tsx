@@ -23,6 +23,7 @@ it('shows a loading state while the account is checked', () => {
   expect(screen.getByTestId('studio-gate-checking')).toBeTruthy();
   expect(screen.getByText('Checking your account…')).toBeTruthy();
   expect(screen.getByLabelText('Loading…')).toBeTruthy();
+  expect(screen.UNSAFE_getByProps({ name: 'hourglass-top' })).toBeTruthy();
 });
 
 it('announces a failed check as an alert and retries or signs out', () => {

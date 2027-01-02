@@ -61,6 +61,13 @@ describe('VenueCalendar', () => {
     expect(screen.getByText('Calendar')).toBeInTheDocument();
   });
 
+  it('says how to use the month before drawing it', () => {
+    mount();
+    const hint = screen.getByTestId('venue-calendar-hint');
+    const firstDay = screen.getByTestId('availability-day-2026-12-01');
+    expect(hint.compareDocumentPosition(firstDay)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it('marks no date blocked while the saved pricing has not arrived', () => {
     h.pricing = null;
     mount();

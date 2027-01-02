@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
-import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
+import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { CheckoutReceiptCard, type ReceiptPayment } from './CheckoutReceiptCard';
 import { RentalSuccessCard } from './RentalSuccessCard';
 import { ConfirmationPodCard } from '@/components/checkout/ConfirmationPodCard';
@@ -11,7 +11,6 @@ import { TwoToneHeading } from '@/components/TwoToneHeading';
 import { DrawnTick } from '@/animations/DrawnTick';
 import { refreshCoinBalance } from '@/hooks/useCoins';
 import { useTranslation } from '@/hooks/useTranslation';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import type { CheckoutPod } from '@/hooks/useCheckout';
 import { formatMoney } from '@/utils/checkout-math';
 import { toErrorMessage } from '@/utils/errors';
@@ -47,7 +46,6 @@ export function CheckoutSuccess({
   rentalDepositRefundable = true,
 }: Readonly<CheckoutSuccessProps>) {
   const { t } = useTranslation();
-  const { muted } = useThemeColors();
   const profileAction = profileLabel ?? t('mweb.checkout.myBookings');
   const invoiceLabel = t('mweb.checkout.downloadInvoice');
   // Nothing paid, no invoice in the file — the button says so.
@@ -102,28 +100,32 @@ export function CheckoutSuccess({
       >
         <DrawnTick size={64} label={t('mweb.paymentLottie.paymentSuccessful')} />
       </YStack>
-      <TwoToneHeading
-        lead={payment ? t('mweb.checkout.successTitle') : t('mweb.checkout.freeJoinTitle')}
-        trail={t('mweb.checkout.successOverline')}
-        stacked
-        align="center"
-      />
+      <YStack alignItems="center">
+        <Text testID="success-overline" fontSize={14} color="$muted" textAlign="center">
+          {t('mweb.checkout.successOverline')}
+        </Text>
+        <TwoToneHeading
+          lead={payment ? t('mweb.checkout.successTitle') : t('mweb.checkout.freeJoinTitle')}
+          align="center"
+        />
+      </YStack>
       <Text fontSize={14} color="$muted" textAlign="center">
         {payment ? t('mweb.checkout.successSubtitle') : t('mweb.checkout.freeJoinSubtitle')}
       </Text>
       {payment ? <CheckoutReceiptCard payment={payment} /> : null}
       <RentalSuccessCard payment={payment} depositRefundable={rentalDepositRefundable} />
-      {pod ? <ConfirmationPodCard pod={pod} /> : null}
       {payment && venueTotal > 0 ? (
-        <XStack testID="success-venue-note" alignItems="center" gap={8} alignSelf="stretch">
-          <MaterialIcons name="storefront" size={16} color={muted} />
-          <Text fontSize={12} color="$muted" flex={1}>
-            {t('mweb.checkout.venueChargesPaid', {
+        <YStack alignSelf="stretch">
+          <NoticeCard
+            testID="success-venue-note"
+            tone="note"
+            title={t('mweb.checkout.venueChargesPaid', {
               vars: { amount: formatMoney(payment.currency_symbol, venueTotal) },
             })}
-          </Text>
-        </XStack>
+          />
+        </YStack>
       ) : null}
+      {pod ? <ConfirmationPodCard pod={pod} /> : null}
 
       {error ? (
         <Text role="alert" testID="invoice-error" fontSize={13} color="$danger">
@@ -139,7 +141,6 @@ export function CheckoutSuccess({
           onPress={() => fireAndForget(downloadTicket())}
           label={ticketLabel}
           iconName="confirmation-number"
-          variant="filled"
         />
       ) : null}
 
@@ -151,7 +152,6 @@ export function CheckoutSuccess({
           onPress={() => fireAndForget(download())}
           label={invoiceLabel}
           iconName="download"
-          variant="outlined"
         />
       ) : null}
 

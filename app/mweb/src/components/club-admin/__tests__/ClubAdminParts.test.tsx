@@ -63,6 +63,12 @@ describe('PillChips', () => {
     expect(onChange).toHaveBeenCalledWith('b');
   });
 
+  it('fills the picked chip with the primary colour and the rest softly, never outlined', () => {
+    render(<PillChips label="Pick" options={options} value="a" onChange={vi.fn()} />);
+    expect(screen.getByTestId('pill-chips-a')).toHaveClass('MuiChip-filled', 'MuiChip-colorPrimary');
+    expect(screen.getByTestId('pill-chips-b')).toHaveClass('MuiChip-filled', 'MuiChip-colorDefault');
+  });
+
   it('can hide the visible heading and still name the group', () => {
     render(<PillChips label="Pick" options={options} value="a" onChange={vi.fn()} showLabel={false} />);
     expect(screen.queryByText('Pick')).not.toBeInTheDocument();

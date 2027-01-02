@@ -35,7 +35,7 @@ export const ACCOUNT_ROWS: readonly { route: AccountRoute; labelKey: string; ico
  */
 export function AccountTab() {
   const { t } = useStudioCopy();
-  const { muted } = useThemeColors();
+  const { muted, danger } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const me = useMe().data?.me;
   const logout = useLogout();
@@ -86,6 +86,7 @@ export function AccountTab() {
         label={t('studioApp.account.signOut')}
         variant="outline"
         tone="danger"
+        icon={<MaterialIcons name="logout" size={20} color={danger} />}
         onPress={() => fireAndForget(logout())}
       />
       <Text testID="studio-account-version" fontSize={12} color="$muted" textAlign="center">

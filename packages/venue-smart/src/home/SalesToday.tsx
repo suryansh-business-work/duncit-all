@@ -1,4 +1,5 @@
 import { Stack, Typography } from '@mui/material';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import { venueAverageOrder, venueSalesTrend } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
 import { useCurrencySymbol } from '../common/useCurrencySymbol';
@@ -20,7 +21,8 @@ export default function SalesToday({ sales }: Readonly<{ sales: TodaySales }>) {
         <Figure testId="venue-smart-home-sales-orders" label={t('venueSmart.home.orders')} value={sales.paid_orders} />
         <Figure testId="venue-smart-home-sales-average" label={t('venueSmartCameras.insights.sales.average')} value={venueAverageOrder(t, sales, inRupees)} />
       </Stack>
-      <Typography variant="body2" sx={[{ color: 'text.secondary' }, trendSx(sales.vs_previous_pct)]} data-testid="venue-smart-home-sales-trend">
+      <Typography variant="body2" sx={[{ color: 'text.secondary', display: 'flex', alignItems: 'center', gap: 1 }, trendSx(sales.vs_previous_pct)]} data-testid="venue-smart-home-sales-trend">
+        {(sales.vs_previous_pct ?? 0) > 0 ? <TrendingUpIcon aria-hidden fontSize="small" /> : null}
         {venueSalesTrend(t, sales.vs_previous_pct, 'yesterday')}
       </Typography>
     </HomeCard>

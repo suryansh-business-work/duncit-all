@@ -29,8 +29,8 @@ interface Props {
 }
 
 /** Dynamic document list: each row pairs a document type with a PDF upload.
- * The GSTIN / PAN proof documents are not in that list — each is uploaded
- * beside its switch, and only while the switch is on. */
+ * GSTIN and PAN follow it; their proof documents are not in the list — each is
+ * uploaded beside its switch, and only while the switch is on. */
 export default function DocumentsSection({ form, config, mode, lockedDocCount = 0 }: Readonly<Props>) {
   const { t } = useTranslation();
   const { control, setValue, watch, formState } = form;
@@ -62,35 +62,6 @@ export default function DocumentsSection({ form, config, mode, lockedDocCount = 
 
   return (
     <Stack spacing={2}>
-      <TaxIdField
-        form={form}
-        toggleName="has_gstin"
-        name="gstin"
-        label="GSTIN"
-        toggleLabel={t('partners.registerVenuePage.hasGstin')}
-        toggleHint={t('partners.registerVenuePage.hasGstinHint')}
-        hint={t('partners.registerVenuePage.hints.gstin')}
-        locked={approvedEdit}
-        lockedHint={t('partners.registerVenuePage.lockedAfterApproval')}
-        onToggleOff={dropTaxDocument('has_gstin')}
-      >
-        {taxDocument('has_gstin')}
-      </TaxIdField>
-      <VenueTaxFields control={control} t={t} hasGstin={watch('has_gstin')} rates={config.tax_rates} />
-      <TaxIdField
-        form={form}
-        toggleName="has_pan"
-        name="pan"
-        label="PAN"
-        toggleLabel={t('partners.registerVenuePage.hasPan')}
-        toggleHint={t('partners.registerVenuePage.hasPanHint')}
-        hint={t('partners.registerVenuePage.hints.pan')}
-        locked={approvedEdit}
-        lockedHint={t('partners.registerVenuePage.lockedAfterApproval')}
-        onToggleOff={dropTaxDocument('has_pan')}
-      >
-        {taxDocument('has_pan')}
-      </TaxIdField>
       <Box>
         <Typography variant="subtitle2" sx={{
           fontWeight: 800
@@ -183,6 +154,35 @@ export default function DocumentsSection({ form, config, mode, lockedDocCount = 
           {t('partners.registerVenuePage.allDocumentTypesAdded')}
         </FormHelperText>
       )}
+      <TaxIdField
+        form={form}
+        toggleName="has_gstin"
+        name="gstin"
+        label="GSTIN"
+        toggleLabel={t('partners.registerVenuePage.hasGstin')}
+        toggleHint={t('partners.registerVenuePage.hasGstinHint')}
+        hint={t('partners.registerVenuePage.hints.gstin')}
+        locked={approvedEdit}
+        lockedHint={t('partners.registerVenuePage.lockedAfterApproval')}
+        onToggleOff={dropTaxDocument('has_gstin')}
+      >
+        {taxDocument('has_gstin')}
+      </TaxIdField>
+      <VenueTaxFields control={control} t={t} hasGstin={watch('has_gstin')} rates={config.tax_rates} />
+      <TaxIdField
+        form={form}
+        toggleName="has_pan"
+        name="pan"
+        label="PAN"
+        toggleLabel={t('partners.registerVenuePage.hasPan')}
+        toggleHint={t('partners.registerVenuePage.hasPanHint')}
+        hint={t('partners.registerVenuePage.hints.pan')}
+        locked={approvedEdit}
+        lockedHint={t('partners.registerVenuePage.lockedAfterApproval')}
+        onToggleOff={dropTaxDocument('has_pan')}
+      >
+        {taxDocument('has_pan')}
+      </TaxIdField>
       <MediaPickerDialog
         open={picker.isOpen}
         onClose={picker.close}

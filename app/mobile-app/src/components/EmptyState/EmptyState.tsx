@@ -20,6 +20,8 @@ interface Props {
   actionLabel?: string;
   onAction?: () => void;
   actionTestID?: string;
+  /** Optional glyph before the CTA's label. */
+  actionIcon?: IconName;
 }
 
 /**
@@ -35,8 +37,9 @@ export function EmptyState({
   actionLabel,
   onAction,
   actionTestID,
+  actionIcon,
 }: Readonly<Props>) {
-  const { primary } = useThemeColors();
+  const { primary, onPrimary } = useThemeColors();
   return (
     <SurfaceCard testID={testID} gap={12} paddingVertical={24} paddingHorizontal={16}>
       <YStack
@@ -74,6 +77,9 @@ export function EmptyState({
           testID={actionTestID}
           label={actionLabel}
           onPress={onAction}
+          icon={
+            actionIcon ? <MaterialIcons name={actionIcon} size={20} color={onPrimary} /> : undefined
+          }
           size="lg"
           fullWidth
         />

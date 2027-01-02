@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Skeleton, Stack } from '@mui/material';
 import LocalShippingRoundedIcon from '@mui/icons-material/LocalShippingRounded';
+import ReceiptLongRoundedIcon from '@mui/icons-material/ReceiptLongRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { brandOrdersPageCount, brandOrdersTableQuery, parseApiError } from '@duncit/utils';
 import EmptyState from '../../components/EmptyState';
@@ -75,7 +76,7 @@ export default function BrandOrdersPage() {
     body = (
       <EmptyState
         testId="brand-orders-empty"
-        icon={<LocalShippingRoundedIcon />}
+        icon={<ReceiptLongRoundedIcon />}
         title={t(filtered ? 'mweb.brandOrders.emptyFiltered' : 'mweb.brandOrders.empty')}
       />
     );

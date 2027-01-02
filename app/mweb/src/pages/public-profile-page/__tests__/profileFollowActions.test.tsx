@@ -8,8 +8,8 @@ import { ANSWER_FOLLOW_REQUEST, CANCEL_FOLLOW_REQUEST, FOLLOW_USER, REJECT_FOLLO
 const h = vi.hoisted(() => ({ useMutation: vi.fn() }));
 vi.mock('@apollo/client/react', async (orig) => ({ ...(await orig<object>()), useMutation: h.useMutation }));
 vi.mock('../../../components/FollowButton', () => ({
-  default: (p: { status: string; followsViewer?: boolean | null; loading?: boolean; disabled?: boolean; onToggle: () => void }) => (
-    <button data-testid="follow" data-status={p.status} data-follows-viewer={String(p.followsViewer)} data-loading={String(Boolean(p.loading))} disabled={p.disabled} onClick={p.onToggle} />
+  default: (p: { status: string; followsViewer?: boolean | null; loading?: boolean; disabled?: boolean; fullWidth?: boolean; onToggle: () => void }) => (
+    <button data-testid="follow" data-full-width={String(Boolean(p.fullWidth))} data-status={p.status} data-follows-viewer={String(p.followsViewer)} data-loading={String(Boolean(p.loading))} disabled={p.disabled} onClick={p.onToggle} />
   ),
 }));
 
@@ -38,6 +38,11 @@ const mount = (profile: object, overrides: Partial<ReturnType<typeof fns>> = {},
 beforeEach(() => vi.clearAllMocks());
 
 describe('ProfileFollowActions', () => {
+  it('draws the follow button across the profile card', () => {
+    mount({});
+    expect(screen.getByTestId('follow')).toHaveAttribute('data-full-width', 'true');
+  });
+
   it('follows a stranger and re-reads the profile', async () => {
     const m = mount({});
     expect(screen.getByTestId('follow')).toHaveAttribute('data-status', 'NONE');

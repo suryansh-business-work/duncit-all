@@ -5,7 +5,7 @@ import { Alert, Stack } from '@mui/material';
 import EventNoteRoundedIcon from '@mui/icons-material/EventNoteRounded';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { DuncitButton } from '@duncit/buttons';
-import { CLUB_ADMIN_POD_LOOKUPS, CLUB_ADMIN_PODS_TABLE } from '@duncit/pod-form';
+import { CLUB_ADMIN_POD_LOOKUPS } from '@duncit/pod-form';
 import { useRequestPodChange } from '@duncit/pod-change-requests';
 import { useDebouncedValue } from '@duncit/ui';
 import type { PodRowStatusFilter } from '@duncit/utils';
@@ -18,6 +18,7 @@ import ClubPodActivityDialog from './ClubPodActivityDialog';
 import ClubPodRow from './ClubPodRow';
 import ClubPodsFilters from './ClubPodsFilters';
 import CreatePodLauncher from './CreatePodLauncher';
+import { MWEB_CLUB_ADMIN_PODS_TABLE } from './queries';
 import { useDeletePod } from './useDeletePod';
 import type { ClubAdminPodRow } from './types';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -55,7 +56,7 @@ export default function ClubPodsPage() {
     [clubId, status, term],
   );
   const list = usePagedRows<ClubAdminPodRow>({
-    document: CLUB_ADMIN_PODS_TABLE,
+    document: MWEB_CLUB_ADMIN_PODS_TABLE,
     field: 'clubAdminPodsTable',
     variables,
   });
@@ -78,13 +79,15 @@ export default function ClubPodsPage() {
       />
       {/* The club's WhatsApp automation — beside its pods, as on the Partners console. */}
       <DuncitButton
-        variant="outlined"
-        size="small"
+        variant="text"
+        color="inherit"
+        size="large"
+        fullWidth
         startIcon={<WhatsAppIcon />}
         component={RouterLink}
         to={`/clubs/${clubId}/whatsapp`}
         data-testid="club-pods-whatsapp"
-        sx={{ alignSelf: 'flex-start' }}
+        sx={{ bgcolor: 'action.hover' }}
       >
         {t('directory.clubs.tabWhatsapp')}
       </DuncitButton>

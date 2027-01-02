@@ -88,14 +88,6 @@ export function BrandDetailsScreen() {
                 <BrandStatusChips brand={brand} request={null} />
               </SurfaceCard>
               <SettingsGroup>
-                <SettingsRow
-                  icon="edit"
-                  title={t(
-                    locked ? 'partners.brandDetails.viewSetup' : 'partners.brandDetails.editSetup',
-                  )}
-                  testID="brand-details-setup"
-                  onPress={() => open('setup')}
-                />
                 {approved ? (
                   <SettingsRow
                     icon="inventory-2"
@@ -109,6 +101,14 @@ export function BrandDetailsScreen() {
                   title={t('partners.brandDetails.tabWarehouses')}
                   testID="brand-details-warehouses"
                   onPress={() => open('settings')}
+                />
+                <SettingsRow
+                  icon="edit"
+                  title={t(
+                    locked ? 'partners.brandDetails.viewSetup' : 'partners.brandDetails.editSetup',
+                  )}
+                  testID="brand-details-setup"
+                  onPress={() => open('setup')}
                 />
               </SettingsGroup>
               <PillTabs

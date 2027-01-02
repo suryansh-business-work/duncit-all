@@ -50,6 +50,7 @@ export default function CartTab() {
         testId="cart-empty"
         icon={<ShoppingCartOutlinedIcon />}
         title={t('mweb.cart.empty')}
+        hint={t('mweb.cart.emptyBody')}
         actionLabel={t('mweb.cart.exploreShop')}
         onAction={() => navigate('/shop')}
       />
@@ -82,7 +83,6 @@ export default function CartTab() {
       </Card>
       <DuncitButton
         variant="text"
-        color="error"
         onClick={clearAll}
         sx={{ alignSelf: 'center' }}
         data-testid="cart-clear"

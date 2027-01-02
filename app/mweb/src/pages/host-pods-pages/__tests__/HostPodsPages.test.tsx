@@ -168,6 +168,10 @@ describe('Your Pods', () => {
     const empty = await screen.findByTestId('host-your-pods-empty');
     // The empty card is the one way to create: the button above the tabs steps aside.
     expect(screen.queryByTestId('host-your-pods-create')).not.toBeInTheDocument();
+    // Nothing to search or count, so neither is drawn; the CTA carries its plus.
+    expect(screen.queryByTestId('studio-search')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('host-your-pods-total')).not.toBeInTheDocument();
+    expect(within(empty).getByTestId('AddIcon')).toBeInTheDocument();
     fireEvent.click(within(empty).getByRole('button'));
     expect(screen.getAllByTestId('where').at(-1)).toHaveTextContent('/create-pod');
   });

@@ -15,7 +15,7 @@ export function TypeCapacitySections(setup: Readonly<LoadedSetup>) {
   const { form, status, locked, onSave } = typeForm;
 
   return (
-    <YStack gap={spacing.cardGap}>
+    <YStack gap={spacing.sectionGap}>
       <VenueTypeCard config={setup.config} typeForm={typeForm} />
       <SpacesCard
         {...setup}

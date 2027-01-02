@@ -1,33 +1,23 @@
-import { InputAdornment, TextField } from '@mui/material';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import SearchPillField from '../pod-list/SearchPillField';
 
 interface Props {
   value: string;
   onChange: (value: string) => void;
+  /** The Partner table's own search placeholder — also the box's accessible name. */
   label: string;
   testId: string;
 }
 
-/** The table's search box. Native twin: brand-studio/DeskSearch. */
+/** The search pill above a Brand Studio list. Native twin: brand-studio/DeskSearch. */
 export default function DeskSearch({ value, onChange, label, testId }: Readonly<Props>) {
   return (
-    <TextField
-      type="search"
-      size="small"
-      fullWidth
-      label={label}
+    <SearchPillField
       value={value}
-      onChange={(e) => onChange(e.target.value)}
-      slotProps={{
-        htmlInput: { 'data-testid': testId },
-        input: {
-          startAdornment: (
-            <InputAdornment position="start">
-              <SearchRoundedIcon fontSize="small" />
-            </InputAdornment>
-          ),
-        },
-      }}
+      onChange={onChange}
+      placeholder={label}
+      ariaLabel={label}
+      enterKeyHint="search"
+      inputTestId={testId}
     />
   );
 }

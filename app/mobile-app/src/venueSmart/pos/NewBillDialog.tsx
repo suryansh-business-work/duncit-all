@@ -83,13 +83,16 @@ export function NewBillDialog({
       }
     >
       <YStack gap={16}>
-        <ChoiceChips
-          testID="pos-new-bill-type"
-          label={t('venueSmartPos.newBill.type')}
-          choices={TYPES.map((value) => ({ value, label: typeLabel(t, value) }))}
-          picked={[type]}
-          onPick={setType}
-        />
+        <YStack gap={8}>
+          <SectionTitle>{t('venueSmartPos.newBill.type')}</SectionTitle>
+          <ChoiceChips
+            testID="pos-new-bill-type"
+            label={t('venueSmartPos.newBill.type')}
+            choices={TYPES.map((value) => ({ value, label: typeLabel(t, value) }))}
+            picked={[type]}
+            onPick={setType}
+          />
+        </YStack>
         {dineIn && open && !offline ? (
           <>
             <YStack gap={8}>

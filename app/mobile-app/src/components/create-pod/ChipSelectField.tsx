@@ -79,6 +79,8 @@ interface Props<Value extends string> {
    * not what went wrong (that is `error`). */
   hint?: string;
   required?: boolean;
+  /** Keep the label as the group's accessible name only, with no visible heading. */
+  hideLabel?: boolean;
   testID: string;
 }
 
@@ -93,13 +95,14 @@ export function ChipSelectField<Value extends string = string>({
   emptyHint,
   hint,
   required,
+  hideLabel = false,
   testID,
 }: Readonly<Props<Value>>) {
   const { t } = useTranslation();
   const { muted, onPrimary } = useThemeColors();
   return (
     <YStack gap={8}>
-      <FieldLabel label={label} required={required} testID={testID} />
+      {hideLabel ? null : <FieldLabel label={label} required={required} testID={testID} />}
       {hint ? (
         <Text testID={`${testID}-hint`} fontSize={12} color="$muted">
           {hint}

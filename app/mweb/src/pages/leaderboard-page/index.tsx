@@ -5,8 +5,6 @@ import {
   Box,
   CircularProgress,
   Stack,
-  ToggleButton,
-  ToggleButtonGroup,
   Typography,
 } from '@mui/material';
 import {
@@ -30,19 +28,21 @@ import {
 } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 
-/** The period toggle as a pill segmented control: a soft track, the chosen
- * window a green pill. Native twin: LeaderboardPeriodToggle. */
-const SEGMENTED_SX = {
-  bgcolor: 'action.hover',
-  borderRadius: 999,
-  p: 0.5,
-  gap: 0.5,
-  '& .MuiToggleButton-root': {
-    border: 0,
-    borderRadius: '999px !important',
+/** The five boards as soft pills that wrap, the picked one filled. Native twin:
+ * LeaderboardCategoryTabs. */
+const CHIPS_SX = {
+  minHeight: 0,
+  '& .MuiTabs-indicator': { display: 'none' },
+  '& .MuiTabs-list, & .MuiTabs-flexContainer': { flexWrap: 'wrap', gap: 1 },
+  '& .MuiTab-root': {
     minHeight: 36,
-    '&.Mui-selected': { bgcolor: 'primary.main', color: 'primary.contrastText' },
+    minWidth: 0,
+    px: 2,
+    borderRadius: 999,
+    bgcolor: 'var(--duncit-soft)',
+    color: 'text.primary',
   },
+  '& .MuiTab-root.Mui-selected': { bgcolor: 'primary.main', color: 'primary.contrastText' },
 } as const;
 
 /**
@@ -105,31 +105,22 @@ export default function LeaderboardPage() {
           {t('mweb.leaderboard.title')}
         </Typography>
 
-        <DuncitTabs
-          {...tabs}
-          data-testid="leaderboard-category-tabs"
-          variant="scrollable"
-          allowScrollButtonsMobile
+        <DuncitTabs {...tabs} data-testid="leaderboard-category-tabs" sx={CHIPS_SX} />
+
+        <DuncitTabs<LeaderboardPeriodKey>
+          items={LEADERBOARD_PERIODS.map((p) => ({
+            value: p,
+            label: t(LEADERBOARD_PERIOD_KEY[p]),
+            testId: `leaderboard-period-${p}`,
+          }))}
+          value={period}
+          onChange={setPeriod}
+          data-testid="leaderboard-period-toggle"
+          aria-label={t('mweb.a11y.leaderboardPeriod')}
+          sx={{ borderBottom: 1, borderColor: 'divider' }}
         />
 
         <YourPointsCard board={board} loading={loading} />
-
-        <ToggleButtonGroup
-          exclusive
-          fullWidth
-          size="small"
-          value={period}
-          data-testid="leaderboard-period-toggle"
-          aria-label={t('mweb.a11y.leaderboardPeriod')}
-          onChange={(_e, next: LeaderboardPeriodKey | null) => next && setPeriod(next)}
-          sx={SEGMENTED_SX}
-        >
-          {LEADERBOARD_PERIODS.map((p) => (
-            <ToggleButton key={p} value={p} data-testid={`leaderboard-period-${p}`}>
-              {t(LEADERBOARD_PERIOD_KEY[p])}
-            </ToggleButton>
-          ))}
-        </ToggleButtonGroup>
 
         {error && (
           <Alert severity="error" data-testid="leaderboard-error">

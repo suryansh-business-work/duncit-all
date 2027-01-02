@@ -1,4 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import { Text } from 'tamagui';
 
 import { PublicProfileBadges, PublicProfileHeader } from '@/components/public-profile';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -41,6 +42,18 @@ describe('PublicProfileHeader', () => {
     expect(screen.getByText('Riya Sharma')).toBeOnTheScreen();
     expect(screen.getByText('Kothrud, Pune')).toBeOnTheScreen();
     expect(screen.getByText('Pod lover')).toBeOnTheScreen();
+  });
+
+  it('labels the counts and holds what the viewer can do on the same card', () => {
+    renderWithProviders(
+      <PublicProfileHeader user={user()}>
+        <Text testID="profile-action">act</Text>
+      </PublicProfileHeader>,
+    );
+    expect(screen.getByText('Followers')).toBeOnTheScreen();
+    expect(screen.getByText('Following')).toBeOnTheScreen();
+    expect(screen.getByTestId('public-followers')).toHaveProp('aria-label', '12 Followers');
+    expect(screen.getByTestId('profile-action')).toBeOnTheScreen();
   });
 
   it('renders a photo and falls back when name/location/bio are empty', () => {

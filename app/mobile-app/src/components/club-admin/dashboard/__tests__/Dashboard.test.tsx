@@ -194,6 +194,8 @@ describe('TrendCard', () => {
   it('plots pods first, from the monthly points', () => {
     renderWithProviders(<TrendCard trend={trend} />);
     expect(screen.getByText('clubAdmin.dashboard.monthlyTrend')).toBeOnTheScreen();
+    // The series pills are named for a screen reader, with no second heading.
+    expect(screen.queryByTestId('club-dashboard-series-label')).toBeNull();
     expect(screen.getByTestId('line-stub')).toHaveTextContent('Aug:4,Sep:6');
     expect(mockLine.mock.calls[0][0].area).toBe(false);
     expect(screen.getByTestId('club-dashboard-series-pods').props['aria-checked']).toBe(true);

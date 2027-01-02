@@ -5,10 +5,12 @@ import { Separator, Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import { GIFT_CARD_ORDER_POLL_MS, giftCardOrderSteps, isGiftCardOrderLive } from '@duncit/utils';
 
+import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { GiftCardVisual } from '@/components/gift-cards';
 import { GiftCardOrderStatus } from '@/components/gift-cards/GiftCardOrdersList';
+import { GiftCardOrderTracking } from '@/components/gift-cards/GiftCardOrderTracking';
 import { GiftCardSummaryRow } from '@/components/gift-cards/GiftCardSummaryRow';
 import { GiftCardScopeType } from '@/generated/graphql/graphql';
 import { MobileMyGiftCardOrderDocument } from '@/graphql/gift-cards';
@@ -20,67 +22,9 @@ import { RefreshScrollView, useRefreshRegistration } from '@/components/PullToRe
 
 type Order = ResultOf<typeof MobileMyGiftCardOrderDocument>['myGiftCardOrder'];
 
-function Tracking({ order }: Readonly<{ order: Order }>) {
-  const { t } = useTranslation();
-  const a = order.shipping_address;
-  const s = order.shipment;
-  const address = a
-    ? [a.line1, a.line2, a.landmark, a.city, a.state, a.pincode].filter(Boolean).join(', ')
-    : '';
-  return (
-    <SurfaceCard gap={spacing.sm} testID="gift-card-order-tracking">
-      <Text fontSize={15} fontWeight="700">
-        {t('mweb.giftCards.trackingTitle')}
-      </Text>
-      {a ? (
-        <GiftCardSummaryRow
-          testID="gift-card-order-ship-to"
-          label={t('mweb.giftCards.deliverTo')}
-          value={`${a.name} · ${address}`}
-        />
-      ) : null}
-      {s ? (
-        <YStack gap={8}>
-          <GiftCardSummaryRow
-            testID="gift-card-order-courier"
-            label={t('mweb.giftCards.courier')}
-            value={s.courier_name || '—'}
-          />
-          <GiftCardSummaryRow
-            testID="gift-card-order-awb"
-            label={t('mweb.giftCards.trackingNumber')}
-            value={s.awb || '—'}
-          />
-          {s.etd ? (
-            <GiftCardSummaryRow
-              testID="gift-card-order-etd"
-              label={t('mweb.giftCards.expectedDelivery')}
-              value={s.etd}
-            />
-          ) : null}
-        </YStack>
-      ) : (
-        <Text testID="gift-card-order-not-shipped" fontSize={13} color="$muted">
-          {t('mweb.giftCards.notShippedYet')}
-        </Text>
-      )}
-      {[...order.tracking_events].reverse().map((e) => (
-        <YStack key={`${e.at}-${e.status}`} testID="gift-card-order-scan" gap={spacing.xs}>
-          <Text fontSize={14} fontWeight="600">
-            {e.status}
-          </Text>
-          <Text fontSize={12} color="$muted">
-            {[e.location, e.note].filter(Boolean).join(' · ')}
-          </Text>
-        </YStack>
-      ))}
-    </SurfaceCard>
-  );
-}
-
 /**
- * One gift card order — status, progress, what was paid and, for printed cards,
- * the courier and every scan. Re-reads itself while the order is still moving.
+ * One gift card order — status, progress, for printed cards the courier and
+ * every scan, and what was paid. Re-reads itself while the order is still moving.
  * The order emails and WhatsApp messages deep-link here. mWeb twin: GiftCardOrderPage.
  */
 export function GiftCardOrderScreen() {
@@ -149,11 +93,7 @@ export function GiftCardOrderScreen() {
             </Text>
           ))}
         </XStack>
-        {live ? (
-          <Text testID="gift-card-order-live" fontSize={12} color="$muted" textAlign="center">
-            {t('mweb.giftCards.orderLiveHint')}
-          </Text>
-        ) : null}
+        {order.delivery_mode === 'PHYSICAL' ? <GiftCardOrderTracking order={order} /> : null}
         <SurfaceCard gap={8}>
           <GiftCardSummaryRow
             testID="gift-card-order-cards"
@@ -184,7 +124,13 @@ export function GiftCardOrderScreen() {
             />
           ) : null}
         </SurfaceCard>
-        {order.delivery_mode === 'PHYSICAL' ? <Tracking order={order} /> : null}
+        {live ? (
+          <NoticeCard
+            testID="gift-card-order-live"
+            tone="note"
+            title={t('mweb.giftCards.orderLiveHint')}
+          />
+        ) : null}
       </YStack>
     );
   } else if (failed) {

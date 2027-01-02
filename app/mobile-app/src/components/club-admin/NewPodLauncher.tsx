@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { mwebPodKindLabels } from '@duncit/utils';
 
-import { DuncitButton } from '@/components/DuncitButton';
+import { HeaderRoundButton } from '@/components/AppHeader/HeaderRoundButton';
 import { EmptyState } from '@/components/EmptyState';
 import { useFeatureFlag } from '@/hooks/useFeatureFlag';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { trackPress } from '@/services/product-analytics';
 import type { RootStackParamList } from '@/navigation/types';
 import { PodKindSheet, type PodKind } from './PodKindSheet';
 
@@ -21,6 +24,7 @@ export function NewPodLauncher({
   emptyText,
 }: Readonly<{ clubId: string; emptyText?: string }>) {
   const { t } = useTranslation();
+  const { onPrimary } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const autoPodsEnabled = useFeatureFlag('auto_pods');
   const [choosing, setChoosing] = useState(false);
@@ -32,6 +36,12 @@ export function NewPodLauncher({
   };
 
   const start = () => (autoPodsEnabled ? setChoosing(true) : pick('NORMAL'));
+
+  // The round button is not a DuncitButton, so it names its own analytics click.
+  const startFromHeader = () => {
+    trackPress({ id: 'club-pods-new', name: labels.newPodCta, type: 'button' });
+    start();
+  };
 
   return (
     <>
@@ -45,7 +55,14 @@ export function NewPodLauncher({
           actionTestID="club-pods-empty-action"
         />
       ) : (
-        <DuncitButton testID="club-pods-new" label={labels.newPodCta} onPress={start} />
+        <HeaderRoundButton
+          testID="club-pods-new"
+          label={labels.newPodCta}
+          onPress={startFromHeader}
+          solid
+        >
+          <MaterialIcons name="add" size={22} color={onPrimary} />
+        </HeaderRoundButton>
       )}
       <PodKindSheet
         open={choosing}

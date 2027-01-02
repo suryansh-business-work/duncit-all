@@ -15,10 +15,9 @@ interface ActionButtonProps {
   onPress: () => void;
   label: string;
   iconName: keyof typeof MaterialIcons.glyphMap;
-  variant: 'filled' | 'outlined';
 }
 
-/** Stretched pill button with a busy spinner — used for ticket/invoice downloads. */
+/** Stretched soft pill with a busy spinner — used for ticket/invoice downloads. */
 export function ActionButton({
   testID,
   ariaLabel,
@@ -26,11 +25,9 @@ export function ActionButton({
   onPress,
   label,
   iconName,
-  variant,
 }: Readonly<ActionButtonProps>) {
-  const { onPrimary, primary } = useThemeColors();
+  const { color: ink } = useThemeColors();
   const { t } = useTranslation();
-  const filled = variant === 'filled';
   return (
     <XStack
       testID={testID}
@@ -46,24 +43,16 @@ export function ActionButton({
       minHeight={52}
       paddingVertical={spacing.xs}
       borderRadius={999}
-      borderWidth={filled ? 0 : 1}
-      borderColor="$primary"
-      backgroundColor={filled ? '$primary' : undefined}
+      backgroundColor="$primarySoft"
       opacity={busy ? 0.6 : 1}
       pressStyle={PRESS_STYLE.control}
     >
       {busy ? (
-        <Spinner size="small" color={filled ? onPrimary : '$primary'} />
+        <Spinner size="small" color="$color" />
       ) : (
-        <MaterialIcons name={iconName} size={18} color={filled ? onPrimary : primary} />
+        <MaterialIcons name={iconName} size={18} color={ink} />
       )}
-      <Text
-        flexShrink={1}
-        textAlign="center"
-        fontSize={15}
-        fontWeight="600"
-        color={filled ? onPrimary : '$accent'}
-      >
+      <Text flexShrink={1} textAlign="center" fontSize={15} fontWeight="600" color="$color">
         {busy ? t('mweb.checkout.preparing') : label}
       </Text>
     </XStack>
@@ -80,7 +69,7 @@ export function Row({
     <XStack justifyContent="space-between" alignItems="center" gap={12}>
       <Text
         flexShrink={1}
-        fontSize={13}
+        fontSize={bold ? 18 : 13}
         fontWeight={bold ? '700' : '500'}
         color={bold ? '$color' : '$muted'}
       >
@@ -91,8 +80,8 @@ export function Row({
       {bold ? (
         <RollingNumber
           value={value}
-          fontSize={16}
-          lineHeight={22}
+          fontSize={18}
+          lineHeight={26}
           fontWeight="700"
           color="$color"
         />
@@ -122,13 +111,12 @@ export function SuccessNav({
           tabIndex={0}
           aria-label={t('mweb.checkout.goHome')}
           onPress={onHome}
-          flex={1}
           height={48}
+          paddingHorizontal={spacing.xl}
           alignItems="center"
           justifyContent="center"
           borderRadius={999}
-          borderWidth={1}
-          borderColor="$borderColor"
+          backgroundColor="$primarySoft"
           pressStyle={PRESS_STYLE.control}
         >
           <Text fontSize={14} fontWeight="600" color="$color">

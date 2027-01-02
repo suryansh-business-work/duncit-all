@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Alert, CircularProgress, Stack } from '@mui/material';
-import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import { parseApiError, groupOrdersByCheckout, groupReturnsByOrder } from '@duncit/utils';
 import EmptyState from '../components/EmptyState';
@@ -86,7 +86,7 @@ export default function OrdersHistoryPage() {
       {list.length === 0 ? (
         <EmptyState
           testId="orders-empty"
-          icon={<LocalShippingOutlinedIcon />}
+          icon={<ShoppingBagOutlinedIcon />}
           title={t('mweb.ordersHistory.empty')}
         />
       ) : (

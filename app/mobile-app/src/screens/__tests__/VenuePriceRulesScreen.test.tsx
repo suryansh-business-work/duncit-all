@@ -161,6 +161,16 @@ describe('VenuePriceRulesScreen — rules and date overrides', () => {
     expect(screen.getByTestId('venue-price-rules-save')).toBeDisabled();
   });
 
+  it('keeps the rules and the date overrides in a card each, the overrides under a heading', () => {
+    renderWithProviders(<VenuePriceRulesScreen />);
+    const rules = screen.getByTestId('venue-price-rules-list');
+    const overrides = screen.getByTestId('venue-price-overrides-card');
+    expect(rules).toContainElement(screen.getByTestId('venue-pricing-rule-0'));
+    expect(rules).not.toContainElement(screen.getByTestId('price-overrides-add'));
+    expect(overrides).toContainElement(screen.getByTestId('price-overrides-add'));
+    expect(screen.getByText('Date override')).toBeOnTheScreen();
+  });
+
   it('adds a picked date once and saves only the rules, the rest of the pricing as saved', async () => {
     renderWithProviders(<VenuePriceRulesScreen />);
     fireEvent.press(screen.getByTestId('price-override-0-dates-picker'));

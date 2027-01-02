@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { YStack } from 'tamagui';
+import { XStack, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { DuncitDialog } from '@/components/DuncitDialog';
@@ -32,10 +32,12 @@ interface Props {
   error: string | null;
   danger?: boolean;
   disabled?: boolean;
+  /** Where Close sits: beside the button, under it, or nowhere for a "Done" step. */
+  close?: 'beside' | 'below' | 'none';
   children: ReactNode;
 }
 
-/** A short sheet with its content and one button; the failure shows above the button. */
+/** A short sheet with its content, Close and one action button; the failure shows above them. */
 export function ActionDialog({
   open,
   onClose,
@@ -48,9 +50,50 @@ export function ActionDialog({
   error,
   danger = false,
   disabled = false,
+  close = 'beside',
   children,
 }: Readonly<Props>) {
   const { t } = useTranslation();
+  const confirm = (
+    <DuncitButton
+      testID={`${testID}-confirm`}
+      label={confirmLabel}
+      tone={danger ? 'danger' : undefined}
+      size="lg"
+      fullWidth
+      loading={busy}
+      disabled={disabled}
+      onPress={onConfirm}
+    />
+  );
+  const dismiss = (
+    <DuncitButton
+      testID={`${testID}-dismiss`}
+      label={t('venueSmartPos.common.close')}
+      variant="outline"
+      tone="neutral"
+      size="lg"
+      fullWidth
+      disabled={busy}
+      onPress={onClose}
+    />
+  );
+  let actions = confirm;
+  if (close === 'beside') {
+    actions = (
+      <XStack gap={8}>
+        <YStack flex={1}>{dismiss}</YStack>
+        <YStack flex={1}>{confirm}</YStack>
+      </XStack>
+    );
+  } else if (close === 'below') {
+    actions = (
+      <YStack gap={8}>
+        {confirm}
+        {dismiss}
+      </YStack>
+    );
+  }
   return (
     <DuncitDialog
       open={open}
@@ -63,16 +106,7 @@ export function ActionDialog({
       footer={
         <YStack gap={8}>
           <ErrorLine testID={`${testID}-error`} message={error} />
-          <DuncitButton
-            testID={`${testID}-confirm`}
-            label={confirmLabel}
-            tone={danger ? 'danger' : undefined}
-            size="lg"
-            fullWidth
-            loading={busy}
-            disabled={disabled}
-            onPress={onConfirm}
-          />
+          {actions}
         </YStack>
       }
     >

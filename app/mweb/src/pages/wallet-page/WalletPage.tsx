@@ -7,6 +7,8 @@ import { WalletHoldCard } from '@duncit/ui';
 import { formatMoney, walletHoldView } from '@duncit/utils';
 import PageHeader from '../../components/PageHeader';
 import RollingNumber from '../../components/motion/RollingNumber';
+import RowCard from '../checkout-page/RowCard';
+import SummaryNavRow from '../checkout-page/SummaryNavRow';
 import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import { useTranslation } from '../../i18n/useTranslation';
 import { MY_WALLET } from './queries';
@@ -73,22 +75,10 @@ export default function WalletPage() {
         <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
           {payoutKey ? t(payoutKey) : ''} · {t('mweb.wallet.nextCycle', { vars: { date: fmtDate(wallet?.next_payout_at) } })}
         </Typography>
-        {minAmount > 0 && (
-          <Typography
-            variant="caption"
-            color={eligible ? 'text.secondary' : 'warning.main'}
-            data-testid="wallet-minimum-notice"
-            sx={{
-              display: "block",
-              mt: 0.5,
-              fontWeight: 600
-            }}>
-            {minNotice}
-          </Typography>
-        )}
         <DuncitButton
           variant="contained"
           size="large"
+          fullWidth
           disabled={!eligible || balance <= 0}
           onClick={() => setOpen(true)}
           sx={{ mt: 2 }}
@@ -96,21 +86,33 @@ export default function WalletPage() {
         >
           {t('mweb.wallet.withdraw')}
         </DuncitButton>
-        <DuncitButton
-          variant="outlined"
-          size="large"
-          startIcon={<DownloadIcon />}
-          onClick={() => setStatementOpen(true)}
-          sx={{ mt: 2, ml: 1 }}
-          data-testid="wallet-statement"
-        >
-          {t('withdraw.statement.title')}
-        </DuncitButton>
+        {minAmount > 0 && (
+          <Typography
+            variant="caption"
+            color={eligible ? 'text.secondary' : 'warning.main'}
+            data-testid="wallet-minimum-notice"
+            sx={{
+              display: "block",
+              mt: 1.5,
+              fontWeight: 600
+            }}>
+            {minNotice}
+          </Typography>
+        )}
       </Card>
 
       {wallet && (
         <WalletHoldCard testId="wallet-hold" title={t('withdraw.ledger.hold.title')} view={walletHoldView(wallet, format)} />
       )}
+
+      <RowCard>
+        <SummaryNavRow
+          testId="wallet-statement"
+          icon={<DownloadIcon />}
+          title={t('withdraw.statement.title')}
+          onClick={() => setStatementOpen(true)}
+        />
+      </RowCard>
 
       {wallet && (
         <PayoutCycleCard

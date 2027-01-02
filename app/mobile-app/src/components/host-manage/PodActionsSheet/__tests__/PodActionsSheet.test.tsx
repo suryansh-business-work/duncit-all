@@ -113,6 +113,18 @@ describe('PodActionsSheet', () => {
     expect(props.onEdit).not.toHaveBeenCalled();
   });
 
+  it('tints every open action one brand colour, keeping red for cancel', () => {
+    open();
+    press('pod-action-more-header');
+    const tint = (name: string): string => screen.UNSAFE_getByProps({ name }).props.color;
+    const brand = tint('qr-code-scanner');
+    const names = ['fact-check', 'edit', 'emoji-events', 'pending-actions', 'task-alt'];
+    for (const name of [...names, 'swap-horiz']) {
+      expect(tint(name)).toBe(brand);
+    }
+    expect(tint('cancel')).not.toBe(brand);
+  });
+
   it('says a scanner is not open yet before the door opens', () => {
     open({ scanWindow: 'NOT_OPEN' });
     expect(screen.getByTestId('pod-action-scan-why')).toHaveTextContent(/15/);

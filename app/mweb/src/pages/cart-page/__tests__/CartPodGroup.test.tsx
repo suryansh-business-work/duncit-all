@@ -43,6 +43,13 @@ describe('CartPodGroup', () => {
     expect(within(card).getByText('Rs 50 each')).toBeInTheDocument();
   });
 
+  it('shows each line total, the unit price times its quantity', () => {
+    renderGroup([line(), line({ product_id: 'b', product_name: 'Beta Cap', unit_cost: 50, quantity: 3 })]);
+
+    expect(screen.getByTestId('cart-line-total-a')).toHaveTextContent('Rs 200');
+    expect(screen.getByTestId('cart-line-total-b')).toHaveTextContent('Rs 150');
+  });
+
   it('shows the product image, name, variant and quantity', () => {
     renderGroup([line({ variant_label: 'Size M' })]);
     expect(screen.getByRole('img', { name: 'Alpha Tee' })).toHaveAttribute('src', 'https://img.example/a.jpg');

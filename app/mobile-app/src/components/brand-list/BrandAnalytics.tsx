@@ -1,3 +1,4 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import {
   BRAND_ANALYTICS_WINDOWS,
@@ -13,13 +14,14 @@ import { DeskBody } from '@/components/brand-studio/DeskBody';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useBrandAnalytics, type BrandAnalytics as Analytics } from '@/hooks/useBrandAnalytics';
 import { useDateFormat } from '@/hooks/useDateFormat';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
 const STRIP_HEIGHT = 120;
 
 function Heading({ text }: Readonly<{ text: string }>) {
   return (
-    <Text role="heading" fontSize={15} fontWeight="700" color="$color">
+    <Text role="heading" fontSize={16} fontWeight="700" color="$color">
       {text}
     </Text>
   );
@@ -30,7 +32,7 @@ function TrendBars({ analytics }: Readonly<{ analytics: Analytics }>) {
   const { t } = useTranslation();
   const percents = trendBarPercents(analytics.trend);
   return (
-    <YStack gap={8}>
+    <SurfaceCard gap={12}>
       <Heading text={t('shell.brandConsole.trendTitle')} />
       <XStack
         role="img"
@@ -53,37 +55,57 @@ function TrendBars({ analytics }: Readonly<{ analytics: Analytics }>) {
           />
         ))}
       </XStack>
-    </YStack>
+    </SurfaceCard>
   );
 }
 
 function TopProducts({ analytics }: Readonly<{ analytics: Analytics }>) {
   const { t } = useTranslation();
+  const { primary } = useThemeColors();
   return (
-    <YStack gap={8} testID="brand-analytics-top">
+    <SurfaceCard gap={12} testID="brand-analytics-top">
       <Heading text={t('shell.brandConsole.topTitle')} />
       {analytics.top_products.length === 0 ? (
         <Text fontSize={13} color="$muted">
           {t('shell.brandConsole.topEmpty')}
         </Text>
       ) : null}
-      {analytics.top_products.map((product) => (
-        <YStack key={product.product_id} gap={2}>
-          <Text fontSize={14} fontWeight="600" color="$color">
-            {product.name}
-          </Text>
-          <Text fontSize={12} color="$muted">
-            {[
-              [t('shell.brandConsole.colUnits'), formatCount(product.units_sold)],
-              [t('shell.brandConsole.colGross'), formatINR(product.gross_revenue)],
-              [t('shell.brandConsole.colNet'), formatINR(product.net_earnings)],
-            ]
-              .map(([label, value]) => `${label}: ${value}`)
-              .join(' · ')}
-          </Text>
-        </YStack>
+      {analytics.top_products.map((product, index) => (
+        <XStack
+          key={product.product_id}
+          alignItems="center"
+          gap={12}
+          borderTopWidth={index === 0 ? 0 : 1}
+          borderColor="$borderColor"
+          paddingTop={index === 0 ? 0 : 12}
+        >
+          <YStack
+            width={40}
+            height={40}
+            borderRadius={999}
+            alignItems="center"
+            justifyContent="center"
+            backgroundColor="$soft"
+          >
+            <MaterialIcons name="inventory-2" size={20} color={primary} />
+          </YStack>
+          <YStack flex={1} minWidth={0} gap={2}>
+            <Text fontSize={14} fontWeight="600" color="$color">
+              {product.name}
+            </Text>
+            <Text fontSize={12} color="$muted">
+              {[
+                [t('shell.brandConsole.colUnits'), formatCount(product.units_sold)],
+                [t('shell.brandConsole.colGross'), formatINR(product.gross_revenue)],
+                [t('shell.brandConsole.colNet'), formatINR(product.net_earnings)],
+              ]
+                .map(([label, value]) => `${label}: ${value}`)
+                .join(' · ')}
+            </Text>
+          </YStack>
+        </XStack>
       ))}
-    </YStack>
+    </SurfaceCard>
   );
 }
 
@@ -92,10 +114,8 @@ export function BrandAnalytics({ brandId }: Readonly<{ brandId: string }>) {
   const { t } = useTranslation();
   const { formatDate } = useDateFormat();
   const { days, setDays, analytics, error, isLoading, retry } = useBrandAnalytics(brandId);
-  const title = t('shell.brandConsole.analyticsTitle');
   return (
-    <SurfaceCard gap={16} testID="brand-analytics">
-      <Heading text={title} />
+    <YStack gap={16} testID="brand-analytics">
       <XStack gap={8} flexWrap="wrap" role="group" aria-label={t('shell.brandConsole.windowLabel')}>
         {BRAND_ANALYTICS_WINDOWS.map((window) => (
           <ChoiceChip
@@ -103,6 +123,7 @@ export function BrandAnalytics({ brandId }: Readonly<{ brandId: string }>) {
             label={t('shell.brandConsole.windowDays', { vars: { days: window } })}
             active={days === window}
             testID={`brand-analytics-window-${window}`}
+            solid
             onPress={() => setDays(window)}
           />
         ))}
@@ -116,7 +137,7 @@ export function BrandAnalytics({ brandId }: Readonly<{ brandId: string }>) {
         isLoading={isLoading}
         error={error}
         isEmpty={!analytics}
-        emptyTitle={title}
+        emptyTitle={t('shell.brandConsole.analyticsTitle')}
         emptyIcon="bar-chart"
         onRetry={retry}
         testID="brand-analytics"
@@ -135,22 +156,20 @@ export function BrandAnalytics({ brandId }: Readonly<{ brandId: string }>) {
             ) : null}
             <XStack gap={8} flexWrap="wrap">
               {brandAnalyticsTiles(t, analytics).map((tile) => (
-                <YStack
+                <SurfaceCard
                   key={tile.id}
                   width="47%"
+                  flexGrow={1}
                   gap={2}
-                  padding={12}
-                  borderRadius={14}
-                  backgroundColor="$soft"
                   testID={`brand-analytics-tile-${tile.id}`}
                 >
-                  <Text fontSize={18} fontWeight="800" color="$color">
-                    {tile.value}
-                  </Text>
-                  <Text fontSize={12} color="$muted">
+                  <Text fontSize={12} fontWeight="600" color="$muted">
                     {tile.label}
                   </Text>
-                </YStack>
+                  <Text fontSize={20} fontWeight="800" color="$color">
+                    {tile.value}
+                  </Text>
+                </SurfaceCard>
               ))}
             </XStack>
             <TrendBars analytics={analytics} />
@@ -158,6 +177,6 @@ export function BrandAnalytics({ brandId }: Readonly<{ brandId: string }>) {
           </YStack>
         ) : null}
       </DeskBody>
-    </SurfaceCard>
+    </YStack>
   );
 }

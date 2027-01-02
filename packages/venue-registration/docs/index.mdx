@@ -84,6 +84,10 @@ registerVenueSchema(t).safeParse(blankRegisterVenueValues).success; // false, on
 `npx vitest run --coverage` in the package: the form spec (`register-venue.form.cy.tsx`) and
 `__tests__/`. The shared rules are tested in `@duncit/forms`.
 
+## Layout
+
+Documents lists the document rows first, then GSTIN (with the GST questions) and PAN. Payout shows its hint as plain text above the method. On a narrow screen the open section sits on the page without a panel, and only Review keeps a card around the answers; from `md` up the form stays in its panel beside the section rail.
+
 ## GST declaration
 
 The Documents step draws `VenueTaxFields` (`@duncit/forms`) under the GSTIN: the GST scheme once

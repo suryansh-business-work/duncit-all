@@ -6,6 +6,7 @@ export interface AdminClubRow {
   club_name: string;
   slug: string;
   cover_image_url: string | null;
+  super_category: string | null;
   category: string | null;
   locality: string | null;
   followers_count: number;
@@ -32,6 +33,7 @@ export const MWEB_MY_ADMIN_CLUBS = gql`
         club_name
         slug
         cover_image_url
+        super_category
         category
         locality
         followers_count

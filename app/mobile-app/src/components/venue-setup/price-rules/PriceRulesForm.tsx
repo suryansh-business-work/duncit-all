@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Text } from 'tamagui';
+import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { PinnedActions } from '@/components/PinnedActions';
 import { PrimaryButton } from '@/components/PrimaryButton';
@@ -96,9 +97,13 @@ export function PriceRulesForm({ saved, regular, onSave }: Readonly<Props>) {
   };
 
   return (
-    <SurfaceCard gap={16} testID="venue-price-rules-card">
-      <PriceRulesSection control={rulesForm.control} />
-      <DateOverridesSection control={overridesForm.control} />
+    <YStack gap={spacing.cardGap} testID="venue-price-rules-card">
+      <SurfaceCard testID="venue-price-rules-list">
+        <PriceRulesSection control={rulesForm.control} />
+      </SurfaceCard>
+      <SurfaceCard testID="venue-price-overrides-card">
+        <DateOverridesSection control={overridesForm.control} />
+      </SurfaceCard>
       <PinnedActions>
         {error ? (
           <Text testID="venue-price-rules-error" role="alert" fontSize={13} color="$danger">
@@ -118,6 +123,6 @@ export function PriceRulesForm({ saved, regular, onSave }: Readonly<Props>) {
           loading={saving}
         />
       </PinnedActions>
-    </SurfaceCard>
+    </YStack>
   );
 }

@@ -17,6 +17,7 @@ import { PinnedActions } from '@/components/PinnedActions';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { IconDisc } from '@/studio/components/IconDisc';
 import type { RootStackParamList } from '@/navigation/types';
 
 import { LoadStates } from '../devices/LoadStates';
@@ -32,7 +33,7 @@ type Navigation = NativeStackNavigationProp<RootStackParamList>;
 
 function CameraRow({ camera, onOpen }: Readonly<{ camera: CameraListItem; onOpen: () => void }>) {
   const { t } = useTranslation();
-  const { accent, muted } = useThemeColors();
+  const { muted } = useThemeColors();
   const status = cameraStatusCopy(camera);
   const what = `${t(venueCameraPurposeLabelKey(camera.purpose))} · ${t(venueCameraKindLabelKey(camera.kind))}`;
   return (
@@ -48,7 +49,7 @@ function CameraRow({ camera, onOpen }: Readonly<{ camera: CameraListItem; onOpen
       minHeight={64}
       paddingVertical={spacing.sm}
     >
-      <MaterialIcons name={status.icon} size={24} color={accent} />
+      <IconDisc name={status.icon} />
       <YStack flex={1} gap={4}>
         <Text fontSize={16} fontWeight="600" color="$color" numberOfLines={1}>
           {camera.name}
@@ -56,8 +57,8 @@ function CameraRow({ camera, onOpen }: Readonly<{ camera: CameraListItem; onOpen
         <Text fontSize={13} color="$muted" numberOfLines={1}>
           {what}
         </Text>
-        <CameraStatus camera={camera} testID={`venue-smart-camera-${camera.id}-status`} />
       </YStack>
+      <CameraStatus camera={camera} testID={`venue-smart-camera-${camera.id}-status`} />
       <MaterialIcons name="chevron-right" size={20} color={muted} />
     </XStack>
   );

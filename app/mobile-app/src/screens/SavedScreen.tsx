@@ -39,22 +39,24 @@ export function SavedScreen() {
   return (
     <StackScreen title={t('mweb.saved.savedItems')} testID="saved-screen">
       <YStack flex={1}>
-        {/* Search pill + round green filter + round sort in one row — the same
-            row mWeb's SavedItemsToolbar draws (rule 27). */}
-        <XStack alignItems="center" gap={8} marginHorizontal={spacing.screen} marginTop={4}>
-          <SearchPill
-            testID="saved-search"
-            ariaLabel={t('mweb.saved.searchSavedPods')}
-            value={searchText}
-            onChangeText={setSearchText}
-            placeholder={t('mweb.common.searchSavedPods')}
-          />
+        {/* Search on its own row, Filter + Sort under it, as mWeb's
+            SavedItemsToolbar draws them (rule 27). */}
+        <YStack gap={12} marginHorizontal={spacing.screen} marginTop={4}>
+          <XStack>
+            <SearchPill
+              testID="saved-search"
+              ariaLabel={t('mweb.saved.searchSavedPods')}
+              value={searchText}
+              onChangeText={setSearchText}
+              placeholder={t('mweb.common.searchSavedPods')}
+            />
+          </XStack>
           <SavedToolbar
             filterCount={activeSavedFilterCount(filters)}
             onFilter={() => setFilterOpen(true)}
             onSort={() => setSortOpen(true)}
           />
-        </XStack>
+        </YStack>
         {error ? (
           <Text
             role="alert"

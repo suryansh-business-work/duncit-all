@@ -67,13 +67,18 @@ describe('Kitchen board', () => {
     expect(within(qr).getByText('Takeaway · Guest QR order · New')).toBeTruthy();
     expect(within(qr).getByText('21 min').closest('.MuiChip-root')?.className).toContain('MuiChip-colorError');
     expect(within(qr).getByText('Moves on Food Orders')).toBeTruthy();
+    expect(within(within(qr).getByTestId('kitchen-qr-note-q-1')).getByTestId('QrCode2Icon')).toBeTruthy();
     expect(within(qr).queryByRole('button')).toBeNull();
     expect(screen.queryByTestId('kitchen-card-k-3')).toBeNull();
   });
 
   it('shows the order note on the tickets that have one', async () => {
     mountBoard({ WebKitchenBoard: board([card({ note: 'Serve together' }), bar]) });
-    expect(within(await screen.findByTestId('kitchen-card-k-1')).getByText('Note: Serve together')).toBeTruthy();
+    const noted = await screen.findByTestId('kitchen-card-k-1');
+    const note = within(noted).getByText('Note: Serve together');
+    // The note follows the dishes, under its own sticky-note mark.
+    expect(within(noted).getByRole('list').compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(noted).getByTestId('StickyNote2Icon')).toBeTruthy();
     expect(within(screen.getByTestId('kitchen-card-k-2')).queryByText(/^Note:/)).toBeNull();
   });
 

@@ -96,6 +96,7 @@ describe('PhoneCameraScreen', () => {
     renderWithProviders(<PhoneCameraScreen />);
     expect(screen.getByText('Count with this phone')).toBeTruthy();
     expect(screen.getByText('Pair this phone as a camera first')).toBeTruthy();
+    expect(screen.UNSAFE_getByProps({ name: 'videocam-off' })).toBeTruthy();
     expect(mockRequest).not.toHaveBeenCalled();
   });
 
@@ -124,6 +125,8 @@ describe('PhoneCameraScreen', () => {
     expect(screen.getByText('Door · Entrance')).toBeTruthy();
     expect(screen.getByText('Tables')).toBeTruthy();
     expect(screen.getByLabelText('Front door, Door')).toBeTruthy();
+    // Each camera leads with its glyph on a round ground.
+    expect(screen.UNSAFE_getAllByProps({ name: 'videocam', size: 20 }).length).toBeGreaterThan(0);
     expect(
       within(screen.getByTestId('venue-smart-runtime-pick-c1-status')).getByText('Online'),
     ).toBeTruthy();

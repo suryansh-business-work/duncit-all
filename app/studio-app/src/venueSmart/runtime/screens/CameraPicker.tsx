@@ -8,6 +8,7 @@ import { spacing } from '@duncit/auth-tokens';
 import { EmptyState } from '@/components/EmptyState';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { IconDisc } from '@/studio/components/IconDisc';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { CameraStatus } from '@/venueSmart/cameras/CameraStatus';
@@ -22,7 +23,7 @@ function PickRow({
   onPick,
 }: Readonly<{ camera: RuntimeCameraItem; divided: boolean; onPick: () => void }>) {
   const { t } = useStudioCopy();
-  const { accent, muted } = useThemeColors();
+  const { muted } = useThemeColors();
   const what = t(venueCameraPurposeLabelKey(camera.purpose));
   return (
     <XStack
@@ -39,7 +40,7 @@ function PickRow({
       borderTopWidth={divided ? 1 : 0}
       borderTopColor="$borderColor"
     >
-      <MaterialIcons name="videocam" size={24} color={accent} />
+      <IconDisc name="videocam" />
       <YStack flex={1} gap={4}>
         <Text fontSize={16} fontWeight="600" color="$color" numberOfLines={1}>
           {camera.name}
@@ -91,7 +92,7 @@ export function CameraPicker({
         />
       ) : (
         <YStack gap={8}>
-          <Text role="heading" fontSize={18} fontWeight="700" color="$color">
+          <Text role="heading" fontSize={15} color="$muted">
             {t('venueSmartCameras.runtime.pick.title')}
           </Text>
           <SurfaceCard>

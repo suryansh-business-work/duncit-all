@@ -4,16 +4,15 @@ import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import { podRowStatusOptions, type PodRowStatusFilter } from '@duncit/utils';
 
-import { Field } from '@/components/Field';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { LoadMoreButton } from '@/components/club-admin/LoadMoreButton';
 import { NewPodLauncher } from '@/components/club-admin/NewPodLauncher';
 import { ClubPodRow } from '@/components/club-admin/pods/ClubPodRow';
+import { StatusPicker } from '@/components/club-admin/pods/StatusPicker';
 import { useClubPodSheets } from '@/components/club-admin/pods/useClubPodSheets';
 import { ClubWhatsappLink } from '@/components/club-admin/whatsapp/ClubWhatsappLink';
-import { ChipSelectField } from '@/components/create-pod';
 import { SearchPill } from '@/components/pod-list/SearchPill';
 import { useClubAdminPods } from '@/hooks/useClubAdminPods';
 import { useDateFormat } from '@/hooks/useDateFormat';
@@ -79,22 +78,20 @@ export function ClubPodsScreen() {
           {/* Server-side, like mWeb's: a club with two hundred pods paged
               twenty at a time cannot be searched by filtering what is already
               on screen. Debounced so a keystroke is not a request. */}
-          <Field label={searchLabel} testID="club-pods-search">
-            <XStack>
-              <SearchPill
-                testID="field-club-pods-search"
-                ariaLabel={searchLabel}
-                placeholder=""
-                value={query}
-                onChangeText={setQuery}
-              />
-            </XStack>
-          </Field>
-          <ChipSelectField
+          <XStack>
+            <SearchPill
+              testID="field-club-pods-search"
+              ariaLabel={searchLabel}
+              placeholder={searchLabel}
+              value={query}
+              onChangeText={setQuery}
+            />
+          </XStack>
+          <StatusPicker
             label={t('clubAdmin.pods.statusFilter')}
             options={statusOptions}
             value={status}
-            onChange={(next) => setStatus(next as PodRowStatusFilter)}
+            onChange={setStatus}
             testID="club-pods-status"
           />
           {notice ? (

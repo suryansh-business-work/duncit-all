@@ -189,6 +189,10 @@ describe('ProductCheckoutPage', () => {
   it('shows the empty state when the cart has no lines', async () => {
     renderPage([financeMock(), meMock(), couponsMock()]);
     expect(await screen.findByText('Nothing to checkout')).toBeInTheDocument();
+    // The page keeps its title and back control with nothing to pay for.
+    // With no history behind it, back leaves the person where they are.
+    fireEvent.click(screen.getByTestId('product-checkout-page-header-back'));
+    expect(screen.getByTestId('product-checkout-empty')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /back to cart/i }));
     expect(screen.getByText('CART')).toBeInTheDocument();
   });

@@ -40,6 +40,11 @@ describe('CountingView', () => {
     const session = sessionOf();
     show(session);
     expect(screen.getByTestId('venue-smart-runtime-status')).toHaveTextContent('Counting');
+    // The state reads as a small pill at the start of the line.
+    expect(screen.getByTestId('venue-smart-runtime-status-pill')).toHaveStyle({
+      alignSelf: 'flex-start',
+    });
+    expect(screen.getByTestId('venue-smart-runtime-link')).toHaveStyle({ fontWeight: '700' });
     expect(screen.getByLabelText('Live camera view')).toBeTruthy();
     expect(mockCamera).toHaveBeenLastCalledWith(
       expect.objectContaining({

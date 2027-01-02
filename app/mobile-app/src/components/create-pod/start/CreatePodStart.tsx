@@ -29,8 +29,8 @@ interface Props {
 
 /**
  * "How do you want to start?" — a new pod's first screen: start from scratch,
- * from one of their categories, or repeat one of the host's latest pods (Host
- * Again, which opens on the date). Nothing is saved until the host
+ * repeat one of the host's latest pods (Host Again, which opens on the date),
+ * or start from one of their categories. Nothing is saved until the host
  * picks. Past pods that cannot be read say so and leave the other starts
  * open. mWeb twin: CreatePodStart.
  */
@@ -72,18 +72,6 @@ export function CreatePodStart({
         icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
         onPress={onScratch}
       />
-      {categories.length > 0 ? (
-        <YStack gap={8} testID="create-pod-start-categories">
-          <Text role="heading" fontSize={17} fontWeight="700" color="$color">
-            {t('mweb.createPod.start.categoriesTitle')}
-          </Text>
-          <StartCategoryGrid
-            categories={categories}
-            categoryIcons={categoryIcons}
-            onPick={onCategory}
-          />
-        </YStack>
-      ) : null}
       {recent.loading ? <Spinner color="$primary" testID="create-pod-start-loading" /> : null}
       {recent.failed ? (
         <Text role="alert" fontSize={13} color="$danger" testID="create-pod-start-error">
@@ -128,6 +116,18 @@ export function CreatePodStart({
               />
             </XStack>
           ) : null}
+        </YStack>
+      ) : null}
+      {categories.length > 0 ? (
+        <YStack gap={8} testID="create-pod-start-categories">
+          <Text role="heading" fontSize={17} fontWeight="700" color="$color">
+            {t('mweb.createPod.start.categoriesTitle')}
+          </Text>
+          <StartCategoryGrid
+            categories={categories}
+            categoryIcons={categoryIcons}
+            onPick={onCategory}
+          />
         </YStack>
       ) : null}
     </YStack>

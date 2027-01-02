@@ -1,4 +1,4 @@
-import { Card, Divider, List, ListItem, ListItemText, Stack, Typography } from '@mui/material';
+import { Box, Card, Divider, List, ListItem, ListItemText, Stack, Typography } from '@mui/material';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { GiftCardOrder } from './queries';
@@ -17,7 +17,7 @@ function Fact({ label, value, testId }: Readonly<{ label: string; value: string;
   );
 }
 
-/** A printed order's delivery: where it goes, the courier and tracking number, and every scan — newest first. */
+/** A printed order's delivery: the courier and tracking number, where it goes, and every scan — newest first. */
 export default function OrderTrackingCard({ order }: Readonly<{ order: GiftCardOrder }>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
@@ -30,7 +30,6 @@ export default function OrderTrackingCard({ order }: Readonly<{ order: GiftCardO
     <Card data-testid="gift-card-order-tracking" sx={{ p: 2 }}>
       <Stack spacing={1}>
         <Typography sx={{ fontWeight: 700 }}>{t('mweb.giftCards.trackingTitle')}</Typography>
-        {a && <Fact testId="gift-card-order-ship-to" label={t('mweb.giftCards.deliverTo')} value={`${a.name} · ${address}`} />}
         {s ? (
           <>
             <Fact testId="gift-card-order-courier" label={t('mweb.giftCards.courier')} value={s.courier_name || '—'} />
@@ -41,6 +40,16 @@ export default function OrderTrackingCard({ order }: Readonly<{ order: GiftCardO
           <Typography data-testid="gift-card-order-not-shipped" variant="body2" sx={{ color: 'text.secondary' }}>
             {t('mweb.giftCards.notShippedYet')}
           </Typography>
+        )}
+        {a && (
+          <Box data-testid="gift-card-order-ship-to">
+            <Typography variant="body2" sx={{ fontWeight: 700 }}>
+              {t('mweb.giftCards.deliverTo')}
+            </Typography>
+            <Typography variant="body2" sx={{ overflowWrap: 'anywhere' }}>
+              {`${a.name} · ${address}`}
+            </Typography>
+          </Box>
         )}
         {events.length > 0 && (
           <>

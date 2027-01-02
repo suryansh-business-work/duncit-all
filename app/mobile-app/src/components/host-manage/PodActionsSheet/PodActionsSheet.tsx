@@ -18,7 +18,7 @@ import type { PodActionsSheetProps } from './types';
 export function PodActionsSheet(props: Readonly<PodActionsSheetProps>) {
   const { open, podTitle, venueRejected, canComplete, onClose } = props;
   const { t } = useTranslation();
-  const { primary, success, warning } = useThemeColors();
+  const { primary } = useThemeColors();
 
   return (
     <DuncitDialog
@@ -30,7 +30,7 @@ export function PodActionsSheet(props: Readonly<PodActionsSheetProps>) {
     >
       <YStack gap={12}>
         <PodActionTiles {...props} />
-        <RowGroup>
+        <RowGroup bare>
           <ActionRow
             testID="pod-action-challenges"
             icon="emoji-events"
@@ -42,7 +42,7 @@ export function PodActionsSheet(props: Readonly<PodActionsSheetProps>) {
             testID="pod-action-slot-request"
             icon="pending-actions"
             label={t('mweb.podPending.menuItem')}
-            tint={warning}
+            tint={primary}
             onPress={props.onSlotRequest}
           />
           {/* Inert until shortly before the end, saying when it opens — the
@@ -52,7 +52,7 @@ export function PodActionsSheet(props: Readonly<PodActionsSheetProps>) {
               testID="pod-action-complete"
               icon="task-alt"
               label={t('mweb.hostManage.completePod')}
-              tint={success}
+              tint={primary}
               enabled={canComplete}
               reason={t('mweb.hostPodActions.completeNotOpen', {
                 vars: { minutes: POD_COMPLETE_LEAD_MINUTES },

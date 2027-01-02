@@ -58,13 +58,8 @@ function ProofItem({ proof, index, onOpen }: Readonly<{ proof: RentalProof; inde
 export default function RentalProofsSection({ proofs, onAdd }: Readonly<Props>) {
   const { t } = useTranslation();
   const [photo, setPhoto] = useState<LightboxPhoto | null>(null);
-  const add = (
-    <DuncitButton size="small" startIcon={<AddPhotoAlternateIcon />} onClick={onAdd} data-testid="rental-detail-add-proof">
-      {t('venueRentals.proof.add')}
-    </DuncitButton>
-  );
   return (
-    <DetailSection title={t('venueRentals.detail.proofs')} testId="rental-detail-proofs" action={add}>
+    <DetailSection title={t('venueRentals.detail.proofs')} testId="rental-detail-proofs">
       {proofs.length === 0 ? (
         <Typography variant="body2" color="text.secondary">
           {t('venueRentals.proof.empty')}
@@ -76,6 +71,16 @@ export default function RentalProofsSection({ proofs, onAdd }: Readonly<Props>) 
           ))}
         </Stack>
       )}
+      <DuncitButton
+        fullWidth
+        variant="outlined"
+        startIcon={<AddPhotoAlternateIcon />}
+        onClick={onAdd}
+        data-testid="rental-detail-add-proof"
+        sx={{ mt: 1.5 }}
+      >
+        {t('venueRentals.proof.add')}
+      </DuncitButton>
       <ProofPhotoLightbox photo={photo} onClose={() => setPhoto(null)} />
     </DetailSection>
   );

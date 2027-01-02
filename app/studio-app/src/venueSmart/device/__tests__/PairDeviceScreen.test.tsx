@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen, within } from '@testing-library/react-native';
 import { logs } from '@duncit/logs';
 
 import { ApiError } from '@/utils/errors';
@@ -123,6 +123,10 @@ describe('the review step', () => {
     expect(screen.getByTestId('pair-review-venue-value').props.children).toBe('Blue Cup Cafe');
     expect(screen.getByText('12 Hazratganj, Lucknow')).toBeTruthy();
     expect(screen.getByTestId('pair-review-name-value').props.children).toBe('Counter tablet');
+    // The facts sit on their own card; Join and Decline sit on the page under it.
+    const facts = within(screen.getByTestId('pair-review-facts'));
+    expect(facts.getByTestId('pair-review-name')).toBeTruthy();
+    expect(facts.queryByTestId('pair-review-join')).toBeNull();
     expect(screen.getByTestId('pair-review-job-value').props.children).not.toBe('');
   });
 

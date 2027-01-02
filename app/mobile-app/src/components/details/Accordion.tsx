@@ -29,6 +29,8 @@ interface AccordionProps {
   error?: boolean;
   /** A bare row on the page ground: no card and no icon (the pod page). */
   plain?: boolean;
+  /** A row on a sheet's own surface: no card, its icon without the disc. */
+  flat?: boolean;
   /** One line under the title saying what is folded inside. */
   hint?: string;
 }
@@ -44,14 +46,16 @@ export function Accordion({
   testID,
   error = false,
   plain = false,
+  flat = false,
   hint,
 }: Readonly<AccordionProps>) {
   const { accent, danger, muted } = useThemeColors();
   const borderTint = error ? '$danger' : '$cardBorder';
   const titleTint = error ? '$danger' : '$color';
+  const glyph = <MaterialIcons name={icon} size={20} color={error ? danger : accent} />;
 
   return (
-    <YStack testID={testID} {...(plain ? null : CARD)} borderColor={borderTint}>
+    <YStack testID={testID} {...(plain || flat ? null : CARD)} borderColor={borderTint}>
       <XStack
         testID={testID ? `${testID}-header` : undefined}
         role="button"
@@ -65,7 +69,8 @@ export function Accordion({
         minHeight={plain ? 56 : 64}
         pressStyle={PRESS_STYLE.control}
       >
-        {plain ? null : (
+        {flat ? glyph : null}
+        {plain || flat ? null : (
           <YStack
             width={36}
             height={36}
@@ -74,7 +79,7 @@ export function Accordion({
             alignItems="center"
             justifyContent="center"
           >
-            <MaterialIcons name={icon} size={20} color={error ? danger : accent} />
+            {glyph}
           </YStack>
         )}
         <YStack flex={1} paddingVertical={8} gap={2}>

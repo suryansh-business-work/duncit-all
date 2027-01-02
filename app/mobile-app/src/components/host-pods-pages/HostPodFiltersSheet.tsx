@@ -38,13 +38,7 @@ export function HostPodFiltersSheet({ open, initial, onApply, onClose }: Readonl
     labelOf: (o: T) => string,
   ) => (
     <YStack gap={8} role="radiogroup" aria-label={title}>
-      <Text
-        fontSize={13}
-        fontWeight="600"
-        color="$muted"
-        textTransform="uppercase"
-        letterSpacing={0.6}
-      >
+      <Text fontSize={14} fontWeight="600" color="$color">
         {title}
       </Text>
       <XStack gap={8} flexWrap="wrap">

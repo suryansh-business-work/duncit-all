@@ -55,11 +55,6 @@ export function PairingCodeView({
               vars: { time: venuePairingClock(left) },
             })}
       </Text>
-      {waiting && !expired ? (
-        <Text testID="venue-smart-pair-waiting" role="status" fontSize={14} color="$muted">
-          {t('venueSmartCameras.devices.pair.waiting')}
-        </Text>
-      ) : null}
       <Text fontSize={14} color="$muted" textAlign="center">
         {t('venueSmartCameras.devices.pair.orCode')}
       </Text>
@@ -74,6 +69,11 @@ export function PairingCodeView({
       >
         {spacedVenuePairingCode(code)}
       </Text>
+      {waiting && !expired ? (
+        <Text testID="venue-smart-pair-waiting" role="status" fontSize={14} color="$muted">
+          {t('venueSmartCameras.devices.pair.waiting')}
+        </Text>
+      ) : null}
     </YStack>
   );
 }

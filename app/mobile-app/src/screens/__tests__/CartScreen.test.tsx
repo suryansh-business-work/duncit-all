@@ -1,8 +1,10 @@
 import { ScrollView } from 'react-native';
 import { fireEvent, screen, userEvent } from '@testing-library/react-native';
+import { wishlistKey } from '@duncit/utils';
 
 import { CartScreen } from '@/screens/CartScreen';
 import { useCartStore, type CartLine } from '@/stores/cart.store';
+import { useWishlistStore } from '@/stores/wishlist.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
 const mockOrdering = { open: true, closed_product_ids: [] as string[] };
@@ -56,6 +58,9 @@ describe('CartScreen', () => {
   it('shows the empty state and routes to the Pod Shop from its CTA', () => {
     renderWithProviders(<CartScreen />);
     expect(screen.getByTestId('cart-empty')).toBeOnTheScreen();
+    expect(screen.getByTestId('cart-empty-hint')).toHaveTextContent(
+      'Add products from any Pod Shop and they will wait for you here.',
+    );
     fireEvent.press(screen.getByTestId('cart-explore-shop'));
     expect(mockNavigate).toHaveBeenCalledWith('Shop');
   });
@@ -85,6 +90,8 @@ describe('CartScreen', () => {
     expect(screen.getByTestId('cart-pod-p1')).toBeOnTheScreen();
     expect(screen.getByTestId('cart-pod-p2')).toBeOnTheScreen();
     expect(screen.getByText('Alpha Tee — L / Blue')).toBeOnTheScreen();
+    expect(screen.getByTestId('cart-line-total-a')).toHaveTextContent('₹200');
+    expect(screen.getByTestId('cart-line-total-a::v1')).toHaveTextContent('₹120');
 
     // + on the base line (2 → 3), then + again is blocked at max (3).
     fireEvent.press(screen.getByTestId('cart-plus-a'));
@@ -103,6 +110,17 @@ describe('CartScreen', () => {
     // Remove the p2 line via its delete icon.
     fireEvent.press(screen.getByTestId('cart-remove-b'));
     expect(useCartStore.getState().lines.some((l) => l.pod_id === 'p2')).toBe(false);
+  });
+
+  it('moves a line to the wishlist from its heart icon', async () => {
+    const { moveFromCart } = useWishlistStore.getState();
+    const move = jest.fn().mockResolvedValue(undefined);
+    useWishlistStore.setState({ moveFromCart: move });
+    useCartStore.setState({ lines: [line()], hydrated: true });
+    renderWithProviders(<CartScreen />);
+    fireEvent.press(screen.getByTestId('cart-move-wishlist-a'));
+    expect(move).toHaveBeenCalledWith(expect.objectContaining({ product_id: 'a' }));
+    useWishlistStore.setState({ moveFromCart });
   });
 
   it('starts ONE cart-wide product checkout with the grand total', () => {
@@ -166,6 +184,24 @@ describe('CartPodGroup line rendering', () => {
     useCartStore.setState({ lines: [line({ image_url: '' })], hydrated: true });
     renderWithProviders(<CartScreen />);
     expect(screen.getByText('Alpha Tee')).toBeOnTheScreen();
+  });
+});
+
+describe('the wishlist tab', () => {
+  it('shows a saved product with its price and moves it to the cart', () => {
+    const saved = line();
+    const { hydrate } = useWishlistStore.getState();
+    useWishlistStore.setState({ items: [saved], hydrate: () => Promise.resolve() });
+    renderWithProviders(<CartScreen />);
+    fireEvent.press(screen.getByTestId('cart-tab-wishlist'));
+    const key = wishlistKey(saved);
+    expect(screen.getByTestId(`wishlist-price-${key}`)).toHaveTextContent('₹100');
+    expect(screen.getByTestId(`wishlist-remove-${key}`)).toHaveTextContent('Remove', {
+      exact: false,
+    });
+    fireEvent.press(screen.getByTestId(`wishlist-move-cart-${key}`));
+    expect(useCartStore.getState().lines.map((l) => l.product_id)).toEqual(['a']);
+    useWishlistStore.setState({ items: [], hydrate });
   });
 });
 

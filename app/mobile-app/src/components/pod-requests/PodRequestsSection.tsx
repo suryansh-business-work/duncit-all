@@ -5,8 +5,8 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
-import { GiftCardSegmented, type SegmentOption } from '@/components/gift-cards/GiftCardSegmented';
-import { HostSectionHeader } from '@/components/host-manage/HostSectionHeader';
+import { GroupLabel } from '@/components/host-manage/GroupLabel';
+import { PillTabs, type PillTab } from '@/components/PillTabs';
 import { PartnerSide } from '@/generated/graphql/graphql';
 import { usePodRequests } from '@/hooks/usePodRequests';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -16,7 +16,7 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 import { PodRequestList } from './PodRequestList';
 import { RespondButtons } from './RespondButtons';
 
-type RequestsTab = 'REQUESTS' | 'ACCEPTED';
+type RequestsTab = 'requests' | 'accepted';
 
 interface Props {
   side: PartnerSide;
@@ -36,19 +36,18 @@ export function PodRequestsSection({ side, venueId }: Readonly<Props>) {
   const { primary } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const isHost = side === PartnerSide.Host;
-  const [tab, setTab] = useState<RequestsTab>('REQUESTS');
+  const [tab, setTab] = useState<RequestsTab>('requests');
   const { incoming, accepted, sent, isLoading, error, actions } = usePodRequests(side, venueId);
 
-  const options: SegmentOption<RequestsTab>[] = [
-    { value: 'REQUESTS', label: t('podRequests.tabRequests'), testID: 'pod-requests-tab-requests' },
+  const tabs: PillTab<RequestsTab>[] = [
+    { key: 'requests', labelKey: 'podRequests.tabRequests' },
     {
-      value: 'ACCEPTED',
-      label: isHost ? t('podRequests.tabVenueAccepted') : t('podRequests.tabHostAccepted'),
-      testID: 'pod-requests-tab-accepted',
+      key: 'accepted',
+      labelKey: isHost ? 'podRequests.tabVenueAccepted' : 'podRequests.tabHostAccepted',
     },
   ];
   const answer = async (id: string, accept: boolean) => {
-    if ((await actions.respond(id, accept)) && accept) setTab('ACCEPTED');
+    if ((await actions.respond(id, accept)) && accept) setTab('accepted');
   };
   const searchLabel = isHost
     ? t('podRequests.searchVenuesTitle')
@@ -57,11 +56,19 @@ export function PodRequestsSection({ side, venueId }: Readonly<Props>) {
 
   return (
     <YStack gap={12} testID={`pod-requests-section-${side.toLowerCase()}`}>
-      <HostSectionHeader
-        title={isHost ? t('podRequests.fromVenuesTitle') : t('podRequests.fromHostsTitle')}
-        testID="pod-requests-title"
+      <PillTabs
+        underline
+        tabs={tabs}
+        value={tab}
+        onChange={setTab}
+        ariaLabel={t('mweb.studioNav.podRequests')}
+        testIDPrefix="pod-requests-tab"
       />
-      <GiftCardSegmented options={options} value={tab} onChange={setTab} />
+      <YStack testID="pod-requests-title">
+        <GroupLabel
+          text={isHost ? t('podRequests.fromVenuesTitle') : t('podRequests.fromHostsTitle')}
+        />
+      </YStack>
       {problem ? (
         <Text role="alert" testID="pod-requests-error" fontSize={13} color="$danger">
           {problem}
@@ -70,7 +77,7 @@ export function PodRequestsSection({ side, venueId }: Readonly<Props>) {
       {isLoading ? (
         <Spinner role="progressbar" aria-label={t('mweb.a11y.loading')} color="$primary" />
       ) : null}
-      {!isLoading && tab === 'REQUESTS' ? (
+      {!isLoading && tab === 'requests' ? (
         <PodRequestList
           requests={incoming}
           emptyText={t('podRequests.emptyIncoming')}
@@ -86,18 +93,18 @@ export function PodRequestsSection({ side, venueId }: Readonly<Props>) {
           )}
         />
       ) : null}
-      {!isLoading && tab === 'ACCEPTED' ? (
+      {!isLoading && tab === 'accepted' ? (
         <PodRequestList
           requests={accepted}
           emptyText={t('podRequests.emptyAccepted')}
           testID="pod-requests-accepted"
         />
       ) : null}
-      <HostSectionHeader
-        title={isHost ? t('podRequests.sentToVenuesTitle') : t('podRequests.sentToHostsTitle')}
-        count={sent.length}
-        testID="pod-requests-sent-title"
-      />
+      <YStack testID="pod-requests-sent-title">
+        <GroupLabel
+          text={`${t(isHost ? 'podRequests.sentToVenuesTitle' : 'podRequests.sentToHostsTitle')} (${sent.length})`}
+        />
+      </YStack>
       {isLoading ? null : (
         <PodRequestList
           requests={sent}
@@ -109,7 +116,7 @@ export function PodRequestsSection({ side, venueId }: Readonly<Props>) {
         testID="pod-requests-search"
         label={searchLabel}
         variant="outline"
-        icon={<MaterialIcons name="travel-explore" size={18} color={primary} />}
+        icon={<MaterialIcons name="search" size={18} color={primary} />}
         onPress={() => navigation.navigate(isHost ? 'NearbyVenues' : 'NearbyHosts')}
       />
     </YStack>

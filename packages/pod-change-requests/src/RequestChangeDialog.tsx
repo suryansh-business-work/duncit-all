@@ -99,12 +99,12 @@ export default function RequestChangeDialog({
           {errorText && <Alert data-testid="request-change-error" severity="error">{errorText}</Alert>}
         </Stack>
       </DialogContent>
-      <DialogActions>
-        <DuncitButton data-testid="request-change-cancel" onClick={close} disabled={busy}>
-          {t('changeRequest.cancelCta')}
-        </DuncitButton>
-        <DuncitButton data-testid="request-change-confirm" variant="contained" color="warning" onClick={submit} disabled={busy}>
+      <DialogActions disableSpacing sx={{ flexDirection: 'column', alignItems: 'stretch', gap: 1, px: 3, pb: 2 }}>
+        <DuncitButton data-testid="request-change-confirm" variant="outlined" color="error" onClick={submit} disabled={busy}>
           {t('changeRequest.confirmCta')}
+        </DuncitButton>
+        <DuncitButton data-testid="request-change-cancel" variant="outlined" color="inherit" onClick={close} disabled={busy}>
+          {t('changeRequest.cancelCta')}
         </DuncitButton>
       </DialogActions>
     </Dialog>

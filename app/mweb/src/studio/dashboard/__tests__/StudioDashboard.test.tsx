@@ -183,11 +183,11 @@ describe('a studio’s dashboard: earnings and activity', () => {
     expect(await screen.findByTestId('earnings-total')).toHaveTextContent('₹3,000');
   });
 
-  it('leaves an empty bar without a figure over it', async () => {
+  it('draws an empty bar as a thin line with its zero over it', async () => {
     answers.StudioEarnings = partner('host', { trend: trend([['2026-12-07T00:00:00.000Z', 0, 0], ['2026-12-14T00:00:00.000Z', 3000, 4]]) });
     show('HOST');
-    expect(await screen.findByTestId('earnings-bar-2026-12-07T00:00:00.000Z')).toHaveStyle({ height: '0%' });
-    expect(within(screen.getByTestId('earnings-bars')).queryByText('₹0')).not.toBeInTheDocument();
+    expect(await screen.findByTestId('earnings-bar-2026-12-07T00:00:00.000Z')).toHaveStyle({ height: '0%', minHeight: '4px' });
+    expect(within(screen.getByTestId('earnings-bars')).getByText('₹0')).toBeInTheDocument();
   });
 });
 

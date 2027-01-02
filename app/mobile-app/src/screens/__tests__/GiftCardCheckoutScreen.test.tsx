@@ -57,6 +57,7 @@ const order = {
 };
 const success = {
   id: 'pay1',
+  payment_id: 'pay_abc1',
   invoice_no: 'INV-1',
   total: 500,
   currency_symbol: '₹',
@@ -170,6 +171,12 @@ describe('GiftCardCheckoutScreen — summary', () => {
     expect(screen.getByTestId('gift-card-total-delivery-value')).toHaveTextContent('₹99.00');
     expect(screen.getByTestId('gift-card-total-value')).toHaveTextContent('₹1099.00');
     expect(screen.getByTestId('gift-card-delivery-address')).toBeOnTheScreen();
+    // Where the cards go is asked above what they cost.
+    const ids = screen.getAllByTestId(/^gift-card-(delivery-address|order-total)$/);
+    expect(ids.map((node) => node.props.testID)).toEqual([
+      'gift-card-delivery-address',
+      'gift-card-order-total',
+    ]);
   });
 
   it('will not take a printed order without a courier-ready address', async () => {
@@ -214,9 +221,13 @@ describe('GiftCardCheckoutScreen — dummy engine', () => {
     // The screen rose once as it opened, and the purchase once as it replaced the form.
     expect(rises(timing)).toBe(2);
     timing.mockRestore();
-    expect(screen.getByTestId('drawn-tick').props['aria-label']).toBe(
+    // A gift icon on its disc, not the booking's drawn tick, still announced as success.
+    expect(screen.queryByTestId('drawn-tick')).toBeNull();
+    expect(screen.getByTestId('gift-card-success-icon').props['aria-label']).toBe(
       fallbackT('mweb.paymentLottie.paymentSuccessful'),
     );
+    expect(screen.getByText(fallbackT('mweb.checkout.paymentId'))).toBeOnTheScreen();
+    expect(screen.getByText('pay_abc1')).toBeOnTheScreen();
     // The amount paid is the rolling figure: equal-width digits.
     expect(screen.getByText('₹500.00')).toHaveStyle({ fontVariant: ['tabular-nums'] });
     expect(pay).toHaveBeenCalledWith(expect.objectContaining({ line1: '12 Main Street' }), null);

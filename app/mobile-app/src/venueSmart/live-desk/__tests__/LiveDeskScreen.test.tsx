@@ -141,6 +141,8 @@ describe('Live Desk', () => {
     serve([VenueSmartTablesDocument, TABLES]);
     open(VENUE_SMART_FLAGS.TABLES, VENUE_SMART_FLAGS.TABLE_QR);
     expect((await screen.findByTestId('live-desk-table-t1')).props['aria-label']).toMatch(/^T1, ./);
+    // The status colour is the box's top edge.
+    expect(screen.getByTestId('live-desk-table-t1')).toHaveStyle({ borderTopWidth: 4 });
     expect(screen.getByTestId('live-desk-table-t2').props['aria-label']).not.toBe(
       screen.getByTestId('live-desk-table-t1').props['aria-label'].replace('T1', 'T2'),
     );

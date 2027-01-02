@@ -61,6 +61,9 @@ export default function VenueCalendar({ venueId, holidays, onVenueChanged }: Rea
           </Typography>
           <MonthNavigator anchor={anchor} range={range} onChange={setAnchor} />
         </Stack>
+        <Typography variant="caption" component="p" sx={{ color: 'text.secondary', mb: 2 }} data-testid="venue-calendar-hint">
+          {t('partners.venueSetup.calendarHint')}
+        </Typography>
         {slots.error && (
           <Alert severity="error" sx={{ mb: 2 }}>
             {slots.error.message}
@@ -81,9 +84,6 @@ export default function VenueCalendar({ venueId, holidays, onVenueChanged }: Rea
           }
         />
         <CalendarLegend />
-        <Typography variant="caption" component="p" sx={{ color: 'text.secondary', mt: 1 }}>
-          {t('partners.venueSetup.calendarHint')}
-        </Typography>
       </CardContent>
       <CalendarDayDrawer
         ymd={selected}

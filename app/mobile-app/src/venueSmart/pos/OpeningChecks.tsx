@@ -49,8 +49,16 @@ export function OpeningChecks({
   return (
     <YStack gap={8} testID="pos-open-checks">
       <SectionTitle>{t('venueSmartPos.checks.title')}</SectionTitle>
-      {checks.map((check) => (
-        <XStack key={check.key} testID={`pos-open-check-${check.key}`} alignItems="center" gap={12}>
+      {checks.map((check, index) => (
+        <XStack
+          key={check.key}
+          testID={`pos-open-check-${check.key}`}
+          alignItems="center"
+          gap={12}
+          paddingVertical={8}
+          borderTopWidth={index === 0 ? 0 : 1}
+          borderColor="$borderColor"
+        >
           <IconDisc name={CHECK_ICON[check.key]} />
           <Text flex={1} fontSize={15} color="$color">
             {check.label}

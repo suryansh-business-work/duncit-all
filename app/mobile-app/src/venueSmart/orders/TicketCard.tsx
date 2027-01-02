@@ -77,13 +77,20 @@ function useMetaLine(card: BoardCard): string {
 }
 
 /** A guest's QR order on the board: read here, moved on the food orders screen. */
-function QrNote() {
+function QrNote({ testID }: Readonly<{ testID: string }>) {
   const { t } = useTranslation();
   const { muted } = useThemeColors();
   return (
-    <XStack gap={8} alignItems="center">
+    <XStack
+      testID={testID}
+      gap={8}
+      alignItems="center"
+      padding={12}
+      borderRadius={12}
+      backgroundColor="$soft"
+    >
       <MaterialIcons name="qr-code-2" size={20} color={muted} />
-      <Text flex={1} fontSize={15} color="$muted">
+      <Text flex={1} fontSize={15} color="$color">
         {t('venueSmartOrders.card.qrNote')}
       </Text>
     </XStack>
@@ -134,7 +141,7 @@ export function TicketCard({ card, busy, locked, onMove }: Readonly<Props>) {
           onPress={() => fireAndForget(onMove(card, next))}
         />
       ) : null}
-      {movesElsewhere(card) ? <QrNote /> : null}
+      {movesElsewhere(card) ? <QrNote testID={`order-qr-note-${card.id}`} /> : null}
     </SurfaceCard>
   );
 }

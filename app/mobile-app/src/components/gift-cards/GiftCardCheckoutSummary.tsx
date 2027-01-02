@@ -17,8 +17,8 @@ interface Props {
   deliveryControl: Control<ShipToValues, unknown, ShipToValues>;
 }
 
-/** What is being bought, above the checkout form: the card, who it is for, what
- * it costs and, for printed cards, where it is sent. */
+/** What is being bought, above the checkout form: the card, who it is for, for
+ * printed cards where it is sent, and then what it costs. */
 export function GiftCardCheckoutSummary({
   selection,
   totals,
@@ -47,11 +47,11 @@ export function GiftCardCheckoutSummary({
       <Text testID="gift-card-checkout-recipient" fontSize={13} color="$muted">
         {t('mweb.giftCards.checkoutFor', { vars: { who: forWhom } })}
       </Text>
+      {printed ? <GiftCardDeliveryAddress control={deliveryControl} /> : null}
       <GiftCardTotalCard totals={totals} currency={currency} />
       <Text fontSize={12} color="$muted">
         {printed ? t('mweb.giftCards.checkoutNotePrinted') : t('mweb.giftCards.checkoutNote')}
       </Text>
-      {printed ? <GiftCardDeliveryAddress control={deliveryControl} /> : null}
     </>
   );
 }

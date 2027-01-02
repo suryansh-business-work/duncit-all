@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ListItemIcon, ListItemText, Menu, MenuItem } from '@mui/material';
+import { List, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import VisibilityRoundedIcon from '@mui/icons-material/VisibilityRounded';
 import EditRoundedIcon from '@mui/icons-material/EditRounded';
 import LinkRoundedIcon from '@mui/icons-material/LinkRounded';
@@ -8,6 +8,7 @@ import PauseCircleOutlineRoundedIcon from '@mui/icons-material/PauseCircleOutlin
 import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded';
 import RestoreRoundedIcon from '@mui/icons-material/RestoreRounded';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+import ResponsiveDialog from '../../components/ResponsiveDialog';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { BrandActionItem, BrandActionKey } from './brand-actions';
 
@@ -23,29 +24,32 @@ const ICON: Readonly<Record<BrandActionKey, ReactNode>> = {
 };
 
 interface Props {
-  anchor: HTMLElement | null;
+  /** The brand's name. */
+  title: string;
   items: BrandActionItem[];
   onPick: (key: BrandActionKey) => void;
   onClose: () => void;
 }
 
-/** A brand's row menu. Native twin: BrandActionsSheet. */
-export default function BrandActionsMenu({ anchor, items, onPick, onClose }: Readonly<Props>) {
+/** A brand row's menu as a bottom sheet. Mounted only while open. Native twin: BrandActionsSheet. */
+export default function BrandActionsMenu({ title, items, onPick, onClose }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={onClose} data-testid="brand-actions-menu">
-      {items.map((item) => (
-        <MenuItem
-          key={item.key}
-          disabled={item.disabled}
-          onClick={() => onPick(item.key)}
-          sx={item.destructive ? { color: 'error.main' } : undefined}
-          data-testid={`brand-action-${item.key}`}
-        >
-          <ListItemIcon sx={item.destructive ? { color: 'error.main' } : undefined}>{ICON[item.key]}</ListItemIcon>
-          <ListItemText>{t(item.label)}</ListItemText>
-        </MenuItem>
-      ))}
-    </Menu>
+    <ResponsiveDialog open onClose={onClose} title={title} bottomSheetOnly testId="brand-actions-menu">
+      <List disablePadding>
+        {items.map((item) => (
+          <ListItemButton
+            key={item.key}
+            disabled={item.disabled}
+            onClick={() => onPick(item.key)}
+            sx={{ minHeight: 48, px: 0, color: item.destructive ? 'error.main' : 'text.primary' }}
+            data-testid={`brand-action-${item.key}`}
+          >
+            <ListItemIcon sx={{ color: item.destructive ? 'error.main' : 'primary.main' }}>{ICON[item.key]}</ListItemIcon>
+            <ListItemText primary={t(item.label)} slotProps={{ primary: { sx: { fontWeight: 700 } } }} />
+          </ListItemButton>
+        ))}
+      </List>
+    </ResponsiveDialog>
   );
 }

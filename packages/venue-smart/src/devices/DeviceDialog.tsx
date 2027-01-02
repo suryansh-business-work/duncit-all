@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { Alert, Dialog, DialogActions, DialogContent, DialogTitle, Stack } from '@mui/material';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import type { VenueDeviceRole } from '@duncit/gql-types';
 import { DuncitButton } from '@duncit/buttons';
 import { useConfirm } from '@duncit/dialogs';
@@ -65,7 +66,14 @@ export default function DeviceDialog({ device, onClose, onChanged }: Readonly<Pr
         </Stack>
       </DialogContent>
       <DialogActions sx={{ justifyContent: 'space-between' }}>
-        <DuncitButton color="error" disabled={action.busy} onClick={remove} data-testid="device-remove">
+        <DuncitButton
+          variant="outlined"
+          color="error"
+          startIcon={<DeleteOutlineIcon />}
+          disabled={action.busy}
+          onClick={remove}
+          data-testid="device-remove"
+        >
           {t('venueSmartCameras.devices.remove')}
         </DuncitButton>
         <DuncitButton onClick={onClose} disabled={action.busy} data-testid="device-close">

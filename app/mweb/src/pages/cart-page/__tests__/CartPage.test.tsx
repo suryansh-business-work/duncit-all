@@ -57,6 +57,9 @@ describe('CartPage + CartContext', () => {
   it('shows the empty state with a Pod Shop CTA', () => {
     renderCart();
     expect(screen.getByText('Your cart is empty')).toBeInTheDocument();
+    expect(screen.getByTestId('cart-empty-hint')).toHaveTextContent(
+      'Add products from any Pod Shop and they will wait for you here.',
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Explore Pod Shop' }));
     expect(screen.getByText('SHOP')).toBeInTheDocument();
   });

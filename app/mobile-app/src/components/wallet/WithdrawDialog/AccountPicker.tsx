@@ -1,5 +1,7 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { PayoutAccount } from '@/hooks/useMyPayoutAccounts';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -32,6 +34,7 @@ export function AccountPicker({
   onChangeAccount,
 }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { primary, success } = useThemeColors();
   const none = !loading && !loadError && accounts.length === 0;
   return (
     <YStack gap={8}>
@@ -55,6 +58,15 @@ export function AccountPicker({
           {t('withdraw.account.none')}
         </Text>
       ) : null}
+      {accounts.length > 0 || fieldError ? (
+        <Text
+          fontSize={12}
+          color={fieldError ? '$danger' : '$muted'}
+          testID={fieldError ? 'account_id-error' : undefined}
+        >
+          {fieldError ?? t('withdraw.account.hint')}
+        </Text>
+      ) : null}
       {accounts.length > 0 ? (
         <YStack gap={8} role="radiogroup" aria-label={t('withdraw.account.label')}>
           {accounts.map((a) => (
@@ -69,27 +81,23 @@ export function AccountPicker({
               minHeight={44}
               alignItems="center"
               paddingHorizontal={12}
+              gap={8}
               borderRadius={14}
               borderWidth={1}
               borderColor={picked === a.id ? '$primary' : '$borderColor'}
               backgroundColor={picked === a.id ? '$soft' : 'transparent'}
               pressStyle={PRESS_STYLE.control}
             >
-              <Text fontSize={13.5} color="$color">
+              <MaterialIcons name="account-balance" size={20} color={primary} aria-hidden />
+              <Text flex={1} fontSize={13.5} color="$color">
                 {accountText(a)}
               </Text>
+              {picked === a.id ? (
+                <MaterialIcons name="check-circle" size={20} color={success} aria-hidden />
+              ) : null}
             </XStack>
           ))}
         </YStack>
-      ) : null}
-      {accounts.length > 0 || fieldError ? (
-        <Text
-          fontSize={12}
-          color={fieldError ? '$danger' : '$muted'}
-          testID={fieldError ? 'account_id-error' : undefined}
-        >
-          {fieldError ?? t('withdraw.account.hint')}
-        </Text>
       ) : null}
       <Text
         testID="withdraw-change-account"

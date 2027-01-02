@@ -47,7 +47,8 @@ export function TrendCard({ trend }: Readonly<Props>) {
         {t('clubAdmin.dashboard.monthlyTrend')}
       </Text>
       <ChipSelectField
-        label=""
+        label={t('clubAdmin.dashboard.monthlyTrend')}
+        hideLabel
         options={options}
         value={series}
         onChange={(next) => setSeries(next as ClubAdminTrendKey)}

@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { Text } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 import { spacing } from '@duncit/auth-tokens';
 import { ownOptionLimitsOf } from '@duncit/forms/schemas';
 
 import { StudioSearchField } from '@/components/studio-options/StudioSearchField';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import type { LoadedSetup } from '@/components/venue-setup/VenueSetupBody';
 import { PinnedActions } from '@/components/PinnedActions';
 import { SetupSaveBar } from '@/components/venue-setup/SetupSaveBar';
@@ -68,7 +67,7 @@ export function AmenitiesCard({ venue, config, save }: Readonly<LoadedSetup>) {
   };
 
   return (
-    <SurfaceCard gap={spacing.lg} testID="venue-amenities">
+    <YStack gap={spacing.sectionGap} testID="venue-amenities">
       <StudioSearchField
         value={search}
         onChange={setSearch}
@@ -108,6 +107,6 @@ export function AmenitiesCard({ venue, config, save }: Readonly<LoadedSetup>) {
           onSave={() => fireAndForget(submit())}
         />
       </PinnedActions>
-    </SurfaceCard>
+    </YStack>
   );
 }

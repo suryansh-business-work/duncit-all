@@ -45,6 +45,16 @@ describe('WishlistTab', () => {
     expect(screen.getByTestId('wishlist-empty')).toBeInTheDocument();
   });
 
+  it('shows the saved price and moves the product to the cart from its button', () => {
+    renderTab();
+    const key = wishlistKey(apron);
+    expect(screen.getByTestId(`wishlist-price-${key}`)).toHaveTextContent('Rs 249');
+    expect(screen.getByTestId(`wishlist-remove-${key}`)).toHaveTextContent('Remove');
+    fireEvent.click(screen.getByTestId(`wishlist-move-cart-${key}`));
+    expect(store.moveToCart).toHaveBeenCalledWith(apron);
+    expect(store.remove).not.toHaveBeenCalled();
+  });
+
   it('removes from the row button and from a swipe through the same handler', () => {
     renderTab();
     const key = wishlistKey(apron);

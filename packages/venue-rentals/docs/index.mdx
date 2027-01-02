@@ -105,7 +105,8 @@ and the Razorpay refund ids, attempts and errors, and an *Open profile* link (th
 `/users/:user_id`); **VENUE** (the owner or a Venues-console editor) sees the guest's name and phone to
 arrange the return, never those. The UI hides the Finance-only parts too.
 
-**Add proof** (Finance and the venue): an optional note (at most `RENTAL_PROOF_NOTE_MAX` characters),
+**Add proof** (Finance and the venue) is a full-width button under the proofs list, in the same place in the
+app. It takes an optional note (at most `RENTAL_PROOF_NOTE_MAX` characters),
 photos (at most `RENTAL_PROOF_IMAGES_MAX`, uploaded through the venue photo field's ImageKit picker),
 or both, never neither (`makeRentalProofSchema` from `@duncit/forms/schemas`). Proofs are notes:
 Razorpay's record, not a proof, is what shows a refund happened.

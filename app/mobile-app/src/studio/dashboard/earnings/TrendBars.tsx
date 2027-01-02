@@ -15,7 +15,8 @@ interface Props {
 
 /**
  * A period's figure, one bar per week or month. Each bar carries its figure
- * over it and its week or month under it. The chart is one image to a screen
+ * over it (zero included, drawn as a thin line) and its week or month under
+ * it. The chart is one image to a screen
  * reader, named by the whole series, so nothing in it needs seeing.
  */
 export function TrendBars({ bars, format, testID, height = 150 }: Readonly<Props>) {
@@ -42,7 +43,7 @@ export function TrendBars({ bars, format, testID, height = 150 }: Readonly<Props
         return (
           <YStack key={bar.start} flex={1} height="100%" alignItems="center" gap={4}>
             <Text fontSize={10} fontWeight="700" color="$color" numberOfLines={1}>
-              {bar.value > 0 ? bar.figure : ''}
+              {bar.figure}
             </Text>
             <YStack
               flex={1}
@@ -51,12 +52,12 @@ export function TrendBars({ bars, format, testID, height = 150 }: Readonly<Props
               borderRadius={8}
               overflow="hidden"
               justifyContent="flex-end"
-              backgroundColor="$soft"
             >
               <YStack
                 testID={`${testID}-bar-${bar.start}`}
                 width="100%"
                 height={barHeight > 0 ? `${barHeight}%` : 0}
+                minHeight={spacing.xs}
                 borderRadius={8}
                 backgroundColor="$primary"
               />

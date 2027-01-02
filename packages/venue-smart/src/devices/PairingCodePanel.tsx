@@ -36,11 +36,6 @@ export default function PairingCodePanel({ pairing, waiting = false }: Readonly<
       <Typography role="timer" sx={{ fontWeight: 600, color: expired ? 'error.main' : 'primary.main' }} data-testid="pairing-code-countdown">
         {expired ? t('venueSmartCameras.devices.pair.expired') : t('venueSmartCameras.devices.pair.worksFor', { vars: { time: venuePairingClock(left) } })}
       </Typography>
-      {waiting && !expired ? (
-        <Typography role="status" variant="body2" sx={{ color: 'text.secondary' }} data-testid="pairing-code-waiting">
-          {t('venueSmartCameras.devices.pair.waiting')}
-        </Typography>
-      ) : null}
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         {t('venueSmartCameras.devices.pair.orCode')}
       </Typography>
@@ -52,6 +47,11 @@ export default function PairingCodePanel({ pairing, waiting = false }: Readonly<
       >
         {spacedVenuePairingCode(pairing.code)}
       </Typography>
+      {waiting && !expired ? (
+        <Typography role="status" variant="body2" sx={{ color: 'text.secondary' }} data-testid="pairing-code-waiting">
+          {t('venueSmartCameras.devices.pair.waiting')}
+        </Typography>
+      ) : null}
     </Stack>
   );
 }

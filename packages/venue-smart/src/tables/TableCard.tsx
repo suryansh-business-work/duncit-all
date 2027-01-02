@@ -48,7 +48,7 @@ export default function TableCard({ table, now, monitoringOn }: Readonly<Props>)
               {time}
             </Typography>
             {venueTableCameraSaysOccupied(table, monitoringOn) ? (
-              <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', color: 'text.secondary' }} data-testid={`table-camera-${table.id}`}>
+              <Stack direction="row" spacing={0.5} sx={[{ alignItems: 'center', color: 'text.secondary' }, onPhone({ color: 'primary.main' })]} data-testid={`table-camera-${table.id}`}>
                 <VideocamOutlinedIcon fontSize="small" aria-hidden />
                 <Typography variant="caption">{t('venueSmartFloor.tables.cameraSays')}</Typography>
               </Stack>

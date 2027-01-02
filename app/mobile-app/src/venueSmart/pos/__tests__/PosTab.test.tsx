@@ -377,7 +377,9 @@ describe('POS tab: an open till', () => {
 
   it('starts a dine-in bill with no table picker while Tables is off', async () => {
     renderWithProviders(<VenueSmartPosScreen />);
-    fireEvent.press(await screen.findByTestId('pos-new-bill'));
+    const newBill = await screen.findByTestId('pos-new-bill');
+    expect(screen.UNSAFE_getByProps({ name: 'add', size: 22 })).toBeTruthy();
+    fireEvent.press(newBill);
     expect(screen.getByTestId('pos-new-bill-type-DINE_IN').props['aria-checked']).toBe(true);
     expect(screen.queryByTestId('pos-table')).toBeNull();
     fireEvent.press(screen.getByTestId('pos-new-bill-start'));

@@ -29,7 +29,7 @@ export default function BrandPickerChips({ brands, value, onChange, testId }: Re
               key={brand.id || 'all'}
               label={brand.brand_name}
               color={active ? 'primary' : 'default'}
-              variant={active ? 'filled' : 'outlined'}
+              variant="filled"
               aria-pressed={active}
               onClick={() => onChange(brand.id)}
               data-testid={`${testId}-${brand.id || 'all'}`}

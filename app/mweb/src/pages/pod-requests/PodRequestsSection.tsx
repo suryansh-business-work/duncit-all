@@ -1,11 +1,11 @@
 import { Link as RouterLink } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import { Alert, Skeleton, Stack } from '@mui/material';
-import TravelExploreRoundedIcon from '@mui/icons-material/TravelExploreRounded';
+import { Alert, Box, Skeleton, Stack } from '@mui/material';
+import SearchIcon from '@mui/icons-material/Search';
 import { DuncitButton } from '@duncit/buttons';
 import { DuncitTabs, useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import { splitPodRequests, type PodRequestSide } from '@duncit/utils';
-import HostSectionHeader from '../host-manage-page/HostSectionHeader';
+import GroupLabel from '../host-manage-page/GroupLabel';
 import { useTranslation } from '../../i18n/useTranslation';
 import PodRequestList from './components/PodRequestList';
 import RespondButtons from './components/RespondButtons';
@@ -16,15 +16,6 @@ type RequestsTab = 'REQUESTS' | 'ACCEPTED';
 
 /** Studio pages carry other strips, so this one keeps its own query param. */
 const TAB_PARAM = 'selectedtab_podrequests';
-
-const SEGMENTED_SX = {
-  p: 0.5,
-  borderRadius: 999,
-  bgcolor: 'background.paper',
-  border: '1px solid var(--duncit-card-border)',
-  '& .MuiTab-root': { minHeight: 40, borderRadius: 999, fontWeight: 600, color: 'text.primary', flex: 1 },
-  '& .MuiTab-root.Mui-selected': { bgcolor: 'primary.main', color: 'primary.contrastText' },
-} as const;
 
 interface Props {
   side: PodRequestSide;
@@ -64,17 +55,10 @@ export default function PodRequestsSection({ side, venueId }: Readonly<Props>) {
 
   return (
     <Stack spacing={1.5} data-testid={`pod-requests-section-${side.toLowerCase()}`}>
-      <HostSectionHeader
-        title={isHost ? t('podRequests.fromVenuesTitle') : t('podRequests.fromHostsTitle')}
-        testId="pod-requests-title"
-      />
-      <DuncitTabs
-        {...tabs}
-        variant="fullWidth"
-        textColor="primary"
-        slotProps={{ indicator: { sx: { display: 'none' } } }}
-        sx={SEGMENTED_SX}
-      />
+      <DuncitTabs {...tabs} aria-label={t('mweb.studioNav.podRequests')} searchable={false} />
+      <Box data-testid="pod-requests-title">
+        <GroupLabel text={isHost ? t('podRequests.fromVenuesTitle') : t('podRequests.fromHostsTitle')} />
+      </Box>
       {query.error && <Alert severity="error">{query.error.message}</Alert>}
       {actions.error && (
         <Alert severity="error" onClose={actions.clearError} data-testid="pod-requests-action-error">
@@ -103,17 +87,17 @@ export default function PodRequestsSection({ side, venueId }: Readonly<Props>) {
       {!loading && tabs.value === 'ACCEPTED' && (
         <PodRequestList requests={accepted} emptyText={t('podRequests.emptyAccepted')} testId="pod-requests-accepted" />
       )}
-      <HostSectionHeader
-        title={isHost ? t('podRequests.sentToVenuesTitle') : t('podRequests.sentToHostsTitle')}
-        count={sent.length}
-        testId="pod-requests-sent-title"
-      />
+      <Box data-testid="pod-requests-sent-title">
+        <GroupLabel
+          text={`${t(isHost ? 'podRequests.sentToVenuesTitle' : 'podRequests.sentToHostsTitle')} (${sent.length})`}
+        />
+      </Box>
       {!loading && <PodRequestList requests={sent} emptyText={t('podRequests.emptySent')} testId="pod-requests-sent" />}
       <DuncitButton
         component={RouterLink}
         to={isHost ? '/host/nearby-venues' : '/venues/nearby-hosts'}
         variant="outlined"
-        startIcon={<TravelExploreRoundedIcon />}
+        startIcon={<SearchIcon />}
         data-testid="pod-requests-search"
       >
         {isHost ? t('podRequests.searchVenuesTitle') : t('podRequests.searchHostsTitle')}

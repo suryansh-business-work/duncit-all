@@ -34,7 +34,7 @@ function Legend({ tables }: Readonly<{ tables: readonly FloorTable[] }>) {
   );
 }
 
-/** Every table of the venue as a box drawn in its status colour, with how many are in each status. */
+/** Every table of the venue as a box topped by its status colour, with how many are in each status. */
 export default function TableOccupancy({ read, withQr }: Readonly<Props>) {
   const { t } = useFloorCopy();
   const { onNavigate } = useSmartHost();
@@ -62,7 +62,7 @@ export default function TableOccupancy({ read, withQr }: Readonly<Props>) {
                       key={table.id}
                       role="listitem"
                       title={t(venueTableStatusKey(table.status))}
-                      sx={{ py: 1, textAlign: 'center', borderRadius: 2, border: 2, borderColor: `${STATUS_TONE[table.status]}.main`, typography: 'body2', fontWeight: 700 }}
+                      sx={{ py: 1.5, textAlign: 'center', borderRadius: 2, bgcolor: 'action.hover', borderTop: 4, borderColor: `${STATUS_TONE[table.status]}.main`, typography: 'body2', fontWeight: 700 }}
                       data-testid={`occupancy-table-${table.id}`}
                     >
                       {table.label}

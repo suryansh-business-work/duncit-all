@@ -1,16 +1,7 @@
 import { useState } from 'react';
-import {
-  Badge,
-  Menu,
-  MenuItem,
-  Popover,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material';
-import TuneIcon from '@mui/icons-material/TuneRounded';
-import SortIcon from '@mui/icons-material/SwapVertRounded';
-import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
+import { Menu, MenuItem, Popover, Stack, TextField, Typography } from '@mui/material';
+import { DuncitButton } from '@duncit/buttons';
+import FilterSortPills from '../../components/FilterSortPills';
 import SearchPillField from '../pod-list/SearchPillField';
 import type { SavedCategory } from './queries';
 import {
@@ -23,26 +14,6 @@ import {
 } from './savedItemsFilter';
 import { useTranslation } from '../../i18n/useTranslation';
 import { testIdProps } from '../../utils/testIdProps';
-
-/** The round green filter beside the search pill, and a round surface sort —
- * both the pill's height. Min-height pins them against the coarse-pointer rule. */
-const FILTER_BTN_SX = {
-  width: 48,
-  height: 48,
-  minHeight: 48,
-  bgcolor: 'primary.main',
-  color: 'primary.contrastText',
-  '&:hover': { bgcolor: 'primary.dark' },
-} as const;
-const SORT_BTN_SX = {
-  width: 48,
-  height: 48,
-  minHeight: 48,
-  bgcolor: 'background.paper',
-  color: 'text.primary',
-  border: '1px solid var(--duncit-card-border)',
-  '&:hover': { bgcolor: 'background.paper' },
-} as const;
 
 interface LevelSelectProps {
   label: string;
@@ -100,9 +71,7 @@ export default function SavedItemsToolbar({ search, onSearch, filters, onFilters
   const resetCategory = () => onFilters({ ...filters, superId: '', categoryId: '', subId: '' });
 
   return (
-    <Stack data-testid="saved-items-toolbar" direction="row" spacing={1} sx={{
-      alignItems: "center"
-    }}>
+    <Stack data-testid="saved-items-toolbar" spacing={1.5}>
       <SearchPillField
         testId="saved-items-toolbar-search"
         placeholder={t('mweb.common.searchSavedPods')}
@@ -110,26 +79,17 @@ export default function SavedItemsToolbar({ search, onSearch, filters, onFilters
         onChange={onSearch}
         ariaLabel="Search saved pods"
       />
-      <Badge color="secondary" badgeContent={filterCount} overlap="circular">
-        <DuncitIconButton
-          data-testid="saved-items-toolbar-filter"
-          aria-label={t('mweb.savedItems.filterByCategory')}
-          aria-expanded={!!filterAnchor}
-          onClick={(event) => setFilterAnchor(event.currentTarget)}
-          sx={FILTER_BTN_SX}
-        >
-          <TuneIcon />
-        </DuncitIconButton>
-      </Badge>
-      <DuncitIconButton
-        data-testid="saved-items-toolbar-sort"
-        aria-label={t('mweb.savedItems.sortSavedPods')}
-        aria-expanded={!!sortAnchor}
-        onClick={(event) => setSortAnchor(event.currentTarget)}
-        sx={SORT_BTN_SX}
-      >
-        <SortIcon />
-      </DuncitIconButton>
+      <FilterSortPills
+        filterTestId="saved-items-toolbar-filter"
+        sortTestId="saved-items-toolbar-sort"
+        filterCount={filterCount}
+        filterLabel={t('mweb.savedItems.filterByCategory')}
+        sortLabel={t('mweb.savedItems.sortSavedPods')}
+        filterExpanded={!!filterAnchor}
+        sortExpanded={!!sortAnchor}
+        onFilter={(event) => setFilterAnchor(event.currentTarget)}
+        onSort={(event) => setSortAnchor(event.currentTarget)}
+      />
 
       <Popover
         open={Boolean(filterAnchor)}

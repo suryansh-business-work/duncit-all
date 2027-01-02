@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { Box, CircularProgress, Stack } from '@mui/material';
-import SortIcon from '@mui/icons-material/SwapVert';
-import FilterIcon from '@mui/icons-material/TuneOutlined';
-import { DuncitButton } from '@duncit/buttons';
+import FilterSortPills from '../../components/FilterSortPills';
 import PodOrderingInfo from '../../components/pod-ordering/PodOrderingInfo';
 import SearchResultsSection from './SearchResultsSection';
 import SearchSortMenu from './SearchSortMenu';
@@ -11,20 +9,6 @@ import SearchEmptyState from './SearchEmptyState';
 import { sortClubResults, type SearchSort } from './searchSort';
 import type { SearchCategory } from './useSearchDiscovery';
 import { useTranslation } from '../../i18n/useTranslation';
-
-/** A 40px pill on the page ground: surface at rest; the Filter pill turns
- * green while a category is applied. Explicit min-height keeps the
- * coarse-pointer 44px rule from stretching it. */
-const PILL_SX = {
-  height: 40,
-  minHeight: 40,
-  px: 2,
-  bgcolor: 'background.paper',
-  color: 'text.primary',
-  border: '1px solid var(--duncit-card-border)',
-  '&:hover': { bgcolor: 'background.paper' },
-} as const;
-const ACTIVE_PILL_SX = { height: 40, minHeight: 40, px: 2 } as const;
 
 interface ClubResult {
   is_following: boolean;
@@ -98,21 +82,14 @@ export default function SearchResults({
 
   return (
     <Stack data-testid="search-results" spacing={2.5}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-        <DuncitButton data-testid="search-results-sort" startIcon={<SortIcon />} onClick={() => setSortOpen(true)} sx={PILL_SX}>
-          Sort
-        </DuncitButton>
-        <DuncitButton
-          data-testid="search-results-filter"
-          variant={categoryId ? 'contained' : 'text'}
-          startIcon={<FilterIcon />}
-          onClick={() => setFilterOpen(true)}
-          sx={categoryId ? ACTIVE_PILL_SX : PILL_SX}
-        >
-          Filter
-        </DuncitButton>
-        <PodOrderingInfo list="search" />
-      </Stack>
+      <FilterSortPills
+        filterTestId="search-results-filter"
+        sortTestId="search-results-sort"
+        filterActive={Boolean(categoryId)}
+        onFilter={() => setFilterOpen(true)}
+        onSort={() => setSortOpen(true)}
+        trailing={<PodOrderingInfo list="search" />}
+      />
 
       {loading && isEmpty ? (
         <Box data-testid="search-results-loading" sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>

@@ -8,6 +8,7 @@ export function Figure({
   strong = false,
   plain = false,
   centered = false,
+  labelFirst = false,
 }: Readonly<{
   label: string;
   value: string | number;
@@ -16,6 +17,8 @@ export function Figure({
   /** No tile behind it: the home's figures sit straight on their card. */
   plain?: boolean;
   centered?: boolean;
+  /** The name over the number, as the home's orders and average read. */
+  labelFirst?: boolean;
 }>) {
   const tile = strong ? '$primarySoft' : '$soft';
   return (
@@ -25,6 +28,7 @@ export function Figure({
       flexGrow={1}
       flexBasis={90}
       gap={2}
+      flexDirection={labelFirst ? 'column-reverse' : 'column'}
       padding={plain ? 0 : 12}
       borderRadius={16}
       backgroundColor={plain ? 'transparent' : tile}

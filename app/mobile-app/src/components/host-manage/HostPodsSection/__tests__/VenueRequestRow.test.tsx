@@ -65,6 +65,7 @@ describe('VenueRequestReach', () => {
     mockedRequest.mockResolvedValue({ venueChatRoom: { host: null, venue: null } });
     renderWithProviders(<VenueRequestReach podId="p1" />);
     expect(screen.queryByTestId('contact-sheet-stub')).toBeNull();
+    expect(screen.getByText('Call Venue')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('venue-request-contact-p1'));
     await waitFor(() => expect(screen.getByTestId('contact-sheet-stub')).toBeOnTheScreen());
     expect(mockedRequest.mock.calls[0]?.[1]).toEqual({ podId: 'p1' });

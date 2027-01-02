@@ -28,8 +28,8 @@ function Line({ label, value, testId, bold = false, long = false }: Readonly<{ l
 }
 
 /**
- * One gift card order — its status, progress, what was paid, and for printed
- * cards the courier and every scan. Re-reads itself while the order is still
+ * One gift card order — its status, progress, for printed cards the courier and
+ * every scan, and what was paid. Re-reads itself while the order is still
  * moving, so a courier update shows without a refresh. Twin of the native
  * GiftCardOrderScreen; the links in the order emails and WhatsApp open here.
  */
@@ -86,11 +86,7 @@ export default function GiftCardOrderPage() {
               sealedLabel={t('mweb.giftCards.sealedOrdered')}
             />
             <OrderProgress order={order} />
-            {live && (
-              <Typography data-testid="gift-card-order-live" variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
-                {t('mweb.giftCards.orderLiveHint')}
-              </Typography>
-            )}
+            {order.delivery_mode === 'PHYSICAL' && <OrderTrackingCard order={order} />}
             <Card sx={{ p: 2 }}>
               <Stack spacing={1}>
                 <Line testId="gift-card-order-cards" label={t('mweb.giftCards.totalCards', { vars: { n: order.quantity, amount: money(order.amount) } })} value={money(order.cards_value)} />
@@ -99,7 +95,11 @@ export default function GiftCardOrderPage() {
                 {order.recipient_email && <Line long testId="gift-card-order-sent-to" label={t('mweb.giftCards.sentTo')} value={order.recipient_email} />}
               </Stack>
             </Card>
-            {order.delivery_mode === 'PHYSICAL' && <OrderTrackingCard order={order} />}
+            {live && (
+              <Alert data-testid="gift-card-order-live" severity="info">
+                {t('mweb.giftCards.orderLiveHint')}
+              </Alert>
+            )}
           </>
         )}
       </Stack>

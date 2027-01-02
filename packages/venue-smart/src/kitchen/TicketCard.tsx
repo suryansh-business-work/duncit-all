@@ -1,5 +1,7 @@
 import { Alert, Box, Card, CardContent, Chip, List, ListItem, ListItemText, Stack, Typography } from '@mui/material';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import QrCode2Icon from '@mui/icons-material/QrCode2';
+import StickyNote2Icon from '@mui/icons-material/StickyNote2';
 import { DuncitButton } from '@duncit/buttons';
 import { onPhone, softGround, useIsPhone } from '../common/phone';
 import { useVenueSmartCopy } from '../pos/shared/copy';
@@ -62,11 +64,6 @@ export default function TicketCard({ card, busy, onMove }: Readonly<Props>) {
             </Typography>
             {isPhone ? waited : null}
           </Stack>
-          {card.note ? (
-            <Alert severity="info" sx={onPhone({ border: 0, bgcolor: softGround })}>
-              {t('venueSmartOrders.card.note', { vars: { note: card.note } })}
-            </Alert>
-          ) : null}
           <List dense disablePadding>
             {card.lines.map((line, index) => (
               <ListItem key={`${card.id}-${index}`} disableGutters>
@@ -84,20 +81,25 @@ export default function TicketCard({ card, busy, onMove }: Readonly<Props>) {
                     )
                   }
                   secondary={[line.size, ...line.modifiers, line.note].filter(Boolean).join(' · ') || null}
-                  slotProps={{ primary: { sx: [{ fontWeight: 'fontWeightBold' }, onPhone({ fontSize: 18 })] } }}
+                  slotProps={{ primary: { sx: [{ fontWeight: 'fontWeightBold' }, onPhone({ fontSize: 18 })] }, secondary: { sx: onPhone({ pl: '48px' }) } }}
                 />
               </ListItem>
             ))}
           </List>
+          {card.note ? (
+            <Alert severity="info" icon={<StickyNote2Icon fontSize="small" />} sx={onPhone({ border: 0, bgcolor: softGround })}>
+              {t('venueSmartOrders.card.note', { vars: { note: card.note } })}
+            </Alert>
+          ) : null}
           {next ? (
             <DuncitButton variant="contained" disabled={busy} onClick={() => onMove(card, next)} sx={onPhone({ width: '100%', minHeight: 56 })} data-testid={`kitchen-move-${card.id}`}>
               {t('venueSmartWebPos.kitchen.moveTo', { vars: { status: t(`venueSmartWebPos.kitchen.${next}`) } })}
             </DuncitButton>
           ) : null}
           {card.source === 'QR' && card.status !== 'SERVED' ? (
-            <Typography variant="caption" color="text.secondary">
+            <Alert severity="info" icon={<QrCode2Icon fontSize="small" />} sx={onPhone({ border: 0, bgcolor: softGround })} data-testid={`kitchen-qr-note-${card.id}`}>
               {t('venueSmartWebPos.kitchen.qrHint')}
-            </Typography>
+            </Alert>
           ) : null}
         </Stack>
       </CardContent>

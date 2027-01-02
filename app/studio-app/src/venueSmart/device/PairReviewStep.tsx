@@ -20,7 +20,7 @@ export function PairReviewStep({
   const role = DEVICE_ROLE_COPY[preview.role];
   const busy = pairing.busy !== null;
   return (
-    <SurfaceCard testID="pair-review-step" gap={spacing.lg}>
+    <YStack testID="pair-review-step" gap={spacing.lg}>
       <YStack gap={spacing.xs}>
         <Text role="heading" fontSize={22} fontWeight="700" color="$color">
           {t('venueSmart.device.pair.reviewTitle')}
@@ -29,7 +29,7 @@ export function PairReviewStep({
           {t('venueSmart.device.pair.reviewLead')}
         </Text>
       </YStack>
-      <YStack>
+      <SurfaceCard testID="pair-review-facts">
         <FactRow
           testID="pair-review-venue"
           label={t('venueSmart.device.pair.venue')}
@@ -49,7 +49,7 @@ export function PairReviewStep({
           label={t('venueSmart.device.pair.name')}
           value={preview.device_name}
         />
-      </YStack>
+      </SurfaceCard>
       <PairingNoteLine note={pairing.note} />
       <DuncitButton
         testID="pair-review-join"
@@ -75,11 +75,10 @@ export function PairReviewStep({
         testID="pair-review-change"
         label={t('venueSmart.device.pair.changeCode')}
         variant="ghost"
-        tone="neutral"
         fullWidth
         disabled={busy}
         onPress={pairing.changeCode}
       />
-    </SurfaceCard>
+    </YStack>
   );
 }

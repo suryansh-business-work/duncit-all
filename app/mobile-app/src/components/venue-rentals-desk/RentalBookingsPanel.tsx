@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
-import { canMarkRental, formatMoney, rentalStatusKey } from '@duncit/utils';
+import { canMarkRental, formatMoney, rentalStatusKey, type FulfilmentTone } from '@duncit/utils';
 
+import { ToneChip } from '@/components/brand-orders/ToneChip';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
 import { RentalUnitsLine } from '@/components/rentals/RentalUnitsLine';
@@ -15,12 +17,24 @@ import {
   type DeskBooking,
   type DeskStats,
 } from '@/hooks/useVenueRentalDesk';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { formatDateTime } from '@/utils/date-format';
 
 import { RentalRefundChip } from './detail/RentalRefundChip';
 import { MarkRentalSheet } from './MarkRentalSheet';
+
+/** How the rental closed (or that it is still out), in the colours of the web chip.
+ * A status this build does not know reads as still booked, as its label does. */
+const STATUS_TONE: Readonly<Record<string, FulfilmentTone>> = {
+  BOOKED: 'moving',
+  UNAVAILABLE: 'pending',
+  CANCELLED: 'neutral',
+  RELEASED: 'neutral',
+  RETURNED: 'done',
+  DAMAGED: 'failed',
+};
 
 const STAT_TILES: readonly {
   key: Exclude<keyof DeskStats, 'currency_symbol' | '__typename'>;
@@ -67,6 +81,7 @@ function BookingCard({
   onMark,
 }: Readonly<{ row: DeskBooking; onMark: (row: DeskBooking) => void }>) {
   const { t } = useTranslation();
+  const { onPrimary } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   return (
     <SurfaceCard gap={4} testID={`venue-rental-${row.id}`}>
@@ -84,9 +99,11 @@ function BookingCard({
           <Text flex={1} fontSize={14.5} fontWeight="700" color="$color" numberOfLines={1}>
             {row.name}
           </Text>
-          <Text fontSize={12} fontWeight="600" color="$muted">
-            {t(rentalStatusKey(row.status))}
-          </Text>
+          <ToneChip
+            label={t(rentalStatusKey(row.status))}
+            tone={STATUS_TONE[row.status] ?? 'moving'}
+            testID={`venue-rental-${row.id}-status`}
+          />
         </XStack>
         <Text fontSize={12.5} color="$muted" numberOfLines={1}>
           {[row.pod_title, row.guest_name, formatDateTime(row.created_at)]
@@ -102,15 +119,16 @@ function BookingCard({
         </Text>
       ) : null}
       {canMarkRental(row) ? (
-        <XStack marginTop={8}>
+        <YStack marginTop={8}>
           <DuncitButton
             testID={`venue-rental-${row.id}-mark`}
             label={t('venueRentals.mark.action')}
             accessibilityLabel={t('venueRentals.mark.title', { vars: { name: row.name } })}
-            size="sm"
+            fullWidth
+            icon={<MaterialIcons name="check-circle-outline" size={18} color={onPrimary} />}
             onPress={() => onMark(row)}
           />
-        </XStack>
+        </YStack>
       ) : null}
     </SurfaceCard>
   );

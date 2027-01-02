@@ -10,45 +10,47 @@ interface Props {
   brand: BrandListRow;
   request: DeletionRequestRow | null;
   onOpen: () => void;
-  onMenu: (anchor: HTMLElement) => void;
+  onMenu: () => void;
 }
 
-/** One brand: logo, name, tagline, chips, completion and the row menu. Native twin: BrandRow. */
+/** One brand: logo, name and tagline beside the row menu, then chips, completion
+ * and integrations across the card. Native twin: BrandRow. */
 export default function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
   const { t } = useTranslation();
   const name = brand.brand_name || t('partners.ecommBrandPage.untitledBrand');
   const percent = brand.completion?.percent ?? 0;
   return (
-    <Stack direction="row" sx={{ alignItems: 'flex-start', gap: 1, px: 2, py: 1.5 }}>
+    <Box sx={{ position: 'relative' }}>
       <ButtonBase
         onClick={onOpen}
         aria-label={name}
         data-testid={`brand-row-${brand.id}`}
-        sx={{ flex: 1, minWidth: 0, gap: 1, justifyContent: 'flex-start', alignItems: 'flex-start', textAlign: 'left', borderRadius: 1 }}
+        sx={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 1.5, p: 2, textAlign: 'left', borderRadius: 1 }}
       >
-        <BrandAvatar name={name} logoUrl={brand.logo_url} />
-        <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
-          <Box>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', pr: 5 }}>
+          <BrandAvatar name={name} logoUrl={brand.logo_url} />
+          <Box sx={{ flex: 1, minWidth: 0 }}>
             <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700 }}>{name}</Typography>
             <Typography variant="caption" noWrap component="p" sx={{ color: 'text.secondary' }}>{brand.tagline || '—'}</Typography>
           </Box>
-          <BrandStatusChips brand={brand} request={request} />
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            {t('partners.ecommBrandPage.colCompletion')}: {percent}%
-          </Typography>
-          <LinearProgress variant="determinate" value={percent} aria-label={t('partners.ecommBrandPage.colCompletion')} sx={{ height: 6, borderRadius: `${radii.pill}px` }} />
-          <BrandIntegrationChips brand={brand} />
         </Stack>
+        <BrandStatusChips brand={brand} request={request} />
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+          {t('partners.ecommBrandPage.colCompletion')}: {percent}%
+        </Typography>
+        <LinearProgress variant="determinate" value={percent} aria-label={t('partners.ecommBrandPage.colCompletion')} sx={{ height: 6, borderRadius: `${radii.pill}px` }} />
+        <BrandIntegrationChips brand={brand} />
       </ButtonBase>
       <IconButton
         size="small"
         aria-label={t('partners.ecommBrandPage.rowMenu', { vars: { brand: name } })}
-        aria-haspopup="menu"
-        onClick={(e) => onMenu(e.currentTarget)}
+        aria-haspopup="dialog"
+        onClick={onMenu}
         data-testid={`brand-menu-${brand.id}`}
+        sx={{ position: 'absolute', top: 16, right: 8 }}
       >
         <MoreVertRoundedIcon />
       </IconButton>
-    </Stack>
+    </Box>
   );
 }

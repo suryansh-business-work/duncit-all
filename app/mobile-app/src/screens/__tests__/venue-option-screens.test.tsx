@@ -137,5 +137,8 @@ describe('Publish screens', () => {
     mockedMe.mockReturnValue({ data: { me: { roles: [], full_name: 'Asha' } }, isLoading: false });
     renderWithProviders(<HostPublishScreen />);
     expect(screen.queryByTestId('publish-card-HOST')).toBeNull();
+    expect(screen.getByTestId('host-publish-not-host')).toHaveTextContent(
+      /published once you are an approved host/,
+    );
   });
 });

@@ -8,6 +8,7 @@ import type { DeletionRequestRow } from '@/hooks/useBrandDeletionRequests';
 import type { BrandListRow } from '@/hooks/useBrandList';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 import { BrandIntegrationChips, BrandStatusChips } from './BrandChips';
 
 interface Props {
@@ -28,11 +29,10 @@ export function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
   const name = brand.brand_name || t('partners.ecommBrandPage.untitledBrand');
   const percent = brand.completion?.percent ?? 0;
   return (
-    <XStack alignItems="flex-start" gap={8} paddingHorizontal={16} paddingVertical={12}>
-      <XStack
-        flex={1}
-        minWidth={0}
-        gap={8}
+    <YStack position="relative">
+      <YStack
+        gap={12}
+        padding={16}
         role="button"
         aria-label={name}
         tabIndex={0}
@@ -40,9 +40,9 @@ export function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
         pressStyle={PRESS_STYLE.row}
         testID={`brand-row-${brand.id}`}
       >
-        <BrandAvatar name={name} logoUrl={brand.logo_url} />
-        <YStack flex={1} minWidth={0} gap={8}>
-          <YStack gap={2}>
+        <XStack alignItems="center" gap={12} paddingRight={40}>
+          <BrandAvatar name={name} logoUrl={brand.logo_url} />
+          <YStack flex={1} minWidth={0} gap={2}>
             <Text fontSize={15} fontWeight="700" color="$color" numberOfLines={1}>
               {name}
             </Text>
@@ -50,42 +50,46 @@ export function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
               {brand.tagline || '—'}
             </Text>
           </YStack>
-          <BrandStatusChips brand={brand} request={request} />
-          <Text fontSize={12} color="$muted">
-            {t('partners.ecommBrandPage.colCompletion')}: {percent}%
-          </Text>
+        </XStack>
+        <BrandStatusChips brand={brand} request={request} />
+        <Text fontSize={12} color="$muted">
+          {t('partners.ecommBrandPage.colCompletion')}: {percent}%
+        </Text>
+        <YStack
+          height={6}
+          borderRadius={radii.pill}
+          backgroundColor="$soft"
+          overflow="hidden"
+          role="progressbar"
+          aria-label={t('partners.ecommBrandPage.colCompletion')}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent}
+        >
           <YStack
             height={6}
             borderRadius={radii.pill}
-            backgroundColor="$soft"
-            overflow="hidden"
-            role="progressbar"
-            aria-label={t('partners.ecommBrandPage.colCompletion')}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={percent}
-          >
-            <YStack
-              height={6}
-              borderRadius={radii.pill}
-              backgroundColor="$primary"
-              width={`${percent}%`}
-            />
-          </YStack>
-          <BrandIntegrationChips brand={brand} />
+            backgroundColor="$primary"
+            width={`${percent}%`}
+          />
         </YStack>
-      </XStack>
+        <BrandIntegrationChips brand={brand} />
+      </YStack>
       <XStack
+        position="absolute"
+        top={16}
+        right={8}
         role="button"
         aria-label={t('partners.ecommBrandPage.rowMenu', { vars: { brand: name } })}
         tabIndex={0}
         padding={8}
+        hitSlop={hitSlopFor(38)}
         onPress={onMenu}
         pressStyle={PRESS_STYLE.row}
         testID={`brand-menu-${brand.id}`}
       >
         <MaterialIcons name="more-vert" size={22} color={muted} />
       </XStack>
-    </XStack>
+    </YStack>
   );
 }

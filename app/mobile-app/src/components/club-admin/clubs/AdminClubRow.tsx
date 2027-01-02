@@ -10,7 +10,8 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { StatStrip } from '../StatStrip';
 
-const COVER_STYLE = { width: 56, height: 56, borderRadius: radii.xs } as const;
+const COVER_SIZE = 72;
+const COVER_STYLE = { width: COVER_SIZE, height: COVER_SIZE, borderRadius: radii.xs } as const;
 
 interface Props {
   club: AdminClubRowData;
@@ -39,8 +40,8 @@ export function AdminClubRow({ club, testID, onOpenPods, onEdit, onOpenHosts }: 
           <AppImage source={{ uri: club.cover_image_url }} style={COVER_STYLE} />
         ) : (
           <YStack
-            width={56}
-            height={56}
+            width={COVER_SIZE}
+            height={COVER_SIZE}
             borderRadius={radii.xs}
             alignItems="center"
             justifyContent="center"
@@ -105,7 +106,7 @@ export function AdminClubRow({ club, testID, onOpenPods, onEdit, onOpenHosts }: 
         testID={`${testID}-open-pods`}
         label={t('mweb.clubStudio.openPods')}
         onPress={onOpenPods}
-        size="sm"
+        size="lg"
         fullWidth
         icon={<MaterialIcons name="event-note" size={16} color={onPrimary} />}
       />
@@ -117,7 +118,6 @@ export function AdminClubRow({ club, testID, onOpenPods, onEdit, onOpenHosts }: 
             onPress={onEdit}
             variant="outline"
             tone="neutral"
-            size="sm"
             fullWidth
             icon={<MaterialIcons name="edit" size={16} color={ink} />}
           />
@@ -129,7 +129,6 @@ export function AdminClubRow({ club, testID, onOpenPods, onEdit, onOpenHosts }: 
             onPress={onOpenHosts}
             variant="outline"
             tone="neutral"
-            size="sm"
             fullWidth
             icon={<MaterialIcons name="people-alt" size={16} color={ink} />}
           />

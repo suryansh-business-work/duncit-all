@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { MaterialIcons } from '@expo/vector-icons';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { YStack } from 'tamagui';
 import {
@@ -13,6 +14,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { DuncitDialog } from '@/components/DuncitDialog';
 import { FormTextField } from '@/components/FormTextField';
 import type { VenueDeviceRole } from '@/generated/graphql/graphql';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -39,6 +41,7 @@ interface Props {
  */
 export function DeviceDialog({ device, onClose, onChanged }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { danger } = useThemeColors();
   const [confirming, setConfirming] = useState(false);
   const action = useVenueSmartAction('manageDevice', t('venueSmartCameras.common.saveFailed'));
   const schema = useMemo(() => makeVenueDeviceNameSchema(t), [t]);
@@ -119,7 +122,7 @@ export function DeviceDialog({ device, onClose, onChanged }: Readonly<Props>) {
         <DuncitButton
           testID="venue-smart-device-rename"
           label={t('venueSmartCameras.devices.rename')}
-          variant="outline"
+          variant="soft"
           loading={action.busy}
           onPress={() => void rename()}
         />
@@ -134,8 +137,9 @@ export function DeviceDialog({ device, onClose, onChanged }: Readonly<Props>) {
         <DuncitButton
           testID="venue-smart-device-remove"
           label={t('venueSmartCameras.devices.remove')}
-          variant="soft"
+          variant="outline"
           tone="danger"
+          icon={<MaterialIcons name="delete-outline" size={18} color={danger} />}
           onPress={() => setConfirming(true)}
         />
       </YStack>

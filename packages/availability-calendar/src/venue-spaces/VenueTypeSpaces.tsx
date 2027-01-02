@@ -50,7 +50,7 @@ export default function VenueTypeSpaces({ venueId, surface }: Readonly<Props>) {
   if (venue && config) {
     const locked = isVenueTypeLocked(venue);
     return (
-      <Stack spacing={1.5} data-testid="venue-type-capacity">
+      <Stack spacing={3} data-testid="venue-type-capacity">
         <Card variant="outlined">
           <CardContent>
             <VenueTypeForm
@@ -62,17 +62,14 @@ export default function VenueTypeSpaces({ venueId, surface }: Readonly<Props>) {
             />
           </CardContent>
         </Card>
-        <Card variant="outlined">
-          <CardContent>
-            <VenueSpacesEditor
-              spaces={spaces}
-              limits={config}
-              surface={surface}
-              barAction={pinned && !locked ? <Box ref={setSaveSlot} sx={{ display: 'contents' }} /> : undefined}
-              onChange={(next) => save({ capacity_items: next.map((space) => toVenueSpaceInput(space)) })}
-            />
-          </CardContent>
-        </Card>
+        {/* The spaces bring their own list card, under a heading that sits on the page. */}
+        <VenueSpacesEditor
+          spaces={spaces}
+          limits={config}
+          surface={surface}
+          barAction={pinned && !locked ? <Box ref={setSaveSlot} sx={{ display: 'contents' }} /> : undefined}
+          onChange={(next) => save({ capacity_items: next.map((space) => toVenueSpaceInput(space)) })}
+        />
       </Stack>
     );
   }

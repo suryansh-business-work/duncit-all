@@ -71,6 +71,7 @@ describe('PaymentFailureDialog — what it says', () => {
     ).toBeOnTheScreen();
     expect(screen.getByTestId('payment-deducted-notice')).toHaveTextContent(
       fallbackT('mweb.payment.deductedNotice'),
+      { exact: false },
     );
     expect(screen.queryByText(fallbackT('mweb.payment.moneySafe'))).toBeNull();
   });
@@ -98,6 +99,13 @@ describe('PaymentFailureDialog — what it says', () => {
       expect(screen.getByTestId('payment-transaction-id-copied')).toHaveTextContent(
         fallbackT('mweb.payment.transactionIdCopied'),
       ),
+    );
+  });
+
+  it('names the copy action under the id until the copy lands', () => {
+    renderDialog();
+    expect(screen.getByTestId('payment-transaction-id-caption')).toHaveTextContent(
+      fallbackT('mweb.payment.copyTransactionId'),
     );
   });
 
@@ -134,6 +142,20 @@ describe('PaymentFailureDialog — support and actions', () => {
     expect(mockSheet).toHaveBeenCalledWith(expect.objectContaining({ paymentDocId: 'doc9' }));
     fireEvent.press(screen.getByTestId('claim-sheet-stub'));
     expect(screen.queryByTestId('claim-sheet-stub')).toBeNull();
+  });
+
+  it('titles the sheet with the outcome, and its close icon closes it like Close does', () => {
+    const { onClose, onRetry } = renderDialog();
+    expect(screen.getByTestId('payment-failure-dialog-title')).toHaveTextContent(
+      fallbackT('mweb.payment.failedTitle'),
+    );
+    fireEvent.press(screen.getByTestId('payment-failure-dialog-close'));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onRetry).not.toHaveBeenCalled();
+    // Retry reads first, Close under it.
+    expect(
+      screen.getAllByTestId(/^payment-failure-(retry|close)$/).map((node) => node.props.testID),
+    ).toEqual(['payment-failure-retry', 'payment-failure-close']);
   });
 
   it('retries and closes through the bottom actions', () => {

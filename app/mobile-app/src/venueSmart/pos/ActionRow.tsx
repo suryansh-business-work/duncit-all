@@ -4,6 +4,7 @@ import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { IconDisc } from '@/studio/components/IconDisc';
 
 interface Props {
   icon: ComponentProps<typeof MaterialIcons>['name'];
@@ -15,7 +16,7 @@ interface Props {
 
 /** One big row in a list of actions. */
 export function ActionRow({ icon, label, onPress, testID, danger = false }: Readonly<Props>) {
-  const { color, danger: red, muted } = useThemeColors();
+  const { muted } = useThemeColors();
   return (
     <XStack
       testID={testID}
@@ -29,7 +30,7 @@ export function ActionRow({ icon, label, onPress, testID, danger = false }: Read
       gap={12}
       paddingHorizontal={4}
     >
-      <MaterialIcons name={icon} size={24} color={danger ? red : color} />
+      <IconDisc name={icon} />
       <Text flex={1} fontSize={16} fontWeight="600" color={danger ? '$danger' : '$color'}>
         {label}
       </Text>

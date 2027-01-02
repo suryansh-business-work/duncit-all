@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ScrollView } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
@@ -19,6 +20,7 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import { useBrandWarehouses, type BrandWarehouse } from '@/hooks/useBrandWarehouses';
 import { usePickupActions } from '@/hooks/usePickupActions';
 import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -35,6 +37,7 @@ type Editing = BrandWarehouse | 'new' | null;
  */
 export function BrandWarehousesScreen() {
   const { t } = useTranslation();
+  const { color: ink } = useThemeColors();
   const barRoom = useMeasuredHeight();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const routeBrandId = useRoute<RouteProp<RootStackParamList, 'BrandWarehouses'>>().params?.brandId;
@@ -56,36 +59,39 @@ export function BrandWarehousesScreen() {
       >
         <YStack gap={16}>
           {!routeBrandId && desk.brands.length > 1 ? (
-            <YStack gap={8}>
-              <Text fontSize={12} fontWeight="600" color="$muted">
-                {t('mweb.brandWarehouses.brand')}
-              </Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                <XStack gap={8}>
-                  {desk.brands.map((b) => (
-                    <ChoiceChip
-                      solid
-                      key={b.id}
-                      testID={`brand-warehouses-brand-${b.id}`}
-                      label={b.brand_name}
-                      active={b.id === desk.brandId}
-                      onPress={() => desk.selectBrand(b.id)}
-                    />
-                  ))}
-                </XStack>
-              </ScrollView>
-            </YStack>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              aria-label={t('mweb.brandWarehouses.brand')}
+            >
+              <XStack gap={8}>
+                {desk.brands.map((b) => (
+                  <ChoiceChip
+                    solid
+                    key={b.id}
+                    testID={`brand-warehouses-brand-${b.id}`}
+                    label={b.brand_name}
+                    active={b.id === desk.brandId}
+                    onPress={() => desk.selectBrand(b.id)}
+                  />
+                ))}
+              </XStack>
+            </ScrollView>
           ) : null}
-          <SurfaceCard padding={spacing.md}>
-            <Text fontSize={13} color="$muted" testID="brand-warehouses-review-notice">
+          <SurfaceCard flexDirection="row" gap={spacing.md} backgroundColor="$soft">
+            <MaterialIcons name="info-outline" size={20} color={ink} />
+            <Text flex={1} fontSize={13} color="$color" testID="brand-warehouses-review-notice">
               {t('partners.warehouses.reviewNotice')}
             </Text>
           </SurfaceCard>
           {desk.brandId ? (
             <DuncitButton
               label={t(desk.syncing ? 'mweb.brandWarehouses.syncing' : 'mweb.brandWarehouses.sync')}
-              variant="outline"
+              variant="soft"
+              tone="neutral"
+              size="lg"
               fullWidth
+              icon={<MaterialIcons name="sync" size={20} color={ink} />}
               loading={desk.syncing}
               testID="brand-warehouses-sync"
               onPress={() => fireAndForget(desk.sync())}

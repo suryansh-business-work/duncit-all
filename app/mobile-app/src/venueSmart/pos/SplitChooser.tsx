@@ -92,9 +92,9 @@ export function SplitChooser({ split, due }: Readonly<{ split: Split; due: numbe
         vars: { count, amount: money(posFirstShare(due, count)) },
       }),
     })),
-    { value: 'other', label: t('venueSmartPos.pay.other') },
   ];
   if (split.byItem) choices.push({ value: 'items', label: t('venueSmartPos.pay.byItem') });
+  choices.push({ value: 'other', label: t('venueSmartPos.pay.other') });
   return (
     <YStack gap={12}>
       <YStack gap={8}>

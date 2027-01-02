@@ -65,8 +65,10 @@ describe('GiftCardRedeemScreen', () => {
     renderWithProviders(<GiftCardRedeemScreen />);
     expect(screen.getByTestId('code-redeem')).toBeOnTheScreen();
     expect(screen.queryByTestId('physical-redeem')).toBeNull();
+    expect(screen.getByTestId('gift-card-redeem-tab-code').props['aria-selected']).toBe(true);
 
     fireEvent.press(screen.getByTestId('gift-card-redeem-tab-physical'));
+    expect(screen.getByTestId('gift-card-redeem-tab-physical').props['aria-selected']).toBe(true);
     expect(screen.getByTestId('physical-redeem')).toBeOnTheScreen();
     expect(screen.queryByTestId('code-redeem')).toBeNull();
     expect(screen.getByTestId('how-it-works')).toBeOnTheScreen();

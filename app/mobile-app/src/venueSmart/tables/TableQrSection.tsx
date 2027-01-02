@@ -31,7 +31,7 @@ interface Props {
  */
 export function TableQrSection({ id, label, qrToken, rotating, onRotate }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { accent } = useThemeColors();
+  const { accent, color } = useThemeColors();
   const [confirming, setConfirming] = useState(false);
   const share = useFloorAction('shareQr');
   const picture = useTableQrCode(id);
@@ -90,7 +90,8 @@ export function TableQrSection({ id, label, qrToken, rotating, onRotate }: Reado
             <DuncitButton
               testID="table-qr-share"
               label={t('venueSmartFloor.qr.share')}
-              variant="outline"
+              variant="soft"
+              icon={<MaterialIcons name="ios-share" size={18} color={accent} />}
               fullWidth
               onPress={() => shareLink(link)}
             />
@@ -102,6 +103,7 @@ export function TableQrSection({ id, label, qrToken, rotating, onRotate }: Reado
             label={t('venueSmartFloor.qr.rotate')}
             variant="outline"
             tone="neutral"
+            icon={<MaterialIcons name="refresh" size={18} color={color} />}
             fullWidth
             onPress={() => setConfirming(true)}
           />

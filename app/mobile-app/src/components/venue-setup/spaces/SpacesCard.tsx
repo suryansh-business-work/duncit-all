@@ -66,27 +66,30 @@ export function SpacesCard({
     });
 
   return (
-    <SurfaceCard gap={spacing.md} testID="venue-spaces">
+    <YStack gap={spacing.md} testID="venue-spaces">
       <YStack gap={4}>
-        <SectionHeader title={t('partners.venueSpaces.title')} />
+        <XStack alignItems="center" justifyContent="space-between" gap={spacing.sm}>
+          <YStack flex={1}>
+            <SectionHeader title={t('partners.venueSpaces.title')} />
+          </YStack>
+          {total > 0 ? (
+            <Text
+              testID="venue-spaces-total"
+              paddingHorizontal={spacing.md}
+              paddingVertical={spacing.xs}
+              borderRadius={radii.pill}
+              backgroundColor="$soft"
+              fontSize={13}
+              fontWeight="700"
+              color="$accent"
+            >
+              {t('partners.venueSpaces.total', { vars: { total } })}
+            </Text>
+          ) : null}
+        </XStack>
         <Text fontSize={13} color="$muted">
           {t('partners.venueSpaces.hint')}
         </Text>
-        {total > 0 ? (
-          <Text
-            testID="venue-spaces-total"
-            alignSelf="flex-start"
-            paddingHorizontal={spacing.md}
-            paddingVertical={spacing.xs}
-            borderRadius={radii.pill}
-            backgroundColor="$soft"
-            fontSize={13}
-            fontWeight="700"
-            color="$accent"
-          >
-            {t('partners.venueSpaces.total', { vars: { total } })}
-          </Text>
-        ) : null}
       </YStack>
       {status.error && !open && !removing ? (
         <Text role="alert" testID="venue-spaces-error" fontSize={13} color="$danger">
@@ -97,23 +100,24 @@ export function SpacesCard({
         <Text testID="venue-spaces-empty" fontSize={14} color="$muted">
           {t('partners.venueSpaces.empty')}
         </Text>
-      ) : null}
-      {/* No gap between rows: their hairlines make them one list. */}
-      <YStack>
-        {spaces.map((space, index) => (
-          <SpaceRow
-            key={space.label}
-            space={space}
-            index={index}
-            busy={status.saving}
-            onEdit={() => show({ index, space })}
-            onRemove={spaces.length > 1 ? () => askRemove(index, space.label) : undefined}
-            onAi={(ai_enabled) =>
-              fireAndForget(write(withSpace(spaces, index, { ...space, ai_enabled })))
-            }
-          />
-        ))}
-      </YStack>
+      ) : (
+        // No gap between rows: their hairlines make them one list card.
+        <SurfaceCard paddingVertical={spacing.xs} testID="venue-spaces-list">
+          {spaces.map((space, index) => (
+            <SpaceRow
+              key={space.label}
+              space={space}
+              index={index}
+              busy={status.saving}
+              onEdit={() => show({ index, space })}
+              onRemove={spaces.length > 1 ? () => askRemove(index, space.label) : undefined}
+              onAi={(ai_enabled) =>
+                fireAndForget(write(withSpace(spaces, index, { ...space, ai_enabled })))
+              }
+            />
+          ))}
+        </SurfaceCard>
+      )}
       <PinnedActions>
         <XStack gap={spacing.sm}>
           <YStack flex={1}>
@@ -169,6 +173,6 @@ export function SpacesCard({
           }
         />
       ) : null}
-    </SurfaceCard>
+    </YStack>
   );
 }

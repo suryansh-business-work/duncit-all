@@ -54,6 +54,7 @@ it.each(ACCOUNT_ROWS.map((row) => row.route))('opens %s from its row', (route) =
 
 it('signs out', () => {
   renderWithProviders(<AccountTab />);
+  expect(screen.UNSAFE_getByProps({ name: 'logout' })).toBeTruthy();
   fireEvent.press(screen.getByTestId('studio-account-sign-out'));
   expect(mockLogout).toHaveBeenCalledTimes(1);
 });

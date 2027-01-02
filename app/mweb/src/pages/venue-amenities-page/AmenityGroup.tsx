@@ -22,7 +22,7 @@ interface Props {
 
 /**
  * One list (Amenities, Facilities or Venue Security): the catalogue's options,
- * then the venue's own entries (removable), then "+" — all narrowed by the
+ * then the venue's own entries (removable), then "+" in the same row — all narrowed by the
  * page's one search. The native app's and the Partner app's AmenityGroup.
  */
 export default function AmenityGroup({ group, value, onChange, search, limits }: Readonly<Props>) {
@@ -33,7 +33,7 @@ export default function AmenityGroup({ group, value, onChange, search, limits }:
 
   return (
     <Stack spacing={1} data-testid={`amenity-group-${group.name}`}>
-      <Typography variant="subtitle2" component="h3" id={labelId} sx={{ fontWeight: 700 }}>
+      <Typography variant="subtitle1" component="h3" id={labelId} sx={{ fontWeight: 700 }}>
         {group.label}
       </Typography>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
@@ -65,17 +65,18 @@ export default function AmenityGroup({ group, value, onChange, search, limits }:
             data-testid={`amenity-${group.name}-own-${entry}`}
           />
         ))}
+        {view.canAdd && (
+          <OwnEntryForm
+            groupLabel={group.label}
+            maxLength={limits.maxLength}
+            taken={taken}
+            initial={term}
+            onAdd={(entry) => onChange(addOwnEntry(value, group.options, entry))}
+            testId={`amenity-${group.name}-add`}
+          />
+        )}
       </Stack>
-      {view.canAdd ? (
-        <OwnEntryForm
-          groupLabel={group.label}
-          maxLength={limits.maxLength}
-          taken={taken}
-          initial={term}
-          onAdd={(entry) => onChange(addOwnEntry(value, group.options, entry))}
-          testId={`amenity-${group.name}-add`}
-        />
-      ) : (
+      {!view.canAdd && (
         <Typography variant="caption" sx={{ color: 'text.secondary' }} data-testid={`amenity-${group.name}-limit`}>
           {t('partners.registerVenuePage.ownEntryLimitReached', { vars: { limit: limits.limit } })}
         </Typography>

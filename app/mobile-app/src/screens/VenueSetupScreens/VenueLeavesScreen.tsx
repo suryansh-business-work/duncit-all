@@ -8,7 +8,7 @@ export function VenueLeavesScreen() {
   return (
     <VenueSetupFrame
       title={t('mweb.studioOptions.leaves')}
-      hint={t('mweb.studioOptions.leavesHint')}
+      hint={t('partners.venueSetup.leavesIntro')}
       testID="venue-leaves-screen"
     >
       {(venue, refetch) => (

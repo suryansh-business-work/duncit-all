@@ -31,8 +31,8 @@ interface Props {
 }
 
 /**
- * GSTIN and PAN, each with the proof its switch asks for, then the venue's
- * other documents: a type and a PDF each. Web twin: DocumentsSection.
+ * The venue's documents, a type and a PDF each, then GSTIN and PAN, each with
+ * the proof its switch asks for. Web twin: DocumentsSection.
  */
 export function DocumentsSection({ form, config, approved, lockedDocs }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -77,18 +77,6 @@ export function DocumentsSection({ form, config, approved, lockedDocs }: Readonl
 
   return (
     <YStack gap={spacing.fieldField}>
-      {TAX_TOGGLES.map((toggle) => (
-        <TaxIdField
-          key={toggle}
-          control={control}
-          toggle={toggle}
-          locked={approved}
-          onOff={() => remove(taxDocumentRows(documents, taxTypes[toggle]))}
-        >
-          {taxDocument(toggle)}
-        </TaxIdField>
-      ))}
-      <VenueTaxFields control={control} rates={config.tax_rates} />
       <YStack gap={4}>
         <FieldLabel
           label={t('partners.registerVenuePage.documents')}
@@ -161,6 +149,18 @@ export function DocumentsSection({ form, config, approved, lockedDocs }: Readonl
           {t('partners.registerVenuePage.allDocumentTypesAdded')}
         </Text>
       )}
+      {TAX_TOGGLES.map((toggle) => (
+        <TaxIdField
+          key={toggle}
+          control={control}
+          toggle={toggle}
+          locked={approved}
+          onOff={() => remove(taxDocumentRows(documents, taxTypes[toggle]))}
+        >
+          {taxDocument(toggle)}
+        </TaxIdField>
+      ))}
+      <VenueTaxFields control={control} rates={config.tax_rates} />
     </YStack>
   );
 }

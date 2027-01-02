@@ -57,6 +57,7 @@ export function CashDialog({ bill, amount, lineIds, onClose, onBill }: Readonly<
         open
         onClose={() => onBill(given.order)}
         testID="pos-cash-done"
+        close="none"
         title={t('venueSmartPos.cash.doneTitle')}
         confirmLabel={t('venueSmartPos.common.done')}
         onConfirm={() => onBill(given.order)}

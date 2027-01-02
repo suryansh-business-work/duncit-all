@@ -44,7 +44,7 @@ export function ProfileFollowActions({
   };
 
   return (
-    <YStack alignItems="center" gap={8}>
+    <YStack alignSelf="stretch" alignItems="center" gap={8}>
       {inboundRequestId ? (
         <XStack
           testID="public-profile-inbound-request"
@@ -69,6 +69,7 @@ export function ProfileFollowActions({
         </XStack>
       ) : null}
       <FollowStatusButton
+        fullWidth
         status={followStatus}
         label={t(followButtonLabelKey(followStatus, followsViewer))}
         busy={followBusy}

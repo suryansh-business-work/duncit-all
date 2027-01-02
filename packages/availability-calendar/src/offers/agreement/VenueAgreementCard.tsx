@@ -97,15 +97,15 @@ export default function VenueAgreementCard({ agreement }: Readonly<Props>) {
             href={agreement.pdf_url}
             target="_blank"
             rel="noopener noreferrer"
-            variant="outlined"
+            variant="contained"
+            fullWidth
             startIcon={<PictureAsPdfOutlinedIcon />}
-            sx={{ alignSelf: 'flex-start' }}
             data-testid="venue-agreement-pdf"
           >
             {t('availability.agreement.viewPdf')}
           </DuncitButton>
         )}
-        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+        <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
           {t('availability.agreement.sent')}
         </Typography>
       </Stack>

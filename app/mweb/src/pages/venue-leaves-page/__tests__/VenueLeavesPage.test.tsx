@@ -25,7 +25,7 @@ describe('VenueLeavesPage', () => {
   it('frames the picked venue under Leaves & Holidays and hands the card its saved dates', () => {
     h.venue = venue({ holidays: ['2027-03-10'] });
     render(<VenueLeavesPage />);
-    expect(h.frame).toMatchObject({ title: fallbackT('mweb.studioOptions.leaves'), hint: fallbackT('mweb.studioOptions.leavesHint') });
+    expect(h.frame).toMatchObject({ title: fallbackT('mweb.studioOptions.leaves'), hint: fallbackT('partners.venueSetup.leavesIntro') });
     const card = screen.getByTestId('leaves-card');
     expect(card).toHaveAttribute('data-venue', 'v1');
     expect(card).toHaveAttribute('data-holidays', '2027-03-10');

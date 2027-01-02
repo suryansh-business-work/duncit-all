@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import BrandReturnsPage from '..';
 import { renderBrandPage } from '../../brand-studio-shared/__tests__/renderBrandPage';
@@ -98,7 +98,7 @@ describe('BrandReturnsPage', () => {
   it('pages on from the first page', async () => {
     const sent = renderReturns([returnRow('1')], 45);
     fireEvent.click(await screen.findByRole('button', { name: 'Next page' }));
-    expect(await screen.findByRole('button', { name: 'Page 2 of 3', current: 'page' })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId('brand-returns-pager-page-of')).toHaveTextContent('Page 2 of 3'));
     expect(sent.at(-1)?.variables.query).toMatchObject({ page: 2 });
   });
 });

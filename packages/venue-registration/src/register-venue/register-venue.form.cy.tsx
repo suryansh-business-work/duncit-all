@@ -205,6 +205,8 @@ describe('RegisterVenueForm — navigation', () => {
 
     expect(await screen.findByRole('button', { name: 'Submit for review' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Save & continue' })).toBeNull();
+    // The answers are gathered in their own card; the other sections sit on the page.
+    expect(within(screen.getByTestId('register-venue-review-card')).getByText('Cafe Mocha')).toBeTruthy();
   });
 });
 

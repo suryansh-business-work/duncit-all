@@ -24,7 +24,7 @@ interface Props {
 
 /**
  * A Venue Options page in the app — the RN twin of the Partner app's
- * VenueSetupPage: its title and hint, the venue switcher, and its body for the
+ * VenueSetupPage: its title, the venue switcher, its hint and its body for the
  * picked venue at ANY status, so a draft or a venue under review can be set up
  * before it is approved. Loading, a failed load (with Try again) and no venue
  * yet each say so; the body is keyed on the venue, so switching starts fresh.
@@ -44,11 +44,6 @@ export function VenueSetupFrame({ title, hint, info, testID, children }: Readonl
             paddingHorizontal={spacing.screen}
             paddingBottom={48}
           >
-            <RiseItem index={0}>
-              <Text fontSize={13} color="$muted">
-                {hint}
-              </Text>
-            </RiseItem>
             {isLoading ? (
               <Spinner
                 role="progressbar"
@@ -58,6 +53,11 @@ export function VenueSetupFrame({ title, hint, info, testID, children }: Readonl
               />
             ) : null}
             <VenueSwitcher venues={venues} venueId={venueId} onSelect={selectVenue} />
+            <RiseItem index={0}>
+              <Text fontSize={13} color="$muted">
+                {hint}
+              </Text>
+            </RiseItem>
             {error ? (
               <LoadErrorNotice testID={`${testID}-error`} message={error} onRetry={refetch} />
             ) : null}

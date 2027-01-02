@@ -98,6 +98,7 @@ export default function ProfileFollowActions({ profile, onChanged }: Readonly<Pr
         </Stack>
       )}
       <FollowButton
+        fullWidth
         status={status}
         followsViewer={profile.follows_viewer}
         loading={busy === 'follow'}

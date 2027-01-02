@@ -33,6 +33,7 @@ function EditProfileButton({ onPress }: Readonly<{ onPress: () => void }>) {
       tabIndex={0}
       aria-label={t('mweb.publicProfile.editMyProfile')}
       onPress={onPress}
+      alignSelf="stretch"
       height={44}
       alignItems="center"
       justifyContent="center"
@@ -43,7 +44,7 @@ function EditProfileButton({ onPress }: Readonly<{ onPress: () => void }>) {
       pressStyle={PRESS_STYLE.control}
     >
       <Text fontSize={15} fontWeight="600" color="$color">
-        Edit my profile
+        {t('mweb.publicProfile.editMyProfile')}
       </Text>
     </XStack>
   );
@@ -113,20 +114,21 @@ export function PublicProfileScreen() {
           flex={1}
           contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 20 }}
         >
-          <PublicProfileHeader user={user} />
+          <PublicProfileHeader user={user}>
+            {isOwner || blocked ? null : (
+              <ProfileFollowActions
+                followStatus={followStatus}
+                followsViewer={followsViewer}
+                followBusy={followBusy}
+                inboundRequestId={inboundRequestId}
+                answerBusy={answerBusy}
+                onToggleFollow={toggleFollow}
+                onAnswer={answerRequest}
+              />
+            )}
+            {isOwner ? <EditProfileButton onPress={() => navigation.navigate('Account')} /> : null}
+          </PublicProfileHeader>
           <ProfileBlockNotices blocked={blocked} error={block.error} />
-          {isOwner || blocked ? null : (
-            <ProfileFollowActions
-              followStatus={followStatus}
-              followsViewer={followsViewer}
-              followBusy={followBusy}
-              inboundRequestId={inboundRequestId}
-              answerBusy={answerBusy}
-              onToggleFollow={toggleFollow}
-              onAnswer={answerRequest}
-            />
-          )}
-          {isOwner ? <EditProfileButton onPress={() => navigation.navigate('Account')} /> : null}
           <PublicProfileBadges badges={badges} />
           <PublicProfilePosts
             posts={posts}

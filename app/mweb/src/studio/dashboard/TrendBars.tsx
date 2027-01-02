@@ -13,8 +13,8 @@ interface Props {
 const labelSx = { fontSize: 10, lineHeight: '16px' } as const;
 
 /**
- * A period's figure, one bar per week or month, with its figure over it and
- * its week or month under it. One image to a screen reader, named by the whole
+ * A period's figure, one bar per week or month, with its figure over it (zero
+ * included, drawn as a thin line) and its week or month under it. One image to a screen reader, named by the whole
  * series. Native twin: dashboard/earnings/TrendBars.
  */
 export default function TrendBars({ bars, format, testId, height = 150 }: Readonly<Props>) {
@@ -33,10 +33,10 @@ export default function TrendBars({ bars, format, testId, height = 150 }: Readon
       {named.map((bar) => (
         <Stack key={bar.start} spacing={0.5} sx={{ flex: 1, minWidth: 0, alignItems: 'center' }}>
           <Typography noWrap sx={{ ...labelSx, minHeight: 16, fontWeight: 700 }}>
-            {bar.value > 0 ? bar.figure : ''}
+            {bar.figure}
           </Typography>
-          <Box sx={{ flex: 1, width: '100%', maxWidth: 32, borderRadius: 0.5, overflow: 'hidden', bgcolor: 'action.hover', display: 'flex', alignItems: 'flex-end' }}>
-            <Box data-testid={`${testId}-bar-${bar.start}`} style={{ height: `${studioBarHeight(bar.value, max)}%` }} sx={{ width: '100%', borderRadius: 0.5, bgcolor: 'primary.main' }} />
+          <Box sx={{ flex: 1, width: '100%', maxWidth: 32, borderRadius: 0.5, overflow: 'hidden', display: 'flex', alignItems: 'flex-end' }}>
+            <Box data-testid={`${testId}-bar-${bar.start}`} style={{ height: `${studioBarHeight(bar.value, max)}%` }} sx={{ width: '100%', minHeight: '4px', borderRadius: 0.5, bgcolor: 'primary.main' }} />
           </Box>
           <Typography noWrap sx={{ ...labelSx, fontWeight: 600, color: 'text.secondary' }}>
             {bar.name}

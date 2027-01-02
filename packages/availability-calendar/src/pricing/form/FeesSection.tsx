@@ -22,16 +22,6 @@ export default function FeesSection({ control }: Readonly<Props>) {
     <SectionCard title={t('venuePricing.fees.title')} subtitle={t('venuePricing.fees.subtitle')}>
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, sm: 6 }}>
-          <NumberField
-            control={control}
-            name="deposit"
-            label={deposit}
-            hint={t('venuePricing.fees.depositHint')}
-            info={{ text: t('venuePricing.fees.depositInfo'), label: about(deposit) }}
-            rupee
-          />
-        </Grid>
-        <Grid size={{ xs: 12, sm: 6 }}>
           <NumberField control={control} name="cleaning_fee" label={t('venuePricing.fees.cleaning')} rupee />
         </Grid>
         <Grid size={{ xs: 12, sm: 6 }}>
@@ -40,6 +30,16 @@ export default function FeesSection({ control }: Readonly<Props>) {
             name="pet_fee"
             label={t('venuePricing.fees.pet')}
             hint={t('venuePricing.fees.petHint')}
+            rupee
+          />
+        </Grid>
+        <Grid size={{ xs: 12, sm: 6 }}>
+          <NumberField
+            control={control}
+            name="deposit"
+            label={deposit}
+            hint={t('venuePricing.fees.depositHint')}
+            info={{ text: t('venuePricing.fees.depositInfo'), label: about(deposit) }}
             rupee
           />
         </Grid>

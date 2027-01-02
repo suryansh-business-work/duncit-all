@@ -86,6 +86,7 @@ export function OfflineCashDialog({
         open
         onClose={backToPos}
         testID="pos-offline-saved"
+        close="none"
         title={t('venueSmartPos.offline.saved', { vars: { no: saved.localNo } })}
         confirmLabel={t('venueSmartPos.common.done')}
         onConfirm={backToPos}

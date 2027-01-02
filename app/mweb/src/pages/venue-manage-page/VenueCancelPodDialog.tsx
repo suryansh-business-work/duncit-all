@@ -62,19 +62,19 @@ function CancelPodBody({ pod, onClose, onCancelled }: Readonly<BodyProps>) {
           <VenueCancelPodForm formId={FORM_ID} onSubmit={submit} />
         </Stack>
       </DialogContent>
-      <DialogActions>
-        <DuncitButton onClick={onClose} disabled={state.loading}>
-          {t('mweb.venuePods.keepPod')}
-        </DuncitButton>
+      <DialogActions disableSpacing sx={{ flexDirection: 'column', alignItems: 'stretch', gap: 1, px: 3, py: 2 }}>
         <DuncitButton
           type="submit"
           form={FORM_ID}
-          variant="contained"
+          variant="outlined"
           color="error"
           disabled={state.loading}
           data-testid="venue-cancel-pod-confirm"
         >
           {state.loading ? t('mweb.venuePods.cancelling') : t('mweb.venuePods.cancelPod')}
+        </DuncitButton>
+        <DuncitButton variant="outlined" color="inherit" onClick={onClose} disabled={state.loading}>
+          {t('mweb.venuePods.keepPod')}
         </DuncitButton>
       </DialogActions>
     </>

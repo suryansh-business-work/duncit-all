@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { useDebouncedValue } from '@duncit/ui';
 import { Alert, Card, CircularProgress, Stack, Typography } from '@mui/material';
-import SectionHeader from '../../components/SectionHeader';
 import SearchPillField from '../pod-list/SearchPillField';
 import AdminClubRowCard from './AdminClubRow';
 import { MWEB_MY_ADMIN_CLUBS, type AdminClubRow } from './queries';
@@ -57,8 +56,8 @@ function ClubsBody({ clubs, loading, error }: Readonly<BodyProps>) {
 
 /**
  * "Your clubs" — every club the signed-in user administers, one card each with
- * the door to its pods and to its page. Native twin: the
- * same list on ClubManage.
+ * the door to its pods and to its page. The page header names the section, so
+ * the list opens on its search. Native twin: the same list on ClubManage.
  */
 export default function YourClubsSection() {
   const { t } = useTranslation();
@@ -76,7 +75,6 @@ export default function YourClubsSection() {
 
   return (
     <Stack data-testid="your-clubs-section" spacing={1.5}>
-      <SectionHeader testId="your-clubs-section-header" title={t('mweb.clubStudio.yourClubs')} />
       <SearchPillField
         value={query}
         onChange={setQuery}

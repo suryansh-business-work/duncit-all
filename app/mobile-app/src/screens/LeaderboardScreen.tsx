@@ -134,8 +134,8 @@ export function LeaderboardScreen() {
       <RefreshScrollView flex={1} showsVerticalScrollIndicator={false}>
         <YStack gap={16} paddingVertical={12} paddingBottom={24}>
           <LeaderboardCategoryTabs value={category} onChange={setCategory} />
-          <LeaderboardYourPoints board={board} isLoading={isLoading} />
           <LeaderboardPeriodToggle value={period} onChange={setPeriod} />
+          <LeaderboardYourPoints board={board} isLoading={isLoading} />
           {boardBody}
           {configBody}
         </YStack>

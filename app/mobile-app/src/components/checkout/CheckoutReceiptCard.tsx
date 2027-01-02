@@ -22,10 +22,6 @@ export interface ReceiptPayment {
   rental_lines?: PaymentRentalLine[] | null;
 }
 
-function Divider() {
-  return <YStack height={1} backgroundColor="$borderColor" />;
-}
-
 /** One discount frozen on the payment, as "− amount" — nothing when none was taken. */
 function SavedRow({
   testID,
@@ -35,8 +31,7 @@ function SavedRow({
 }: Readonly<{ testID: string; label: string; amount: number; currency: string }>) {
   if (amount <= 0) return null;
   return (
-    <YStack testID={testID} gap={8}>
-      <Divider />
+    <YStack testID={testID}>
       <Row label={label} value={`− ${formatMoney(currency, amount)}`} />
     </YStack>
   );
@@ -62,12 +57,10 @@ export function CheckoutReceiptCard({ payment }: Readonly<{ payment: ReceiptPaym
         amount={Number(payment.smart_incentive_amount ?? 0)}
         currency={payment.currency_symbol}
       />
-      <Divider />
       <Row
         label={t('mweb.checkout.paidOn')}
         value={formatDateTime(payment.paid_at ?? payment.created_at)}
       />
-      <Divider />
       <Row label={t('mweb.checkout.invoiceLabel')} value={payment.invoice_no ?? '—'} />
     </SurfaceCard>
   );

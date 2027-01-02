@@ -82,8 +82,9 @@ describe('PublicProfileHeader', () => {
     expect(screen.getByText('@asha')).toBeInTheDocument();
     expect(screen.getByText('Kothrud, Pune')).toBeInTheDocument();
     expect(screen.getByText('Runner')).toBeInTheDocument();
-    expect(screen.getByTestId('public-profile-header-stat-followers')).toHaveTextContent('12');
-    expect(screen.getByTestId('public-profile-header-stat-following')).toHaveTextContent('7');
+    // The label reads above its number.
+    expect(screen.getByTestId('public-profile-header-stat-followers')).toHaveTextContent('Followers12');
+    expect(screen.getByTestId('public-profile-header-stat-following')).toHaveTextContent('Following7');
   });
 
   it('opens the followers list and the following list for this member, as the viewer', () => {
@@ -340,6 +341,8 @@ describe('PublicProfilePage', () => {
     page({ data: { publicUserProfile: profile(), me: { user_id: 'me' } } });
     expect(h.meta).toHaveBeenCalledWith('Asha Rao');
     expect(screen.getByTestId('follow-actions')).toHaveAttribute('data-user', 'u1');
+    // Follow sits on the identity card, under the counts.
+    expect(screen.getByTestId('public-profile-header')).toContainElement(screen.getByTestId('follow-actions'));
     expect(screen.getByTestId('public-profile-actions-trigger')).toBeInTheDocument();
     expect(screen.getByTestId('posts')).toHaveAttribute('data-can-view', 'true');
     expect(screen.getByTestId('posts')).toHaveAttribute('data-owner', 'false');
@@ -354,7 +357,7 @@ describe('PublicProfilePage', () => {
 
   it('shows the owner their own profile with owner actions, no follow button and no block menu', () => {
     page({ data: { publicUserProfile: profile(), me: { user_id: 'u1' } } });
-    expect(screen.getByTestId('public-profile-owner-actions')).toBeInTheDocument();
+    expect(screen.getByTestId('public-profile-header')).toContainElement(screen.getByTestId('public-profile-owner-actions'));
     expect(screen.queryByTestId('follow-actions')).not.toBeInTheDocument();
     expect(screen.queryByTestId('public-profile-actions-trigger')).not.toBeInTheDocument();
     expect(screen.getByTestId('posts')).toHaveAttribute('data-owner', 'true');

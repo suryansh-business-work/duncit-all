@@ -20,17 +20,6 @@ import MeetingStatusCard from './hosts-venues-page/MeetingStatusCard';
 
 type DirectoryTab = 'HOSTS' | 'VENUES';
 
-/** A pill segmented control on the page ground: a surface track, the chosen
- * segment a green pill. Native twin: the two-tab strip in HostsVenuesScreen. */
-const SEGMENTED_SX = {
-  p: 0.5,
-  borderRadius: 999,
-  bgcolor: 'background.paper',
-  border: '1px solid var(--duncit-card-border)',
-  '& .MuiTab-root': { minHeight: 40, borderRadius: 999, fontWeight: 600, color: 'text.primary' },
-  '& .MuiTab-root.Mui-selected': { bgcolor: 'primary.main', color: 'primary.contrastText' },
-} as const;
-
 /** Label with its live count, so the strip is built from data rather than markup. */
 const countedLabel = (text: string, count: number) => (
   <Stack direction="row" spacing={1} sx={{
@@ -61,8 +50,8 @@ export default function HostsVenuesPage() {
   const statusFor = (id: string) => followStatusFrom(followingIds, requestedIds, id);
 
   const directoryTabs: DuncitTabItem<DirectoryTab>[] = [
-    { value: 'HOSTS', label: countedLabel('Hosts', hosts.length), testId: 'hv-tab-hosts' },
-    { value: 'VENUES', label: countedLabel('Venues', venues.length), testId: 'hv-tab-venues' },
+    { value: 'HOSTS', label: countedLabel(t('mweb.leaderboard.tabHost'), hosts.length), testId: 'hv-tab-hosts' },
+    { value: 'VENUES', label: countedLabel(t('mweb.leaderboard.tabVenue'), venues.length), testId: 'hv-tab-venues' },
   ];
   const tabs = useTabParam<DirectoryTab>({ items: directoryTabs, fallback: 'HOSTS' });
   const tab = tabs.value;
@@ -140,13 +129,8 @@ export default function HostsVenuesPage() {
     <Stack spacing={1.5} sx={{ maxWidth: 960, mx: 'auto', width: '100%' }} data-testid="hosts-venues-screen">
       <PageHeader testId="hosts-venues-header" title={t('mweb.hostsVenues.hostsAndVenues')} onBack={() => navigate(-1)} />
 
-      {/* Tabs sit right under the title, as on native. */}
-      <DuncitTabs
-        {...tabs}
-        textColor="primary"
-        slotProps={{ indicator: { sx: { display: 'none' } } }}
-        sx={SEGMENTED_SX}
-      />
+      {/* Underline tabs right under the title, as on native. */}
+      <DuncitTabs {...tabs} sx={{ borderBottom: 1, borderColor: 'divider' }} />
 
       <HostsVenuesIntroCard />
 

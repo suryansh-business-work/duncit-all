@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Box, Stack, Typography } from '@mui/material';
+import SellRoundedIcon from '@mui/icons-material/SellRounded';
 import StorefrontRoundedIcon from '@mui/icons-material/StorefrontRounded';
 import { parseApiError } from '@duncit/utils';
 import { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
@@ -33,13 +34,13 @@ export default function BrandListPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const desk = useBrandList();
-  const [menu, setMenu] = useState<{ brand: BrandListRow; anchor: HTMLElement } | null>(null);
+  const [menuFor, setMenuFor] = useState<BrandListRow | null>(null);
   const [pending, setPending] = useState<PendingBrandChange | null>(null);
   const [deletion, setDeletion] = useState<BrandDeletionTarget | null>(null);
   const openDetails = (brand: BrandListRow) => navigate(`/products/brands/${brand.id}`);
 
   const pick = (brand: BrandListRow, key: BrandActionKey) => {
-    setMenu(null);
+    setMenuFor(null);
     desk.clearNotice();
     if (key === 'view') openDetails(brand);
     else if (key === 'delete' && brand.status === 'APPROVED') setDeletion({ id: brand.id, name: desk.nameOf(brand) });
@@ -63,7 +64,7 @@ export default function BrandListPage() {
         error={desk.error ? parseApiError(desk.error, t('mweb.brandOrders.loadFailed')) : null}
         empty={desk.rows.length === 0}
         emptyTitle={t('partners.ecommBrandPage.noBrandsYetCreateYourFirst')}
-        emptyIcon={<StorefrontRoundedIcon />}
+        emptyIcon={<SellRoundedIcon />}
         onRetry={desk.retry}
         testId="brand-list"
       >
@@ -74,7 +75,7 @@ export default function BrandListPage() {
                 brand={brand}
                 request={desk.deletionFor(brand.id)}
                 onOpen={() => openDetails(brand)}
-                onMenu={(anchor) => setMenu({ brand, anchor })}
+                onMenu={() => setMenuFor(brand)}
               />
             </Box>
           ))}
@@ -82,12 +83,14 @@ export default function BrandListPage() {
         <DeskPager page={desk.page} pages={desk.pages} onPage={desk.setPage} testId="brand-list-pager" />
       </DeskBody>
       <DeskPrimaryAction label={t('partners.ecommBrandPage.newBrand')} onClick={() => navigate('/ecomm-brand/new')} testId="brands-new-brand" />
-      <BrandActionsMenu
-        anchor={menu?.anchor ?? null}
-        items={menu ? brandActionItems(menu.brand, desk.deletionFor(menu.brand.id)) : []}
-        onPick={(key) => menu && pick(menu.brand, key)}
-        onClose={() => setMenu(null)}
-      />
+      {menuFor && (
+        <BrandActionsMenu
+          title={desk.nameOf(menuFor)}
+          items={brandActionItems(menuFor, desk.deletionFor(menuFor.id))}
+          onPick={(key) => pick(menuFor, key)}
+          onClose={() => setMenuFor(null)}
+        />
+      )}
       {pending && (
         <BrandConfirmDialog
           pending={pending}

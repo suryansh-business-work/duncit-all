@@ -24,7 +24,7 @@ interface Props {
 /** An open till: New bill (the one main action), the bills still open, and Close shift; offline, cash sales only. */
 export function ShiftPanel({ venueId, register, shiftId }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { success } = useThemeColors();
+  const { success, onPrimary } = useThemeColors();
   const navigation = usePosNav();
   const [starting, setStarting] = useState(false);
   const mode = useOfflineMode();
@@ -45,6 +45,7 @@ export function ShiftPanel({ venueId, register, shiftId }: Readonly<Props>) {
           size="lg"
           fullWidth
           elevated
+          icon={<MaterialIcons name="add" size={22} color={onPrimary} />}
           onPress={() => setStarting(true)}
         />
       </SurfaceCard>

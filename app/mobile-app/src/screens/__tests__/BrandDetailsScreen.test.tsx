@@ -58,6 +58,18 @@ describe('BrandDetailsScreen', () => {
     expect(screen.getByTestId('brand-details-products')).toBeTruthy();
   });
 
+  it('lists the doors as products, pickup addresses, then setup', async () => {
+    mockRequest.mockResolvedValue({ myEcommBrand: BRAND });
+    renderWithProviders(<BrandDetailsScreen />);
+    await screen.findByTestId('brand-details-setup');
+    const doors = screen.getAllByTestId(/^brand-details-(products|warehouses|setup)$/);
+    expect(doors.map((door) => door.props.testID)).toEqual([
+      'brand-details-products',
+      'brand-details-warehouses',
+      'brand-details-setup',
+    ]);
+  });
+
   it('opens setup, products, warehouses and the connect step', async () => {
     mockRequest.mockResolvedValue({ myEcommBrand: BRAND });
     renderWithProviders(<BrandDetailsScreen />);
@@ -165,6 +177,7 @@ describe('its sales and its activity log', () => {
     ],
     top_products: [
       { product_id: 'p1', name: 'Collar', units_sold: 9, gross_revenue: 90000, net_earnings: 7200 },
+      { product_id: 'p2', name: 'Leash', units_sold: 6, gross_revenue: 60000, net_earnings: 4800 },
     ],
   };
   const LOG = {

@@ -1,9 +1,8 @@
 import { ScrollView } from 'react-native';
-import { MaterialIcons } from '@expo/vector-icons';
-import { Input, XStack, YStack } from 'tamagui';
+import { XStack, YStack } from 'tamagui';
 import { ALL_FULFILMENT_STATUSES, statusLabel } from '@duncit/utils';
 
-import { useThemeColors } from '@/hooks/useThemeColors';
+import { DeskSearch } from '@/components/brand-studio/DeskSearch';
 import { useTranslation } from '@/hooks/useTranslation';
 import { ChoiceChip } from './ChoiceChip';
 
@@ -18,31 +17,14 @@ interface Props {
  * seller's working order. RN twin of mWeb's BrandOrdersFilters. */
 export function BrandOrdersFilters({ search, status, onSearch, onStatus }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { muted } = useThemeColors();
   return (
     <YStack gap={12}>
-      <XStack
-        alignItems="center"
-        gap={8}
-        borderWidth={1}
-        borderColor="$inputBorder"
-        borderRadius={12}
-        paddingHorizontal={12}
-      >
-        <MaterialIcons name="search" size={18} color={muted} />
-        <Input
-          testID="brand-orders-search"
-          flex={1}
-          borderWidth={0}
-          backgroundColor="transparent"
-          value={search}
-          onChangeText={onSearch}
-          placeholder={t('mweb.brandOrders.searchLabel')}
-          aria-label={t('mweb.brandOrders.searchLabel')}
-          autoCapitalize="none"
-          returnKeyType="search"
-        />
-      </XStack>
+      <DeskSearch
+        testID="brand-orders-search"
+        value={search}
+        onChange={onSearch}
+        label={t('mweb.brandOrders.searchLabel')}
+      />
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}

@@ -115,6 +115,10 @@ describe('HostManageScreen — Your Pods', () => {
     expect(await screen.findByTestId('host-manage-screen-empty')).toHaveTextContent(
       /No upcoming pods yet/,
     );
+    // Nothing to search or count, so neither is drawn; the CTA carries its plus.
+    expect(screen.queryByTestId('host-manage-screen-search')).toBeNull();
+    expect(screen.queryByTestId('host-manage-screen-total')).toBeNull();
+    expect(screen.UNSAFE_getByProps({ name: 'add' })).toBeTruthy();
     fireEvent.press(screen.getByText('Create a pod'));
     expect(mockNavigate).toHaveBeenCalledWith('CreatePod');
   });

@@ -80,11 +80,7 @@ export function OrdersHistoryScreen() {
     );
   } else if (orders.length === 0) {
     body = (
-      <EmptyState
-        testID="orders-empty"
-        icon="local-shipping"
-        title={t('mweb.ordersHistory.empty')}
-      />
+      <EmptyState testID="orders-empty" icon="shopping-bag" title={t('mweb.ordersHistory.empty')} />
     );
   } else {
     body = (

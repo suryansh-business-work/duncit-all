@@ -4,7 +4,6 @@ import PageHeader from '../components/PageHeader';
 import { useTranslation } from '../i18n/useTranslation';
 import CartTab from './cart-page/CartTab';
 import WishlistTab from './cart-page/WishlistTab';
-import { SEGMENTED_TABS_SX } from './gift-cards-page/segmentedSx';
 
 type CartPageTab = 'cart' | 'wishlist';
 
@@ -24,13 +23,7 @@ export default function CartPage() {
   return (
     <Stack spacing={2} sx={{ py: 0.5 }} data-testid="cart-screen">
       <PageHeader testId="cart-header" title={t('mweb.cart.title')} />
-      <DuncitTabs
-        {...tabs}
-        idPrefix="cart"
-        variant="fullWidth"
-        aria-label={t('mweb.cart.tabsLabel')}
-        sx={SEGMENTED_TABS_SX}
-      />
+      <DuncitTabs {...tabs} idPrefix="cart" aria-label={t('mweb.cart.tabsLabel')} />
       <Box {...tabPanelProps('cart', tabs.value)}>
         {tabs.value === 'cart' ? <CartTab /> : <WishlistTab />}
       </Box>

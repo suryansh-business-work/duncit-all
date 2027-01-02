@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { radii } from '@duncit/auth-tokens';
 import { rentalActorKey, type RentalProofValues } from '@duncit/utils';
@@ -6,6 +7,7 @@ import { rentalActorKey, type RentalProofValues } from '@duncit/utils';
 import { AppImage } from '@/components/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
 import type { RentalDetail } from '@/hooks/useRentalBookingDetail';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formatDateTime } from '@/utils/date-format';
 
@@ -22,25 +24,11 @@ interface Props {
 /** The optional notes and photos on a rental, who added each and when, and Add proof. */
 export function RentalDetailProofs({ detail, onAddProof }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { accent } = useThemeColors();
   const [adding, setAdding] = useState(false);
   const proofs = keyedRows(detail.proofs, (proof) => `${proof.added_at}-${proof.added_by_name}`);
   return (
-    <DetailSection
-      title={t('venueRentals.detail.proofs')}
-      testID="rental-detail-proofs"
-      action={
-        <DuncitButton
-          testID="rental-detail-add-proof"
-          label={t('venueRentals.proof.add')}
-          accessibilityLabel={t('venueRentals.proof.title', {
-            vars: { name: detail.booking.name },
-          })}
-          variant="outline"
-          size="sm"
-          onPress={() => setAdding(true)}
-        />
-      }
-    >
+    <DetailSection title={t('venueRentals.detail.proofs')} testID="rental-detail-proofs">
       {proofs.length === 0 ? (
         <Text fontSize={12.5} color="$muted" testID="rental-detail-no-proofs">
           {t('venueRentals.proof.empty')}
@@ -84,6 +72,17 @@ export function RentalDetailProofs({ detail, onAddProof }: Readonly<Props>) {
           </Text>
         </YStack>
       ))}
+      <DuncitButton
+        testID="rental-detail-add-proof"
+        label={t('venueRentals.proof.add')}
+        accessibilityLabel={t('venueRentals.proof.title', {
+          vars: { name: detail.booking.name },
+        })}
+        variant="soft"
+        fullWidth
+        icon={<MaterialIcons name="add-photo-alternate" size={18} color={accent} />}
+        onPress={() => setAdding(true)}
+      />
       {adding ? (
         <RentalProofSheet
           name={detail.booking.name}

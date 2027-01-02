@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
+import { print } from 'graphql';
 
 import ClubPodsPage from '../index';
+import { MWEB_CLUB_ADMIN_PODS_TABLE } from '../queries';
 import { fallbackT } from '../../../i18n/fallback';
 
 const h = vi.hoisted(() => ({
@@ -111,6 +113,14 @@ describe('ClubPodsPage', () => {
     expect(screen.getByTestId('launcher-empty')).toHaveTextContent(fallbackT('clubAdmin.pods.noPods'));
   });
 
+  it('reads rows with the seat tally the native row shows', () => {
+    renderPage();
+    const options = h.paged.mock.calls[0][0];
+    expect(options.document).toBe(MWEB_CLUB_ADMIN_PODS_TABLE);
+    expect(options.field).toBe('clubAdminPodsTable');
+    expect(print(MWEB_CLUB_ADMIN_PODS_TABLE)).toMatch(/rows \{\s+\.\.\.ClubAdminPodRowFields\s+seats_taken\s+\}/);
+  });
+
   it('builds the page query from the club, the status filter and the debounced search', () => {
     renderPage();
     const variables = h.paged.mock.calls[0][0].variables as (page: number) => unknown;
@@ -120,7 +130,8 @@ describe('ClubPodsPage', () => {
       query: { page: 2, page_size: 20, search: undefined, sort_by: 'pod_date_time', sort_dir: 'desc' },
     });
     fireEvent.change(screen.getByRole('textbox', { name: fallbackT('mweb.common.search') }), { target: { value: '  yoga ' } });
-    fireEvent.click(screen.getByTestId('pill-chips-ACTIVE'));
+    fireEvent.click(screen.getByTestId('club-pods-status'));
+    fireEvent.click(screen.getByTestId('club-pods-status-ACTIVE'));
     const next = h.paged.mock.calls.at(-1)?.[0].variables as (page: number) => unknown;
     expect(next(1)).toEqual({
       club_id: 'c1',

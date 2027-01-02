@@ -26,7 +26,7 @@ interface Props {
   /** null: the month without prices — bookings, blocked dates and holidays only
    * (Venue Options › Calendar). */
   pricing: SavedPricing | null;
-  /** The heading and the line under the grid; the pricing calendar's own by default. */
+  /** The heading (the pricing calendar's own by default) and the line under it. */
   title?: string;
   hint?: string;
   days: ReadonlyMap<string, BookingDay>;
@@ -71,6 +71,11 @@ export function PricingCalendarCard(props: Readonly<Props>) {
   return (
     <SurfaceCard testID="pricing-calendar" gap={12} padding={12}>
       <SectionHeader title={props.title ?? t('availability.pricingModule.calendar.title')} />
+      {props.hint ? (
+        <Text testID="pricing-calendar-hint" fontSize={12} color="$muted">
+          {props.hint}
+        </Text>
+      ) : null}
       {modelLabel ? (
         <Text testID="pricing-calendar-model" fontSize={13} color="$muted">
           {t('availability.pricingModule.calendar.modelLine', { vars: { model: modelLabel } })}
@@ -132,11 +137,6 @@ export function PricingCalendarCard(props: Readonly<Props>) {
           );
         })}
       </YStack>
-      {props.hint ? (
-        <Text testID="pricing-calendar-hint" fontSize={12} color="$muted">
-          {props.hint}
-        </Text>
-      ) : null}
     </SurfaceCard>
   );
 }

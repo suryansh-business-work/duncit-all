@@ -1,5 +1,6 @@
 import { AppImage } from '@/components/AppImage';
 
+import type { ReactNode } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -7,6 +8,7 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { useTranslation } from '@/hooks/useTranslation';
 import type { PublicProfileUser } from '@/hooks/usePublicProfile';
 import type { RootStackParamList } from '@/navigation/types';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -25,15 +27,16 @@ function CountStat({
       aria-label={`${value} ${label}`}
       onPress={onPress}
       flex={1}
-      alignItems="center"
-      paddingVertical={12}
+      alignItems="flex-start"
+      paddingHorizontal={12}
+      paddingVertical={8}
       pressStyle={PRESS_STYLE.row}
     >
-      <Text fontSize={18} fontWeight="700" color="$color">
-        {value}
-      </Text>
-      <Text fontSize={12} fontWeight="500" color="$muted">
+      <Text fontSize={12} fontWeight="600" color="$muted">
         {label}
+      </Text>
+      <Text fontSize={22} fontWeight="700" color="$color">
+        {value}
       </Text>
     </YStack>
   );
@@ -41,8 +44,12 @@ function CountStat({
 
 /** Centered avatar + name + location + bio — RN twin of mWeb's PublicProfileHeader.
  * The follower/following counts open that user's list (bug 9). */
-export function PublicProfileHeader({ user }: Readonly<{ user: PublicProfileUser }>) {
+export function PublicProfileHeader({
+  user,
+  children,
+}: Readonly<{ user: PublicProfileUser; children?: ReactNode }>) {
   const { onPrimary, muted } = useThemeColors();
+  const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const location = [user.zone, user.city].filter(Boolean).join(', ');
   const initial = (user.full_name?.[0] ?? '?').toUpperCase();
@@ -50,7 +57,7 @@ export function PublicProfileHeader({ user }: Readonly<{ user: PublicProfileUser
     navigation.navigate('Follow', { userId: user.user_id, tab });
 
   return (
-    <YStack alignItems="center" gap={16}>
+    <SurfaceCard alignItems="center" gap={16}>
       <YStack
         width={88}
         height={88}
@@ -100,21 +107,21 @@ export function PublicProfileHeader({ user }: Readonly<{ user: PublicProfileUser
           </Text>
         ) : null}
       </YStack>
-      <SurfaceCard flexDirection="row" alignSelf="stretch" padding={0}>
+      <XStack alignSelf="stretch">
         <CountStat
           testID="public-followers"
           value={user.followers_count}
-          label="followers"
+          label={t('mweb.followList.followers')}
           onPress={() => openFollow('followers')}
         />
-        <YStack width={1} marginVertical={12} backgroundColor="$borderColor" />
         <CountStat
           testID="public-following"
           value={user.following_count}
-          label="following"
+          label={t('mweb.follow.following')}
           onPress={() => openFollow('following')}
         />
-      </SurfaceCard>
-    </YStack>
+      </XStack>
+      {children}
+    </SurfaceCard>
   );
 }

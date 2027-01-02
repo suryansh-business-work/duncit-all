@@ -3,7 +3,7 @@ import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import { radii } from '@duncit/auth-tokens';
-import { DuncitButton, DuncitRoundButton } from '@duncit/buttons';
+import { DuncitButton } from '@duncit/buttons';
 import { wishlistKey } from '@duncit/utils';
 import { useNavigate } from 'react-router';
 import type { CartLineMeta } from '../../components/cart/CartContext';
@@ -21,54 +21,54 @@ interface RowProps {
   onRemove: (item: CartLineMeta) => void;
 }
 
-/** One saved product: thumb, name, pod, unit price, Move to cart, remove. */
+/** One saved product: thumb, name, pod and price, over Move to cart and Remove. */
 function WishlistRow({ item, priceFormat, onMoveToCart, onRemove }: Readonly<RowProps>) {
   const { t } = useTranslation();
   const key = wishlistKey(item);
   return (
-    <Stack
-      direction="row"
-      spacing={1.5}
-      sx={{ py: 1.5, alignItems: 'flex-start' }}
-      data-testid={`wishlist-item-${key}`}
-    >
-      <Box sx={{ width: 64, height: 64, borderRadius: `${radii.xs}px`, overflow: 'hidden', flex: '0 0 auto', bgcolor: 'action.hover' }}>
-        {item.image_url && (
-          <Box component="img" src={item.image_url} alt={item.product_name} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-        )}
-      </Box>
-      <Stack spacing={0.5} sx={{ minWidth: 0, flex: 1 }}>
-        <Typography sx={{ fontSize: '0.875rem', fontWeight: 600, lineHeight: 1.3 }}>
-          {item.product_name}
-          {item.variant_label ? ` — ${item.variant_label}` : ''}
+    <Stack spacing={1.5} sx={{ py: 1.5 }} data-testid={`wishlist-item-${key}`}>
+      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+        <Box sx={{ width: 64, height: 64, borderRadius: `${radii.xs}px`, overflow: 'hidden', flex: '0 0 auto', bgcolor: 'action.hover' }}>
+          {item.image_url && (
+            <Box component="img" src={item.image_url} alt={item.product_name} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          )}
+        </Box>
+        <Stack spacing={0.5} sx={{ minWidth: 0, flex: 1 }}>
+          <Typography sx={{ fontSize: '0.875rem', fontWeight: 600, lineHeight: 1.3 }}>
+            {item.product_name}
+            {item.variant_label ? ` — ${item.variant_label}` : ''}
+          </Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary' }} noWrap>
+            {item.pod_title}
+          </Typography>
+        </Stack>
+        <Typography sx={{ fontWeight: 700 }} data-testid={`wishlist-price-${key}`}>
+          {priceFormat(item.unit_cost)}
         </Typography>
-        <Typography variant="caption" sx={{ color: 'text.secondary' }} noWrap>
-          {item.pod_title}
-        </Typography>
-        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-          {t('mweb.cart.unitEach', { vars: { price: priceFormat(item.unit_cost) } })}
-        </Typography>
+      </Stack>
+      <Stack direction="row" spacing={1.5}>
         <DuncitButton
-          variant="outlined"
-          size="small"
+          color="inherit"
           startIcon={<AddShoppingCartIcon />}
           aria-label={t('mweb.cart.moveToCartItem', { vars: { name: item.product_name } })}
           onClick={() => onMoveToCart(item)}
-          sx={{ alignSelf: 'flex-start', mt: 0.5 }}
+          sx={{ flex: 1, bgcolor: 'action.hover' }}
           data-testid={`wishlist-move-cart-${key}`}
         >
           {t('mweb.cart.moveToCart')}
         </DuncitButton>
+        <DuncitButton
+          variant="outlined"
+          color="inherit"
+          startIcon={<DeleteOutlineIcon />}
+          aria-label={t('mweb.cart.removeFromWishlist', { vars: { name: item.product_name } })}
+          onClick={() => onRemove(item)}
+          sx={{ flex: 1, borderColor: 'divider' }}
+          data-testid={`wishlist-remove-${key}`}
+        >
+          {t('mweb.common.remove')}
+        </DuncitButton>
       </Stack>
-      <DuncitRoundButton
-        tone="surface"
-        aria-label={t('mweb.cart.removeFromWishlist', { vars: { name: item.product_name } })}
-        onClick={() => onRemove(item)}
-        sx={{ color: 'text.secondary' }}
-        data-testid={`wishlist-remove-${key}`}
-      >
-        <DeleteOutlineIcon />
-      </DuncitRoundButton>
     </Stack>
   );
 }

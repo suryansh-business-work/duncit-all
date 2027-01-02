@@ -1,6 +1,5 @@
 import { Controller, type UseFormReturn } from 'react-hook-form';
-import { Alert, AlertTitle, MenuItem, Stack, TextField, Typography } from '@mui/material';
-import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
+import { Alert, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import { BANK_PAYOUT_METHODS } from '@duncit/forms';
 import type { RegisterVenueValues } from '../register-venue';
 import { useTranslation } from '@duncit/app-settings';
@@ -27,10 +26,9 @@ export default function PayoutMethodSection({ form, disabled = false }: Readonly
   return (
     <Stack spacing={2}>
       {disabled && <Alert severity="info">{t('partners.registerVenuePage.payoutLockedAfterApproval')}</Alert>}
-      <Alert severity="info" icon={<AccountBalanceIcon />}>
-        <AlertTitle sx={{ fontWeight: 800 }}>{t('partners.registerVenuePage.payoutMethod')}</AlertTitle>
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         {t('partners.registerVenuePage.payoutMethodHint')}
-      </Alert>
+      </Typography>
       <Controller
         name="payout_method"
         control={control}

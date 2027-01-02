@@ -17,6 +17,7 @@ const club = (id: string): AdminClubRow => ({
   club_name: `Club ${id}`,
   slug: id,
   cover_image_url: null,
+  super_category: 'Wellness',
   category: 'Fitness',
   locality: 'Gomti Nagar',
   is_verified: true,
@@ -46,6 +47,12 @@ describe('YourClubsSection', () => {
     expect(screen.getByTestId('admin-club-row-c1')).toHaveTextContent('Club c1');
     expect(screen.getByTestId('admin-club-row-c2')).toHaveTextContent('Club c2');
     expect(screen.queryByTestId('your-clubs-section-empty')).not.toBeInTheDocument();
+  });
+
+  it('opens on a search that says what it finds, with no second section title', () => {
+    mount({ data: { myAdminClubsTable: { rows: [club('c1')] } } });
+    expect(screen.getByPlaceholderText(fallbackT('clubAdmin.clubs.search'))).toBeInTheDocument();
+    expect(screen.queryByText(fallbackT('mweb.clubStudio.yourClubs'))).not.toBeInTheDocument();
   });
 
   it('shows a spinner on the first load', () => {

@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
 import { Box, CircularProgress, Stack, Typography } from '@mui/material';
-import GavelIcon from '@mui/icons-material/Gavel';
+import DescriptionIcon from '@mui/icons-material/Description';
 import MenuGroup from '../../components/app-header/profile-drawer/MenuGroup';
 import MenuRow from '../../components/app-header/profile-drawer/MenuRow';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -40,7 +40,7 @@ export default function PoliciesListPage() {
             <MenuRow
               key={policy.id}
               testId={`policy-row-${policy.slug}`}
-              icon={<GavelIcon />}
+              icon={<DescriptionIcon />}
               label={policy.title}
               onClick={() => navigate(`/policies/${policy.slug}`)}
             />

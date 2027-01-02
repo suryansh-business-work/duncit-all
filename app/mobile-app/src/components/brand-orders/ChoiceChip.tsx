@@ -6,7 +6,8 @@ interface Props {
   active: boolean;
   onPress: () => void;
   testID: string;
-  /** Paint the picked chip solid primary, as the Brand Studio lists do. */
+  /** The Brand Studio lists' look: the picked chip solid primary, the rest on
+   * the soft fill with no outline. */
   solid?: boolean;
 }
 
@@ -16,6 +17,9 @@ export function ChoiceChip({ label, active, onPress, testID, solid = false }: Re
   const picked = solid
     ? ({ fill: '$primary', text: '$onPrimary' } as const)
     : ({ fill: '$primarySoft', text: '$accent' } as const);
+  const rest = solid
+    ? ({ fill: '$soft', border: '$soft' } as const)
+    : ({ fill: '$background', border: '$borderColor' } as const);
   return (
     <XStack
       testID={testID}
@@ -28,8 +32,8 @@ export function ChoiceChip({ label, active, onPress, testID, solid = false }: Re
       pressStyle={PRESS_STYLE.control}
       borderRadius={999}
       borderWidth={1}
-      borderColor={active ? '$primary' : '$borderColor'}
-      backgroundColor={active ? picked.fill : '$background'}
+      borderColor={active ? '$primary' : rest.border}
+      backgroundColor={active ? picked.fill : rest.fill}
       paddingHorizontal={12}
       minHeight={36}
       alignItems="center"

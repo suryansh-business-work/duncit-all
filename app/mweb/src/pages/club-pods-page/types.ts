@@ -1,7 +1,7 @@
 import type { PodStatusFields } from '@duncit/utils';
 
 /**
- * The fields of `ClubAdminPodRowFields` (@duncit/pod-form) this list reads.
+ * The fields of `MWEB_CLUB_ADMIN_PODS_TABLE` rows (./queries) this list reads.
  * The status chip derives from the four `PodStatusFields`; the rest is what a
  * row shows.
  */
@@ -11,6 +11,10 @@ export interface ClubAdminPodRow extends PodStatusFields {
   pod_date_time: string | null;
   pod_attendees: string[];
   no_of_spots: number;
+  /** Seats booked, guests included — the Spots figure, as on the native row. */
+  seats_taken: number;
+  /** Who hosts it; blank names are dropped from the row's line. */
+  host_names: string[];
   /** Where the pod sits — a row used to say only when it was, so an admin had
    * to open every pod to triage a list. */
   place_label: string | null;

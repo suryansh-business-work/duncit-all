@@ -55,6 +55,7 @@ export function ShiftSummary({
   return (
     <>
       <SurfaceCard gap={8} testID="pos-close-takings">
+        <SectionTitle>{t('venueSmartPos.summary.title')}</SectionTitle>
         <MoneyRow
           label={t('venueSmartPos.close.paidBills', { vars: { count: shift.order_count } })}
           value={money(totals.total_paise)}
@@ -63,12 +64,12 @@ export function ShiftSummary({
         <MoneyRow label={t('venueSmartPos.method.UPI')} value={money(totals.upi_paise)} />
         <MoneyRow label={t('venueSmartPos.method.CASH')} value={money(totals.cash_paise)} />
         <MoneyRow label={t('venueSmartPos.method.CARD')} value={money(totals.card_paise)} />
+        {shift.pending_upi > 0 ? (
+          <Text testID="pos-close-pending" fontSize={14} color="$muted">
+            {t('venueSmartPos.close.pendingUpi', { vars: { count: shift.pending_upi } })}
+          </Text>
+        ) : null}
       </SurfaceCard>
-      {shift.pending_upi > 0 ? (
-        <Text testID="pos-close-pending" fontSize={14} color="$muted">
-          {t('venueSmartPos.close.pendingUpi', { vars: { count: shift.pending_upi } })}
-        </Text>
-      ) : null}
       <SurfaceCard gap={8} testID="pos-close-drawer">
         <SectionTitle>{t('venueSmartPos.close.drawer')}</SectionTitle>
         <MoneyRow

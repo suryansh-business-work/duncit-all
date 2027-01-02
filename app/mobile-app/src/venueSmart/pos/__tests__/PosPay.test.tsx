@@ -349,6 +349,9 @@ describe('Cash', () => {
     fireEvent.press(screen.getByTestId('pos-pay-CASH'));
     fireEvent.press(screen.getByTestId('pos-cash-close'));
     expect(screen.queryByTestId('pos-cash')).toBeNull();
+    fireEvent.press(screen.getByTestId('pos-pay-CASH'));
+    fireEvent.press(screen.getByTestId('pos-cash-dismiss'));
+    expect(screen.queryByTestId('pos-cash')).toBeNull();
     expect(sent(VsPosCashDocument)).toHaveLength(0);
   });
 
@@ -360,6 +363,7 @@ describe('Cash', () => {
     await open();
     fireEvent.press(screen.getByTestId('pos-pay-CASH'));
     await act(async () => fireEvent.press(screen.getByTestId('pos-cash-confirm')));
+    expect(screen.queryByTestId('pos-cash-done-dismiss')).toBeNull();
     fireEvent.press(screen.getByTestId('pos-cash-done-close'));
     expect(mockNav.replace).toHaveBeenCalledWith('VenueSmartPosReceipt', { orderId: 'o1' });
   });
@@ -394,6 +398,9 @@ describe('Card', () => {
     await open();
     fireEvent.press(screen.getByTestId('pos-pay-CARD'));
     fireEvent.press(screen.getByTestId('pos-card-close'));
+    expect(screen.queryByTestId('pos-card')).toBeNull();
+    fireEvent.press(screen.getByTestId('pos-pay-CARD'));
+    fireEvent.press(screen.getByTestId('pos-card-dismiss'));
     expect(screen.queryByTestId('pos-card')).toBeNull();
   });
 });

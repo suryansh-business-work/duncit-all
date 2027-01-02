@@ -234,11 +234,10 @@ describe('CheckoutPage', () => {
     const payButton = await screen.findByRole('button', { name: /^pay/i });
     await waitFor(() => expect(payButton).not.toBeDisabled());
     fireEvent.click(payButton);
-    // The confirmation's two-tone heading: the ink lead, then the muted beat.
+    // The confirmation's heading, with the muted overline above it.
     const success = await screen.findByTestId('checkout-success');
-    expect(within(success).getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Payment successfulYou are in',
-    );
+    expect(within(success).getByRole('heading', { level: 1 })).toHaveTextContent('Payment successful');
+    expect(within(success).getByTestId('success-overline')).toHaveTextContent('You are in');
     expect(screen.queryByTestId('checkout-screen')).not.toBeInTheDocument();
   });
 });

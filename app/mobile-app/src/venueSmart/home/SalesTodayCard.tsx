@@ -1,8 +1,11 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { venueAverageOrder, venueSalesTrend } from '@duncit/utils';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { usePublicFinance } from '@/hooks/usePublicFinance';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import { Figure } from '../insights/Figure';
@@ -13,6 +16,7 @@ import type { TodaySales } from './useVenueSmartHome';
 export function SalesTodayCard({ sales }: Readonly<{ sales: TodaySales }>) {
   const { t } = useTranslation();
   const { currency } = usePublicFinance();
+  const { success } = useThemeColors();
   const inRupees = (paise: number) => money(paise, currency);
   // A good day against yesterday reads in green.
   const up = (sales.vs_previous_pct ?? 0) > 0;
@@ -35,22 +39,28 @@ export function SalesTodayCard({ sales }: Readonly<{ sales: TodaySales }>) {
           label={t('venueSmart.home.orders')}
           value={sales.paid_orders}
           plain
+          labelFirst
         />
         <Figure
           testID="venue-smart-home-sales-average"
           label={t('venueSmartCameras.insights.sales.average')}
           value={venueAverageOrder(t, sales, inRupees)}
           plain
+          labelFirst
         />
       </XStack>
-      <Text
-        testID="venue-smart-home-sales-trend"
-        fontSize={14}
-        fontWeight={up ? '700' : '400'}
-        color={up ? '$success' : '$muted'}
-      >
-        {venueSalesTrend(t, sales.vs_previous_pct, 'yesterday')}
-      </Text>
+      <XStack alignItems="center" gap={spacing.sm}>
+        {up ? <MaterialIcons name="trending-up" size={20} color={success} /> : null}
+        <Text
+          testID="venue-smart-home-sales-trend"
+          flex={1}
+          fontSize={14}
+          fontWeight={up ? '700' : '400'}
+          color={up ? '$success' : '$muted'}
+        >
+          {venueSalesTrend(t, sales.vs_previous_pct, 'yesterday')}
+        </Text>
+      </XStack>
     </SurfaceCard>
   );
 }

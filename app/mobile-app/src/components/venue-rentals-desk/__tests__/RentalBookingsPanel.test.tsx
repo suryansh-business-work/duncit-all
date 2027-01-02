@@ -107,6 +107,17 @@ describe('RentalBookingsPanel', () => {
     await waitFor(() => expect(screen.queryByTestId('mark-rental-sheet')).toBeNull());
   });
 
+  it('wears each rental’s state as a chip, reading an unknown state as still booked', () => {
+    serve({
+      bookings: [row('b1'), row('b3', { status: 'DAMAGED' }), row('b4', { status: 'SOMETHING' })],
+    });
+    renderWithProviders(<RentalBookingsPanel venueId="v1" withStats={false} />);
+
+    expect(screen.getByTestId('venue-rental-b1-status')).toHaveTextContent('Booked');
+    expect(screen.getByTestId('venue-rental-b3-status')).toHaveTextContent('Damaged');
+    expect(screen.getByTestId('venue-rental-b4-status')).toHaveTextContent('Booked');
+  });
+
   it('shows what the venue handed back at the venue on a closed rental, and nothing on an open one', () => {
     serve({ bookings: [row('b1'), row('b3', { status: 'RETURNED', deposit_at_venue: 500 })] });
     renderWithProviders(<RentalBookingsPanel venueId="v1" withStats={false} />);

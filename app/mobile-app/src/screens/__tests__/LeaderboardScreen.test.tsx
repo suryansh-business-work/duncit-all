@@ -93,6 +93,8 @@ describe('LeaderboardScreen', () => {
     route({ board: () => board(), config: () => config });
     renderWithProviders(<LeaderboardScreen />);
     await waitFor(() => expect(boardCalls()).toHaveLength(1));
+    expect(screen.getByTestId('leaderboard-tab-USER')).toHaveProp('aria-selected', true);
+    expect(screen.getByTestId('leaderboard-period-MONTH')).toHaveProp('aria-selected', true);
 
     await act(async () => {
       fireEvent.press(screen.getByTestId('leaderboard-tab-HOST'));

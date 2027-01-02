@@ -8,6 +8,7 @@ import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
 import AppsIcon from '@mui/icons-material/Apps';
 import DevicesIcon from '@mui/icons-material/Devices';
 import InsightsIcon from '@mui/icons-material/Insights';
+import LogoutIcon from '@mui/icons-material/Logout';
 import MonitorIcon from '@mui/icons-material/Monitor';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutlined';
 import ReviewsIcon from '@mui/icons-material/Reviews';
@@ -81,7 +82,7 @@ export function StudioAccount() {
         ) : null}
       </Stack>
       <RowList rows={ACCOUNT_ROWS.map((row) => ({ testId: `studio-account-${row.key}`, icon: row.icon, label: t(row.labelKey), path: row.path }))} />
-      <DuncitButton data-testid="studio-account-sign-out" variant="outlined" color="error" onClick={() => logout()}>
+      <DuncitButton data-testid="studio-account-sign-out" variant="outlined" color="error" startIcon={<LogoutIcon />} onClick={() => logout()}>
         {t('studioApp.account.signOut')}
       </DuncitButton>
       <Typography data-testid="studio-account-version" sx={{ fontSize: 12, textAlign: 'center', color: 'text.secondary' }}>

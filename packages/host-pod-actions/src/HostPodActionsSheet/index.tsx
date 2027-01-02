@@ -43,9 +43,14 @@ export default function HostPodActionsSheet({
   const closedNotes = tiles.flatMap((action) =>
     action.disabled && action.note ? [action.note] : [],
   );
-  const row = (action: (typeof actions)[number]) => (
-    <ActionMenuItem key={action.key} action={action} podId={props.podId} pick={props.pick} />
-  );
+  // On the sheet every open action wears the brand colour; only Cancel is red.
+  const row = (action: (typeof actions)[number]) => {
+    const keep = action.disabled || action.danger;
+    const tinted = keep ? action : { ...action, color: 'primary' as const };
+    return (
+      <ActionMenuItem key={action.key} action={tinted} podId={props.podId} pick={props.pick} />
+    );
+  };
 
   return (
     <Drawer
@@ -75,7 +80,7 @@ export default function HostPodActionsSheet({
             {note}
           </Typography>
         ))}
-        <MenuList sx={{ mx: 2, my: 1.5, border: 1, borderColor: 'divider', borderRadius: 3 }}>
+        <MenuList sx={{ mx: 2, my: 1.5 }}>
           {pickFrom(ROWS).map(row)}
         </MenuList>
         {/* A pod the venue refused never sold a seat: no media, no ratings. */}

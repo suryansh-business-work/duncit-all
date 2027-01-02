@@ -107,14 +107,15 @@ export default function PublicProfilePage() {
         )}
       </Stack>
 
-      <PublicProfileHeader user={u} viewerId={data?.me?.user_id} />
+      <PublicProfileHeader user={u} viewerId={data?.me?.user_id}>
+        {!isOwner && !blocked && <ProfileFollowActions profile={u} onChanged={refetch} />}
+        {isOwner && <PublicProfileOwnerActions />}
+      </PublicProfileHeader>
       {blocked && (
         <Alert data-testid="public-profile-blocked" severity="info">
           {t('contentReport.blockedNotice')}
         </Alert>
       )}
-      {!isOwner && !blocked && <ProfileFollowActions profile={u} onChanged={refetch} />}
-      {isOwner && <PublicProfileOwnerActions />}
       <PublicProfileBadges userId={u.user_id} />
       <PublicProfilePosts
         userId={u.user_id}

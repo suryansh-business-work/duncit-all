@@ -98,7 +98,8 @@ export function VenueRegistrationForm({ record, mode, onSubmitted }: Readonly<Pr
         sectionState={state.sectionState}
         onSelect={state.open}
       />
-      <SurfaceCard gap={spacing.lg} testID={`register-venue-panel-${active}`}>
+      {/* The open section sits on the page itself; only the review is a card. */}
+      <YStack gap={spacing.lg} testID={`register-venue-panel-${active}`}>
         {/* Each section arrives as its own entry. */}
         <Reveal key={active} enter={0}>
           {/* Under review nothing can be changed: the answers are shown, not offered. */}
@@ -129,7 +130,11 @@ export function VenueRegistrationForm({ record, mode, onSubmitted }: Readonly<Pr
             {active === 'payout' ? (
               <PayoutSection control={control} locked={mode !== 'register'} />
             ) : null}
-            {active === 'review' ? <ReviewSection values={form.getValues()} /> : null}
+            {active === 'review' ? (
+              <SurfaceCard testID="register-venue-review-card">
+                <ReviewSection values={form.getValues()} />
+              </SurfaceCard>
+            ) : null}
           </YStack>
         </Reveal>
         <SaveAction state={state} onSubmitted={onSubmitted}>
@@ -144,7 +149,7 @@ export function VenueRegistrationForm({ record, mode, onSubmitted }: Readonly<Pr
             </Text>
           ) : null}
         </SaveAction>
-      </SurfaceCard>
+      </YStack>
     </YStack>
   );
 }

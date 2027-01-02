@@ -32,6 +32,13 @@ describe('AmenitiesCard', () => {
     expect(screen.getByTestId('venue-amenities-save')).toBeDisabled();
   });
 
+  it('puts each list’s Add in the same row as its choices', () => {
+    mount();
+    const row = screen.getByRole('group', { name: fallbackT('partners.registerVenuePage.amenities') });
+    expect(row).toContainElement(chip('amenity-amenities-Wi-Fi'));
+    expect(row).toContainElement(screen.getByTestId('amenity-amenities-add'));
+  });
+
   it('picks and drops catalogue options, and saves the three lists only', async () => {
     const save = mount();
     fireEvent.click(chip('amenity-amenities-Parking'));

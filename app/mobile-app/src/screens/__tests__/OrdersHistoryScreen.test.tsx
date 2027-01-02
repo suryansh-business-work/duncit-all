@@ -202,6 +202,7 @@ describe('OrdersHistoryScreen', () => {
     respond([]);
     renderWithProviders(<OrdersHistoryScreen />);
     await waitFor(() => expect(screen.getByTestId('orders-empty')).toBeOnTheScreen());
+    expect(screen.UNSAFE_getByProps({ name: 'shopping-bag' })).toBeTruthy();
   });
 
   it('surfaces a load error', async () => {

@@ -154,9 +154,9 @@ describe('YourClubsSection', () => {
     return handlers;
   };
 
-  it('shows a row per club under the section title', () => {
+  it('shows a row per club, with no second section title', () => {
     mount(stateOf());
-    expect(screen.getByText('mweb.clubStudio.yourClubs')).toBeOnTheScreen();
+    expect(screen.queryByText('mweb.clubStudio.yourClubs')).toBeNull();
     expect(screen.getByTestId('club-studio-club-c1')).toBeOnTheScreen();
     expect(screen.getByTestId('club-studio-club-c2')).toBeOnTheScreen();
     expect(screen.queryByTestId('club-studio-clubs-empty')).toBeNull();
@@ -166,6 +166,7 @@ describe('YourClubsSection', () => {
     const { onQuery } = mount(stateOf(), 'smash');
     const box = screen.getByTestId('field-club-studio-clubs-search');
     expect(box.props.value).toBe('smash');
+    expect(box.props.placeholder).toBe('clubAdmin.clubs.search');
     fireEvent.changeText(box, 'rally');
     expect(onQuery).toHaveBeenCalledWith('rally');
   });

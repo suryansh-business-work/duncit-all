@@ -80,6 +80,9 @@ describe('Before the till opens', () => {
     check('counter', 'Counter device', 'Online');
     check('printer', 'Receipt printer', 'Epson · Set up');
     expect(screen.queryByTestId('pos-open-checks-note')).toBeNull();
+    // Rows are parted by a hairline, none above the first.
+    expect(screen.getByTestId('pos-open-check-kitchen')).toHaveStyle({ borderTopWidth: 0 });
+    expect(screen.getByTestId('pos-open-check-printer')).toHaveStyle({ borderTopWidth: 1 });
   });
 
   it('says the till can still open when something is offline', async () => {

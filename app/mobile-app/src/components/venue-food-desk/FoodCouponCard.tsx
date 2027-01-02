@@ -1,3 +1,4 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import {
   foodCouponMinOrderText,
@@ -11,7 +12,9 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { ToggleRow } from '@/components/ToggleRow';
 import { useDateFormat } from '@/hooks/useDateFormat';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { FoodChip } from './FoodDeskBits';
 
 interface Props {
   coupon: FoodOwnerCoupon;
@@ -39,6 +42,7 @@ function Fact({ label, value }: Readonly<{ label: string; value: string }>) {
 export function FoodCouponCard({ coupon, switching, onToggle, onEdit, onDelete }: Readonly<Props>) {
   const { t } = useTranslation();
   const fmt = useDateFormat();
+  const { accent, danger } = useThemeColors();
   const span = foodCouponWindow(t, coupon, (iso) => fmt.formatDateTime(iso));
   const named = { vars: { name: coupon.code } };
 
@@ -48,9 +52,11 @@ export function FoodCouponCard({ coupon, switching, onToggle, onEdit, onDelete }
         <Text flex={1} fontSize={16} fontWeight="800" color="$color" numberOfLines={1}>
           {coupon.code}
         </Text>
-        <Text fontSize={16} fontWeight="800" color="$primary">
-          {t('venueFoodOwner.coupons.pctValue', { vars: { pct: coupon.discount_pct } })}
-        </Text>
+        <FoodChip
+          label={t('venueFoodOwner.coupons.pctValue', { vars: { pct: coupon.discount_pct } })}
+          color="primary"
+          testID={`food-coupon-pct-${coupon.id}`}
+        />
       </XStack>
       {coupon.description ? (
         <Text fontSize={12} color="$muted">
@@ -78,23 +84,29 @@ export function FoodCouponCard({ coupon, switching, onToggle, onEdit, onDelete }
         onChange={() => onToggle(coupon)}
       />
       <XStack gap={8}>
-        <DuncitButton
-          testID={`food-coupon-edit-${coupon.id}`}
-          label={t('venueFoodOwner.common.edit')}
-          accessibilityLabel={t('venueFoodOwner.common.editNamed', named)}
-          size="sm"
-          variant="outline"
-          onPress={() => onEdit(coupon)}
-        />
-        <DuncitButton
-          testID={`food-coupon-delete-${coupon.id}`}
-          label={t('venueFoodOwner.common.delete')}
-          accessibilityLabel={t('venueFoodOwner.common.deleteNamed', named)}
-          size="sm"
-          variant="ghost"
-          tone="danger"
-          onPress={() => onDelete(coupon)}
-        />
+        <YStack flex={1}>
+          <DuncitButton
+            testID={`food-coupon-edit-${coupon.id}`}
+            label={t('venueFoodOwner.common.edit')}
+            accessibilityLabel={t('venueFoodOwner.common.editNamed', named)}
+            variant="soft"
+            fullWidth
+            icon={<MaterialIcons name="edit" size={18} color={accent} />}
+            onPress={() => onEdit(coupon)}
+          />
+        </YStack>
+        <YStack flex={1}>
+          <DuncitButton
+            testID={`food-coupon-delete-${coupon.id}`}
+            label={t('venueFoodOwner.common.delete')}
+            accessibilityLabel={t('venueFoodOwner.common.deleteNamed', named)}
+            variant="outline"
+            tone="danger"
+            fullWidth
+            icon={<MaterialIcons name="delete-outline" size={18} color={danger} />}
+            onPress={() => onDelete(coupon)}
+          />
+        </YStack>
       </XStack>
     </SurfaceCard>
   );

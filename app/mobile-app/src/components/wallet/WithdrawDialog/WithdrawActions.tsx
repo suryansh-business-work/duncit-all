@@ -38,7 +38,7 @@ export function WithdrawActions({
         pressStyle={PRESS_STYLE.control}
       >
         <Text fontSize={14} fontWeight="600" color="$color">
-          Cancel
+          {t('mweb.common.cancel')}
         </Text>
       </XStack>
       <XStack
@@ -61,7 +61,7 @@ export function WithdrawActions({
       >
         {busy ? <Spinner size="small" color={onPrimary} /> : null}
         <Text fontSize={14} fontWeight="600" color="$onPrimary">
-          {busy ? 'Requesting…' : 'Request'}
+          {busy ? t('mweb.wallet.requesting') : t('mweb.wallet.requestWithdrawal')}
         </Text>
       </XStack>
     </XStack>

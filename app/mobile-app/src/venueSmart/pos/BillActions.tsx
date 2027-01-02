@@ -75,28 +75,28 @@ export function BillActions({ venueId, bill, write, dialog, setDialog, onBill }:
         <YStack gap={4}>
           <ActionRow
             testID="pos-action-add"
-            icon="add-shopping-cart"
+            icon="add"
             label={t('venueSmartPos.actions.addItems')}
             onPress={addItems}
           />
           {isOn(VENUE_SMART_FLAGS.POS_DISCOUNTS) ? (
             <ActionRow
               testID="pos-action-discount"
-              icon="local-offer"
+              icon="percent"
               label={t('venueSmartPos.actions.discount')}
               onPress={() => setDialog('discount')}
             />
           ) : null}
           <ActionRow
             testID="pos-action-hold"
-            icon="pause-circle-outline"
+            icon="pause"
             label={t('venueSmartPos.actions.hold')}
             onPress={hold}
           />
           {isOn(VENUE_SMART_FLAGS.TABLES) ? (
             <ActionRow
               testID="pos-action-move"
-              icon="table-restaurant"
+              icon="swap-horiz"
               label={t('venueSmartPos.actions.move')}
               onPress={() => setDialog('move')}
             />
@@ -118,7 +118,7 @@ export function BillActions({ venueId, bill, write, dialog, setDialog, onBill }:
           {canVoid ? (
             <ActionRow
               testID="pos-action-void"
-              icon="block"
+              icon="delete-outline"
               label={t('venueSmartPos.actions.void')}
               danger
               onPress={() => setDialog('void')}

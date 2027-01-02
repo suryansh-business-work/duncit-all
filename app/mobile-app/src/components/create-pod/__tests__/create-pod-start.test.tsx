@@ -102,6 +102,15 @@ describe('CreatePodStart', () => {
     expect(handlers.onRepeat).toHaveBeenCalledWith('pod-1');
   });
 
+  it('lists the pods to repeat above the categories', async () => {
+    renderStart();
+    await screen.findByTestId('create-pod-start-repeat-pod-1');
+    const drawn = JSON.stringify(screen.toJSON());
+    expect(drawn.indexOf('create-pod-start-repeat')).toBeLessThan(
+      drawn.indexOf('create-pod-start-categories'),
+    );
+  });
+
   it('offers at most six of the host’s categories and starts with the one picked', async () => {
     const handlers = renderStart();
     await screen.findByTestId('create-pod-start-repeat-pod-1');

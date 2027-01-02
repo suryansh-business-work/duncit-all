@@ -5,8 +5,10 @@ import { Alert, Card, CardContent, Stack } from '@mui/material';
 import CampaignIcon from '@mui/icons-material/Campaign';
 import { ConfirmDialog, notifySuccess } from '@duncit/dialogs';
 import { useTranslation } from '@duncit/app-settings';
+import { fireAndForget } from '@duncit/logs';
 import { parseApiError } from '@duncit/utils';
 import PageHeading from '../../components/PageHeading';
+import { loyaltyLog } from '../../lib/logger';
 import { useCanWrite } from '../../lib/roles';
 import OfferNotificationForm, { toSendInput, type OfferNotificationValues } from './offer-notification-form';
 import { audienceLabel } from './labels';
@@ -75,7 +77,7 @@ export default function NewOfferNotificationPage() {
           })}
           confirmLabel={t('loyalty.offerNotifications.send')}
           busy={loading}
-          onConfirm={() => void confirm(pending)}
+          onConfirm={() => fireAndForget(confirm(pending), loyaltyLog, 'NewOfferNotificationPage', 'send')}
           onClose={() => setPending(null)}
         />
       )}

@@ -32,6 +32,21 @@ const REVIEW_KEYS: Record<string, string> = {
 
 const PHOTO_SX = { width: 96, height: 72, objectFit: 'cover', borderRadius: 1, display: 'block' } as const;
 
+interface HostVenueDetail {
+  pod: {
+    host_venue: {
+      name: string;
+      address: string | null;
+      landmark: string | null;
+      image_urls: string[];
+      maps_url: string;
+      review_status: string;
+      rejection_reason: string | null;
+      commission_pct: number | null;
+    } | null;
+  } | null;
+}
+
 interface Props {
   pod: { id: string; venue_id?: string | null; pod_mode?: string | null };
 }
@@ -43,7 +58,7 @@ interface Props {
  */
 export default function PodHostVenueCard({ pod }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { data } = useQuery<any>(POD_HOST_VENUE, {
+  const { data } = useQuery<HostVenueDetail>(POD_HOST_VENUE, {
     variables: { id: pod.id },
     skip: !!pod.venue_id || pod.pod_mode === 'VIRTUAL',
   });
@@ -72,7 +87,7 @@ export default function PodHostVenueCard({ pod }: Readonly<Props>) {
       </Link>
       {venue.image_urls.length > 0 && (
         <Stack direction="row" spacing={1} useFlexGap sx={{ mt: 1.5, flexWrap: 'wrap' }}>
-          {venue.image_urls.map((url: string, index: number) => (
+          {venue.image_urls.map((url, index) => (
             <a key={url} href={url} target="_blank" rel="noreferrer">
               <Stack component="img" src={url} alt={t('podDetailsPanel.hostVenue.photoAlt', { vars: { n: index + 1 } })} sx={PHOTO_SX} />
             </a>

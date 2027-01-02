@@ -181,12 +181,9 @@ async function buildRows(): Promise<PodCancellationRow[]> {
     const key = String(pod._id);
     const deleted = !!pod.deleted_at;
     const audit = deleted ? deleteAudit.get(key) : declineAudit.get(key);
-    const kind: PodCancelKind = deleted
-      ? KIND_BY_DELETE_SOURCE[audit?.source ?? ''] ?? 'SYSTEM'
-      // A host's own venue is refused by Duncit; there is no venue to name.
-      : pod.host_venue
-        ? 'ADMIN'
-        : 'VENUE';
+    // An external venue is refused by Duncit itself; there is no venue to name.
+    let kind: PodCancelKind = pod.host_venue ? 'ADMIN' : 'VENUE';
+    if (deleted) kind = KIND_BY_DELETE_SOURCE[audit?.source ?? ''] ?? 'SYSTEM';
     rows.push({
       pod_id: key,
       pod_slug: pod.pod_id,

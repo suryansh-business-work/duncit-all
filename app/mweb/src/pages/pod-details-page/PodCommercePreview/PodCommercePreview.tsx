@@ -67,6 +67,8 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
   // View only until ordering opens; the server refuses it at checkout too.
   const ordering = useShopOrdering();
   const comingSoon = !readOnly && !ordering.open;
+  let statusLabel = pod.products_enabled ? 'Available' : 'Closed';
+  if (comingSoon) statusLabel = t('mweb.shop.comingSoon');
   const [infoProductId, setInfoProductId] = useState<string | null>(null);
 
   const baseTotal = useMemo(
@@ -106,7 +108,7 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
           <Chip
             size="small"
             data-testid="pod-shop-status"
-            label={comingSoon ? t('mweb.shop.comingSoon') : pod.products_enabled ? 'Available' : 'Closed'}
+            label={statusLabel}
             sx={{ bgcolor: 'action.hover', color: 'text.primary' }}
           />
         )}

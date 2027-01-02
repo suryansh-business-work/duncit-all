@@ -1,11 +1,12 @@
 import { useQuery } from '@apollo/client/react';
-import { Alert, Stack, Typography } from '@mui/material';
+import { Link as RouterLink } from 'react-router';
+import { Alert, Link, Stack, Typography } from '@mui/material';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/app-settings';
 import type { BrandIntegrations, BrandShippingMode, EcommBrand } from '../../queries';
 import { MY_PARTNER_INTEGRATIONS } from '../../integrations/integrations.queries';
 import { brandAccountsReady } from '@duncit/forms/schemas';
-import IntegrationPicker from './IntegrationPicker';
+import IntegrationPicker, { INTEGRATIONS_PATH } from './IntegrationPicker';
 
 /** The brand facts the live banner reads. */
 type LiveFacts = Pick<EcommBrand, 'status' | 'live' | 'integration_waived'>;
@@ -18,6 +19,8 @@ interface Props {
   locked: boolean;
   ensureBrandId: () => Promise<string | null>;
   onChanged: () => void;
+  /** The app layout, as on native: plain bordered cards, one Manage link below them. */
+  appLayout?: boolean;
 }
 
 /** Where the brand stands on going live — the reason this step exists. */
@@ -43,12 +46,12 @@ function LiveBanner({ brand, ready }: Readonly<{ brand: LiveFacts | null; ready:
  * Every brand ships on its own ShipRocket account. A brand that chose the
  * Duncit courier while it was offered is told so, and moves by picking one.
  */
-export default function IntegrationStep({ shippingMode, integrations, brand, locked, ensureBrandId, onChanged }: Readonly<Props>) {
+export default function IntegrationStep({ shippingMode, integrations, brand, locked, ensureBrandId, onChanged, appLayout }: Readonly<Props>) {
   const { t } = useTranslation();
   const { data, error } = useQuery(MY_PARTNER_INTEGRATIONS, { fetchPolicy: 'cache-and-network' });
   // Undefined until the first answer, so a picker never reads "none saved" while loading.
   const saved = data?.myPartnerIntegrations;
-  const shared = { locked, ensureBrandId, onChanged };
+  const shared = { locked, ensureBrandId, onChanged, appLayout };
   return (
     <Stack spacing={2}>
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -77,6 +80,11 @@ export default function IntegrationStep({ shippingMode, integrations, brand, loc
         connections={saved?.filter((c) => c.provider === 'RAZORPAY')}
         {...shared}
       />
+      {appLayout && !locked && (
+        <Link component={RouterLink} to={INTEGRATIONS_PATH} variant="body2" sx={{ alignSelf: 'center', fontWeight: 700 }}>
+          {t('partners.integrations.manage')}
+        </Link>
+      )}
     </Stack>
   );
 }

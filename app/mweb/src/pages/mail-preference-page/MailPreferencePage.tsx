@@ -11,6 +11,7 @@ import MailPreferenceSection from './MailPreferenceSection';
 import MailPreferenceNoEmail from './MailPreferenceNoEmail';
 import { useUserInfo } from '../../user-info/useUserInfo';
 import { useMailPreferences, type MailPreferenceToken } from './useMailPreferences';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 
 interface Props {
   /**
@@ -130,7 +131,7 @@ export default function MailPreferencePage({ fromLink = false }: Readonly<Props>
     );
 
   return (
-    <Stack spacing={2} data-testid="mail-preference-page" sx={{ maxWidth: 640, mx: 'auto', pb: 4 }}>
+    <Stack spacing={2} data-testid="mail-preference-page" sx={{ maxWidth: 640, mx: 'auto', pb: 4, ...RISE_IN_SX }}>
       <Stack spacing={0.5}>
         <Typography component="h1" data-testid="mail-preference-page-title" sx={{ fontSize: 20, fontWeight: 600 }}>
           {fromLink ? t('mailPreference.linkTitle') : t('mailPreference.title')}

@@ -4,8 +4,8 @@ import { layout, radii, spacing } from '@duncit/auth-tokens';
 import type { DuncitColumn } from '@duncit/table';
 import { onPhone, softGround } from '../../common/phone';
 
-/** What a column looks like on a phone: which one, how wide, and how its cell is drawn. */
-export type PhoneColumn<T> = Pick<DuncitColumn<T>, 'width' | 'cellRenderer'> & { field: string };
+/** What a column looks like on a phone: which one, how wide, how its cell is drawn and, when that says other words, what it sorts on. */
+export type PhoneColumn<T> = Pick<DuncitColumn<T>, 'width' | 'cellRenderer' | 'sortValue'> & { field: string };
 
 /** The phone's columns first, in the order given; every other column follows, so its sort and filter stay. */
 export function phoneColumns<T>(columns: DuncitColumn<T>[], lead: PhoneColumn<T>[]): DuncitColumn<T>[] {

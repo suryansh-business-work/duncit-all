@@ -69,6 +69,7 @@ export default function BrandStepBody({
           locked={false}
           ensureBrandId={ensureBrandId}
           onChanged={onChanged}
+          appLayout={appLayout}
         />
       );
     case 'review':

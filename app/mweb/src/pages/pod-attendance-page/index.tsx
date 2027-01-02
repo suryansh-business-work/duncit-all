@@ -8,6 +8,7 @@ import PageBackHeader from '../pod-pending-page/PageBackHeader';
 import { notifyError, notifySuccess } from '../../components/notify';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Host Studio > Your Pods > ⋮ > See Marked Attendance.
@@ -26,7 +27,7 @@ function PodAttendanceBody({ podId }: Readonly<{ podId: string }>) {
   const labels = useMemo(() => mwebAttendanceLabels(t), [t]);
 
   return (
-    <Stack spacing={2.5} data-testid="pod-attendance-page" sx={{ pb: 4 }}>
+    <Stack spacing={2.5} data-testid="pod-attendance-page" sx={{ pb: 4, ...RISE_CHILDREN_SX }}>
       <PageBackHeader title={labels.pageTitle} backLabel={labels.back} />
 
       <PodAttendanceView

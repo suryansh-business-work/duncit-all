@@ -62,8 +62,8 @@ export default function GoogleFontForm({ family, weights, hasItalic, onSubmit, o
             </Stack>
           )}
         />
-        {hasItalic && <RhfSwitch control={control} name="italic" label={t('websiteApp.cms.fonts.italic')} />}
-        <RhfTextField control={control} name="role" select label={t('websiteApp.cms.fonts.role')}>
+        {hasItalic && <RhfSwitch control={control} name="italic" label={t('websiteApp.cms.fonts.italic')} hint={t('websiteApp.cms.fonts.italicHint')} />}
+        <RhfTextField control={control} name="role" select label={t('websiteApp.cms.fonts.role')} hint={t('websiteApp.cms.fonts.roleHint')}>
           {roles.map((role) => (
             <MenuItem key={role.value} value={role.value}>
               {role.label}

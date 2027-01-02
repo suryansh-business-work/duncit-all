@@ -2,10 +2,13 @@ import { useFieldArray, useFormState } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
 import { EMPTY_LISTING_CATEGORY } from '@duncit/forms/schemas';
 
+import { MaterialIcons } from '@expo/vector-icons';
 import { DuncitButton } from '@/components/DuncitButton';
 import { FieldLabel } from '@/components/Field';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { CategoryCascadeField } from '@/components/pod-ideas/CategoryCascadeField';
 import { FieldError } from '@/forms/venue-pricing/ControlledTimeField';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import type { ListingFormApi } from './useListingForm';
@@ -15,6 +18,7 @@ const NAME = 'categories' as const;
 /** Every Super → Category → Sub row the product is sold in. Web twin: CategoryRows. */
 export function CategoryStep({ form }: Readonly<{ form: ListingFormApi }>) {
   const { t } = useTranslation();
+  const { primary } = useThemeColors();
   const { control, trigger } = form;
   const { fields, append, remove, update } = useFieldArray({ control, name: NAME });
   const errors = useFormState({ control, name: NAME }).errors.categories;
@@ -36,7 +40,7 @@ export function CategoryStep({ form }: Readonly<{ form: ListingFormApi }>) {
         </Text>
       </YStack>
       {fields.map((field, row) => (
-        <YStack key={field.id} gap={8}>
+        <SurfaceCard key={field.id} gap={8}>
           <CategoryCascadeField
             idPrefix={`listing-category-${row}`}
             value={{
@@ -76,17 +80,19 @@ export function CategoryStep({ form }: Readonly<{ form: ListingFormApi }>) {
               />
             </XStack>
           ) : null}
-        </YStack>
+        </SurfaceCard>
       ))}
-      <XStack>
+      <YStack>
         <DuncitButton
           label={t('partners.listProductsPage.addCategory')}
-          variant="outline"
-          size="sm"
+          variant="soft"
+          size="lg"
+          fullWidth
+          icon={<MaterialIcons name="add" size={20} color={primary} />}
           testID="listing-category-add"
           onPress={() => append({ ...EMPTY_LISTING_CATEGORY })}
         />
-      </XStack>
+      </YStack>
     </YStack>
   );
 }

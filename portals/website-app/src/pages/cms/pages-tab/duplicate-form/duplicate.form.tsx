@@ -29,7 +29,7 @@ export default function DuplicateForm({ defaultValues, submitting, errorMessage,
     <form onSubmit={handleSubmit(onSubmit)} noValidate data-testid="cms-duplicate-form">
       <Stack spacing={2} sx={{ mt: 1 }}>
         {errorMessage && <Alert severity="error">{errorMessage}</Alert>}
-        <RhfTextField control={control} name="title" label={t('websiteApp.cms.pageForm.title')} required />
+        <RhfTextField control={control} name="title" label={t('websiteApp.cms.pageForm.title')} hint={t('websiteApp.cms.pageForm.titleHint')} required />
         <RhfTextField control={control} name="path" label={t('websiteApp.cms.pageForm.path')} hint={t('websiteApp.cms.pageForm.pathHint')} required />
       </Stack>
       <DialogActions sx={{ px: 0, pt: 2 }}>

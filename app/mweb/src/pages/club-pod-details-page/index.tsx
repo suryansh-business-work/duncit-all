@@ -4,6 +4,7 @@ import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlin
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import { NO_POD_ACTIONS, NO_POD_BANNER, PodDetailsPage, type PodDetailsViewProps } from '@duncit/pod-details';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 
 /**
  * The door to the pod's attendance board. mWeb already has the page — the
@@ -59,7 +60,7 @@ export default function ClubPodDetailsPage() {
   const podsPath = `/clubs/${clubId}/pods`;
 
   return (
-    <Box data-testid="club-pod-details-page" sx={{ maxWidth: 960, mx: 'auto', width: '100%' }}>
+    <Box data-testid="club-pod-details-page" sx={{ maxWidth: 960, mx: 'auto', width: '100%', ...RISE_IN_SX }}>
       <PodDetailsPage
         scope="CLUB_ADMIN"
         appearance="member"

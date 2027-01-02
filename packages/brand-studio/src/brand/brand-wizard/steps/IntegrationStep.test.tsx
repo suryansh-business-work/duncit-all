@@ -176,3 +176,22 @@ describe('IntegrationStep — going live', () => {
     expect(screen.getByRole('img', { name: 'Razorpay' })).not.toBeNull();
   });
 });
+
+describe('IntegrationStep in an app layout', () => {
+  it('offers one Manage link below both account cards', () => {
+    renderWithProviders(
+      <IntegrationStep
+        shippingMode={null}
+        integrations={integrations()}
+        brand={null}
+        locked={false}
+        ensureBrandId={vi.fn()}
+        onChanged={vi.fn()}
+        appLayout
+      />,
+      { mocks: [savedMock()] },
+    );
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(2);
+  });
+});

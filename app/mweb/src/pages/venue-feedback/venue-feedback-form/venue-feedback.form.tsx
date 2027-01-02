@@ -12,6 +12,7 @@ import { useTranslation } from '../../../i18n/useTranslation';
 import FeedbackStars from './FeedbackStars';
 import FeedbackTags from './FeedbackTags';
 import { makeVenueFeedbackSchema, type VenueFeedbackFormProps, type VenueFeedbackFormValues } from './venue-feedback.types';
+import { RISE_CHILDREN_SX } from '../../../components/motion/riseChildren';
 
 type CategoryStars = VenueFeedbackFormValues['categories'];
 
@@ -46,7 +47,7 @@ export default function VenueFeedbackForm({
   });
 
   return (
-    <Stack component="form" noValidate onSubmit={handleSubmit(onSubmit)} spacing={2.5} sx={{ pb: PINNED_BAR_ROOM }} data-testid="venue-feedback-form">
+    <Stack component="form" noValidate onSubmit={handleSubmit(onSubmit)} spacing={2.5} sx={{ pb: PINNED_BAR_ROOM, ...RISE_CHILDREN_SX }} data-testid="venue-feedback-form">
       {editing && (
         <Alert severity="info" data-testid="venue-feedback-editing">
           {t('venueFeedback.form.editing')}

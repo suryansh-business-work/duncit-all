@@ -6,7 +6,6 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { PinnedScroll } from '@/components/PinnedScroll';
 import { useScrollTopOnChange } from '@/components/ScreenScroll';
 import { StepProgressBar } from '@/components/StepProgressBar';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { FieldError } from '@/forms/venue-pricing/ControlledTimeField';
 import { useBrandPickups } from '@/hooks/useBrandPickups';
 import type { BrandProduct } from '@/hooks/useBrandProducts';
@@ -103,15 +102,22 @@ export function ListingForm({ brandId, product, onSaved, onOpenPickups, below }:
 
   return (
     <PinnedScroll barTestID="listing-bar" bar={actions}>
-      <SurfaceCard gap={18} testID={`listing-step-${step}`}>
-        <StepProgressBar steps={steps} current={step + 1} label={label} />
-        <Text role="heading" fontSize={18} fontWeight="700" color="$color">
-          {step + 1}. {label}
-        </Text>
+      <YStack gap={18} testID={`listing-step-${step}`}>
+        <YStack gap={8}>
+          <XStack alignItems="center" justifyContent="space-between" gap={12}>
+            <Text role="heading" flex={1} fontSize={18} fontWeight="700" color="$color">
+              {step + 1}. {label}
+            </Text>
+            <Text fontSize={13} color="$muted" testID="listing-step-count">
+              {t('mweb.createPod.stepCounter', { vars: { step: step + 1, total: steps.length } })}
+            </Text>
+          </XStack>
+          <StepProgressBar steps={steps} current={step + 1} label={label} />
+        </YStack>
         <YStack gap={18}>{bodies[step]}</YStack>
         {phase === 'checking' ? <AiChecking /> : null}
         <FieldError message={state.error ?? undefined} testID="listing-error" />
-      </SurfaceCard>
+      </YStack>
       {below}
       <ModerationBlockedDialog
         violations={state.blocked}

@@ -21,6 +21,7 @@ import {
 } from './queries';
 import ReviewChoices from './ReviewChoices';
 import { hasSession } from './session';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** The answers that mean "this link does not open a venue" rather than "try again". */
 const DEAD_LINK_CODES = new Set(['NOT_FOUND', 'BAD_USER_INPUT', 'FORBIDDEN']);
@@ -117,7 +118,7 @@ export default function VenueReviewLandingPage() {
   }
 
   return (
-    <Stack spacing={2.5} sx={{ py: 0.5, pb: 4 }} data-testid="review-landing-screen">
+    <Stack spacing={2.5} sx={{ py: 0.5, pb: 4, ...RISE_CHILDREN_SX }} data-testid="review-landing-screen">
       {body}
     </Stack>
   );

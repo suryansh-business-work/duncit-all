@@ -9,6 +9,7 @@ import PinnedBottomBar from '../../../components/PinnedBottomBar';
 import { DELETE_MY_ADDRESS, MY_ADDRESSES, SAVE_MY_ADDRESS } from './queries';
 import SwipeToDelete from '../../../components/motion/SwipeToDelete';
 import AddressCard from './AddressCard';
+import { RISE_CHILDREN_SX } from '../../../components/motion/riseChildren';
 
 /** Address Book — the user's saved delivery addresses, selectable at checkout.
  * A card each, with Add pinned to the foot. Add/edit via the RHF+Zod dialog. */
@@ -55,7 +56,7 @@ export default function AddressBookSection() {
   };
 
   return (
-    <Stack data-testid="address-book-section" spacing={1.5}>
+    <Stack data-testid="address-book-section" spacing={1.5} sx={RISE_CHILDREN_SX}>
       {error && <Alert data-testid="address-error" severity="error">{error.message}</Alert>}
       {notice && <Alert data-testid="address-book-notice" severity="error" onClose={() => setNotice(null)}>{notice}</Alert>}
       {!loading && addresses.length === 0 && (

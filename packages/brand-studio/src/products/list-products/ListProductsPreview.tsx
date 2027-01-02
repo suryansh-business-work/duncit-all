@@ -38,10 +38,12 @@ function VariantRow({ variant, product }: Readonly<{ variant: ProductVariantValu
 interface Props {
   values: ProductListingValues;
   brandId: string;
+  /** The app layout: a card led by a large product image. */
+  phone?: boolean;
 }
 
 /** Final review step: everything the listing will submit, at a glance. */
-export default function ListProductsPreview({ values, brandId }: Readonly<Props>) {
+export default function ListProductsPreview({ values, brandId, phone }: Readonly<Props>) {
   const { t } = useTranslation();
   const { data } = useQuery<any>(MY_BRAND_WAREHOUSES, {
     variables: { brand_doc_id: brandId },
@@ -59,8 +61,13 @@ export default function ListProductsPreview({ values, brandId }: Readonly<Props>
       ? t('partners.listProductsPage.noFreeDelivery')
       : t('partners.listProductsPage.freeDeliveryFrom', { vars: { amount: formatINR(Number(values.free_delivery_above)) } });
 
+  const hero = values.variants.find((variant) => variant.image_urls[0])?.image_urls[0];
+
   return (
-    <Stack spacing={2}>
+    <Stack spacing={2} sx={phone ? { bgcolor: 'background.paper', borderRadius: 3, p: 2 } : undefined}>
+      {phone && hero && (
+        <Box component="img" src={hero} alt="" data-testid="preview-hero" sx={{ width: '100%', height: 200, objectFit: 'cover', borderRadius: 2 }} />
+      )}
       <Box>
         <Typography variant="h6" component="h2" sx={{
           fontWeight: 950

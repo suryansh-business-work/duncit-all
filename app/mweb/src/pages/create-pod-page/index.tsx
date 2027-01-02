@@ -33,6 +33,7 @@ import CreatePodStartGate from './start/CreatePodStartGate';
 import { createPodSeed } from './createPodSeed';
 import { useCreatePodPublish } from './useCreatePodPublish';
 import type { CreatePodHostCategory, CreatePodLocation } from './create-pod/create-pod.types';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 
 /** Host-only Create Pod page. Every visit is one draft, named in the URL
  * (`/create-pod/:draftId`): opening `/create-pod` mints the id on the device and
@@ -57,9 +58,8 @@ export default function CreatePodPage() {
   const [moderateMut] = useMutation<any>(MODERATE_POD_CONTENT);
   const publish = useCreatePodPublish();
 
-  // Host access mirrors the server's createForPartner check: the cached HOST
-  // role OR an approved, active host profile (legacy/HOSTREQ hosts may lack the
-  // role in me.roles but are still allowed to create pods).
+  // Host access mirrors the server's createForPartner check: the cached HOST role OR an approved, active host profile
+  // (legacy/HOSTREQ hosts may lack the role in me.roles but are still allowed to create pods).
   const myHost = options.data?.myHost;
   const isHost =
     (options.data?.me?.roles ?? []).includes('HOST') ||
@@ -192,7 +192,7 @@ export default function CreatePodPage() {
   }
 
   return (
-    <Stack data-testid="create-pod-page" spacing={2.5} sx={{ maxWidth: 720, mx: 'auto', minHeight: '100%' }}>
+    <Stack data-testid="create-pod-page" spacing={2.5} sx={{ maxWidth: 720, mx: 'auto', minHeight: '100%', ...RISE_IN_SX }}>
       <CreatePodHeader autosave={autosave} />
       {body}
     </Stack>

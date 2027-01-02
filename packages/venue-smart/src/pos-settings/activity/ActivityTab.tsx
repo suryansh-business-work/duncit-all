@@ -5,6 +5,7 @@ import { DuncitTable, clientTableFetch, dateColumn, type DuncitColumn } from '@d
 import { venuePosEventActor, venuePosEventTitle } from '@duncit/utils';
 import { useReread } from '../../common/host';
 import { useVenueSmartCopy } from '../../pos/shared/copy';
+import { asShown } from '../../pos/shared/columns';
 import LoadState from '../../pos/shared/LoadState';
 import { showPaise } from '../../pos/shared/money';
 import { POS_EVENTS, type PosEvent } from '../settings.documents';
@@ -36,9 +37,9 @@ export default function ActivityTab({ venueId, symbol }: Readonly<Props>) {
         headerName: t('venueSmartPos.activity.colWhat'),
         width: 320,
         type: 'text',
-        valueGetter: (row) => venuePosEventTitle(t, row, (paise) => showPaise(paise, symbol)),
+        ...asShown<PosEvent>((row) => venuePosEventTitle(t, row, (paise) => showPaise(paise, symbol))),
       },
-      { field: 'who', headerName: t('venueSmartPos.activity.colWho'), width: 240, type: 'text', valueGetter: (row) => venuePosEventActor(t, row) },
+      { field: 'who', headerName: t('venueSmartPos.activity.colWho'), width: 240, type: 'text', ...asShown<PosEvent>((row) => venuePosEventActor(t, row)) },
       dateColumn<PosEvent>({ field: 'created_at', headerName: t('venueSmartPos.activity.colWhen'), width: 180, hide: false, formatDate: atTime }),
     ],
     [t, symbol],

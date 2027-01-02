@@ -33,7 +33,7 @@ export const registersOnPhone = (columns: DuncitColumn<PosRegister>[], t: VenueS
         />
       ),
     },
-    { field: 'till', width: 120, cellRenderer: (row) => <SoftChip label={tillWord(row, t)} /> },
+    { field: 'till', width: 120, sortValue: (row) => tillWord(row, t), cellRenderer: (row) => <SoftChip label={tillWord(row, t)} /> },
   ]);
 
 function staffWord(staff: PosStaff, t: VenueSmartT): string {
@@ -52,7 +52,7 @@ export const staffOnPhone = (columns: DuncitColumn<PosStaff>[], t: VenueSmartT) 
         <RowText lead={<Disc>{row.name.charAt(0).toUpperCase()}</Disc>} title={row.name} sub={t(`venueSmartWebPos.settings.staff.${row.role}`)} />
       ),
     },
-    { field: 'active', width: 130, cellRenderer: (row) => <SoftChip label={staffWord(row, t)} /> },
+    { field: 'active', width: 130, sortValue: (row) => staffWord(row, t), cellRenderer: (row) => <SoftChip label={staffWord(row, t)} /> },
   ]);
 
 /** A shift on a phone: register, who and when and how many bills, then the total and Print. */

@@ -21,8 +21,8 @@ export default function EntryCustomFields({ control }: Readonly<{ control: Contr
       <FormLabel id="cms-entry-fields">{t('websiteApp.cms.entryForm.fields')}</FormLabel>
       {fields.map((field, index) => (
         <Stack key={field.id} direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: { sm: 'flex-start' } }}>
-          <RhfTextField control={control} name={`fields.${index}.key`} size="small" label={t('websiteApp.cms.entryForm.fieldKey')} sx={{ maxWidth: { sm: 220 } }} />
-          <RhfTextField control={control} name={`fields.${index}.value`} size="small" label={t('websiteApp.cms.entryForm.fieldValue')} />
+          <RhfTextField control={control} name={`fields.${index}.key`} size="small" label={t('websiteApp.cms.entryForm.fieldKey')} hint={t('websiteApp.cms.entryForm.fieldKeyHint')} sx={{ maxWidth: { sm: 220 } }} />
+          <RhfTextField control={control} name={`fields.${index}.value`} size="small" label={t('websiteApp.cms.entryForm.fieldValue')} hint={t('websiteApp.cms.entryForm.fieldValueHint')} />
           <DuncitIconButton aria-label={t('websiteApp.cms.entryForm.removeField')} onClick={() => remove(index)} sx={{ mt: 0.5 }}>
             <DeleteOutlineIcon fontSize="small" />
           </DuncitIconButton>

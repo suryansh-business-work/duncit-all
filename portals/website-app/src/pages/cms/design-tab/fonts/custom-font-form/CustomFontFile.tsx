@@ -28,14 +28,14 @@ export default function CustomFontFile({ control, index, onRemove }: Readonly<Pr
 
   return (
     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: { sm: 'flex-start' } }}>
-      <RhfTextField control={control} name={`files.${index}.weight`} select size="small" label={t('websiteApp.cms.fonts.weight')} sx={{ maxWidth: { sm: 120 } }}>
+      <RhfTextField control={control} name={`files.${index}.weight`} select size="small" label={t('websiteApp.cms.fonts.weight')} hint={t('websiteApp.cms.fonts.weightHint')} sx={{ maxWidth: { sm: 120 } }}>
         {FONT_WEIGHTS.map((weight) => (
           <MenuItem key={weight} value={weight}>
             {weight}
           </MenuItem>
         ))}
       </RhfTextField>
-      <RhfTextField control={control} name={`files.${index}.style`} select size="small" label={t('websiteApp.cms.fonts.style')} sx={{ maxWidth: { sm: 140 } }}>
+      <RhfTextField control={control} name={`files.${index}.style`} select size="small" label={t('websiteApp.cms.fonts.style')} hint={t('websiteApp.cms.fonts.styleHint')} sx={{ maxWidth: { sm: 140 } }}>
         <MenuItem value="normal">{t('websiteApp.cms.fonts.styleNormal')}</MenuItem>
         <MenuItem value="italic">{t('websiteApp.cms.fonts.styleItalic')}</MenuItem>
       </RhfTextField>

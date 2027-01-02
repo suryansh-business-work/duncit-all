@@ -112,7 +112,7 @@ export default function ActivityJourneyChart({ events }: Readonly<Props>) {
                     color: "text.secondary"
                   }}>{item.count}</Typography>
                 </Stack>
-                <Box sx={{ height: 6, borderRadius: 999, bgcolor: 'action.hover', mt: 0.4 }}>
+                <Box sx={{ height: 6, borderRadius: 999, bgcolor: 'action.hover', mt: 0.5 }}>
                   <Box
                     sx={{
                       height: '100%',

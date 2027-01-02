@@ -45,7 +45,7 @@ export default function FontRow({ control, index, onRemove }: Readonly<Props>) {
           {font?.italic ? ` · ${t('websiteApp.cms.fonts.italic')}` : ''}
         </Typography>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-          <RhfTextField control={control} name={`fonts.${index}.role`} select size="small" label={t('websiteApp.cms.fonts.role')}>
+          <RhfTextField control={control} name={`fonts.${index}.role`} select size="small" label={t('websiteApp.cms.fonts.role')} hint={t('websiteApp.cms.fonts.roleHint')}>
             {roles.map((role) => (
               <MenuItem key={role.value} value={role.value}>
                 {role.label}
@@ -53,7 +53,7 @@ export default function FontRow({ control, index, onRemove }: Readonly<Props>) {
             ))}
           </RhfTextField>
           <RhfTextField control={control} name={`fonts.${index}.variable`} size="small" label={t('websiteApp.cms.fonts.variable')} hint={t('websiteApp.cms.fonts.variableHint')} />
-          <RhfTextField control={control} name={`fonts.${index}.fallback`} size="small" label={t('websiteApp.cms.fonts.fallback')} />
+          <RhfTextField control={control} name={`fonts.${index}.fallback`} size="small" label={t('websiteApp.cms.fonts.fallback')} hint={t('websiteApp.cms.fonts.fallbackHint')} />
         </Stack>
       </Stack>
     </Paper>

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Link as RouterLink } from 'react-router';
-import { Alert, Stack } from '@mui/material';
+import { Alert, Box, Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
 import { partnerPortalUrl } from '@duncit/onboarding';
@@ -22,6 +22,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
 import PinnedActionPage from '../../components/PinnedActionPage';
 import AddRazorpayAccount from './AddRazorpayAccount';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 
 /** The food desk options this page draws — their catalogue keys. */
 export type VenueFoodTool = 'food-dashboard' | 'food-menu' | 'food-settings' | 'food-orders' | 'food-coupons';
@@ -129,9 +130,9 @@ export default function VenueFoodPage({ tool }: Readonly<{ tool: VenueFoodTool }
         noVenuesMessage={t('mweb.studioOptions.noVenuesYet')}
       >
         {venue && (venue.offers_food || !noFoodKey) ? (
-          <div key={venue.id} data-testid={`venue-${tool}`}>
+          <Box key={venue.id} data-testid={`venue-${tool}`} sx={RISE_IN_SX}>
             {render(venue.id)}
-          </div>
+          </Box>
         ) : (
           <Alert severity="info" data-testid={`venue-${tool}-no-food`} action={<FoodSettingsLink />}>
             {noFoodKey ? t(noFoodKey) : null}

@@ -46,7 +46,7 @@ interface StepProps {
 export function StepBody({ step, brandId, control, watch, setValue, onPickImage, phone }: Readonly<StepProps>) {
   const { t } = useTranslation();
   if (step === 0) {
-    return <CategoryRows control={control} />;
+    return <CategoryRows control={control} phone={phone} />;
   }
   if (step === 1) {
     return (
@@ -58,8 +58,8 @@ export function StepBody({ step, brandId, control, watch, setValue, onPickImage,
           required
           hint={t('partners.listProductsPage.titleHint')}
         />
-        <PackagingSection control={control} setValue={setValue} productFields note={t('packaging.intro')} />
-        <GstRateField control={control} />
+        <PackagingSection control={control} setValue={setValue} productFields note={t('packaging.intro')} phone={phone} />
+        <GstRateField control={control} phone={phone} />
       </Stack>
     );
   }
@@ -77,7 +77,7 @@ export function StepBody({ step, brandId, control, watch, setValue, onPickImage,
   if (step === 4) {
     return <DeliveryField control={control} brandId={brandId} />;
   }
-  return <ListProductsPreview values={watch()} brandId={brandId} />;
+  return <ListProductsPreview values={watch()} brandId={brandId} phone={phone} />;
 }
 
 function CommissionField({ control, phone }: Readonly<{ control: Control<ProductListingValues>; phone?: boolean }>) {

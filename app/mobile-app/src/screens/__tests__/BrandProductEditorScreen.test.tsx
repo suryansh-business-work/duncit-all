@@ -282,6 +282,8 @@ describe('a new product', () => {
 
     // Preview, then the AI check and the save.
     const preview = screen.getByTestId('listing-preview');
+    expect(screen.getByTestId('listing-step-count')).toHaveTextContent('Step 6 of 6');
+    expect(screen.getByTestId('listing-preview-image')).toBeTruthy();
     expect(preview).toHaveTextContent(/Pets › Supplies › Dogs/);
     expect(preview).toHaveTextContent(/Default/);
     expect(preview).toHaveTextContent(/₹499/);

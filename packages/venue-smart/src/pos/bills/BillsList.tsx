@@ -11,7 +11,7 @@ import { ORDER_TYPE_KEY } from '../bill/orderType';
 import { useVenueSmartCopy } from '../shared/copy';
 import LoadState from '../shared/LoadState';
 import { useReread } from '../../common/host';
-import { showPaise } from '../shared/money';
+import { asShown, moneyValues } from '../shared/columns';
 import { useToolTab, type ToolTabControl } from '../shared/useToolTab';
 
 interface Props {
@@ -56,10 +56,10 @@ export default function BillsList({ venueId, symbol, onOpen, tab }: Readonly<Pro
   const columns = useMemo<DuncitColumn<PosOrderRow>[]>(
     () => [
       { field: 'order_no', headerName: t('venueSmartWebPos.bills.colNo'), width: 110, type: 'text', valueGetter: (row) => row.order_no },
-      { field: 'type', headerName: t('venueSmartWebPos.bills.colType'), width: 120, type: 'text', valueGetter: (row) => t(ORDER_TYPE_KEY[row.type]) },
+      { field: 'type', headerName: t('venueSmartWebPos.bills.colType'), width: 120, type: 'text', ...asShown<PosOrderRow>((row) => t(ORDER_TYPE_KEY[row.type])) },
       { field: 'table_label', headerName: t('venueSmartWebPos.bills.colTable'), width: 100, type: 'text', valueGetter: (row) => row.table_label ?? '' },
-      { field: 'total_paise', headerName: t('venueSmartWebPos.bills.colTotal'), width: 120, type: 'number', valueGetter: (row) => showPaise(row.total_paise, symbol) },
-      { field: 'due_paise', headerName: t('venueSmartWebPos.bills.colDue'), width: 120, type: 'number', hide: !open, valueGetter: (row) => showPaise(row.due_paise, symbol) },
+      { field: 'total_paise', headerName: t('venueSmartWebPos.bills.colTotal'), width: 120, type: 'number', ...moneyValues<PosOrderRow>((row) => row.total_paise, symbol) },
+      { field: 'due_paise', headerName: t('venueSmartWebPos.bills.colDue'), width: 120, type: 'number', hide: !open, ...moneyValues<PosOrderRow>((row) => row.due_paise, symbol) },
       dateColumn<PosOrderRow>({ field: 'created_at', headerName: t('venueSmartWebPos.bills.colTime'), width: 170, hide: false }),
     ],
     [t, symbol, open],

@@ -32,7 +32,7 @@ export default function ExternalSurveyAnswers({ items, responseId }: Readonly<{ 
       {items.map((item) => {
         const skipped = !item.answer.trim();
         return (
-          <Stack key={item.qid} direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 0.25, sm: 2 }}>
+          <Stack key={item.qid} direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 0.5, sm: 2 }}>
             <Typography
               component="dt"
               variant="caption"

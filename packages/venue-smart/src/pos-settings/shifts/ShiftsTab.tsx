@@ -11,7 +11,7 @@ import type { PosShift } from '../../pos/pos.types';
 import { useVenueSmartCopy } from '../../pos/shared/copy';
 import LoadState from '../../pos/shared/LoadState';
 import { useReread } from '../../common/host';
-import { showPaise } from '../../pos/shared/money';
+import { asShown, moneyValues } from '../../pos/shared/columns';
 import PosDialog from '../../pos/shared/PosDialog';
 import { useIsPhone } from '../../common/phone';
 import { PhoneCard } from '../phone/phoneParts';
@@ -27,9 +27,6 @@ const SHIFT_LIMIT = 50;
 const KEY = 'venueSmartWebPos.settings.shifts';
 const getRowId = (row: PosShift) => row.id;
 const atTime = (date: Date) => formatDateTime(date);
-
-/** Paise as money, or the plain none word while the server has no figure yet (an open till). */
-const moneyOr = (paise: number | null, symbol: string, none: string) => (paise === null ? none : showPaise(paise, symbol));
 
 /** Every till shift: who opened it, when, what it took, and — once closed — the cash counted against the cash expected. */
 export default function ShiftsTab({ venueId, symbol }: Readonly<Props>) {
@@ -53,13 +50,13 @@ export default function ShiftsTab({ venueId, symbol }: Readonly<Props>) {
         headerName: t(`${KEY}.colStatus`),
         width: 110,
         type: 'text',
-        valueGetter: (row) => t(`${KEY}.${row.status}`),
+        ...asShown<PosShift>((row) => t(`${KEY}.${row.status}`)),
         cellRenderer: (row) => <Chip size="small" color={row.status === 'OPEN' ? 'success' : 'default'} label={t(`${KEY}.${row.status}`)} />,
       },
-      { field: 'total', headerName: t(`${KEY}.colTotal`), width: 120, type: 'number', valueGetter: (row) => moneyOr(row.totals?.total_paise ?? null, symbol, none) },
-      { field: 'expected', headerName: t(`${KEY}.colExpected`), width: 130, type: 'number', valueGetter: (row) => moneyOr(row.expected_cash_paise, symbol, none) },
-      { field: 'counted', headerName: t(`${KEY}.colCounted`), width: 130, type: 'number', valueGetter: (row) => moneyOr(row.counted_cash_paise, symbol, none) },
-      { field: 'difference', headerName: t(`${KEY}.colDifference`), width: 120, type: 'number', valueGetter: (row) => moneyOr(row.difference_paise, symbol, none) },
+      { field: 'total', headerName: t(`${KEY}.colTotal`), width: 120, type: 'number', ...moneyValues<PosShift>((row) => row.totals?.total_paise ?? null, symbol, none) },
+      { field: 'expected', headerName: t(`${KEY}.colExpected`), width: 130, type: 'number', ...moneyValues<PosShift>((row) => row.expected_cash_paise, symbol, none) },
+      { field: 'counted', headerName: t(`${KEY}.colCounted`), width: 130, type: 'number', ...moneyValues<PosShift>((row) => row.counted_cash_paise, symbol, none) },
+      { field: 'difference', headerName: t(`${KEY}.colDifference`), width: 120, type: 'number', ...moneyValues<PosShift>((row) => row.difference_paise, symbol, none) },
       actionsColumn<PosShift>({
         width: 90,
         renderExtra: (row) => (

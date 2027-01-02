@@ -4,6 +4,7 @@ import PersonOffIcon from '@mui/icons-material/PersonOff';
 import { DuncitIconButton } from '@duncit/buttons';
 import { actionsColumn, type DuncitColumn } from '@duncit/table';
 import type { PosStaff } from '../../pos/pos.types';
+import { asShown } from '../../pos/shared/columns';
 import type { VenueSmartT } from '../../pos/shared/copy';
 
 export interface StaffHandlers {
@@ -26,14 +27,14 @@ export function staffColumns(t: VenueSmartT, handlers: StaffHandlers): DuncitCol
   const label = (key: string) => (row: PosStaff) => t(key, { vars: { name: row.name } });
   return [
     { field: 'name', headerName: t('venueSmartWebPos.settings.staff.colName'), width: 200, type: 'text', valueGetter: (row) => row.name },
-    { field: 'role', headerName: t('venueSmartWebPos.settings.staff.colRole'), width: 140, type: 'text', valueGetter: (row) => t(`venueSmartWebPos.settings.staff.${row.role}`) },
-    { field: 'pin', headerName: t('venueSmartWebPos.settings.staff.colPin'), width: 120, type: 'text', valueGetter: (row) => pinState(row, Date.now(), t) },
+    { field: 'role', headerName: t('venueSmartWebPos.settings.staff.colRole'), width: 140, type: 'text', ...asShown<PosStaff>((row) => t(`venueSmartWebPos.settings.staff.${row.role}`)) },
+    { field: 'pin', headerName: t('venueSmartWebPos.settings.staff.colPin'), width: 120, type: 'text', ...asShown<PosStaff>((row) => pinState(row, Date.now(), t)) },
     {
       field: 'active',
       headerName: t('venueSmartWebPos.settings.staff.colActive'),
       width: 140,
       type: 'text',
-      valueGetter: (row) => t(row.active ? 'venueSmartWebPos.settings.staff.active' : 'venueSmartWebPos.settings.staff.inactive'),
+      ...asShown<PosStaff>((row) => t(row.active ? 'venueSmartWebPos.settings.staff.active' : 'venueSmartWebPos.settings.staff.inactive')),
       cellRenderer: (row) => (
         <Chip
           size="small"

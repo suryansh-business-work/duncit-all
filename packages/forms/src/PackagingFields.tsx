@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   Controller,
   useWatch,
@@ -27,6 +28,8 @@ export interface PackagingFieldsProps<T extends FieldValues> {
   productFields?: boolean;
   /** Mark the four measurements required: the asterisk on each label. Whether blank is refused stays with the consumer schema. */
   required?: boolean;
+  /** An app layout's own package-type picker, drawn in place of the dropdown. */
+  packageTypeField?: ReactNode;
 }
 
 const DIMS = [
@@ -42,10 +45,11 @@ interface ProductFieldsProps<T extends FieldValues> {
   control: AnyControl<T>;
   t: PackagingTranslate;
   path: PathOf;
+  packageTypeField?: ReactNode;
 }
 
 /** Package type, HSN code, fragile/liquid and shelf life — product-wide, so never per variant. */
-function ProductPackagingFields<T extends FieldValues>({ control, t, path }: Readonly<ProductFieldsProps<T>>) {
+function ProductPackagingFields<T extends FieldValues>({ control, t, path, packageTypeField }: Readonly<ProductFieldsProps<T>>) {
   const flag = (key: 'is_fragile' | 'is_liquid', label: string) => (
     <Controller
       control={control}
@@ -60,13 +64,15 @@ function ProductPackagingFields<T extends FieldValues>({ control, t, path }: Rea
   );
   return (
     <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
-      <RhfTextField control={control} name={path('package_type') as Path<T>} select label={t('packaging.packageType')}>
-        {PACKAGE_TYPES.map((type) => (
-          <MenuItem key={type} value={type}>
-            {t(`packaging.type.${type}`)}
-          </MenuItem>
-        ))}
-      </RhfTextField>
+      {packageTypeField ?? (
+        <RhfTextField control={control} name={path('package_type') as Path<T>} select label={t('packaging.packageType')}>
+          {PACKAGE_TYPES.map((type) => (
+            <MenuItem key={type} value={type}>
+              {t(`packaging.type.${type}`)}
+            </MenuItem>
+          ))}
+        </RhfTextField>
+      )}
       <RhfTextField
         control={control}
         name={path('hsn_code') as Path<T>}
@@ -103,6 +109,7 @@ export default function PackagingFields<T extends FieldValues>({
   prefix = '',
   productFields = true,
   required,
+  packageTypeField,
 }: Readonly<PackagingFieldsProps<T>>) {
   const path: PathOf = (key) => `${prefix}${key}`;
   const [weight, length, breadth, height] = useWatch({ control, name: DIMS.map((d) => path(d.key)) as Path<T>[] });
@@ -153,7 +160,7 @@ export default function PackagingFields<T extends FieldValues>({
       {weights.boxHeavier ? (
         <Alert severity="warning">{t('packaging.boxHeavier', { vars: { kg: weights.chargeable } })}</Alert>
       ) : null}
-      {productFields ? <ProductPackagingFields control={control} t={t} path={path} /> : null}
+      {productFields ? <ProductPackagingFields control={control} t={t} path={path} packageTypeField={packageTypeField} /> : null}
     </Stack>
   );
 }

@@ -21,7 +21,7 @@ export default function DescriptionSection({ control }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
     <FormSection id="job-section-details" title={t('websiteApp.careers.sections.details')}>
-      <RhfTextField control={control} name="description" label={t('websiteApp.careers.fields.description')} multiline minRows={6} required />
+      <RhfTextField control={control} name="description" label={t('websiteApp.careers.fields.description')} hint={t('websiteApp.careers.fields.descriptionHint')} multiline minRows={6} required />
       {LISTS.map(([name, labelKey]) => (
         <RhfTextField
           key={name}

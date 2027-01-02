@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { mwebPodMediaLabels } from '@duncit/utils';
 
 import PodMediaPage from '..';
+import { isAnimated } from '../../../components/motion/__tests__/isAnimated';
 import { fallbackT } from '../../../i18n/fallback';
 
 const h = vi.hoisted(() => ({ meta: vi.fn() }));
@@ -43,6 +44,7 @@ describe('PodMediaPage', () => {
   it('shows the media view of the pod in the address, inside the surface’s picker config', () => {
     renderAt('/pod-media/pod-42');
     const bridge = screen.getByTestId('bridge');
+    expect(isAnimated(screen.getByTestId('media-view'))).toBe(true);
     expect(within(bridge).getByTestId('media-view')).toHaveTextContent('pod-42');
     expect(screen.getByRole('heading', { name: labels.pageTitle })).toBeInTheDocument();
     expect(screen.getByText(labels.back)).toBeInTheDocument();

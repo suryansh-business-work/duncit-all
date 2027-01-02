@@ -3,6 +3,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import VenuePublishPage from '..';
+import { isAnimated } from '../../../components/motion/__tests__/isAnimated';
 import { MY_VENUES_SWITCHER } from '../../venue-manage-page/queries';
 import { SELECTED_VENUE_KEY } from '../../../hooks/useSelectedVenue';
 
@@ -47,6 +48,8 @@ describe('VenuePublishPage', () => {
     renderPage();
     expect(await screen.findByTestId('publish-card')).toBeInTheDocument();
     expect(publishCard).toHaveBeenLastCalledWith({ kind: 'VENUE', refId: 'v-turf', title: 'Turf' });
+    const entrance = screen.getByTestId('publish-card').closest('.MuiBox-root');
+    expect(entrance && isAnimated(entrance)).toBe(true);
   });
 
   it('explains that a venue not yet approved cannot be published', async () => {

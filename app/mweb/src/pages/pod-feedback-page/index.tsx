@@ -16,6 +16,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import PodFeedbackCard from './PodFeedbackCard';
 import { POD_FEEDBACK_FORM, type PodFeedbackFormData } from './queries';
 import { MY_COIN_BALANCE } from '../duncit-coin-page/queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * The pod rating form as its own page, at the link a host shares with the
@@ -116,7 +117,7 @@ export default function PodFeedbackPage() {
   }
 
   return (
-    <Stack data-testid="pod-feedback-page">
+    <Stack data-testid="pod-feedback-page" sx={RISE_CHILDREN_SX}>
       <PodFeedbackCard
         podTitle={form.pod.title}
         // Saved this visit counts too: the answers are stored, so the page must

@@ -13,6 +13,7 @@ import type { PosRegister } from '../../pos/pos.types';
 import { useVenueSmartCopy } from '../../pos/shared/copy';
 import LoadState from '../../pos/shared/LoadState';
 import { useReread } from '../../common/host';
+import { asShown } from '../../pos/shared/columns';
 import PosDialog from '../../pos/shared/PosDialog';
 import { RegisterForm, toRegisterSettings, type RegisterValues } from '../forms/register';
 import { SAVE_REGISTER } from '../settings.documents';
@@ -44,14 +45,14 @@ export default function RegistersTab({ venueId }: Readonly<{ venueId: string }>)
         headerName: t(`${KEY}.colApproval`),
         width: 160,
         type: 'text',
-        valueGetter: (row) => t(row.settings.manager_approval ? `${KEY}.on` : `${KEY}.off`),
+        ...asShown<PosRegister>((row) => t(row.settings.manager_approval ? `${KEY}.on` : `${KEY}.off`)),
       },
       {
         field: 'till',
         headerName: t(`${KEY}.colTill`),
         width: 120,
         type: 'text',
-        valueGetter: (row) => t(row.open_shift_id ? `${KEY}.open` : `${KEY}.closed`),
+        ...asShown<PosRegister>((row) => t(row.open_shift_id ? `${KEY}.open` : `${KEY}.closed`)),
         cellRenderer: (row) => <Chip size="small" color={row.open_shift_id ? 'success' : 'default'} label={t(row.open_shift_id ? `${KEY}.open` : `${KEY}.closed`)} />,
       },
       actionsColumn<PosRegister>({ width: 90, onEdit: setEditing, edit: { ariaLabel: (row) => t(`${KEY}.edit`, { vars: { name: row.name } }) } }),

@@ -13,6 +13,7 @@ import { makeProductListingSchema } from './list-products.schema';
 import { productToValues, toSubmitInput } from './list-products.map';
 import { StepBody } from './list-products.form-ui';
 import StepActions from './StepActions';
+import PhoneStepHeader from './PhoneStepHeader';
 import { useAutoVariants } from './useAutoVariants';
 import { useProductModeration } from './useProductModeration';
 import { useTranslation } from '@duncit/app-settings';
@@ -111,50 +112,67 @@ export default function ListProductsForm({ brandId, product = null, onSaved, Act
   const saveLabel = editing ? t('partners.listProductsPage.updateListing') : t('partners.listProductsPage.submitForApproval');
   const submitLabel = loading ? t('partners.listProductsPage.saving') : saveLabel;
 
+  const phone = Boolean(ActionsFrame);
+  const stepContent = (index: number) => (
+    <Stack spacing={2.25}>
+      <StepBody
+        step={index}
+        brandId={brandId}
+        control={control}
+        watch={watch}
+        setValue={setValue}
+        onPickImage={setPickerIndex}
+        phone={phone}
+      />
+      <StepActions
+        isFirst={index === 0}
+        isLast={index === steps.length - 1}
+        loading={loading}
+        moderating={moderation.moderating}
+        submitLabel={submitLabel}
+        onBack={() => setActiveStep((step) => step - 1)}
+        onNext={next}
+        Frame={ActionsFrame}
+      />
+    </Stack>
+  );
+  // An app draws one step under a progress bar; the portal keeps its vertical stepper in a card.
+  const wizard = phone ? (
+    <>
+      <PhoneStepHeader steps={steps} active={activeStep} />
+      {stepContent(activeStep)}
+    </>
+  ) : (
+    <Stepper activeStep={activeStep} orientation="vertical">
+      {steps.map((label, index) => (
+        <Step key={label}>
+          <StepLabel>{label}</StepLabel>
+          <StepContent>{activeStep === index && stepContent(index)}</StepContent>
+        </Step>
+      ))}
+    </Stepper>
+  );
+  const formBody = (
+    <Stack spacing={2.25} component="form" onSubmit={onSubmit}>
+      {submitted && (
+        <Alert severity="success">
+          {editing ? t('partners.listProductsPage.updatedNotice') : t('partners.listProductsPage.submittedNotice')}
+        </Alert>
+      )}
+      {apiError && <Alert severity="error">{apiError}</Alert>}
+      {wizard}
+    </Stack>
+  );
+
   return (
-    <Card variant="outlined" sx={{ borderRadius: 2 }}>
-      <CardContent>
-        <Stack spacing={2.25} component="form" onSubmit={onSubmit}>
-          {submitted && (
-            <Alert severity="success">
-              {editing ? t('partners.listProductsPage.updatedNotice') : t('partners.listProductsPage.submittedNotice')}
-            </Alert>
-          )}
-          {apiError && <Alert severity="error">{apiError}</Alert>}
-          <Stepper activeStep={activeStep} orientation="vertical">
-            {steps.map((label, index) => (
-              <Step key={label}>
-                <StepLabel>{label}</StepLabel>
-                <StepContent>
-                  {activeStep === index && (
-                    <Stack spacing={2.25}>
-                      <StepBody
-                        step={index}
-                        brandId={brandId}
-                        control={control}
-                        watch={watch}
-                        setValue={setValue}
-                        onPickImage={setPickerIndex}
-                        phone={Boolean(ActionsFrame)}
-                      />
-                      <StepActions
-                        isFirst={index === 0}
-                        isLast={index === steps.length - 1}
-                        loading={loading}
-                        moderating={moderation.moderating}
-                        submitLabel={submitLabel}
-                        onBack={() => setActiveStep((step) => step - 1)}
-                        onNext={next}
-                        Frame={ActionsFrame}
-                      />
-                    </Stack>
-                  )}
-                </StepContent>
-              </Step>
-            ))}
-          </Stepper>
-        </Stack>
-      </CardContent>
+    <>
+      {phone ? (
+        formBody
+      ) : (
+        <Card variant="outlined" sx={{ borderRadius: 2 }}>
+          <CardContent>{formBody}</CardContent>
+        </Card>
+      )}
       <MediaPickerDialog
         open={pickerIndex !== null}
         onClose={() => setPickerIndex(null)}
@@ -172,6 +190,6 @@ export default function ListProductsForm({ brandId, product = null, onSaved, Act
         onClose={moderation.closeBlocked}
         description={t('partners.listProductsPage.ourAiCheckFoundContentThat')}
       />
-    </Card>
+    </>
   );
 }

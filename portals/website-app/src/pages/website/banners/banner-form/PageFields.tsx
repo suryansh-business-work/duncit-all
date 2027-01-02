@@ -40,8 +40,8 @@ export default function PageFields({ control, allSites }: Readonly<Props>) {
       </Grid>
       {style === 'PLAIN' ? (
         <>
-          <RhfTextField control={control} name="heading" label={t(`${F}.heading`)} required slotProps={{ htmlInput: { maxLength: L.heading } }} />
-          <RhfTextField control={control} name="body" label={t(`${F}.body`)} multiline minRows={2} slotProps={{ htmlInput: { maxLength: L.body } }} />
+          <RhfTextField control={control} name="heading" label={t(`${F}.heading`)} hint={t(`${F}.headingHint`)} required slotProps={{ htmlInput: { maxLength: L.heading } }} />
+          <RhfTextField control={control} name="body" label={t(`${F}.body`)} hint={t(`${F}.bodyHint`)} multiline minRows={2} slotProps={{ htmlInput: { maxLength: L.body } }} />
         </>
       ) : (
         <Grid container spacing={2}>

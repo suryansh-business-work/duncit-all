@@ -17,7 +17,7 @@ export default function FontRows({ control }: Readonly<{ control: Control<Design
       <FormLabel id="cms-design-fonts">{t('websiteApp.cms.design.fonts')}</FormLabel>
       {fields.map((field, index) => (
         <Stack key={field.id} direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
-          <RhfTextField control={control} name={`font_urls.${index}.url`} size="small" label={t('websiteApp.cms.design.fontUrl')} />
+          <RhfTextField control={control} name={`font_urls.${index}.url`} size="small" label={t('websiteApp.cms.design.fontUrl')} hint={t('websiteApp.cms.design.fontUrlHint')} />
           <DuncitIconButton aria-label={t('websiteApp.cms.design.removeFont')} onClick={() => remove(index)} sx={{ mt: 0.5 }}>
             <DeleteOutlineIcon fontSize="small" />
           </DuncitIconButton>

@@ -53,6 +53,14 @@ async function loadPodTitles(slots: IVenueSlot[]) {
   return map;
 }
 
+/**
+ * The API's slot money fields are Int, but an agreed offer's money carries paise
+ * (its venue payout, a per-hour rate). Sent unrounded, GraphQL refuses the value
+ * and the whole list fails — one such request empties the owner's inbox. The
+ * exact amounts travel on the offer's own quote.
+ */
+const wholeRupees = (amount: number | undefined) => Math.round(Number(amount) || 0);
+
 const toPub = (s: IVenueSlot, venueName: string, podTitle: string | null) => ({
   id: String(s._id),
   venue_id: String(s.venue_id),
@@ -60,9 +68,9 @@ const toPub = (s: IVenueSlot, venueName: string, podTitle: string | null) => ({
   start_at: s.start_at.toISOString(),
   end_at: s.end_at.toISOString(),
   whole_day: s.whole_day ?? false,
-  price: s.price ?? 0,
+  price: wholeRupees(s.price),
   pricing_mode: pricingModeOf(s.pricing_mode),
-  overtime_rate: s.overtime_rate ?? 0,
+  overtime_rate: wholeRupees(s.overtime_rate),
   space_label: s.space_label ?? '',
   capacity: s.capacity ?? 0,
   status: s.status,
@@ -1177,9 +1185,9 @@ function toRequestRow(s: IVenueSlot, pod: any, host: any, venueName: string) {
     start_at: s.start_at.toISOString(),
     end_at: s.end_at.toISOString(),
     whole_day: s.whole_day ?? false,
-    price: free ? 0 : s.price ?? 0,
+    price: free ? 0 : wholeRupees(s.price),
     pricing_mode: pricingModeOf(s.pricing_mode),
-    overtime_rate: free ? 0 : s.overtime_rate ?? 0,
+    overtime_rate: free ? 0 : wholeRupees(s.overtime_rate),
     pod_is_free: free,
     requested_at: s.updated_at?.toISOString() ?? '',
     pod_id: String(pod._id),

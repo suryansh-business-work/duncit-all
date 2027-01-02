@@ -520,14 +520,14 @@ describe('BarLabel', () => {
     expect(screen.queryByText('Price')).toBeNull();
   });
 
-  it('lets a price with venue charges wrap to a second line, a title never', () => {
+  it('lets a price with venue charges wrap onto further lines, a title never', () => {
     renderWithProviders(
       <>
         <BarLabel caption="Price" value="₹499 + ₹100" emphasis="price" valueTestID="bar-price" />
         <BarLabel value="Booked" valueTestID="bar-title" />
       </>,
     );
-    expect(screen.getByTestId('bar-price').props.numberOfLines).toBe(2);
+    expect(screen.getByTestId('bar-price').props.numberOfLines).toBe(3);
     expect(screen.getByTestId('bar-title').props.numberOfLines).toBe(1);
   });
 });

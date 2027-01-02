@@ -93,11 +93,11 @@ describe('VenueQuoteCard — GST and Duncit fee inside the price or on top', () 
       <VenueQuoteCard quote={quote({})} loading={false} error={null} currencySymbol="₹" podFree />,
     );
     expect(screen.getByTestId('create-pod-venue-quote')).toBeOnTheScreen();
-    expect(screen.queryByText(/paid from the ticket money/)).toBeNull();
+    expect(screen.queryByText(/from the ticket money at settlement/)).toBeNull();
   });
 
   it('says how the venue is paid on a pod that sells tickets', () => {
     renderCard(quote({}));
-    expect(screen.getByText(/paid from the ticket money/)).toBeOnTheScreen();
+    expect(screen.getByText(/from the ticket money at settlement/)).toBeOnTheScreen();
   });
 });

@@ -67,7 +67,7 @@ export default function CallWorkflowBuilderPage() {
     <Stack spacing={2}>
       {back}
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
-        <Typography component="h1" variant="h5" sx={{ fontWeight: 800 }}>
+        <Typography component="h1" variant="h5" sx={{ fontWeight: 800, flexBasis: { xs: '100%', sm: 'auto' } }}>
           {workflow ? `${t('crm.callWorkflow.editTitle')} · ${workflow.name}` : t('crm.callWorkflow.newTitle')}
         </Typography>
         <Tooltip title={workflow ? '' : t('crm.callWorkflow.preview.saveFirst')}>

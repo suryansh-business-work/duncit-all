@@ -52,16 +52,17 @@ export default function ConnectionAccordion({
 
   return (
     <Accordion defaultExpanded={!connection.connected} disableGutters>
-      <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+      {/* The summary centres its content, so content that cannot shrink is clipped on both sides. */}
+      <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ '& .MuiAccordionSummary-content': { minWidth: 0 } }}>
         <Stack
-          direction="row"
+          direction={{ xs: 'column', sm: 'row' }}
           spacing={1}
           sx={{
-            alignItems: "center",
+            alignItems: { xs: 'flex-start', sm: 'center' },
             flex: 1,
             minWidth: 0
           }}>
-          <Typography sx={{ fontWeight: 700, flex: 1, minWidth: 0 }} noWrap>
+          <Typography sx={{ fontWeight: 700, flexGrow: { sm: 1 }, minWidth: 0 }}>
             {label}
           </Typography>
           <Chip

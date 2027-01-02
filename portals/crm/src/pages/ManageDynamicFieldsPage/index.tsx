@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { Alert, Box, Card, CardContent, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Card, CardContent, CircularProgress, Stack } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TuneIcon from '@mui/icons-material/Tune';
 import { DuncitButton } from '@duncit/buttons';
@@ -23,6 +23,7 @@ import {
   type DraftState,
 } from './dynamicFieldDraft';
 import { useTranslation } from '@duncit/shell';
+import { PageHeader } from '@duncit/ui';
 
 const refetchAfter = [
   { query: CRM_DYNAMIC_FIELDS, variables: { include_inactive: true } },
@@ -109,28 +110,26 @@ export default function ManageDynamicFieldsPage() {
 
   return (
     <Stack spacing={2}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-        <TuneIcon color="primary" />
-        <Box sx={{ flex: 1 }}>
-          <Typography component="h1" variant="h6" sx={{ fontWeight: 800 }}>
-            {t('shell.nav.dynamicFields')}
-          </Typography>
-          <Typography variant="caption" sx={{ color: "text.secondary" }}>
-            {t('crm.managedynamicfieldspage.subtitle')}
-          </Typography>
-        </Box>
-        <DuncitButton
-          variant="contained"
-          startIcon={<AddIcon />}
-          onClick={() => {
-            setDraft({ ...blankDraft });
-            setFormError(null);
-          }}
-          disabled={busy || !!draft}
-        >
-          {t('crm.managedynamicfieldspage.newField')}
-        </DuncitButton>
-      </Stack>
+      <PageHeader
+        icon={<TuneIcon color="primary" />}
+        title={t('shell.nav.dynamicFields')}
+        titleVariant="h6"
+        titleWeight={800}
+        subtitle={t('crm.managedynamicfieldspage.subtitle')}
+        actions={
+          <DuncitButton
+            variant="contained"
+            startIcon={<AddIcon />}
+            onClick={() => {
+              setDraft({ ...blankDraft });
+              setFormError(null);
+            }}
+            disabled={busy || !!draft}
+          >
+            {t('crm.managedynamicfieldspage.newField')}
+          </DuncitButton>
+        }
+      />
 
       {error && <Alert severity="error">{parseApiError(error)}</Alert>}
       {formError && (

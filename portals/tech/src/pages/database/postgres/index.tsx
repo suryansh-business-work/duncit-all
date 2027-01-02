@@ -1,10 +1,11 @@
-import { Alert, Box, LinearProgress, Stack, Typography } from '@mui/material';
+import { Alert, LinearProgress, Stack } from '@mui/material';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import StorageIcon from '@mui/icons-material/Storage';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
+import { PageHeader } from '@duncit/ui';
 import BackupScheduleCard from '../backups/BackupScheduleCard';
 import ClonePostgresDialog from './ClonePostgresDialog';
 import PostgresBackupsTable from './PostgresBackupsTable';
@@ -22,30 +23,27 @@ export default function PostgresPage() {
 
   return (
     <Stack spacing={2.5}>
-      <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
-        <StorageIcon color="primary" />
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="h5" component="h1" sx={{ fontWeight: 800 }}>
-            {t('tech.postgres.title')}
-          </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            {t('tech.postgres.subtitle')}
-          </Typography>
-        </Box>
-        {storage?.available && (
-          <>
-            <DuncitButton variant="outlined" startIcon={<RefreshIcon />} onClick={page.refresh}>
-              {t('tech.postgres.refresh')}
-            </DuncitButton>
-            <DuncitButton variant="outlined" startIcon={<ContentCopyIcon />} onClick={() => page.setCloneOf({ backup: null })} disabled={page.busy}>
-              {t('tech.postgres.makeCopy')}
-            </DuncitButton>
-            <DuncitButton variant="contained" startIcon={<PlayArrowIcon />} onClick={page.onBackup} disabled={page.busy}>
-              {t('tech.postgres.backupNow')}
-            </DuncitButton>
-          </>
-        )}
-      </Stack>
+      <PageHeader
+        icon={<StorageIcon color="primary" />}
+        title={t('tech.postgres.title')}
+        titleWeight={800}
+        subtitle={t('tech.postgres.subtitle')}
+        actions={
+          storage?.available && (
+            <>
+              <DuncitButton variant="outlined" startIcon={<RefreshIcon />} onClick={page.refresh}>
+                {t('tech.postgres.refresh')}
+              </DuncitButton>
+              <DuncitButton variant="outlined" startIcon={<ContentCopyIcon />} onClick={() => page.setCloneOf({ backup: null })} disabled={page.busy}>
+                {t('tech.postgres.makeCopy')}
+              </DuncitButton>
+              <DuncitButton variant="contained" startIcon={<PlayArrowIcon />} onClick={page.onBackup} disabled={page.busy}>
+                {t('tech.postgres.backupNow')}
+              </DuncitButton>
+            </>
+          )
+        }
+      />
 
       {page.loading && !storage && <LinearProgress />}
       {page.storageError && <Alert severity="error">{t('tech.postgres.loadError', { vars: { message: page.storageError } })}</Alert>}

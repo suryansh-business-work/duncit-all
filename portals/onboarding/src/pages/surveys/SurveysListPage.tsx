@@ -11,11 +11,10 @@ import {
   DialogContentText,
   DialogTitle,
   Stack,
-  Typography,
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { DuncitButton } from '@duncit/buttons';
-import { BackButton } from '@duncit/ui';
+import { BackButton, PageHeader } from '@duncit/ui';
 import { useAdminCategories } from '@duncit/category';
 import { useApolloTableFetch, type TableFilterValue } from '@duncit/table';
 import { DELETE_SURVEY, SURVEYS_TABLE, type SurveyRow } from './queries';
@@ -78,28 +77,18 @@ export default function SurveysListPage() {
     <Stack spacing={2.5}>
       <Box><BackButton onClick={() => navigate('/surveys')}>{t('onboarding.surveys.backToSurveys')}</BackButton></Box>
 
-      <Stack
-        direction="row"
-        spacing={1}
-        useFlexGap
-        sx={{
-          alignItems: "center",
-          flexWrap: "wrap"
-        }}>
-        <Icon color="primary" />
-        <Box sx={{ flex: 1 }}>
-          <Typography variant="h5" component="h1" data-testid="surveys-kind-title" sx={{
-            fontWeight: 800
-          }}>{meta.title}</Typography>
-          <Typography variant="body2" sx={{
-            color: "text.secondary"
-          }}>
-            Category-specific {meta.label} surveys shown before onboarding. Manage the fallback with Default Survey.
-          </Typography>
-        </Box>
-        <DefaultSurveyButton kind={meta.kind} />
-        <DuncitButton variant="contained" startIcon={<AddIcon />} onClick={() => navigate(`/surveys/new?kind=${meta.kind}`)} data-testid="surveys-new">{t('onboarding.surveys.newSurvey')}</DuncitButton>
-      </Stack>
+      <PageHeader
+        icon={<Icon color="primary" />}
+        title={<span data-testid="surveys-kind-title">{meta.title}</span>}
+        titleWeight={800}
+        subtitle={<>Category-specific {meta.label} surveys shown before onboarding. Manage the fallback with Default Survey.</>}
+        actions={
+          <>
+            <DefaultSurveyButton kind={meta.kind} />
+            <DuncitButton variant="contained" startIcon={<AddIcon />} onClick={() => navigate(`/surveys/new?kind=${meta.kind}`)} data-testid="surveys-new">{t('onboarding.surveys.newSurvey')}</DuncitButton>
+          </>
+        }
+      />
 
       <ScopePicker value={scope} onChange={setScope} />
 

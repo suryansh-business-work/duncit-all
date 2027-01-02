@@ -95,8 +95,8 @@ export default function SomethingForYouPage() {
 
   return (
     <Stack spacing={2}>
-      <Stack direction="row" spacing={2} sx={{
-        alignItems: "center"
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{
+        alignItems: { xs: 'flex-start', sm: 'center' }
       }}>
         <Box sx={{ flex: 1 }}>
           <Typography variant="h5" component="h1" sx={{

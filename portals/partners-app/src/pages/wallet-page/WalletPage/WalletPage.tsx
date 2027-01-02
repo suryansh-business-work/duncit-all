@@ -16,6 +16,7 @@ import { MY_WALLET } from '../queries';
 import { StatementForm } from '../statement';
 import { WithdrawForm } from '../withdraw';
 import { useTranslation } from '@duncit/shell';
+import { PageHeader } from '@duncit/ui';
 import { PAYOUT_LABEL, fmtDate } from './helpers';
 import PayoutCycleCard from './PayoutCycleCard';
 import WithdrawalsCard from './WithdrawalsCard';
@@ -59,17 +60,17 @@ export default function WalletPage() {
 
   return (
     <Stack data-testid="wallet-page" spacing={2.25} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
-      <Stack direction="row" spacing={1.25} sx={{
-        alignItems: "center"
-      }}>
-        <AccountBalanceWalletIcon color="primary" />
-        <Typography variant="h4" component="h1" sx={{ fontWeight: 950, flex: 1 }}>
-          {t('partners.walletPage.title')}
-        </Typography>
-        <DuncitButton variant="outlined" startIcon={<DownloadIcon />} onClick={() => setStatementOpen(true)}>
-          {t('withdraw.statement.title')}
-        </DuncitButton>
-      </Stack>
+      <PageHeader
+        icon={<AccountBalanceWalletIcon color="primary" />}
+        title={t('partners.walletPage.title')}
+        titleVariant="h4"
+        titleWeight={950}
+        actions={
+          <DuncitButton variant="outlined" startIcon={<DownloadIcon />} onClick={() => setStatementOpen(true)}>
+            {t('withdraw.statement.title')}
+          </DuncitButton>
+        }
+      />
 
       {error && <Alert severity="error">{error.message}</Alert>}
 

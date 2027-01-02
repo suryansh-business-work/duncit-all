@@ -31,7 +31,7 @@ export default function WatchHeader({ video, portalLabel, videoUrl, editable = f
             {where}
           </Typography>
         )}
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start', justifyContent: 'space-between' }}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: 'flex-start', justifyContent: 'space-between' }}>
           <Typography id="watch-title" variant="h5" component="h1">
             {video.title}
           </Typography>

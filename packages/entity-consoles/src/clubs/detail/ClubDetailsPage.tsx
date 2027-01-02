@@ -76,14 +76,14 @@ export default function ClubDetailsPage() {
           justifyContent: "space-between"
         }}>
         <Stack
-          direction="row"
+          direction={{ xs: 'column', sm: 'row' }}
           spacing={1.5}
           sx={{
-            alignItems: "center",
+            alignItems: { xs: 'flex-start', sm: 'center' },
             minWidth: 0
           }}>
           <BackButton onClick={() => navigate('/clubs')}>{t('admin.clubs.title')}</BackButton>
-          <Box sx={{ minWidth: 0 }}>
+          <Box sx={{ minWidth: 0, maxWidth: '100%' }}>
             <Stack
               direction="row"
               spacing={1}
@@ -92,7 +92,9 @@ export default function ClubDetailsPage() {
                 flexWrap: 'wrap'
               }}>
               <Typography variant="h5" component="h1" noWrap data-testid="club-details-title" sx={{
-                fontWeight: 900
+                fontWeight: 900,
+                // A phone has the width for the whole name once Back is above it.
+                whiteSpace: { xs: 'normal', sm: 'nowrap' }
               }}>
                 {club.club_name}
               </Typography>

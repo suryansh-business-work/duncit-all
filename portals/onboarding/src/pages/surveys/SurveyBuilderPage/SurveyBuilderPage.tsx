@@ -118,11 +118,11 @@ export default function SurveyBuilderPage() {
         <BackButton onClick={() => navigate(backTo)}>{backLabel}</BackButton>
       </Box>
       <Stack
-        direction="row"
+        direction={{ xs: 'column', sm: 'row' }}
         spacing={1}
         useFlexGap
         sx={{
-          alignItems: "center",
+          alignItems: { xs: 'flex-start', sm: 'center' },
           flexWrap: "wrap"
         }}>
         <Box sx={{ flex: 1 }}>

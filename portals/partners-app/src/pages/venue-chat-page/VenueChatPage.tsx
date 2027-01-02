@@ -54,7 +54,7 @@ export default function VenueChatPage() {
     if (!info) return <Alert severity="warning">{t('partners.venueChat.notFound')}</Alert>;
     return (
       <>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'flex-start' }}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ alignItems: 'flex-start' }}>
           <Stack spacing={0.25} sx={{ flex: 1, minWidth: 0 }}>
             <Typography variant="h5" component="h1" sx={{ fontWeight: 900 }}>
               {t('partners.venueChat.title', { vars: { pod: info.pod_title } })}

@@ -83,7 +83,8 @@ export default function E2eRunsPage() {
   return (
     <Box>
       <Stack
-        direction="row"
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={1}
         sx={{ alignItems: 'flex-start', justifyContent: 'space-between', mb: 2 }}
       >
         <Stack>

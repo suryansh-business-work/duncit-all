@@ -45,9 +45,10 @@ export default function EmailTemplatesPage() {
   return (
     <FillViewport>
       <Stack
-        direction="row"
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={1}
         sx={{
-          alignItems: "center",
+          alignItems: { xs: 'flex-start', sm: 'center' },
           justifyContent: "space-between",
           mb: 2
         }}>
@@ -64,7 +65,7 @@ export default function EmailTemplatesPage() {
             looked up by <code>slug</code> from server code.
           </Typography>
         </Box>
-        <Stack direction="row" spacing={1}>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
           {/* describeChild: the hint describes the button; its name stays the visible label. */}
           <Tooltip describeChild title={t('tech.emailTemplates.connectFragmentsHint')}>
             <DuncitButton startIcon={<LinkIcon />} onClick={() => setConnectOpen(true)}>

@@ -1,9 +1,10 @@
 import { useQuery } from '@apollo/client/react';
-import { Alert, Box, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, CircularProgress, Stack } from '@mui/material';
 import DnsIcon from '@mui/icons-material/Dns';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import { DuncitButton } from '@duncit/buttons';
 import { DuncitDashboard, type DashboardWidget } from '@duncit/dashboard';
+import { PageHeader } from '@duncit/ui';
 import ServerInfoDetails from './ServerInfoDetails';
 import ServerStatCard from './ServerStatCard';
 import ServerHistoryPanel from './history';
@@ -99,32 +100,23 @@ export default function ServerInfoPage() {
   const info = data?.techServerInfo;
 
   const header = (
-    <Stack direction="row" spacing={1} sx={{
-      alignItems: "center"
-    }}>
-      <DnsIcon color="primary" />
-      <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography variant="h5" component="h1" sx={{
-          fontWeight: 800
-        }}>
-          {t('tech.server.infoTitle')}
-        </Typography>
-        <Typography variant="body2" sx={{
-          color: "text.secondary"
-        }}>
-          {t('tech.server.infoSubtitle')}
-        </Typography>
-      </Box>
-      <DuncitButton
-        size="small"
-        variant="outlined"
-        startIcon={<RefreshIcon />}
-        onClick={() => refetch()}
-        disabled={loading}
-      >
-        {t('tech.server.refresh')}
-      </DuncitButton>
-    </Stack>
+    <PageHeader
+      icon={<DnsIcon color="primary" />}
+      title={t('tech.server.infoTitle')}
+      titleWeight={800}
+      subtitle={t('tech.server.infoSubtitle')}
+      actions={
+        <DuncitButton
+          size="small"
+          variant="outlined"
+          startIcon={<RefreshIcon />}
+          onClick={() => refetch()}
+          disabled={loading}
+        >
+          {t('tech.server.refresh')}
+        </DuncitButton>
+      }
+    />
   );
 
   if (!info) {

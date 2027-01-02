@@ -122,7 +122,7 @@ export default defineDemos('shell', [
           .filter((zone) => zone.value.toLowerCase().includes(term))
           .map((zone) => `(${zone.gmt}) ${zone.value} · ${zone.name}`),
         'Why a fraction, not a pixel':
-          'the Agent tab stores how far DOWN its edge it sits (0 to 1), so a tab placed on a 4K monitor is still reachable on a laptop.',
+          'the Agent tab stores how far DOWN its edge it sits (0 to 1), so a tab placed on a 4K monitor is still reachable on a laptop. On a phone there is no tab: the taskbar (or the compact header menu) offers the Agent.',
       };
     },
   }),

@@ -60,14 +60,14 @@ export default function ProductDetailPage() {
         }}
       >
         <Stack
-          direction="row"
+          direction={{ xs: 'column', sm: 'row' }}
           spacing={1.25}
           sx={{
-            alignItems: "center",
+            alignItems: { xs: 'flex-start', sm: 'center' },
             justifyContent: "space-between"
           }}>
-          <Stack direction="row" spacing={1.25} sx={{
-            alignItems: "center"
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} sx={{
+            alignItems: { xs: 'flex-start', sm: 'center' }
           }}>
             <DuncitButton
               onClick={() => navigate(productsHome)}

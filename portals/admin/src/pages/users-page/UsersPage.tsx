@@ -82,7 +82,7 @@ export default function UsersPage() {
 
   return (
     <Stack spacing={2}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start', justifyContent: 'space-between' }}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: 'flex-start', justifyContent: 'space-between' }}>
         <Box>
           <Typography variant="h5" component="h1">{t('admin.users.title')}</Typography>
           <Typography variant="body2" sx={{

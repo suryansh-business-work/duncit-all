@@ -1,13 +1,14 @@
 import { useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { useApolloClient, useQuery } from '@apollo/client/react';
-import { Alert, Box, LinearProgress, Stack, Typography } from '@mui/material';
+import { Alert, Box, LinearProgress, Stack } from '@mui/material';
 import StorageIcon from '@mui/icons-material/Storage';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import BackupIcon from '@mui/icons-material/Backup';
 import { DuncitButton } from '@duncit/buttons';
 import { useApolloTableFetch } from '@duncit/table';
 import { useTranslation } from '@duncit/app-settings';
+import { PageHeader } from '@duncit/ui';
 import BackupStoreCard from '../backups/BackupStoreCard';
 import ChangeDatabaseGuide from './ChangeDatabaseGuide';
 import CollectionsTable from './CollectionsTable';
@@ -65,26 +66,23 @@ export default function DbInfoPage() {
 
   return (
     <Stack spacing={2.5}>
-      <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
-        <StorageIcon color="primary" />
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="h5" component="h1" sx={{ fontWeight: 800 }}>
-            {t('tech.dbInfo.title')}
-          </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            {t('tech.dbInfo.subtitle')}
-          </Typography>
-        </Box>
-        <DuncitButton
-          size="small"
-          variant="outlined"
-          startIcon={<RefreshIcon />}
-          onClick={handleRefresh}
-          disabled={loading}
-        >
-          {t('tech.server.refresh')}
-        </DuncitButton>
-      </Stack>
+      <PageHeader
+        icon={<StorageIcon color="primary" />}
+        title={t('tech.dbInfo.title')}
+        titleWeight={800}
+        subtitle={t('tech.dbInfo.subtitle')}
+        actions={
+          <DuncitButton
+            size="small"
+            variant="outlined"
+            startIcon={<RefreshIcon />}
+            onClick={handleRefresh}
+            disabled={loading}
+          >
+            {t('tech.server.refresh')}
+          </DuncitButton>
+        }
+      />
 
       {loading && <LinearProgress />}
       {error && <Alert severity="error">{t('tech.dbInfo.loadError', { vars: { message: error.message } })}</Alert>}

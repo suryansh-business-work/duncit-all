@@ -126,9 +126,10 @@ export default function EmailLogsPage() {
   return (
     <Box>
       <Stack
-        direction="row"
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={1}
         sx={{
-          alignItems: "center",
+          alignItems: { xs: 'flex-start', sm: 'center' },
           justifyContent: "space-between",
           mb: 2
         }}>
@@ -146,8 +147,9 @@ export default function EmailLogsPage() {
           </Typography>
         </Box>
         {stats && (
-          <Stack direction="row" spacing={1} sx={{
-            alignItems: "center"
+          <Stack direction="row" spacing={1} useFlexGap sx={{
+            alignItems: "center",
+            flexWrap: "wrap"
           }}>
             <Typography variant="caption" sx={{
               color: "text.secondary"

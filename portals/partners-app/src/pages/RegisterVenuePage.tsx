@@ -18,7 +18,7 @@ function RegistrationBanner({ title, status }: Readonly<VenueRegistrationHeader>
   const { t } = useTranslation();
   return (
     <Box sx={{ p: 2.5, borderRadius: 2, color: 'common.white', background: primaryHeroBackground }}>
-      <Stack direction="row" spacing={1.25} sx={{ alignItems: 'flex-start' }}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} sx={{ alignItems: 'flex-start' }}>
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography variant="overline" sx={{ letterSpacing: 0.4, lineHeight: 1, fontWeight: 800 }}>
             {t('partners.venueListingsPage.venueRegistration')}

@@ -1205,6 +1205,9 @@ the screen switches edges; a press that never travels more than 4px is a click, 
 unmounts while the panel is open: the tab sits above the drawer in the same z-band as the floating
 call window, so leaving it up printed it across the panel it had just opened.
 
+A phone has no margin for a tab to sit in, so below `sm` `AppShell` draws none: it offers **Agent**
+as a button on the taskbar, or in the header menu of a console with `compactPhoneHeader`.
+
 All of it is **per person and kept on the server** (`shellWorkspaceState`), for the same reason
 staff chat's state is: the shell renders in all seventeen consoles and each is its own origin, so
 localStorage would mean "per portal you happen to have open". The position is stored as a fraction

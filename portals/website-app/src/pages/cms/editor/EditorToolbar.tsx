@@ -27,7 +27,7 @@ export default function EditorToolbar({ title, dirty, busy, disabled, onBack, on
         <DuncitButton startIcon={<ArrowBackIcon />} onClick={onBack}>
           {t('websiteApp.cms.editor.back')}
         </DuncitButton>
-        <Typography component="h1" variant="subtitle1" sx={{ fontWeight: 700, flex: 1, minWidth: 0 }} noWrap>
+        <Typography component="h1" variant="subtitle1" sx={{ fontWeight: 700, flex: { xs: '1 1 100%', sm: 1 }, minWidth: 0 }} noWrap>
           {title}
         </Typography>
         <Chip

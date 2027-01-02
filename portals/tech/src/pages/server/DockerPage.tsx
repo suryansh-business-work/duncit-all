@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react';
 import { useApolloClient, useMutation, useQuery } from '@apollo/client/react';
-import { Alert, Box, Chip, Stack, Typography } from '@mui/material';
+import { Alert, Chip, Stack } from '@mui/material';
 import ViewInArIcon from '@mui/icons-material/ViewInAr';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import { DuncitButton } from '@duncit/buttons';
 import { useApolloTableFetch } from '@duncit/table';
+import { PageHeader } from '@duncit/ui';
 import DockerContainersTable from './DockerContainersTable';
 import DockerLogsDialog from './DockerLogsDialog';
 import {
@@ -57,32 +58,23 @@ export default function DockerPage() {
 
   return (
     <Stack spacing={2.5}>
-      <Stack direction="row" spacing={1} sx={{
-        alignItems: "center"
-      }}>
-        <ViewInArIcon color="primary" />
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="h5" component="h1" sx={{
-            fontWeight: 800
-          }}>
-            Server · Docker
-          </Typography>
-          <Typography variant="body2" sx={{
-            color: "text.secondary"
-          }}>
-            Containers running on the host{docker?.version ? ` · Docker ${docker.version}` : ''}.
-          </Typography>
-        </Box>
-        <DuncitButton
-          size="small"
-          variant="outlined"
-          startIcon={<RefreshIcon />}
-          onClick={handleRefresh}
-          disabled={loading}
-        >
-          Refresh
-        </DuncitButton>
-      </Stack>
+      <PageHeader
+        icon={<ViewInArIcon color="primary" />}
+        title="Server · Docker"
+        titleWeight={800}
+        subtitle={<>Containers running on the host{docker?.version ? ` · Docker ${docker.version}` : ''}.</>}
+        actions={
+          <DuncitButton
+            size="small"
+            variant="outlined"
+            startIcon={<RefreshIcon />}
+            onClick={handleRefresh}
+            disabled={loading}
+          >
+            Refresh
+          </DuncitButton>
+        }
+      />
 
       {error && !docker && (
         <Alert severity="error">Could not load Docker info: {error.message}</Alert>

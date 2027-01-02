@@ -46,8 +46,8 @@ export default function ProductListingEditorPage() {
   return (
     <Stack spacing={2.25} sx={{ width: '100%' }}>
       <Box sx={{ p: 2.5, borderRadius: 2, color: 'common.white', background: primaryHeroBackground }}>
-        <Stack direction="row" spacing={1.25} sx={{
-          alignItems: "center"
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} sx={{
+          alignItems: { xs: 'flex-start', sm: 'center' }
         }}>
           <DuncitButton onClick={() => navigate(productsHome)} startIcon={<ArrowBackIcon />} variant="outlined" sx={{ color: 'inherit', borderColor: 'currentColor' }}>
             {t('partners.venueAvailabilityPage.back')}

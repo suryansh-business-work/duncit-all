@@ -15,6 +15,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { notifySuccess } from '@duncit/dialogs';
 import { INVOICE_TEMPLATES, KIND_META, UPDATE_INVOICE_TEMPLATE, type InvoiceKind } from './queries';
 import { useTranslation } from '@duncit/app-settings';
+import { PageHeader } from '@duncit/ui';
 
 interface Props {
   kind: InvoiceKind;
@@ -58,30 +59,18 @@ export default function InvoiceTemplatePage({ kind }: Readonly<Props>) {
 
   return (
     <Box>
-      <Stack
-        direction="row"
-        spacing={1.5}
-        sx={{
-          alignItems: "center",
-          mb: 3
-        }}>
-        <ReceiptLongIcon color="primary" sx={{ fontSize: 28 }} />
-        <Box sx={{ flex: 1 }}>
-          <Typography component="h1" variant="h5" data-testid="invoice-template-title" sx={{
-            fontWeight: 700
-          }}>
-            {meta.title}
-          </Typography>
-          <Typography variant="body2" sx={{
-            color: "text.secondary"
-          }}>
-            {meta.subtitle}
-          </Typography>
-        </Box>
-        <DuncitButton variant="contained" onClick={save} disabled={saving}>
-          {saving ? 'Saving…' : 'Save'}
-        </DuncitButton>
-      </Stack>
+      <PageHeader
+        icon={<ReceiptLongIcon color="primary" sx={{ fontSize: 28 }} />}
+        title={<span data-testid="invoice-template-title">{meta.title}</span>}
+        titleWeight={700}
+        subtitle={meta.subtitle}
+        actions={
+          <DuncitButton variant="contained" onClick={save} disabled={saving}>
+            {saving ? 'Saving…' : 'Save'}
+          </DuncitButton>
+        }
+        sx={{ mb: 3 }}
+      />
 
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 

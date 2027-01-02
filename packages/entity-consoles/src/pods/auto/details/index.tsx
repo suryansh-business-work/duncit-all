@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { Box, Chip, Stack, Typography } from '@mui/material';
+import { Chip, Stack } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import AutoModeIcon from '@mui/icons-material/AutoMode';
 import { DuncitButton } from '@duncit/buttons';
-import { QueryGuard } from '@duncit/ui';
+import { PageHeader, QueryGuard } from '@duncit/ui';
 import { useDateFormat, useTranslation } from '@duncit/app-settings';
 import { shellAutoPodLabels, type AutoPodRole } from '@duncit/utils';
 import { AUTO_PODS_PATH } from '../../../shared/routes';
@@ -52,29 +52,28 @@ export default function AutoPodDetailsPage() {
         >
           {row && (
               <Stack spacing={2}>
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
-                  <AutoModeIcon color="primary" />
-                  <Box sx={{ flexGrow: 1, minWidth: 200 }}>
-                    <Typography variant="h5" component="h1" sx={{ fontWeight: 700 }}>
-                      {row.pod_title}
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      {row.auto_pod_no}
-                    </Typography>
-                  </Box>
-                  <AutoPodStageChip row={row} t={t} />
-                  <Chip
-                    size="small"
-                    color={row.is_active ? 'success' : 'default'}
-                    variant="outlined"
-                    label={row.is_active ? t('admin.autoPods.active') : t('admin.autoPods.paused')}
-                  />
-                  {row.pod_id ? (
-                    <DuncitButton size="small" onClick={() => navigate(`/pods/${row.pod_id}`)}>
-                      {t('admin.autoPods.viewPod')}
-                    </DuncitButton>
-                  ) : null}
-                </Stack>
+                <PageHeader
+                  icon={<AutoModeIcon color="primary" />}
+                  title={row.pod_title}
+                  titleWeight={700}
+                  subtitle={row.auto_pod_no}
+                  actions={
+                    <>
+                      <AutoPodStageChip row={row} t={t} />
+                      <Chip
+                        size="small"
+                        color={row.is_active ? 'success' : 'default'}
+                        variant="outlined"
+                        label={row.is_active ? t('admin.autoPods.active') : t('admin.autoPods.paused')}
+                      />
+                      {row.pod_id ? (
+                        <DuncitButton size="small" onClick={() => navigate(`/pods/${row.pod_id}`)}>
+                          {t('admin.autoPods.viewPod')}
+                        </DuncitButton>
+                      ) : null}
+                    </>
+                  }
+                />
 
                 <AutoPodEnrolmentRow
                   row={row}

@@ -33,7 +33,7 @@ export default function BuilderToolbar({ status, saving, onPreview, onSave, onPu
       <DuncitButton component={RouterLink} to="/surveys/external" startIcon={<ArrowBackIcon />} size="small">
         {t(`${K}.back`)}
       </DuncitButton>
-      <Typography variant="h5" component="h1" sx={{ fontWeight: 700, flex: 1, minWidth: 200 }}>
+      <Typography variant="h5" component="h1" sx={{ fontWeight: 700, flex: { xs: '1 1 100%', sm: 1 }, minWidth: 200 }}>
         {status ? t(`${K}.editTitle`) : t(`${K}.newTitle`)}
       </Typography>
       {status && <Chip size="small" variant="outlined" color={STATUS_COLOR[status]} label={statusLabel(t, status)} />}

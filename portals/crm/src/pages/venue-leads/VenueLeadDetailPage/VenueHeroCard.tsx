@@ -48,7 +48,7 @@ export default function VenueHeroCard({ lead, t, onAskAi, onEdit }: Readonly<Pro
               sx={{ width: 56, height: 56, bgcolor: 'action.hover' }}
             />
           )}
-          <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Box sx={{ flex: { xs: '1 1 calc(100% - 68px)', sm: 1 }, minWidth: 0 }}>
             <Typography component="h1" data-testid="lead-detail-name"
               variant="h5"
               sx={{

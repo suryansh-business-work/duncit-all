@@ -31,15 +31,18 @@ export default function PodDetailsHeader({ pod, backTo, backLabel, actions, edit
       }}>
       <Stack spacing={1.25} sx={{ minWidth: 0 }}>
         <Stack
-          direction="row"
+          direction={{ xs: 'column', sm: 'row' }}
           spacing={1.5}
           sx={{
-            alignItems: "center",
+            alignItems: { xs: 'flex-start', sm: 'center' },
             minWidth: 0
           }}>
           <BackButton onClick={() => navigate(backTo)}>{backLabel}</BackButton>
           <Typography variant="h5" component="h1" noWrap data-testid="pod-details-title" sx={{
-            fontWeight: 900
+            fontWeight: 900,
+            maxWidth: '100%',
+            // A phone has the width for the whole title once Back is above it.
+            whiteSpace: { xs: 'normal', sm: 'nowrap' }
           }}>
             {pod.pod_title}
           </Typography>

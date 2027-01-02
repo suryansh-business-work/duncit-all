@@ -60,14 +60,14 @@ function RequestBody({ detail, ctl }: Readonly<{ detail: PodPaymentReleaseDetail
 
   return (
     <Box>
-      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 3 }}>
+      <Stack direction="row" spacing={1.5} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', mb: 3 }}>
         <DuncitIconButton
           aria-label={t('finance.paymentRelease.backToPaymentRelease')}
           onClick={() => navigate('/payment-release')}
         >
           <ArrowBackIcon />
         </DuncitIconButton>
-        <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Box sx={{ flex: { xs: '1 1 calc(100% - 52px)', sm: 1 }, minWidth: 0 }}>
           <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
             <Typography component="h1" variant="h5" sx={{ fontWeight: 700 }}>
               {summary.pod_title}

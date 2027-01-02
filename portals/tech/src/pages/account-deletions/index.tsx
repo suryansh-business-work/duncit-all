@@ -33,7 +33,7 @@ export default function AccountDeletionsPage() {
   return (
     <Stack spacing={3}>
       <Stack
-        direction="row"
+        direction={{ xs: 'column', sm: 'row' }}
         spacing={2}
         sx={{ alignItems: 'flex-start', justifyContent: 'space-between' }}
       >

@@ -54,7 +54,8 @@ export function AppShell({
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobileNav = useCallback(() => setMobileOpen(false), []);
   const { chatOpen, openChat, closeChat, toggleChat } = useShellChat();
-  // Phones get the narrow header only on a console that asks for it.
+  // Phones get the narrow header only on a console that asks for it. Every phone
+  // loses the Agent's edge tab.
   const isPhone = useMediaQuery((theme: Theme) => theme.breakpoints.down('sm'));
   const compact = compactPhoneHeader && isPhone;
   const [agentOpen, setAgentOpen] = useState(false);
@@ -181,12 +182,13 @@ export function AppShell({
             {/* The taskbar is a ROW of this column, not a bar fixed over the page:
                 the content above it is genuinely shorter, so the last line of a long
                 table is readable instead of sitting underneath the clock. */}
-            <Taskbar />
+            <Taskbar onOpenAgent={isPhone && !compact ? openAgent : undefined} />
   
-            {/* Every console gets the Agent. Its tab is fixed-positioned, so it sits
-                outside the layout above and covers nothing until opened; what it will
-                actually DO is decided by the caller's own roles, server-side. */}
-            <AgentLauncher docked={!compact} open={agentOpen} onClose={closeAgent} />
+            {/* Every console gets the Agent. Its tab is fixed to an edge; a phone has
+                no margin for it to sit in, so there it is offered from the taskbar (or
+                from the compact header's menu). What it will actually DO is decided by
+                the caller's own roles, server-side. */}
+            <AgentLauncher docked={!isPhone} open={agentOpen} onClose={closeAgent} />
           </Box>
         </EmailValidationProvider>
         </TableToolsProvider>

@@ -97,7 +97,7 @@ export default function BecomeHostPage() {
   return (
     <Stack spacing={2.25}>
       <Box sx={{ p: 2.5, borderRadius: 2, color: 'common.white', background: primaryHeroBackground }}>
-        <Stack direction="row" spacing={1.25} sx={{
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} sx={{
           alignItems: "flex-start"
         }}>
           <Box sx={{ flex: 1 }}>

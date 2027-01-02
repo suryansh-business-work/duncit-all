@@ -84,8 +84,9 @@ export default function BadgesPage() {
   return (
     <Box>
       <Stack
-        direction="row"
-        sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 2 }}
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={1}
+        sx={{ justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' }, mb: 2 }}
       >
         <Typography variant="h5" component="h1" sx={{ fontWeight: 700 }}>
           {t('admin.badgesPage.title')}

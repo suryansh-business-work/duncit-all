@@ -81,6 +81,18 @@ describe('DataClonePage', () => {
     expect(screen.getByRole('button', { name: 'Start clone' })).toBeEnabled();
   });
 
+  it('lists Settings and Start after the title in the shared header, so a phone stacks them', () => {
+    renderWithProviders(<DataClonePage />);
+    const header = screen.getByTestId('page-header');
+    const title = within(header).getByRole('heading', { level: 1 });
+    const settingsButton = within(header).getByRole('button', { name: 'Settings' });
+    const start = within(header).getByRole('button', { name: 'Start clone' });
+
+    expect(settingsButton.parentElement).toBe(start.parentElement);
+    expect(settingsButton.parentElement).toBe(header.lastElementChild);
+    expect(header.firstElementChild).toContainElement(title);
+  });
+
   it('falls back to the targets exclusion list when no job has run', () => {
     ops.q.DataCloneJobFields = { data: { dataCloneJob: null } };
     renderWithProviders(<DataClonePage />);

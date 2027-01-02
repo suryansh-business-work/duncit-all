@@ -35,10 +35,10 @@ export default function ChatPage() {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: { xs: 'calc(100dvh - 120px)', md: 'calc(100dvh - 140px)' } }}>
-      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'flex-end', gap: 1, pb: 1, ...(conversationId ? { borderBottom: 1, borderColor: 'divider' } : {}) }}>
+      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 1, pb: 1, ...(conversationId ? { borderBottom: 1, borderColor: 'divider' } : {}) }}>
         {conversationId && (
           <>
-            <Typography component="h1" variant="h6" noWrap sx={{ flex: 1, fontWeight: 700 }}>
+            <Typography component="h1" variant="h6" noWrap sx={{ flex: { xs: '1 1 100%', sm: 1 }, minWidth: 0, fontWeight: 700 }}>
               {chat.conversation?.title ?? <Skeleton width={200} />}
             </Typography>
             <Button size="small" startIcon={<AddCommentOutlinedIcon />} onClick={() => navigate('/')}>

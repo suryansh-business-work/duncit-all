@@ -42,9 +42,10 @@ export default function EmailFragmentsPage() {
   return (
     <FillViewport>
       <Stack
-        direction="row"
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={1}
         sx={{
-          alignItems: "center",
+          alignItems: { xs: 'flex-start', sm: 'center' },
           justifyContent: "space-between",
           mb: 2
         }}>

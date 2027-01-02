@@ -1,6 +1,7 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Stack } from '@mui/material';
 import TuneIcon from '@mui/icons-material/Tune';
 import { useTranslation } from '@duncit/app-settings';
+import { PageHeader } from '@duncit/ui';
 import EnvAccessGate from './access-gate';
 import EnvironmentSwitch from './EnvironmentSwitch';
 import EnvWorkspace from './workspace';
@@ -15,18 +16,13 @@ export default function EnvironmentPage() {
 
   return (
     <Stack spacing={2.5}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-        <TuneIcon color="primary" />
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="h5" component="h1" sx={{ fontWeight: 800 }}>
-            {t('shell.nav.environmentVariables')}
-          </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            {t('tech.environment.pageSubtitle')}
-          </Typography>
-        </Box>
-        <EnvironmentSwitch />
-      </Stack>
+      <PageHeader
+        icon={<TuneIcon color="primary" />}
+        title={t('shell.nav.environmentVariables')}
+        titleWeight={800}
+        subtitle={t('tech.environment.pageSubtitle')}
+        actions={<EnvironmentSwitch />}
+      />
 
       <EnvAccessGate>
         <EnvWorkspace />

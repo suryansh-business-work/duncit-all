@@ -408,10 +408,15 @@ been deleted or moved server-side is still reachable instead of rendering a blan
 | --- | --- | --- | --- | --- |
 | `title` | `ReactNode` | yes | — | Page title. |
 | `subtitle` | `ReactNode` | no | — | Secondary line under the title. |
-| `actions` | `ReactNode` | no | — | Right-hand slot; switches the block to a space-between row. |
+| `actions` | `ReactNode` | no | — | Filters / buttons. Stacked below the title on a phone (`xs`); a space-between row from `sm` up. |
+| `icon` | `ReactNode` | no | — | Leading icon, kept beside the title at every width. |
 | `titleVariant` | `'h4' \| 'h5' \| 'h6'` | no | `'h5'` | Title typography — how it LOOKS. The element is always `<h1>`, the page's one top heading, whatever size it is drawn at. |
 | `titleWeight` | `number` | no | theme heading weight | Title font weight; omit it to use the theme's weight for `titleVariant`. |
-| `sx` | `SxProps<Theme>` | no | — | Wrapper style. |
+| `sx` | `SxProps<Theme>` | no | — | Wrapper style. It cannot put a phone's header back into one row. |
+
+On a phone every page header is one thing below another: icon and title, subtitle, then the
+actions. Use `PageHeader` rather than a hand-rolled row, which squeezes the title to a column of
+single words beside its buttons.
 
 ### `BackHeader` / `BackButton`
 
@@ -420,7 +425,7 @@ been deleted or moved server-side is still reachable instead of rendering a blan
 | `title` | `ReactNode` | yes | — | Entity title. |
 | `eyebrow` | `ReactNode` | no | — | Line above the title; a string renders as `overline`. |
 | `eyebrowWeight` | `number` | no | `900` | Weight for a string eyebrow. |
-| `actions` | `ReactNode` | no | — | Right-aligned action slot. |
+| `actions` | `ReactNode` | no | — | Action slot: right of the title from `sm` up, on its own line below it on a phone. |
 | `onBack` | `() => void` | no | — | Back handler (no router needed). |
 | `backTo` | `string` | no | — | Router link target — **requires a router context**. |
 | `backAriaLabel` | `string` | no | `'Back'` | `aria-label` on the icon button. |

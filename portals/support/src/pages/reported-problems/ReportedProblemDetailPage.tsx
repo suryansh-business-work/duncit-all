@@ -59,8 +59,8 @@ export default function ReportedProblemDetailPage() {
         const r = report as FeedbackReportRow;
         return (
           <Stack spacing={2.5}>
-            <Stack direction="row" spacing={1.5} sx={{
-              alignItems: "center"
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{
+              alignItems: { xs: 'flex-start', sm: 'center' }
             }}>
               <BackButton onClick={() => navigate('/reported-problems')}>{t('support.problems.title')}</BackButton>
               <Typography variant="h5" component="h1" data-testid="reported-problem-report-no" sx={{
